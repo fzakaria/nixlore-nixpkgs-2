@@ -1,39 +1,39 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python3Packages.python-lz4: 2.1.10 -> 3.1.3
-Date: Mon, 12 Apr 2021 18:28:07 +0000
-Message-ID: <119253.patch.ac15a6d2b244@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python3Packages.python-snap7: 0.11 -> 1.0
+Date: Mon, 12 Apr 2021 18:28:08 +0000
+Message-ID: <119253.patch.75b3912c4714@nixpkgs.nixlore.dev>
 In-Reply-To: <119253@nixpkgs.nixlore.dev>
 References: <119253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/ac15a6d2b2447de4ef11848b71ff2dea6a355c9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/75b3912c47145d63b8412ffbeaaf6125f376f8f7
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-lz4/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/python-snap7/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-lz4/default.nix b/pkgs/development/python-modules/python-lz4/default.nix
-index e9317d3f7c67..b851ed6b826f 100644
---- a/pkgs/development/python-modules/python-lz4/default.nix
-+++ b/pkgs/development/python-modules/python-lz4/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/python-snap7/default.nix b/pkgs/development/python-modules/python-snap7/default.nix
+index 06e1185e3430..05d804bc6770 100644
+--- a/pkgs/development/python-modules/python-snap7/default.nix
++++ b/pkgs/development/python-modules/python-snap7/default.nix
+@@ -2,13 +2,13 @@
  
  buildPythonPackage rec {
-   pname = "python-lz4";
--  version = "2.1.10";
-+  version = "3.1.3";
+   pname = "python-snap7";
+-  version = "0.11";
++  version = "1.0";
  
-   # get full repository inorder to run tests
    src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "02cadqfdmw4vc94px18dh4hcybpsa2lr6jz6j5phwc0jjaavh3wr";
-+    sha256 = "009c4rbyj4cjb8fznccfpr5wrzdmi56wq990yjh22n0z2qqylmkf";
+     owner = "gijzelaerr";
+     repo = "python-snap7";
+-    rev = "899a94c6eeca76fb9b18afd5056e5003646d7f94";
+-    sha256 = "169zd1nxq86nmi6132vxl1f6wxm9w3waihq2wn14kkmld1vkmvfd";
++    rev = version;
++    sha256 = "103drdwf4v3yqvd7sscxx154mmmshb6x19v9yqmkj2lj76m0619s";
    };
  
-   nativeBuildInputs = [ setuptools_scm pkgconfig pytestrunner ];
+   propagatedBuildInputs = [ setuptools six ];
