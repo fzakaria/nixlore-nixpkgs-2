@@ -1,31 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] home-assistant: update component-packages
-Date: Mon, 12 Apr 2021 18:48:31 +0000
-Message-ID: <119255.patch.14c2dd372b10@nixpkgs.nixlore.dev>
-In-Reply-To: <119255@nixpkgs.nixlore.dev>
-References: <119255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/peertube: init service
+Date: Mon, 12 Apr 2021 18:48:32 +0000
+Message-ID: <119110.c818046507@nixpkgs.nixlore.dev>
+In-Reply-To: <119110@nixpkgs.nixlore.dev>
+References: <119110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/14c2dd372b10eeacf31326bf5a1a2d52b40e259c
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-818046507
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I think there is also the problem how we want interpret the options. In my opinion
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 5b7d21a16bfc..6701fdd7852e 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -202,7 +202,7 @@
-     "ebusd" = ps: with ps; [ ]; # missing inputs: ebusdpy
-     "ecoal_boiler" = ps: with ps; [ ]; # missing inputs: ecoaliface
-     "ecobee" = ps: with ps; [ ]; # missing inputs: python-ecobee-api
--    "econet" = ps: with ps; [ ]; # missing inputs: pyeconet
-+    "econet" = ps: with ps; [ pyeconet ];
-     "ecovacs" = ps: with ps; [ ]; # missing inputs: sucks
-     "eddystone_temperature" = ps: with ps; [ construct ]; # missing inputs: beacontools[scan]
-     "edimax" = ps: with ps; [ pyedimax ];
+redis.createLocally decides whether redis is enabled locally.
+
+enableUnixSocket decides whether a socket connection is used (independent of createLocally)
+
+otherwise (enableUnixSocket == false) we connect using host and port
+
+passwordFile is always used if it is set.
+
+
+Then I think my changes are correct and easier to read (although there may be something strange with how peertube reads the configuration - I don't know)
