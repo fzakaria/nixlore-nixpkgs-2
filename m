@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] distrho: 2020-07-14 -> 2021-03-15
-Date: Mon, 12 Apr 2021 02:15:35 +0000
-Message-ID: <118928.merged.1618193735@nixpkgs.nixlore.dev>
-In-Reply-To: <118928@nixpkgs.nixlore.dev>
-References: <118928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam-packages: init elixir_ls 0.7.0
+Date: Mon, 12 Apr 2021 02:21:10 +0000
+Message-ID: <118950.rc611290561@nixpkgs.nixlore.dev>
+In-Reply-To: <118950.rc611050015@nixpkgs.nixlore.dev>
+References: <118950@nixpkgs.nixlore.dev> <118950.rc611050015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118928
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118950#discussion_r611290561
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06bad85574280676fec907234bcb58281058c0d2.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11586,7 +11586,8 @@ in
+>    inherit (beam.interpreters)
+>      erlang erlangR23 erlangR22 erlangR21 erlangR20 erlangR19 erlangR18
+>      erlang_odbc erlang_javac erlang_odbc_javac erlang_basho_R16B02
+> -    elixir elixir_1_11 elixir_1_10 elixir_1_9 elixir_1_8 elixir_1_7;
+> +    elixir elixir_1_11 elixir_1_10 elixir_1_9 elixir_1_8 elixir_1_7
+> +    elixir_ls;
+
+I have opened a separate issue for this
+https://github.com/NixOS/nixpkgs/issues/119201
+just so that it doesn't block this PR.
