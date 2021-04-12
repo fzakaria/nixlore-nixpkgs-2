@@ -1,15 +1,31 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "KaiserKarel" <KaiserKarel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slither-analyzer: 0.7.0 -> 0.7.1
-Date: Mon, 12 Apr 2021 11:26:51 +0000
-Message-ID: <119165.c817731368@nixpkgs.nixlore.dev>
-In-Reply-To: <119165@nixpkgs.nixlore.dev>
-References: <119165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] grpc-web: init at 1.2.1
+Date: Mon, 12 Apr 2021 11:28:59 +0000
+Message-ID: <119220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119165#issuecomment-817731368
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119220
+X-GitHub-Login: KaiserKarel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff are you interested in maintaining this? I'm not using it anymore.
+Adds the grpc-web codegenerator to the tools, a plugin for protoc.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ x ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ x ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119220
+base-commit: a1c0d6ddbcb6d307d44b158d1056d15ad2bd05d0
