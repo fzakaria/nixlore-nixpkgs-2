@@ -1,27 +1,20 @@
-From: "ribose-jeffreylau" <ribose-jeffreylau@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rnp: init at 0.15.1
-Date: Mon, 12 Apr 2021 06:49:02 +0000
-Message-ID: <118744.rc611367236@nixpkgs.nixlore.dev>
-In-Reply-To: <118744.rc609081364@nixpkgs.nixlore.dev>
-References: <118744@nixpkgs.nixlore.dev> <118744.rc609081364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] civetweb: 1.13 -> 1.14
+Date: Mon, 12 Apr 2021 07:24:22 +0000
+Message-ID: <118970.c817557429@nixpkgs.nixlore.dev>
+In-Reply-To: <118970@nixpkgs.nixlore.dev>
+References: <118970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118744#discussion_r611367236
-X-GitHub-Login: ribose-jeffreylau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118970#issuecomment-817557429
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/rnp/default.nix b/pkgs/tools/security/rnp/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = [ zlib bzip2 json_c botan2 ];
-> +
-> +  cmakeFlags = [
-> +    "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}"
-> +    "-DBUILD_SHARED_LIBS=on"
-> +    "-DBUILD_TESTING=off"
+Result of `nixpkgs-review pr 118970` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for the pointers.  I've now included `gtest` and enabled tests in the latest commit.
+  2 packages built:
+
+- civetweb
+- prometheus-cpp
