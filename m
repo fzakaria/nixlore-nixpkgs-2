@@ -1,32 +1,35 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "wunderbrick" <wunderbrick@lambdafuzz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] ccache: enable test.modules on Darwin
-Date: Mon, 12 Apr 2021 18:49:19 +0000
-Message-ID: <119255.patch.dbeee740859b@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] maintainers: add wunderbrick
+Date: Mon, 12 Apr 2021 18:49:20 +0000
+Message-ID: <119255.patch.32d7db5e70b0@nixpkgs.nixlore.dev>
 In-Reply-To: <119255@nixpkgs.nixlore.dev>
 References: <119255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/dbeee740859bac94f1c6719aee718a5e854de9ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/32d7db5e70b05bd1c1de052a8649f2447154a744
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test.modules now passes on Darwin
 ---
- pkgs/development/tools/misc/ccache/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/tools/misc/ccache/default.nix b/pkgs/development/tools/misc/ccache/default.nix
-index 642a1cf4ebfe..4128118decf6 100644
---- a/pkgs/development/tools/misc/ccache/default.nix
-+++ b/pkgs/development/tools/misc/ccache/default.nix
-@@ -48,7 +48,7 @@ let ccache = stdenv.mkDerivation rec {
-   checkPhase = ''
-     export HOME=$(mktemp -d)
-     ctest --output-on-failure ${lib.optionalString stdenv.isDarwin ''
--      -E '^(test.nocpp2|test.modules|test.basedir|test.multi_arch)$'
-+      -E '^(test.nocpp2|test.basedir|test.multi_arch)$'
-     ''}
-   '';
- 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9efca53200f9..64c71a1087e2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10300,6 +10300,12 @@
+     githubId = 13378502;
+     name = "Wulfsta";
+   };
++  wunderbrick = {
++    name = "Andrew Phipps";
++    email = "lambdafuzz@tutanota.com";
++    github = "wunderbrick";
++    githubId = 52174714;
++  };
+   wyvie = {
+     email = "elijahrum@gmail.com";
+     github = "wyvie";
