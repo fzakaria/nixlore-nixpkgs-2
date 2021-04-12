@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: pin pyruckus==0.12 and enable ruckus_unleashed tests
-Date: Mon, 12 Apr 2021 01:31:06 +0000
-Message-ID: <119196.merged.1618191066@nixpkgs.nixlore.dev>
-In-Reply-To: <119196@nixpkgs.nixlore.dev>
-References: <119196@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_fixup!_gpaste:_3.38.5_=E2=86=92_3.40.1?=
+Date: Mon, 12 Apr 2021 01:32:47 +0000
+Message-ID: <119198.merged.1618191167@nixpkgs.nixlore.dev>
+In-Reply-To: <119198@nixpkgs.nixlore.dev>
+References: <119198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119196
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119198
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5995f65b2ccee06130f7648838fcfb1397243566.
+Merged into gnome-40 as 1898c30b224d3995661da677a703e233ea08174b.
