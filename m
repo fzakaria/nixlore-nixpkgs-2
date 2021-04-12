@@ -1,15 +1,33 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_2-dev: 2020-12-08 -> 2021-03-22
-Date: Mon, 12 Apr 2021 08:48:50 +0000
-Message-ID: <119088.merged.1618217330@nixpkgs.nixlore.dev>
-In-Reply-To: <119088@nixpkgs.nixlore.dev>
-References: <119088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.woob: init at 3.0
+Date: Mon, 12 Apr 2021 08:54:05 +0000
+Message-ID: <119215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119088
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119215
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f35119b94cf38f3931ed43c5e7a9a0929623a57.
+###### Motivation for this change
+
+Introduce [woob](https://woob.tech/). Woob is a rebranding of weboob which is already packaged in nixpkgs. After some time, I suggest making "weboob" an alias for "woob".
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119215
+base-commit: e002b635cd099b6d7bb671b32f753c830c074796
