@@ -1,38 +1,31 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: use one line per IP in /etc/hosts
-Date: Mon, 12 Apr 2021 18:26:54 +0000
-Message-ID: <119236.c818030573@nixpkgs.nixlore.dev>
-In-Reply-To: <119236@nixpkgs.nixlore.dev>
-References: <119236@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Merge staging-next back into staging
+Date: Mon, 12 Apr 2021 18:27:19 +0000
+Message-ID: <119253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119236#issuecomment-818030573
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe I'm missing something in #76542, but it seems to be that it's
-about making sure that ::1's canonical hostname is always localhost.
+###### Motivation for this change
 
-Yes, that's correct.
+###### Things done
 
-> I do not propose changing this.  I just want the FQDN and hostname to show
-up as aliases.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Oh, sorry, I didn't read the second example carefully enough (`('localhost', ['atuin.qyliss.net', 'atuin'], ['::1'])` but I somehow only read `atuin.qyliss.net`) - my bad.
-
-> Are you saying it's intentional that they don't?
-
-Unfortunately yes. IIRC it's not possible to add the aliases in the second case without breaking either `hostname -f` or `::1` not resolving back to `localhost`. The only solution that I see potentially working is `::1 localhost atuin.qyliss.net` - i.e. with only the FQDN, not the hostname (`atuin`) - because IIRC `hostname -f` will use `gethostname()` to get `atuin` and then determine the FQDN using `gethostbyname("atuin")` (i.e. `gethostbyname(gethostname())`).
-
-> I read the man page I quoted earlier as saying that it's invalid, but
-there's definitely some ambiguity.
-
-I'm reading "should" as a recommendation (while invalid = parsing fails, etc.) - or how RFCs use it:
-> 3. SHOULD   This word, or the adjective "RECOMMENDED", mean that there
-   may exist valid reasons in particular circumstances to ignore a
-   particular item, but the full implications must be understood and
-   carefully weighed before choosing a different course.
-
-But I get what you mean, I'm just using/weighting (in)valid differently.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119253
+base-commit: 311ceed827f531f88f46222920cd1ebb2c101f73
