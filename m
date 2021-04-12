@@ -1,34 +1,80 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.jsonpath-ng: fix build
-Date: Mon, 12 Apr 2021 14:47:13 +0000
-Message-ID: <119231.patch.8811817e3e17@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-cli: 0.9.1 -> 0.9.3
+Date: Mon, 12 Apr 2021 14:47:14 +0000
+Message-ID: <119231.patch.57fe2b7dc578@nixpkgs.nixlore.dev>
 In-Reply-To: <119231@nixpkgs.nixlore.dev>
 References: <119231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119231/commits/8811817e3e1735223d0ce799d13fed4ef7ffb816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119231/commits/57fe2b7dc578395219716eb8536220511c271582
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package was still using `disabledTestFiles` which should have been
-migrated to `disabledTestPaths`, which led to reinclusion of a test file
-that requires a dependency (oslotest), which we have not packaged yet.
+Migrates the check phase to pytestCheckHook.
 ---
- pkgs/development/python-modules/jsonpath-ng/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/home-assistant/cli.nix | 28 +++++++++++++++++++---------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonpath-ng/default.nix b/pkgs/development/python-modules/jsonpath-ng/default.nix
-index a623c859e168..da3a03c2a3e0 100644
---- a/pkgs/development/python-modules/jsonpath-ng/default.nix
-+++ b/pkgs/development/python-modules/jsonpath-ng/default.nix
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/servers/home-assistant/cli.nix b/pkgs/servers/home-assistant/cli.nix
+index da7ff1ed6b27..9b678a5071dd 100644
+--- a/pkgs/servers/home-assistant/cli.nix
++++ b/pkgs/servers/home-assistant/cli.nix
+@@ -1,12 +1,14 @@
+-{ lib, python3 }:
++{ lib
++, python3
++}:
  
-   checkInputs = [ pytestCheckHook ];
+ python3.pkgs.buildPythonApplication rec {
+   pname = "homeassistant-cli";
+-  version = "0.9.1";
++  version = "0.9.3";
  
--  disabledTestFiles = [
-+  disabledTestPaths = [
-     # Exclude tests that require oslotest
-     "tests/test_jsonpath_rw_ext.py"
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "1a31ky2p5w8byf0bjgma6xi328jj690qqksm3dwbi3v8dpqvghgf";
++    sha256 = "18h6bc99skzb0a1pffb6lr2z04928srrcz1w2zy66bndasic5yfs";
+   };
+ 
+   postPatch = ''
+@@ -15,7 +17,17 @@ python3.pkgs.buildPythonApplication rec {
+   '';
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+-    requests netdisco click click-log tabulate jsonpath_rw jinja2 dateparser regex ruamel_yaml aiohttp
++    aiohttp
++    click
++    click-log
++    dateparser
++    jinja2
++    jsonpath-ng
++    netdisco
++    regex
++    requests
++    ruamel-yaml
++    tabulate
    ];
+ 
+   postInstall = ''
+@@ -25,16 +37,14 @@ python3.pkgs.buildPythonApplication rec {
+   '';
+ 
+   checkInputs = with python3.pkgs; [
+-    pytest requests-mock
++    pytestCheckHook
++    requests-mock
+   ];
+ 
+-  checkPhase = ''
+-    pytest
+-  '';
+-
+   meta = with lib; {
+     description = "Command-line tool for Home Assistant";
+     homepage = "https://github.com/home-assistant/home-assistant-cli";
++    changelog = "https://github.com/home-assistant-ecosystem/home-assistant-cli/releases/tag/${version}";
+     license = licenses.asl20;
+     maintainers = teams.home-assistant.members;
+   };
