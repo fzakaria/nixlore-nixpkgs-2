@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qdirstat: 1.7 -> 1.7.1
-Date: Mon, 12 Apr 2021 15:55:57 +0000
-Message-ID: <119143.merged.1618242957@nixpkgs.nixlore.dev>
+Date: Mon, 12 Apr 2021 15:59:09 +0000
+Message-ID: <119143.r633712560@nixpkgs.nixlore.dev>
 In-Reply-To: <119143@nixpkgs.nixlore.dev>
 References: <119143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119143
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119143#pullrequestreview-633712560
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 730a2d3ab1d16548cef8ad93e21b978bd5f295cc.
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/119143#issuecomment-817925967)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+Change looks good to me. GUI works.
