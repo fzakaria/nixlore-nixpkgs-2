@@ -1,103 +1,33 @@
-From: "Riey" <creeper844@gmail.com>
+From: "jshholland" <jshholland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-analyzer: 2021-04-05 -> 2021-04-12
-Date: Mon, 12 Apr 2021 07:12:35 +0000
-Message-ID: <119211.patch.62b44d8dfaf6@nixpkgs.nixlore.dev>
-In-Reply-To: <119211@nixpkgs.nixlore.dev>
-References: <119211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.stgit: 0.23 -> 1.0
+Date: Mon, 12 Apr 2021 07:22:44 +0000
+Message-ID: <119212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119211/commits/62b44d8dfaf6b74a662563ee5eb806ee9f4b0379
-X-GitHub-Login: Riey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119212
+X-GitHub-Login: jshholland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/rust/rust-analyzer/default.nix       | 18 +++++++-----------
- .../tools/rust/rust-analyzer/update.sh         | 16 ++++++++--------
- 2 files changed, 15 insertions(+), 19 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
-index cb10b8196aa9..df4c4ad77d36 100644
---- a/pkgs/development/tools/rust/rust-analyzer/default.nix
-+++ b/pkgs/development/tools/rust/rust-analyzer/default.nix
-@@ -4,20 +4,16 @@
- , doCheck ? true
- }:
- 
--let
--  rev = "2021-04-05";
--in
--
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage rec {
-   pname = "rust-analyzer-unwrapped";
--  version = "unstable-${rev}";
--  cargoSha256 = "sha256-kDwdKa08E0h24lOOa7ALeNqHlMjMry/ru1qwCIyKmuE=";
-+  version = "2021-04-12";
-+  cargoSha256 = "1mnx0mnfkvz6gmzy2jcl0wrdwd1mgfnrny4xf9wkd5vd4ks4k338";
- 
-   src = fetchFromGitHub {
-     owner = "rust-analyzer";
-     repo = "rust-analyzer";
--    inherit rev;
--    sha256 = "sha256-ZDxy87F3uz8bTF1/2LIy5r4Nv/M3xe97F7mwJNEFcUs=";
-+    rev = version;
-+    sha256 = "1rg20aswbh9palwr3qfcnscsvzmbmhghn4k0nl11m9j7z6hva6bg";
-   };
- 
-   buildAndTestSubdir = "crates/rust-analyzer";
-@@ -31,7 +27,7 @@ rustPlatform.buildRustPackage {
-     libiconv
-   ];
- 
--  RUST_ANALYZER_REV = rev;
-+  RUST_ANALYZER_REV = version;
- 
-   inherit doCheck;
-   preCheck = lib.optionalString doCheck ''
-@@ -43,7 +39,7 @@ rustPlatform.buildRustPackage {
-     runHook preInstallCheck
-     versionOutput="$($out/bin/rust-analyzer --version)"
-     echo "'rust-analyzer --version' returns: $versionOutput"
--    [[ "$versionOutput" == "rust-analyzer ${rev}" ]]
-+    [[ "$versionOutput" == "rust-analyzer ${version}" ]]
-     runHook postInstallCheck
-   '';
- 
-diff --git a/pkgs/development/tools/rust/rust-analyzer/update.sh b/pkgs/development/tools/rust/rust-analyzer/update.sh
-index 185ce70534c9..a67b6c927a89 100755
---- a/pkgs/development/tools/rust/rust-analyzer/update.sh
-+++ b/pkgs/development/tools/rust/rust-analyzer/update.sh
-@@ -8,23 +8,23 @@ nixpkgs=../../../../..
- 
- # Update lsp
- 
--rev=$(
-+ver=$(
-     curl -s "https://api.github.com/repos/$owner/$repo/releases" |
-     jq 'map(select(.prerelease | not)) | .[0].tag_name' --raw-output
- )
--old_rev=$(sed -nE 's/.*\brev = "(.*)".*/\1/p' ./default.nix)
-+old_ver=$(sed -nE 's/.*\bversion = "(.*)".*/\1/p' ./default.nix)
- if grep -q 'cargoSha256 = ""' ./default.nix; then
--    old_rev='broken'
-+    old_ver='broken'
- fi
--if [[ "$rev" == "$old_rev" ]]; then
--    echo "Up to date: $rev"
-+if [[ "$ver" == "$old_ver" ]]; then
-+    echo "Up to date: $ver"
-     exit
- fi
--echo "$old_rev -> $rev"
-+echo "$old_ver -> $ver"
- 
--sha256=$(nix-prefetch -f "$nixpkgs" rust-analyzer-unwrapped.src --rev "$rev")
-+sha256=$(nix-prefetch -f "$nixpkgs" rust-analyzer-unwrapped.src --rev "$ver")
- # Clear cargoSha256 to avoid inconsistency.
--sed -e "s#rev = \".*\"#rev = \"$rev\"#" \
-+sed -e "s#version = \".*\"#version = \"$ver\"#" \
-     -e "/fetchFromGitHub/,/}/ s#sha256 = \".*\"#sha256 = \"$sha256\"#" \
-     -e "s#cargoSha256 = \".*\"#cargoSha256 = \"sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\"#" \
-     --in-place ./default.nix
+New package release version, including a new homepage URL and move of the upstream git repo to a new owner. Superseding #112533.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119212
+base-commit: 8fd3894d852b8cf2c65d1d2245fcf677b3483e28
