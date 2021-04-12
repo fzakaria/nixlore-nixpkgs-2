@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-cli: 0.9.1 -> 0.9.3; python3Packages.jsonpath-ng: fix build
-Date: Mon, 12 Apr 2021 15:29:43 +0000
-Message-ID: <119231.merged.1618241383@nixpkgs.nixlore.dev>
-In-Reply-To: <119231@nixpkgs.nixlore.dev>
-References: <119231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozjpeg: 3.3.1 -> 4.0.3
+Date: Mon, 12 Apr 2021 15:31:31 +0000
+Message-ID: <119117.c817909073@nixpkgs.nixlore.dev>
+In-Reply-To: <119117@nixpkgs.nixlore.dev>
+References: <119117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119231
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119117#issuecomment-817909073
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7466d22d5ac9b44c29483ba5e4014f55c80435bd.
+> `mozjpeg`'s repo is a _mess_ FWIW. This commit is apparently included in a `2.0.3` tag, which seems to bear no relation to any actual "2.0.3" release.
+
+Releases are just a feature of github to attach release builds. 2.0.3 has a git tag which is enough for a release in the git way.
