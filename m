@@ -1,22 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python2Packages.pycairo: init at 1.18.2
-Date: Mon, 12 Apr 2021 02:14:41 +0000
-Message-ID: <119185.c817432664@nixpkgs.nixlore.dev>
-In-Reply-To: <119185@nixpkgs.nixlore.dev>
-References: <119185@nixpkgs.nixlore.dev>
+Date: Mon, 12 Apr 2021 02:15:03 +0000
+Message-ID: <119185.rc611289178@nixpkgs.nixlore.dev>
+In-Reply-To: <119185.patch.7f0e7c858611@nixpkgs.nixlore.dev>
+References: <119185@nixpkgs.nixlore.dev> <119185.patch.7f0e7c858611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119185#issuecomment-817432664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119185#discussion_r611289178
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+> diff --git a/pkgs/development/python-modules/pycairo/1.18.nix b/pkgs/development/python-modules/pycairo/1.18.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  ];
+> +
+> +  mesonFlags = [
+> +    "-Dpython=${python.interpreter}"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Python 2/3 bindings for cairo";
 
-Result of `nixpkgs-review pr 119185` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- gimp
+```suggestion
+    description = "Python 2 bindings for cairo";
+```
