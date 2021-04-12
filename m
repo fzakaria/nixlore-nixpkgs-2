@@ -1,55 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z88dk: 2.0 -> 2.1
-Date: Mon, 12 Apr 2021 17:04:12 +0000
-Message-ID: <119240.c817975527@nixpkgs.nixlore.dev>
-In-Reply-To: <119240@nixpkgs.nixlore.dev>
-References: <119240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker: move makeWrapper to nativeBuildInputs
+Date: Mon, 12 Apr 2021 17:07:38 +0000
+Message-ID: <119242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119240#issuecomment-817975527
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119242
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119240` at 8f995aa1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- z88dk <https://gist.github.com/20a3c3a041a90f8c43bcd568a5c58131>
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
-
-Near pkgs/development/compilers/z88dk/default.nix:26:3:
+This fixes evaluation of docker when cross compiling. Reproducer:
 ```
-   |
-26 |   checkPhase = ''
-   |   ^
+nix-repl> (import ./. { crossOverlays = [ (_: _: {}) ]; }).docker
 ```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+Fails on master, resolved with this PR.
 
-gnum4 is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+###### Motivation for this change
 
-Near pkgs/development/compilers/z88dk/default.nix:44:3:
-```
-   |
-44 |   buildInputs = [ libxml2 m4 uthash ];
-   |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+###### Things done
 
---------
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 119240` at 8f995aa1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- z88dk <https://gist.github.com/34573f640c2b984f2920e4bb47040c6d>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119242
+base-commit: 48a6e63797117d68ff75d8bd653721c229fcfa76
