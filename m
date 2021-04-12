@@ -1,31 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.isbnlib: clarify license
-Date: Mon, 12 Apr 2021 14:42:31 +0000
-Message-ID: <119230.patch.01a8cc220f21@nixpkgs.nixlore.dev>
-In-Reply-To: <119230@nixpkgs.nixlore.dev>
-References: <119230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cvxpy: 1.1.11 -> 1.1.12
+Date: Mon, 12 Apr 2021 14:44:01 +0000
+Message-ID: <119225.c817872041@nixpkgs.nixlore.dev>
+In-Reply-To: <119225@nixpkgs.nixlore.dev>
+References: <119225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119230/commits/01a8cc220f2131698f9d959a7a7b82f2902eef09
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119225#issuecomment-817872041
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/isbnlib/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/isbnlib/default.nix b/pkgs/development/python-modules/isbnlib/default.nix
-index 5592f09f951f..f9e4ba6532b5 100644
---- a/pkgs/development/python-modules/isbnlib/default.nix
-+++ b/pkgs/development/python-modules/isbnlib/default.nix
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Extract, clean, transform, hyphenate and metadata for ISBNs";
-     homepage = "https://github.com/xlcnd/isbnlib";
--    license = licenses.lgpl3;
-+    license = licenses.lgpl3Only;
-     maintainers = with maintainers; [ dotlambda ];
-   };
- }
+@rmcgibbo OpenMP parallelism WIP: https://github.com/drewrisinger/nur-packages/pull/89
