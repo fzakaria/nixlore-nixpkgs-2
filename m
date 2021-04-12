@@ -1,75 +1,82 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.aiolip: init at 1.1.4
-Date: Mon, 12 Apr 2021 18:48:12 +0000
-Message-ID: <119255.patch.76019785f6ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.pylutron-caseta: init at 0.9.0
+Date: Mon, 12 Apr 2021 18:48:13 +0000
+Message-ID: <119255.patch.d93a794679e8@nixpkgs.nixlore.dev>
 In-Reply-To: <119255@nixpkgs.nixlore.dev>
 References: <119255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/76019785f6ca319f97b39084f7a39534e41cc69b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255/commits/d93a794679e8068093bc9f3f3739c2f32c40a849
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiolip/default.nix         | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiolip/default.nix
+ .../pylutron-caseta/default.nix               | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pylutron-caseta/default.nix
 
-diff --git a/pkgs/development/python-modules/aiolip/default.nix b/pkgs/development/python-modules/aiolip/default.nix
+diff --git a/pkgs/development/python-modules/pylutron-caseta/default.nix b/pkgs/development/python-modules/pylutron-caseta/default.nix
 new file mode 100644
-index 000000000000..1db1ae1cf03d
+index 000000000000..aa2182c176d3
 --- /dev/null
-+++ b/pkgs/development/python-modules/aiolip/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/pylutron-caseta/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, buildPythonPackage
++, cryptography
 +, fetchFromGitHub
++, pytest-asyncio
++, pytest-sugar
++, pytest-timeout
 +, pytestCheckHook
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aiolip";
-+  version = "1.1.4";
++  pname = "pylutron-caseta";
++  version = "0.9.0";
 +  disabled = pythonOlder "3.5";
 +
 +  src = fetchFromGitHub {
-+    owner = "bdraco";
++    owner = "gurumitts";
 +    repo = pname;
-+    rev = version;
-+    sha256 = "1f8mlvbnfcn3sigsmjdpdpgxmnbvcjhfr7lzch61i8sy25dgakji";
++    rev = "v${version}";
++    sha256 = "07mz4hn0455qmfqs4xcqlhbf3qvrnmifd0vzpcqlqaqcn009iahq";
 +  };
 +
++  propagatedBuildInputs = [
++    cryptography
++  ];
++
 +  checkInputs = [
++    pytest-asyncio
++    pytest-sugar
++    pytest-timeout
 +    pytestCheckHook
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace setup.py --replace "'pytest-runner'," ""
-+  '';
-+
-+  pythonImportsCheck = [ "aiolip" ];
++  pythonImportsCheck = [ "pylutron_caseta" ];
 +
 +  meta = with lib; {
-+    description = "Python module for the Lutron Integration Protocol";
-+    homepage = "https://github.com/bdraco/aiolip";
++    description = "Python module o control Lutron Caseta devices";
++    homepage = "https://github.com/gurumitts/pylutron-caseta";
 +    license = with licenses; [ asl20 ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 68832d87e9bf..cfda0ade84a4 100644
+index cfda0ade84a4..4953ec07449e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -301,6 +301,8 @@ in {
+@@ -5977,6 +5977,8 @@ in {
  
-   aiolifx-effects = callPackage ../development/python-modules/aiolifx-effects { };
+   pylutron = callPackage ../development/python-modules/pylutron { };
  
-+  aiolip = callPackage ../development/python-modules/aiolip { };
++  pylutron-caseta = callPackage ../development/python-modules/pylutron-caseta { };
 +
-   aiolyric = callPackage ../development/python-modules/aiolyric { };
+   pylxd = callPackage ../development/python-modules/pylxd { };
  
-   aiomultiprocess = callPackage ../development/python-modules/aiomultiprocess { };
+   pymacaroons = callPackage ../development/python-modules/pymacaroons { };
