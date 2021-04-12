@@ -1,15 +1,27 @@
-From: "Melkor333" <Melkor333@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 99: imagemagick-6.9.11-60: 79 advisories [9.8]
-Date: Mon, 12 Apr 2021 11:29:33 +0000
-Message-ID: <113454.c817733104@nixpkgs.nixlore.dev>
-In-Reply-To: <113454@nixpkgs.nixlore.dev>
-References: <113454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libreddit: init at 0.10.1
+Date: Mon, 12 Apr 2021 14:29:36 +0000
+Message-ID: <113185.rc611680729@nixpkgs.nixlore.dev>
+In-Reply-To: <113185.patch.1c5bdf76e978@nixpkgs.nixlore.dev>
+References: <113185@nixpkgs.nixlore.dev> <113185.patch.1c5bdf76e978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113454#issuecomment-817733104
-X-GitHub-Login: Melkor333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113185#discussion_r611680729
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Short update: I'm currently in contact with nist. Apparently proposals for fixes can be sent via mail. I still try to figure out which information is necessary and in which format, to make the work for nist as efficient as possible. I hope that this way proposals will be integrtated into the NVD in a reasonable time.
+> diff --git a/nixos/tests/libreddit.nix b/nixos/tests/libreddit.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +
+> +{
+> +  name = "libreddit";
+> +  meta.maintainers = with maintainers; [ fab ];
+> +
+> +  nodes.machine =
+> +    { pkgs, ... }:
+> +    { services.libreddit.enable = true; };
+
+I don't think we need a VM for this check.
