@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] WIP: Python: wrap and patch using `requiredPythonModules` instead of `propagatedBuildInputs`
-Date: Mon, 05 Apr 2021 07:08:34 +0000
-Message-ID: <102613.c813235839@nixpkgs.nixlore.dev>
-In-Reply-To: <102613@nixpkgs.nixlore.dev>
-References: <102613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: fix absent /proc during runAsRoot
+Date: Mon, 12 Apr 2021 13:14:25 +0000
+Message-ID: <102725.merged.1618233265@nixpkgs.nixlore.dev>
+In-Reply-To: <102725@nixpkgs.nixlore.dev>
+References: <102725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102613#issuecomment-813235839
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102725
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> requiredPythonModules = with python3.pkgs; computeRequiredPythonModules [ sphinx ];
-
-This could be made unnecessary if Python's setup hook would check the file in `nix-support` and recurse in those folders.
+Merged into master as 65a40ca5473fdb0943556ae548110bc7a347da57.
