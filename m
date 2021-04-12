@@ -1,27 +1,35 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python2Packages.pycairo: init at 1.18.2
-Date: Mon, 12 Apr 2021 10:21:56 +0000
-Message-ID: <119185.rc611506141@nixpkgs.nixlore.dev>
-In-Reply-To: <119185.rc611289178@nixpkgs.nixlore.dev>
-References: <119185@nixpkgs.nixlore.dev> <119185.rc611289178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc10: 10.2 -> 10.3
+Date: Mon, 12 Apr 2021 10:28:40 +0000
+Message-ID: <119219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119185#discussion_r611506141
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119219
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycairo/1.18.nix b/pkgs/development/python-modules/pycairo/1.18.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  ];
-> +
-> +  mesonFlags = [
-> +    "-Dpython=${python.interpreter}"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Python 2/3 bindings for cairo";
+###### Motivation for this change
 
-yes, but it is not available for python 3 for end-users of nix?
+https://gcc.gnu.org/pipermail/gcc-announce/2021/000165.html
+
+###### Things done
+
+Not tested yet.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119219
+base-commit: 8c3fc3abfbed6f4975f4d5318035f606a153b042
