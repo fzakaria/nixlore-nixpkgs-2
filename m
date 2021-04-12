@@ -1,32 +1,80 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "Matt Huszagh" <huszaghmatt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lady-heather: init at 5.0
-Date: Mon, 12 Apr 2021 01:21:53 +0000
-Message-ID: <119199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lady-heather: init at 5.0
+Date: Mon, 12 Apr 2021 01:21:54 +0000
+Message-ID: <119199.patch.8ebc0a9f396e@nixpkgs.nixlore.dev>
+In-Reply-To: <119199@nixpkgs.nixlore.dev>
+References: <119199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119199/commits/8ebc0a9f396e5a06dd59af3672f5bd4a6b9232c5
 X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds [lady heather](http://www.ke5fx.com/heather/readme.htm), which is a program for monitoring GPSDOs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119199
-base-commit: 1bbb088829fec088720df3152b36d89bddc5249c
+ .../electronics/lady-heather/default.nix      | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/applications/science/electronics/lady-heather/default.nix
+
+diff --git a/pkgs/applications/science/electronics/lady-heather/default.nix b/pkgs/applications/science/electronics/lady-heather/default.nix
+new file mode 100644
+index 000000000000..751bb6563848
+--- /dev/null
++++ b/pkgs/applications/science/electronics/lady-heather/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, fetchurl
++, stdenv
++, unzip
++, xorg
++}:
++
++stdenv.mkDerivation rec {
++  pname = "lady-heather";
++  version = "5.0";
++
++  src = fetchurl {
++    url = "http://www.ke5fx.com/heather/heatherx11.zip";
++    sha256 = "1qx2gdh87nqn49xlhz4dbyq5anmgzqwp0w47pfics60v9bp8sr57";
++  };
++
++  nativeBuildInputs = [
++    unzip
++  ];
++
++  buildInputs = [
++    xorg.libX11
++  ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp heather $out/bin
++    cp heather.xpm $out/bin
++    cp heather.xbm $out/bin
++    cp *.wav $out/bin
++    cp heather.cal $out/bin
++  '';
++
++  meta = with lib; {
++    description = "This program monitors and controls the operation of various GPS-disciplined frequency standards.";
++    homepage = "http://www.ke5fx.com/heather/readme.htm";
++    license = licenses.mit;
++    maintainers = with maintainers; [ matthuszagh ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9d7d9774f0a1..5d7880b88a56 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2673,6 +2673,8 @@ in
+ 
+   languagetool = callPackage ../tools/text/languagetool {  };
+ 
++  lady-heather = callPackage ../applications/science/electronics/lady-heather { };
++
+   lepton = callPackage ../tools/graphics/lepton { };
+ 
+   lexicon = callPackage ../tools/admin/lexicon { };
