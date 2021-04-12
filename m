@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "reedrw" <reedrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kooha: init at 1.1.1
-Date: Mon, 12 Apr 2021 00:23:57 +0000
-Message-ID: <119102.merged.1618187037@nixpkgs.nixlore.dev>
-In-Reply-To: <119102@nixpkgs.nixlore.dev>
-References: <119102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r2mod_cli: 1.0.6 -> 1.0.7
+Date: Mon, 12 Apr 2021 00:24:21 +0000
+Message-ID: <119145.closed.1618187061@nixpkgs.nixlore.dev>
+In-Reply-To: <119145@nixpkgs.nixlore.dev>
+References: <119145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119102
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119145
+X-GitHub-Login: reedrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 567960e5e89bb84651e11b69ba90320c9bbc3f5a.
+Closed without merging.
