@@ -1,33 +1,48 @@
-From: "jshholland" <jshholland@users.noreply.github.com>
+From: "Josh Holland" <josh@inv.alid.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.stgit: 0.23 -> 1.0
-Date: Mon, 12 Apr 2021 07:22:44 +0000
-Message-ID: <119212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.stgit: 0.23 -> 1.0
+Date: Mon, 12 Apr 2021 07:22:45 +0000
+Message-ID: <119212.patch.248a6da7f6f5@nixpkgs.nixlore.dev>
+In-Reply-To: <119212@nixpkgs.nixlore.dev>
+References: <119212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119212/commits/248a6da7f6f50c10ab5ee8822d7cfbfad3d19f15
 X-GitHub-Login: jshholland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New package release version, including a new homepage URL and move of the upstream git repo to a new owner. Superseding #112533.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119212
-base-commit: 8fd3894d852b8cf2c65d1d2245fcf677b3483e28
+ .../version-management/git-and-tools/stgit/default.nix    | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/stgit/default.nix b/pkgs/applications/version-management/git-and-tools/stgit/default.nix
+index 4ee92c1d5e6a..b8584f5a5339 100644
+--- a/pkgs/applications/version-management/git-and-tools/stgit/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/stgit/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "stgit";
+-  version = "0.23";
++  version = "1.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "ctmarinas";
++    owner = "stacked-git";
+     repo = "stgit";
+     rev = "v${version}";
+-    sha256 = "1r9y8qnl6kdvq61788pnfhhgyv2xrnyrizbhy4qz4l1bpqkwfr2r";
++    sha256 = "16q8994widg040n1ag4m82kbn3r02n39ah7dvwa7aixhw5y35vlm";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles ];
+@@ -23,7 +23,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   meta = with lib; {
+     description = "A patch manager implemented on top of Git";
+-    homepage = "http://procode.org/stgit/";
++    homepage = "https://stacked-git.github.io/";
+     license = licenses.gpl2;
+     platforms = platforms.unix;
+   };
