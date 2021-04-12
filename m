@@ -1,28 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Buck versions don't match
-Date: Mon, 12 Apr 2021 18:17:31 +0000
-Message-ID: <119224.c818024204@nixpkgs.nixlore.dev>
-In-Reply-To: <119224@nixpkgs.nixlore.dev>
-References: <119224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams: 1.4.00.4855 -> 1.4.00.7556
+Date: Mon, 12 Apr 2021 18:19:46 +0000
+Message-ID: <119249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119224#issuecomment-818024204
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119249
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-buck now generates a hash for build outputs
-```
-$ tree -L 2 ./buck-out/gen/
-./buck-out/gen/
-└── ce9b6f2e
-    ├── assets
-    ├── config
-    ├── programs
-    ├── py
-    ├── python-dsl
-    ├── src
-    ├── src-gen
-    └── third-party
-    ```
+###### Motivation for this change
+
+A new release appeared at teams.microsoft.com/downloads/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119249
+base-commit: d947ab11c84ead28ca5a3a3b725707525644f3cf
