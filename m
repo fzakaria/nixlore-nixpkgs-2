@@ -1,48 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.poetry: 1.1.14 -> 1.1.15, fix build
-Date: Mon, 12 Apr 2021 18:28:33 +0000
-Message-ID: <119253.patch.5869be510301@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python3Packages.pytest: fix tests
+Date: Mon, 12 Apr 2021 18:28:34 +0000
+Message-ID: <119253.patch.43769c051c90@nixpkgs.nixlore.dev>
 In-Reply-To: <119253@nixpkgs.nixlore.dev>
 References: <119253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/5869be510301d2ffef7621c03e27897a026bee56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/43769c051c90cffb1eb7a3f7d4c7da52df332fc9
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/poetry/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pytest/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/poetry/default.nix b/pkgs/development/python-modules/poetry/default.nix
-index 1519187d174b..29c9698ec288 100644
---- a/pkgs/development/python-modules/poetry/default.nix
-+++ b/pkgs/development/python-modules/poetry/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage rec {
-   pname = "poetry";
--  version = "1.1.4";
-+  version = "1.1.5";
-   format = "pyproject";
-   disabled = isPy27;
- 
-@@ -32,13 +32,14 @@ buildPythonPackage rec {
-     owner = "python-poetry";
-     repo = pname;
-     rev = version;
--    sha256 = "0lx3qpz5dad0is7ki5a4vxphvc8cm8fnv4bmrx226a6nvvaj6ahs";
-+    sha256 = "sha256-DgIDtwL7R/oipcU7BMt31+ImgiQ9/9noNVNdpm+OZi8=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-      --replace 'importlib-metadata = {version = "^1.6.0", python = "<3.8"}' \
--       'importlib-metadata = {version = ">=1.6,<2", python = "<3.8"}'
-+       'importlib-metadata = {version = ">=1.6,<2", python = "<3.8"}' \
-+     --replace 'version = "^21.2.0"' 'version = ">=21.2"'
+diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+index 579cfe1271f3..4c6d76833ed3 100644
+--- a/pkgs/development/python-modules/pytest/default.nix
++++ b/pkgs/development/python-modules/pytest/default.nix
+@@ -56,9 +56,12 @@ buildPythonPackage rec {
    '';
  
-   nativeBuildInputs = [ intreehooks ];
+   # Ignored file https://github.com/pytest-dev/pytest/pull/5605#issuecomment-522243929
++  # test_missing_required_plugins will emit deprecation warning which is treated as error
+   checkPhase = ''
+     runHook preCheck
+-    $out/bin/py.test -x testing/ -k "not test_collect_pyargs_with_testpaths" --ignore=testing/test_junitxml.py
++    $out/bin/py.test -x testing/ \
++      --ignore=testing/test_junitxml.py \
++      -k "not test_collect_pyargs_with_testpaths and not test_missing_required_plugins"
+ 
+     # tests leave behind unreproducible pytest binaries in the output directory, remove:
+     find $out/lib -name "*-pytest-${version}.pyc" -delete
