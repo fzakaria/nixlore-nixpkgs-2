@@ -1,22 +1,15 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/fprintd: add TOD support
-Date: Mon, 12 Apr 2021 14:09:20 +0000
-Message-ID: <117928.rc611662845@nixpkgs.nixlore.dev>
-In-Reply-To: <117928.rc611182192@nixpkgs.nixlore.dev>
-References: <117928@nixpkgs.nixlore.dev> <117928.rc611182192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matomo: 3.14.1 -> 4.2.1
+Date: Mon, 12 Apr 2021 14:19:01 +0000
+Message-ID: <117869.c817852821@nixpkgs.nixlore.dev>
+In-Reply-To: <117869@nixpkgs.nixlore.dev>
+References: <117869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117928#discussion_r611662845
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117869#issuecomment-817852821
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libfprint-2-tod1-goodix/default.nix b/pkgs/development/libraries/libfprint-2-tod1-goodix/default.nix
-> @@ -25,6 +25,8 @@ stdenv.mkDerivation {
->      cp lib/udev/rules.d/60-libfprint-2-tod1-goodix.rules "$out/usr/lib/udev/rules.d/"
->    '';
->  
-> +  passthru.driverPath = "/usr/lib/libfprint-2/tod-1";
-
-Pushed this as a separate commit. Thanks for review!
+@ofborg eval
