@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yq-go: add simple test
-Date: Fri, 09 Apr 2021 16:01:50 +0000
-Message-ID: <117005.merged.1617984110@nixpkgs.nixlore.dev>
-In-Reply-To: <117005@nixpkgs.nixlore.dev>
-References: <117005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gwenhywfar: 5.4.1 -> 5.6.0, aqbanking: 6.2.5 -> 6.2.10
+Date: Mon, 12 Apr 2021 14:04:58 +0000
+Message-ID: <117041.c817840453@nixpkgs.nixlore.dev>
+In-Reply-To: <117041@nixpkgs.nixlore.dev>
+References: <117041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117005
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117041#issuecomment-817840453
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b938eae3b486a5fe12cce8210db60f694098afc.
+@ofborg eval
