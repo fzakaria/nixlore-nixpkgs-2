@@ -1,40 +1,39 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python3Packages.monty: 3.0.2 -> 2021.3.3
-Date: Mon, 12 Apr 2021 18:27:45 +0000
-Message-ID: <119253.patch.70c8de496b04@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python3Packages.optuna: 0.19.0 -> 2.6.0
+Date: Mon, 12 Apr 2021 18:27:46 +0000
+Message-ID: <119253.patch.a95ee664a0c2@nixpkgs.nixlore.dev>
 In-Reply-To: <119253@nixpkgs.nixlore.dev>
 References: <119253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/70c8de496b0469fbd58d66430be1b93e63fa00a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119253/commits/a95ee664a0c2ab807c4c7e516011fd54e37faae2
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/monty/default.nix | 4 ++--
+ pkgs/development/python-modules/optuna/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/monty/default.nix b/pkgs/development/python-modules/monty/default.nix
-index 77448d0e15fe..a2398ce750dd 100644
---- a/pkgs/development/python-modules/monty/default.nix
-+++ b/pkgs/development/python-modules/monty/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/optuna/default.nix b/pkgs/development/python-modules/optuna/default.nix
+index aa61b18291d6..78694618f73e 100644
+--- a/pkgs/development/python-modules/optuna/default.nix
++++ b/pkgs/development/python-modules/optuna/default.nix
+@@ -30,14 +30,14 @@
  
  buildPythonPackage rec {
-   pname = "monty";
--  version = "3.0.2";
-+  version = "2021.3.3";
-   disabled = isPy27; # uses type annotations
+   pname = "optuna";
+-  version = "0.19.0";
++  version = "2.6.0";
+   disabled = isPy27;
  
-   # No tests in Pypi
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "materialsvirtuallab";
+   src = fetchFromGitHub {
+     owner = "optuna";
      repo = pname;
      rev = "v${version}";
--    sha256 = "1wxqxp0j7i6czdpr2r1imgmy3qbgn2l7d4za2h1lg3hllvx6jra1";
-+    sha256 = "1nbv0ys0fv70rgzskkk8gsfr9dsmm7ykim5wv36li840zsj83b1l";
+-    sha256 = "179x2lsckpmkrkkdnvvbzky86g1ba882z677qwbayhsc835wbp0y";
++    sha256 = "11mskhb7i55i04cy0vkxi7kpaifbz8zc2m8x9s5y6yyyjinvly36";
    };
  
-   checkInputs = [ lsof nose numpy msgpack coverage coveralls pymongo];
+   checkInputs = [
