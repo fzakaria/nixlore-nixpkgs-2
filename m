@@ -1,17 +1,32 @@
-From: "vanzef" <vanzef@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sqlalchemy: 1.3.23 -> 1.4.7
-Date: Mon, 12 Apr 2021 18:23:06 +0000
-Message-ID: <119232.c818028115@nixpkgs.nixlore.dev>
-In-Reply-To: <119232@nixpkgs.nixlore.dev>
-References: <119232@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_oh-my-zsh:_2021-04-07_=E2=86=92_2021-04-11?=
+Date: Mon, 12 Apr 2021 18:23:53 +0000
+Message-ID: <119250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119232#issuecomment-818028115
-X-GitHub-Login: vanzef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119250
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann I did as you suggested, but didn't get any conflicts and it seems that everything is back to mess.
+###### Motivation for this change
+Update
 
-P.S. Is there a way to fix all this without pinging everyone each time?
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119250
+base-commit: 311ceed827f531f88f46222920cd1ebb2c101f73
