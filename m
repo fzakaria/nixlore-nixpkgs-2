@@ -1,17 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.aiodiscover: 1.3.3 -> 1.3.4
-Date: Tue, 13 Apr 2021 20:24:28 +0000
-Message-ID: <119294.c819028854@nixpkgs.nixlore.dev>
-In-Reply-To: <119294@nixpkgs.nixlore.dev>
-References: <119294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Revert "nixos/home-assistant: use override before overridePythonAttrs"
+Date: Tue, 13 Apr 2021 20:33:36 +0000
+Message-ID: <119191.c819034426@nixpkgs.nixlore.dev>
+In-Reply-To: <119191@nixpkgs.nixlore.dev>
+References: <119191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119294#issuecomment-819028854
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119191#issuecomment-819034426
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we get an imports check on aiodiscover?
+> Apparently this also disabled checkPhase on the nixos test.
 
-I guess that we could run some of the tests (those which do not require access to `/etc/resolv.conf`) and use `pythonImportsCheck`.
+I don't think that's a problem, but we can override the package we use for the test.
