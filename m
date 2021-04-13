@@ -1,76 +1,96 @@
-From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] texlive.combine: use separate derivation for info and man pages
-Date: Tue, 13 Apr 2021 19:52:21 +0000
-Message-ID: <119362.patch.40a8b1a8053e@nixpkgs.nixlore.dev>
-In-Reply-To: <119362@nixpkgs.nixlore.dev>
-References: <119362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle: 7-rc-2 -> 7, bumping latest 6.8.3 -> 7
+Date: Tue, 13 Apr 2021 19:55:41 +0000
+Message-ID: <119352.c819012585@nixpkgs.nixlore.dev>
+In-Reply-To: <119352@nixpkgs.nixlore.dev>
+References: <119352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119362/commits/40a8b1a8053e049ff224c701ad5d763135d7b965
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119352#issuecomment-819012585
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/typesetting/tex/texlive/combine.nix | 27 ++++++++++++-------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+Result of `nixpkgs-review pr 119352` at da62033a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-index 2f18214134b3..03b256dc1836 100644
---- a/pkgs/tools/typesetting/tex/texlive/combine.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
-@@ -44,28 +44,35 @@ let
-     name = "${name}-texmf";
- 
-     paths = pkgList.nonbin;
--    extraPrefix = "/share/texmf";
- 
-     nativeBuildInputs = [ perl bin.core.out ];
- 
--    postBuild =
-+    postBuild = # generate ls-R database
-     ''
--      # generate ls-R database
-       perl -I "${bin.core.out}/share/texmf-dist/scripts/texlive" \
--        -- "$out/share/texmf/scripts/texlive/mktexlsr.pl" --sort "$out/share/texmf"
--      # link info and man pages
--      for d in {info,man}; do
--        [[ -e "$out/share/texmf/doc/$d" ]] && ln -s "texmf/doc/$d" "$out/share/$d"
--      done
-+        -- "$out/scripts/texlive/mktexlsr.pl" --sort "$out"
-     '';
-   }).overrideAttrs (_: { allowSubstitutes = true; });
- 
-+  # expose info and man pages in usual /share/{info,man} location
-+  doc = buildEnv {
-+    name = "${name}-doc";
-+
-+    paths = [ (texmf.outPath + "/doc") ];
-+    extraPrefix = "/share";
-+
-+    pathsToLink = [
-+      "/info"
-+      "/man"
-+    ];
-+  };
-+
- in (buildEnv {
- 
-   inherit name;
- 
-   ignoreCollisions = false;
--  paths = pkgList.bin ++ [ texmf ];
-+  paths = pkgList.bin ++ [ doc ];
-   pathsToLink = [
-     "/"
-     "/bin" # ensure these are writeable directories
-@@ -78,7 +85,7 @@ in (buildEnv {
-   passthru.packages = pkgList.all;
- 
-   postBuild = ''
--    TEXMFDIST="${texmf}/share/texmf"
-+    TEXMFDIST="${texmf}"
-     export PATH="$out/bin:$PATH"
-     export PERL5LIB="$TEXMFDIST/scripts/texlive:${bin.core.out}/share/texmf-dist/scripts/texlive"
-     TEXMFSYSCONFIG="$out/share/texmf-config"
+  1 package marked as broken and skipped:
+
+- impressive
+
+  5 packages failed to build:
+
+- frostwire <https://gist.github.com/0e231fc086592d388f20eef5dbc53933>
+- ma1sd <https://gist.github.com/9e41f5d4a5ef65131f2d5da94b591e8c>
+- mxisd <https://gist.github.com/a817368fa448eb4ff3d4513f0d953c97>
+- scenebuilder <https://gist.github.com/e5090b647c72fa9cca2b8963a1671fd4>
+- shattered-pixel-dungeon <https://gist.github.com/d6ef3d98e42199c3726596a00466e243>
+
+  5 packages built successfully:
+
+- gradle (gradle_7)
+- gscan2pdf
+- jadx
+- pdftk
+- scenic-view
+
+  3 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/tools/build-managers/gradle/default.nix:48:5:
+```
+   |
+48 |     meta = {
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/build-managers/gradle/default.nix:18:5:
+```
+   |
+18 |     installPhase = ''
+   |     ^
+```
+- warning: fixup-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/fixup-phase.md>
+
+`fixupPhase` should not be overridden, use `postFixup` instead.
+
+Near pkgs/development/tools/build-managers/gradle/default.nix:29:5:
+```
+   |
+29 |     fixupPhase = if (!stdenv.isLinux) then ":" else
+   |     ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 119352` at da62033a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- impressive
+
+  4 packages failed to build:
+
+- ma1sd <https://gist.github.com/a5f66fe38e4eff0b63f72e7c9734e335>
+- mxisd <https://gist.github.com/aec934657b81d91b28c6758e7e4c111f>
+- scenebuilder <https://gist.github.com/be80b89e54f710a4a998c3e7332bf30a>
+- shattered-pixel-dungeon <https://gist.github.com/f90408c09c6c4d4e5ccb7e07397828b9>
+
+  5 packages built successfully:
+
+- gradle (gradle_7)
+- gscan2pdf
+- jadx
+- pdftk
+- scenic-view
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
