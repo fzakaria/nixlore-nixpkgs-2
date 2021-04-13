@@ -1,23 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hostapd: nitpick, stabilize gh patch format using fetchpatch
-Date: Tue, 13 Apr 2021 18:48:19 +0000
-Message-ID: <119354.rc612695730@nixpkgs.nixlore.dev>
-In-Reply-To: <119354.patch.16fbadbb3838@nixpkgs.nixlore.dev>
-References: <119354@nixpkgs.nixlore.dev> <119354.patch.16fbadbb3838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] hostapd, wpa_supplicant: add patch for CVE-2021-30004
+Date: Tue, 13 Apr 2021 18:54:49 +0000
+Message-ID: <119358.merged.1618340089@nixpkgs.nixlore.dev>
+In-Reply-To: <119358@nixpkgs.nixlore.dev>
+References: <119358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119354#discussion_r612695730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119358
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/hostapd/default.nix b/pkgs/os-specific/linux/hostapd/default.nix
-> @@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
->    buildInputs = [ libnl openssl sqlite ];
->  
->    patches = [
-> -    (fetchurl {
-> +    (fetchpatch {
-
-switching that forces a hash change most likely.
+Merged into release-20.09 as 546fba159525aef2f3931fcf45ae1030c92e0f4c.
