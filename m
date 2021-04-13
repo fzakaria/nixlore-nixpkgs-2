@@ -1,17 +1,33 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kime: init at 2.5.2
-Date: Tue, 13 Apr 2021 00:54:43 +0000
-Message-ID: <119058.r634079514@nixpkgs.nixlore.dev>
-In-Reply-To: <119058@nixpkgs.nixlore.dev>
-References: <119058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins: init vim-haskell-module-name, lush-nvim, telescope-z-nvim, telescope-symbols-nvim
+Date: Tue, 13 Apr 2021 01:01:22 +0000
+Message-ID: <119273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119058#pullrequestreview-634079514
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119273
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overall looks good. A minor wording suggestion on one of the `description`s.
+###### Motivation for this change
 
-Did you build/validate the manual to make sure there are no errors?
+Just adding some Vim plugins I use that aren't currently in `nixpkgs`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119273
+base-commit: 7289645071256c0026644dcdf0df759340b0bd77
