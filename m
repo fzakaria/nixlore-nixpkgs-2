@@ -1,17 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update kbd, add tests
-Date: Tue, 13 Apr 2021 16:58:01 +0000
-Message-ID: <119096.c818892961@nixpkgs.nixlore.dev>
-In-Reply-To: <119096@nixpkgs.nixlore.dev>
-References: <119096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buck: 2019.10.17.01 -> 2021.01.12.01
+Date: Tue, 13 Apr 2021 16:58:30 +0000
+Message-ID: <119247.c818893306@nixpkgs.nixlore.dev>
+In-Reply-To: <119247@nixpkgs.nixlore.dev>
+References: <119247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119096#issuecomment-818892961
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119247#issuecomment-818893306
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to rebuild my system with this, but it takes too much space. I think i freed about 100 GB... So i would like to merge this soon, so we can test on unstable if anything brakes. I think the chance is quiet good that nothing brakes.
-
-So, can you please add a review again?
+cc @HolgerPeters
