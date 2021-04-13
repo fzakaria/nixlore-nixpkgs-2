@@ -1,19 +1,33 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixStatic: set derivation name to "nix-static-${version}"
-Date: Tue, 13 Apr 2021 09:57:33 +0000
-Message-ID: <119310.c818611434@nixpkgs.nixlore.dev>
-In-Reply-To: <119310@nixpkgs.nixlore.dev>
-References: <119310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tektoncd-cli: 0.17.1 -> 0.17.2
+Date: Tue, 13 Apr 2021 09:58:23 +0000
+Message-ID: <119311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119310#issuecomment-818611434
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119311
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since `overrideDerivation` is evil, maybe this could be fixed at the source, namely in the `nix` derivation? I.e. do
-```
-name = "nix" + (if enableStatic then "-static" else "");
-```
-and somehow prevent the `x86_64-unknown-linux-musl` part from being appended (which is probably a bug in itself, since that stuff shouldn't be in the version attribute).
+###### Motivation for this change
+
+Bump tektoncd-cli to `0.17.2`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119311
+base-commit: 14773ce5e7dfc931663578f8097432ab1d12e4b3
