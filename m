@@ -1,20 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyupgrade: 2.10.0 -> 2.12.0
-Date: Tue, 13 Apr 2021 07:24:16 +0000
-Message-ID: <119295.c818507410@nixpkgs.nixlore.dev>
-In-Reply-To: <119295@nixpkgs.nixlore.dev>
-References: <119295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] probe-run: init at 0.2.1
+Date: Tue, 13 Apr 2021 07:24:55 +0000
+Message-ID: <119287.r634252715@nixpkgs.nixlore.dev>
+In-Reply-To: <119287@nixpkgs.nixlore.dev>
+References: <119287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119295#issuecomment-818507410
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119287#pullrequestreview-634252715
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119295` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Diff LGTM, thanks.
 
-- pyupgrade (python38Packages.pyupgrade)
-- python39Packages.pyupgrade
+I'll assume you've tested it, cuz I don't have any way to (easily) test it, aside from `probe-run --help` ;)
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
