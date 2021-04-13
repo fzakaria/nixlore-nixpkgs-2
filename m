@@ -1,38 +1,177 @@
 From: "Anton Arapov" <anton@deadbeef.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/27] maintainers: add aarapov
-Date: Tue, 13 Apr 2021 21:46:36 +0000
-Message-ID: <119371.patch.8273466d44fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/27] uboot: init (firmwareOdroidC2/C4) hardkernel's Odroid C2/C4 fw blobs
+Date: Tue, 13 Apr 2021 21:46:37 +0000
+Message-ID: <119371.patch.7d9e330de9d7@nixpkgs.nixlore.dev>
 In-Reply-To: <119371@nixpkgs.nixlore.dev>
 References: <119371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119371/commits/8273466d44fb2b05ffa36f3eacd3b5e3fbc3f315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119371/commits/7d9e330de9d7b2f4a65670c0b0fedc6616fa35c1
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ssia
+This patch brings Hardkernel Odroid C2 and Odroid C4 firmware.
+- https://wiki.odroid.com/odroid-c2/software/building_u-boot
+- https://wiki.odroid.com/odroid-c4/software/building_u-boot
 
 Signed-off-by: Anton Arapov <anton@deadbeef.mx>
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/misc/uboot/hardkernel-firmware.nix | 129 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |   6 ++
+ 2 files changed, 135 insertions(+)
+ create mode 100644 pkgs/misc/uboot/hardkernel-firmware.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9b311f81be4f..3a1df13e3985 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -106,6 +106,12 @@
-     githubId = 7755101;
-     name = "Aaron Andersen";
-   };
-+  aarapov = {
-+    email = "anton@deadbeef.mx";
-+    github = "arapov";
-+    githubId = 1823164;
-+    name = "Anton Arapov";
+diff --git a/pkgs/misc/uboot/hardkernel-firmware.nix b/pkgs/misc/uboot/hardkernel-firmware.nix
+new file mode 100644
+index 000000000000..8841677c5409
+--- /dev/null
++++ b/pkgs/misc/uboot/hardkernel-firmware.nix
+@@ -0,0 +1,129 @@
++{ stdenv
++, lib
++, fetchgit
++, buildPackages
++, pkgsCross
++}:
++
++let
++  buildHardkernelFirmware = {
++    version ? null
++    , src ? null
++    , name ? ""
++    , filesToInstall
++    , installDir ? "$out"
++    , defconfig
++    , extraMeta ? {}
++    , ... } @ args: stdenv.mkDerivation ({
++      pname = "uboot-hardkernel-firmware-${name}";
++
++      nativeBuildInputs = [
++        buildPackages.git
++        buildPackages.hostname
++        pkgsCross.arm-embedded.stdenv.cc
++      ];
++
++      depsBuildBuild = [
++        buildPackages.gcc49
++      ] ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) buildPackages.stdenv.cc
++        ++ lib.optional (!stdenv.isAarch64) pkgsCross.aarch64-multiplatform.buildPackages.gcc49;
++
++      postPatch = ''
++        substituteInPlace Makefile --replace "/bin/pwd" "pwd"
++      '';
++
++      makeFlags = [
++        "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
++        "CROSS_COMPILE_32=${pkgsCross.arm-embedded.stdenv.cc.targetPrefix}"
++        "${defconfig}" "bl301.bin"
++      ]
++      ++ lib.optional (!stdenv.isAarch64) "CROSS_COMPILE=${pkgsCross.aarch64-multiplatform.stdenv.cc.targetPrefix}";
++
++      installPhase = ''
++        mkdir -p ${installDir}
++        cp ${lib.concatStringsSep " " filesToInstall} ${installDir}
++      '';
++
++      meta = with lib; {
++        homepage = "https://www.hardkernel.com/";
++        description = "Das U-Boot from Hardkernel with Odroid embedded devices firmware and support";
++        license = licenses.unfreeRedistributableFirmware;
++        maintainers = with maintainers; [ aarapov ];
++      } // extraMeta;
++    } // removeAttrs args [ "extraMeta" ]);
++in {
++  inherit buildHardkernelFirmware;
++
++  # https://wiki.odroid.com/odroid-c2/software/building_u-boot
++  firmwareOdroidC2 = let
++    name = "odroidc2";
++    odroidc2-bl301 = fetchgit {
++      url = "https://github.com/hardkernel/u-boot_firmware.git";
++      rev = "b7b90c1099b057d35ebae886b7846b5d9bfb4143"; # "odroidc2-bl301"
++      sha256 = "0kdb1mg5zd7qyabfpbh98cs07icfzpkywvva13ybf4mf5g50g0n3";
++      deepClone = true;
++    };
++  in buildHardkernelFirmware {
++    defconfig = "odroidc2_config";
++    name = "firmware-odroid-c2";
++    version = "2015.01";
++    src = fetchgit {
++      url = "https://github.com/hardkernel/u-boot.git";
++      rev = "fac4d2da0a1b61dfdeaca0034a45151ff5983fb8"; # "odroidc2-v2015.01"
++      sha256 = "0jrpd7vww659nazyrv5af6n165akhz0h9hnxajq7gz906igc5raz";
++      leaveDotGit = true;
++    };
++
++    prePatch = ''
++      git remote add u-boot_firmware ${odroidc2-bl301}/
++      git fetch u-boot_firmware
++      git cherry-pick --no-commit \
++        5ce504067bb83de03d17173d5585e849df5d5a33^..${odroidc2-bl301.rev}
++
++      substituteInPlace ./arch/arm/cpu/armv8/gxb/firmware/scp_task/Makefile \
++        --replace "CROSS_COMPILE" "CROSS_COMPILE_32"
++    '';
++
++    filesToInstall = [
++      "build/scp_task/bl301.bin" "fip/gxb/bl30.bin" "fip/gxb/bl2.package"
++      "sd_fuse/sd_fusing.sh" "sd_fuse/bl1.bin.hardkernel"
++    ];
++
++    extraMeta.platforms = [ "aarch64-linux" ];
 +  };
-   aaronjanse = {
-     email = "aaron@ajanse.me";
-     github = "aaronjanse";
++
++  # https://wiki.odroid.com/odroid-c4/software/building_u-boot
++  firmwareOdroidC4 = buildHardkernelFirmware {
++    name = "firmware-odroid-c4";
++    defconfig = "odroidc4_defconfig";
++    version = "2015.01";
++    src = fetchgit {
++      url = "https://github.com/hardkernel/u-boot.git";
++      rev = "90ebb7015c1bfbbf120b2b94273977f558a5da46"; # "odroidg12-v2015.01"
++      sha256 = "1v8z5m0k6a9iw0qbkn6qcwh02rsdsfax29l2ilshr39a3nj40i96";
++      leaveDotGit = true;
++    };
++
++    prePatch = ''
++      substituteInPlace ./arch/arm/cpu/armv8/g12a/firmware/scp_task/Makefile \
++        --replace "CROSS_COMPILE" "CROSS_COMPILE_32"
++    '';
++
++    filesToInstall = [
++      "build/board/hardkernel/odroidc4/firmware/acs.bin" "build/scp_task/bl301.bin"
++      "fip/g12a/bl2.bin" "fip/g12a/bl30.bin" "fip/g12a/bl31.img"
++      "fip/g12a/ddr3_1d.fw" "fip/g12a/ddr4_1d.fw" "fip/g12a/ddr4_2d.fw"
++      "fip/g12a/lpddr3_1d.fw" "fip/g12a/lpddr4_1d.fw" "fip/g12a/lpddr4_2d.fw"
++      "fip/g12a/diag_lpddr4.fw" "fip/g12a/piei.fw" "fip/g12a/aml_ddr.fw"
++      "fip/g12a/aml_encrypt_g12a" "sd_fuse/sd_fusing.sh"
++    ];
++
++    # Even though Odroid C4 firmware blobs are buildable on aarch64, we can not
++    # use it to produce U-Boot loader binary on aarch64 machines. This is
++    # because we do not have "aml_encrypt_g12a" binary compiled for aarch64.
++    # So that "x86_64-linux" makes more sense here, though we have to keep
++    # "aarch64-linux" in order to make this derivative consumable by ubootOdroidC4
++    # derivative.
++    extraMeta.platforms = [ "aarch64-linux" "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5b99669220f6..d4eeeb05c78b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20741,6 +20741,12 @@ in
+     ubootWandboard
+     ;
+ 
++  # Hardkernel Odroid devices firmware:
++  inherit (callPackage ../misc/uboot/hardkernel-firmware.nix {})
++    firmwareOdroidC2
++    firmwareOdroidC4
++  ;
++
+   # Upstream Barebox:
+   inherit (callPackage ../misc/barebox {})
+     buildBarebox
