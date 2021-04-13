@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] julia: cleanup/reorganisation
-Date: Tue, 13 Apr 2021 16:03:22 +0000
-Message-ID: <117881.rc612582636@nixpkgs.nixlore.dev>
-In-Reply-To: <117881@nixpkgs.nixlore.dev>
-References: <117881@nixpkgs.nixlore.dev>
+Date: Tue, 13 Apr 2021 21:25:30 +0000
+Message-ID: <117881.rc612787057@nixpkgs.nixlore.dev>
+In-Reply-To: <117881.rc612582636@nixpkgs.nixlore.dev>
+References: <117881@nixpkgs.nixlore.dev> <117881.rc612582636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117881#discussion_r612582636
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117881#discussion_r612787057
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +-        n = min(Sys.CPU_THREADS, length(tests))
 > ++    if net_on || haskey(ENV, "NIX_BUILD_CORES")
 
-Is this a “sane” way to detect the Nix build environment? I was not able to come up with something more clever.
+Wait, is the plan to officially accomodate upstream the special case relevant to Nix building? If the patch is Nixpkgs-only we could assume we are talking about a Nix build anyway…
+
+Why parallel running of tests is off if net is not enabled but there are multiple local cores? Maybe there could be a generic override for the Nix expression to trigger?
+
+Should single-core Nox build still use parallelism?
