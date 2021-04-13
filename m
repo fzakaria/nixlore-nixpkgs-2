@@ -1,13 +1,13 @@
-From: "Riey" <Riey@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kime: init at 2.5.2
-Date: Tue, 13 Apr 2021 01:11:14 +0000
-Message-ID: <119058.rc612057496@nixpkgs.nixlore.dev>
+Date: Tue, 13 Apr 2021 01:14:00 +0000
+Message-ID: <119058.rc612059121@nixpkgs.nixlore.dev>
 In-Reply-To: <119058.rc612049622@nixpkgs.nixlore.dev>
 References: <119058@nixpkgs.nixlore.dev> <119058.rc612049622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119058#discussion_r612057496
-X-GitHub-Login: Riey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119058#discussion_r612059121
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        default = { };
 > +        example = literalExample ''
 
-Yes I works even if there is no/empty config file
+Perfect. Thank you for confirming :+1:
