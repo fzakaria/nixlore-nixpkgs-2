@@ -1,15 +1,15 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "strikerlulu" <strikerlulu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kupfer does not build
-Date: Tue, 13 Apr 2021 06:49:58 +0000
-Message-ID: <100036.closed.1618296598@nixpkgs.nixlore.dev>
-In-Reply-To: <100036@nixpkgs.nixlore.dev>
-References: <100036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode.fhs: add buildFHSUserEnv wrapped version
+Date: Tue, 13 Apr 2021 13:23:43 +0000
+Message-ID: <99968.r632922481@nixpkgs.nixlore.dev>
+In-Reply-To: <99968@nixpkgs.nixlore.dev>
+References: <99968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100036
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99968#pullrequestreview-632922481
+X-GitHub-Login: strikerlulu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Changes requested.
