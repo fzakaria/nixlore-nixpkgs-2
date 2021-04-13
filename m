@@ -1,43 +1,191 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/27] ubootOdroidC4: Change used boot firmware to firmwareAmlogic
-Date: Tue, 13 Apr 2021 21:46:57 +0000
-Message-ID: <119371.patch.6dcba824f34d@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/27] firmwareOdroidC2/C4: Remove
+Date: Tue, 13 Apr 2021 21:46:58 +0000
+Message-ID: <119371.patch.4c71030f9bf2@nixpkgs.nixlore.dev>
 In-Reply-To: <119371@nixpkgs.nixlore.dev>
 References: <119371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119371/commits/6dcba824f34d0fbebd62500f2802b9ecc3b130e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119371/commits/4c71030f9bf2683e45222c24603c413de64a8f4e
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The intent here is to reduce the sprawl of different mismatched sources
-of truth with Amlogic board packaging.
-
-Note that **this produces a different output** compared to before.
-Though I cannot test, the output looks right.
 ---
- pkgs/misc/uboot/amlogic.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/misc/uboot/hardkernel-firmware.nix | 148 ------------------------
+ pkgs/top-level/all-packages.nix         |   6 -
+ 2 files changed, 154 deletions(-)
+ delete mode 100644 pkgs/misc/uboot/hardkernel-firmware.nix
 
-diff --git a/pkgs/misc/uboot/amlogic.nix b/pkgs/misc/uboot/amlogic.nix
-index 1bfa1998ea48..926f1e512788 100644
---- a/pkgs/misc/uboot/amlogic.nix
-+++ b/pkgs/misc/uboot/amlogic.nix
-@@ -2,7 +2,6 @@
- , armTrustedFirmwareS905
- , armTrustedFirmwareTools
- , firmwareAmlogic
--, firmwareOdroidC4
- , libfaketime
- , meson-tools
- , meson64-tools
-@@ -179,6 +178,6 @@ in
-   ubootOdroidC4 = buildUBootMesonG12A {
-     # Amlogic S905X3 / SM1, G12A compatible build
-     defconfig = "odroid-c4_defconfig";
--    FIPDIR = "${firmwareOdroidC4}";
-+    FIPDIR = "${firmwareAmlogic}/odroid-c4";
-   };
- }
+diff --git a/pkgs/misc/uboot/hardkernel-firmware.nix b/pkgs/misc/uboot/hardkernel-firmware.nix
+deleted file mode 100644
+index d007f56d4a62..000000000000
+--- a/pkgs/misc/uboot/hardkernel-firmware.nix
++++ /dev/null
+@@ -1,148 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchpatch
+-, fetchFromGitHub
+-, buildPackages
+-, pkgsCross
+-}:
+-
+-let
+-  buildHardkernelFirmware = {
+-    version ? null
+-    , src ? null
+-    , name ? ""
+-    , filesToInstall
+-    , installDir ? "$out"
+-    , defconfig
+-    , extraMeta ? {}
+-    , ... } @ args: stdenv.mkDerivation ({
+-      pname = "uboot-hardkernel-firmware-${name}";
+-
+-      nativeBuildInputs = [
+-        buildPackages.git
+-        buildPackages.hostname
+-        pkgsCross.arm-embedded.stdenv.cc
+-      ];
+-
+-      depsBuildBuild = [
+-        buildPackages.gcc49
+-      ] ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) buildPackages.stdenv.cc
+-        ++ lib.optional (!stdenv.isAarch64) pkgsCross.aarch64-multiplatform.buildPackages.gcc49;
+-
+-      makeFlags = [
+-        "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
+-        "CROSS_COMPILE_32=${pkgsCross.arm-embedded.stdenv.cc.targetPrefix}"
+-        "${defconfig}" "bl301.bin"
+-      ]
+-      ++ lib.optional (!stdenv.isAarch64) "CROSS_COMPILE=${pkgsCross.aarch64-multiplatform.stdenv.cc.targetPrefix}";
+-
+-      installPhase = ''
+-        mkdir -p ${installDir}
+-        cp ${lib.concatStringsSep " " filesToInstall} ${installDir}
+-      '';
+-
+-      meta = with lib; {
+-        homepage = "https://www.hardkernel.com/";
+-        description = "Das U-Boot from Hardkernel with Odroid embedded devices firmware and support";
+-        license = licenses.unfreeRedistributableFirmware;
+-        maintainers = with maintainers; [ aarapov ];
+-      } // extraMeta;
+-    } // removeAttrs args [ "extraMeta" ]);
+-    preBuild = ''
+-        substituteInPlace Makefile --replace "/bin/pwd" "pwd"
+-      '';
+-in {
+-  inherit buildHardkernelFirmware preBuild;
+-
+-  firmwareOdroidC2 = buildHardkernelFirmware {
+-    defconfig = "odroidc2_config";
+-    name = "firmware-odroid-c2";
+-    version = "2015.01";
+-    src = fetchFromGitHub {
+-      owner = "hardkernel";
+-      repo = "u-boot";
+-      rev = "fac4d2da0a1b61dfdeaca0034a45151ff5983fb8";
+-      sha256 = "09s0y69ilrwnvqi1g11axsnhylq8kfljwqxdfjifa227mi0kzq37";
+-    };
+-
+-    patches = [ # https://wiki.odroid.com/odroid-c2/software/building_u-boot
+-      (fetchpatch {
+-        url = "https://github.com/hardkernel/u-boot_firmware/commit/5ce504067bb83de03d17173d5585e849df5d5a33.patch";
+-        sha256 = "0m9slsv7lwm2cf2akmx1x6mqzmfckrvw1r0nls91w6g40982qwly";
+-      })
+-      (fetchpatch {
+-        url = "https://github.com/hardkernel/u-boot_firmware/commit/0002fa877ca919e808e5fb7675194f17abde5d8d.patch";
+-        sha256 = "0hr6037xl69v9clch8i3vr80vgfn453wcvza630mzifkkn2d1fh8";
+-      })
+-      (fetchpatch {
+-        url = "https://github.com/hardkernel/u-boot_firmware/commit/b129006d2bdd0aee3bc78593f9401b0873e6baf9.patch";
+-        sha256 = "1bj7mb6h8njpvimjbjgv801ay97gwdgg9cd1hlv39fwqvv1nzfir";
+-      })
+-      (fetchpatch {
+-        url = "https://github.com/hardkernel/u-boot_firmware/commit/d3642b8329a605f641046cf25aeba935fa2f06dc.patch";
+-        sha256 = "0iw06zvw8407s3r3n6v89z6jj8r6lwy0qm1izhf815qi3wxh55pq";
+-      })
+-      (fetchpatch {
+-        url = "https://github.com/hardkernel/u-boot_firmware/commit/911ab14f86b7c820aa3fe310b7eb7be0398292b1.patch";
+-        sha256 = "1sq4mynw6iivx2xm0hp55x7r58bvfgav62d169q5mwgi9imbv6kg";
+-      })
+-      (fetchpatch {
+-        url = "https://github.com/hardkernel/u-boot_firmware/commit/b7b90c1099b057d35ebae886b7846b5d9bfb4143.patch";
+-        sha256 = "17x5fc2rphgz6jybya7yk35j4h9iq0b7cnq2qhkq3lpw2060ldlg";
+-      })
+-    ];
+-
+-    preBuild = ''
+-      substituteInPlace ./arch/arm/cpu/armv8/gxb/firmware/scp_task/Makefile \
+-        --replace "CROSS_COMPILE" "CROSS_COMPILE_32"
+-    '' + preBuild;
+-
+-    filesToInstall = [
+-      "build/scp_task/bl301.bin"
+-      "fip/gxb/bl2.package"
+-      "fip/gxb/bl30.bin"
+-      "sd_fuse/bl1.bin.hardkernel"
+-      "sd_fuse/sd_fusing.sh"
+-    ];
+-
+-    extraMeta.platforms = [ "aarch64-linux" ];
+-  };
+-
+-  # https://wiki.odroid.com/odroid-c4/software/building_u-boot
+-  firmwareOdroidC4 = buildHardkernelFirmware {
+-    name = "firmware-odroid-c4";
+-    defconfig = "odroidc4_defconfig";
+-    version = "2015.01";
+-    src = fetchFromGitHub {
+-      owner = "hardkernel";
+-      repo = "u-boot";
+-      rev = "90ebb7015c1bfbbf120b2b94273977f558a5da46";
+-      sha256 = "0kv9hpsgpbikp370wknbyj6r6cyhp7hng3ng6xzzqaw13yy4qiz9";
+-    };
+-
+-    preBuild = ''
+-      substituteInPlace ./arch/arm/cpu/armv8/g12a/firmware/scp_task/Makefile \
+-        --replace "CROSS_COMPILE" "CROSS_COMPILE_32"
+-    '' + preBuild;
+-
+-    filesToInstall = [
+-      "build/board/hardkernel/odroidc4/firmware/acs.bin"
+-      "build/scp_task/bl301.bin"
+-      "fip/g12a/aml_ddr.fw"
+-      "fip/g12a/bl2.bin"
+-      "fip/g12a/bl30.bin"
+-      "fip/g12a/bl31.img"
+-      "fip/g12a/ddr3_1d.fw"
+-      "fip/g12a/ddr4_1d.fw"
+-      "fip/g12a/ddr4_2d.fw"
+-      "fip/g12a/diag_lpddr4.fw"
+-      "fip/g12a/lpddr3_1d.fw"
+-      "fip/g12a/lpddr4_1d.fw"
+-      "fip/g12a/lpddr4_2d.fw"
+-      "fip/g12a/piei.fw"
+-      "sd_fuse/sd_fusing.sh"
+-    ];
+-
+-    extraMeta.platforms = [ "aarch64-linux" ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3fd30beee2b0..177632e66738 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20749,12 +20749,6 @@ in
+     ubootOdroidC4
+   ;
+ 
+-  # Hardkernel Odroid devices firmware:
+-  inherit (callPackage ../misc/uboot/hardkernel-firmware.nix {})
+-    firmwareOdroidC2
+-    firmwareOdroidC4
+-  ;
+-
+   firmwareAmlogic = callPackage ../misc/uboot/amlogic-firmware.nix {};
+ 
+   # Upstream Barebox:
