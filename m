@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scream: 3.4 -> 3.6
-Date: Mon, 12 Apr 2021 23:56:30 +0000
-Message-ID: <99414.rc612026785@nixpkgs.nixlore.dev>
+Date: Tue, 13 Apr 2021 00:06:11 +0000
+Message-ID: <99414.rc612030072@nixpkgs.nixlore.dev>
 In-Reply-To: <99414.rc611259217@nixpkgs.nixlore.dev>
 References: <99414@nixpkgs.nixlore.dev> <99414.rc611259217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99414#discussion_r612026785
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99414#discussion_r612030072
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = lib.optional pulseSupport libpulseaudio
 > +    ++ lib.optional alsaSupport alsaLib;
 
-optional accepts any datatype. optionals only accepts lists and is supposed to be used in conjunction with lists.
+*points to docs and "flashplayer" example: [lib.lists.optional](https://nixos.org/manual/nixpkgs/stable/#function-library-lib.lists.optional)*
+
+`optional a b` is like a singleton version of optionals, it's equivalent to `optionals a (singleton b)` or more simply `optionals a [ b ]`. This is what it's for afaik, when there's only a single item to be added to the list.
