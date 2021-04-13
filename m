@@ -1,33 +1,63 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Claudio Bley" <cbley@exa-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kupfer: 319 -> 321
-Date: Tue, 13 Apr 2021 08:07:15 +0000
-Message-ID: <119303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kupfer: 319 -> 321
+Date: Tue, 13 Apr 2021 08:07:16 +0000
+Message-ID: <119303.patch.4bfc907cbfe8@nixpkgs.nixlore.dev>
+In-Reply-To: <119303@nixpkgs.nixlore.dev>
+References: <119303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119303/commits/4bfc907cbfe8be28122c949029eb16a29ad3db6e
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream release: https://github.com/kupferlauncher/kupfer/releases/tag/v321
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* add itstool to nativeBuildTools for building help pages in different languages
+* add desktop-file-utils and shared-mime-info to nativeBuildTools which are
+  needed when building
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119303
-base-commit: 650553aa9b414df79ba2c1358b32f74ba2e49750
+ pkgs/applications/misc/kupfer/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/kupfer/default.nix b/pkgs/applications/misc/kupfer/default.nix
+index 243583b87627..07ff7c17f691 100644
+--- a/pkgs/applications/misc/kupfer/default.nix
++++ b/pkgs/applications/misc/kupfer/default.nix
+@@ -4,8 +4,11 @@
+ , python3Packages
+ , gobject-introspection
+ , gtk3
++, itstool
+ , libwnck3
+ , keybinder3
++, desktop-file-utils
++, shared-mime-info
+ , wrapGAppsHook
+ , wafHook
+ }:
+@@ -14,19 +17,22 @@ with python3Packages;
+ 
+ buildPythonApplication rec {
+   pname = "kupfer";
+-  version = "319";
++  version = "321";
+ 
+   format = "other";
+ 
+   src = fetchurl {
+-    url = "https://github.com/kupferlauncher/kupfer/releases/download/v${version}/kupfer-v${version}.tar.xz";
+-    sha256 = "0c9xjx13r8ckfr4az116bhxsd3pk78v04c3lz6lqhraak0rp4d92";
++    url = "https://github.com/kupferlauncher/kupfer/releases/download/v${version}/kupfer-v${version}.tar.bz2";
++    sha256 = "0nagjp63gxkvsgzrpjk78cbqx9a7rbnjivj1avzb2fkhrlxa90c7";
+   };
+ 
+   nativeBuildInputs = [
+     wrapGAppsHook intltool
+     # For setup hook
+     gobject-introspection wafHook
++    itstool            # for help pages
++    desktop-file-utils # for update-desktop-database
++    shared-mime-info   # for update-mime-info
+   ];
+   buildInputs = [ docutils libwnck3 keybinder3 ];
+   propagatedBuildInputs = [ pygobject3 gtk3 pyxdg dbus-python pycairo ];
