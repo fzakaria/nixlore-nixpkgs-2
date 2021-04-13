@@ -1,23 +1,32 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: isl: make musl/bootstrap package bit-by-bit reproducible
-Date: Thu, 08 Apr 2021 23:43:22 +0000
-Message-ID: <106587.c816304041@nixpkgs.nixlore.dev>
-In-Reply-To: <106587@nixpkgs.nixlore.dev>
-References: <106587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CHOWTapeModel: init at unstable-2020-12-12
+Date: Tue, 13 Apr 2021 11:12:21 +0000
+Message-ID: <106746.rc612350968@nixpkgs.nixlore.dev>
+In-Reply-To: <106746.rc559766199@nixpkgs.nixlore.dev>
+References: <106746@nixpkgs.nixlore.dev> <106746.rc559766199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106587#issuecomment-816304041
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106746#discussion_r612350968
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is that the `configure` script guesses the architecture of the host. I see two possibilities to approach this:
+> diff --git a/pkgs/applications/audio/CHOWTapeModel/default.nix b/pkgs/applications/audio/CHOWTapeModel/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    cp ${pname}  $out/bin
+> +    cp ../../../../Manual/ChowTapeManual.pdf $out/share/doc/${pname}/
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/jatinchowdhury18/AnalogTapeModel";
+> +    description = "Physical modelling signal processing for analog tape recording. LV2, VST3 and standalone";
+> +    license = with licenses; [ gpl3 ];
 
-1. Define an architecture mapping for `stdenv.hostPlatform.system` and pass it using `--with-gcc-arch=`. That's what the `imagemagick` derivation does:
-https://github.com/NixOS/nixpkgs/blob/40be12c695e5e22dde20d171afbb20a1418972d8/pkgs/applications/graphics/ImageMagick/7.0.nix#L43
+Thanks for your tireless work @SuperSandro2000!
 
-2. Set the `--with-gcc-arch=` option to `generic`. This will, in turn, try to set the GCC options `-march=` and `-mtune=` to `generic`. At least for the `-march` option, `generic` [is not a valid value](https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html) but this doesn't cause any harm as the `-march=` option gets omitted altogether then. `libffi` uses this approach: 
-https://github.com/NixOS/nixpkgs/blob/1ce6b05ea18de429b2ddf06332b99264cdb49bb1/pkgs/development/libraries/libffi/default.nix#L24
+The other suggestions are now done.
+I'll push a fix for this one when upstream responds.
 
-I'd go for the second option as it doesn't require a mapping for all the architectures we support.
+Related, do you have an idea what is going on in [this issue](https://github.com/jatinchowdhury18/AnalogTapeModel/issues/164)?
