@@ -1,34 +1,31 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fselect: update cargoSha256
-Date: Tue, 13 Apr 2021 14:47:31 +0000
-Message-ID: <119338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fselect: update cargoSha256
+Date: Tue, 13 Apr 2021 14:47:32 +0000
+Message-ID: <119338.patch.e1cdc1c36ac2@nixpkgs.nixlore.dev>
+In-Reply-To: <119338@nixpkgs.nixlore.dev>
+References: <119338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119338/commits/e1cdc1c36ac2bd7dee73de7454f5fd1035f6de90
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Seems the recent Rust update broke the current hash.
-
-Related: #118901 #119148
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119338
-base-commit: b0ccb3aea9757881f2b4af87494c6168596c3e54
+ pkgs/tools/misc/fselect/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/fselect/default.nix b/pkgs/tools/misc/fselect/default.nix
+index 71ed340d14cf..d60e68a0e320 100644
+--- a/pkgs/tools/misc/fselect/default.nix
++++ b/pkgs/tools/misc/fselect/default.nix
+@@ -11,7 +11,7 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "sha256-gwFX5c5y4bL+KhPDnvCbDco1ORYyqZYFsetMrmOATZU=";
+   };
+ 
+-  cargoSha256 = "sha256-2cs+5UL3tNfUzjlFIdsG05moiOktXSJOZJlgo/rZINw=";
++  cargoSha256 = "sha256-gWCiaAgb7hBenbp1kogCoB6vctYfDZccRW9li2yxJaU=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs = lib.optional stdenv.isDarwin libiconv;
