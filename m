@@ -1,36 +1,44 @@
-From: "kolaente" <k@knt.li>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cypress: 7.0.0 -> 7.1.0
-Date: Tue, 13 Apr 2021 08:29:58 +0000
-Message-ID: <119305.patch.928fa5892ad9@nixpkgs.nixlore.dev>
-In-Reply-To: <119305@nixpkgs.nixlore.dev>
-References: <119305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remind: 03.03.05 -> 03.03.06
+Date: Tue, 13 Apr 2021 08:32:30 +0000
+Message-ID: <119297.c818554491@nixpkgs.nixlore.dev>
+In-Reply-To: <119297@nixpkgs.nixlore.dev>
+References: <119297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119305/commits/928fa5892ad989ab382e60e4265dafc46ee2dd3d
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119297#issuecomment-818554491
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/cypress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 119297` at 034a957b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/web/cypress/default.nix b/pkgs/development/web/cypress/default.nix
-index a610f298a284..6dd616fe4f04 100644
---- a/pkgs/development/web/cypress/default.nix
-+++ b/pkgs/development/web/cypress/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cypress";
--  version = "7.0.0";
-+  version = "7.1.0";
- 
-   src = fetchzip {
-     url = "https://cdn.cypress.io/desktop/${version}/linux-x64/cypress.zip";
--    sha256 = "0ad578fqbijw8yf0c92c33inpqam1cfhbwcwinzlmc22h0d4bv5h";
-+    sha256 = "1m52v6hhblrjji9c5885bn5qq0xlaw36krbmqfac7fhgsxmkxd2h";
-   };
- 
-   # don't remove runtime deps
+  2 packages built successfully:
+
+- remind
+- wyrd
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/misc/remind/default.nix:51:5:
+```
+   |
+51 |     license = lib.licenses.gpl2;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 119297` at 14b80482 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- wyrd
+
+  1 package built successfully:
+
+- remind
