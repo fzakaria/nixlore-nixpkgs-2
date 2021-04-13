@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: Provide overrideAttrs
-Date: Tue, 13 Apr 2021 15:54:15 +0000
-Message-ID: <119332.closed.1618329255@nixpkgs.nixlore.dev>
-In-Reply-To: <119332@nixpkgs.nixlore.dev>
-References: <119332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feeds: Rename to gnome-feeds
+Date: Tue, 13 Apr 2021 16:06:14 +0000
+Message-ID: <119067.merged.1618329974@nixpkgs.nixlore.dev>
+In-Reply-To: <119067@nixpkgs.nixlore.dev>
+References: <119067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119332
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119067
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 46e4c824cb71fdc1119632faf5c20cc50fac54a4.
