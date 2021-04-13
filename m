@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromiumBeta: 90.0.4430.61 -> 90.0.4430.70
-Date: Tue, 13 Apr 2021 09:26:01 +0000
-Message-ID: <119304.merged.1618305961@nixpkgs.nixlore.dev>
-In-Reply-To: <119304@nixpkgs.nixlore.dev>
-References: <119304@nixpkgs.nixlore.dev>
+Subject: Re: Adopt a convention for a *persistent* mutable systemd unit directory.
+Date: Tue, 13 Apr 2021 09:31:46 +0000
+Message-ID: <119306.c818595251@nixpkgs.nixlore.dev>
+In-Reply-To: <119306@nixpkgs.nixlore.dev>
+References: <119306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119304
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119306#issuecomment-818595251
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74df3bb889786d59fc8d11a08857cc18ed34da38.
+@svanderburg
