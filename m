@@ -1,17 +1,17 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client segmentation fault on nixos-unstable
-Date: Tue, 13 Apr 2021 09:08:22 +0000
-Message-ID: <119029.c818579606@nixpkgs.nixlore.dev>
-In-Reply-To: <119029@nixpkgs.nixlore.dev>
-References: <119029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix qtPrepareTool function
+Date: Tue, 13 Apr 2021 09:42:01 +0000
+Message-ID: <118904.c818601717@nixpkgs.nixlore.dev>
+In-Reply-To: <118904@nixpkgs.nixlore.dev>
+References: <118904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119029#issuecomment-818579606
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118904#issuecomment-818601717
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW it's segfaulting for me too, on nixpkgs f5e8bdd with nextcloud-client installed in environment.systemPackages, though I don't have the first line your logs show and I directly get a segfault. Haven't had the time to investigate yet though, but I don't think this should be closed yet. Maybe it's related to not using KDE as a DE?
+I think I fixed it, will rerun some test builds on my darwin system later today.
 
-Edit: and I just tried building the version from a73020b2a15 and `./result/bin/nextcloud`, still get a segfault. And `nix-shell -I nixpkgs=. -p nextcloud-client --pure --run nextcloud` does give me the exact same result with the line about  XDG_RUNTIME_DIR not being set.
+EDIT: Been awhile but IIRC `qtsvg` and `qtwebengine` build fine on Darwin now.
