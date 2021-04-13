@@ -1,36 +1,50 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pyroute2: 0.5.14 -> 0.5.18
-Date: Tue, 13 Apr 2021 07:10:43 +0000
-Message-ID: <119294.patch.223cfe967c8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pyroute2: add pythonImportsCheck
+Date: Tue, 13 Apr 2021 07:10:44 +0000
+Message-ID: <119294.patch.54ecd5246d22@nixpkgs.nixlore.dev>
 In-Reply-To: <119294@nixpkgs.nixlore.dev>
 References: <119294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119294/commits/223cfe967c8bf94dfc144d95c7f29087744553ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119294/commits/54ecd5246d22278efc765297b63bde572f814408
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyroute2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyroute2/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyroute2/default.nix b/pkgs/development/python-modules/pyroute2/default.nix
-index e5c87a94b074..a1acee1db9a9 100644
+index a1acee1db9a9..00ce008d6cc7 100644
 --- a/pkgs/development/python-modules/pyroute2/default.nix
 +++ b/pkgs/development/python-modules/pyroute2/default.nix
-@@ -2,11 +2,11 @@
+@@ -1,4 +1,7 @@
+-{lib, buildPythonPackage, fetchPypi}:
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
  
  buildPythonPackage rec {
    pname = "pyroute2";
--  version = "0.5.14";
-+  version = "0.5.18";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "774c5ecf05fe40f0f601a7ab33c19ca0b24f00bf4a094e58deaa5333b7ca49b5";
-+    sha256 = "sha256-CKxAytUsC7Lg8gCHUgWZqpH8zgsiHdJukEIzBCiBC8U=";
+@@ -9,14 +12,16 @@ buildPythonPackage rec {
+     sha256 = "sha256-CKxAytUsC7Lg8gCHUgWZqpH8zgsiHdJukEIzBCiBC8U=";
    };
  
-   # requires root priviledges
+-  # requires root priviledges
++  # Requires root privileges, https://github.com/svinota/pyroute2/issues/778
+   doCheck = false;
+ 
++  pythonImportsCheck = [ "pyroute2" ];
++
+   meta = with lib; {
+     description = "Python Netlink library";
+     homepage = "https://github.com/svinota/pyroute2";
+     license = licenses.asl20;
+-    maintainers = [maintainers.mic92];
++    maintainers = with maintainers; [ mic92 ];
+     platforms = platforms.unix;
+   };
+ }
