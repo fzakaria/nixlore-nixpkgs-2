@@ -1,20 +1,33 @@
-From: "stevenroose" <stevenroose@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add PeerTube package (v3.1.0), without module
-Date: Tue, 13 Apr 2021 13:06:04 +0000
-Message-ID: <119319.rc612428149@nixpkgs.nixlore.dev>
-In-Reply-To: <119319.rc612382715@nixpkgs.nixlore.dev>
-References: <119319@nixpkgs.nixlore.dev> <119319.rc612382715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRustPackage: Provide overrideAttrs
+Date: Tue, 13 Apr 2021 13:07:40 +0000
+Message-ID: <119332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119319#discussion_r612428149
-X-GitHub-Login: stevenroose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119332
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/peertube/default.nix b/pkgs/servers/peertube/default.nix
-> @@ -0,0 +1,121 @@
-> +{ light ? null, pkgs, stdenv, lib, fetchurl, fetchFromGitHub, callPackage
-> +, nodejs ? pkgs.nodejs-14_x
 
-What's wrong with this line? It's currently the default, but I wouldn't expect the team to keep track of which pkgs are expecting which defaults. Or is it bad that we're also passing it in in all-packages?
+###### Motivation for this change
+Previously, calls to `overrideAttrs` applied to the wrapped `mkDerivation` call, and overriding calls to `buildRustPackage` thus wasn't possible.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119332
+base-commit: e002b635cd099b6d7bb671b32f753c830c074796
