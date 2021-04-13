@@ -1,15 +1,33 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "yeetpro420" <yeetpro420@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hostapd, wpa_supplicant: add patch for CVE-2021-30004
-Date: Tue, 13 Apr 2021 18:22:39 +0000
-Message-ID: <119347.c818957405@nixpkgs.nixlore.dev>
-In-Reply-To: <119347@nixpkgs.nixlore.dev>
-References: <119347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lunar-client: 2.4.0 -> 2.6.0
+Date: Tue, 13 Apr 2021 18:23:31 +0000
+Message-ID: <119355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119347#issuecomment-818957405
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119355
+X-GitHub-Login: yeetpro420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/119354
+###### Motivation for this change
+The auto updater in lunar client doesn't (and can't) work, and it refuses to run if the version is too old.
+
+###### Things done
+Add myself to maintainers.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119355
+base-commit: be07f22e465825f4465a754725c4be27565f2bff
