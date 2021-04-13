@@ -1,42 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signal-desktop: 1.40.1 -> 5.0.0
-Date: Tue, 13 Apr 2021 09:53:49 +0000
-Message-ID: <119309.c818609121@nixpkgs.nixlore.dev>
-In-Reply-To: <119309@nixpkgs.nixlore.dev>
-References: <119309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixStatic: set derivation name to "nix-static-${version}"
+Date: Tue, 13 Apr 2021 09:54:04 +0000
+Message-ID: <119310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119309#issuecomment-818609121
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119310
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119309` at c59077b1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a workaround for the issue a lot of people have been having
+where nix-env -u would think that nixStatic was a newer version of nix
+and “upgrade” it to that package, breaking setups in the process.
 
-  1 package built successfully:
+Reference https://github.com/NixOS/nixpkgs/issues/118481
 
-- signal-desktop
+###### Motivation for this change
 
-  2 suggestions:
+###### Things done
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/networking/instant-messengers/signal-desktop/default.nix:98:3:
-```
-   |
-98 |   installPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/networking/instant-messengers/signal-desktop/default.nix:139:5:
-```
-    |
-139 |     license     = lib.licenses.gpl3;
-    |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119310
+base-commit: 14773ce5e7dfc931663578f8097432ab1d12e4b3
