@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Revert "nixos/home-assistant: use override before overridePythonAttrs"
-Date: Tue, 13 Apr 2021 20:48:25 +0000
-Message-ID: <119191.c819044759@nixpkgs.nixlore.dev>
-In-Reply-To: <119191@nixpkgs.nixlore.dev>
-References: <119191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.8.3 -> 1.9.0
+Date: Tue, 13 Apr 2021 20:48:42 +0000
+Message-ID: <119363.c819044913@nixpkgs.nixlore.dev>
+In-Reply-To: <119363@nixpkgs.nixlore.dev>
+References: <119363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119191#issuecomment-819044759
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119363#issuecomment-819044913
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  So we count on the modules default package to have the tests enabled?
+Result of `nixpkgs-review pr 119363` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-No, the other way around. The module package has them disabled by default, if you just pass `pkgs.home-assistant`, like the test does, they'll be enabled.
+  1 package built:
+
+- deno
