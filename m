@@ -1,15 +1,17 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sage: 9.2 -> 9.3
-Date: Tue, 13 Apr 2021 01:10:43 +0000
-Message-ID: <116365.c818353748@nixpkgs.nixlore.dev>
-In-Reply-To: <116365@nixpkgs.nixlore.dev>
-References: <116365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add instructions to remove a package
+Date: Tue, 13 Apr 2021 05:37:42 +0000
+Message-ID: <116475.c818452015@nixpkgs.nixlore.dev>
+In-Reply-To: <116475@nixpkgs.nixlore.dev>
+References: <116475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116365#issuecomment-818353748
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116475#issuecomment-818452015
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@omasanori Good luck with your job! I'll try to keep updating my branch. Currently I am having trouble with generating Singular documentation due to some segfaults (Sage 9.3 uses the `singular.hlp` documentation file).
+Can we get this merged?
+
+@SuperSandro2000 @FRidh
