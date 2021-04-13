@@ -1,33 +1,34 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfce4-settings: 4.16.0 -> 4.16.1
-Date: Tue, 13 Apr 2021 21:54:59 +0000
-Message-ID: <119373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-settings: 4.16.0 -> 4.16.1
+Date: Tue, 13 Apr 2021 21:55:00 +0000
+Message-ID: <119373.patch.bf2a1c57f96e@nixpkgs.nixlore.dev>
+In-Reply-To: <119373@nixpkgs.nixlore.dev>
+References: <119373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119373/commits/bf2a1c57f96e2ff5b6381b02f37867942ce35eb1
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [4.16.1](https://gitlab.xfce.org/xfce/xfce4-settings/-/tags/xfce4-settings-4.16.1)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119373
-base-commit: d7f66d47c7d7674ebb64fbfe11f79a406524d4ff
+ pkgs/desktops/xfce/core/xfce4-settings/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/core/xfce4-settings/default.nix b/pkgs/desktops/xfce/core/xfce4-settings/default.nix
+index 71645cd1f988..cca80708034d 100644
+--- a/pkgs/desktops/xfce/core/xfce4-settings/default.nix
++++ b/pkgs/desktops/xfce/core/xfce4-settings/default.nix
+@@ -5,9 +5,9 @@
+ mkXfceDerivation {
+   category = "xfce";
+   pname = "xfce4-settings";
+-  version = "4.16.0";
++  version = "4.16.1";
+ 
+-  sha256 = "0iha3jm7vmgk6hq7z4l2r7w9qm5jraka0z580i8i83704kfx9g0y";
++  sha256 = "0mjhglfsqmiycpv98l09n2556288g2713n4pvxn0srivm017fdir";
+ 
+   postPatch = ''
+     for f in xfsettingsd/pointers.c dialogs/mouse-settings/main.c; do
