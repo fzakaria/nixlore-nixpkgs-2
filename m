@@ -1,33 +1,56 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] stdenv.mkDerivation: add -static to name if building statically
-Date: Tue, 13 Apr 2021 10:38:51 +0000
-Message-ID: <119317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] stdenv/make-derivation: unify logic for name modifications
+Date: Tue, 13 Apr 2021 10:38:52 +0000
+Message-ID: <119317.patch.fe0524cd7dfe@nixpkgs.nixlore.dev>
+In-Reply-To: <119317@nixpkgs.nixlore.dev>
+References: <119317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119317/commits/fe0524cd7dfebc237eff2fc8969d507f84ec2b13
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Mark native statically built packages with a `-static` suffix. The primary objective of this is to get rid of the cross suffix of `x86_64-unknown-linux-musl` for `pkgsStatic` which seems unnecessary as we are actually compiling natively, but to add a suitable replacement.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Unify the logic for constructing the name from pname and version and
+modifying the name in case a host suffix needs to appended. This allows
+us to modify the construction of name from pname and version without
+having to duplicate it in two places.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119317
-base-commit: ab5025f32affc114912f2543c2957f87b2ea8633
+ pkgs/stdenv/generic/make-derivation.nix | 23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 2b89b37f7864..65ef2ea28347 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -193,15 +193,20 @@ in rec {
+            "__darwinAllowLocalNetworking"
+            "__impureHostDeps" "__propagatedImpureHostDeps"
+            "sandboxProfile" "propagatedSandboxProfile"])
+-        // (lib.optionalAttrs (!(attrs ? name) && attrs ? pname && attrs ? version)) {
+-          name = "${attrs.pname}-${attrs.version}";
+-        } // (lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform && !dontAddHostSuffix && (attrs ? name || (attrs ? pname && attrs ? version)))) {
+-          # Fixed-output derivations like source tarballs shouldn't get a host
+-          # suffix. But we have some weird ones with run-time deps that are
+-          # just used for their side-affects. Those might as well since the
+-          # hash can't be the same. See #32986.
+-          name = "${attrs.name or "${attrs.pname}-${attrs.version}"}-${stdenv.hostPlatform.config}";
+-        } // {
++        // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
++          name =
++            let
++              name' = attrs.name or
++                "${attrs.pname}-${attrs.version}";
++              # Fixed-output derivations like source tarballs shouldn't get a host
++              # suffix. But we have some weird ones with run-time deps that are
++              # just used for their side-affects. Those might as well since the
++              # hash can't be the same. See #32986.
++              hostSuffix = lib.optionalString
++                (stdenv.hostPlatform != stdenv.buildPlatform && !dontAddHostSuffix)
++                "-${stdenv.hostPlatform.config}";
++            in name' + hostSuffix;
++        }) // {
+           builder = attrs.realBuilder or stdenv.shell;
+           args = attrs.args or ["-e" (attrs.builder or ./default-builder.sh)];
+           inherit stdenv;
