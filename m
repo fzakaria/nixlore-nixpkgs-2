@@ -1,27 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Sublime text 4
-Date: Tue, 13 Apr 2021 21:46:30 +0000
-Message-ID: <119351.rc612797770@nixpkgs.nixlore.dev>
-In-Reply-To: <119351.rc612657161@nixpkgs.nixlore.dev>
-References: <119351@nixpkgs.nixlore.dev> <119351.rc612657161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.exo: 4.16.1 -> 4.16.2
+Date: Tue, 13 Apr 2021 21:46:31 +0000
+Message-ID: <119370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119351#discussion_r612797770
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119370
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/sublime/4/common.nix b/pkgs/applications/editors/sublime/4/common.nix
-> @@ -0,0 +1,159 @@
-> [...]
-> +    version = buildVersion;
-> +
-> +    src = fetchurl {
-> +      url = downloadUrl;
-> +      sha256 = archSha256;
-> +    };
-> +
-> +    dontStrip = true;
+###### Motivation for this change
 
-Thats about dwarf fortress. If it doesn't crash sublime we should just strip it.
+Update to version [4.16.2](https://gitlab.xfce.org/xfce/exo/-/tags/exo-4.16.2)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119370
+base-commit: d7f66d47c7d7674ebb64fbfe11f79a406524d4ff
