@@ -1,20 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ayr-ton" <ayr-ton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Shuvit
-Date: Thu, 08 Apr 2021 18:07:27 +0000
-Message-ID: <98543.c816030035@nixpkgs.nixlore.dev>
-In-Reply-To: <98543@nixpkgs.nixlore.dev>
-References: <98543@nixpkgs.nixlore.dev>
+Subject: Re: Mini root filesystem images
+Date: Tue, 13 Apr 2021 16:59:58 +0000
+Message-ID: <98295.c818894318@nixpkgs.nixlore.dev>
+In-Reply-To: <98295@nixpkgs.nixlore.dev>
+References: <98295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98543#issuecomment-816030035
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98295#issuecomment-818894318
+X-GitHub-Login: ayr-ton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Boy, it is a monster.
-
-- ~5gb disk space
-- i3 or better processor
-- Greater than 2gb video ram recommended (some levels should work on lesser graphics cards)
-- Controller / Joystick (controls are currently hard coded and mapping can be done via 3rd party)
+;~
