@@ -1,15 +1,17 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive.combine: split static $TEXMFDIST into a separate derivation
-Date: Tue, 13 Apr 2021 20:17:25 +0000
-Message-ID: <119362.c819024789@nixpkgs.nixlore.dev>
-In-Reply-To: <119362@nixpkgs.nixlore.dev>
-References: <119362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aiodiscover: 1.3.3 -> 1.3.4
+Date: Tue, 13 Apr 2021 20:24:28 +0000
+Message-ID: <119294.c819028854@nixpkgs.nixlore.dev>
+In-Reply-To: <119294@nixpkgs.nixlore.dev>
+References: <119294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119362#issuecomment-819024789
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119294#issuecomment-819028854
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 sorry about that, I switched to staging on the UI without knowing the consequences. I have rebased against staging.
+> Can we get an imports check on aiodiscover?
+
+I guess that we could run some of the tests (those which do not require access to `/etc/resolv.conf`) and use `pythonImportsCheck`.
