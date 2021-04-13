@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/network: allow configuring tempaddr for undeclared interfaces
-Date: Mon, 12 Apr 2021 19:54:31 +0000
-Message-ID: <118037.r633897029@nixpkgs.nixlore.dev>
-In-Reply-To: <118037@nixpkgs.nixlore.dev>
-References: <118037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add a fourth hint for `nix run`
+Date: Tue, 13 Apr 2021 01:23:17 +0000
+Message-ID: <117842.r634097737@nixpkgs.nixlore.dev>
+In-Reply-To: <117842@nixpkgs.nixlore.dev>
+References: <117842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118037#pullrequestreview-633897029
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117842#pullrequestreview-634097737
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+I like the new wording, this looks good. Also this closes #116340, so it would be good to link that in the PR.
+
+Reviewed-by: Pacman99 <Pacman99@users.noreply.github.com>
