@@ -1,26 +1,27 @@
-From: "enderger" <enderger@users.noreply.github.com>
+From: "stevenroose" <stevenroose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lbry: init at 0.50.2
-Date: Tue, 13 Apr 2021 13:04:19 +0000
-Message-ID: <119281.rc612426769@nixpkgs.nixlore.dev>
-In-Reply-To: <119281.rc612357692@nixpkgs.nixlore.dev>
-References: <119281@nixpkgs.nixlore.dev> <119281.rc612357692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add PeerTube package (v3.1.0), without module
+Date: Tue, 13 Apr 2021 13:05:07 +0000
+Message-ID: <119319.rc612427386@nixpkgs.nixlore.dev>
+In-Reply-To: <119319.rc612382219@nixpkgs.nixlore.dev>
+References: <119319@nixpkgs.nixlore.dev> <119319.rc612382219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119281#discussion_r612426769
-X-GitHub-Login: enderger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119319#discussion_r612427386
+X-GitHub-Login: stevenroose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/lbry/default.nix b/pkgs/applications/video/lbry/default.nix
-> @@ -0,0 +1,65 @@
-> +{ lib
-> +, fetchurl
-> +, stdenv
-> +, appimageTools
-> +, ffmpeg
-> +, gtk3
-> +, makeWrapper
-> +, xdg_utils
+> diff --git a/pkgs/servers/peertube/default.nix b/pkgs/servers/peertube/default.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +  inherit version;
+> +  pname = "peertube";
+> +  src = patchedSource;
+> +
+> +  buildPhase = ''
+> +    ln -s ${server.modules}/node_modules .
+> +    rm -rf dist && cp -a ${server.dist}/dist dist
+> +    rm -rf client/dist && cp -a ${client.dist}/dist client/
 
-Ah, xdg_utils is now an alias. Makes sense.
+k
