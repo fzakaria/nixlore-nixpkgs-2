@@ -1,58 +1,72 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pdfx: 1.3.1 -> 1.4.1
-Date: Tue, 13 Apr 2021 10:20:54 +0000
-Message-ID: <119315.patch.dd95a34b4e40@nixpkgs.nixlore.dev>
-In-Reply-To: <119315@nixpkgs.nixlore.dev>
-References: <119315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] terraform-providers.keycloak: 1.20.0 -> 3.0.0
+Date: Tue, 13 Apr 2021 10:29:16 +0000
+Message-ID: <119314.c818630478@nixpkgs.nixlore.dev>
+In-Reply-To: <119314@nixpkgs.nixlore.dev>
+References: <119314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119315/commits/dd95a34b4e40aadfa4ce82b07be725a889aa7f28
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119314#issuecomment-818630478
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pdfx/default.nix            | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+Result of `nixpkgs-review pr 119314` at 1c5c091f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pdfx/default.nix b/pkgs/development/python-modules/pdfx/default.nix
-index a8c110fdba70..3b63e67fddec 100644
---- a/pkgs/development/python-modules/pdfx/default.nix
-+++ b/pkgs/development/python-modules/pdfx/default.nix
-@@ -1,28 +1,24 @@
--{ lib, buildPythonPackage, fetchFromGitHub, pdfminer, chardet, pytest }:
-+{ lib, buildPythonPackage, fetchFromGitHub, pdfminer, chardet, pytestCheckHook }:
- 
- buildPythonPackage rec {
-   pname = "pdfx";
--  version = "1.3.1";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "metachris";
-     repo = "pdfx";
-     rev = "v${version}";
--    sha256 = "1183k4h5qdf8y0imbir9ja3yzzsvdmqgbv3bi6dnkgr1wy2xfr0v";
-+    sha256 = "sha256-POpP6XwcqwvImrtIiDjpnHoNE0MKapuPjxojo+ocBK0=";
-   };
- 
--  # Remove after https://github.com/metachris/pdfx/pull/28
--  prePatch = ''
--    sed -i -e "s|pdfminer2|pdfminer.six|" setup.py
-+  postPatch = ''
-+    substituteInPlace requirements.txt \
-+      --replace "chardet==4.0.0" "chardet"
-   '';
- 
-   propagatedBuildInputs = [ pdfminer chardet ];
- 
--  checkInputs = [ pytest ];
--
--  checkPhase = ''
--    py.test
--  '';
-+  checkInputs = [ pytestCheckHook ];
- 
-   meta = with lib; {
-     inherit (src.meta) homepage;
+  2 packages built successfully:
+
+- terraform-full
+- terraform-providers.keycloak
+
+  2 suggestions:
+
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/development/go-modules/generic/default.nix:236:5:
+```
+    |
+236 |     meta = {
+    |     ^
+```
+- warning: unused-argument
+
+Unused argument: `runtimeShell`.
+Near pkgs/applications/networking/cluster/terraform-providers/default.nix:6:3:
+```
+  |
+6 | , runtimeShell
+  |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 119314` at 1c5c091f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- terraform-full
+- terraform-providers.keycloak
+
+  2 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `runtimeShell`.
+Near pkgs/applications/networking/cluster/terraform-providers/default.nix:6:3:
+```
+  |
+6 | , runtimeShell
+  |   ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/development/go-modules/generic/default.nix:236:5:
+```
+    |
+236 |     meta = {
+    |     ^
+```
