@@ -1,74 +1,56 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ocamlPackages.dap: init at 1.0.6
-Date: Tue, 13 Apr 2021 06:50:26 +0000
-Message-ID: <119292.patch.2d960ba9b96e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ocamlPackages.path_glob: init at 0.2
+Date: Tue, 13 Apr 2021 06:50:27 +0000
+Message-ID: <119292.patch.48c6778f732f@nixpkgs.nixlore.dev>
 In-Reply-To: <119292@nixpkgs.nixlore.dev>
 References: <119292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119292/commits/2d960ba9b96ecc79443996b0084de9c886ce9776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119292/commits/48c6778f732fd322e034f67799173563f3fa0059
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/ocaml-modules/dap/default.nix | 35 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/dap/default.nix
+ .../ocaml-modules/path_glob/default.nix         | 17 +++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix               |  2 ++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/path_glob/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/dap/default.nix b/pkgs/development/ocaml-modules/dap/default.nix
+diff --git a/pkgs/development/ocaml-modules/path_glob/default.nix b/pkgs/development/ocaml-modules/path_glob/default.nix
 new file mode 100644
-index 000000000000..6d14945ee15e
+index 000000000000..ed6363bad261
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/dap/default.nix
-@@ -0,0 +1,35 @@
-+{ lib, buildDunePackage, fetchurl
-+, angstrom-lwt-unix, lwt, logs, lwt_ppx, ppx_deriving_yojson, ppx_expect, ppx_here, react
-+}:
++++ b/pkgs/development/ocaml-modules/path_glob/default.nix
+@@ -0,0 +1,17 @@
++{ lib, buildDunePackage, fetchurl }:
 +
 +buildDunePackage rec {
-+  pname = "dap";
-+  version = "1.0.6";
++  pname = "path_glob";
++  version = "0.2";
 +  useDune2 = true;
 +  src = fetchurl {
-+    url = "https://github.com/hackwaly/ocaml-dap/releases/download/${version}/dap-${version}.tbz";
-+    sha256 = "1zq0f8429m38a4x3h9n3rv7n1vsfjbs72pfi5902a89qwyilkcp0";
++    url = "https://gasche.gitlab.io/path_glob/releases/path_glob-${version}.tbz";
++    sha256 = "01ra20bzjiihbgma74axsp70gqmid6x7jmiizg48mdkni0aa42ay";
 +  };
 +
-+  minimumOCamlVersion = "4.08";
-+
-+  buildInputs = [
-+    lwt_ppx
-+  ];
-+
-+  propagatedBuildInputs = [
-+    angstrom-lwt-unix
-+    logs
-+    lwt
-+    ppx_deriving_yojson
-+    ppx_expect
-+    ppx_here
-+    react
-+  ];
-+
 +  meta = {
-+    description = "Debug adapter protocol";
-+    homepage = "https://github.com/hackwaly/ocaml-dap";
-+    license = lib.licenses.mit;
++    homepage = "https://gitlab.com/gasche/path_glob";
++    description = "Checking glob patterns on paths";
++    license = lib.licenses.lgpl2Only;
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 5aa7482fdc6e..0c4d607994ce 100644
+index 0c4d607994ce..75a0e2388400 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -236,6 +236,8 @@ let
+@@ -932,6 +932,8 @@ let
  
-     ctypes = callPackage ../development/ocaml-modules/ctypes { };
+     parse-argv = callPackage ../development/ocaml-modules/parse-argv { };
  
-+    dap =  callPackage ../development/ocaml-modules/dap { };
++    path_glob = callPackage ../development/ocaml-modules/path_glob { };
 +
-     decompress =  callPackage ../development/ocaml-modules/decompress { };
+     pbkdf = callPackage ../development/ocaml-modules/pbkdf { };
  
-     diet =  callPackage ../development/ocaml-modules/diet { };
+     pcap-format = callPackage ../development/ocaml-modules/pcap-format { };
