@@ -1,41 +1,34 @@
-From: "dbirks" <dbirks@users.noreply.github.com>
+From: "David Birks" <david@birks.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vscode-extensons.github.github-vscode-theme: 1.1.5 -> 3.0.0
-Date: Tue, 13 Apr 2021 15:24:51 +0000
-Message-ID: <119342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vscode-extensons.github.github-vscode-theme: 1.1.5 -> 3.0.0
+Date: Tue, 13 Apr 2021 15:24:52 +0000
+Message-ID: <119342.patch.6280bc5cf5fb@nixpkgs.nixlore.dev>
+In-Reply-To: <119342@nixpkgs.nixlore.dev>
+References: <119342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119342/commits/6280bc5cf5fb5dbc21ea97fb4ec53897d9ed003d
 X-GitHub-Login: dbirks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bumping the Github theme extension to the latest version:
-https://github.com/primer/github-vscode-theme/releases/tag/v3.0.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/vscode-extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- vscode-extensions.github.github-vscode-theme
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/119342
-base-commit: b0ccb3aea9757881f2b4af87494c6168596c3e54
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 6d6ca873d280..661ef2773f6a 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -412,9 +412,9 @@ let
+           mktplcRef = {
+             name = "github-vscode-theme";
+             publisher = "github";
+-            version = "1.1.5";
++            version = "3.0.0";
+             sha256 =
+-              "10f0098cce026d1f0c855fb7a66ea60b5d8acd2b76126ea94fe7361e49cd9ed2";
++              "1a77mbx75xfsfdlhgzghj9i7ik080bppc3jm8c00xp6781987fpa";
+           };
+           meta = with lib; {
+             description = "GitHub theme for VS Code";
