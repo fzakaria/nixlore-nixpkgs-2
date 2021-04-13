@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NixOS: services.{openiscsi, target}, boot.iscsi-initiator: init
-Date: Tue, 13 Apr 2021 17:19:34 +0000
-Message-ID: <115590.merged.1618334374@nixpkgs.nixlore.dev>
-In-Reply-To: <115590@nixpkgs.nixlore.dev>
-References: <115590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ipfshttpclient: 0.4.2.post1 -> 0.7.0, rename from ipfsapi
+Date: Tue, 13 Apr 2021 22:54:07 +0000
+Message-ID: <115984.merged.1618354447@nixpkgs.nixlore.dev>
+In-Reply-To: <115984@nixpkgs.nixlore.dev>
+References: <115984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115590
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115984
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d72a60a59f0824b59662b951ebdedbd079c419c4.
+Merged into master as 0736e2dd571cbc9ddf8fc4e63edea26b2c96d6fb.
