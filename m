@@ -1,32 +1,31 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: =?utf-8?q?F=C3=A9lix_Baylac-Jacqu=C3=A9?= <felix@alternativebit.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hostapd: nitpick, stabilize gh patch format using fetchpatch
-Date: Tue, 13 Apr 2021 18:22:06 +0000
-Message-ID: <119354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hostapd: nit, stabilize gh patch format using fetchpatch
+Date: Tue, 13 Apr 2021 18:22:07 +0000
+Message-ID: <119354.patch.16fbadbb3838@nixpkgs.nixlore.dev>
+In-Reply-To: <119354@nixpkgs.nixlore.dev>
+References: <119354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119354/commits/16fbadbb38380ad9aba448646e3f8767ab4a1273
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Nitpick, stabilize gh patch format using fetchpatch.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119354
-base-commit: be07f22e465825f4465a754725c4be27565f2bff
+ pkgs/os-specific/linux/hostapd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/hostapd/default.nix b/pkgs/os-specific/linux/hostapd/default.nix
+index 5d4edc4f7e76..fad0733d9674 100644
+--- a/pkgs/os-specific/linux/hostapd/default.nix
++++ b/pkgs/os-specific/linux/hostapd/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libnl openssl sqlite ];
+ 
+   patches = [
+-    (fetchurl {
++    (fetchpatch {
+       # Note: fetchurl seems to be unhappy with openwrt git
+       # server's URLs containing semicolons. Using the github mirror instead.
+       url = "https://raw.githubusercontent.com/openwrt/openwrt/master/package/network/services/hostapd/patches/300-noscan.patch";
