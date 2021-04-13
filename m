@@ -1,22 +1,34 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.weasyprint: fix failing build
-Date: Tue, 13 Apr 2021 07:18:53 +0000
-Message-ID: <119270.c818504033@nixpkgs.nixlore.dev>
-In-Reply-To: <119270@nixpkgs.nixlore.dev>
-References: <119270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyeconet: 0.1.13 -> 0.1.14
+Date: Tue, 13 Apr 2021 07:21:48 +0000
+Message-ID: <119296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119270#issuecomment-818504033
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119296
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119270` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 0.1.14
 
-  4 packages built:
+Change log: https://github.com/w1ll1am23/pyeconet/releases/tag/0.1.14
 
-- python38Packages.weasyprint
-- xml2rfc (python38Packages.xml2rfc)
-- python39Packages.weasyprint
-- sourcehut.metasrht
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119296
+base-commit: fc6f90c526aee2b6c2af09f47bfc60c735a643f2
