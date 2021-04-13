@@ -1,33 +1,38 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terragrunt: 0.28.19 -> 0.28.20
-Date: Tue, 13 Apr 2021 07:57:01 +0000
-Message-ID: <119301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terragrunt: 0.28.19 -> 0.28.20
+Date: Tue, 13 Apr 2021 07:57:02 +0000
+Message-ID: <119301.patch.f3050502f0d9@nixpkgs.nixlore.dev>
+In-Reply-To: <119301@nixpkgs.nixlore.dev>
+References: <119301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119301/commits/f3050502f0d9b37a96861bc04fa18f2e90e07ebf
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump terragrunt `0.28.20`
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119301
-base-commit: 650553aa9b414df79ba2c1358b32f74ba2e49750
+ pkgs/applications/networking/cluster/terragrunt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terragrunt/default.nix b/pkgs/applications/networking/cluster/terragrunt/default.nix
+index b152fa33a877..718b0680ebcf 100644
+--- a/pkgs/applications/networking/cluster/terragrunt/default.nix
++++ b/pkgs/applications/networking/cluster/terragrunt/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "terragrunt";
+-  version = "0.28.19";
++  version = "0.28.20";
+ 
+   src = fetchFromGitHub {
+     owner = "gruntwork-io";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-REcVc4u7pDTDHvoI1Fw36Mioyg1D4U29Hq0ih8Bt95s=";
++    sha256 = "sha256-Hg4eeLFNm2cXUjp3T2VK6q+mgawqkHju9P3Vq9wnB9c=";
+   };
+ 
+   vendorSha256 = "sha256-kcRM76xfajtQist1aJTmaRludxRlfvHQ9ucB3LOgnBk=";
