@@ -1,37 +1,50 @@
-From: "Shaw Vrana" <shaw@vranix.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pdfjs: 2.6.347 -> 2.8.335
-Date: Tue, 13 Apr 2021 22:13:44 +0000
-Message-ID: <119376.patch.f325278ec225@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] qutebrowser: set QUTE_QTWEBENGINE_VERSION_OVERRIDE
+Date: Tue, 13 Apr 2021 22:13:45 +0000
+Message-ID: <119376.patch.eb2eb8f82380@nixpkgs.nixlore.dev>
 In-Reply-To: <119376@nixpkgs.nixlore.dev>
 References: <119376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119376/commits/f325278ec2254cdc34da1d4c6cbba201df903274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119376/commits/eb2eb8f823809397ebade0541faba41312f564d5
 X-GitHub-Login: svrana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/qutebrowser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/browsers/qutebrowser/default.nix        | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index 582f95785224..4ee44651266c 100644
+index 4ee44651266c..5c3bbeb3c048 100644
 --- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
 +++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -12,12 +12,12 @@ assert withMediaPlayback -> gst_all_1 != null;
- let
-   python3Packages = python3.pkgs;
-   pdfjs = let
--    version = "2.6.347";
-+    version = "2.8.335";
-   in
-   fetchzip rec {
-     name = "pdfjs-${version}";
-     url = "https://github.com/mozilla/pdf.js/releases/download/v${version}/${name}-dist.zip";
--    sha256 = "0d016fyg81cq464li01xlkf9rxrb3rpsvmk5gh9m4d5yzmcakkfm";
-+    sha256 = "1zschfpxnhdinn9nasl5in4s62ad0h1g369cglamjgxx36x27zly";
-     stripRoot = false;
-   };
+@@ -1,4 +1,4 @@
+-{ lib, fetchurl, fetchzip, python3, substituteAll
++{ lib, fetchurl, fetchzip, fetchpatch, python3
+ , mkDerivationWith, wrapQtAppsHook, wrapGAppsHook, qtbase, qtwebengine, glib-networking
+ , asciidoc, docbook_xml_dtd_45, docbook_xsl, libxml2
+ , libxslt, gst_all_1 ? null
+@@ -69,9 +69,10 @@ in mkDerivationWith python3Packages.buildPythonApplication rec {
+ 
+   patches = [
+     ./fix-restart.patch
+-    (substituteAll {
+-      src = ./qtwebengine-library-path.patch;
+-      qtwebengine = qtwebengine.out;
++    (fetchpatch {
++      name = "add-qtwebengine-version-override.patch";
++      url = "https://github.com/qutebrowser/qutebrowser/commit/febb921040b6670d9b1694a6ce55ae39384d1306.patch";
++      sha256 = "15p11kk8via7c7m14jiqgzc63qwxxzayr2bkl93jd10l2gx7pk9v";
+     })
+   ];
+ 
+@@ -121,6 +122,7 @@ in mkDerivationWith python3Packages.buildPythonApplication rec {
+       "''${gappsWrapperArgs[@]}"
+       "''${qtWrapperArgs[@]}"
+       --add-flags '--backend ${backend}'
++      --set QUTE_QTWEBENGINE_VERSION_OVERRIDE "${lib.getVersion qtwebengine}"
+     )
+   '';
  
