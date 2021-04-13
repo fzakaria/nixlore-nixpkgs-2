@@ -1,40 +1,49 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] signal-desktop: 1.40.1 -> 5.0.0
-Date: Tue, 13 Apr 2021 09:37:00 +0000
-Message-ID: <119309.patch.c59077b114d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] signal-desktop: Fix the license and add {pre,post}Install hooks
+Date: Tue, 13 Apr 2021 09:37:01 +0000
+Message-ID: <119309.patch.2e930f757aeb@nixpkgs.nixlore.dev>
 In-Reply-To: <119309@nixpkgs.nixlore.dev>
 References: <119309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119309/commits/c59077b114d241c8c407f9b363af660e204e1bd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119309/commits/2e930f757aeb7a5c284ffb7694badfbc352153f0
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../instant-messengers/signal-desktop/default.nix           | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index e821e182cd40..39aa78db0b12 100644
+index 39aa78db0b12..98ede215e029 100644
 --- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -25,7 +25,7 @@ let
-       else "");
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "1.40.1"; # Please backport all updates to the stable channel.
-+  version = "5.0.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
+@@ -96,6 +96,8 @@ in stdenv.mkDerivation rec {
+   dontAutoPatchelf = true;
  
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "0k57r1x64w38n0295qdrf3p19d3z8m530h46ps0j2x0krhah47w7";
-+    sha256 = "17hxg61m9kk1kph6ifqy6507kzx5hi6yafr2mj8n0a6c39vc8f9g";
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/lib
+ 
+     mv usr/share $out/share
+@@ -109,6 +111,8 @@ in stdenv.mkDerivation rec {
+     # Symlink to bin
+     mkdir -p $out/bin
+     ln -s $out/lib/Signal/signal-desktop $out/bin/signal-desktop
++
++    runHook postInstall
+   '';
+ 
+   preFixup = ''
+@@ -136,7 +140,7 @@ in stdenv.mkDerivation rec {
+     '';
+     homepage    = "https://signal.org/";
+     changelog   = "https://github.com/signalapp/Signal-Desktop/releases/tag/v${version}";
+-    license     = lib.licenses.gpl3;
++    license     = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [ ixmatus primeos equirosa ];
+     platforms   = [ "x86_64-linux" ];
    };
- 
-   nativeBuildInputs = [
