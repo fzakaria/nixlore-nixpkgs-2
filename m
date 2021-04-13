@@ -1,25 +1,27 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "enderger" <enderger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.weasyprint: fix failing build
-Date: Tue, 13 Apr 2021 02:34:20 +0000
-Message-ID: <119270.rc612085806@nixpkgs.nixlore.dev>
-In-Reply-To: <119270.rc612078203@nixpkgs.nixlore.dev>
-References: <119270@nixpkgs.nixlore.dev> <119270.rc612078203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lbry: init at 0.50.2
+Date: Tue, 13 Apr 2021 02:36:13 +0000
+Message-ID: <119281.rc612086356@nixpkgs.nixlore.dev>
+In-Reply-To: <119281.rc612084961@nixpkgs.nixlore.dev>
+References: <119281@nixpkgs.nixlore.dev> <119281.rc612084961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119270#discussion_r612085806
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119281#discussion_r612086356
+X-GitHub-Login: enderger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
-> @@ -45,7 +45,10 @@ buildPythonPackage rec {
->  
->    propagatedBuildInputs = [ cairosvg pyphen cffi cssselect lxml html5lib tinycss pygobject2 ];
->  
-> +  # pango.patch can be removed after next release of weasyprint, see:
-> +  # https://github.com/Kozea/WeasyPrint/issues/1333#issuecomment-818062970
->    patches = [
-> +    ./pango.patch
+> diff --git a/pkgs/applications/video/lbry/default.nix b/pkgs/applications/video/lbry/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    ln -s $LBRY_PATH/lbry.png $out/share/icons/hicolor/256x256/lbry.png
+> +    ln -s $LBRY_PATH/lbry.desktop $out/share/applications/lbry.desktop
+> +    substituteInPlace $LBRY_PATH/lbry.desktop \
+> +      --replace AppRun $out/bin/lbry
+> +
+> +    runHook postInstall
+> +  '';
+> +}
 
-Changed.
+Oh, oops! Sorry about that, I had a previous version trying to build from source but I couldn't get electron-builder to work and decided to switch to appimage (tried for ~3 days with no success)
