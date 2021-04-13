@@ -1,35 +1,28 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libfsm: use bmake setupHook for build+install phase
-Date: Tue, 13 Apr 2021 00:22:41 +0000
-Message-ID: <119271.patch.dca8d4d35334@nixpkgs.nixlore.dev>
-In-Reply-To: <119271@nixpkgs.nixlore.dev>
-References: <119271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update kbd, add tests
+Date: Tue, 13 Apr 2021 00:23:17 +0000
+Message-ID: <119096.rc612037577@nixpkgs.nixlore.dev>
+In-Reply-To: <119096.rc611257019@nixpkgs.nixlore.dev>
+References: <119096@nixpkgs.nixlore.dev> <119096.rc611257019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119271/commits/dca8d4d353340abb09e2790699cb0183a0e0dcf3
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119096#discussion_r612037577
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libfsm/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+> diff --git a/pkgs/os-specific/linux/kbd/default.nix b/pkgs/os-specific/linux/kbd/default.nix
+> @@ -57,16 +39,16 @@ stdenv.mkDerivation rec {
+>      done
+>    '';
+>  
+> -
+>    buildInputs = [ check pam ];
+>    nativeBuildInputs = [ autoreconfHook pkg-config flex ];
+>  
+> -  makeFlags = [ "setowner=" ];
 
-diff --git a/pkgs/development/libraries/libfsm/default.nix b/pkgs/development/libraries/libfsm/default.nix
-index 5e3c40da82c7..f1e704448de8 100644
---- a/pkgs/development/libraries/libfsm/default.nix
-+++ b/pkgs/development/libraries/libfsm/default.nix
-@@ -22,11 +22,7 @@ stdenv.mkDerivation rec {
-   # if we use stdenv vs clangStdenv, we don't know which, and CC=cc in all
-   # cases.) it's unclear exactly what should be done if we want those flags,
-   # but the defaults work fine.
--  buildPhase = "PREFIX=$out bmake -r -j$NIX_BUILD_CORES";
--  installPhase = ''
--    PREFIX=$out bmake -r install
--    runHook postInstall
--  '';
-+  makeFlags = [ "-r" "PREFIX=$(out)" ];
- 
-   # fix up multi-output install. we also have to fix the pkg-config libdir
-   # file; it uses prefix=$out; libdir=${prefix}/lib, which is wrong in
+It wasn't @abbradar but @edolstra in 65e004b75775fa4e3d5f9a40be92e0655774b005.
+
+Nevertheless, there is no ocurrence of `setowner` anywhere in the source code, so I think it's fine to drop this.
