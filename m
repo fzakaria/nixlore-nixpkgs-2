@@ -1,31 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/nginx: add upstreams examples
-Date: Tue, 13 Apr 2021 21:19:05 +0000
-Message-ID: <118447.rc612783625@nixpkgs.nixlore.dev>
-In-Reply-To: <118447.patch.ac76a05500e0@nixpkgs.nixlore.dev>
-References: <118447@nixpkgs.nixlore.dev> <118447.patch.ac76a05500e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] methane: init at 2.0.1
+Date: Tue, 13 Apr 2021 21:43:27 +0000
+Message-ID: <118377.rc612796328@nixpkgs.nixlore.dev>
+In-Reply-To: <118377.patch.55dc257d9f36@nixpkgs.nixlore.dev>
+References: <118377@nixpkgs.nixlore.dev> <118377.patch.55dc257d9f36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118447#discussion_r612783625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118377#discussion_r612796328
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -676,6 +677,14 @@ in
+> diff --git a/pkgs/development/libraries/clanlib/default.nix b/pkgs/development/libraries/clanlib/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
->          '';
->          default = {};
-> +        example = literalExample ''
-> +          "backend_server" = {
-> +            servers = { "127.0.0.1:8000" = {}; };
-> +            extraConfig = ''
-> +              keepalive 16;
-> +            '';
+> +    xlibsWrapper
+> +    alsaLib
+> +    libXrender
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/sphair/ClanLib";
+> +    description = "ClanLib is a cross platform toolkit library with a primary focus on game creation";
 
 ```suggestion
-            extraConfig = ''''
-              keepalive 16;
-            '''';
+    description = "A cross platform toolkit library with a primary focus on game creation";
 ```
