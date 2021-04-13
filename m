@@ -1,33 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfdashboard: 0.9.1 -> 0.9.2
-Date: Tue, 13 Apr 2021 22:01:15 +0000
-Message-ID: <119374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfdashboard: 0.9.1 -> 0.9.2
+Date: Tue, 13 Apr 2021 22:01:16 +0000
+Message-ID: <119374.patch.4636ea80bc31@nixpkgs.nixlore.dev>
+In-Reply-To: <119374@nixpkgs.nixlore.dev>
+References: <119374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119374/commits/4636ea80bc31472e32529f59464455bf880082fa
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [0.9.2](https://gitlab.xfce.org/apps/xfdashboard/-/tags/0.9.2)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119374
-base-commit: d7f66d47c7d7674ebb64fbfe11f79a406524d4ff
+ pkgs/desktops/xfce/applications/xfdashboard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/applications/xfdashboard/default.nix b/pkgs/desktops/xfce/applications/xfdashboard/default.nix
+index 837361669480..bef18e3e505d 100644
+--- a/pkgs/desktops/xfce/applications/xfdashboard/default.nix
++++ b/pkgs/desktops/xfce/applications/xfdashboard/default.nix
+@@ -17,11 +17,11 @@
+ mkXfceDerivation {
+   category = "apps";
+   pname = "xfdashboard";
+-  version = "0.9.1";
++  version = "0.9.2";
+   rev-prefix = "";
+   odd-unstable = false;
+ 
+-  sha256 = "14k774wxbk3w0ci2mmm6bhq4i742qahd0j0dr40iwmld55473zgd";
++  sha256 = "06pvzhhkr2mimsrzlkpsrzf5fxag4fhabyb3cpmgpyp5hcbgvaj3";
+ 
+   buildInputs = [
+     clutter
