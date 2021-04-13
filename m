@@ -1,32 +1,30 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "hjones2199" <hjones2199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] universal-ctags: 5.9.20201206.0 -> 5.9.20210411.0
-Date: Tue, 13 Apr 2021 03:03:32 +0000
-Message-ID: <119278.c818396279@nixpkgs.nixlore.dev>
-In-Reply-To: <119278@nixpkgs.nixlore.dev>
-References: <119278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lbry: init at 0.50.2
+Date: Tue, 13 Apr 2021 03:05:17 +0000
+Message-ID: <119281.rc612094769@nixpkgs.nixlore.dev>
+In-Reply-To: <119281.patch.6a6d2df62ae6@nixpkgs.nixlore.dev>
+References: <119281@nixpkgs.nixlore.dev> <119281.patch.6a6d2df62ae6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119278#issuecomment-818396279
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119281#discussion_r612094769
+X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119278` at 122cc5fc run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/video/lbry/default.nix b/pkgs/applications/video/lbry/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    downloadPage = "https://lbry.com/get/";
+> +    changelog = "https://github.com/lbryio/lbry-desktop/blob/master/CHANGELOG.md";
+> +    maintainers = with maintainers; [ enderger ];
+> +    platforms = [ "x86_64-linux" ];
+> +  };
+> +}
+> +
+> +
 
-  2 packages failed to build:
+```suggestion
 
-- global <https://gist.github.com/9caa1910f127432f634f7e00f8bf82ca>
-- universal-ctags <https://gist.github.com/6fe8fea3005a23fe8fb781ad2f224df4>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
-
---------
-
-Result of `nixpkgs-review pr 119278` at 122cc5fc run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- global
-- universal-ctags
+```
+One superfluous line at end of file
