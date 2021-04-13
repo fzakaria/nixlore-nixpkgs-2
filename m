@@ -1,23 +1,33 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] butane: 0.10.0 -> 0.11.0
-Date: Tue, 13 Apr 2021 12:27:14 +0000
-Message-ID: <119327.rc612398743@nixpkgs.nixlore.dev>
-In-Reply-To: <119327.rc612395855@nixpkgs.nixlore.dev>
-References: <119327@nixpkgs.nixlore.dev> <119327.rc612395855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add PeerTube package (v3.1.0), without module
+Date: Tue, 13 Apr 2021 12:32:13 +0000
+Message-ID: <119319.c818698533@nixpkgs.nixlore.dev>
+In-Reply-To: <119319@nixpkgs.nixlore.dev>
+References: <119319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119327#discussion_r612398743
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119319#issuecomment-818698533
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1240,7 +1240,7 @@ in
->  
->    fedora-backgrounds = callPackage ../data/misc/fedora-backgrounds { };
->  
-> -  fedora-coreos-config-transpiler = callPackage ../development/tools/fedora-coreos-config-transpiler { };
-> +  fedora-coreos-config-transpiler = throw "fedora-coreos-config-transpiler has been renamed to 'butane'.";
+@stevenroose error build:
+```
+> bcrypt@5.0.1 install /build/node_modules/bcrypt
+> node-pre-gyp install --fallback-to-build
 
-Ah, so that is where it goes, thanks for pointing that out! Moved.
+sh: /build/node_modules/bcrypt/node_modules/.bin/node-pre-gyp: /usr/bin/env: bad interpreter: No such file or directory
+npm ERR! code ELIFECYCLE
+npm ERR! errno 126
+npm ERR! bcrypt@5.0.1 install: `node-pre-gyp install --fallback-to-build`
+npm ERR! Exit status 126
+npm ERR!
+npm ERR! Failed at the bcrypt@5.0.1 install script.
+npm ERR! This is probably not a problem with npm. There is likely additional logging output above.
+
+npm ERR! A complete log of this run can be found in:
+npm ERR!     /build/yarn_home/.npm/_logs/2021-04-13T12_30_32_587Z-debug.log
+
+builder for '/nix/store/q9w24n8rvhwwvqd2p9ifg8s1b5rpfily-peertube-server-yarn-modules-3.1.0.drv' failed with exit code 126
+```
