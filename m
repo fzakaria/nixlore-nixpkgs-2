@@ -1,34 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyeconet: 0.1.13 -> 0.1.14
-Date: Tue, 13 Apr 2021 07:21:48 +0000
-Message-ID: <119296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyeconet: 0.1.13 -> 0.1.14
+Date: Tue, 13 Apr 2021 07:21:49 +0000
+Message-ID: <119296.patch.121224e12f02@nixpkgs.nixlore.dev>
+In-Reply-To: <119296@nixpkgs.nixlore.dev>
+References: <119296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119296/commits/121224e12f0238e5971c78a45b224ee879c028f9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.1.14
-
-Change log: https://github.com/w1ll1am23/pyeconet/releases/tag/0.1.14
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119296
-base-commit: fc6f90c526aee2b6c2af09f47bfc60c735a643f2
+ pkgs/development/python-modules/pyeconet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyeconet/default.nix b/pkgs/development/python-modules/pyeconet/default.nix
+index 2a5bbd9470f6..bf878fd5acbc 100644
+--- a/pkgs/development/python-modules/pyeconet/default.nix
++++ b/pkgs/development/python-modules/pyeconet/default.nix
+@@ -7,11 +7,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyeconet";
+-  version = "0.1.13";
++  version = "0.1.14";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0pxwsmxzbmrab6p6qr867pc43ky2yjv2snra534wrdrknpj40h4s";
++    sha256 = "sha256-x0mkC2k65VrDhv7UavgDUuRWIQoAJMDtA7jNXNUJuVg=";
+   };
+ 
+   propagatedBuildInputs = [
