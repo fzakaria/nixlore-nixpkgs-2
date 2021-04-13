@@ -1,26 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.weasyprint: fix failing build
-Date: Tue, 13 Apr 2021 15:29:02 +0000
-Message-ID: <119270.rc612554007@nixpkgs.nixlore.dev>
-In-Reply-To: <119270.patch.902bef491bf3@nixpkgs.nixlore.dev>
-References: <119270@nixpkgs.nixlore.dev> <119270.patch.902bef491bf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.colorlog: 4.8.0 -> 5.0.1
+Date: Tue, 13 Apr 2021 15:36:45 +0000
+Message-ID: <119344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119270#discussion_r612554007
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119344
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
-> @@ -43,9 +43,15 @@ buildPythonPackage rec {
->  
->    FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
->  
-> -  propagatedBuildInputs = [ cairosvg pyphen cffi cssselect lxml html5lib tinycss pygobject2 ];
-> +  propagatedBuildInputs = [ cairosvg pyphen cffi cssselect lxml html5lib tinycss ];
->  
-> +  # pango patch can be removed after next release of weasyprint, see:
-> +  # https://github.com/Kozea/WeasyPrint/issues/1333#issuecomment-818062970
+###### Motivation for this change
 
-Bonus points: Move this just above `fetchpatch`, as that makes it clearer, that this is the "pango patch".
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119344
+base-commit: b0ccb3aea9757881f2b4af87494c6168596c3e54
