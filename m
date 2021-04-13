@@ -1,70 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: init vim-haskell-module-name, lush-nvim, telescope-z-nvim, telescope-symbols-nvim
+Subject: [PATCH 0/2] mautrix-signal: init at 0.1.1
 Date: Tue, 13 Apr 2021 03:39:11 +0000
-Message-ID: <119273.c818407444@nixpkgs.nixlore.dev>
-In-Reply-To: <119273@nixpkgs.nixlore.dev>
-References: <119273@nixpkgs.nixlore.dev>
+Message-ID: <119285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119273#issuecomment-818407444
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119285
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119273` at e696669d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The script wrapping python -m mautrix_signal was inspired by
+the gunicorn script in powerdns-admin
 
-  29 packages built successfully:
+@ma27 or @nyanloutre (maintaners of the mautrix-telegram package): would you like to be maintainers too?
 
-- spacevim
-- vimPlugins.ale
-- vimPlugins.chadtree
-- vimPlugins.coc-explorer
-- vimPlugins.compe-tabnine
-- vimPlugins.deol-nvim
-- vimPlugins.git-blame-nvim
-- vimPlugins.gitsigns-nvim
-- vimPlugins.julia-vim
-- vimPlugins.lf-vim
-- vimPlugins.lualine-nvim
-- vimPlugins.lush-nvim
-- vimPlugins.nvim-compe
-- vimPlugins.nvim-dap
-- vimPlugins.registers-nvim
-- vimPlugins.rust-tools-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.vim-android
-- vimPlugins.vim-floaterm
-- vimPlugins.vim-fugitive
-- vimPlugins.vim-haskell-module-name
-- vimPlugins.vim-lsp
-- vimPlugins.vim-matchup
-- vimPlugins.vim-rhubarb
-- vimPlugins.vim-rooter
-- vimPlugins.vim-snippets
-- vimPlugins.vim-terraform-completion
-- vimPlugins.vimspector
+###### Motivation for this change
 
-  2 suggestions:
+###### Things done
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  - (doesn't crash immediately)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119285
+base-commit: c2d6a8ec2a5275b78dadc2767bc6b9d99c7d05a8
