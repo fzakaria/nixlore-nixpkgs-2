@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfdashboard: 0.9.1 -> 0.9.2
-Date: Tue, 13 Apr 2021 22:25:36 +0000
-Message-ID: <119374.merged.1618352736@nixpkgs.nixlore.dev>
-In-Reply-To: <119374@nixpkgs.nixlore.dev>
-References: <119374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acl: 2.3.0 -> 2.3.1
+Date: Tue, 13 Apr 2021 22:29:32 +0000
+Message-ID: <119069.r635075835@nixpkgs.nixlore.dev>
+In-Reply-To: <119069@nixpkgs.nixlore.dev>
+References: <119069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119374
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119069#pullrequestreview-635075835
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71e2a4f48b3069bf306aad2cd481872f244d9f4b.
+Approved.
+
+* [x] Diff LGTM
+* [x] Commit LGTM
+* [x] Builds via ``nix-review`` on x86-64-linux: chose to build downstream ``SDL`` because it seemed sufficiently far downstream of ``acl``. It still required rebuilding ~400 packages, including gcc, which all succeeded.
+
+```
+1 package built:
+SDL
+```
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
