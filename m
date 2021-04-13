@@ -1,19 +1,34 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "berberman" <berberman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exa: 0.10.0 -> 0.10.1
-Date: Tue, 13 Apr 2021 03:23:03 +0000
-Message-ID: <119274.c818402507@nixpkgs.nixlore.dev>
-In-Reply-To: <119274@nixpkgs.nixlore.dev>
-References: <119274@nixpkgs.nixlore.dev>
+Subject: pydantic is out-of-date
+Date: Tue, 13 Apr 2021 03:32:15 +0000
+Message-ID: <119284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119274#issuecomment-818402507
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119284
+X-GitHub-Login: berberman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119274` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Checklist
 
-  1 package built:
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-- exa
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: pythonPackages.pydantic
+
+current version: 1.8
+desired version: 1.8.1
+
+###### Notify maintainers
+
+maintainers: @wd15 @fabaff
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/119284
