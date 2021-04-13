@@ -1,32 +1,16 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "hjones2199" <hjones2199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elementary-planner: 2.5.7 -> 2.6.9
-Date: Tue, 13 Apr 2021 15:41:11 +0000
-Message-ID: <119339.c818837173@nixpkgs.nixlore.dev>
-In-Reply-To: <119339@nixpkgs.nixlore.dev>
-References: <119339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lbry: init at 0.50.2
+Date: Tue, 13 Apr 2021 15:44:11 +0000
+Message-ID: <119281.c818839383@nixpkgs.nixlore.dev>
+In-Reply-To: <119281@nixpkgs.nixlore.dev>
+References: <119281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119339#issuecomment-818837173
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119281#issuecomment-818839383
+X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119339` at e59e979c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- elementary-planner
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/office/elementary-planner/default.nix:80:5:
-```
-   |
-80 |     license = licenses.gpl3;
-   |     ^
-```
+I think theres still some impurity, perhaps hard-coded paths in the executable? running it on NixOS gives me:
+`./results/lbry/bin/lbry: line 4: /nix/store/vlcdkjbgm8v6k0w2v39f88y0r2vk8i4w-lbry-desktop-0.50.2/lib/lbry-desktop/lbry: No such file or directory`
