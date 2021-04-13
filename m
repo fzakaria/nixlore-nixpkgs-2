@@ -1,39 +1,32 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle: 7-rc-2 -> 7, bumping latest 6.8.3 -> 7
-Date: Tue, 13 Apr 2021 21:40:03 +0000
-Message-ID: <119352.c819072004@nixpkgs.nixlore.dev>
-In-Reply-To: <119352@nixpkgs.nixlore.dev>
-References: <119352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rl-2105: Document /etc/systemd-mutable/system -> boot.extraSystemdUnitPaths
+Date: Tue, 13 Apr 2021 21:41:04 +0000
+Message-ID: <119368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119352#issuecomment-819072004
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119368
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, so I took a look at the failures and filed issues.
+###### Motivation for this change
+`/etc/systemd-mutable/system` being gone from the default set has caused some confusion, also due to it not being very well reflected in the release notes.
 
-### `frostwire`
+###### Things done
 
-Offending line: https://github.com/frostwire/frostwire/blob/frostwire-desktoap-6.6.7-build-529/common/dependencies.gradle#L2
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-This will likely go away once Frostbite is updated to a more recent version. Didn't bisect, but the error will not occur on their latest development version, and Nixpkgs lags behind quite a bit.
-
-### `ma1sd`
-
-https://github.com/ma1uta/ma1sd/issues/91
-
-### `mxisd`
-
-Offending line: https://github.com/kamax-matrix/mxisd/blob/6e9601cb3a18281857c3cefd20ec773023b577d2/build.gradle#L91
-
-Same story, since `ma1sd` is a fork of `mxisd`. But `mxisd` [is EOL](https://github.com/kamax-matrix/mxisd/blob/master/EOL.md#end-of-life-notice).
-
-PR to remove: #119372 
-
-### `scenebuilder`
-https://github.com/gluonhq/scenebuilder/issues/356
-
-### `shattered-pixel-dungeon`
-https://github.com/00-Evan/shattered-pixel-dungeon/issues/678
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119368
+base-commit: 02ca8bc9be2ccff0e9c8564a6c3a88d35fd705d6
