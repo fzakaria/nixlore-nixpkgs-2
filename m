@@ -1,33 +1,31 @@
-From: "yeetpro420" <yeetpro420@users.noreply.github.com>
+From: "Aamaruvi Yogamani" <38222826+Technical27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lunar-client: 2.4.0 -> 2.6.0
-Date: Tue, 13 Apr 2021 18:23:31 +0000
-Message-ID: <119355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lunar-client: add Technical27 to maintainers
+Date: Tue, 13 Apr 2021 18:23:32 +0000
+Message-ID: <119355.patch.0244220097ed@nixpkgs.nixlore.dev>
+In-Reply-To: <119355@nixpkgs.nixlore.dev>
+References: <119355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119355/commits/0244220097edf86911f38ad5ab42080c9a88c75e
 X-GitHub-Login: yeetpro420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The auto updater in lunar client doesn't (and can't) work, and it refuses to run if the version is too old.
-
-###### Things done
-Add myself to maintainers.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119355
-base-commit: be07f22e465825f4465a754725c4be27565f2bff
+ pkgs/games/lunar-client/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/lunar-client/default.nix b/pkgs/games/lunar-client/default.nix
+index 0635ab8aed83..7c2f74beae64 100644
+--- a/pkgs/games/lunar-client/default.nix
++++ b/pkgs/games/lunar-client/default.nix
+@@ -35,7 +35,7 @@ in appimageTools.wrapType1 rec {
+     description = "Minecraft 1.7.10 & 1.8.9 PVP Client";
+     homepage = "https://www.lunarclient.com/";
+     license = with licenses; [ unfree ];
+-    maintainers = with maintainers; [ zyansheep ];
++    maintainers = with maintainers; [ zyansheep Technical27 ];
+     platforms = [ "x86_64-linux" ];
+   };
+ }
