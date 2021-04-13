@@ -1,36 +1,36 @@
-From: "noonien" <noonien@users.noreply.github.com>
+From: "George-Cristian Jiglau" <george@mux.ro>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/libvirtd: extraConfig goes first
-Date: Tue, 13 Apr 2021 17:36:46 +0000
-Message-ID: <119353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/libvirtd: extraConfig goes first
+Date: Tue, 13 Apr 2021 17:36:47 +0000
+Message-ID: <119353.patch.9df0cd5085a3@nixpkgs.nixlore.dev>
+In-Reply-To: <119353@nixpkgs.nixlore.dev>
+References: <119353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119353/commits/9df0cd5085a3ded3cc18126522af9ea4f9dc6758
 X-GitHub-Login: noonien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 In case of duplicate config names, libvirtd only uses the first value found.
 This prevents users from defining auth_unix_ro and auth_unix_rw configs in
-extraConfig.
-
-###### Things done
-The commit fixes this issue by putting extraConfig first.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+extraConfig. The commit fixes this issue by putting extraConfig first.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119353
-base-commit: 35a76f4d3930c19eaa9edb4bd3c24c183c5d9f0b
+ nixos/modules/virtualisation/libvirtd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+index f43c44f5dcab..632773d1e981 100644
+--- a/nixos/modules/virtualisation/libvirtd.nix
++++ b/nixos/modules/virtualisation/libvirtd.nix
+@@ -7,9 +7,9 @@ let
+   cfg = config.virtualisation.libvirtd;
+   vswitch = config.virtualisation.vswitch;
+   configFile = pkgs.writeText "libvirtd.conf" ''
++    ${cfg.extraConfig}
+     auth_unix_ro = "polkit"
+     auth_unix_rw = "polkit"
+-    ${cfg.extraConfig}
+   '';
+   qemuConfigFile = pkgs.writeText "qemu.conf" ''
+     ${optionalString cfg.qemuOvmf ''
