@@ -1,19 +1,34 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "MasseGuillaume" <MasseGuillaume@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xorgserver: 1.20.10 -> 1.20.11
-Date: Tue, 13 Apr 2021 17:29:31 +0000
-Message-ID: <119340.r634854534@nixpkgs.nixlore.dev>
-In-Reply-To: <119340@nixpkgs.nixlore.dev>
-References: <119340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Sublime text 4
+Date: Tue, 13 Apr 2021 17:30:26 +0000
+Message-ID: <119351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119340#pullrequestreview-634854534
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119351
+X-GitHub-Login: MasseGuillaume
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-No issues with XWayland on Sway.
+resurect https://github.com/NixOS/nixpkgs/pull/93437
 
-Reviewed-by: Synthetica9 <Synthetica9@users.noreply.github.com>
+###### Things done
+
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119351
+base-commit: e019872af81e4013fd518fcacfba74b1de21a50e
