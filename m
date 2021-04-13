@@ -1,64 +1,33 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fishPlugins.done: init at 1.16.1
-Date: Tue, 13 Apr 2021 01:59:52 +0000
-Message-ID: <119280.patch.fd44ecd1d894@nixpkgs.nixlore.dev>
-In-Reply-To: <119280@nixpkgs.nixlore.dev>
-References: <119280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.weasyprint: fix failing build
+Date: Tue, 13 Apr 2021 02:09:20 +0000
+Message-ID: <119270.rc612078203@nixpkgs.nixlore.dev>
+In-Reply-To: <119270.patch.902bef491bf3@nixpkgs.nixlore.dev>
+References: <119270@nixpkgs.nixlore.dev> <119270.patch.902bef491bf3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119280/commits/fd44ecd1d894afda8ba669d56737f6679bd49680
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119270#discussion_r612078203
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/default.nix |  2 ++
- pkgs/shells/fish/plugins/done.nix    | 25 +++++++++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/shells/fish/plugins/done.nix
+> diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
+> @@ -45,7 +45,10 @@ buildPythonPackage rec {
+>  
+>    propagatedBuildInputs = [ cairosvg pyphen cffi cssselect lxml html5lib tinycss pygobject2 ];
+>  
+> +  # pango.patch can be removed after next release of weasyprint, see:
+> +  # https://github.com/Kozea/WeasyPrint/issues/1333#issuecomment-818062970
+>    patches = [
+> +    ./pango.patch
 
-diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
-index 50b8eb4d981e..c886173096e1 100644
---- a/pkgs/shells/fish/plugins/default.nix
-+++ b/pkgs/shells/fish/plugins/default.nix
-@@ -6,6 +6,8 @@ lib.makeScope newScope (self: with self; {
- 
-   clownfish = callPackage ./clownfish.nix { };
- 
-+  done = callPackage ./done.nix { };
-+
-   # Fishtape 2.x and 3.x aren't compatible,
-   # but both versions are used in the tests of different other plugins.
-   fishtape = callPackage ./fishtape.nix { };
-diff --git a/pkgs/shells/fish/plugins/done.nix b/pkgs/shells/fish/plugins/done.nix
-new file mode 100644
-index 000000000000..25065b21fb14
---- /dev/null
-+++ b/pkgs/shells/fish/plugins/done.nix
-@@ -0,0 +1,25 @@
-+{ lib, buildFishPlugin, fetchFromGitHub, fishtape }:
-+
-+buildFishPlugin rec {
-+  pname = "done";
-+  version = "1.16.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "franciscolourenco";
-+    repo = "done";
-+    rev = version;
-+    sha256 = "NFysKzRZgDXXZW/sUlZNu7ZpMCKwbjAhIfspSK3UqCY=";
-+  };
-+
-+  checkPlugins = [ fishtape ];
-+  checkPhase = ''
-+    fishtape test/done.fish
-+  '';
-+
-+  meta = {
-+    description = "Automatically receive notifications when long processes finish";
-+    homepage = "https://github.com/franciscolourenco/done";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ malo ];
-+  };
-+}
+Can we use `fetchpatch` here instead?
+
+```suggestion
+    (fetchpatch {
+      # https://github.com/Kozea/WeasyPrint/issues/1333#issuecomment-818062970
+      url = "https://github.com/Kozea/WeasyPrint/commit/47043a1fd7e50a892b9836466f521df85d597c44.patch";
+      sha256 = "0000000000000000000000000000000000000000000000000000000000000000";
+    })
+```
