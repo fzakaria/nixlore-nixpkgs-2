@@ -1,35 +1,50 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.datadog: 0.40.0 -> 0.40.1
-Date: Tue, 13 Apr 2021 10:35:04 +0000
-Message-ID: <119316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.datadog: 0.40.0 -> 0.40.1
+Date: Tue, 13 Apr 2021 10:35:05 +0000
+Message-ID: <119316.patch.78af2c3537d3@nixpkgs.nixlore.dev>
+In-Reply-To: <119316@nixpkgs.nixlore.dev>
+References: <119316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119316/commits/78af2c3537d38bbccf770e5dcdaf8c95b236a192
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fix nixops
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Someone involved with nixops should take over maintainership of this package.
-cc @NixOS/nixops-committers
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119316
-base-commit: 14773ce5e7dfc931663578f8097432ab1d12e4b3
+ pkgs/development/python-modules/datadog/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/datadog/default.nix b/pkgs/development/python-modules/datadog/default.nix
+index 498a813569e2..3e9f02e2f72d 100644
+--- a/pkgs/development/python-modules/datadog/default.nix
++++ b/pkgs/development/python-modules/datadog/default.nix
+@@ -17,11 +17,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "datadog";
+-  version = "0.40.0";
++  version = "0.40.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "4bbd66a02bbcf9cd03ba05194d605a64c9efb7aed90d5e69c6ec42655c3c01a4";
++    sha256 = "sha256-Q4wd3lRi5oxceSt7Sh2HoN3ZcK89sxs88VmA7tDEQxE=";
+   };
+ 
+   postPatch = ''
+@@ -43,12 +43,11 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTestPaths = [
+-    "tests/unit/dogstatsd/test_statsd.py" # does not work in sandbox
++    "tests/performance"
+   ];
+ 
+   disabledTests = [
+     "test_default_settings_set"
+-    "test_threadstats_thread_safety"
+   ];
+ 
+   pythonImportsCheck = [ "datadog" ];
