@@ -1,33 +1,17 @@
-From: "oyren" <oyren@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Moneyplex is Out-of-date and Links are broken
-Date: Tue, 13 Apr 2021 17:04:36 +0000
-Message-ID: <119349@nixpkgs.nixlore.dev>
+Subject: Re: Multiple SBCL versions load wrong ASDF file
+Date: Tue, 13 Apr 2021 17:06:47 +0000
+Message-ID: <119343.c818899170@nixpkgs.nixlore.dev>
+In-Reply-To: <119343@nixpkgs.nixlore.dev>
+References: <119343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119349
-X-GitHub-Login: oyren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119343#issuecomment-818899170
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Moneyplex package is quite old, which was not a problem as the package could update itself. But now the links to the old versions are dead, so the package should be updated to version 20.
+>Sure! I also remembered that I have the lorri daemon running but I'm not always clear on when lorri updates my project derivations, so that may be part of the issue. I even updated my global SBCL install to 2.1.2, but I still get the same error.
 
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-current version: 16.0.22424
-desired version: 20
-
-###### Notify maintainers
-
-maintainers: tstrobel (Thomas Strobel, 4ZKTUB6TEP74PYJOPWIR013S2AV29YUBW5F9ZH2F4D5UMJUJ6S@hash.domains) @ts468
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/119349
+Hm. Maybe it's a good idea to try unsetting all the variables with NIX_LISP in the name before entering the nix develop environment. (As I do not actually use nix develop, I have no idea what would be the proper way to specify this specifically for nix-shell and nix develop in the wrapper…)
