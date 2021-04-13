@@ -1,30 +1,33 @@
-From: "Lorenz Leutgeb" <lorenz@leutgeb.xyz>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mxisd: Add throwing EOL notice
-Date: Tue, 13 Apr 2021 21:54:37 +0000
-Message-ID: <119372.patch.edf4f4f40e39@nixpkgs.nixlore.dev>
-In-Reply-To: <119372@nixpkgs.nixlore.dev>
-References: <119372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.xfce4-settings: 4.16.0 -> 4.16.1
+Date: Tue, 13 Apr 2021 21:54:59 +0000
+Message-ID: <119373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119372/commits/edf4f4f40e3965764621da616d47e25d59fcd4bf
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119373
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/aliases.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 557c083c5f0e..298a67607574 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -446,6 +446,7 @@ mapAliases ({
-   mpv-with-scripts = self.wrapMpv self.mpv-unwrapped { }; # added 2020-05-22
-   multipath_tools = multipath-tools;  # added 2016-01-21
-   mupen64plus1_5 = mupen64plus; # added 2016-02-12
-+  mxisd = throw "mxisd has been removed from nixpkgs as it has reached end of life, see https://github.com/kamax-matrix/mxisd/blob/535e0a5b96ab63cb0ddef90f6f42c5866407df95/EOL.md#end-of-life-notice . ma1sd may be a suitable alternative."; # added 2021-04-15
-   mysqlWorkbench = mysql-workbench; # added 2017-01-19
-   nagiosPluginsOfficial = monitoring-plugins;
-   ncat = nmap;  # added 2016-01-26
+Update to version [4.16.1](https://gitlab.xfce.org/xfce/xfce4-settings/-/tags/xfce4-settings-4.16.1)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119373
+base-commit: d7f66d47c7d7674ebb64fbfe11f79a406524d4ff
