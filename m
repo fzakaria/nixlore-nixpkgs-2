@@ -1,16 +1,33 @@
-From: "hjones2199" <hjones2199@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lbry: init at 0.50.2
-Date: Tue, 13 Apr 2021 15:44:11 +0000
-Message-ID: <119281.c818839383@nixpkgs.nixlore.dev>
-In-Reply-To: <119281@nixpkgs.nixlore.dev>
-References: <119281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update python packages I maintain
+Date: Tue, 13 Apr 2021 15:47:15 +0000
+Message-ID: <119345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119281#issuecomment-818839383
-X-GitHub-Login: hjones2199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119345
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think theres still some impurity, perhaps hard-coded paths in the executable? running it on NixOS gives me:
-`./results/lbry/bin/lbry: line 4: /nix/store/vlcdkjbgm8v6k0w2v39f88y0r2vk8i4w-lbry-desktop-0.50.2/lib/lbry-desktop/lbry: No such file or directory`
+###### Motivation for this change
+
+Update a few packages I maintain.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119345
+base-commit: b0ccb3aea9757881f2b4af87494c6168596c3e54
