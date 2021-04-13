@@ -1,29 +1,34 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/tools/inputmethods/fcitx5/fcitx5-m17n.nix
-Date: Tue, 13 Apr 2021 18:33:52 +0000
-Message-ID: <119357.patch.e2df234ad6ae@nixpkgs.nixlore.dev>
-In-Reply-To: <119357@nixpkgs.nixlore.dev>
-References: <119357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.09] hostapd, wpa_supplicant: add patch for CVE-2021-30004
+Date: Tue, 13 Apr 2021 18:36:36 +0000
+Message-ID: <119358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119357/commits/e2df234ad6aec974b702ad517bafe5f8e96739fc
-X-GitHub-Login: yeetpro420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119358
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/fcitx5/fcitx5-m17n.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Backport of https://github.com/NixOS/nixpkgs/pull/119347
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-m17n.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-m17n.nix
-index e5cf77771f53..9e367d70799a 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-m17n.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-m17n.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchFromGitHub
- , cmake
- , extra-cmake-modules
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+In wpa_supplicant and hostapd 2.9, forging attacks may occur because
+AlgorithmIdentifier parameters are mishandled in tls/pkcs1.c and
+tls/x509v3.c.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119358
+base-commit: 09bd15f1091b2ecd47939e3ef3413f90991caa20
