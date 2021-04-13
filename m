@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] CHOWTapeModel: init at unstable-2020-12-12
-Date: Tue, 13 Apr 2021 14:00:45 +0000
-Message-ID: <106746.rc612475228@nixpkgs.nixlore.dev>
+Date: Tue, 13 Apr 2021 14:23:26 +0000
+Message-ID: <106746.rc612494965@nixpkgs.nixlore.dev>
 In-Reply-To: <106746.rc559766199@nixpkgs.nixlore.dev>
 References: <106746@nixpkgs.nixlore.dev> <106746.rc559766199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106746#discussion_r612475228
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106746#discussion_r612494965
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "Physical modelling signal processing for analog tape recording. LV2, VST3 and standalone";
 > +    license = with licenses; [ gpl3 ];
 
-It's probably gpl3Only.
+OK, I pushed that.
