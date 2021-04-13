@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libreddit: init at 0.10.1
-Date: Tue, 13 Apr 2021 05:59:12 +0000
-Message-ID: <113185.rc612150591@nixpkgs.nixlore.dev>
+Date: Tue, 13 Apr 2021 13:36:10 +0000
+Message-ID: <113185.rc612453318@nixpkgs.nixlore.dev>
 In-Reply-To: <113185.rc611680729@nixpkgs.nixlore.dev>
 References: <113185@nixpkgs.nixlore.dev> <113185.rc611680729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113185#discussion_r612150591
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113185#discussion_r612453318
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    { pkgs, ... }:
 > +    { services.libreddit.enable = true; };
 
-> I don't think we need a VM for this check.
-
-Is there another way to spawn the service and check that it's running?
+Can we start it in the checkPhase easily?
