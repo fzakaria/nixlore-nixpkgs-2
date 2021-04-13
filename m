@@ -1,20 +1,23 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] hostapd, wpa_supplicant: add patch for CVE-2021-30004
-Date: Tue, 13 Apr 2021 18:47:20 +0000
-Message-ID: <119358.c818973287@nixpkgs.nixlore.dev>
-In-Reply-To: <119358@nixpkgs.nixlore.dev>
-References: <119358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hostapd: nitpick, stabilize gh patch format using fetchpatch
+Date: Tue, 13 Apr 2021 18:48:19 +0000
+Message-ID: <119354.rc612695730@nixpkgs.nixlore.dev>
+In-Reply-To: <119354.patch.16fbadbb3838@nixpkgs.nixlore.dev>
+References: <119354@nixpkgs.nixlore.dev> <119354.patch.16fbadbb3838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119358#issuecomment-818973287
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119354#discussion_r612695730
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119358` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/hostapd/default.nix b/pkgs/os-specific/linux/hostapd/default.nix
+> @@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+>    buildInputs = [ libnl openssl sqlite ];
+>  
+>    patches = [
+> -    (fetchurl {
+> +    (fetchpatch {
 
-  2 packages built:
-
-- hostapd
-- wpa_supplicant
+switching that forces a hash change most likely.
