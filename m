@@ -1,31 +1,38 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "hjones2199" <hjones2199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exa: 0.10.0 -> 0.10.1
-Date: Tue, 13 Apr 2021 02:23:31 +0000
-Message-ID: <119274.c818383299@nixpkgs.nixlore.dev>
-In-Reply-To: <119274@nixpkgs.nixlore.dev>
-References: <119274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lbry: init at 0.50.2
+Date: Tue, 13 Apr 2021 02:31:17 +0000
+Message-ID: <119281.rc612084961@nixpkgs.nixlore.dev>
+In-Reply-To: <119281.patch.6a6d2df62ae6@nixpkgs.nixlore.dev>
+References: <119281@nixpkgs.nixlore.dev> <119281.patch.6a6d2df62ae6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119274#issuecomment-818383299
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119281#discussion_r612084961
+X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've got a failure on darwin, here are the logs
-```
-error: builder for '/nix/store/8qskhbxm5748j4ldnalcyq8wq2ymksr9-exa-0.10.1.drv' failed with exit code 101;
-       last 10 log lines:
-       > patching sources
-       > Executing cargoSetupPostPatchHook
-       > Validating consistency between /private/tmp/nix-build-exa-0.10.1.drv-0/source//Cargo.lock and /private/tmp/nix-build-exa-0.10.1.drv-0/exa-0.10.1-vendor.tar.gz/Cargo.lock
-       > Finished cargoSetupPostPatchHook
-       > configuring
-       > building
-       > Executing cargoBuildHook
-       > ++ env CC_x86_64-apple-darwin=/nix/store/2pb1r2zgw6yiabv4v3d4j66d3vwgdd5q-clang-wrapper-7.1.0/bin/cc CXX_x86_64-apple-darwin=/nix/store/2pb1r2zgw6yiabv4v3d4j66d3vwgdd5q-clang-wrapper-7.1.0/bin/c++ CC_x86_64-apple-darwin=/nix/store/2pb1r2zgw6yiabv4v3d4j66d3vwgdd5q-clang-wrapper-7.1.0/bin/cc CXX_x86_64-apple-darwin=/nix/store/2pb1r2zgw6yiabv4v3d4j66d3vwgdd5q-clang-wrapper-7.1.0/bin/c++ cargo build -j 4 --target x86_64-apple-darwin --frozen --release
-       > error: the lock file /private/tmp/nix-build-exa-0.10.1.drv-0/source/Cargo.lock needs to be updated but --frozen was passed to prevent this
-       > If you want to try to generate the lock file without accessing the network, use the --offline flag.
-```
+> diff --git a/pkgs/applications/video/lbry/default.nix b/pkgs/applications/video/lbry/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    ln -s $LBRY_PATH/lbry.png $out/share/icons/hicolor/256x256/lbry.png
+> +    ln -s $LBRY_PATH/lbry.desktop $out/share/applications/lbry.desktop
+> +    substituteInPlace $LBRY_PATH/lbry.desktop \
+> +      --replace AppRun $out/bin/lbry
+> +
+> +    runHook postInstall
+> +  '';
+> +}
 
-Not sure what the fix would be here.
+```suggestion
+
+  meta = with lib; {
+    homepage = "https://lbry.com/";
+    description = "A graphical browser for the decentralized content marketplace provided by the LBRY protocol";
+    license = licenses.mit;
+    maintainers = with maintainers; [ enderger ];
+    platforms = [ "x86_64-linux" ];
+  };
+}
+```
+You need a meta section, and you probably want to set yourself as maintainer.
