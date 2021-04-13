@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsearpc: build python3 package
-Date: Tue, 13 Apr 2021 21:44:08 +0000
-Message-ID: <119366.c819073963@nixpkgs.nixlore.dev>
-In-Reply-To: <119366@nixpkgs.nixlore.dev>
-References: <119366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Sublime text 4
+Date: Tue, 13 Apr 2021 21:46:30 +0000
+Message-ID: <119351.rc612797770@nixpkgs.nixlore.dev>
+In-Reply-To: <119351.rc612657161@nixpkgs.nixlore.dev>
+References: <119351@nixpkgs.nixlore.dev> <119351.rc612657161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119366#issuecomment-819073963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119351#discussion_r612797770
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/applications/editors/sublime/4/common.nix b/pkgs/applications/editors/sublime/4/common.nix
+> @@ -0,0 +1,159 @@
+> [...]
+> +    version = buildVersion;
+> +
+> +    src = fetchurl {
+> +      url = downloadUrl;
+> +      sha256 = archSha256;
+> +    };
+> +
+> +    dontStrip = true;
+
+Thats about dwarf fortress. If it doesn't crash sublime we should just strip it.
