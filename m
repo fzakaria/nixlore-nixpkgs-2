@@ -1,34 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.yeelight: 0.5.4 -> 0.6.0
-Date: Tue, 13 Apr 2021 07:37:17 +0000
-Message-ID: <119298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.yeelight: 0.5.4 -> 0.6.0
+Date: Tue, 13 Apr 2021 07:37:18 +0000
+Message-ID: <119298.patch.6d145feaea9b@nixpkgs.nixlore.dev>
+In-Reply-To: <119298@nixpkgs.nixlore.dev>
+References: <119298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119298/commits/6d145feaea9baad5ce6bcc4b2f5914bca5e1354e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.6.0
-
-Change log: https://gitlab.com/stavros/python-yeelight/-/blob/master/CHANGELOG.md#v060-2021-04-12
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119298
-base-commit: fc43a7fa4d3b6d1d19ab681cebcb4793a456cb09
+ .../python-modules/yeelight/default.nix       | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/yeelight/default.nix b/pkgs/development/python-modules/yeelight/default.nix
+index 443b4daec854..85b282566eef 100644
+--- a/pkgs/development/python-modules/yeelight/default.nix
++++ b/pkgs/development/python-modules/yeelight/default.nix
+@@ -1,39 +1,39 @@
+ { lib
+-, fetchgit
+ , buildPythonPackage
+-, pythonOlder
+-, enum-compat
++, fetchFromGitLab
+ , future
+ , ifaddr
+-, mock
+ , pytestCheckHook
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "yeelight";
+-  version = "0.5.4";
++  version = "0.6.0";
++  disabled = pythonOlder "3.4";
+ 
+-  src = fetchgit {
+-    url = "https://gitlab.com/stavros/python-yeelight.git";
+-    rev = "119faeff0d4f9de8c7f6d0580bdecc1c79bcdaea"; # v0.5.4 wasn't tagged
+-    sha256 = "0j2c5pzd3kny7ghr9q7xn9vs8dffvyzz5igaavvvd04w7aph29sy";
++  src = fetchFromGitLab {
++    owner = "stavros";
++    repo = "python-yeelight";
++    rev = "v${version}";
++    sha256 = "0yycc2pdqaa9y46jycvm0p6braps7ljg2vvljngdqj2l1a2jmv7x";
+   };
+ 
+   propagatedBuildInputs = [
+     future
+     ifaddr
+-  ] ++ lib.optional (pythonOlder "3.4") enum-compat;
++  ];
+ 
+   checkInputs = [
+     pytestCheckHook
+-  ] ++ lib.optional (pythonOlder "3.3") mock;
++  ];
+ 
+   pytestFlagsArray = [ "yeelight/tests.py" ];
+ 
+   pythonImportsCheck = [ "yeelight" ];
+ 
+   meta = with lib; {
+-    description = "A Python library for controlling YeeLight RGB bulbs";
++    description = "Python library for controlling YeeLight RGB bulbs";
+     homepage = "https://gitlab.com/stavros/python-yeelight/";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ nyanloutre ];
