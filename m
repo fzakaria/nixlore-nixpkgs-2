@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lbry: init at 0.50.2
-Date: Tue, 13 Apr 2021 11:23:09 +0000
-Message-ID: <119281.rc612357692@nixpkgs.nixlore.dev>
+Date: Tue, 13 Apr 2021 11:23:16 +0000
+Message-ID: <119281.rc612357772@nixpkgs.nixlore.dev>
 In-Reply-To: <119281.patch.6a6d2df62ae6@nixpkgs.nixlore.dev>
 References: <119281@nixpkgs.nixlore.dev> <119281.patch.6a6d2df62ae6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119281#discussion_r612357692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119281#discussion_r612357772
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/video/lbry/default.nix b/pkgs/applications/video/lbry/default.nix
 > @@ -0,0 +1,65 @@
-> +{ lib
-> +, fetchurl
-> +, stdenv
-> +, appimageTools
-> +, ffmpeg
-> +, gtk3
-> +, makeWrapper
-> +, xdg_utils
+> [...]
+> +    src = fetchurl {
+> +      url = "https://github.com/lbryio/lbry-desktop/releases/download/v${version}/LBRY_${version}.AppImage";
+> +      # Gotten from latest-linux.yml
+> +      sha512 = "br6HvVRz+ybmAhmQh3vOC5wgLmOCVrGHDn59ueWk6rFoKOCbm8WdmdadOZvHeN1ld2nlvPzEy+KXMOEfF1LeQg==";
+> +    };
+> +  };
+> +
+> +  buildInputs = [ ffmpeg gtk3 xdg_utils ];
 
 ```suggestion
-, xdg-utils
+  buildInputs = [ ffmpeg gtk3 xdg-utils ];
 ```
