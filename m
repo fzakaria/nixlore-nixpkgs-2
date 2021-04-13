@@ -1,32 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfce4-settings: 4.16.0 -> 4.16.1
-Date: Tue, 13 Apr 2021 22:32:45 +0000
-Message-ID: <119373.c819095135@nixpkgs.nixlore.dev>
-In-Reply-To: <119373@nixpkgs.nixlore.dev>
-References: <119373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: 3.10.13 -> 3.16.5
+Date: Tue, 13 Apr 2021 22:35:26 +0000
+Message-ID: <119364.rc612818384@nixpkgs.nixlore.dev>
+In-Reply-To: <119364.rc612785046@nixpkgs.nixlore.dev>
+References: <119364@nixpkgs.nixlore.dev> <119364.rc612785046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119373#issuecomment-819095135
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119364#discussion_r612818384
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119373` at bf2a1c57 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+> @@ -1,37 +1,71 @@
+> [...]
+> +    qtbase
+> +    qtsensors
+> +    qca-qt5
+> +    qtkeychain
+> +    qscintilla
+> +    qtserialport
+> +    qtxmlpatterns
+> +  ] ++ lib.optional withGrass grass ++ lib.optional withWebKit qtwebkit
 
-  1 package built successfully:
-
-- xfce.xfce4settings (xfce.xfce4-settings)
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near lib/attrsets.nix:362:7:
-```
-    |
-362 |       value = f name (catAttrs name sets);
-    |       ^
-```
+Done.
