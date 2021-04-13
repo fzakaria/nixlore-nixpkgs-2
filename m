@@ -1,32 +1,50 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "1000101" <b1000101@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stretchly: 1.2.0 -> 1.5.0
-Date: Tue, 13 Apr 2021 11:04:45 +0000
-Message-ID: <119318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stretchly: 1.2.0 -> 1.5.0
+Date: Tue, 13 Apr 2021 11:04:46 +0000
+Message-ID: <119318.patch.50d382472804@nixpkgs.nixlore.dev>
+In-Reply-To: <119318@nixpkgs.nixlore.dev>
+References: <119318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119318/commits/50d3824728041ea202848a457c5ab3295abac2bc
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Resolves https://github.com/NixOS/nixpkgs/issues/119283
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119318
-base-commit: e629341f6b0398f3989b3385d6b08872716c5fa3
+ pkgs/applications/misc/stretchly/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/stretchly/default.nix b/pkgs/applications/misc/stretchly/default.nix
+index e1591810c5b1..6480fd6b2675 100644
+--- a/pkgs/applications/misc/stretchly/default.nix
++++ b/pkgs/applications/misc/stretchly/default.nix
+@@ -2,24 +2,21 @@
+ , lib
+ , fetchurl
+ , makeWrapper
+-, electron_9
++, electron
+ , common-updater-scripts
+ , writeShellScript
+ , jq
+ , makeDesktopItem
+ }:
+ 
+-let
+-  electron = electron_9;
+-in
+ stdenv.mkDerivation rec {
+ 
+   pname = "stretchly";
+-  version = "1.2.0";
++  version = "1.5.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/hovancik/stretchly/releases/download/v${version}/stretchly-${version}.tar.xz";
+-    sha256 = "07v9yk9qgya9ladfgbfkwwnbzvczs1cv6yn3zrg9rviyv8zlqjls";
++    sha256 = "19czwmwqsn82zdzln9zqqyl9sb3dm95gp58dqn1459gyinkzpvda";
+   };
+ 
+   icon = fetchurl {
