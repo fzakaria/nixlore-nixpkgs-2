@@ -1,15 +1,22 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/acme: Backport webroot fixes
-Date: Tue, 13 Apr 2021 01:03:37 +0000
-Message-ID: <118320.c818349124@nixpkgs.nixlore.dev>
-In-Reply-To: <118320@nixpkgs.nixlore.dev>
-References: <118320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] Support more FUSE packages on Darwin
+Date: Tue, 13 Apr 2021 01:42:29 +0000
+Message-ID: <118269.rc612069630@nixpkgs.nixlore.dev>
+In-Reply-To: <118269.rc611986456@nixpkgs.nixlore.dev>
+References: <118269@nixpkgs.nixlore.dev> <118269.rc611986456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118320#issuecomment-818349124
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118269#discussion_r612069630
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@m1cr0man I assume this fix has helped a number of people so far who are running it on their systems? Can you please confirm that a few people have imported this updated module into their `20.09` systems?
+> diff --git a/pkgs/os-specific/linux/afuse/default.nix b/pkgs/os-specific/linux/afuse/default.nix
+> @@ -11,11 +11,18 @@ stdenv.mkDerivation {
+>    nativeBuildInputs = [ autoreconfHook pkg-config ];
+>    buildInputs = [ fuse ];
+>  
+> +  postPatch = ''
+
+Fixed.
