@@ -1,46 +1,19 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hostapd: add patch for CVE-2021-30004
-Date: Tue, 13 Apr 2021 16:51:44 +0000
-Message-ID: <119347.patch.4480a056c93c@nixpkgs.nixlore.dev>
-In-Reply-To: <119347@nixpkgs.nixlore.dev>
-References: <119347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elementary-planner: 2.5.7 -> 2.6.9
+Date: Tue, 13 Apr 2021 16:51:51 +0000
+Message-ID: <119339.r634819965@nixpkgs.nixlore.dev>
+In-Reply-To: <119339@nixpkgs.nixlore.dev>
+References: <119339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119347/commits/4480a056c93c1197eb4ff8f93d763b041098c4e5
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119339#pullrequestreview-634819965
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In wpa_supplicant and hostapd 2.9, forging attacks may occur because
-AlgorithmIdentifier parameters are mishandled in tls/pkcs1.c and
-tls/x509v3.c.
+Approved.
 
-Fixes: CVE-2021-30004
----
- pkgs/os-specific/linux/hostapd/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+diff LGTM
 
-diff --git a/pkgs/os-specific/linux/hostapd/default.nix b/pkgs/os-specific/linux/hostapd/default.nix
-index 2b018c0267a6..5d4edc4f7e76 100644
---- a/pkgs/os-specific/linux/hostapd/default.nix
-+++ b/pkgs/os-specific/linux/hostapd/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, pkg-config, libnl, openssl, sqlite ? null }:
-+{ lib, stdenv, fetchurl, fetchpatch, pkg-config, libnl, openssl, sqlite ? null }:
- 
- stdenv.mkDerivation rec {
-   pname = "hostapd";
-@@ -43,6 +43,12 @@ stdenv.mkDerivation rec {
-       url = "https://w1.fi/security/2020-1/0003-WPS-UPnP-Handle-HTTP-initiation-failures-for-events-.patch";
-       sha256 = "12npqp2skgrj934wwkqicgqksma0fxz09di29n1b5fm5i4njl8d8";
-     })
-+    # In wpa_supplicant and hostapd 2.9, forging attacks may occur because AlgorithmIdentifier parameters are mishandled in tls/pkcs1.c and tls/x509v3.c.
-+    (fetchpatch {
-+      name = "CVE-2021-30004.patch";
-+      url = "https://w1.fi/cgit/hostap/patch/?id=a0541334a6394f8237a4393b7372693cd7e96f15";
-+      sha256 = "1gbhlz41x1ar1hppnb76pqxj6vimiypy7c4kq6h658637s4am3xg";
-+    })
-   ];
- 
-   outputs = [ "out" "man" ];
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
