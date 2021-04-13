@@ -1,31 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] remind: remove not required assert
-Date: Tue, 13 Apr 2021 13:49:40 +0000
-Message-ID: <119335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] remind: remove not required assert
+Date: Tue, 13 Apr 2021 13:49:41 +0000
+Message-ID: <119335.patch.98fdab6aeebd@nixpkgs.nixlore.dev>
+In-Reply-To: <119335@nixpkgs.nixlore.dev>
+References: <119335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119335/commits/98fdab6aeebdca72d689731d3628a657728aadd9
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119335
-base-commit: e002b635cd099b6d7bb671b32f753c830c074796
+ pkgs/tools/misc/remind/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/remind/default.nix b/pkgs/tools/misc/remind/default.nix
+index 7b6e3ca14233..293cc136c8c8 100644
+--- a/pkgs/tools/misc/remind/default.nix
++++ b/pkgs/tools/misc/remind/default.nix
+@@ -7,10 +7,6 @@
+ , tkremind ? true
+ }:
+ 
+-assert tkremind -> tk != null;
+-assert tkremind -> tcllib != null;
+-assert tkremind -> makeWrapper != null;
+-
+ let
+   inherit (lib) optional optionalString;
+   tclLibraries = lib.optionals tkremind [ tcllib tk ];
