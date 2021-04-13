@@ -1,20 +1,27 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.weasyprint: fix failing build
-Date: Tue, 13 Apr 2021 06:32:05 +0000
-Message-ID: <119270.rc612164731@nixpkgs.nixlore.dev>
-In-Reply-To: <119270.patch.902bef491bf3@nixpkgs.nixlore.dev>
-References: <119270@nixpkgs.nixlore.dev> <119270.patch.902bef491bf3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosOptionsDoc: add markdown formatting
+Date: Tue, 13 Apr 2021 06:34:05 +0000
+Message-ID: <119277.rc612165698@nixpkgs.nixlore.dev>
+In-Reply-To: <119277.patch.d12aba540657@nixpkgs.nixlore.dev>
+References: <119277@nixpkgs.nixlore.dev> <119277.patch.d12aba540657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119270#discussion_r612164731
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119277#discussion_r612165698
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
-> @@ -45,7 +46,13 @@ buildPythonPackage rec {
->  
->    propagatedBuildInputs = [ cairosvg pyphen cffi cssselect lxml html5lib tinycss pygobject2 ];
+> diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+> @@ -126,11 +126,37 @@ let
+> [...]
+> +  '';
+> +
+>  in {
+>    inherit optionsNix;
+> 
+>    optionsAsciiDoc = lib.concatStringsSep "\n" (lib.mapAttrsToList singleAsciiDoc optionsNix);
+> 
+> +  optionsMdDoc = lib.concatStringsSep "\n" (lib.mapAttrsToList singleMdDoc optionsNix);
 
-Could you please [remove](https://github.com/Kozea/WeasyPrint/blob/16725609095b6839e2cf2313e84e1ff052b41a49/pyproject.toml#L13) `pygobject2` from dependencies to allow build with `python39`?
+MD should be capital as it's an abbreviation
