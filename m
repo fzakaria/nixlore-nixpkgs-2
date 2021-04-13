@@ -1,15 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Merge staging-next into staging
-Date: Tue, 13 Apr 2021 07:36:55 +0000
-Message-ID: <119255.merged.1618299415@nixpkgs.nixlore.dev>
-In-Reply-To: <119255@nixpkgs.nixlore.dev>
-References: <119255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.yeelight: 0.5.4 -> 0.6.0
+Date: Tue, 13 Apr 2021 07:37:17 +0000
+Message-ID: <119298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119255
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119298
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cf5cca58d390457d70395220bf9e6b564b4355cc.
+###### Motivation for this change
+Update to latest upstream release 0.6.0
+
+Change log: https://gitlab.com/stavros/python-yeelight/-/blob/master/CHANGELOG.md#v060-2021-04-12
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119298
+base-commit: fc43a7fa4d3b6d1d19ab681cebcb4793a456cb09
