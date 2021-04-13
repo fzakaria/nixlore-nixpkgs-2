@@ -1,15 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] probe-run: init at 0.2.1
-Date: Tue, 13 Apr 2021 07:27:44 +0000
-Message-ID: <119287.merged.1618298864@nixpkgs.nixlore.dev>
-In-Reply-To: <119287@nixpkgs.nixlore.dev>
-References: <119287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mautrix-signal: init at 0.1.1
+Date: Tue, 13 Apr 2021 07:29:59 +0000
+Message-ID: <119285.c818511129@nixpkgs.nixlore.dev>
+In-Reply-To: <119285@nixpkgs.nixlore.dev>
+References: <119285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119287
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119285#issuecomment-818511129
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc43a7fa4d3b6d1d19ab681cebcb4793a456cb09.
+First of all, can you please remove at least my name from the commit before merging this? The problem is that as soon as somebody rebases master or cherry-picks the commit to somewhere else or whatever, I get a notification.
+
+While I'm happy to help if there are problems, I guess I have to decline the offer since I'm not using signal (or the bridge) and don't think that this will change soon, but thanks for asking! :)
