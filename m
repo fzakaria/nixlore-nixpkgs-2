@@ -1,71 +1,33 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: 2021.4.3 -> 2021.4.4
-Date: Tue, 13 Apr 2021 01:18:45 +0000
-Message-ID: <119276.patch.08caa8275806@nixpkgs.nixlore.dev>
-In-Reply-To: <119276@nixpkgs.nixlore.dev>
-References: <119276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosOptionsDoc: add markdown formatting
+Date: Tue, 13 Apr 2021 01:19:04 +0000
+Message-ID: <119277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119276/commits/08caa82758068a6e5c6cbfb8222bfd482eef1063
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119277
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 ++--
- pkgs/servers/home-assistant/default.nix            | 5 +++--
- 2 files changed, 5 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Add markdown support to nixosOptionsDoc. This is just to add another format, not generate nixos options documentation in markdown.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index e1ff8d96bb82..5e2e70c85fe3 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
- 
- {
--  version = "2021.4.3";
-+  version = "2021.4.4";
-   components = {
-     "abode" = ps: with ps; [ abodepy ];
-     "accuweather" = ps: with ps; [ accuweather ];
-@@ -549,7 +549,7 @@
-     "netgear_lte" = ps: with ps; [ ]; # missing inputs: eternalegypt
-     "netio" = ps: with ps; [ aiohttp-cors ]; # missing inputs: pynetio
-     "neurio_energy" = ps: with ps; [ ]; # missing inputs: neurio
--    "nexia" = ps: with ps; [ ]; # missing inputs: nexia
-+    "nexia" = ps: with ps; [ nexia ];
-     "nextbus" = ps: with ps; [ ]; # missing inputs: py_nextbusnext
-     "nextcloud" = ps: with ps; [ ]; # missing inputs: nextcloudmonitor
-     "nfandroidtv" = ps: with ps; [ ];
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 5e7e97924adc..d27c0b078b82 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -108,7 +108,7 @@ let
-   extraBuildInputs = extraPackages py.pkgs;
- 
-   # Don't forget to run parse-requirements.py after updating
--  hassVersion = "2021.4.3";
-+  hassVersion = "2021.4.4";
- 
- in with py.pkgs; buildPythonApplication rec {
-   pname = "homeassistant";
-@@ -127,7 +127,7 @@ in with py.pkgs; buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     rev = version;
--    sha256 = "00jgnk8vssvk7mdnlijwddwaj56hs1hcyw83r1jqhn5nk5qj3b7q";
-+    sha256 = "1p36ymjhirl32ax3xxdg9ia089jw1klww5imq18r6ksajafr78ys";
-   };
- 
-   # leave this in, so users don't have to constantly update their downstream patch handling
-@@ -300,6 +300,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "mqtt_room"
-     "mqtt_statestream"
-     "mullvad"
-+    "nexia"
-     "notify"
-     "notion"
-     "number"
+###### Things done
+Tested with some smaller option sets.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119277
+base-commit: bb2dd3ea9438a0e2692f533c5a9678055d52fb6b
