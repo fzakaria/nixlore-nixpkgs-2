@@ -1,17 +1,19 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.0.163 -> 0.0.170
-Date: Mon, 12 Apr 2021 19:37:50 +0000
-Message-ID: <111749.r633899873@nixpkgs.nixlore.dev>
-In-Reply-To: <111749@nixpkgs.nixlore.dev>
-References: <111749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/quake3-server: Init
+Date: Tue, 13 Apr 2021 02:49:07 +0000
+Message-ID: <111951.r634126842@nixpkgs.nixlore.dev>
+In-Reply-To: <111951@nixpkgs.nixlore.dev>
+References: <111951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111749#pullrequestreview-633899873
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111951#pullrequestreview-634126842
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
+Yeah, this looks good. @bb2020 do you approve? Any objections to merging?
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
