@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stevenroose" <stevenroose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cinnabar: 0.5.6 -> 0.5.7
-Date: Tue, 13 Apr 2021 12:59:41 +0000
-Message-ID: <119328.merged.1618318781@nixpkgs.nixlore.dev>
-In-Reply-To: <119328@nixpkgs.nixlore.dev>
-References: <119328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add PeerTube package (v3.1.0), without module
+Date: Tue, 13 Apr 2021 13:02:14 +0000
+Message-ID: <119319.rc612425187@nixpkgs.nixlore.dev>
+In-Reply-To: <119319.rc612381850@nixpkgs.nixlore.dev>
+References: <119319@nixpkgs.nixlore.dev> <119319.rc612381850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119328
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119319#discussion_r612425187
+X-GitHub-Login: stevenroose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 888d813f54c6f882a821c1a2594764fa872ae646.
+> diff --git a/pkgs/servers/peertube/server.nix b/pkgs/servers/peertube/server.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    '';
+> +
+> +    installPhase = ''
+> +      mkdir $out
+> +      cp -a dist $out
+> +    '';
+> +
+> +    buildInputs = [ nodejs ];
+
+Oh cool thanks. I pushed a change already that makes sure it's using the same nodejs version as default.nix.
