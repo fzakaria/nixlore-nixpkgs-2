@@ -1,15 +1,33 @@
-From: "greizgh" <greizgh@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsearpc: build python3 package
-Date: Tue, 13 Apr 2021 21:25:09 +0000
-Message-ID: <119366.c819065000@nixpkgs.nixlore.dev>
-In-Reply-To: <119366@nixpkgs.nixlore.dev>
-References: <119366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] spotify-adblock: init at 1.4
+Date: Tue, 13 Apr 2021 21:34:35 +0000
+Message-ID: <119367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119366#issuecomment-819065000
-X-GitHub-Login: greizgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119367
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Super fast review @SuperSandro2000 ! Thanks for your feedback, I addressed your remarks.
+###### Motivation for this change
+
+remove ads from "spotify free"
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119367
+base-commit: 2b03b8deb839e937261e421fd1e4040d259c3531
