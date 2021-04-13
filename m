@@ -1,33 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.weasyprint: fix failing build
-Date: Tue, 13 Apr 2021 02:09:20 +0000
-Message-ID: <119270.rc612078203@nixpkgs.nixlore.dev>
-In-Reply-To: <119270.patch.902bef491bf3@nixpkgs.nixlore.dev>
-References: <119270@nixpkgs.nixlore.dev> <119270.patch.902bef491bf3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Init Mobilizon
+Date: Tue, 13 Apr 2021 02:16:02 +0000
+Message-ID: <119132.c818380726@nixpkgs.nixlore.dev>
+In-Reply-To: <119132@nixpkgs.nixlore.dev>
+References: <119132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119270#discussion_r612078203
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#issuecomment-818380726
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
-> @@ -45,7 +45,10 @@ buildPythonPackage rec {
->  
->    propagatedBuildInputs = [ cairosvg pyphen cffi cssselect lxml html5lib tinycss pygobject2 ];
->  
-> +  # pango.patch can be removed after next release of weasyprint, see:
-> +  # https://github.com/Kozea/WeasyPrint/issues/1333#issuecomment-818062970
->    patches = [
-> +    ./pango.patch
-
-Can we use `fetchpatch` here instead?
-
-```suggestion
-    (fetchpatch {
-      # https://github.com/Kozea/WeasyPrint/issues/1333#issuecomment-818062970
-      url = "https://github.com/Kozea/WeasyPrint/commit/47043a1fd7e50a892b9836466f521df85d597c44.patch";
-      sha256 = "0000000000000000000000000000000000000000000000000000000000000000";
-    })
-```
+About the runtime.exs issue,
+the maintainers have answered that there is a docker.exs file in config
+https://framagit.org/framasoft/mobilizon/-/blob/master/config/docker.exs
+that they use as a runtime.exs and in the building of the docker image, they rename that to runtime.exs.
+I'm just saying that if you feels it helps you, use it. Otherwise feel free to proceed in the way you think is best, you are the maintainer after all.
