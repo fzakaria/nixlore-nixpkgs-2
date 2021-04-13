@@ -1,13 +1,13 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.weasyprint: fix failing build
-Date: Tue, 13 Apr 2021 06:51:51 +0000
-Message-ID: <119270.rc612174732@nixpkgs.nixlore.dev>
+Date: Tue, 13 Apr 2021 06:56:31 +0000
+Message-ID: <119270.rc612177243@nixpkgs.nixlore.dev>
 In-Reply-To: <119270.rc612164731@nixpkgs.nixlore.dev>
 References: <119270@nixpkgs.nixlore.dev> <119270.rc612164731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119270#discussion_r612174732
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119270#discussion_r612177243
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,4 +17,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    propagatedBuildInputs = [ cairosvg pyphen cffi cssselect lxml html5lib tinycss pygobject2 ];
 
-I think it's because long ago they depended on Cairo, but [they got rid of that dependency](https://github.com/Kozea/WeasyPrint/issues/841#issuecomment-761569954). So... probably safe?
+I think the absence of `pygobject2` in their [pyproject.toml](https://github.com/Kozea/WeasyPrint/blob/16725609095b6839e2cf2313e84e1ff052b41a49/pyproject.toml#L13) speaks for itself and since tests are passing it should be safe to remove.
