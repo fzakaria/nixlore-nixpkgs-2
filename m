@@ -1,15 +1,33 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adopt a convention for a *persistent* mutable systemd unit directory.
-Date: Tue, 13 Apr 2021 12:55:17 +0000
-Message-ID: <119306.c818712766@nixpkgs.nixlore.dev>
-In-Reply-To: <119306@nixpkgs.nixlore.dev>
-References: <119306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/submitting-changes: remove incorrect remark
+Date: Tue, 13 Apr 2021 12:56:39 +0000
+Message-ID: <119331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119306#issuecomment-818712766
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119331
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why don't we use `/usr/lib/systemd`? It is the place designated by upstream for units to be installed by the "pacckage manager" (`nixos-rebuild` in our case) and it would allow us use of `systemctl mask`.
+Tests don't only apply to NixOS modules, see for example https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/vscodium.nix
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119331
+base-commit: c7695f95d92067646c7cbfcd16dc795cd93475fe
