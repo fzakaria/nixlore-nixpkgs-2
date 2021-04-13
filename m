@@ -1,15 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_clight:_4.2_=E2=86=92_4.5?=
-Date: Tue, 13 Apr 2021 16:52:58 +0000
-Message-ID: <119337.merged.1618332778@nixpkgs.nixlore.dev>
-In-Reply-To: <119337@nixpkgs.nixlore.dev>
-References: <119337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] todofi.sh: init at 1.0.0
+Date: Tue, 13 Apr 2021 16:54:04 +0000
+Message-ID: <119334.rc612620136@nixpkgs.nixlore.dev>
+In-Reply-To: <119334.patch.599e88c994a0@nixpkgs.nixlore.dev>
+References: <119334@nixpkgs.nixlore.dev> <119334.patch.599e88c994a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119334#discussion_r612620136
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 207618027816b19e839c4a16f4a81090fa8c20fe.
+> diff --git a/pkgs/applications/office/todofi.sh/default.nix b/pkgs/applications/office/todofi.sh/default.nix
+> @@ -0,0 +1,27 @@
+> +{ lib, stdenv, fetchFromGitHub }:
+> +let
+> +  version = "1.0.0";
+> +in stdenv.mkDerivation {
+> +  pname = "todofi.sh";
+> +  inherit version;
+
+```suggestion
+{ lib, stdenv, fetchFromGitHub }:
+
+stdenv.mkDerivation rec {
+  pname = "todofi.sh";
+  version = "1.0.0";
+```
