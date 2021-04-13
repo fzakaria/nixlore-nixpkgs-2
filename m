@@ -1,17 +1,35 @@
-From: "karthikiyengar" <karthikiyengar@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ardour does not find LADSPA Plugins
-Date: Tue, 13 Apr 2021 07:46:34 +0000
-Message-ID: <119265.c818522120@nixpkgs.nixlore.dev>
-In-Reply-To: <119265@nixpkgs.nixlore.dev>
-References: <119265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lowdown: 0.8.3 -> 0.8.4
+Date: Tue, 13 Apr 2021 07:47:29 +0000
+Message-ID: <119300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119265#issuecomment-818522120
-X-GitHub-Login: karthikiyengar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119300
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the examples, I got it to work! I'm not sure how other distros handle it, but as @mitchmindtree mentioned, it'd be super cool if the paths were picked up automatically! 
+https://github.com/kristapsdz/lowdown/blob/148f9b2f586c41b7e36e73009db43ea68c7a1a4d/versions.xml#L1083-L1097
 
-Feel free to close the issue as appropriate :-)
+Enable test suite.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119300
+base-commit: fc43a7fa4d3b6d1d19ab681cebcb4793a456cb09
