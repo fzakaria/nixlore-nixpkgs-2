@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] methane: init at 2.0.1
-Date: Tue, 13 Apr 2021 21:43:27 +0000
-Message-ID: <118377.rc612796328@nixpkgs.nixlore.dev>
-In-Reply-To: <118377.patch.55dc257d9f36@nixpkgs.nixlore.dev>
-References: <118377@nixpkgs.nixlore.dev> <118377.patch.55dc257d9f36@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/acme: Backport webroot fixes
+Date: Tue, 13 Apr 2021 22:10:08 +0000
+Message-ID: <118320.c819085910@nixpkgs.nixlore.dev>
+In-Reply-To: <118320@nixpkgs.nixlore.dev>
+References: <118320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118377#discussion_r612796328
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118320#issuecomment-819085910
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/clanlib/default.nix b/pkgs/development/libraries/clanlib/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    xlibsWrapper
-> +    alsaLib
-> +    libXrender
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/sphair/ClanLib";
-> +    description = "ClanLib is a cross platform toolkit library with a primary focus on game creation";
-
-```suggestion
-    description = "A cross platform toolkit library with a primary focus on game creation";
-```
+I asked some people to give this a test in #115976 but regardless there would be no reason I can think of that this would have a different effect on 20.09 as it does on master. I have a lot of confidence in the test suite at this point too. Historically though someone does end up finding a new issue every time a change is made to security.acme, so I'll likely end up eating my words 🙄 😛
