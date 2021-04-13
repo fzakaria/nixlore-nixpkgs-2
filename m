@@ -1,162 +1,33 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "yeetpro420" <yeetpro420@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins: cleanup overrides arguments
-Date: Tue, 13 Apr 2021 18:28:27 +0000
-Message-ID: <119356.patch.c486c185eca6@nixpkgs.nixlore.dev>
-In-Reply-To: <119356@nixpkgs.nixlore.dev>
-References: <119356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fcitx5-m17n: init at 5.0.4
+Date: Tue, 13 Apr 2021 18:33:50 +0000
+Message-ID: <119357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119356/commits/c486c185eca6b8ea563038aa47c1bf5aa92264d5
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119357
+X-GitHub-Login: yeetpro420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/overrides.nix | 110 +++++++++++++++-------------
- 1 file changed, 58 insertions(+), 52 deletions(-)
+###### Motivation for this change
+m17n is only packaged for fcitx4 and ibus.
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index 0059f0257536..7e12d083c32f 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -1,81 +1,87 @@
- { lib
- , stdenv
--, python
--, cmake
--, meson
--, vim
--, ruby
--, which
-+
-+  # nixpkgs functions
-+, buildGoModule
-+, buildVimPluginFrom2Nix
- , fetchFromGitHub
--, fetchurl
- , fetchpatch
--, llvmPackages
-+, fetchurl
-+, substituteAll
-+
-+  # Language dependencies
-+, python
-+, python3
- , rustPlatform
--, buildGoModule
--, pkg-config
--, curl
--, openssl
--, libgit2
--, libiconv
--, xkb-switch
-+
-+  # Misc dependencies
-+, Cocoa
-+, code-minimap
-+, dasht
-+, direnv
- , fzf
-+, gnome3
-+, khard
-+, languagetool
-+, llvmPackages
-+, meson
-+, nim
-+, nodePackages
- , skim
-+, sqlite
- , stylish-haskell
--, python3
-+, tabnine
-+, vim
-+, which
-+, xkb-switch
-+, ycmd
-+
-+  # command-t dependencies
-+, rake
-+, ruby
-+
-+  # cpsm dependencies
- , boost
-+, cmake
- , icu
- , ncurses
--, ycmd
--, rake
--, gobject-introspection
--, glib
--, wrapGAppsHook
--, substituteAll
--, languagetool
--, tabnine
- 
--, Cocoa
-+  # LanguageClient-neovim dependencies
- , CoreFoundation
- , CoreServices
- 
--, buildVimPluginFrom2Nix
--, nodePackages
--, dasht
--, sqlite
--, code-minimap
-+  # sved dependencies
-+, glib
-+, gobject-introspection
-+, wrapGAppsHook
- 
--  # deoplete-khard dependency
--, khard
-+  # vim-clap dependencies
-+, curl
-+, libgit2
-+, libiconv
-+, openssl
-+, pkg-config
- 
--  # vim-go dependencies
-+# vim-go dependencies
- , asmfmt
- , delve
- , errcheck
-+, gnused
-+, go-motion
-+, go-tools
-+, gocode
-+, gocode-gomod
- , godef
-+, gogetdoc
-+, golangci-lint
- , golint
- , gomodifytags
-+, gopls
- , gotags
- , gotools
--, go-motion
--, gnused
--, reftools
--, gogetdoc
--, golangci-lint
--, impl
- , iferr
--, gocode
--, gocode-gomod
--, go-tools
--, gopls
--
--  # direnv-vim dependencies
--, direnv
--
--  # vCoolor dependency
--, gnome3
--
--  # fruzzy dependency
--, nim
-+, impl
-+, reftools
- }:
- 
- self: super: {
+###### Things done
+Add fcitx5-m17n as a new package.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119357
+base-commit: be07f22e465825f4465a754725c4be27565f2bff
