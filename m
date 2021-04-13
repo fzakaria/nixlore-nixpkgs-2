@@ -1,17 +1,21 @@
-From: "hjones2199" <hjones2199@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lbry: init at 0.50.2
-Date: Tue, 13 Apr 2021 02:34:01 +0000
-Message-ID: <119281.r634120968@nixpkgs.nixlore.dev>
-In-Reply-To: <119281@nixpkgs.nixlore.dev>
-References: <119281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.weasyprint: fix failing build
+Date: Tue, 13 Apr 2021 02:34:16 +0000
+Message-ID: <119270.c818386831@nixpkgs.nixlore.dev>
+In-Reply-To: <119270@nixpkgs.nixlore.dev>
+References: <119270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119281#pullrequestreview-634120968
-X-GitHub-Login: hjones2199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119270#issuecomment-818386831
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 119270` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Lacking meta section, and is extracting from the AppImage the best way to build this? It may unecessarily limit availability if upstream supports non x86_64 architectures.
+  3 packages built:
+
+- python38Packages.weasyprint
+- xml2rfc (python38Packages.xml2rfc)
+- sourcehut.metasrht
