@@ -1,24 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inotify-tools: 3.20.2.2 -> 3.20.11.0
-Date: Wed, 14 Apr 2021 19:09:57 +0000
-Message-ID: <119450.rc613519348@nixpkgs.nixlore.dev>
-In-Reply-To: <119450.patch.6649c6d75c8a@nixpkgs.nixlore.dev>
-References: <119450@nixpkgs.nixlore.dev> <119450.patch.6649c6d75c8a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igraph: 0.9.1 -> 0.9.2
+Date: Wed, 14 Apr 2021 19:10:35 +0000
+Message-ID: <119447.rc613519704@nixpkgs.nixlore.dev>
+In-Reply-To: <119447.patch.63bc9709d255@nixpkgs.nixlore.dev>
+References: <119447@nixpkgs.nixlore.dev> <119447.patch.63bc9709d255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119450#discussion_r613519348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119447#discussion_r613519704
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/inotify-tools/default.nix b/pkgs/development/tools/misc/inotify-tools/default.nix
-> @@ -2,22 +2,15 @@
+> diff --git a/pkgs/development/libraries/igraph/default.nix b/pkgs/development/libraries/igraph/default.nix
+> @@ -22,23 +22,15 @@
 > [...]
->      owner = "rvoicilas";
+>      repo = pname;
 >      rev = version;
-> -    sha256 = "1r12bglkb0bkqff6kgxjm81hk6z20nrxq3m7iv15d4nrqf9pm7s0";
-> +    sha256 = "1m8avqccrhm38krlhp88a7v949f3hrzx060bbrr5dp5qw2nmw9j2";
+> -    sha256 = "sha256-i6Zg6bfHZ9NHwqCouX9m9YqD0VtiWW8DEkxS0hdUyIE=";
+> +    sha256 = "sha256-Ylw02Mz9H4wIWfq59za/X7xfhgW9o0DNU55nLFqeUeo=";
 >    };
 >  
 > -  patches = [
