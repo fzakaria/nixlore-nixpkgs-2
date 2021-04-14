@@ -1,43 +1,34 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "libcxxabi: don't depend on libunwind"
-Date: Wed, 14 Apr 2021 22:32:24 +0000
-Message-ID: <119479.patch.5e0c84ab9f08@nixpkgs.nixlore.dev>
-In-Reply-To: <119479@nixpkgs.nixlore.dev>
-References: <119479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [gnome-40] vala_0_52: 0.52.0 -> 0.52.2
+Date: Wed, 14 Apr 2021 22:34:11 +0000
+Message-ID: <119480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119479/commits/5e0c84ab9f086a071976a2b27c10f466c136478e
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119480
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 76b54c75b3bc7a17ffaa20a862246f1d7fe89b58 and brings
-llvmPackages_7.libcxxabi in line again with what the other llvmPackages
-sets are doing again (with llvmPackages_7 being the sole outlier).
+###### Motivation for this change
+Just a version bump. I've not run across any GNOME 40 related issues while running it for the last week so I don't have much else I can think to contribute right now.
 
-This also fixes an evaluation error of llvmPackages_7.libcxxabi if
-stdenv.hostPlatform.useLLVM is true as the nonexistant libunwind
-argument would be overridden.
+For #117081
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/llvm/7/libc++abi/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/llvm/7/libc++abi/default.nix b/pkgs/development/compilers/llvm/7/libc++abi/default.nix
-index 84c478651416..460dc6c2c97c 100644
---- a/pkgs/development/compilers/llvm/7/libc++abi/default.nix
-+++ b/pkgs/development/compilers/llvm/7/libc++abi/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, cmake, fetch, libcxx, llvm, version
-+{ lib, stdenv, cmake, fetch, libcxx, libunwind, llvm, version
- , standalone ? false
-   # on musl the shared objects don't build
- , enableShared ? !stdenv.hostPlatform.isStatic
-@@ -11,6 +11,7 @@ stdenv.mkDerivation {
-   src = fetch "libcxxabi" "1zcqxsdjhawgz1cvpk07y3jl6fg9p3ay4nl69zsirqb2ghgyhhb2";
- 
-   nativeBuildInputs = [ cmake ];
-+  buildInputs = lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD && !stdenv.hostPlatform.isWasm) libunwind;
- 
-   postUnpack = ''
-     unpackFile ${libcxx.src}
+GitHub: https://github.com/NixOS/nixpkgs/pull/119480
+base-commit: 5f0bceb6a5de1fc893ff3c550f1439e10105222e
