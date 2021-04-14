@@ -1,48 +1,36 @@
-From: "John Ericson" <git@JohnEricson.me>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fetch{cvs,svn}: Hack around splicing annoyance
-Date: Wed, 14 Apr 2021 21:45:13 +0000
-Message-ID: <119465.patch.0cbf687e0775@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "netbsd: take fetchcvs from buildPackages to fix eval"
+Date: Wed, 14 Apr 2021 21:45:14 +0000
+Message-ID: <119465.patch.2dba1df37e6e@nixpkgs.nixlore.dev>
 In-Reply-To: <119465@nixpkgs.nixlore.dev>
 References: <119465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119465/commits/0cbf687e077589c2af52e1c4438abe13437f98a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119465/commits/2dba1df37e6e9aecbdd50556647b0a11dc3cc209
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If too many things don't eval because of cycles or whatever, splicing
-breaks down.
----
- pkgs/top-level/all-packages.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+This reverts commit 6dff63294a8bd264c8b93f89c721022de2abb072.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 98b92758541d..10a37e20438f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -375,7 +375,10 @@ in
+We have a more general fix now, so don't need this any more.
+---
+ pkgs/os-specific/bsd/netbsd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
+index ab202c275ac8..b86891352f07 100644
+--- a/pkgs/os-specific/bsd/netbsd/default.nix
++++ b/pkgs/os-specific/bsd/netbsd/default.nix
+@@ -1,8 +1,8 @@
+-{ stdenv, stdenvNoCC, lib, groff, mandoc, zlib, bison, flex
++{ stdenv, stdenvNoCC, fetchcvs, lib, groff, mandoc, zlib, bison, flex
+ , writeText, buildPackages, splicePackages, symlinkJoin }:
  
-   fetchbzr = callPackage ../build-support/fetchbzr { };
- 
--  fetchcvs = callPackage ../build-support/fetchcvs { };
-+  fetchcvs = if stdenv.buildPlatform != stdenv.hostPlatform
-+    # hack around splicing being crummy with things that (correctly) don't eval.
-+    then buildPackages.fetchcvs
-+    else callPackage ../build-support/fetchcvs { };
- 
-   fetchdarcs = callPackage ../build-support/fetchdarcs { };
- 
-@@ -427,7 +430,10 @@ in
- 
-   fetchs3 = callPackage ../build-support/fetchs3 { };
- 
--  fetchsvn = callPackage ../build-support/fetchsvn { };
-+  fetchsvn = if stdenv.buildPlatform != stdenv.hostPlatform
-+    # hack around splicing being crummy with things that (correctly) don't eval.
-+    then buildPackages.fetchsvn
-+    else callPackage ../build-support/fetchsvn { };
- 
-   fetchsvnrevision = import ../build-support/fetchsvnrevision runCommand subversion;
- 
+ let
+-  fetchNetBSD = path: version: sha256: buildPackages.fetchcvs {
++  fetchNetBSD = path: version: sha256: fetchcvs {
+     cvsRoot = ":pserver:anoncvs@anoncvs.NetBSD.org:/cvsroot";
+     module = "src/${path}";
+     inherit sha256;
