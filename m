@@ -1,26 +1,28 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Two copies of dylibbundler
-Date: Wed, 14 Apr 2021 22:35:38 +0000
-Message-ID: <119385.c819893483@nixpkgs.nixlore.dev>
-In-Reply-To: <119385@nixpkgs.nixlore.dev>
-References: <119385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydantic: 1.8 -> 1.8.1
+Date: Wed, 14 Apr 2021 22:37:44 +0000
+Message-ID: <119477.c819894327@nixpkgs.nixlore.dev>
+In-Reply-To: <119477@nixpkgs.nixlore.dev>
+References: <119477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119385#issuecomment-819893483
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119477#issuecomment-819894327
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Happy to yield maintainership to @alexfmpe, but if we remove mine, idallly include the change that makes it propagate the dependency on otool (See #103163 and subsequent refinements.)
+Result of `nixpkgs-review pr 119477` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Mine's over two years old so might be best to just keep your implementation as it's basically a bump I think.
+  2 packages failed to build:
 
-> We could also keep both of you as maintainers.
+- python38Packages.fastapi
+- python39Packages.fastapi
 
-I have no problems with being co-maintainer or yielding it over. Have barely touched mac for a year.
+  5 packages built:
 
-
-> I think the only decision left then is whether to call it "dylibbundler" or "macdylibbundler", given that you didn't find the one that was called "dylibbundler", but someone searching for "dylibbundler" would find "macdylibbundler", maybe it makes sense to call it "macdylibbundler"? Maybe leave a package alias so "dylibbundler" will continue to work as a package name. I don't know if we try to avoid package aliases or not.
-
-Makes sense to me
+- jellyfin-mpv-shim
+- python38Packages.hypothesis-auto
+- python38Packages.pydantic
+- python39Packages.hypothesis-auto
+- python39Packages.pydantic
