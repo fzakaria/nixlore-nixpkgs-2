@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kubernetes: allow merging multiple definitions of extraOpts
-Date: Wed, 14 Apr 2021 15:15:16 +0000
-Message-ID: <119426.c819598363@nixpkgs.nixlore.dev>
-In-Reply-To: <119426@nixpkgs.nixlore.dev>
-References: <119426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbsd: take fetchcvs from buildPackages to fix eval
+Date: Wed, 14 Apr 2021 15:21:20 +0000
+Message-ID: <119430.c819603003@nixpkgs.nixlore.dev>
+In-Reply-To: <119430@nixpkgs.nixlore.dev>
+References: <119430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119426#issuecomment-819598363
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119430#issuecomment-819603003
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/502
+This sort of thing is supposed not to matter, because openssl is a native build input to the fetcher so it will not be the netbsd `cc` getting inspected, but I've found due to the demonic behavior of splicing things like this often do anyways, so this is a find workaround. Thanks!
