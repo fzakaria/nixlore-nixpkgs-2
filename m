@@ -1,27 +1,23 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.surt: init at 0.3.1
-Date: Wed, 14 Apr 2021 17:32:43 +0000
-Message-ID: <119441.rc613443412@nixpkgs.nixlore.dev>
-In-Reply-To: <119441.patch.a3354dc39c44@nixpkgs.nixlore.dev>
-References: <119441@nixpkgs.nixlore.dev> <119441.patch.a3354dc39c44@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotatogram-desktop: 1.2 -> 1.4
+Date: Wed, 14 Apr 2021 17:32:50 +0000
+Message-ID: <119390.rc613443491@nixpkgs.nixlore.dev>
+In-Reply-To: <119390.rc613200020@nixpkgs.nixlore.dev>
+References: <119390@nixpkgs.nixlore.dev> <119390.rc613200020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119441#discussion_r613443412
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119390#discussion_r613443491
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/surt/default.nix b/pkgs/development/python-modules/surt/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytestCheckHook
-> +    pytest-cov
-> +  ];
-> +
-> +  checkPhase = ''
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -23950,7 +23950,7 @@ in
+>  
+>    kooha = callPackage ../applications/video/kooha { };
+>  
+> -  kotatogram-desktop = libsForQt514.callPackage ../applications/networking/instant-messengers/telegram/kotatogram-desktop { };
+> +  kotatogram-desktop = qt5.callPackage ../applications/networking/instant-messengers/telegram/kotatogram-desktop { };
 
-Why the custom checkPhase? You already have pytestCheckHook?
+libsForQt5 allows changing the qt version used. I don't think we need this here but otherwise it is the same.
