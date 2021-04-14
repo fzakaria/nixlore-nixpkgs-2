@@ -1,61 +1,35 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] koka: make sure runtime dependencies are host -> target
-Date: Wed, 14 Apr 2021 21:52:14 +0000
-Message-ID: <119468.patch.96780d6d8ab8@nixpkgs.nixlore.dev>
-In-Reply-To: <119468@nixpkgs.nixlore.dev>
-References: <119468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulseaudio-dlna: unstable-2017-11-01 -> unstable-2019-02-09
+Date: Wed, 14 Apr 2021 21:55:37 +0000
+Message-ID: <119469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119468/commits/96780d6d8ab8085850818a00168a7fe103239181
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119469
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-buildPackages.stdenv.cc.cc is a C compiler that runs on the build
-platform and produces binaries for the host platform. This is not
-what we want. Also pkgsHostTarget.stdenv.cc is not the compiler we
-want as stdenv always runs on the previous stage so to say (the stdenv
-is used to build the package set, in the case of cross compiling
-this is not done natively). Thus pkgsHostTarget.targetPackages.stdenv.cc
-is what we want.
----
- pkgs/development/compilers/koka/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/koka/default.nix b/pkgs/development/compilers/koka/default.nix
-index 087b0ad1153b..6523dcca2f62 100644
---- a/pkgs/development/compilers/koka/default.nix
-+++ b/pkgs/development/compilers/koka/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPackages, cmake, gnumake, makeWrapper, mkDerivation, fetchFromGitHub
-+{ stdenv, pkgsHostTarget, cmake, makeWrapper, mkDerivation, fetchFromGitHub
- , alex, array, base, bytestring, cond, containers, directory, extra
- , filepath, haskeline, hpack, hspec, hspec-core, json, lib, mtl
- , parsec, process, regex-compat, text, time }:
-@@ -18,11 +18,12 @@ let
-     src = "${src}/kklib";
-     nativeBuildInputs = [ cmake ];
-   };
-+  inherit (pkgsHostTarget.targetPackages.stdenv) cc;
-   runtimeDeps = [
--    buildPackages.stdenv.cc
--    buildPackages.stdenv.cc.bintools.bintools
--    gnumake
--    cmake
-+    cc
-+    cc.bintools.bintools
-+    pkgsHostTarget.gnumake
-+    pkgsHostTarget.cmake
-   ];
- in
- mkDerivation rec {
-@@ -42,7 +43,7 @@ mkDerivation rec {
-     cp -a contrib $out/share/koka/v${version}
-     cp -a kklib $out/share/koka/v${version}
-     wrapProgram "$out/bin/koka" \
--      --set CC "${lib.getBin buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc" \
-+      --set CC "${lib.getBin cc}/bin/${cc.targetPrefix}cc" \
-       --prefix PATH : "${lib.makeSearchPath "bin" runtimeDeps}"
-   '';
-   doCheck = false;
+Fixes https://github.com/NixOS/nixpkgs/issues/108394
+
+Part of https://github.com/NixOS/nixpkgs/issues/101964
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119469
+base-commit: b12705711cc7c135014a0122ce50b0f526b27a63
