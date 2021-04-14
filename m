@@ -1,15 +1,15 @@
-From: "enderger" <enderger@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: appimage-run cache requires sudo to remove
-Date: Wed, 14 Apr 2021 18:33:44 +0000
-Message-ID: <119442.c819742451@nixpkgs.nixlore.dev>
-In-Reply-To: <119442@nixpkgs.nixlore.dev>
-References: <119442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplenote: 2.8.0 -> 2.9.0
+Date: Wed, 14 Apr 2021 18:34:36 +0000
+Message-ID: <119161.merged.1618425276@nixpkgs.nixlore.dev>
+In-Reply-To: <119161@nixpkgs.nixlore.dev>
+References: <119161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119442#issuecomment-819742451
-X-GitHub-Login: enderger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119161
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien I think the files keep their ownership when converted to an AppImage, some of which were originally created as root.
+Merged into master as 51c9228cc5ee64c1f1fed19a47e9865b476f2476.
