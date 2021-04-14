@@ -1,27 +1,27 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] julia: cleanup/reorganisation
-Date: Wed, 14 Apr 2021 02:59:13 +0000
-Message-ID: <117881.rc612903383@nixpkgs.nixlore.dev>
-In-Reply-To: <117881.rc612582636@nixpkgs.nixlore.dev>
-References: <117881@nixpkgs.nixlore.dev> <117881.rc612582636@nixpkgs.nixlore.dev>
+Date: Wed, 14 Apr 2021 03:01:30 +0000
+Message-ID: <117881.rc612903988@nixpkgs.nixlore.dev>
+In-Reply-To: <117881.patch.0f3096d03925@nixpkgs.nixlore.dev>
+References: <117881@nixpkgs.nixlore.dev> <117881.patch.0f3096d03925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117881#discussion_r612903383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117881#discussion_r612903988
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/patches/1.6/0005-nix-Enable-parallel-unit-tests-for-sandbox.patch b/pkgs/development/compilers/julia/patches/1.6/0005-nix-Enable-parallel-unit-tests-for-sandbox.patch
-> @@ -0,0 +1,30 @@
-> [...]
-> ++++ b/test/runtests.jl
-> +@@ -83,8 +83,9 @@ prepend!(tests, linalg_tests)
-> + import LinearAlgebra
-> + cd(@__DIR__) do
-> +     n = 1
-> +-    if net_on
-> +-        n = min(Sys.CPU_THREADS, length(tests))
-> ++    if net_on || haskey(ENV, "NIX_BUILD_CORES")
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -326,8 +326,11 @@ mapAliases ({
+>    kodiGBM = kodi-gbm;
+>    kodiPlain = kodi;
+>    kodiPlainWayland = kodi-wayland;
+> -  julia_07 = throw "julia_07 is deprecated in favor of julia_10 LTS"; # added 2020-09-15
+> -  julia_11 = throw "julia_11 is deprecated in favor of latest Julia version"; # added 2020-09-15
+> +  julia_07 = throw "julia_07 has been deprecated in favor of the latest LTS version"; # added 2020-09-15
+> +  julia_1 = throw "julia_1 has been deprecated in favor of julia-stable and julia-lts as it was ambiguous"; # added 2021-03-13
 
-What's the hesitation with `if true`? The entire source tree that we're operating in is ephemeral, no?
+```suggestion
+  julia_1 = throw "julia_1 has been deprecated in favor of julia_10 as it was ambiguous"; # added 2021-03-13
+```
