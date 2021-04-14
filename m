@@ -1,17 +1,20 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adopt a convention for a *persistent* mutable systemd unit directory.
-Date: Wed, 14 Apr 2021 21:02:02 +0000
-Message-ID: <119306.c819829651@nixpkgs.nixlore.dev>
-In-Reply-To: <119306@nixpkgs.nixlore.dev>
-References: <119306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] corosync: 2.4.5 -> 3.1.2; kronosnet: init at 1.20
+Date: Wed, 14 Apr 2021 21:02:08 +0000
+Message-ID: <119460.c819829717@nixpkgs.nixlore.dev>
+In-Reply-To: <119460@nixpkgs.nixlore.dev>
+References: <119460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119306#issuecomment-819829651
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119460#issuecomment-819829717
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@deliciouslytyped I didn't like this change in the beginning either, but making `SYSTEMD_UNIT_PATH` configurable solved the problem for me.
+Result of `nixpkgs-review pr 119460` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I have also readded the Dysnomia module that now uses this new configuration property to provide a mutable persistent systemd folder.
+  2 packages built:
+
+- corosync
+- kronosnet
