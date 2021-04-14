@@ -1,56 +1,52 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] factorio-experimental: 1.1.31 -> 1.1.32
-Date: Wed, 14 Apr 2021 12:00:05 +0000
-Message-ID: <119416.patch.ca8374e0225b@nixpkgs.nixlore.dev>
-In-Reply-To: <119416@nixpkgs.nixlore.dev>
-References: <119416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openapi-generator-cli: Use headless jre
+Date: Wed, 14 Apr 2021 12:05:15 +0000
+Message-ID: <119405.c819466348@nixpkgs.nixlore.dev>
+In-Reply-To: <119405@nixpkgs.nixlore.dev>
+References: <119405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119416/commits/ca8374e0225bc31f648cfeea09dd462c91cb09cc
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119405#issuecomment-819466348
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/factorio/versions.json | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Result of `nixpkgs-review pr 119405` at cf070262 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
-index a5925a8ae7a4..c8a441aaece7 100644
---- a/pkgs/games/factorio/versions.json
-+++ b/pkgs/games/factorio/versions.json
-@@ -2,12 +2,12 @@
-   "x86_64-linux": {
-     "alpha": {
-       "experimental": {
--        "name": "factorio_alpha_x64-1.1.31.tar.xz",
-+        "name": "factorio_alpha_x64-1.1.32.tar.xz",
-         "needsAuth": true,
--        "sha256": "0xygijll7c8kcl09gdq33jfkd0p5zqqv319ny2vbz16v7sbw9716",
-+        "sha256": "0ciz7y8xqlk9vg3akvflq1aabzgbqpazfnihyk4gsadk12b6a490",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.31/alpha/linux64",
--        "version": "1.1.31"
-+        "url": "https://factorio.com/get-download/1.1.32/alpha/linux64",
-+        "version": "1.1.32"
-       },
-       "stable": {
-         "name": "factorio_alpha_x64-1.1.30.tar.xz",
-@@ -38,12 +38,12 @@
-     },
-     "headless": {
-       "experimental": {
--        "name": "factorio_headless_x64-1.1.31.tar.xz",
-+        "name": "factorio_headless_x64-1.1.32.tar.xz",
-         "needsAuth": false,
--        "sha256": "1y8iizl7p84zf6190hr4jsy0lzmyxam50rxmhmc7crrniyp3qjz4",
-+        "sha256": "0dg98ycs7m8rm996pk0p1iajalpmiy30p0pwr9dw2chf1d887kvz",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.31/headless/linux64",
--        "version": "1.1.31"
-+        "url": "https://factorio.com/get-download/1.1.32/headless/linux64",
-+        "version": "1.1.32"
-       },
-       "stable": {
-         "name": "factorio_headless_x64-1.1.30.tar.xz",
+  2 packages built successfully:
+
+- openapi-generator-cli
+- openapi-generator-cli-unstable
+
+  3 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/networking/openapi-generator-cli/default.nix:20:3:
+```
+   |
+20 |   installPhase = ''
+   |   ^
+```
+- warning: unused-argument
+
+Unused argument: `runCommand`.
+Near pkgs/tools/networking/openapi-generator-cli/default.nix:1:57:
+```
+  |
+1 | { callPackage, lib, stdenv, fetchurl, jre, makeWrapper, runCommand }:
+  |                                                         ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/networking/openapi-generator-cli/unstable.nix:20:3:
+```
+   |
+20 |   installPhase = ''
+   |   ^
+```
