@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbsd: take fetchcvs from buildPackages to fix eval
-Date: Wed, 14 Apr 2021 15:36:06 +0000
-Message-ID: <119430.c819613958@nixpkgs.nixlore.dev>
-In-Reply-To: <119430@nixpkgs.nixlore.dev>
-References: <119430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tengine: Add modules to passthru
+Date: Wed, 14 Apr 2021 15:42:02 +0000
+Message-ID: <119427.merged.1618414922@nixpkgs.nixlore.dev>
+In-Reply-To: <119427@nixpkgs.nixlore.dev>
+References: <119427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119430#issuecomment-819613958
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119427
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I couldn't pin point *exactly* what was causing this behavior, but I figured at some point something would probably choose incorrectly between `nativeDrv` and `crossDrv` or something along those lines. Unfortunately these sorts of things don't really give a helpful trace.
+Merged into master as 59917dc3a9012fa74a127cd5b107a45c711942be.
