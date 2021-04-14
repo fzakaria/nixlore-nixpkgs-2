@@ -1,15 +1,15 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "iosmanthus" <iosmanthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/fprintd: add TOD support
-Date: Wed, 14 Apr 2021 06:50:44 +0000
-Message-ID: <117928.c819275014@nixpkgs.nixlore.dev>
-In-Reply-To: <117928@nixpkgs.nixlore.dev>
-References: <117928@nixpkgs.nixlore.dev>
+Subject: Re: patch `bluez` to fix device disconnecting issues.
+Date: Wed, 14 Apr 2021 09:49:51 +0000
+Message-ID: <117663.c819389755@nixpkgs.nixlore.dev>
+In-Reply-To: <117663@nixpkgs.nixlore.dev>
+References: <117663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117928#issuecomment-819275014
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117663#issuecomment-819389755
+X-GitHub-Login: iosmanthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc I'm curious about what do you think: leaving default driver package empty and notify the user that they have to specify the package manually makes more sense in this case?
+#off-topic: After one week of tests, I still suffer from the disconnection but with a lower probability. 😆
