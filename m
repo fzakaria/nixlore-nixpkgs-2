@@ -1,17 +1,49 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Infinite recursion when evaluating NetBSD
-Date: Wed, 14 Apr 2021 10:21:55 +0000
-Message-ID: <119323.c819409106@nixpkgs.nixlore.dev>
-In-Reply-To: <119323@nixpkgs.nixlore.dev>
-References: <119323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add PeerTube package (v3.1.0), without module
+Date: Wed, 14 Apr 2021 10:27:41 +0000
+Message-ID: <119319.c819412346@nixpkgs.nixlore.dev>
+In-Reply-To: <119319@nixpkgs.nixlore.dev>
+References: <119319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119323#issuecomment-819409106
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119319#issuecomment-819412346
+X-GitHub-Login: ThibautMarty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this mean that cc depends on openssl somehow?
+Thanks for the effort into packaging PeerTube.
+However, I don't understand the package's complexity around yarn. It seems unnecessary to me.
 
-Yes via fetchcvs which needs openssh which depends on openssl. At least that's what it looks like when instantiating `pkgsCross.amd64-netbsd.stdenv` which is a even more minimal reproducer.
+I ran in the PeerTube source directory on commit e81af30 (I admit v3.1.0 seems to have a somehow broken `yarn.lock` file, but that could be fixed):
+```bash
+nix-shell -p yarn yarn2nix nodejs python3
+yarn install --production
+yarn2nix > yarn.nix
+```
+(Be sure to have a recent yarn2nix with https://github.com/nix-community/yarn2nix/pull/130, I *think* it solves the problem with `http-node` dependency but I didn't checked).
+
+Then I copied `yarn.nix` to the nixpkgs package's directory, plus this `default.nix` file:
+```nix
+{ stdenv, lib, fetchFromGitHub, mkYarnPackage, yarn2nix-moretea }:
+
+mkYarnPackage rec {
+  pname = "peertube";
+  version = "3.1.0-e81af30";
+
+  src = fetchFromGitHub {
+    owner = "Chocobozzz";
+    repo = "PeerTube";
+    rev = "e81af3000f1881ec5041678ae54b402b0314bd42";
+    sha256 = "0cwgla4w27cbygf8rkjpr0bqgqwbb332yvla1jbhrgd86rkn47x9";
+  };
+
+  yarnNix = ./yarn.nix;
+  yarnFlags = yarn2nix-moretea.defaultYarnFlags ++ [ "--production" ];
+}
+```
+
+This builds correctly on top of your commit.
+However, the package is somewhat broken: the `$out/bin/peertube` symlink is broken. This is probably something related to the dist phase? But I think it can be fixed without the yarn-related scaffolding.
+The dependencies (youtube-dl?) can be added if needed (or maybe they should just be in the future NixOS' module $PATH).
+Please tell me if I'm wrong or if I missed something (client? dist?)
