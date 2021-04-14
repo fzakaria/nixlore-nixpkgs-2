@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 7.0-rc-2 -> 7.0
-Date: Wed, 14 Apr 2021 12:33:56 +0000
-Message-ID: <119409.closed.1618403636@nixpkgs.nixlore.dev>
-In-Reply-To: <119409@nixpkgs.nixlore.dev>
-References: <119409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin: 1.4.21 -> 1.4.32
+Date: Wed, 14 Apr 2021 12:34:42 +0000
+Message-ID: <119410.rc613205933@nixpkgs.nixlore.dev>
+In-Reply-To: <119410.patch.6bffd187eb0b@nixpkgs.nixlore.dev>
+References: <119410@nixpkgs.nixlore.dev> <119410.patch.6bffd187eb0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119410#discussion_r613205933
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
+> @@ -1,14 +1,14 @@
+>  { lib, stdenv, fetchurl, makeWrapper, jre, unzip }:
+>  
+>  let
+
+```suggestion
+```
