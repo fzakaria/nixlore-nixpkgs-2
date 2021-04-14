@@ -1,19 +1,15 @@
-From: "petrosagg" <petrosagg@users.noreply.github.com>
+From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] materialize: init at 0.7.1
-Date: Wed, 14 Apr 2021 09:50:46 +0000
-Message-ID: <118685.c819390300@nixpkgs.nixlore.dev>
-In-Reply-To: <118685@nixpkgs.nixlore.dev>
-References: <118685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tremor-rs: 0.10.1 -> 0.11.0
+Date: Wed, 14 Apr 2021 10:28:47 +0000
+Message-ID: <118819.c819413002@nixpkgs.nixlore.dev>
+In-Reply-To: <118819@nixpkgs.nixlore.dev>
+References: <118819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118685#issuecomment-819390300
-X-GitHub-Login: petrosagg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118819#issuecomment-819413002
+X-GitHub-Login: akshatagarwl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118685` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- materialize
+@SuperSandro2000 I think this can be merged now. I have to create a wrapper script to expose the `TREMOR_PATH` variable which I've added as a TODO but I suppose I can do that after @stephank's PR for Darwin support. wdyt?
