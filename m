@@ -1,29 +1,23 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "The-Compiler" <The-Compiler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add podgrab package and module
-Date: Wed, 14 Apr 2021 17:41:59 +0000
-Message-ID: <119443.rc613449795@nixpkgs.nixlore.dev>
-In-Reply-To: <119443.rc613447267@nixpkgs.nixlore.dev>
-References: <119443@nixpkgs.nixlore.dev> <119443.rc613447267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qutebrowser: 2.1.1 -> 2.2.0
+Date: Wed, 14 Apr 2021 17:43:21 +0000
+Message-ID: <119376.c819699610@nixpkgs.nixlore.dev>
+In-Reply-To: <119376@nixpkgs.nixlore.dev>
+References: <119376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119443#discussion_r613449795
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119376#issuecomment-819699610
+X-GitHub-Login: The-Compiler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misc/podgrab/default.nix b/pkgs/servers/misc/podgrab/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    ln -s -r "$src/webassets" "$out/share/"
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A self-hosted podcast manager to download episodes as soon as they become live";
-> +    homepage = "https://github.com/akhilrex/podgrab";
-> +    license = licenses.gpl3;
-> +    platforms = platforms.unix;
+> How does the version parsing work on macOS anyway? You only search for `libQt5WebEngineCore.so*`.
 
-Ah great, I didn't know about that.
+It does not, the parser only understands ELF anyways. It could fallback to essentially grepping the entire file (instead of just the ELF text section) but that's 123 MB on my system, so this will take a bit of time (slowing down qutebrowser's startup).
 
-Regarding the license, I'm not sure whether it is gpl3+ or not, I assume it should be mentioned in the license file?
+On macOS the fallback logic is used, which is usually fine because it works with the prebuilt .dmg/.app releases. But with Nix on macOS, I'd break even if the path in `elf.py` was correct.
+
+> We could for example hardcode the path to the qtwebengine used to build pyqtwebengine. I'd set [`library_name`](https://github.com/qutebrowser/qutebrowser/blob/85a41de4b54cf3da6ab8c0d41222b76836238536/qutebrowser/misc/elf.py#L319) to a constant string in the patch. Or maybe setting `library_path` to the correct value is even easier.
+
+I assume that path isn't constant though? You'd then need to update it at least for every QtWebEngine package version change?
