@@ -1,23 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qutebrowser: 2.1.1 -> 2.2.0
-Date: Wed, 14 Apr 2021 15:34:22 +0000
-Message-ID: <119376.c819612802@nixpkgs.nixlore.dev>
-In-Reply-To: <119376@nixpkgs.nixlore.dev>
-References: <119376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbsd: take fetchcvs from buildPackages to fix eval
+Date: Wed, 14 Apr 2021 15:36:06 +0000
+Message-ID: <119430.c819613958@nixpkgs.nixlore.dev>
+In-Reply-To: <119430@nixpkgs.nixlore.dev>
+References: <119430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119376#issuecomment-819612802
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119430#issuecomment-819613958
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does Nix on macOS use `.so` ELF files, or does it use Mach-O?
-
-The latter.
-
-> Would you suggest Nix just patching the guessing based on the PyQtWebEngine version then?
-
-We could for example hardcode the path to the qtwebengine used to build pyqtwebengine. I'd set [`library_name`](https://github.com/qutebrowser/qutebrowser/blob/85a41de4b54cf3da6ab8c0d41222b76836238536/qutebrowser/misc/elf.py#L319) to a constant string in the patch. Or maybe setting `library_path` to the correct value is even easier.
-
-How does the version parsing work on macOS anyway? You only search for `libQt5WebEngineCore.so*`.
+Yeah, I couldn't pin point *exactly* what was causing this behavior, but I figured at some point something would probably choose incorrectly between `nativeDrv` and `crossDrv` or something along those lines. Unfortunately these sorts of things don't really give a helpful trace.
