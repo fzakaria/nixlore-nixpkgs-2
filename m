@@ -1,209 +1,42 @@
-From: "Max Hausch" <github@hausch.xyz>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] super-productivity: 1.10.45 -> 6.5.2
-Date: Wed, 14 Apr 2021 11:43:21 +0000
-Message-ID: <119413.patch.8a6fb256d46c@nixpkgs.nixlore.dev>
-In-Reply-To: <119413@nixpkgs.nixlore.dev>
-References: <119413@nixpkgs.nixlore.dev>
+Subject: Re: Stretchly is out of date
+Date: Wed, 14 Apr 2021 11:47:29 +0000
+Message-ID: <119283.c819456317@nixpkgs.nixlore.dev>
+In-Reply-To: <119283@nixpkgs.nixlore.dev>
+References: <119283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119413/commits/8a6fb256d46cc368ee60ceb246d417fdc87698ac
-X-GitHub-Login: cheriimoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119283#issuecomment-819456317
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 1.10.45 segfaults, this commit fixes the package
----
- .../networking/super-productivity/default.nix | 106 ------------------
- .../office/super-productivity/default.nix     |  55 +++++++++
- pkgs/top-level/all-packages.nix               |   2 +-
- 3 files changed, 56 insertions(+), 107 deletions(-)
- delete mode 100644 pkgs/applications/networking/super-productivity/default.nix
- create mode 100644 pkgs/applications/office/super-productivity/default.nix
+> @1000101 Thanks for the help so far, but actually, it still doesn't quite work as expected slightly_frowning_face
+> The main issue is that the icon doesn't appear anymore (the Stretchly UI is missing).
+> This might be related to [hovancik/stretchly#849](https://github.com/hovancik/stretchly/issues/849) and `libappindicator`. I am not sure.
+> A .electron-wrapp process does appear to stay running after running `stretchly`.
+> 
+> It would be nice to have this fixed please - but no pressure, it's really not critical slightly_smiling_face
+> I've tried a bit myself, but am mostly making wild guesses, happy to learn from what you might do though.
+> 
+> If I run `stretchly` I now get the following:
+> 
+> ```shell
+> $ stretchly 
+> Stretchly command instance: started
+> 
+> Error: command /nix/store/dgkyb9r0f4qckh2l7gfrb7hb5drrc4gb-stretchly-1.5.0/share/stretchly/app.asar is not supported
+> Forwarding command to main instance
+> 16:33:13.568 › Stretchly: loading settings
+> 16:33:13.574 › Stretchly: starting Idle time monitoring
+> 16:33:13.575 › Stretchly: starting DND monitoring
+> (node:4732) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+> ```
 
-diff --git a/pkgs/applications/networking/super-productivity/default.nix b/pkgs/applications/networking/super-productivity/default.nix
-deleted file mode 100644
-index 38d12710cca1..000000000000
---- a/pkgs/applications/networking/super-productivity/default.nix
-+++ /dev/null
-@@ -1,106 +0,0 @@
--{ lib, stdenv, fetchurl, dpkg, makeWrapper
--, alsaLib, atk, cairo, cups, curl, dbus, expat, fontconfig, freetype, glib
--, gnome2, gtk3, gdk-pixbuf, libnotify, libxcb, nspr, nss, pango
--, systemd, xorg, xprintidle-ng }:
--
--let
--
--  version = "1.10.45";
--
--  rpath = lib.makeLibraryPath [
--    alsaLib
--    atk
--    cairo
--    cups
--    curl
--    dbus
--    expat
--    fontconfig
--    freetype
--    glib
--    gnome2.GConf
--    gdk-pixbuf
--    gtk3
--    pango
--    libnotify
--    libxcb
--    nspr
--    nss
--    stdenv.cc.cc
--    systemd
--
--    xorg.libxkbfile
--    xorg.libX11
--    xorg.libXcomposite
--    xorg.libXcursor
--    xorg.libXdamage
--    xorg.libXext
--    xorg.libXfixes
--    xorg.libXi
--    xorg.libXrandr
--    xorg.libXrender
--    xorg.libXtst
--    xorg.libXScrnSaver
--  ] + ":${stdenv.cc.cc.lib}/lib64";
--
--  src =
--    if stdenv.hostPlatform.system == "x86_64-linux" then
--      fetchurl {
--        url = "https://github.com/johannesjo/super-productivity/releases/download/v${version}/superProductivity_${version}_amd64.deb";
--        sha256 = "0jfi0lfijnhij9jvkhxgyvq8m1jzaym8n1c7707fv3hjh1h0vxn1";
--      }
--    else
--      throw "super-productivity is not supported on ${stdenv.hostPlatform.system}";
--
--in stdenv.mkDerivation {
--  pname = "super-productivity";
--  inherit version;
--
--  inherit src;
--
--  buildInputs = [
--    dpkg
--    gtk3  # needed for GSETTINGS_SCHEMAS_PATH
--  ];
--
--  nativeBuildInputs = [ makeWrapper ];
--
--  unpackPhase = "dpkg -x $src .";
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out
--
--    cp -R usr/share $out/share
--    cp -R opt $out/libexec
--
--    # Otherwise it looks "suspicious"
--    chmod -R g-w $out
--
--    # set linker and rpath
--    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$out/libexec/superProductivity/superproductivity"
--    patchelf --set-rpath ${rpath}:$out/libexec/superProductivity "$out/libexec/superProductivity/superproductivity"
--
--    # wrapper for xdg_data_dirs and xprintidle path
--    makeWrapper $out/libexec/superProductivity/superproductivity $out/bin/superproductivity \
--      --prefix XDG_DATA_DIRS : $GSETTINGS_SCHEMAS_PATH \
--      --prefix PATH : "${xprintidle-ng}/bin"
--
--    # Fix the desktop link
--    substituteInPlace $out/share/applications/superproductivity.desktop \
--      --replace /opt/superProductivity/ $out/bin/
--
--    runHook postInstall
--  '';
--
--  dontStrip = true;
--
--  meta = with lib; {
--    description = "To Do List / Time Tracker with Jira Integration";
--    homepage = "https://super-productivity.com";
--    license = licenses.mit;
--    platforms = [ "x86_64-linux" ];
--    maintainers = with maintainers; [ offline ];
--  };
--}
-diff --git a/pkgs/applications/office/super-productivity/default.nix b/pkgs/applications/office/super-productivity/default.nix
-new file mode 100644
-index 000000000000..7793db2138c8
---- /dev/null
-+++ b/pkgs/applications/office/super-productivity/default.nix
-@@ -0,0 +1,55 @@
-+{ stdenv , lib , fetchurl , appimageTools , makeWrapper , electron_11 }:
-+
-+let
-+  electron = electron_11;
-+in
-+stdenv.mkDerivation rec {
-+  pname = "super-productivity";
-+  version = "6.5.2";
-+
-+  src = fetchurl {
-+    url = "https://github.com/johannesjo/super-productivity/releases/download/v${version}/superProductivity-${version}.AppImage";
-+    sha256 = "1ivl7chsv9axgk6nqkf580pav651hchi3di0mrp0pylpsqgk6f1f";
-+    name = "${pname}-${version}.AppImage";
-+  };
-+
-+  appimageContents = appimageTools.extractType2 {
-+    name = "${pname}-${version}";
-+    inherit src;
-+  };
-+
-+  dontUnpack = true;
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/share/${pname} $out/share/applications
-+
-+    cp -a ${appimageContents}/{locales,resources} $out/share/${pname}
-+    cp -a ${appimageContents}/superproductivity.desktop $out/share/applications/${pname}.desktop
-+    cp -a ${appimageContents}/usr/share/icons $out/share
-+
-+    substituteInPlace $out/share/applications/${pname}.desktop \
-+      --replace 'Exec=AppRun' 'Exec=${pname}'
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
-+      --add-flags $out/share/${pname}/resources/app.asar \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc ]}"
-+  '';
-+
-+  meta = with lib; {
-+    description = "To Do List / Time Tracker with Jira Integration";
-+    homepage = "https://super-productivity.com";
-+    license = licenses.mit;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with maintainers; [ offline ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f004f35ffe6e..4efae252658f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23531,7 +23531,7 @@ in
-     withPortAudio = stdenv.isDarwin;
-   };
- 
--  super-productivity = callPackage ../applications/networking/super-productivity { };
-+  super-productivity = callPackage ../applications/office/super-productivity { };
- 
-   wlroots = callPackage ../development/libraries/wlroots {
-     inherit (xorg) xcbutilrenderutil;
+@Coda-Coda was it working in v1.2.0? Do you use GNOME, what tray extension do you use? I've had these problems right from the start (no tray icon), but I don't use a tray extension - other than that, it's been working ok - other people reported that tray icon works fine for them, so I didn't dig any deeper than I needed to (core functionality was working and I haven't had the time).
+
+Testing both old and new versions with https://search.nixos.org/packages?channel=20.09&from=0&size=50&sort=relevance&query=gnomeExtensions.appindicator seems to work fine.
+
+So, does this sound familiar? Is this the problem you're currently facing (stretchly running, no tray icon / UI available)? 
+What about running `rm -rf ~/.config/Stretchly/` ?
