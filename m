@@ -1,65 +1,75 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] spotify-adblock: init at 1.4
-Date: Wed, 14 Apr 2021 20:38:14 +0000
-Message-ID: <119367.c819816046@nixpkgs.nixlore.dev>
-In-Reply-To: <119367@nixpkgs.nixlore.dev>
-References: <119367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnetCorePackages.sdk_5_0: 5.0.200 -> 5.0.202 and fix build failure of `osu-lazer` and `ryujinx`
+Date: Wed, 14 Apr 2021 20:42:48 +0000
+Message-ID: <119456.c819818709@nixpkgs.nixlore.dev>
+In-Reply-To: <119456@nixpkgs.nixlore.dev>
+References: <119456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119367#issuecomment-819816046
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119456#issuecomment-819818709
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-took a while ...
+Result of `nixpkgs-review pr 119456` at dd299588 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-problem was the old spotify version in nixpkgs unstable (black screen bug).
-tried to downgrade but that caused only more problems (glibc version mismatch)
+  8 packages built successfully:
 
-with `spotify-adblock.so`, spotify seems to have a hard dependency on curl-gnutls.
-with curl-openssl, it throws the fatal error `libcurl-gnutls.so.4: No such file or directory`
+- dotnet-sdk_5 (dotnetCorePackages.sdk_5_0)
+- fsharp41
+- msbuild
+- omnisharp-roslyn
+- opentabletdriver
+- osu-lazer
+- roslyn
+- ryujinx
 
-the `newScope` + `callPackage` pattern is based on [chromium](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/browsers/chromium/default.nix) and ungoogled-chromium
+  3 suggestions:
 
-how to get this working with [spotify 1.1.55.498](https://github.com/NixOS/nixpkgs/pull/118055)
-```nix
-# /etc/nixos/configuration.nix
-{ config, pkgs, lib, stdenv, ... }:
-let
-  base-config = {
-    allowUnfree = true; # needed for spotify, ...
-  };
-  spotify-pkgs = import (fetchTarball
-    https://github.com/NixOS/nixpkgs/archive/caeafab22e39f1e95fc9452ff190fa7bdf342579.tar.gz # 1.1.55.498
-    #https://github.com/NixOS/nixpkgs/archive/bed08131cd29a85f19716d9351940bdc34834492.tar.gz # 1.1.46.916 2021-02-08 # black screen bug
-    #https://github.com/NixOS/nixpkgs/archive/2c162d49cd5b979eb66ff1653aecaeaa01690fcc.tar.gz # 1.1.26.501 2020-11-09 # glibc version mismatch
-    #https://github.com/NixOS/nixpkgs/archive/fcc8660d359d2c582b0b148739a72cec476cfef5.tar.gz # 1.1.10.546 2020-03-09
-  ) { config = base-config; };
-in
-{
-  imports = [ ./hardware-configuration.nix ];
-  nixpkgs.config = base-config // {
-    packageOverrides = pkgs: with pkgs; {
-      inherit (spotify-pkgs) spotify;
-      inherit (spotify-pkgs) spotify-unwrapped; # required by spotify-adblock
-    };
-  };
-  nixpkgs.overlays = [ ( self: super: {
-    spotify-adblock = pkgs.callPackage ./extra-pkgs/spotify/spotify-adblock.nix {};
-  })];
-  environment.systemPackages = with pkgs; [
-    spotify-adblock
-  ];
-}
+- warning: fixup-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/fixup-phase.md>
+
+`fixupPhase` should not be overridden, use `postFixup` instead.
+
+Near pkgs/games/osu-lazer/default.nix:103:3:
 ```
+    |
+103 |   fixupPhase = ''
+    |   ^
 ```
-sudo mkdir -p /etc/nixos/extra-pkgs/spotify
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
 
-sudo wget -O /etc/nixos/extra-pkgs/spotify/spotify-adblock.nix \
-https://raw.githubusercontent.com/milahu/nixpkgs/patch-6/pkgs/applications/audio/spotify/spotify-adblock.nix
-
-sudo nixos-rebuild switch
-
-spotify-adblock
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/games/osu-lazer/default.nix:28:15:
 ```
+   |
+28 |   patches = [ ./bypass-tamper-detection.patch ];
+   |               ^
+```
+- warning: unused-argument
+
+Unused argument: `alsaPlugins`.
+Near pkgs/games/osu-lazer/default.nix:3:48:
+```
+  |
+3 | , ffmpeg_4, alsaLib, SDL2, lttng-ust, numactl, alsaPlugins
+  |                                                ^
+```
+--------
+
+Result of `nixpkgs-review pr 119456` at dd299588 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- fsharp41 <https://gist.github.com/d73b2548a7622694db54ed5a4fe83ae1>
+- msbuild <https://gist.github.com/f86c909e6796f8f1a942406b0dfc0f63>
+- omnisharp-roslyn <https://gist.github.com/b72afcdcece49480357632a6aac4d55a>
+- roslyn <https://gist.github.com/00ab339354fe1ccb873645790745bed3>
+
+  2 packages built successfully:
+
+- dotnet-sdk_5 (dotnetCorePackages.sdk_5_0)
+- opentabletdriver
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
