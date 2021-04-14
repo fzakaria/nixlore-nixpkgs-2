@@ -1,39 +1,33 @@
-From: "mikesperber" <mikesperber@users.noreply.github.com>
+From: "Mike Sperber" <sperber@deinprogramm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tensorflow-haskell: Unbreak / update to Tensorflow 2.4
-Date: Wed, 14 Apr 2021 11:09:29 +0000
-Message-ID: <119411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tensorflow-haskell: Unbreak / update to Tensorflow 2.4
+Date: Wed, 14 Apr 2021 11:09:30 +0000
+Message-ID: <119411.patch.1de01b42e0cc@nixpkgs.nixlore.dev>
+In-Reply-To: <119411@nixpkgs.nixlore.dev>
+References: <119411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119411/commits/1de01b42e0cce8ad6f5e04eb39b007397fac5eba
 X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This just updates the Haskell Tensorflow bindings to Tensorflow 2.4, which has been the default version for a few months.
-
-This supersedes
-
-https://github.com/NixOS/nixpkgs/pull/111399
-
-... which has stalled. As per the discussion there, I'm submitting a fresh pull request.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119411
-base-commit: df8f2736d54dfc8eac8f648b05f87b5eac2c1241
+ pkgs/development/haskell-modules/configuration-tensorflow.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-tensorflow.nix b/pkgs/development/haskell-modules/configuration-tensorflow.nix
+index 4848cb6111f0..4b7f925daa6d 100644
+--- a/pkgs/development/haskell-modules/configuration-tensorflow.nix
++++ b/pkgs/development/haskell-modules/configuration-tensorflow.nix
+@@ -11,8 +11,8 @@ let
+   tensorflow-haskell = pkgs.fetchFromGitHub {
+     owner = "tensorflow";
+     repo = "haskell";
+-    rev = "568c9b6f03e5d66a25685a776386e2ff50b61aa9";
+-    sha256 = "0v58zhqipa441hzdvp9pwgv6srir2fm7cp0bq2pb5jl1imwyd37h";
++    rev = "d088e30b80f1508281e400975bec9d14b431a22c";
++    sha256 = "0lshsvajy5b67dkz0aaja4aj61q2x4dl526jx3i4c3sqjyz2vb7r";
+     fetchSubmodules = true;
+   };
+ 
