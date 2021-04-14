@@ -1,42 +1,42 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] julia: cleanup/reorganisation
-Date: Wed, 14 Apr 2021 03:13:55 +0000
-Message-ID: <117881.rc612907464@nixpkgs.nixlore.dev>
-In-Reply-To: <117881.r635056941@nixpkgs.nixlore.dev>
-References: <117881@nixpkgs.nixlore.dev> <117881.r635056941@nixpkgs.nixlore.dev>
+Date: Wed, 14 Apr 2021 03:15:09 +0000
+Message-ID: <117881.r635056941@nixpkgs.nixlore.dev>
+In-Reply-To: <117881@nixpkgs.nixlore.dev>
+References: <117881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117881#discussion_r612907464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117881#pullrequestreview-635056941
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/1.6.nix b/pkgs/development/compilers/julia/1.6.nix
-> @@ -0,0 +1,199 @@
-> [...]
-> +
-> +in stdenv.mkDerivation rec {
-> +  pname = "julia";
-> +  version = "1.6.0";
-> +  src = fetchzip {
-> +    url = "https://github.com/JuliaLang/${pname}/releases/download/v${version}/${pname}-${version}-full.tar.gz";
-> +    sha256 = "14qhd0vp2y9c6126niz37vkz3n7skd6h565fai3khhd0li63vka6";
-> +  };
+overall lgtm as long as all the tests pass.
 
-```suggestion
-let
-  # Needed to explicitly link OpenBLAS_jll to the shared library.
-  openblas = pkgs.openblas.override { blas64 = blas.isILP64; };
-  
-  src_sha256 = "14qhd0vp2y9c6126niz37vkz3n7skd6h565fai3khhd0li63vka6";
+could we keep the update script though? the following should do (untested):
+```python
+#!/usr/bin/env nix-shell
+#!nix-shell -i python3 -p python3 python3Packages.requests
 
-in stdenv.mkDerivation rec {
-  pname = "julia";
-  version = "1.6.0";
-  src = fetchzip {
-    url = "https://github.com/JuliaLang/${pname}/releases/download/v${version}/${pname}-${version}-full.tar.gz";
-    sha256 = src_sha256;
-  };
+import os
+import re
+import requests
+import subprocess
+
+latest = requests.get("https://api.github.com/repos/JuliaLang/julia/releases/latest").json()["tag_name"]
+assert latest[0] == "v"
+major, minor, patch = latest[1:].split(".")
+assert major == "1"
+# When a new minor version comes out we'll have to refactor/copy this update script.
+assert minor == "6"
+
+sha256 = subprocess.check_output(["nix-prefetch-url", "--unpack", f"https://github.com/JuliaLang/julia/releases/download/v{major}.{minor}.{patch}/julia-{major}.{minor}.{patch}-full.tar.gz"], text=True).strip()
+
+nix_path = os.path.join(os.path.dirname(__file__), "1.6.nix")
+nix0 = open(nix_path, "r").read()
+nix1 = re.sub("version = \".*\";", f"version = \"{latest[1:]}\";", nix0)
+nix2 = re.sub("src_sha256 = \".*\";", f"src_sha256 = \"{sha256}\";", nix1)
+open(nix_path, "w").write(nix2)
 ```
-so that update scripts work nicely
+with the `src_sha256` refactored as suggested in the review.
