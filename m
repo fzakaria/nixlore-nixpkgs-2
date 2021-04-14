@@ -1,23 +1,24 @@
 From: "larsr" <larsr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] coqPackages update
-Date: Wed, 14 Apr 2021 09:10:25 +0000
-Message-ID: <118134.rc613075717@nixpkgs.nixlore.dev>
-In-Reply-To: <118134.rc613036107@nixpkgs.nixlore.dev>
-References: <118134@nixpkgs.nixlore.dev> <118134.rc613036107@nixpkgs.nixlore.dev>
+Date: Wed, 14 Apr 2021 09:17:40 +0000
+Message-ID: <118134.rc613080802@nixpkgs.nixlore.dev>
+In-Reply-To: <118134.rc612972228@nixpkgs.nixlore.dev>
+References: <118134@nixpkgs.nixlore.dev> <118134.rc612972228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118134#discussion_r613075717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118134#discussion_r613080802
 X-GitHub-Login: larsr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/coq-modules/equations/default.nix b/pkgs/development/coq-modules/equations/default.nix
-> @@ -36,6 +37,8 @@ with lib; mkCoqDerivation {
->      release."1.2.3+coq8.12".version   = "1.2.3";
->      release."1.2.3+coq8.12".rev       = "v1.2.3-8.12";
->      release."1.2.3+coq8.12".sha256    = "1y0jkvzyz5ssv5vby41p1i8zs7nsdc8g3pzyq73ih9jz8h252643";
-> +    release."1.2.4+coq8.13".rev       = "v1.2.4-8.13";
-> +    release."1.2.4+coq8.13".sha256    = "0i014lshsdflzw6h0qxra9d2f0q82vffxv2f29awbb9ad0p4rq4q";
+> @@ -6,6 +6,7 @@ with lib; mkCoqDerivation {
+>    repo = "Coq-Equations";
+>    inherit version;
+>    defaultVersion = switch coq.coq-version [
+> +    { case = "8.13"; out = "1.2.4+coq8.13"; }
+>      { case = "8.12"; out = "1.2.3+coq8.12"; }
+>      { case = "8.11"; out = "1.2.3+coq8.11"; }
 
 ok
