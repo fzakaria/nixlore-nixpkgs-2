@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] panotools: 2.9.19 -> 2.9.20
-Date: Wed, 14 Apr 2021 15:59:46 +0000
-Message-ID: <119400.merged.1618415986@nixpkgs.nixlore.dev>
-In-Reply-To: <119400@nixpkgs.nixlore.dev>
-References: <119400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle: 7-rc-2 -> 7, bumping latest 6.8.3 -> 7
+Date: Wed, 14 Apr 2021 16:01:30 +0000
+Message-ID: <119352.r635797749@nixpkgs.nixlore.dev>
+In-Reply-To: <119352@nixpkgs.nixlore.dev>
+References: <119352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119352#pullrequestreview-635797749
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 59763ff16abbcc2e13a8fb04f4e4cd33f40db843.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
