@@ -1,27 +1,27 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] julia: cleanup/reorganisation
-Date: Wed, 14 Apr 2021 02:58:05 +0000
-Message-ID: <117881.rc612903001@nixpkgs.nixlore.dev>
-In-Reply-To: <117881.r635056941@nixpkgs.nixlore.dev>
-References: <117881@nixpkgs.nixlore.dev> <117881.r635056941@nixpkgs.nixlore.dev>
+Date: Wed, 14 Apr 2021 02:59:13 +0000
+Message-ID: <117881.rc612903383@nixpkgs.nixlore.dev>
+In-Reply-To: <117881.rc612582636@nixpkgs.nixlore.dev>
+References: <117881@nixpkgs.nixlore.dev> <117881.rc612582636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117881#discussion_r612903001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117881#discussion_r612903383
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/patches/1.6/0004-nix-Skip-maximum-number-of-BLAS-threads-test.patch b/pkgs/development/compilers/julia/patches/1.6/0004-nix-Skip-maximum-number-of-BLAS-threads-test.patch
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/compilers/julia/patches/1.6/0005-nix-Enable-parallel-unit-tests-for-sandbox.patch b/pkgs/development/compilers/julia/patches/1.6/0005-nix-Enable-parallel-unit-tests-for-sandbox.patch
+> @@ -0,0 +1,30 @@
 > [...]
-> +From: Pontus Stenetorp <pontus@stenetorp.se>
-> +Date: Thu, 8 Apr 2021 04:31:03 +0000
-> +Subject: [PATCH 4/6] nix: Skip maximum number of BLAS threads test
-> +MIME-Version: 1.0
-> +Content-Type: text/plain; charset=UTF-8
-> +Content-Transfer-Encoding: 8bit
-> +
-> +Broken for Nixpkg’s OpenBLAS, does not respect the environment variable:
+> ++++ b/test/runtests.jl
+> +@@ -83,8 +83,9 @@ prepend!(tests, linalg_tests)
+> + import LinearAlgebra
+> + cd(@__DIR__) do
+> +     n = 1
+> +-    if net_on
+> +-        n = min(Sys.CPU_THREADS, length(tests))
+> ++    if net_on || haskey(ENV, "NIX_BUILD_CORES")
 
-should we submit a nixpkgs issue for this? this seems like a bug
+What's the hesitation with `if true`? The entire source tree that we're operating in is ephemeral, no?
