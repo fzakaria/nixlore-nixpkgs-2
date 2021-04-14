@@ -1,58 +1,29 @@
-From: "stevenroose" <stevenroose@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add PeerTube package (v3.1.0), without module
-Date: Wed, 14 Apr 2021 17:56:21 +0000
-Message-ID: <119319.c819718854@nixpkgs.nixlore.dev>
-In-Reply-To: <119319@nixpkgs.nixlore.dev>
-References: <119319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add podgrab package and module
+Date: Wed, 14 Apr 2021 17:59:41 +0000
+Message-ID: <119443.rc613461401@nixpkgs.nixlore.dev>
+In-Reply-To: <119443.rc613449306@nixpkgs.nixlore.dev>
+References: <119443@nixpkgs.nixlore.dev> <119443.rc613449306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119319#issuecomment-819718854
-X-GitHub-Login: stevenroose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119443#discussion_r613461401
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the effort into packaging PeerTube.
-> However, I don't understand the package's complexity around yarn. It seems unnecessary to me.
-> 
-> I ran in the PeerTube source directory on commit e81af30 (I admit v3.1.0 seems to have a somehow broken `yarn.lock` file, but that could be fixed):
-> 
-> ```shell
-> nix-shell -p yarn yarn2nix nodejs python3
-> yarn install --production
-> yarn2nix > yarn.nix
-> ```
-> 
-> (Be sure to have a recent yarn2nix with [nix-community/yarn2nix#130](https://github.com/nix-community/yarn2nix/pull/130), I _think_ it solves the problem with `http-node` dependency but I didn't checked).
-> 
-> Then I copied `yarn.nix` to the nixpkgs package's directory, plus this `default.nix` file:
-> 
-> ```nix
-> { stdenv, lib, fetchFromGitHub, mkYarnPackage, yarn2nix-moretea }:
-> 
-> mkYarnPackage rec {
->   pname = "peertube";
->   version = "3.1.0-e81af30";
-> 
->   src = fetchFromGitHub {
->     owner = "Chocobozzz";
->     repo = "PeerTube";
->     rev = "e81af3000f1881ec5041678ae54b402b0314bd42";
->     sha256 = "0cwgla4w27cbygf8rkjpr0bqgqwbb332yvla1jbhrgd86rkn47x9";
->   };
-> 
->   yarnNix = ./yarn.nix;
->   yarnFlags = yarn2nix-moretea.defaultYarnFlags ++ [ "--production" ];
-> }
-> ```
-> 
-> This builds correctly on top of your commit.
-> However, the package is somewhat broken: the `$out/bin/peertube` symlink is broken. This is probably something related to the dist phase? But I think it can be fixed without the yarn-related scaffolding.
-> The dependencies (youtube-dl?) can be added if needed (or maybe they should just be in the future NixOS' module $PATH).
-> Please tell me if I'm wrong or if I missed something (client? dist?)
+> diff --git a/nixos/modules/services/misc/podgrab.nix b/nixos/modules/services/misc/podgrab.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +        WorkingDirectory = "/var/lib/podgrab/";
+> +        StateDirectory = "podgrab";
+> +        User = cfg.user;
+> +        Group = cfg.group;
+> +      };
+> +    };
+> +
+> +    users.users = lib.mkIf (cfg.user == "podgrab") {
 
-Tbh I don't understand too much about yarn. But I tried for several weeks to get this to work from scratch. There's some dependencies in the package.json that are forced to use a certain version and that didn't seem to work with `yarn install --offline`. The approach in this package wsa done by @immae after I struggled for multiple weeks.
+Sure! DynamicUser works well with groups; you can set a Group attribute on the systemd unit and systemd will make sure the user (named, if necessary) is a member of the group for the lifetime of the process.
 
-There's indeed also the patch for the yarn.lock and the bcrypt special need.
-
-Also, in your example, you don't have the server and the client dists built both.
+I don't actually know what systemd does if your named User already exists; if someone explicitly specifies a user it probably makes sense to turn DynamicUser off.
