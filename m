@@ -1,15 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 89.0.4389.114 -> 89.0.4389.128
-Date: Wed, 14 Apr 2021 16:28:19 +0000
-Message-ID: <119401.c819650657@nixpkgs.nixlore.dev>
-In-Reply-To: <119401@nixpkgs.nixlore.dev>
-References: <119401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle: 7-rc-2 -> 7, bumping latest 6.8.3 -> 7
+Date: Wed, 14 Apr 2021 16:28:22 +0000
+Message-ID: <119352.r635824789@nixpkgs.nixlore.dev>
+In-Reply-To: <119352@nixpkgs.nixlore.dev>
+References: <119352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119401#issuecomment-819650657
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119352#pullrequestreview-635824789
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TredwellGit thanks for your review but how can I interpret your approval? Is it for the diff or did you build and test Chromium?
+Approved.
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
