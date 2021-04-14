@@ -1,59 +1,35 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pikepdf: 2.8.0 -> 2.11.1
-Date: Wed, 14 Apr 2021 20:50:01 +0000
-Message-ID: <119459.patch.d9728289ac33@nixpkgs.nixlore.dev>
-In-Reply-To: <119459@nixpkgs.nixlore.dev>
-References: <119459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] corosync: 2.4.5 -> 3.1.2; kronosnet: init at 1.20
+Date: Wed, 14 Apr 2021 20:58:45 +0000
+Message-ID: <119460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119459/commits/d9728289ac337a609a3893aa2d7d511b1abb3896
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119460
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pikepdf/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index 565822c33558..c536f4c69f03 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -17,18 +17,19 @@
- , python-dateutil
- , python-xmp-toolkit
- , qpdf
-+, setuptools
- , setuptools-scm
- , setuptools-scm-git-archive
- }:
- 
- buildPythonPackage rec {
-   pname = "pikepdf";
--  version = "2.8.0";
-+  version = "2.11.1";
-   disabled = ! isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "74ff96fddd21cd4c0830eb549137ea9eccbdbff8cef4f684322b9afb8e42ccb5";
-+    sha256 = "0vs7qa3s4scfhyldfw99hhxpna6rj49rsbr2k0j6b4qx1bw8h141";
-   };
- 
-   buildInputs = [
-@@ -58,6 +59,7 @@ buildPythonPackage rec {
-     defusedxml
-     lxml
-     pillow
-+    setuptools
-   ];
- 
-   preBuild = ''
-@@ -71,5 +73,6 @@ buildPythonPackage rec {
-     description = "Read and write PDFs with Python, powered by qpdf";
-     license = licenses.mpl20;
-     maintainers = [ maintainers.kiwi ];
-+    changelog = "https://github.com/pikepdf/pikepdf/blob/${version}/docs/release_notes.rst";
-   };
- }
+Trying to use corosync with pacemaker and want to have a recent version.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+closes #56804
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119460
+base-commit: dcb26988bdb187d2f98064c812597ac312da0bce
