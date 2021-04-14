@@ -1,23 +1,20 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] discourse: Add package and NixOS module
-Date: Wed, 14 Apr 2021 15:43:09 +0000
-Message-ID: <116074.rc613364160@nixpkgs.nixlore.dev>
-In-Reply-To: <116074.rc613266080@nixpkgs.nixlore.dev>
-References: <116074@nixpkgs.nixlore.dev> <116074.rc613266080@nixpkgs.nixlore.dev>
+Subject: Re: Should ghcWithPackages withLLVM default to true on platforms where ghc requires llvm?
+Date: Wed, 14 Apr 2021 18:47:39 +0000
+Message-ID: <116235.c819750939@nixpkgs.nixlore.dev>
+In-Reply-To: <116235@nixpkgs.nixlore.dev>
+References: <116235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116074#discussion_r613364160
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116235#issuecomment-819750939
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -397,13 +397,27 @@ in
->          default = pkgs.nginxStable;
->          defaultText = "pkgs.nginxStable";
->          type = types.package;
-> +        apply = p: p.override {
-> +          modules = p.modules ++ cfg.additionalModules;
+> There is no documentation mentioning the withLLVM parameter, and it's not clear whether it is possible for the user to override it.
 
-Fixed in #119427.
+For anyone searching, it is possible to override it - the magic expression is of the form
+```Nix
+(pkgs.haskellPackages.ghcWithPackages (ps: with ps; [persistent])).override { withLLVM = true; }
+```
