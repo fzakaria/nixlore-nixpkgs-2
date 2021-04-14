@@ -1,33 +1,125 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kotatogram-desktop: 1.2 -> 1.4
-Date: Wed, 14 Apr 2021 04:49:01 +0000
-Message-ID: <119390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kotatogram-desktop: 1.2 -> 1.4
+Date: Wed, 14 Apr 2021 04:49:02 +0000
+Message-ID: <119390.patch.c52a769c7fc3@nixpkgs.nixlore.dev>
+In-Reply-To: <119390@nixpkgs.nixlore.dev>
+References: <119390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119390/commits/c52a769c7fc38aeebcca9546defd4e6fea5849d1
 X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream release https://github.com/kotatogram/kotatogram-desktop/releases/tag/k1.4
-
-###### Things done
-Package updated to version 1.4
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119390
-base-commit: 75dd5e5b65617da913c5132bee0d072aa7f8bdff
+ .../telegram/kotatogram-desktop/default.nix   | 60 +++++++++++++------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 43 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+index bfd4f28d0c0d..2f6594c17659 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+@@ -1,39 +1,62 @@
+-{ mkDerivation, lib, fetchFromGitHub, pkg-config, python3, cmake, ninja
+-, qtbase, qtimageformats, libdbusmenu, hunspell, xdg-utils, ffmpeg_3, openalSoft
+-, xz, lz4, xxHash, zlib, minizip, openssl, libtgvoip, microsoft_gsl, tl-expected
+-, range-v3
++{ mkDerivation, lib, fetchFromGitHub, callPackage
++, pkg-config, cmake, ninja, python3, wrapGAppsHook, wrapQtAppsHook
++, qtbase, qtimageformats, gtk3, libsForQt5, lz4, xxHash
++, ffmpeg, openalSoft, minizip, libopus, alsaLib, libpulseaudio, range-v3
++, tl-expected, hunspell, glibmm
++# Transitive dependencies:
++, pcre, xorg, util-linux, libselinux, libsepol, epoxy
++, at-spi2-core, libXtst, libthai, libdatrie
+ }:
+ 
+ with lib;
+ 
+-mkDerivation rec {
++let
++  tg_owt = callPackage ../tdesktop/tg_owt.nix {};
++in mkDerivation rec {
+   pname = "kotatogram-desktop";
+-  version = "1.2";
++  version = "1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "kotatogram";
+     repo = "kotatogram-desktop";
+     rev = "k${version}";
+-    sha256 = "00pdx3cjhrihf7ihhmszcf159jrzn1bcx20vwiiizs5r1qk8l210";
++    sha256 = "0nhyjqxrbqiik4sgzplmpgx8msf8rykjiik0c2zr61rjm4fngkb3";
+     fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [ pkg-config python3 cmake ninja ];
++  postPatch = ''
++    substituteInPlace Telegram/CMakeLists.txt \
++      --replace '"''${TDESKTOP_LAUNCHER_BASENAME}.appdata.xml"' '"''${TDESKTOP_LAUNCHER_BASENAME}.metainfo.xml"'
++  '';
++
++  # We want to run wrapProgram manually (with additional parameters)
++  dontWrapGApps = true;
++  dontWrapQtApps = true;
++
++  nativeBuildInputs = [ pkg-config cmake ninja python3 wrapGAppsHook wrapQtAppsHook ];
+ 
+   buildInputs = [
+-    qtbase qtimageformats ffmpeg_3 openalSoft xz lz4 xxHash libdbusmenu
+-    zlib minizip openssl hunspell libtgvoip microsoft_gsl tl-expected range-v3
++    qtbase qtimageformats gtk3 libsForQt5.kwayland libsForQt5.libdbusmenu lz4 xxHash
++    ffmpeg openalSoft minizip libopus alsaLib libpulseaudio range-v3
++    tl-expected hunspell glibmm
++    tg_owt
++    # Transitive dependencies:
++    pcre xorg.libXdmcp util-linux libselinux libsepol epoxy
++    at-spi2-core libXtst libthai libdatrie
+   ];
+ 
+-  qtWrapperArgs = [
+-    "--prefix PATH : ${xdg-utils}/bin"
+-  ];
++  cmakeFlags = [ "-DTDESKTOP_API_TEST=ON" ];
+ 
+-  cmakeFlags = [
+-    "-DTDESKTOP_API_TEST=ON"
+-    "-DDESKTOP_APP_USE_PACKAGED_RLOTTIE=OFF"
+-    "-DDESKTOP_APP_USE_PACKAGED_VARIANT=OFF"
+-  ];
++  postFixup = ''
++    # We also use gappsWrapperArgs from wrapGAppsHook.
++    wrapProgram $out/bin/kotatogram-desktop \
++      "''${gappsWrapperArgs[@]}" \
++      "''${qtWrapperArgs[@]}"
++  '';
++
++  passthru = {
++    inherit tg_owt;
++  };
+ 
+   meta = {
+     description = "Kotatogram – experimental Telegram Desktop fork";
+@@ -45,6 +68,7 @@ mkDerivation rec {
+     license = licenses.gpl3;
+     platforms = platforms.linux;
+     homepage = "https://kotatogram.github.io";
++    changelog = "https://github.com/kotatogram/kotatogram-desktop/releases/tag/k{ver}";
+     maintainers = with maintainers; [ ilya-fedin ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 10a4c799ebef..3cb1ddaa4f24 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23950,7 +23950,7 @@ in
+ 
+   kooha = callPackage ../applications/video/kooha { };
+ 
+-  kotatogram-desktop = libsForQt514.callPackage ../applications/networking/instant-messengers/telegram/kotatogram-desktop { };
++  kotatogram-desktop = libsForQt5.callPackage ../applications/networking/instant-messengers/telegram/kotatogram-desktop { };
+ 
+   kpt = callPackage ../applications/networking/cluster/kpt { };
+ 
