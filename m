@@ -1,31 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.rider: 2021.1 -> 2021.1.1
-Date: Wed, 14 Apr 2021 01:31:19 +0000
-Message-ID: <119384.c819157728@nixpkgs.nixlore.dev>
-In-Reply-To: <119384@nixpkgs.nixlore.dev>
-References: <119384@nixpkgs.nixlore.dev>
+Subject: Two copies of dylibbundler
+Date: Wed, 14 Apr 2021 02:14:45 +0000
+Message-ID: <119385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119384#issuecomment-819157728
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119385
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119384` at 66fc4b01 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+there are two copies of (mac)dylibbundler in the nixpkgs tree:
+`pkgs/development/tools/misc/macdylibbundler` with @alexfmpe as maintainer and `pkgs/tools/misc/dylibbundler` with @nomeata as maintainer. Presumably one of them should remain and the other should be removed. I'll leave it to the maintainers to work that out, though macdylibbundler seems more fleshed out and was committed more recently.
 
-  1 package built successfully:
-
-- jetbrains.rider
-
-  1 suggestion:
-
-- warning: no-uri-literals <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-uri-literals.md>
-
-URI literals are deprecated.
-Near pkgs/applications/editors/jetbrains/default.nix:147:20:
-```
-    |
-147 |         homepage = https://www.jetbrains.com/mps/;
-    |                    ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/119385
