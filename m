@@ -1,32 +1,36 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "Frank Doepper" <woffs@woffs.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nncp: 6.2.0 -> 6.3.0
-Date: Wed, 14 Apr 2021 18:50:08 +0000
-Message-ID: <119449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nncp: 6.2.0 -> 6.3.0
+Date: Wed, 14 Apr 2021 18:50:09 +0000
+Message-ID: <119449.patch.6316cbc85168@nixpkgs.nixlore.dev>
+In-Reply-To: <119449@nixpkgs.nixlore.dev>
+References: <119449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119449/commits/6316cbc8516869471cbc41f3d501fa45fdf9511b
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-http://www.nncpgo.org/Release-6_002e3_002e0.html
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119449
-base-commit: 51c9228cc5ee64c1f1fed19a47e9865b476f2476
+ pkgs/tools/misc/nncp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/nncp/default.nix b/pkgs/tools/misc/nncp/default.nix
+index 4c03172d9aff..2c821c333609 100644
+--- a/pkgs/tools/misc/nncp/default.nix
++++ b/pkgs/tools/misc/nncp/default.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nncp";
+-  version = "6.2.0";
++  version = "6.3.0";
+ 
+   src = fetchurl {
+     url = "http://www.nncpgo.org/download/${pname}-${version}.tar.xz";
+-    sha256 = "1zj0v82zqigcxhpc50mvafvi1ihs92ck35vjfrwb7wzzd7nysb17";
++    sha256 = "0ss6p91r9sr3q8p8f6mjjc2cspx3fq0q4w44gfxl0da2wc8nmhkn";
+   };
+ 
+   nativeBuildInputs = [ go redo-apenwarr ];
