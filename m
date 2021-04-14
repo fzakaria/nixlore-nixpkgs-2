@@ -1,27 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Wed, 14 Apr 2021 15:34:02 +0000
-Message-ID: <119398.c819612522@nixpkgs.nixlore.dev>
-In-Reply-To: <119398@nixpkgs.nixlore.dev>
-References: <119398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qutebrowser: 2.1.1 -> 2.2.0
+Date: Wed, 14 Apr 2021 15:34:22 +0000
+Message-ID: <119376.c819612802@nixpkgs.nixlore.dev>
+In-Reply-To: <119376@nixpkgs.nixlore.dev>
+References: <119376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119398#issuecomment-819612522
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119376#issuecomment-819612802
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If I read [the new rules](https://github.com/nixos/rfcs/blob/master/rfcs/0085-nixos-release-stablization.md#restriction-timeline) right, starting from the next week we'll switch to
+> Does Nix on macOS use `.so` ELF files, or does it use Mach-O?
 
-Correct, I was just about to make the same post :)
+The latter.
 
-Restricted packages are listed: https://nixos.github.io/release-wiki/Release-Critical-Packages.html#list-of-release-critical-packages
+> Would you suggest Nix just patching the guessing based on the PyQtWebEngine version then?
 
-essentially:
-   - binutils
-   - gcc
-   - glibc
-   - systemd
-   
-The implications are that breaking changes for the packages should not be merged into staging (already too late if it's already on staging, like this PR). Patches and other non-breaking changes are still welcome. Just want to prevent a lot of work for us before a release.
+We could for example hardcode the path to the qtwebengine used to build pyqtwebengine. I'd set [`library_name`](https://github.com/qutebrowser/qutebrowser/blob/85a41de4b54cf3da6ab8c0d41222b76836238536/qutebrowser/misc/elf.py#L319) to a constant string in the patch. Or maybe setting `library_path` to the correct value is even easier.
+
+How does the version parsing work on macOS anyway? You only search for `libQt5WebEngineCore.so*`.
