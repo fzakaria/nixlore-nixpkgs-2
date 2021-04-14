@@ -1,15 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jacereda" <jacereda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sway (1.6) / wlroots (0.13.0) broke screen sharing and gnome3 pinentry popups
-Date: Wed, 14 Apr 2021 18:05:21 +0000
-Message-ID: <119445.c819724295@nixpkgs.nixlore.dev>
-In-Reply-To: <119445@nixpkgs.nixlore.dev>
-References: <119445@nixpkgs.nixlore.dev>
+Subject: sysbench crashes on x86-64 machines without AVX
+Date: Wed, 14 Apr 2021 18:12:19 +0000
+Message-ID: <119446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119445#issuecomment-819724295
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119446
+X-GitHub-Login: jacereda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: #112914.
+Launching sysbench on a x86-64 machine without AVX results in a `SIGILL` crash due to a `vxorpd` instruction.
+
+I've tried the versions in 20.09 and unstable, same result.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/119446
