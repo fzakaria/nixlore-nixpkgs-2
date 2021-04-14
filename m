@@ -1,38 +1,46 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] lib.systems: add darwinPlatform where necessary
-Date: Wed, 14 Apr 2021 08:17:45 +0000
-Message-ID: <119398.patch.d0418480f119@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] darwin/xcode: remove platform version flags
+Date: Wed, 14 Apr 2021 08:17:46 +0000
+Message-ID: <119398.patch.33265e0dd9c4@nixpkgs.nixlore.dev>
 In-Reply-To: <119398@nixpkgs.nixlore.dev>
 References: <119398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119398/commits/d0418480f1191167b0416dc3482c90ccd604d9bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119398/commits/33265e0dd9c485197e440192bef3f15e4f366af9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+These are now provided by the standard bintools and cc wrappers.
 ---
- lib/systems/examples.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/os-specific/darwin/xcode/sdk-pkgs.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 8a43b86db701..082be8902bb5 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -219,6 +219,7 @@ rec {
-     sdkVer = "14.3";
-     xcodeVer = "12.3";
-     xcodePlatform = "iPhoneSimulator";
-+    darwinPlatform = "ios-simulator";
-     useiOSPrebuilt = true;
+diff --git a/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix b/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix
+index cabac19ba867..ab934d7eaaaf 100644
+--- a/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix
++++ b/pkgs/os-specific/darwin/xcode/sdk-pkgs.nix
+@@ -29,11 +29,6 @@ rec {
+   binutils = wrapBintoolsWith {
+     libc = targetIosSdkPkgs.libraries;
+     bintools = binutils-unwrapped;
+-    extraBuildCommands = lib.optionalString (sdk.platform == "iPhoneSimulator") ''
+-      echo "-platform_version ios-sim ${minSdkVersion} ${sdk.version}" >> $out/nix-support/libc-ldflags
+-    '' + lib.optionalString (sdk.platform == "iPhoneOS") ''
+-      echo "-platform_version ios ${minSdkVersion} ${sdk.version}" >> $out/nix-support/libc-ldflags
+-    '';
    };
  
-@@ -228,6 +229,7 @@ rec {
-     sdkVer = "14.3";
-     xcodeVer = "12.3";
-     xcodePlatform = "iPhoneSimulator";
-+    darwinPlatform = "ios-simulator";
-     useiOSPrebuilt = true;
-   };
- 
+   clang = (wrapCCWith {
+@@ -46,10 +41,6 @@ rec {
+       mv cc-cflags.tmp $out/nix-support/cc-cflags
+       echo "-target ${targetPlatform.config}" >> $out/nix-support/cc-cflags
+       echo "-isystem ${sdk}/usr/include${lib.optionalString (lib.versionAtLeast "10" sdk.version) " -isystem ${sdk}/usr/include/c++/4.2.1/ -stdlib=libstdc++"}" >> $out/nix-support/cc-cflags
+-    '' + lib.optionalString (sdk.platform == "iPhoneSimulator") ''
+-      echo "-mios-simulator-version-min=${minSdkVersion}" >> $out/nix-support/cc-cflags
+-    '' + lib.optionalString (sdk.platform == "iPhoneOS") ''
+-      echo "-miphoneos-version-min=${minSdkVersion}" >> $out/nix-support/cc-cflags
+     '';
+   }) // {
+     inherit sdk;
