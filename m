@@ -1,24 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pycomfoconnect: init at 0.4
+Subject: Re: [PATCH 0/1] velero: 1.5.4 -> 1.6.0
 Date: Wed, 14 Apr 2021 12:40:55 +0000
-Message-ID: <119126.c819486825@nixpkgs.nixlore.dev>
-In-Reply-To: <119126@nixpkgs.nixlore.dev>
-References: <119126@nixpkgs.nixlore.dev>
+Message-ID: <119369.r635569634@nixpkgs.nixlore.dev>
+In-Reply-To: <119369@nixpkgs.nixlore.dev>
+References: <119369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119126#issuecomment-819486825
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119369#pullrequestreview-635569634
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119126` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
+Working & LGTM.
 
-- home-assistant
-
-  2 packages built:
-
-- python38Packages.pycomfoconnect
-- python39Packages.pycomfoconnect
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
