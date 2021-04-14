@@ -1,35 +1,72 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] corosync: 2.4.5 -> 3.1.2; kronosnet: init at 1.20
-Date: Wed, 14 Apr 2021 20:58:45 +0000
-Message-ID: <119460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kronosnet: init at 1.20
+Date: Wed, 14 Apr 2021 20:58:46 +0000
+Message-ID: <119460.patch.2c8dc8104a95@nixpkgs.nixlore.dev>
+In-Reply-To: <119460@nixpkgs.nixlore.dev>
+References: <119460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119460/commits/2c8dc8104a95e472a186ff98842c9709f7a77ada
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Trying to use corosync with pacemaker and want to have a recent version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-closes #56804
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119460
-base-commit: dcb26988bdb187d2f98064c812597ac312da0bce
+ .../libraries/kronosnet/default.nix           | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/libraries/kronosnet/default.nix
+
+diff --git a/pkgs/development/libraries/kronosnet/default.nix b/pkgs/development/libraries/kronosnet/default.nix
+new file mode 100644
+index 000000000000..c74ff6716fee
+--- /dev/null
++++ b/pkgs/development/libraries/kronosnet/default.nix
+@@ -0,0 +1,33 @@
++{ lib, stdenv, fetchFromGitHub
++, autoreconfHook, pkg-config
++, libqb, libxml2, libnl, lksctp-tools
++, nss, openssl, bzip2, lzo, lz4, xz, zlib, zstd
++, doxygen
++}:
++
++stdenv.mkDerivation rec {
++  pname = "kronosnet";
++  version = "1.20";
++
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-lP5W+4b9McU2Uqibh2SucIu2y4KluO3B1RpAJKgYq/M=";
++  };
++
++  nativeBuildInputs = [ autoreconfHook pkg-config doxygen ];
++
++  buildInputs = [
++    libqb libxml2 libnl lksctp-tools
++    nss openssl
++    bzip2 lzo lz4 xz zlib zstd
++  ];
++
++  meta = with lib; {
++    description = "VPN on steroids";
++    homepage = "https://kronosnet.org/";
++    license = with licenses; [ lgpl21Plus gpl2Plus ];
++    maintainers = with maintainers; [ ryantm ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 07a1b923ca32..e24c1d79d524 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15050,6 +15050,8 @@ in
+   krb5Full = krb5;
+   libkrb5 = krb5.override { type = "lib"; };
+ 
++  kronosnet = callPackage ../development/libraries/kronosnet { };
++
+   l-smash = callPackage ../development/libraries/l-smash {
+     stdenv = gccStdenv;
+   };
