@@ -1,39 +1,31 @@
-From: "Henner Zeller" <h.zeller@acm.org>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add hzeller
-Date: Wed, 14 Apr 2021 14:34:52 +0000
-Message-ID: <119428.patch.94e18285bf86@nixpkgs.nixlore.dev>
-In-Reply-To: <119428@nixpkgs.nixlore.dev>
-References: <119428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.wayland: init at 0.2
+Date: Wed, 14 Apr 2021 14:35:39 +0000
+Message-ID: <119429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119428/commits/94e18285bf863e5c68e718e9231e9581bec74fe1
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119429
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My first time contribution. Context: Was asked
-to separate this commit out in #119394
+###### Motivation for this change
 
-Signed-off-by: Henner Zeller <h.zeller@acm.org>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index cbb7ef09dfbc..3d861fa9c9af 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4045,6 +4045,12 @@
-     githubId = 12491746;
-     name = "Masato Yonekawa";
-   };
-+  hzeller = {
-+    email = "h.zeller@acm.org";
-+    github = "hzeller";
-+    githubId = 140937;
-+    name = "Henner Zeller";
-+  };
-   i077 = {
-     email = "nixpkgs@imranhossa.in";
-     github = "i077";
+GitHub: https://github.com/NixOS/nixpkgs/pull/119429
+base-commit: 9c8cb61854439b7ce67272d7449314c51dd71fc4
