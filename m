@@ -1,41 +1,44 @@
-From: "dbirks" <dbirks@users.noreply.github.com>
+From: "David Birks" <david@birks.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.foxundermoon.shell-format: init at 7.1.0
-Date: Wed, 14 Apr 2021 19:14:42 +0000
-Message-ID: <119451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-extensions.foxundermoon.shell-format: init at 7.1.0
+Date: Wed, 14 Apr 2021 19:14:43 +0000
+Message-ID: <119451.patch.2b9863b4846e@nixpkgs.nixlore.dev>
+In-Reply-To: <119451@nixpkgs.nixlore.dev>
+References: <119451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119451/commits/2b9863b4846eeb84801b5ceae374e1308c6bdec1
 X-GitHub-Login: dbirks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Wanted to add this vscode extension I'm starting to use:
-https://github.com/foxundermoon/vs-shell-format
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/vscode-extensions/default.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- vscode-extensions.foxundermoon.shell-format
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/119451
-base-commit: 6d74053afd97fc9bb90e86a250164fd5e76745fe
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 0b68563a282b..15752bd62280 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -390,6 +390,21 @@ let
+         };
+       };
+ 
++      foxundermoon.shell-format = buildVscodeMarketplaceExtension {
++        meta = with lib; {
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=foxundermoon.shell-format";
++          homepage = "https://github.com/foxundermoon/vs-shell-format";
++          license = licenses.mit;
++          maintainers = with maintainers; [ dbirks ];
++        };
++        mktplcRef = {
++          name = "shell-format";
++          publisher = "foxundermoon";
++          version = "7.1.0";
++          sha256 = "09z72mdr5bfdcb67xyzlv7lb9vyjlc3k9ackj4jgixfk40c68cnj";
++        };
++      };
++
+       freebroccolo.reasonml = buildVscodeMarketplaceExtension {
+         meta = with lib; {
+           changelog = "https://marketplace.visualstudio.com/items/freebroccolo.reasonml/changelog";
