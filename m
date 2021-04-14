@@ -1,37 +1,29 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib/strings: forbid lists in isStorePath
-Date: Wed, 14 Apr 2021 10:05:02 +0000
-Message-ID: <119406.patch.f39a5c4e50c3@nixpkgs.nixlore.dev>
-In-Reply-To: <119406@nixpkgs.nixlore.dev>
-References: <119406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.file-roller: 3.38.0 -> 3.38.1
+Date: Wed, 14 Apr 2021 10:14:02 +0000
+Message-ID: <119402.c819404617@nixpkgs.nixlore.dev>
+In-Reply-To: <119402@nixpkgs.nixlore.dev>
+References: <119402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119406/commits/f39a5c4e50c3f0dfb108b399c2da2c963d4d1a98
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119402#issuecomment-819404617
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When a list is passed to isStorePath this is most likely a mistake and
-it is therefore better to just return false. There is one case where
-this theoretically makes sense (if a list contains a single element for
-which isStorePath elem), but since that case is also probably seldomly
-intentional, it may save someone from debbuging unclear evaluation
-errors.
----
- lib/strings.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 119402` at 923c7a51 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/lib/strings.nix b/lib/strings.nix
-index dc287f8dd5cb..49fa0196a0b2 100644
---- a/lib/strings.nix
-+++ b/lib/strings.nix
-@@ -667,7 +667,7 @@ rec {
-        => false
-   */
-   isStorePath = x:
--    if isCoercibleToString x then
-+    if !(isList x) && isCoercibleToString x then
-       let str = toString x; in
-       substring 0 1 str == "/"
-       && dirOf str == storeDir
+  2 packages built successfully:
+
+- gnome3.file-roller
+- pantheon.extra-elementary-contracts
+
+--------
+
+Result of `nixpkgs-review pr 119402` at 923c7a51 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- gnome3.file-roller
+- pantheon.extra-elementary-contracts
