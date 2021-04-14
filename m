@@ -1,31 +1,27 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lf: Remove myself as maintainer
-Date: Wed, 14 Apr 2021 16:22:20 +0000
-Message-ID: <119435.patch.11491d3f59c9@nixpkgs.nixlore.dev>
-In-Reply-To: <119435@nixpkgs.nixlore.dev>
-References: <119435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailman-web: unstable-2019-09-29 -> unstable-2021-04-10
+Date: Wed, 14 Apr 2021 16:22:37 +0000
+Message-ID: <119425.rc613394844@nixpkgs.nixlore.dev>
+In-Reply-To: <119425.rc613383745@nixpkgs.nixlore.dev>
+References: <119425@nixpkgs.nixlore.dev> <119425.rc613383745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119435/commits/11491d3f59c9788db66e954c04b98bf4976b3bd8
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119425#discussion_r613394844
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not really using it anymore.
----
- pkgs/tools/misc/lf/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/servers/mail/mailman/web.nix b/pkgs/servers/mail/mailman/web.nix
+> @@ -3,26 +3,33 @@
+> [...]
+> -  pname = "mailman-web-unstable";
+> -  version = "2019-09-29";
+> +  pname = "mailman-web";
+> +  version = "unstable-2021-04-10";
+>    disabled = !isPy3k;
+>  
+>    src = fetchgit {
+>      url = "https://gitlab.com/mailman/mailman-web";
 
-diff --git a/pkgs/tools/misc/lf/default.nix b/pkgs/tools/misc/lf/default.nix
-index fdc91e36a342..0d684b16be58 100644
---- a/pkgs/tools/misc/lf/default.nix
-+++ b/pkgs/tools/misc/lf/default.nix
-@@ -35,6 +35,6 @@ buildGoModule rec {
-     changelog = "https://github.com/gokcehan/lf/releases/tag/r${version}";
-     license = licenses.mit;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ primeos ];
-+    maintainers = with maintainers; [ ];
-   };
- }
+Unfortunately not, because `fetchFromGitLab` doesn't support `leaveDotGit`.
