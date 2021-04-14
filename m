@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] discourse: Add package and NixOS module
-Date: Wed, 14 Apr 2021 13:51:37 +0000
-Message-ID: <116074.rc613266080@nixpkgs.nixlore.dev>
-In-Reply-To: <116074.patch.46d935a4ce9f@nixpkgs.nixlore.dev>
-References: <116074@nixpkgs.nixlore.dev> <116074.patch.46d935a4ce9f@nixpkgs.nixlore.dev>
+Date: Wed, 14 Apr 2021 15:43:09 +0000
+Message-ID: <116074.rc613364160@nixpkgs.nixlore.dev>
+In-Reply-To: <116074.rc613266080@nixpkgs.nixlore.dev>
+References: <116074@nixpkgs.nixlore.dev> <116074.rc613266080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116074#discussion_r613266080
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116074#discussion_r613364160
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,5 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +        apply = p: p.override {
 > +          modules = p.modules ++ cfg.additionalModules;
 
-I'd really appreciate if people ran all `nginx*` nixos tests when changing the module.
-This broke the `nginx-variants` test again, because `tengine` doesn't have `.modules`. I don't use `tengine` and maybe nobody does, but the test still seems useful, because it tests some other nginx variants.
+Fixed in #119427.
