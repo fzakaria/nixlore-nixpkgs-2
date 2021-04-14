@@ -1,31 +1,37 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] godot: clean up code
-Date: Wed, 14 Apr 2021 20:11:24 +0000
-Message-ID: <119457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] godot: clean up code
+Date: Wed, 14 Apr 2021 20:11:25 +0000
+Message-ID: <119457.patch.ba656985fb57@nixpkgs.nixlore.dev>
+In-Reply-To: <119457@nixpkgs.nixlore.dev>
+References: <119457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119457/commits/ba656985fb5777b4ee9f22f79d9a21e3c9ad3d8a
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119457
-base-commit: 4973dc73f612a2d4746eda9882225a4a6df00092
+ pkgs/development/tools/godot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
+index 217717d3e7d7..d5eb7a9b0e01 100644
+--- a/pkgs/development/tools/godot/default.nix
++++ b/pkgs/development/tools/godot/default.nix
+@@ -58,11 +58,11 @@ in stdenv.mkDerivation rec {
+       --replace "Exec=godot" "Exec=$out/bin/godot"
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     homepage    = "https://godotengine.org";
+     description = "Free and Open Source 2D and 3D game engine";
+-    license     = lib.licenses.mit;
++    license     = licenses.mit;
+     platforms   = [ "i686-linux" "x86_64-linux" ];
+-    maintainers = [ lib.maintainers.twey ];
++    maintainers = with maintainers; [ twey ];
+   };
+ }
