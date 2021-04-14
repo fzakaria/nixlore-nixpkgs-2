@@ -1,42 +1,33 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sysbench: avoid using flags specific to the build machine
-Date: Wed, 14 Apr 2021 22:02:03 +0000
-Message-ID: <119463.c819876822@nixpkgs.nixlore.dev>
-In-Reply-To: <119463@nixpkgs.nixlore.dev>
-References: <119463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tests.vim: init (moved from vim-utils.nix)
+Date: Wed, 14 Apr 2021 22:05:17 +0000
+Message-ID: <119467.c819878666@nixpkgs.nixlore.dev>
+In-Reply-To: <119467@nixpkgs.nixlore.dev>
+References: <119467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119463#issuecomment-819876822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119467#issuecomment-819878666
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119463` at 66607a59 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 119467` at 1be8e91a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  4 packages built successfully:
 
-- sysbench
+- gnvim
+- neovim-qt
+- nvimpager
+- spacevim
 
-  2 suggestions:
+--------
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+Result of `nixpkgs-review pr 119467` at 1be8e91a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+  4 packages built successfully:
 
-Near pkgs/development/tools/misc/sysbench/default.nix:26:5:
-```
-   |
-26 |     license = lib.licenses.gpl2;
-   |     ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/tools/misc/sysbench/default.nix:23:3:
-```
-   |
-23 |   meta = {
-   |   ^
-```
+- gnvim
+- neovim-qt
+- nvimpager
+- spacevim
