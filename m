@@ -1,39 +1,30 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] atomEnv: add missing mesa dependency
-Date: Wed, 14 Apr 2021 08:17:00 +0000
-Message-ID: <119398.patch.42981d6ce1eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] pcsxr: add missing libXxf86vm dependency
+Date: Wed, 14 Apr 2021 08:17:01 +0000
+Message-ID: <119398.patch.7b0b03a0adfe@nixpkgs.nixlore.dev>
 In-Reply-To: <119398@nixpkgs.nixlore.dev>
 References: <119398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119398/commits/42981d6ce1eb2a9364308e09015463689a7bc457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119398/commits/7b0b03a0adfe92ef7687f8ddb924300997111c24
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/atom/env.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/misc/emulators/pcsxr/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/editors/atom/env.nix b/pkgs/applications/editors/atom/env.nix
-index 3c0f348ebd52..53150e0ad61f 100644
---- a/pkgs/applications/editors/atom/env.nix
-+++ b/pkgs/applications/editors/atom/env.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, zlib, glib, alsaLib, dbus, gtk3, atk, pango, freetype, fontconfig
- , libgnome-keyring3, gdk-pixbuf, cairo, cups, expat, libgpgerror, nspr
- , gconf, nss, xorg, libcap, systemd, libnotify, libsecret, libuuid, at-spi2-atk
--, at-spi2-core, libdbusmenu
-+, at-spi2-core, libdbusmenu, mesa
- }:
- 
- let
-@@ -12,6 +12,7 @@ let
-     xorg.libXcomposite xorg.libXi xorg.libXfixes xorg.libXrandr
-     xorg.libXcursor xorg.libxkbfile xorg.libXScrnSaver libcap systemd libnotify
-     xorg.libxcb libsecret libuuid at-spi2-atk at-spi2-core libdbusmenu
-+    mesa # required for libgbm
+diff --git a/pkgs/misc/emulators/pcsxr/default.nix b/pkgs/misc/emulators/pcsxr/default.nix
+index e6f0ec477440..099795c63fd1 100644
+--- a/pkgs/misc/emulators/pcsxr/default.nix
++++ b/pkgs/misc/emulators/pcsxr/default.nix
+@@ -52,6 +52,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ autoreconfHook intltool pkg-config wrapGAppsHook ];
+   buildInputs = [
+     gtk3 SDL2 xorg.libXv xorg.libXtst libcdio nasm ffmpeg file
++    xorg.libXxf86vm
    ];
  
-   libPathNative = lib.makeLibraryPath packages;
+   dynarecTarget =
