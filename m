@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Infinite recursion when evaluating NetBSD
-Date: Wed, 14 Apr 2021 08:23:35 +0000
-Message-ID: <119323.c819332021@nixpkgs.nixlore.dev>
-In-Reply-To: <119323@nixpkgs.nixlore.dev>
-References: <119323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] river: init at unstable-2021-04-08
+Date: Wed, 14 Apr 2021 08:25:30 +0000
+Message-ID: <119387.r635345830@nixpkgs.nixlore.dev>
+In-Reply-To: <119387@nixpkgs.nixlore.dev>
+References: <119387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119323#issuecomment-819332021
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119387#pullrequestreview-635345830
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this mean that cc depends on openssl somehow?
+Approved.
+
+Diff LGTM.
+
+Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>
