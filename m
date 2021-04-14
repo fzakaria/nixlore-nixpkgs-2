@@ -1,17 +1,34 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Two copies of dylibbundler
-Date: Wed, 14 Apr 2021 02:14:45 +0000
-Message-ID: <119385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdbook-mermaid: init at 0.8.1
+Date: Wed, 14 Apr 2021 02:56:16 +0000
+Message-ID: <119386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119385
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119386
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there are two copies of (mac)dylibbundler in the nixpkgs tree:
-`pkgs/development/tools/misc/macdylibbundler` with @alexfmpe as maintainer and `pkgs/tools/misc/dylibbundler` with @nomeata as maintainer. Presumably one of them should remain and the other should be removed. I'll leave it to the maintainers to work that out, though macdylibbundler seems more fleshed out and was committed more recently.
+###### Motivation for this change
+
+`mdbook-mermaid` is a preprocessor for `mdbook` to add `mermaid.js` support.
+- https://github.com/badboy/mdbook-mermaid
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/119385
+GitHub: https://github.com/NixOS/nixpkgs/pull/119386
+base-commit: ccabc238a8bd142e58c2cd8db8ebd78ab38555d9
