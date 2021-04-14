@@ -1,27 +1,19 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] timg: init at v1.4.0
-Date: Wed, 14 Apr 2021 07:05:32 +0000
-Message-ID: <119394.rc612989474@nixpkgs.nixlore.dev>
-In-Reply-To: <119394.patch.e53421e19564@nixpkgs.nixlore.dev>
-References: <119394@nixpkgs.nixlore.dev> <119394.patch.e53421e19564@nixpkgs.nixlore.dev>
+Subject: Re: Two copies of dylibbundler
+Date: Wed, 14 Apr 2021 07:05:56 +0000
+Message-ID: <119385.c819283044@nixpkgs.nixlore.dev>
+In-Reply-To: <119385@nixpkgs.nixlore.dev>
+References: <119385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119394#discussion_r612989474
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119385#issuecomment-819283044
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/timg/default.nix b/pkgs/tools/graphics/timg/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://timg.sh/";
-> +    description = "A terminal image and video viewer";
-> +    license = licenses.gpl2;
-> +    platforms = platforms.unix;
-> +    maintainers = with maintainers; [ hzeller ];
+You listed them in the wrong order, `pkgs/tools/misc/dylibbundler/default.nix` is by @alexfmpe and `pkgs/development/tools/misc/macdylibbundler/default.nix` is by me.
 
-This is my first contribution. Do I have to enter myself in the `maintainers/maintainer-list.nix` list ?
+Embarrassing that I didn’t find the other one. Maybe because I was grepping for `macdylibbundler`, sorry for that.
+
+Happy to yield maintainership to @alexfmpe, but if we remove mine, idallly include the change that makes it propagate the dependency on `otool` (See #103163 and subsequent refinements.)
