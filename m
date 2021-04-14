@@ -1,15 +1,29 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adopt a convention for a *persistent* mutable systemd unit directory.
-Date: Wed, 14 Apr 2021 07:30:30 +0000
-Message-ID: <119306.c819297247@nixpkgs.nixlore.dev>
-In-Reply-To: <119306@nixpkgs.nixlore.dev>
-References: <119306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] timg: init at v1.4.0
+Date: Wed, 14 Apr 2021 07:33:29 +0000
+Message-ID: <119394.rc613006427@nixpkgs.nixlore.dev>
+In-Reply-To: <119394.patch.e53421e19564@nixpkgs.nixlore.dev>
+References: <119394@nixpkgs.nixlore.dev> <119394.patch.e53421e19564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119306#issuecomment-819297247
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119394#discussion_r613006427
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse no, they aren't; another way to say it is that the declarative container unit template accidentally ended up being an unintended fallback that is now active for extra-container because `/etc/systemd-mutable` is ignored.
+> diff --git a/pkgs/tools/graphics/timg/default.nix b/pkgs/tools/graphics/timg/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +, ffmpeg
+> +, zlib
+> +, libexif
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "timg";
+> +  version = "v1.4.0";
+
+```suggestion
+  version = "1.4.0";
+```
