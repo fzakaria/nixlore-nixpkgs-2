@@ -1,29 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "enderger" <enderger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add podgrab package and module
-Date: Wed, 14 Apr 2021 17:59:41 +0000
-Message-ID: <119443.rc613461401@nixpkgs.nixlore.dev>
-In-Reply-To: <119443.rc613449306@nixpkgs.nixlore.dev>
-References: <119443@nixpkgs.nixlore.dev> <119443.rc613449306@nixpkgs.nixlore.dev>
+Subject: Re: appimage-run cache requires sudo to remove
+Date: Wed, 14 Apr 2021 18:00:28 +0000
+Message-ID: <119442.c819721162@nixpkgs.nixlore.dev>
+In-Reply-To: <119442@nixpkgs.nixlore.dev>
+References: <119442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119443#discussion_r613461401
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119442#issuecomment-819721162
+X-GitHub-Login: enderger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/podgrab.nix b/nixos/modules/services/misc/podgrab.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +        WorkingDirectory = "/var/lib/podgrab/";
-> +        StateDirectory = "podgrab";
-> +        User = cfg.user;
-> +        Group = cfg.group;
-> +      };
-> +    };
-> +
-> +    users.users = lib.mkIf (cfg.user == "podgrab") {
-
-Sure! DynamicUser works well with groups; you can set a Group attribute on the systemd unit and systemd will make sure the user (named, if necessary) is a member of the group for the lifetime of the process.
-
-I don't actually know what systemd does if your named User already exists; if someone explicitly specifies a user it probably makes sense to turn DynamicUser off.
+I've found that is an issue with extracting AppImages in general (not just on Nix). I think it's a file permissions issue where extracted files say they are owned by `root`.
