@@ -1,23 +1,41 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sway (1.6) / wlroots (0.13.0) broke screen sharing and gnome3 pinentry popups
-Date: Wed, 14 Apr 2021 19:04:05 +0000
-Message-ID: <119445.c819760926@nixpkgs.nixlore.dev>
-In-Reply-To: <119445@nixpkgs.nixlore.dev>
-References: <119445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frostwire: 6.6.7 -> 6.9.3
+Date: Wed, 14 Apr 2021 19:04:21 +0000
+Message-ID: <119375.c819761106@nixpkgs.nixlore.dev>
+In-Reply-To: <119375@nixpkgs.nixlore.dev>
+References: <119375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119445#issuecomment-819760926
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119375#issuecomment-819761106
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`xdg-desktop-portal-wlr.service` fails to start for me on nixos-unstable; presumably this is why screen sharing doesn't work. This appears in `journalctl`:
+fails to build with 
 
 ```
-Apr 14 20:02:20 girafarig systemd[1244]: Starting Portal service (wlroots implementation)...
-Apr 14 20:02:20 girafarig xdg-desktop-portal-wlr[1363]: 2021/04/14 20:02:20 [ERROR] - wayland: failed to connect to display
-Apr 14 20:02:20 girafarig systemd[1244]: xdg-desktop-portal-wlr.service: Main process exited, code=exited, status=1/FAILURE
-Apr 14 20:02:20 girafarig systemd[1244]: xdg-desktop-portal-wlr.service: Failed with result 'exit-code'.
-Apr 14 20:02:20 girafarig systemd[1244]: Failed to start Portal service (wlroots implementation).
+configuring
+no configure script, doing nothing
+building
+Welcome to Gradle 6.8.3!
+Here are the highlights of this release:
+ - Faster Kotlin DSL script compilation
+ - Vendor selection for Java toolchains
+ - Convenient execution of tasks in composite builds
+ - Consistent dependency resolution
+For more details see https://docs.gradle.org/6.8.3/release-notes.html
+> Task :compileJava FAILED
+FAILURE: Build failed with an exception.
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Could not target platform: 'Java SE 11' using tool chain: 'JDK 8 (1.8)'.
+* Try:
+Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output. Run with --scan to get full insights.
+* Get more help at https://help.gradle.org
+BUILD FAILED in 8s
+1 actionable task: 1 executed
+builder for '/nix/store/c0f5qv3z6z0840j2gvmsg51x3qypb047-frostwire-desktop-6.9.3-build-305-deps.drv' failed with exit code 1
+cannot build derivation '/nix/store/msjx1crpl1h8hnp2j584840zick4z0ld-frostwire-desktop-6.9.3-build-305.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/msjx1crpl1h8hnp2j584840zick4z0ld-frostwire-desktop-6.9.3-build-305.drv' failed
 ```
