@@ -1,15 +1,21 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocrmypdf: 11.6.0 -> 11.7.3
-Date: Wed, 14 Apr 2021 21:09:39 +0000
-Message-ID: <119458.c819834647@nixpkgs.nixlore.dev>
-In-Reply-To: <119458@nixpkgs.nixlore.dev>
-References: <119458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnetCorePackages.sdk_5_0: 5.0.200 -> 5.0.202 and fix build failure of `osu-lazer` and `ryujinx`
+Date: Wed, 14 Apr 2021 21:09:53 +0000
+Message-ID: <119456.rc613589060@nixpkgs.nixlore.dev>
+In-Reply-To: <119456.patch.939dc2da3526@nixpkgs.nixlore.dev>
+References: <119456@nixpkgs.nixlore.dev> <119456.patch.939dc2da3526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119458#issuecomment-819834647
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119456#discussion_r613589060
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I'm currently testing if it works
+> diff --git a/pkgs/games/osu-lazer/update.sh b/pkgs/games/osu-lazer/update.sh
+> @@ -1,8 +1,14 @@
+> -#!/usr/bin/env nix-shell
+> -#!nix-shell -i bash -p curl jq common-updater-scripts dotnet-sdk_5
+> +#!/usr/bin/env bash
+
+Please revert this.
