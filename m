@@ -1,40 +1,37 @@
 From: "Zak B. Elep" <zakame@zakame.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/38] perlPackages.MojoliciousPluginStatus: 1.12 -> 1.17
-Date: Wed, 14 Apr 2021 12:17:00 +0000
-Message-ID: <119417.patch.a6f1a9f88efb@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/38] perlPackages.MojoliciousPluginTextExceptions: 0.01 -> 0.02
+Date: Wed, 14 Apr 2021 12:17:01 +0000
+Message-ID: <119417.patch.32809fa02ffa@nixpkgs.nixlore.dev>
 In-Reply-To: <119417@nixpkgs.nixlore.dev>
 References: <119417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119417/commits/a6f1a9f88efbcfed12fd1ed7df7bd539d55293d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119417/commits/32809fa02ffa9fd0ea8bebff8f80f15ce4c318f3
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6a8afedd8341ea2fa6ac3e1d7572a36a2da97352)
+(cherry picked from commit 19d761b7cfde706af4e6a2046653fe0b360e52c2)
 ---
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 253a95ef1872..1aad36f7c0e1 100644
+index 1aad36f7c0e1..8a16d1111955 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -12891,12 +12891,12 @@ let
+@@ -12907,10 +12907,10 @@ let
  
-   MojoliciousPluginStatus = buildPerlPackage {
-     pname = "Mojolicious-Plugin-Status";
--    version = "1.12";
-+    version = "1.17";
+   MojoliciousPluginTextExceptions = buildPerlPackage {
+     pname = "Mojolicious-Plugin-TextExceptions";
+-    version = "0.01";
++    version = "0.02";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-Plugin-Status-1.12.tar.gz";
--      sha256 = "1hn333220ba3hxl9aks0ywx933zv6klyi3a0iw571q76z5a8r2jn";
-+      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-Plugin-Status-1.17.tar.gz";
-+      sha256 = "1d475ch43vbfn3h4lsmr3n6rhgxgz670xqj4rcdjd4g1wfpiyasc";
+-      url = "mirror://cpan/authors/id/M/MR/MRAMBERG/Mojolicious-Plugin-TextExceptions-0.01.tar.gz";
+-      sha256 = "070daf284c5d3832b7fde42120eaf747aea4cc75de8ff807f77accc84fe4f22e";
++      url = "mirror://cpan/authors/id/M/MR/MRAMBERG/Mojolicious-Plugin-TextExceptions-0.02.tar.gz";
++      sha256 = "0x7qkd9nmarzb7kvk4dvhka4s44mfcd026zz3ikfwk3qql2p86rs";
      };
--    propagatedBuildInputs = [ BSDResource CpanelJSONXS FileMap Mojolicious ];
-+    propagatedBuildInputs = [ BSDResource CpanelJSONXS FileMap Mojolicious Sereal ];
+     propagatedBuildInputs = [ Mojolicious ];
      meta = {
-       homepage = "https://github.com/mojolicious/mojo-status";
-       description = "Mojolicious server status plugin";
