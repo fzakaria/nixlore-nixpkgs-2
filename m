@@ -1,29 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rebar3: add rebar3WithPlugins
-Date: Wed, 14 Apr 2021 19:48:31 +0000
-Message-ID: <119452.rc613541746@nixpkgs.nixlore.dev>
-In-Reply-To: <119452.patch.3682a84e0668@nixpkgs.nixlore.dev>
-References: <119452@nixpkgs.nixlore.dev> <119452.patch.3682a84e0668@nixpkgs.nixlore.dev>
+Date: Wed, 14 Apr 2021 19:49:09 +0000
+Message-ID: <119452.rc613542151@nixpkgs.nixlore.dev>
+In-Reply-To: <119452@nixpkgs.nixlore.dev>
+References: <119452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119452#discussion_r613541746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119452#discussion_r613542151
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/rebar3/default.nix b/pkgs/development/tools/build-managers/rebar3/default.nix
-> @@ -1,137 +1,134 @@
+> diff --git a/pkgs/development/beam-modules/erlang-ls/default.nix b/pkgs/development/beam-modules/erlang-ls/default.nix
+> @@ -0,0 +1,53 @@
 > [...]
-> +
-> +    bootstrapper = ./rebar3-nix-bootstrap;
-> +
-> +    buildInputs = [ erlang tree ];
-> +
-> +    postPatch = ''
-> +      mkdir -p _checkouts
-> +      mkdir -p _build/default/lib/
+> +      lib.makeBinPath [
+> +        common-updater-scripts
+> +        coreutils
+> +        git
+> +        nix
+> +        (rebar3WithPlugins { })
+> +      ]
+> +    }
 
 ```suggestion
-      mkdir -p _checkouts _build/default/lib/
+    PATH=${lib.makeBinPath [ common-updater-scripts coreutils git nix (rebar3WithPlugins { }) ]}
 ```
