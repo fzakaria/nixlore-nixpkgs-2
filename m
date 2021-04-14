@@ -1,21 +1,27 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mautrix-signal: init at 0.1.1
-Date: Wed, 14 Apr 2021 12:53:34 +0000
-Message-ID: <119285.c819494513@nixpkgs.nixlore.dev>
-In-Reply-To: <119285@nixpkgs.nixlore.dev>
-References: <119285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] geoclue2: Use our own mozilla API key
+Date: Wed, 14 Apr 2021 12:57:45 +0000
+Message-ID: <119383.rc613223008@nixpkgs.nixlore.dev>
+In-Reply-To: <119383.patch.80e5df8b5a07@nixpkgs.nixlore.dev>
+References: <119383@nixpkgs.nixlore.dev> <119383.patch.80e5df8b5a07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119285#issuecomment-819494513
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119383#discussion_r613223008
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review, I've applied the changes.
+> diff --git a/pkgs/development/libraries/geoclue/add-option-for-installation-sysconfdir.patch b/pkgs/development/libraries/geoclue/add-option-for-installation-sysconfdir.patch
+> @@ -65,17 +65,20 @@ index fde6fa3..39b7b0a 100644
+> [...]
+>  --- a/meson_options.txt
+>  +++ b/meson_options.txt
+> -@@ -34,3 +34,6 @@ option('systemd-system-unit-dir',
+> +@@ -34,6 +34,9 @@ option('systemd-system-unit-dir',
+>   option('dbus-srv-user',
+>          type: 'string', value: 'root',
+>          description: 'The user (existing) as which the service will run')
+>  +option('sysconfdir_install',
 
-I've also added signald which is necessary to use mautrix-signal.
-
-I have a couple of modules set up to use these packages but I think I'll leave them to another PR
-
-Also I have no idea how gradle works, and really cargo-culted my way through it.
+Is this patch queued for upstream inclusion?
