@@ -1,24 +1,22 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] coqPackages update
-Date: Wed, 14 Apr 2021 06:32:55 +0000
-Message-ID: <118134.rc612972228@nixpkgs.nixlore.dev>
-In-Reply-To: <118134.patch.31dfd3e1aefe@nixpkgs.nixlore.dev>
-References: <118134@nixpkgs.nixlore.dev> <118134.patch.31dfd3e1aefe@nixpkgs.nixlore.dev>
+Date: Wed, 14 Apr 2021 06:35:17 +0000
+Message-ID: <118134.rc612973300@nixpkgs.nixlore.dev>
+In-Reply-To: <118134.patch.52d06e936115@nixpkgs.nixlore.dev>
+References: <118134@nixpkgs.nixlore.dev> <118134.patch.52d06e936115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118134#discussion_r612972228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118134#discussion_r612973300
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/equations/default.nix b/pkgs/development/coq-modules/equations/default.nix
-> @@ -6,6 +6,7 @@ with lib; mkCoqDerivation {
->    repo = "Coq-Equations";
->    inherit version;
->    defaultVersion = switch coq.coq-version [
-> +    { case = "8.13"; out = "1.2.4+coq8.13"; }
->      { case = "8.12"; out = "1.2.3+coq8.12"; }
->      { case = "8.11"; out = "1.2.3+coq8.11"; }
+> diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+> @@ -23,6 +23,7 @@ let
+>        coq-bits = callPackage ../development/coq-modules/coq-bits {};
+>        coq-elpi = callPackage ../development/coq-modules/coq-elpi {};
+>        coq-ext-lib = callPackage ../development/coq-modules/coq-ext-lib {};
+> +      coq-itree = callPackage ../development/coq-modules/coq-itree { };
 
-Version 1.2.4 is also available for Coq 8.11 and 8.12. Can you please also update those?
+Please use the name of the library (what you’ll write between `From` and `Require`) for the attribute and directory.
