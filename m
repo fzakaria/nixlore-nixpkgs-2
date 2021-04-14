@@ -1,30 +1,15 @@
-From: "Dmitry Bogatov" <git#v1@kaction.cc>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3.pkgs.mistune: add pythonImportsCheck
-Date: Wed, 14 Apr 2021 08:16:44 +0000
-Message-ID: <119398.patch.403481caf973@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] Merge pull request #117917 from KAction/md2gemini
+Date: Wed, 14 Apr 2021 08:16:45 +0000
+Message-ID: <119398.patch.97490e67836c@nixpkgs.nixlore.dev>
 In-Reply-To: <119398@nixpkgs.nixlore.dev>
 References: <119398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119398/commits/403481caf97303ed3a0acc5a85983379c22049ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119398/commits/97490e67836cda5e181caf0a49f1e2d7ca31949f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mistune/common.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/python-modules/mistune/common.nix b/pkgs/development/python-modules/mistune/common.nix
-index e7290ebf8227..7aba4ade4141 100644
---- a/pkgs/development/python-modules/mistune/common.nix
-+++ b/pkgs/development/python-modules/mistune/common.nix
-@@ -9,6 +9,7 @@ buildPythonPackage rec {
-   };
- 
-   buildInputs = [ nose ];
-+  pythonImportsCheck = [ "mistune" ];
- 
-   meta = with lib; {
-     description = "The fastest markdown parser in pure Python";
+[nixlore: commit 97490e67836cda5e181caf0a49f1e2d7ca31949f is a merge and has no patch of its own.]
