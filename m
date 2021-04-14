@@ -1,32 +1,76 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.surt: init at 0.3.1
-Date: Wed, 14 Apr 2021 17:09:20 +0000
-Message-ID: <119441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.surt: init at 0.3.1
+Date: Wed, 14 Apr 2021 17:09:21 +0000
+Message-ID: <119441.patch.a3354dc39c44@nixpkgs.nixlore.dev>
+In-Reply-To: <119441@nixpkgs.nixlore.dev>
+References: <119441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119441/commits/a3354dc39c44b8b05b49ff0276b1d86884e462cb
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This adds surt from https://github.com/internetarchive/surt.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119441
-base-commit: acf0dbcc90ba66f560f4c77603727a9f9fe2e90d
+ .../python-modules/surt/default.nix           | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/surt/default.nix
+
+diff --git a/pkgs/development/python-modules/surt/default.nix b/pkgs/development/python-modules/surt/default.nix
+new file mode 100644
+index 000000000000..21024c0ed02c
+--- /dev/null
++++ b/pkgs/development/python-modules/surt/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, six
++, tldextract
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "surt";
++  version = "0.3.1";
++
++  src = fetchFromGitHub {
++    owner = "internetarchive";
++    repo = "surt";
++    rev = "6934c321b3e2f66af9c001d882475949f00570c5"; # Has no git tag
++    sha256 = "sha256-pSMNpFfq2V0ANWNFPcb1DwPHccbfddo9P4xZ+ghwbz4=";
++  };
++
++  propagatedBuildInputs = [
++    six
++    tldextract
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "surt" ];
++
++  meta = with lib; {
++    description = "Sort-friendly URI Reordering Transform (SURT) python module";
++    homepage = "https://github.com/internetarchive/surt";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ Luflosi ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 444fdcc4b19c..a09c46302107 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8196,6 +8196,8 @@ in {
+ 
+   surepy = callPackage ../development/python-modules/surepy { };
+ 
++  surt = callPackage ../development/python-modules/surt { };
++
+   survey = callPackage ../development/python-modules/survey { };
+ 
+   suseapi = callPackage ../development/python-modules/suseapi { };
