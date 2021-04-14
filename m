@@ -1,15 +1,15 @@
-From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tremor-rs: 0.10.1 -> 0.11.0
-Date: Wed, 14 Apr 2021 10:28:47 +0000
-Message-ID: <118819.c819413002@nixpkgs.nixlore.dev>
-In-Reply-To: <118819@nixpkgs.nixlore.dev>
-References: <118819@nixpkgs.nixlore.dev>
+Subject: Re: Generated neovim config breaks plugins (shouldn't enable filetype detection nor syntax highlighting)
+Date: Wed, 14 Apr 2021 11:04:30 +0000
+Message-ID: <118953.c819433105@nixpkgs.nixlore.dev>
+In-Reply-To: <118953@nixpkgs.nixlore.dev>
+References: <118953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118819#issuecomment-819413002
-X-GitHub-Login: akshatagarwl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118953#issuecomment-819433105
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I think this can be merged now. I have to create a wrapper script to expose the `TREMOR_PATH` variable which I've added as a TODO but I suppose I can do that after @stephank's PR for Darwin support. wdyt?
+I've started a fix. Note that it's not specific to neovim, neovim leverages vimrcContent that just inconditionnally adds this bit of config along with nocompatible for vim (for no reason). We've a similar issue in neovim core https://github.com/neovim/neovim/pull/14361
