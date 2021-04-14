@@ -1,47 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "239" <239@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] postfix: 3.5.9 -> 3.5.10
-Date: Wed, 14 Apr 2021 10:45:25 +0000
-Message-ID: <119408.patch.dcdbe56bb49b@nixpkgs.nixlore.dev>
-In-Reply-To: <119408@nixpkgs.nixlore.dev>
-References: <119408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gradle: 7.0-rc-2 -> 7.0
+Date: Wed, 14 Apr 2021 10:47:53 +0000
+Message-ID: <119409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119408/commits/dcdbe56bb49b6db10072b144a216d15ed3244a0f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119409
+X-GitHub-Login: 239
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://www.postfix.org/announcements/postfix-3.5.10.html
-(cherry picked from commit e495cfac73cc225f1128d748e8fac8382479281b)
----
- pkgs/servers/mail/postfix/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Updated Gradle to 7.0
 
-diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
-index 5791ae82f2e2..7f342a3c8035 100644
---- a/pkgs/servers/mail/postfix/default.nix
-+++ b/pkgs/servers/mail/postfix/default.nix
-@@ -26,11 +26,11 @@ in stdenv.mkDerivation rec {
- 
-   pname = "postfix";
- 
--  version = "3.5.9";
-+  version = "3.5.10";
- 
-   src = fetchurl {
-     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${pname}-${version}.tar.gz";
--    sha256 = "0avn00drmk9c9mjynfvcmir72ss9s3mckdhjm3mmnhas2sixbkji";
-+    sha256 = "sha256-W7TX1y11ErWPOjFCbcvTlP01TgpD3iHaiUZrBXoCKPg=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper m4 ];
-@@ -101,7 +101,6 @@ in stdenv.mkDerivation rec {
-     description = "A fast, easy to administer, and secure mail server";
-     license = with licenses; [ ipl10 epl20 ];
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ rickynils globin ];
-+    maintainers = with maintainers; [ rickynils globin dotlambda ];
-   };
--
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119409
+base-commit: 02ca8bc9be2ccff0e9c8564a6c3a88d35fd705d6
