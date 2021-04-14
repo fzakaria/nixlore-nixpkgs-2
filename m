@@ -1,37 +1,44 @@
-From: "Zak B. Elep" <zakame@zakame.net>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/38] perlPackages.MojoSQLite: 3.004 -> 3.005
-Date: Wed, 14 Apr 2021 12:17:03 +0000
-Message-ID: <119417.patch.9b8ff95a55c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/38] perlPackages.AlgorithmLCSS: init at 0.01
+Date: Wed, 14 Apr 2021 12:17:04 +0000
+Message-ID: <119417.patch.a3f6a36b502d@nixpkgs.nixlore.dev>
 In-Reply-To: <119417@nixpkgs.nixlore.dev>
 References: <119417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119417/commits/9b8ff95a55c4405cfdef68f013173b4b0234c96e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119417/commits/a3f6a36b502d1999026e82f0ae62bb98fff416e1
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 62998d65bcfe52654e7273e4556a5ddd86441561)
+(cherry picked from commit 5aaca5d43ab3053877e44d57ce3c4b97b6e1e794)
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 779d8076b162..e096de975408 100644
+index e096de975408..66571d61a791 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -12955,10 +12955,10 @@ let
+@@ -150,6 +150,20 @@ let
+     buildInputs = [ pkgs.unzip ];
+   };
  
-   MojoSQLite = buildPerlModule {
-     pname = "Mojo-SQLite";
--    version = "3.004";
-+    version = "3.005";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DB/DBOOK/Mojo-SQLite-3.004.tar.gz";
--      sha256 = "d9ca9c1f3e8183611638e318b88ad3c0f8ab7e65f6ac72e48bffe51aea03b983";
-+      url = "mirror://cpan/authors/id/D/DB/DBOOK/Mojo-SQLite-3.005.tar.gz";
-+      sha256 = "0appzyhr5adzdfxns31lj568hz18bkmxmcv7fpafrx67b98cpza1";
-     };
-     buildInputs = [ ModuleBuildTiny ];
-     propagatedBuildInputs = [ DBDSQLite Mojolicious SQLAbstract URIdb ];
++  AlgorithmLCSS = buildPerlPackage {
++    pname = "Algorithm-LCSS";
++    version = "0.01";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/J/JF/JFREEMAN/Algorithm-LCSS-0.01.tar.gz";
++      sha256 = "0y0zc3sq283zpv67vy7a3h3dyvjn5svjxwknanmp38a2g36fyz3i";
++    };
++    propagatedBuildInputs = [ AlgorithmDiff ];
++    meta = {
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++      maintainers = [ maintainers.sgo ];
++    };
++  };
++
+   AlgorithmMerge = buildPerlPackage {
+     pname = "Algorithm-Merge";
+     version = "0.08";
