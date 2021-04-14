@@ -1,87 +1,36 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode: nixpkgs-hammering suggestions
-Date: Wed, 14 Apr 2021 06:23:47 +0000
-Message-ID: <119392.patch.7e45a4067f1c@nixpkgs.nixlore.dev>
-In-Reply-To: <119392@nixpkgs.nixlore.dev>
-References: <119392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jellyfin-mpv-shim: 1.10.3 -> 1.10.4
+Date: Wed, 14 Apr 2021 06:37:57 +0000
+Message-ID: <119393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119392/commits/7e45a4067f1c6f21a1460e428deb46ade875ec89
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119393
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/generic.nix | 51 +++++++++++---------
- 1 file changed, 27 insertions(+), 24 deletions(-)
+###### Motivation for this change
+Update to latest upsteam release (https://github.com/jellyfin/jellyfin-desktop/releases/tag/v1.10.4).
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index 370d5b1561ce..060078cd57b6 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -61,37 +61,40 @@ in
-     };
- 
-     buildInputs = [ libsecret libXScrnSaver libxshmfence ]
--      ++ lib.optionals (!stdenv.isDarwin) ([ gtk2 at-spi2-atk wrapGAppsHook ] ++ atomEnv.packages);
-+      ++ lib.optionals (!stdenv.isDarwin) ([ gtk2 at-spi2-atk ] ++ atomEnv.packages);
- 
-     runtimeDependencies = lib.optional (stdenv.isLinux) [ (lib.getLib systemd) fontconfig.lib libdbusmenu ];
- 
--    nativeBuildInputs = [unzip] ++ lib.optional (!stdenv.isDarwin) autoPatchelfHook;
-+    nativeBuildInputs = [unzip] ++ lib.optionals (!stdenv.isDarwin) [ autoPatchelfHook wrapGAppsHook ];
- 
-     dontBuild = true;
-     dontConfigure = true;
- 
--    installPhase =
--      if system == "x86_64-darwin" then ''
--        mkdir -p "$out/Applications/${longName}.app" $out/bin
--        cp -r ./* "$out/Applications/${longName}.app"
--        ln -s "$out/Applications/${longName}.app/Contents/Resources/app/bin/code" $out/bin/${executableName}
--      '' else ''
--        mkdir -p $out/lib/vscode $out/bin
--        cp -r ./* $out/lib/vscode
--
--        ln -s $out/lib/vscode/bin/${executableName} $out/bin
--
--        mkdir -p $out/share/applications
--        ln -s $desktopItem/share/applications/${executableName}.desktop $out/share/applications/${executableName}.desktop
--        ln -s $urlHandlerDesktopItem/share/applications/${executableName}-url-handler.desktop $out/share/applications/${executableName}-url-handler.desktop
--
--        mkdir -p $out/share/pixmaps
--        cp $out/lib/vscode/resources/app/resources/linux/code.png $out/share/pixmaps/code.png
--
--        # Override the previously determined VSCODE_PATH with the one we know to be correct
--        sed -i "/ELECTRON=/iVSCODE_PATH='$out/lib/vscode'" $out/bin/${executableName}
--        grep -q "VSCODE_PATH='$out/lib/vscode'" $out/bin/${executableName} # check if sed succeeded
--      '';
-+    installPhase = ''
-+      runHook preInstall
-+    '' + (if system == "x86_64-darwin" then ''
-+      mkdir -p "$out/Applications/${longName}.app" $out/bin
-+      cp -r ./* "$out/Applications/${longName}.app"
-+      ln -s "$out/Applications/${longName}.app/Contents/Resources/app/bin/code" $out/bin/${executableName}
-+    '' else ''
-+      mkdir -p $out/lib/vscode $out/bin
-+      cp -r ./* $out/lib/vscode
-+
-+      ln -s $out/lib/vscode/bin/${executableName} $out/bin
-+
-+      mkdir -p $out/share/applications
-+      ln -s $desktopItem/share/applications/${executableName}.desktop $out/share/applications/${executableName}.desktop
-+      ln -s $urlHandlerDesktopItem/share/applications/${executableName}-url-handler.desktop $out/share/applications/${executableName}-url-handler.desktop
-+
-+      mkdir -p $out/share/pixmaps
-+      cp $out/lib/vscode/resources/app/resources/linux/code.png $out/share/pixmaps/code.png
-+
-+      # Override the previously determined VSCODE_PATH with the one we know to be correct
-+      sed -i "/ELECTRON=/iVSCODE_PATH='$out/lib/vscode'" $out/bin/${executableName}
-+      grep -q "VSCODE_PATH='$out/lib/vscode'" $out/bin/${executableName} # check if sed succeeded
-+    '') + ''
-+      runHook postInstall
-+    '';
- 
-     inherit meta;
-   }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```
+/nix/store/4pwcd58qrcam789bjirnji511z0kljqy-jellyfin-mpv-shim-1.10.3	 909.7M
+/nix/store/cml1wzsi4xp1lsv521hjk9c13f93c5fw-jellyfin-mpv-shim-1.10.4	 909.7M
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119393
+base-commit: ccabc238a8bd142e58c2cd8db8ebd78ab38555d9
