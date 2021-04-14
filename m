@@ -1,27 +1,27 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add podgrab package and module
-Date: Wed, 14 Apr 2021 17:45:20 +0000
-Message-ID: <119443.rc613451874@nixpkgs.nixlore.dev>
-In-Reply-To: <119443.rc613450756@nixpkgs.nixlore.dev>
-References: <119443@nixpkgs.nixlore.dev> <119443.rc613450756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.surt: init at 0.3.1
+Date: Wed, 14 Apr 2021 17:46:23 +0000
+Message-ID: <119441.rc613452591@nixpkgs.nixlore.dev>
+In-Reply-To: <119441.rc613447588@nixpkgs.nixlore.dev>
+References: <119441@nixpkgs.nixlore.dev> <119441.rc613447588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119443#discussion_r613451874
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119441#discussion_r613452591
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/podgrab.nix b/nixos/modules/services/misc/podgrab.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/pkgs/development/python-modules/surt/default.nix b/pkgs/development/python-modules/surt/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +    enable = mkEnableOption "Podgrab, a self-hosted podcast manager";
+> +, tldextract
+> +, pytestCheckHook
+> +, pytest-cov
+> +}:
 > +
-> +    user = mkOption {
-> +      type = types.str;
-> +      default = "podgrab";
-> +      description = "User account under which podgrab runs.";
-> +    };
-> +
+> +buildPythonPackage rec {
+> +  version = "0.3.1";
+> +  pname = "surt";
 
-(for reference, this comes from https://github.com/gin-gonic/gin/blob/v1.7.1/utils.go#L142)
+Thank you, I implemented your suggestion.
