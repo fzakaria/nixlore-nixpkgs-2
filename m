@@ -1,15 +1,40 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] Merge staging-next into staging
-Date: Wed, 14 Apr 2021 08:16:22 +0000
-Message-ID: <119398.patch.8610c0abbdc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python3Packages.numpy: 1.20.1 -> 1.20.2
+Date: Wed, 14 Apr 2021 08:16:23 +0000
+Message-ID: <119398.patch.8dcbb049e371@nixpkgs.nixlore.dev>
 In-Reply-To: <119398@nixpkgs.nixlore.dev>
 References: <119398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119398/commits/8610c0abbdc92c2cf7d687009b928cfe91644dd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119398/commits/8dcbb049e371061d9cfecc364b5185428b84c262
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8610c0abbdc92c2cf7d687009b928cfe91644dd1 is a merge and has no patch of its own.]
+https://numpy.org/devdocs/release/1.20.2-notes.html
+---
+ pkgs/development/python-modules/numpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+index ed6f80b34a69..c5f6053058d8 100644
+--- a/pkgs/development/python-modules/numpy/default.nix
++++ b/pkgs/development/python-modules/numpy/default.nix
+@@ -40,14 +40,14 @@ let
+   };
+ in buildPythonPackage rec {
+   pname = "numpy";
+-  version = "1.20.1";
++  version = "1.20.2";
+   format = "pyproject.toml";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     extension = "zip";
+-    sha256 = "02m6sms6wb4flfg8y4h0msan4y7w7qgfqxhdk21lcabhm2339iiv";
++    sha256 = "1vkc1739lwqx0n9dwxzmy18axlz22za034xa8jh0lmfpbazj52c7";
+   };
+ 
+   patches = lib.optionals python.hasDistutilsCxxPatch [
