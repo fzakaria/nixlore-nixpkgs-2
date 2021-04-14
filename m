@@ -1,32 +1,42 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] MIDIVisualizer: 6.3 -> 6.4
-Date: Wed, 14 Apr 2021 22:01:05 +0000
-Message-ID: <119462.c819876220@nixpkgs.nixlore.dev>
-In-Reply-To: <119462@nixpkgs.nixlore.dev>
-References: <119462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sysbench: avoid using flags specific to the build machine
+Date: Wed, 14 Apr 2021 22:02:03 +0000
+Message-ID: <119463.c819876822@nixpkgs.nixlore.dev>
+In-Reply-To: <119463@nixpkgs.nixlore.dev>
+References: <119463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119462#issuecomment-819876220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119463#issuecomment-819876822
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119462` at 00da8a02 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 119463` at 66607a59 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- MIDIVisualizer
+- sysbench
 
-  1 suggestion:
+  2 suggestions:
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
 
-Near pkgs/applications/audio/midi-visualizer/default.nix:27:3:
+Near pkgs/development/tools/misc/sysbench/default.nix:26:5:
 ```
    |
-27 |   installPhase = ''
+26 |     license = lib.licenses.gpl2;
+   |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/tools/misc/sysbench/default.nix:23:3:
+```
+   |
+23 |   meta = {
    |   ^
 ```
