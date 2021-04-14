@@ -1,26 +1,32 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sway (1.6) / wlroots (0.13.0) broke screen sharing and gnome3 pinentry popups
-Date: Wed, 14 Apr 2021 18:18:49 +0000
-Message-ID: <119445.c819732923@nixpkgs.nixlore.dev>
-In-Reply-To: <119445@nixpkgs.nixlore.dev>
-References: <119445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] igraph: 0.9.1 -> 0.9.2
+Date: Wed, 14 Apr 2021 18:18:53 +0000
+Message-ID: <119447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119445#issuecomment-819732923
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119447
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm the gnome3 pinentry (`gcr-prompter`) issue (wasn't aware of it but can reproduce it).
+###### Motivation for this change
+https://github.com/igraph/igraph/releases/tag/0.9.2
 
-I'm not using screen sharing on Wayland (yet) so unfortunately I cannot have a look into that.
-cc @minijackson (`xdg-desktop-portal-wlr`): FYI, in case you use Sway and can reproduce this.
+###### Things done
 
-**Edit:** Might be unrelated but yesterday I've also had a `swaylock` crash:
-```
-swaylock[70568]: swaylock: ../main.c:1183: main: Assertion `state.compositor && state.layer_shell && state.shm' failed.
-systemd-coredump[70617]: Process 70568 (swaylock) of user 1001 dumped core.
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Another thing that changed with Sway 1.6: `$WAYLAND_DISPLAY` now "defaults" to `wayland-1` (https://github.com/swaywm/sway/blob/1.6/sway/server.c#L166) while it was previously `wayland-0`. This shouldn't matter (**edit:** nope, turns out that it does really matter :o :D) but I didn't reboot my system and noticed that at least the `dbus-daemon` still has `WAYLAND_DISPLAY=wayland-0` (if the environment from that process is inherited to start `gcr-prompter` then that would certainly seem like a problem but only then). That's all I can say for today.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119447
+base-commit: 7bf3b1fe952dcc59a8d3e9c5f6c99d6401ee49c7
