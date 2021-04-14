@@ -1,56 +1,33 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib/attrsets: make toDerivation x always work when isStorePath x
-Date: Wed, 14 Apr 2021 10:05:00 +0000
-Message-ID: <119406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/strings: fix example for isStorePath
+Date: Wed, 14 Apr 2021 10:05:01 +0000
+Message-ID: <119406.patch.326d0970e067@nixpkgs.nixlore.dev>
+In-Reply-To: <119406@nixpkgs.nixlore.dev>
+References: <119406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119406/commits/326d0970e067da3577b353c20cde29fc22a77265
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-isStorePath may be true for anything which `isCoercibleToString`, however
-there seems to be different coercion behavior within nix builtins: a
-list of derivations can be coerced to a string with` toString`, but
-`builtins.storePath` will throw:
-```
-nix-repl> builtins.storePath [ pkgs.hello ]
-error: cannot coerce a list to a string, at (string):1:1
-
-nix-repl> toString [ pkgs.hello ]
-"/nix/store/0pisd259nldh8yfjvw663mspm60cn5v8-hello-2.10"
-```
-This means that `lib.strings.isStorePath [ pkgs.hello ] == true`, but
-`lib.toDerivation [ pkgs.hello ]` will throw. This causes very hard to
-debug evaluation errors when mistakenly putting a list in a place where
-`types.package` was expected since it expects to be able to call
-`toDerivation` on anything for that `isStorePath` returns true. The
-evaluation errors for this issue are terrible as the only identifiable
-location points to `toDerivation` and no offending values are printed
-since `types.package` doesn't actually treat this situation as a type
-error.
-
-This is however fixed easily: Just call `toString` before passing the
-value to `builtins.storePath`, so that builtin receives the same value
-`isStorePath` does its checks on.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Since it checks if dirOf x is the nix store dir, a trailing slash will
+break this check and make it return false.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119406
-base-commit: 86878f63f9a57a128741ef6e6144780362396cac
+ lib/strings.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/strings.nix b/lib/strings.nix
+index 2e502588bf80..dc287f8dd5cb 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -659,7 +659,7 @@ rec {
+      Example:
+        isStorePath "/nix/store/d945ibfx9x185xf04b890y4f9g3cbb63-python-2.7.11/bin/python"
+        => false
+-       isStorePath "/nix/store/d945ibfx9x185xf04b890y4f9g3cbb63-python-2.7.11/"
++       isStorePath "/nix/store/d945ibfx9x185xf04b890y4f9g3cbb63-python-2.7.11"
+        => true
+        isStorePath pkgs.python
+        => true
