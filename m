@@ -1,27 +1,68 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.karton-dashboard: init at 1.1.0
-Date: Wed, 14 Apr 2021 22:07:25 +0000
-Message-ID: <119214.rc613617609@nixpkgs.nixlore.dev>
-In-Reply-To: <119214.rc611684771@nixpkgs.nixlore.dev>
-References: <119214@nixpkgs.nixlore.dev> <119214.rc611684771@nixpkgs.nixlore.dev>
+Subject: libselinux does not build with pkgsMusl
+Date: Wed, 14 Apr 2021 22:07:54 +0000
+Message-ID: <119471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119214#discussion_r613617609
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119471
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/karton-dashboard/default.nix b/pkgs/development/python-modules/karton-dashboard/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  postPatch = ''
-> +    substituteInPlace requirements.txt \
-> +      --replace "Flask==1.1.1" "Flask" \
-> +      --replace "karton-core==4.1.0" "karton-core"
-> +  '';
-> +
-> +  # Project has no tests. pythonImportsCheck requires MinIO configuration
-> +  doCheck = false;
+**Describe the bug**
+pkgsMusl.libselinux does not build because of:
+```
+builder for '/nix/store/bw1k61ngsnhqa9lz2rvrk0y05rka0pkf-libselinux-3.0.drv' failed with exit code 2; last 10 log lines:
+  procattr.c:38:14: error: static declaration of ‘gettid’ follows non-static declaration
+     38 | static pid_t gettid(void)
+        |              ^~~~~~
+  In file included from procattr.c:2:
+  /nix/store/k515dcqzlwncg8flh97l9dq3vwxn7jvl-musl-1.2.2-dev/include/unistd.h:194:7: note: previous declaration of ‘gettid’ was here
+    194 | pid_t gettid(void);
+        |       ^~~~~~
+  make[1]: *** [Makefile:158: procattr.o] Error 1
+  make[1]: Leaving directory '/build/libselinux-3.0/src'
+  make: *** [Makefile:44: all] Error 1
+[0 built (1 failed)]
+error: build of '/nix/store/bw1k61ngsnhqa9lz2rvrk0y05rka0pkf-libselinux-3.0.drv' failed
+```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix repl`
+2. `:l https://github.com/NixOS/nixpkgs/archive/6802c2e2ce9ef37976a306ada908e121409093ad.tar.gz`
+2. `:b pkgsMusl.libselinux`
 
-`pythonImportsCheck` doesn't work for me (as state in the comment).
+**Expected behavior**
+The library is built
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+@Phreedom
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.108, NixOS, 20.09.3777.ad7604ddbd9 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(kpg): `""`
+ - channels(root): `"nixos-20.09.3777.ad7604ddbd9"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/119471
