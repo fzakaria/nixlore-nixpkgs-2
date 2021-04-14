@@ -1,15 +1,19 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnunet: 0.14.0 -> 0.14.1; gnunet-gtk 0.13.1 -> 0.14.0
-Date: Wed, 14 Apr 2021 08:26:21 +0000
-Message-ID: <110606.c819333934@nixpkgs.nixlore.dev>
-In-Reply-To: <110606@nixpkgs.nixlore.dev>
-References: <110606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-azure-login: init at 3.3.0
+Date: Wed, 14 Apr 2021 13:47:04 +0000
+Message-ID: <110634.c819531518@nixpkgs.nixlore.dev>
+In-Reply-To: <110634@nixpkgs.nixlore.dev>
+References: <110634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110606#issuecomment-819333934
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110634#issuecomment-819531518
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak @SuperSandro2000 All good now?
+> > was netlify-cli already broken, by chance? This seems more trouble than it's worth at this point.
+> 
+> yeah, since a bit longer.
+
+Great, thanks! I think this is ready for review then. It would be nice if someone could test on Darwin. For now, I've just done `meta.platforms = pkgs.lib.platforms.linux`.
