@@ -1,27 +1,17 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] timg: init at v1.4.0
-Date: Wed, 14 Apr 2021 14:58:46 +0000
-Message-ID: <119394.rc613326315@nixpkgs.nixlore.dev>
-In-Reply-To: <119394.rc613008682@nixpkgs.nixlore.dev>
-References: <119394@nixpkgs.nixlore.dev> <119394.rc613008682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tengine: Add modules to passthru
+Date: Wed, 14 Apr 2021 14:59:52 +0000
+Message-ID: <119427.r635728068@nixpkgs.nixlore.dev>
+In-Reply-To: <119427@nixpkgs.nixlore.dev>
+References: <119427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119394#discussion_r613326315
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119427#pullrequestreview-635728068
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/timg/default.nix b/pkgs/tools/graphics/timg/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    libexif
-> +    libjpeg
-> +    zlib
-> +  ];
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    git
+Approved.
 
-Fixed it in a better way now by telling `cmake` to not do that: ` -DTIMG_VERSION_FROM_GIT=Off`
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
