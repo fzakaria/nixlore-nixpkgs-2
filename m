@@ -1,37 +1,49 @@
-From: "Rien Maertens" <rien.maertens@posteo.be>
+From: "jthulhu" <jthulhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.jdk: 11.0.10-b37 -> 11.0.10-b1427
-Date: Wed, 14 Apr 2021 09:27:33 +0000
-Message-ID: <119403.patch.f3e604b1d992@nixpkgs.nixlore.dev>
-In-Reply-To: <119403@nixpkgs.nixlore.dev>
-References: <119403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Adding a step in the installation documentation for Legacy Boot.
+Date: Wed, 14 Apr 2021 09:38:10 +0000
+Message-ID: <119234.c819382446@nixpkgs.nixlore.dev>
+In-Reply-To: <119234@nixpkgs.nixlore.dev>
+References: <119234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119403/commits/f3e604b1d992199478494f78e4fe1716926d0514
-X-GitHub-Login: rien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119234#issuecomment-819382446
+X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/jetbrains-jdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`hardware-configuration.nix`
+```nix
+{ config, lib, pkgs, modulesPath, ... }:
 
-diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-index c94df8300951..4012aa260f8c 100644
---- a/pkgs/development/compilers/jetbrains-jdk/default.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
-@@ -2,12 +2,12 @@
+{
+  imports =
+    [ (modulesPath + "/installer/scan/not-detected.nix")
+    ];
+  boot.initrd.availableKernelModules = [ "ehci_pci" "ahci" "firewire_ohci" "usb_storage" "sd_mod" "sr_mod" "sdhci_pci" ];
+  boot.initrd.kernelModules = [ ];
+  boot.kernelModules = [ "kvm-intel" ];
+  boot.extraModulePackages = [ ];
+
+  fileSystems."/" =
+    { device = "/dev/disk/by-uuid/c19759ef-fad4-43d7-bebf-f06e3e6ccda0";
+      fsType = "ext4";
+    };
  
- openjdk11.overrideAttrs (oldAttrs: rec {
-   pname = "jetbrains-jdk";
--  version = "11.0.10-b37";
-+  version = "11.0.10-b1427";
-   src = fetchFromGitHub {
-     owner = "JetBrains";
-     repo = "JetBrainsRuntime";
-     rev = "jb${lib.replaceStrings ["."] ["_"] version}";
--    sha256 = "0bcvwnwi29z000b1bk5dhfkd33xfp9899zc3idzifdwl7q42zi02";
-+    sha256 = "sha256-2cn+FiFfGpp7CBeQMAASVZwTm6DOFaXaWxAL/nVC2Nk=";
-   };
-   patches = [];
-   meta = with lib; {
+  swapDevices =
+    [ { device = "/dev/disk/by-uuid/593a1db8-a3c2-4439-b6db-7d8c689760aa"; }
+    ];
+
+  powerManagement.cpuFreqGovernor = lib.mkDefault "powersave";
+}  
+```
+
+from `configuration.nix`
+```nix
+{ config, pkgs, ... }:
+{
+  boot.loader.grub.enable = true;
+  boot.loader.grub.version = 2;
+  boot.loader.grub.device = "/dev/sda";
+}
+```
