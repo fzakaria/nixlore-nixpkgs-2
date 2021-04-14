@@ -1,42 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-crev: 0.19.1 -> 0.19.2
-Date: Wed, 14 Apr 2021 22:09:41 +0000
-Message-ID: <119473.patch.71169d922968@nixpkgs.nixlore.dev>
-In-Reply-To: <119473@nixpkgs.nixlore.dev>
-References: <119473@nixpkgs.nixlore.dev>
+Subject: write tests that work despite differences in store path / can we bring some of home-manager's testing infra in nixpkgs ?
+Date: Wed, 14 Apr 2021 22:14:21 +0000
+Message-ID: <119474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119473/commits/71169d9229682e0f4d44d08ca4d7b5191a9975e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119474
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-crev/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
+In https://github.com/NixOS/nixpkgs/pull/119467 I wanted to write tests and check that the generated vimrc matches a certain template
+```
+set nocompatible
+set packpath=/nix/store/xxxxx
+....
+```
+Now because the generated vimrc contains store paths, I can't just diff it against a saved valid vimrc (since store paths would change). 
 
-diff --git a/pkgs/development/tools/rust/cargo-crev/default.nix b/pkgs/development/tools/rust/cargo-crev/default.nix
-index eeec0487c650..57866918f07e 100644
---- a/pkgs/development/tools/rust/cargo-crev/default.nix
-+++ b/pkgs/development/tools/rust/cargo-crev/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-crev";
--  version = "0.19.1";
-+  version = "0.19.2";
- 
-   src = fetchFromGitHub {
-     owner = "crev-dev";
-     repo = "cargo-crev";
-     rev = "v${version}";
--    sha256 = "sha256-/TROCaguzIdXnkQ4BpVR1W14ppGODGQ0MQAjJExMGVw=";
-+    sha256 = "sha256-aqvdAljAJsYtmxz/WtMrrnmJJRXDpqDjUn1LusoM8ns=";
-   };
- 
--  cargoSha256 = "sha256-3uIf6vyeDeww8+dqrzOG4J/T9QbXAnKQKXRbeujeqSo=";
-+  cargoSha256 = "sha256-KwnZmehh0vdR1eSPBrY6yHJR6r7mhIEgfN4soEBDTjU=";
- 
-   nativeBuildInputs = [ perl pkg-config ];
- 
+home-manager allows to check the generated file is similar via assertFileContent cf https://github.com/nix-community/home-manager/blob/master/tests/modules/programs/neovim/plugin-config.vim and https://github.com/nix-community/home-manager/blob/master/tests/modules/programs/neovim/plugin-config.nix
+
+Do we have something similar in nixpkgs ? could we bring these from home-manager ? @rycee
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/119474
