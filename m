@@ -1,37 +1,37 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "Zak B. Elep" <zakame@zakame.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/38] perlPackages.MojoliciousPluginWebpack: 0.13 -> 0.14
-Date: Wed, 14 Apr 2021 12:17:02 +0000
-Message-ID: <119417.patch.f0b4698a332d@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/38] perlPackages.MojoSQLite: 3.004 -> 3.005
+Date: Wed, 14 Apr 2021 12:17:03 +0000
+Message-ID: <119417.patch.9b8ff95a55c4@nixpkgs.nixlore.dev>
 In-Reply-To: <119417@nixpkgs.nixlore.dev>
 References: <119417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119417/commits/f0b4698a332d26f87350ddc3ed7ee599b8f2ada7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119417/commits/9b8ff95a55c4405cfdef68f013173b4b0234c96e
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6439e6e925be1ddca8b77b92bc47cc8890db39ec)
+(cherry picked from commit 62998d65bcfe52654e7273e4556a5ddd86441561)
 ---
  pkgs/top-level/perl-packages.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8a16d1111955..779d8076b162 100644
+index 779d8076b162..e096de975408 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -12923,10 +12923,10 @@ let
+@@ -12955,10 +12955,10 @@ let
  
-   MojoliciousPluginWebpack = buildPerlPackage {
-     pname = "Mojolicious-Plugin-Webpack";
--    version = "0.13";
-+    version = "0.14";
+   MojoSQLite = buildPerlModule {
+     pname = "Mojo-SQLite";
+-    version = "3.004";
++    version = "3.005";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/Mojolicious-Plugin-Webpack-0.13.tar.gz";
--      sha256 = "7848c0698e1b52909c71add638f7523f5affdfb8133b4ddb6f23a3bca485e761";
-+      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/Mojolicious-Plugin-Webpack-0.14.tar.gz";
-+      sha256 = "0b1a9rm5rlpqj6skgic4qzy4b1p35r2dhkh3rwaaypf9ha70i9gc";
+-      url = "mirror://cpan/authors/id/D/DB/DBOOK/Mojo-SQLite-3.004.tar.gz";
+-      sha256 = "d9ca9c1f3e8183611638e318b88ad3c0f8ab7e65f6ac72e48bffe51aea03b983";
++      url = "mirror://cpan/authors/id/D/DB/DBOOK/Mojo-SQLite-3.005.tar.gz";
++      sha256 = "0appzyhr5adzdfxns31lj568hz18bkmxmcv7fpafrx67b98cpza1";
      };
-     propagatedBuildInputs = [ Mojolicious ];
-     meta = {
+     buildInputs = [ ModuleBuildTiny ];
+     propagatedBuildInputs = [ DBDSQLite Mojolicious SQLAbstract URIdb ];
