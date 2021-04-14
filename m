@@ -1,23 +1,23 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add podgrab package and module
-Date: Wed, 14 Apr 2021 17:39:41 +0000
-Message-ID: <119443.rc613448255@nixpkgs.nixlore.dev>
-In-Reply-To: <119443.patch.1144486f3a33@nixpkgs.nixlore.dev>
-References: <119443@nixpkgs.nixlore.dev> <119443.patch.1144486f3a33@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotatogram-desktop: 1.2 -> 1.4
+Date: Wed, 14 Apr 2021 17:40:10 +0000
+Message-ID: <119390.rc613448565@nixpkgs.nixlore.dev>
+In-Reply-To: <119390.rc613200020@nixpkgs.nixlore.dev>
+References: <119390@nixpkgs.nixlore.dev> <119390.rc613200020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119443#discussion_r613448255
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119390#discussion_r613448565
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misc/podgrab/default.nix b/pkgs/servers/misc/podgrab/default.nix
-> @@ -0,0 +1,29 @@
-> +{ lib, fetchFromGitHub, buildGoModule }:
-> +
-> +buildGoModule rec {
-> +  pname = "podgrab";
-> +  version = "2021-04-14"; # No official version tags
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -23950,7 +23950,7 @@ in
+>  
+>    kooha = callPackage ../applications/video/kooha { };
+>  
+> -  kotatogram-desktop = libsForQt514.callPackage ../applications/networking/instant-messengers/telegram/kotatogram-desktop { };
+> +  kotatogram-desktop = qt5.callPackage ../applications/networking/instant-messengers/telegram/kotatogram-desktop { };
 
-Per https://nixos.org/manual/nixpkgs/stable/#sec-package-naming, the version string should be "unstable-2021-04-14"
+Ok, changed
