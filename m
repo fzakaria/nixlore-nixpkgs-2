@@ -1,51 +1,36 @@
-From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slither-analyzer: remove from maintainers
-Date: Wed, 14 Apr 2021 17:02:49 +0000
-Message-ID: <119438.patch.68fd217b9e7c@nixpkgs.nixlore.dev>
-In-Reply-To: <119438@nixpkgs.nixlore.dev>
-References: <119438@nixpkgs.nixlore.dev>
+Subject: Firefox caches might refer to garbage collected builds.
+Date: Wed, 14 Apr 2021 17:04:17 +0000
+Message-ID: <119439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119438/commits/68fd217b9e7c5360d7c983443e939bae6a950085
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119439
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not using package anymore.
----
- .../slither-analyzer/default.nix               | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+**Describe the bug**
+Firefox (`firefox-bin`) relies on build-id to invalidate some of its internal caches. These caches might have content which is referencing absolute path of previous installs of Firefox.
 
-diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
-index 0b320e790221..43583416bb40 100644
---- a/pkgs/development/python-modules/slither-analyzer/default.nix
-+++ b/pkgs/development/python-modules/slither-analyzer/default.nix
-@@ -1,7 +1,15 @@
--{ lib, stdenv, buildPythonPackage, fetchPypi, makeWrapper, pythonOlder
--, crytic-compile, prettytable, setuptools
--# solc is currently broken on Darwin, default to false
--, solc, withSolc ? !stdenv.isDarwin
-+{ lib
-+, stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, makeWrapper
-+, pythonOlder
-+, crytic-compile
-+, prettytable
-+, setuptools
-+, solc
-+  # solc is currently broken on Darwin, default to false
-+, withSolc ? !stdenv.isDarwin
- }:
- 
- buildPythonPackage rec {
-@@ -35,6 +43,6 @@ buildPythonPackage rec {
-     '';
-     homepage = "https://github.com/trailofbits/slither";
-     license = licenses.agpl3Plus;
--    maintainers = with maintainers; [ asymmetric arturcygan ];
-+    maintainers = with maintainers; [ arturcygan ];
-   };
- }
+When updating firefox dependencies without a firefox update, the build-id (timestamp of the build) would be identical. Thus none of the caches would be invalidated, and these caches would still reference the absolute path of the previous installation. This can cause issues where embedded addons are no longer found after a garbage collection.
+
+The binary derivation for firefox should change the [`gToolkitBuildID`](https://searchfox.org/mozilla-central/source/__GENERATED__/toolkit/library/buildid.cpp#1) strings to make it different between builds which have different dependencies. 
+
+One hackish idea would be to replace the last 4 digits `mmss` with a 4 digit number which is computed from the dependencies.
+
+**Additional context**
+See https://bugzilla.mozilla.org/show_bug.cgi?id=1704147
+
+**Notify maintainers**
+@taku0 @lovesegfault 
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+- firefox-bin
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/119439
