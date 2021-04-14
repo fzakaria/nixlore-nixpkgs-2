@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcft: 2.3.2 -> 2.3.3
-Date: Wed, 14 Apr 2021 23:02:46 +0000
-Message-ID: <119431.merged.1618441366@nixpkgs.nixlore.dev>
-In-Reply-To: <119431@nixpkgs.nixlore.dev>
-References: <119431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [gnome-40] vala_0_52: 0.52.0 -> 0.52.2
+Date: Wed, 14 Apr 2021 23:03:09 +0000
+Message-ID: <119480.merged.1618441389@nixpkgs.nixlore.dev>
+In-Reply-To: <119480@nixpkgs.nixlore.dev>
+References: <119480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119431
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119480
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 715fc0d6cc0b8a7805a664a18d6a19dc81d2a0c5.
+Merged into gnome-40 as 07990208d162dc5b01dda00cfd890d57a47b81f3.
