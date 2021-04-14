@@ -1,36 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.spotipy: 2.17.1 -> 2.18.0
-Date: Wed, 14 Apr 2021 21:50:45 +0000
-Message-ID: <119466.patch.5cdcb6d1749b@nixpkgs.nixlore.dev>
-In-Reply-To: <119466@nixpkgs.nixlore.dev>
-References: <119466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tests.vim: init (moved from vim-utils.nix)
+Date: Wed, 14 Apr 2021 21:51:25 +0000
+Message-ID: <119467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119466/commits/5cdcb6d1749b9da99c7eddc333444a6ceef0aa71
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119467
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/spotipy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spotipy/default.nix b/pkgs/development/python-modules/spotipy/default.nix
-index 6f29db2581b6..4493eb3d9755 100644
---- a/pkgs/development/python-modules/spotipy/default.nix
-+++ b/pkgs/development/python-modules/spotipy/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "spotipy";
--  version = "2.17.1";
-+  version = "2.18.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-KcYMi5naHEufDXIhabwx5iS4wH1xhrjq3ZwC6NLULL8=";
-+    sha256 = "sha256-9yk7gIaWgH6azsa9z/Y/fcw8wbFIwMS0KZ70PJZvcXc=";
-   };
- 
-   propagatedBuildInputs = [ requests six ];
+###### Motivation for this change
+Remove hardcoded defaults (especially as it may be problematic):
+https://github.com/NixOS/nixpkgs/issues/118953
+I would also like to make it possible to avoid wrriting the init.vim / vimrc file when the config is empty see https://github.com/nix-community/home-manager/issues/1907
+
+Ideally I would like to write more tests for the vimrc generators but this would require a home-manager -like infrastructure with functions like `assertFileRegex` to detect that the generated vimrc contains a path to a folder with vimplugins for instance.
+
+###### Things done
+Moved tests from pkgs/misc/vim-plugins/vim-utils.nix to pkgs/test/vim.
+Also reduced the amount of generated config.
+
+- Make it possible to have an empty config when configured adequately
+- removed default vim config when using native packages, it could be
+  source of bugs see linked issues (syntax on overrides vim highlights)
+
+you can run the tests via
+$ nix-build -A tests.vim
+
+cc @timokau @doronbehar @mjlbach
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119467
+base-commit: 9c8cb61854439b7ce67272d7449314c51dd71fc4
