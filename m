@@ -1,17 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tremor-rs: 0.10.1 -> 0.11.0
-Date: Wed, 14 Apr 2021 17:22:10 +0000
-Message-ID: <118819.c819686869@nixpkgs.nixlore.dev>
-In-Reply-To: <118819@nixpkgs.nixlore.dev>
-References: <118819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wireless: add options for better roaming
+Date: Wed, 14 Apr 2021 17:54:28 +0000
+Message-ID: <118583.rc613457850@nixpkgs.nixlore.dev>
+In-Reply-To: <118583.patch.0d082b464dcc@nixpkgs.nixlore.dev>
+References: <118583@nixpkgs.nixlore.dev> <118583.patch.0d082b464dcc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118819#issuecomment-819686869
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118583#discussion_r613457850
+X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000 I think this can be merged now. I have to create a wrapper script to expose the `TREMOR_PATH` variable which I've added as a TODO but I suppose I can do that after @stephank's PR for Darwin support. wdyt?
+> diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+> @@ -47,6 +66,16 @@ in {
+>          description = "Force a specific wpa_supplicant driver.";
+>        };
+>  
+> +      scanOnLowSignal = mkOption {
+> +        type = types.bool;
+> +        default = true;
 
-Was this broken before this update?
+I think this should be disabled by default.
