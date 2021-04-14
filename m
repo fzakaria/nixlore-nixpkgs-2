@@ -1,33 +1,35 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Add podgrab package and module
-Date: Wed, 14 Apr 2021 17:33:08 +0000
-Message-ID: <119443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add ambroisie
+Date: Wed, 14 Apr 2021 17:33:09 +0000
+Message-ID: <119443.patch.e64b418e3e01@nixpkgs.nixlore.dev>
+In-Reply-To: <119443@nixpkgs.nixlore.dev>
+References: <119443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119443/commits/e64b418e3e01d586296eebd4a680001a99d72a75
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes #117284.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119443
-base-commit: df175b7f61d852dc599fe248b1a8666c312457bd
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c64c1ecde827..d3eab5c01ad8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -492,6 +492,12 @@
+     githubId = 15623522;
+     name = "Amar Paul";
+   };
++  ambroisie = {
++    email = "bruno.nixpkgs@belanyi.fr";
++    github = "ambroisie";
++    githubId = 12465195;
++    name = "Bruno BELANYI";
++  };
+   ambrop72 = {
+     email = "ambrop7@gmail.com";
+     github = "ambrop72";
