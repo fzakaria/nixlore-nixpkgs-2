@@ -1,55 +1,50 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "ooesili" <ooesili@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Flatpak can't access system fonts and icons
-Date: Wed, 14 Apr 2021 16:08:07 +0000
-Message-ID: <119433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add Firefox libs to beginning of LD_LIBRARY_PATH
+Date: Wed, 14 Apr 2021 16:09:01 +0000
+Message-ID: <119434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119433
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119434
+X-GitHub-Login: ooesili
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Flatpak mounts /usr/share/icons and /usr/share/fonts to /run/host/share/icons and /run/host/fonts respectively. However, this doesn't work on NixOS since all fonts/icons are in their own directories in /nix/store. While the lack of icon theme in flatpak apps is not so a big problem, the lack of system fonts leads to inability to read text written in some languages. The font for Latin characters is Deja Vu is that case that is too bold and has bad readability (at least for me). I'm suffering from this issue for a long time and thought that at some point someone raise this or this will be fixed at some time by someone, but I can't take it anymore :(
+When firefox is executed by programs that also make changes to
+`LD_LIBRARY_PATH`, the paths can conflict causing firefox to look for
+shared libraries in the wrong location. This is because the wrapper
+script around firefox *appends* library paths to `LD_LIBRARY_PATH`
+instead of prepending them, causing library paths that are already in
+the environment to take precedence over the library paths that firefox
+depends on.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install any app from flatpak
-2. Realize that it uses Deja Vu font and can't display various language families (e.g. CJK), can't display graphical symbols, etc.
-3. Realize that it can't use system icons even if it tries
+As an example, Discord and firefox both depend on different versions of
+libnss. When Discord launches firefox, which happens when clicking on
+hyperlinks, the path in `LD_LIBRARY_PATH` to libnss set by Discord takes
+precedence over then one set by the firefox wrapper script causing
+firefox to load a different version of libnss than the one it was built
+against. This causes a fatal error in firefox which prevents it from
+starting.
 
-**Expected behavior**
-Flatpak is patched so that it can read fonts and icons. Or some option that enables centralized storage of fonts/icons and Flatpak uses it.
+This commit fixes this issue by switching the firefox wrapper script to
+*prepend* its library paths to `LD_LIBRARY_PATH`.
 
-**Screenshots**
-![изображение](https://user-images.githubusercontent.com/17829319/114741851-b5482400-9d3a-11eb-9e86-65562ed1a439.png)
-![изображение](https://user-images.githubusercontent.com/17829319/114742546-62bb3780-9d3b-11eb-8039-0be892a786c5.png)
+Fixes #118432
 
-How it looks like outside of flatpak:
-![изображение](https://user-images.githubusercontent.com/17829319/114742714-867e7d80-9d3b-11eb-91bc-363da68dc65c.png)
+###### Things done
 
-
-**Notify maintainers**
-@jtojnar
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.11.11-zen1, NixOS, 21.05pre-git (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - nixpkgs: `/run/nixpkgs`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: flatpak
-# a list of nixos modules affected by the problem
-module: services.flatpak
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/119433
+GitHub: https://github.com/NixOS/nixpkgs/pull/119434
+base-commit: 59917dc3a9012fa74a127cd5b107a45c711942be
