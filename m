@@ -1,24 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tests.vim: init (moved from vim-utils.nix)
-Date: Wed, 14 Apr 2021 21:51:25 +0000
-Message-ID: <119467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tests.vim: init (moved from vim-utils.nix)
+Date: Wed, 14 Apr 2021 21:51:26 +0000
+Message-ID: <119467.patch.1be8e91a685b@nixpkgs.nixlore.dev>
+In-Reply-To: <119467@nixpkgs.nixlore.dev>
+References: <119467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119467/commits/1be8e91a685b8484f20862bf804fe93fd938bb3f
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Remove hardcoded defaults (especially as it may be problematic):
-https://github.com/NixOS/nixpkgs/issues/118953
-I would also like to make it possible to avoid wrriting the init.vim / vimrc file when the config is empty see https://github.com/nix-community/home-manager/issues/1907
-
-Ideally I would like to write more tests for the vimrc generators but this would require a home-manager -like infrastructure with functions like `assertFileRegex` to detect that the generated vimrc contains a path to a folder with vimplugins for instance.
-
-###### Things done
 Moved tests from pkgs/misc/vim-plugins/vim-utils.nix to pkgs/test/vim.
 Also reduced the amount of generated config.
 
@@ -28,21 +21,334 @@ Also reduced the amount of generated config.
 
 you can run the tests via
 $ nix-build -A tests.vim
-
-cc @timokau @doronbehar @mjlbach
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119467
-base-commit: 9c8cb61854439b7ce67272d7449314c51dd71fc4
+ pkgs/applications/editors/neovim/wrapper.nix |   1 -
+ pkgs/misc/vim-plugins/vim-utils.nix          | 161 ++++++-------------
+ pkgs/test/default.nix                        |   2 +
+ pkgs/test/vim/configs.nix                    |  10 ++
+ pkgs/test/vim/default.nix                    |  74 +++++++++
+ 5 files changed, 136 insertions(+), 112 deletions(-)
+ create mode 100644 pkgs/test/vim/configs.nix
+ create mode 100644 pkgs/test/vim/default.nix
+
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index 41ff62a619fb..8b42191bde69 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -1,5 +1,4 @@
+ { stdenv, symlinkJoin, lib, makeWrapper
+-, vimUtils
+ , writeText
+ , bundlerEnv, ruby
+ , nodejs
+diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
+index fd66c48ecb2c..485b7ba7432a 100644
+--- a/pkgs/misc/vim-plugins/vim-utils.nix
++++ b/pkgs/misc/vim-plugins/vim-utils.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv, vim, vimPlugins, vim_configurable, neovim, buildEnv, writeText, writeScriptBin
++# tests available at pkgs/test/vim
++{ lib, stdenv, vim, vimPlugins, vim_configurable, buildEnv, writeText, writeScriptBin
+ , nix-prefetch-hg, nix-prefetch-git
+ , fetchFromGitHub, runtimeShell
+ }:
+@@ -183,13 +184,51 @@ let
+ 
+   rtpPath = "share/vim-plugins";
+ 
++  nativeImpl = packages: lib.optionalString (packages != null)
++  (let
++    link = (packageName: dir: pluginPath: "ln -sf ${pluginPath}/share/vim-plugins/* $out/pack/${packageName}/${dir}");
++    packageLinks = (packageName: {start ? [], opt ? []}:
++    let
++      # `nativeImpl` expects packages to be derivations, not strings (as
++      # opposed to older implementations that have to maintain backwards
++      # compatibility). Therefore we don't need to deal with "knownPlugins"
++      # and can simply pass `null`.
++      depsOfOptionalPlugins = lib.subtractLists opt (findDependenciesRecursively opt);
++      startWithDeps = findDependenciesRecursively start;
++    in
++      ["mkdir -p $out/pack/${packageName}/start"]
++      # To avoid confusion, even dependencies of optional plugins are added
++      # to `start` (except if they are explicitly listed as optional plugins).
++      ++ (builtins.map (link packageName "start") (lib.unique (startWithDeps ++ depsOfOptionalPlugins)))
++      ++ ["mkdir -p $out/pack/${packageName}/opt"]
++      ++ (builtins.map (link packageName "opt") opt)
++    );
++    packDir = (packages:
++      stdenv.mkDerivation {
++        name = "vim-pack-dir";
++        src = ./.;
++        installPhase = lib.concatStringsSep
++                          "\n"
++                          (lib.flatten (lib.mapAttrsToList packageLinks packages));
++        preferLocalBuild = true;
++      }
++    );
++  in
++  ''
++    set packpath^=${packDir packages}
++    set runtimepath^=${packDir packages}
++  '');
++
+   vimrcContent = {
+     packages ? null,
+     vam ? null,
+     pathogen ? null,
+     plug ? null,
+-    beforePlugins ? "",
+-    customRC ? ""
++    beforePlugins ? ''
++      " configuration generated by NIX
++      set nocompatible
++    '',
++    customRC ? null
+   }:
+ 
+     let
+@@ -301,56 +340,16 @@ let
+         call vam#Scripts(l, {})
+       '');
+ 
+-      nativeImpl = lib.optionalString (packages != null)
+-      (let
+-        link = (packageName: dir: pluginPath: "ln -sf ${pluginPath}/share/vim-plugins/* $out/pack/${packageName}/${dir}");
+-        packageLinks = (packageName: {start ? [], opt ? []}:
+-        let
+-          # `nativeImpl` expects packages to be derivations, not strings (as
+-          # opposed to older implementations that have to maintain backwards
+-          # compatibility). Therefore we don't need to deal with "knownPlugins"
+-          # and can simply pass `null`.
+-          depsOfOptionalPlugins = lib.subtractLists opt (findDependenciesRecursively opt);
+-          startWithDeps = findDependenciesRecursively start;
+-        in
+-          ["mkdir -p $out/pack/${packageName}/start"]
+-          # To avoid confusion, even dependencies of optional plugins are added
+-          # to `start` (except if they are explicitly listed as optional plugins).
+-          ++ (builtins.map (link packageName "start") (lib.unique (startWithDeps ++ depsOfOptionalPlugins)))
+-          ++ ["mkdir -p $out/pack/${packageName}/opt"]
+-          ++ (builtins.map (link packageName "opt") opt)
+-        );
+-        packDir = (packages:
+-          stdenv.mkDerivation {
+-            name = "vim-pack-dir";
+-            src = ./.;
+-            installPhase = lib.concatStringsSep
+-                             "\n"
+-                             (lib.flatten (lib.mapAttrsToList packageLinks packages));
+-            preferLocalBuild = true;
+-          }
+-        );
+-      in
+-      ''
+-        set packpath^=${packDir packages}
+-        set runtimepath^=${packDir packages}
+-
+-        filetype indent plugin on | syn on
+-      '');
+-
+-  in ''
+-  " configuration generated by NIX
+-  set nocompatible
+-
+-  ${beforePlugins}
++      entries = [
++        beforePlugins
++        vamImpl pathogenImpl plugImpl
++        (nativeImpl packages)
++        customRC
++      ];
+ 
+-  ${vamImpl}
+-  ${pathogenImpl}
+-  ${plugImpl}
+-  ${nativeImpl}
++    in
++      lib.concatStringsSep "\n" (lib.filter (x: x != null && x != "") entries);
+ 
+-  ${customRC}
+-  '';
+   vimrcFile = settings: writeText "vimrc" (vimrcContent settings);
+ 
+ in
+@@ -448,8 +447,6 @@ rec {
+     '';
+   };
+ 
+-  vim_with_vim2nix = vim_configurable.customize { name = "vim"; vimrcConfig.vam.pluginDictionaries = [ "vim-addon-vim2nix" ]; };
+-
+   inherit (import ./build-vim-plugin.nix { inherit lib stdenv rtpPath vim; }) buildVimPlugin buildVimPluginFrom2Nix;
+ 
+   # used to figure out which python dependencies etc. neovim needs
+@@ -475,62 +472,4 @@ rec {
+       nativePlugins = lib.concatMap ({start?[], opt?[], knownPlugins?vimPlugins}: start++opt) nativePluginsConfigs;
+     in
+       nativePlugins ++ nonNativePlugins;
+-
+-
+-  # test cases:
+-  test_vim_with_vim_nix_using_vam = vim_configurable.customize {
+-   name = "vim-with-vim-addon-nix-using-vam";
+-    vimrcConfig.vam.pluginDictionaries = [{name = "vim-nix"; }];
+-  };
+-
+-  test_vim_with_vim_nix_using_pathogen = vim_configurable.customize {
+-    name = "vim-with-vim-addon-nix-using-pathogen";
+-    vimrcConfig.pathogen.pluginNames = [ "vim-nix" ];
+-  };
+-
+-  test_vim_with_vim_nix_using_plug = vim_configurable.customize {
+-    name = "vim-with-vim-addon-nix-using-plug";
+-    vimrcConfig.plug.plugins = with vimPlugins; [ vim-nix ];
+-  };
+-
+-  test_vim_with_vim_nix = vim_configurable.customize {
+-    name = "vim-with-vim-addon-nix";
+-    vimrcConfig.packages.myVimPackage.start = with vimPlugins; [ vim-nix ];
+-  };
+-
+-  # only neovim makes use of `requiredPlugins`, test this here
+-  test_nvim_with_vim_nix_using_pathogen = neovim.override {
+-    configure.pathogen.pluginNames = [ "vim-nix" ];
+-  };
+-
+-  # regression test for https://github.com/NixOS/nixpkgs/issues/53112
+-  # The user may have specified their own plugins which may not be formatted
+-  # exactly as the generated ones. In particular, they may not have the `pname`
+-  # attribute.
+-  test_vim_with_custom_plugin = vim_configurable.customize {
+-    name = "vim_with_custom_plugin";
+-    vimrcConfig.vam.knownPlugins =
+-      vimPlugins // ({
+-        vim-trailing-whitespace = buildVimPluginFrom2Nix {
+-          name = "vim-trailing-whitespace";
+-          src = fetchFromGitHub {
+-            owner = "bronson";
+-            repo = "vim-trailing-whitespace";
+-            rev = "4c596548216b7c19971f8fc94e38ef1a2b55fee6";
+-            sha256 = "0f1cpnp1nxb4i5hgymjn2yn3k1jwkqmlgw1g02sq270lavp2dzs9";
+-          };
+-          # make sure string dependencies are handled
+-          dependencies = [ "vim-nix" ];
+-        };
+-      });
+-    vimrcConfig.vam.pluginDictionaries = [ { names = [ "vim-trailing-whitespace" ]; } ];
+-  };
+-
+-  # system remote plugin manifest should be generated, deoplete should be usable
+-  # without the user having to do `UpdateRemotePlugins`. To test, launch neovim
+-  # and do `:call deoplete#enable()`. It will print an error if the remote
+-  # plugin is not registered.
+-  test_nvim_with_remote_plugin = neovim.override {
+-    configure.pathogen.pluginNames = with vimPlugins; [ deoplete-nvim ];
+-  };
+ }
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index fa93ceb0721e..b24fc539c93d 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -41,6 +41,8 @@ with pkgs;
+   rustCustomSysroot = callPackage ./rust-sysroot {};
+   buildRustCrate = callPackage ../build-support/rust/build-rust-crate/test { };
+ 
++  vim = callPackage ./vim {};
++
+   nixos-functions = callPackage ./nixos-functions {};
+ 
+   patch-shebangs = callPackage ./patch-shebangs {};
+diff --git a/pkgs/test/vim/configs.nix b/pkgs/test/vim/configs.nix
+new file mode 100644
+index 000000000000..5f42e4297e07
+--- /dev/null
++++ b/pkgs/test/vim/configs.nix
+@@ -0,0 +1,10 @@
++# nix-instantiate --eval --strict . -A tests.vimConfigs
++{ lib, pkgs }:
++
++with lib;
++lib.runTests {
++  testMandatoryCheck = {
++    expr = vimUtils.vimrcContent { customRC = ""; };
++    expected = "toto";
++  };
++}
+diff --git a/pkgs/test/vim/default.nix b/pkgs/test/vim/default.nix
+new file mode 100644
+index 000000000000..62679e781c9b
+--- /dev/null
++++ b/pkgs/test/vim/default.nix
+@@ -0,0 +1,74 @@
++#
++#
++{ vimUtils, vim_configurable, neovim, vimPlugins
++, lib, fetchFromGitHub,
++}:
++let
++  inherit (vimUtils) buildVimPluginFrom2Nix;
++
++  packages.myVimPackage.start = with vimPlugins; [ vim-nix ];
++in
++{
++  vim_empty_config = vimUtils.vimrcFile { beforePlugins = ""; customRC = ""; };
++
++  vim_with_vim2nix = vim_configurable.customize {
++    name = "vim"; vimrcConfig.vam.pluginDictionaries = [ "vim-addon-vim2nix" ];
++  };
++
++  # test cases:
++  test_vim_with_vim_nix_using_vam = vim_configurable.customize {
++   name = "vim-with-vim-addon-nix-using-vam";
++    vimrcConfig.vam.pluginDictionaries = [{name = "vim-nix"; }];
++  };
++
++  test_vim_with_vim_nix_using_pathogen = vim_configurable.customize {
++    name = "vim-with-vim-addon-nix-using-pathogen";
++    vimrcConfig.pathogen.pluginNames = [ "vim-nix" ];
++  };
++
++  test_vim_with_vim_nix_using_plug = vim_configurable.customize {
++    name = "vim-with-vim-addon-nix-using-plug";
++    vimrcConfig.plug.plugins = with vimPlugins; [ vim-nix ];
++  };
++
++  test_vim_with_vim_nix = vim_configurable.customize {
++    name = "vim-with-vim-addon-nix";
++    vimrcConfig.packages.myVimPackage.start = with vimPlugins; [ vim-nix ];
++  };
++
++  # only neovim makes use of `requiredPlugins`, test this here
++  test_nvim_with_vim_nix_using_pathogen = neovim.override {
++    configure.pathogen.pluginNames = [ "vim-nix" ];
++  };
++
++  # regression test for https://github.com/NixOS/nixpkgs/issues/53112
++  # The user may have specified their own plugins which may not be formatted
++  # exactly as the generated ones. In particular, they may not have the `pname`
++  # attribute.
++  test_vim_with_custom_plugin = vim_configurable.customize {
++    name = "vim_with_custom_plugin";
++    vimrcConfig.vam.knownPlugins =
++      vimPlugins // ({
++        vim-trailing-whitespace = buildVimPluginFrom2Nix {
++          name = "vim-trailing-whitespace";
++          src = fetchFromGitHub {
++            owner = "bronson";
++            repo = "vim-trailing-whitespace";
++            rev = "4c596548216b7c19971f8fc94e38ef1a2b55fee6";
++            sha256 = "0f1cpnp1nxb4i5hgymjn2yn3k1jwkqmlgw1g02sq270lavp2dzs9";
++          };
++          # make sure string dependencies are handled
++          dependencies = [ "vim-nix" ];
++        };
++      });
++    vimrcConfig.vam.pluginDictionaries = [ { names = [ "vim-trailing-whitespace" ]; } ];
++  };
++
++  # system remote plugin manifest should be generated, deoplete should be usable
++  # without the user having to do `UpdateRemotePlugins`. To test, launch neovim
++  # and do `:call deoplete#enable()`. It will print an error if the remote
++  # plugin is not registered.
++  test_nvim_with_remote_plugin = neovim.override {
++    configure.pathogen.pluginNames = with vimPlugins; [ deoplete-nvim ];
++  };
++}
