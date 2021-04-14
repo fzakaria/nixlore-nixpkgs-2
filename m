@@ -1,27 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] geoclue2: Use our own mozilla API key
-Date: Wed, 14 Apr 2021 12:57:45 +0000
-Message-ID: <119383.rc613223008@nixpkgs.nixlore.dev>
-In-Reply-To: <119383.patch.80e5df8b5a07@nixpkgs.nixlore.dev>
-References: <119383@nixpkgs.nixlore.dev> <119383.patch.80e5df8b5a07@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] python3Packages.woob: fix eval
+Date: Wed, 14 Apr 2021 12:58:24 +0000
+Message-ID: <119421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119383#discussion_r613223008
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119421
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/geoclue/add-option-for-installation-sysconfdir.patch b/pkgs/development/libraries/geoclue/add-option-for-installation-sysconfdir.patch
-> @@ -65,17 +65,20 @@ index fde6fa3..39b7b0a 100644
-> [...]
->  --- a/meson_options.txt
->  +++ b/meson_options.txt
-> -@@ -34,3 +34,6 @@ option('systemd-system-unit-dir',
-> +@@ -34,6 +34,9 @@ option('systemd-system-unit-dir',
->   option('dbus-srv-user',
->          type: 'string', value: 'root',
->          description: 'The user (existing) as which the service will run')
->  +option('sysconfdir_install',
+###### Motivation for this change
 
-Is this patch queued for upstream inclusion?
+Drops python2 support, the package was freshly inited in #119215, so I don't expect there to be a significant userbase.
+
+https://github.com/NixOS/nixpkgs/pull/119215#issuecomment-819487375
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119421
+base-commit: 963ba38ad93466cdab6c732a216e561a0b03099c
