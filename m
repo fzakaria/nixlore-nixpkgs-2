@@ -1,125 +1,34 @@
-From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
+From: "Coda-Coda" <Coda-Coda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kotatogram-desktop: 1.2 -> 1.4
-Date: Wed, 14 Apr 2021 04:49:02 +0000
-Message-ID: <119390.patch.c52a769c7fc3@nixpkgs.nixlore.dev>
-In-Reply-To: <119390@nixpkgs.nixlore.dev>
-References: <119390@nixpkgs.nixlore.dev>
+Subject: Re: Stretchly is out of date
+Date: Wed, 14 Apr 2021 04:51:09 +0000
+Message-ID: <119283.c819225558@nixpkgs.nixlore.dev>
+In-Reply-To: <119283@nixpkgs.nixlore.dev>
+References: <119283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119390/commits/c52a769c7fc38aeebcca9546defd4e6fea5849d1
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119283#issuecomment-819225558
+X-GitHub-Login: Coda-Coda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../telegram/kotatogram-desktop/default.nix   | 60 +++++++++++++------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 43 insertions(+), 19 deletions(-)
+@1000101 Thanks for the help so far, but actually, it still doesn't quite work as expected 🙁
+The main issue is that the icon doesn't appear anymore (the Stretchly UI is missing).
+This might be related to https://github.com/hovancik/stretchly/issues/849 and `libappindicator`. I am not sure.
+A .electron-wrapp process does appear to stay running after running `stretchly`.
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
-index bfd4f28d0c0d..2f6594c17659 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
-@@ -1,39 +1,62 @@
--{ mkDerivation, lib, fetchFromGitHub, pkg-config, python3, cmake, ninja
--, qtbase, qtimageformats, libdbusmenu, hunspell, xdg-utils, ffmpeg_3, openalSoft
--, xz, lz4, xxHash, zlib, minizip, openssl, libtgvoip, microsoft_gsl, tl-expected
--, range-v3
-+{ mkDerivation, lib, fetchFromGitHub, callPackage
-+, pkg-config, cmake, ninja, python3, wrapGAppsHook, wrapQtAppsHook
-+, qtbase, qtimageformats, gtk3, libsForQt5, lz4, xxHash
-+, ffmpeg, openalSoft, minizip, libopus, alsaLib, libpulseaudio, range-v3
-+, tl-expected, hunspell, glibmm
-+# Transitive dependencies:
-+, pcre, xorg, util-linux, libselinux, libsepol, epoxy
-+, at-spi2-core, libXtst, libthai, libdatrie
- }:
- 
- with lib;
- 
--mkDerivation rec {
-+let
-+  tg_owt = callPackage ../tdesktop/tg_owt.nix {};
-+in mkDerivation rec {
-   pname = "kotatogram-desktop";
--  version = "1.2";
-+  version = "1.4";
- 
-   src = fetchFromGitHub {
-     owner = "kotatogram";
-     repo = "kotatogram-desktop";
-     rev = "k${version}";
--    sha256 = "00pdx3cjhrihf7ihhmszcf159jrzn1bcx20vwiiizs5r1qk8l210";
-+    sha256 = "0nhyjqxrbqiik4sgzplmpgx8msf8rykjiik0c2zr61rjm4fngkb3";
-     fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ pkg-config python3 cmake ninja ];
-+  postPatch = ''
-+    substituteInPlace Telegram/CMakeLists.txt \
-+      --replace '"''${TDESKTOP_LAUNCHER_BASENAME}.appdata.xml"' '"''${TDESKTOP_LAUNCHER_BASENAME}.metainfo.xml"'
-+  '';
-+
-+  # We want to run wrapProgram manually (with additional parameters)
-+  dontWrapGApps = true;
-+  dontWrapQtApps = true;
-+
-+  nativeBuildInputs = [ pkg-config cmake ninja python3 wrapGAppsHook wrapQtAppsHook ];
- 
-   buildInputs = [
--    qtbase qtimageformats ffmpeg_3 openalSoft xz lz4 xxHash libdbusmenu
--    zlib minizip openssl hunspell libtgvoip microsoft_gsl tl-expected range-v3
-+    qtbase qtimageformats gtk3 libsForQt5.kwayland libsForQt5.libdbusmenu lz4 xxHash
-+    ffmpeg openalSoft minizip libopus alsaLib libpulseaudio range-v3
-+    tl-expected hunspell glibmm
-+    tg_owt
-+    # Transitive dependencies:
-+    pcre xorg.libXdmcp util-linux libselinux libsepol epoxy
-+    at-spi2-core libXtst libthai libdatrie
-   ];
- 
--  qtWrapperArgs = [
--    "--prefix PATH : ${xdg-utils}/bin"
--  ];
-+  cmakeFlags = [ "-DTDESKTOP_API_TEST=ON" ];
- 
--  cmakeFlags = [
--    "-DTDESKTOP_API_TEST=ON"
--    "-DDESKTOP_APP_USE_PACKAGED_RLOTTIE=OFF"
--    "-DDESKTOP_APP_USE_PACKAGED_VARIANT=OFF"
--  ];
-+  postFixup = ''
-+    # We also use gappsWrapperArgs from wrapGAppsHook.
-+    wrapProgram $out/bin/kotatogram-desktop \
-+      "''${gappsWrapperArgs[@]}" \
-+      "''${qtWrapperArgs[@]}"
-+  '';
-+
-+  passthru = {
-+    inherit tg_owt;
-+  };
- 
-   meta = {
-     description = "Kotatogram – experimental Telegram Desktop fork";
-@@ -45,6 +68,7 @@ mkDerivation rec {
-     license = licenses.gpl3;
-     platforms = platforms.linux;
-     homepage = "https://kotatogram.github.io";
-+    changelog = "https://github.com/kotatogram/kotatogram-desktop/releases/tag/k{ver}";
-     maintainers = with maintainers; [ ilya-fedin ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 10a4c799ebef..3cb1ddaa4f24 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23950,7 +23950,7 @@ in
- 
-   kooha = callPackage ../applications/video/kooha { };
- 
--  kotatogram-desktop = libsForQt514.callPackage ../applications/networking/instant-messengers/telegram/kotatogram-desktop { };
-+  kotatogram-desktop = libsForQt5.callPackage ../applications/networking/instant-messengers/telegram/kotatogram-desktop { };
- 
-   kpt = callPackage ../applications/networking/cluster/kpt { };
- 
+It would be nice to have this fixed please - but no pressure, it's really not critical 🙂
+I've tried a bit myself, but am mostly making wild guesses, happy to learn from what you might do though.
+
+If I run `stretchly` I now get the following:
+```bash
+$ stretchly 
+Stretchly command instance: started
+
+Error: command /nix/store/dgkyb9r0f4qckh2l7gfrb7hb5drrc4gb-stretchly-1.5.0/share/stretchly/app.asar is not supported
+Forwarding command to main instance
+16:33:13.568 › Stretchly: loading settings
+16:33:13.574 › Stretchly: starting Idle time monitoring
+16:33:13.575 › Stretchly: starting DND monitoring
+(node:4732) electron: The default of contextIsolation is deprecated and will be changing from false to true in a future release of Electron.  See https://github.com/electron/electron/issues/23506 for more information
+```
