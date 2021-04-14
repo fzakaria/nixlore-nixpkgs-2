@@ -1,19 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] velero: 1.5.4 -> 1.6.0
-Date: Wed, 14 Apr 2021 12:40:55 +0000
-Message-ID: <119369.r635569634@nixpkgs.nixlore.dev>
-In-Reply-To: <119369@nixpkgs.nixlore.dev>
-References: <119369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pycomfoconnect: init at 0.4
+Date: Wed, 14 Apr 2021 12:41:33 +0000
+Message-ID: <119126.c819487217@nixpkgs.nixlore.dev>
+In-Reply-To: <119126@nixpkgs.nixlore.dev>
+References: <119126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119369#pullrequestreview-635569634
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119126#issuecomment-819487217
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Working & LGTM.
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+/nix/store/3a9vs2wy4mqfjy0svvy3m8ddmpryv5hc-python3.8-pywemo-0.6.4.drv failed for home-assistant so it might be unrelated.
