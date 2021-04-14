@@ -1,36 +1,37 @@
-From: "Zak B. Elep" <zakame@zakame.net>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/38] maintainers: add zakame
-Date: Wed, 14 Apr 2021 12:16:49 +0000
-Message-ID: <119417.patch.d228f2cbd612@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/38] perlPackages.Mojolicious: 8.58 -> 8.63
+Date: Wed, 14 Apr 2021 12:16:50 +0000
+Message-ID: <119417.patch.fcc4d17384f6@nixpkgs.nixlore.dev>
 In-Reply-To: <119417@nixpkgs.nixlore.dev>
 References: <119417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119417/commits/d228f2cbd6129ef06054846eefcbdaec294f0320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119417/commits/fcc4d17384f6736abfc5fb9e35e455279673db5e
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bff6c1025854210bb6ad43f4b8e3a51a8ae3bb43)
+(cherry picked from commit 098d951e4d824eb66339442a2bb938a594e47413)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a4775e38c414..f053ac79fe23 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9366,6 +9366,12 @@
-     githubId = 568532;
-     name = "Christian Zagrodnick";
-   };
-+  zakame = {
-+    email = "zakame@zakame.net";
-+    github = "zakame";
-+    githubId = 110625;
-+    name = "Zak B. Elep";
-+  };
-   zalakain = {
-     email = "ping@umazalakain.info";
-     github = "umazalakain";
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 09d404cfb7a0..8a52e90aa29f 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -12828,10 +12828,10 @@ let
+ 
+   Mojolicious = buildPerlPackage {
+     pname = "Mojolicious";
+-    version = "8.58";
++    version = "8.63";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-8.58.tar.gz";
+-      sha256 = "0543m2g1pjm06b0yr4cffw70ki76762ria65zvrjccc2zk69pwvy";
++      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-8.63.tar.gz";
++      sha256 = "1nw500wi6kdyawc2aq37lnx6zfkpby3sczflh5pjz623i8nw4b66";
+     };
+     meta = {
+       homepage = "https://mojolicious.org";
