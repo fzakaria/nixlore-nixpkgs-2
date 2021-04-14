@@ -1,17 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haxe: add 4.1 and 4.0 compiler versions
-Date: Wed, 14 Apr 2021 15:16:33 +0000
-Message-ID: <118112.r635747948@nixpkgs.nixlore.dev>
-In-Reply-To: <118112@nixpkgs.nixlore.dev>
-References: <118112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.74.0 -> 7.76.1
+Date: Wed, 14 Apr 2021 15:57:41 +0000
+Message-ID: <118128.c819629415@nixpkgs.nixlore.dev>
+In-Reply-To: <118128@nixpkgs.nixlore.dev>
+References: <118128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118112#pullrequestreview-635747948
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118128#issuecomment-819629415
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+Well, I built b101b0b and that worked, so LG.
