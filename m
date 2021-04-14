@@ -1,27 +1,27 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] julia: cleanup/reorganisation
-Date: Wed, 14 Apr 2021 03:25:00 +0000
-Message-ID: <117881.rc612910465@nixpkgs.nixlore.dev>
-In-Reply-To: <117881.rc612903001@nixpkgs.nixlore.dev>
-References: <117881@nixpkgs.nixlore.dev> <117881.rc612903001@nixpkgs.nixlore.dev>
+Date: Wed, 14 Apr 2021 03:28:13 +0000
+Message-ID: <117881.rc612911473@nixpkgs.nixlore.dev>
+In-Reply-To: <117881.rc612800757@nixpkgs.nixlore.dev>
+References: <117881@nixpkgs.nixlore.dev> <117881.rc612800757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117881#discussion_r612910465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117881#discussion_r612911473
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/patches/1.6/0004-nix-Skip-maximum-number-of-BLAS-threads-test.patch b/pkgs/development/compilers/julia/patches/1.6/0004-nix-Skip-maximum-number-of-BLAS-threads-test.patch
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/compilers/julia/1.0.nix b/pkgs/development/compilers/julia/1.0.nix
+> @@ -1,211 +1,154 @@
 > [...]
-> +From: Pontus Stenetorp <pontus@stenetorp.se>
-> +Date: Thu, 8 Apr 2021 04:31:03 +0000
-> +Subject: [PATCH 4/6] nix: Skip maximum number of BLAS threads test
-> +MIME-Version: 1.0
-> +Content-Type: text/plain; charset=UTF-8
-> +Content-Transfer-Encoding: 8bit
-> +
-> +Broken for Nixpkg’s OpenBLAS, does not respect the environment variable:
+> +assert lib.versionAtLeast (lib.strings.getVersion gmp) "6.1.2";
+> +assert lib.versionAtLeast arpack.version "3.3.0";
+> +assert lib.versionAtLeast curl.version "7.56.0";
+> +assert lib.versionAtLeast libssh2.version "1.8.2";
+> +assert lib.versionAtLeast libunwind.version "1.1";
+> +assert lib.versionAtLeast mpfr.version "4.0.2";
+> +assert lib.versionAtLeast pcre2.version "10.30";
+> +# Can not assert for BLAS and LAPACK due to multiple providers, Julia uses:
 
-Although I have built OpenBLAS from source for about a decade, I am just not familiar with the Nixpkg BLAS infrastructure to determine if this is expected behaviour or not. To the best of my knowledge it is default behaviour to check the environment variable, so if they do silence it I expect that it is intention. More than happy for someone to go digging though.
+Nixpkgs allows you to [select the BLAS backend](https://nixos.org/manual/nixpkgs/stable/#sec-overlays-alternatives-blas-lapack), so there is no guarantee that what we will be building with is actually OpenBLAS.
