@@ -1,63 +1,75 @@
-From: "Ivan Babrou" <github@ivan.computer>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python3Packages.trustme: skip disallowed w+x test on aarch64-darwin
-Date: Wed, 14 Apr 2021 08:17:37 +0000
-Message-ID: <119398.patch.af8164fba257@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] shadow: add runtime-shell.patch
+Date: Wed, 14 Apr 2021 08:17:38 +0000
+Message-ID: <119398.patch.fbb26ab53694@nixpkgs.nixlore.dev>
 In-Reply-To: <119398@nixpkgs.nixlore.dev>
 References: <119398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119398/commits/af8164fba2573a801cba602ddc9fe30a05fa13a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119398/commits/fbb26ab53694b5370d11a160e313ebda145b19e4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trustme/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+This gets the right shell in the closure.
 
-diff --git a/pkgs/development/python-modules/trustme/default.nix b/pkgs/development/python-modules/trustme/default.nix
-index f835509fe9b6..a959bef16826 100644
---- a/pkgs/development/python-modules/trustme/default.nix
-+++ b/pkgs/development/python-modules/trustme/default.nix
-@@ -1,12 +1,13 @@
- { lib
-+, stdenv
- , buildPythonPackage
- , fetchPypi
- , isPy3k
- , cryptography
- , futures ? null
--, pytest
- , pyopenssl
- , service-identity
-+, pytestCheckHook
- , idna
+By default, shadow wants to pull in the bash we are building it with,
+while we would prefer it used the runtime bash.
+---
+ pkgs/os-specific/linux/shadow/default.nix         |  7 ++++++-
+ pkgs/os-specific/linux/shadow/runtime-shell.patch | 13 +++++++++++++
+ 2 files changed, 19 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/linux/shadow/runtime-shell.patch
+
+diff --git a/pkgs/os-specific/linux/shadow/default.nix b/pkgs/os-specific/linux/shadow/default.nix
+index 0ff6fa1f3411..e20023b2b6eb 100644
+--- a/pkgs/os-specific/linux/shadow/default.nix
++++ b/pkgs/os-specific/linux/shadow/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, nixosTests, fetchpatch, fetchFromGitHub, autoreconfHook, libxslt
+-, libxml2 , docbook_xml_dtd_45, docbook_xsl, itstool, flex, bison
++, libxml2 , docbook_xml_dtd_45, docbook_xsl, itstool, flex, bison, runtimeShell
+ , pam ? null, glibcCross ? null
  }:
  
-@@ -20,9 +21,9 @@ buildPythonPackage rec {
-   };
+@@ -38,8 +38,11 @@ stdenv.mkDerivation rec {
+       # Obtain XML resources from XML catalog (patch adapted from gtk-doc)
+       ./respect-xml-catalog-files-var.patch
+       dots_in_usernames
++      ./runtime-shell.patch
+     ];
  
-   checkInputs = [
--    pytest
-     pyopenssl
-     service-identity
-+    pytestCheckHook
-   ];
++  RUNTIME_SHELL = runtimeShell;
++
+   # The nix daemon often forbids even creating set[ug]id files.
+   postPatch =
+     ''sed 's/^\(s[ug]idperms\) = [0-9]755/\1 = 0755/' -i src/Makefile.am
+@@ -77,6 +80,8 @@ stdenv.mkDerivation rec {
+       mv $out/bin/su $su/bin
+     '';
  
-   propagatedBuildInputs = [
-@@ -32,9 +33,11 @@ buildPythonPackage rec {
-     futures
-   ];
- 
--  checkPhase = ''
--    pytest
--  '';
-+  # aarch64-darwin forbids W+X memory, but this tests depends on it:
-+  # * https://github.com/pyca/pyopenssl/issues/873
-+  disabledTests = lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
-+    "test_pyopenssl_end_to_end"
-+  ];
- 
-   # Some of the tests use localhost networking.
-   __darwinAllowLocalNetworking = true;
++  disallowedReferences = lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) stdenv.shellPackage;
++
+   meta = with lib; {
+     homepage = "https://github.com/shadow-maint";
+     description = "Suite containing authentication-related tools such as passwd and su";
+diff --git a/pkgs/os-specific/linux/shadow/runtime-shell.patch b/pkgs/os-specific/linux/shadow/runtime-shell.patch
+new file mode 100644
+index 000000000000..0b2e68e330e4
+--- /dev/null
++++ b/pkgs/os-specific/linux/shadow/runtime-shell.patch
+@@ -0,0 +1,13 @@
++diff --git a/configure.ac b/configure.ac
++index e4c6aaec..03883ad7 100644
++--- a/configure.ac
+++++ b/configure.ac
++@@ -682,7 +682,7 @@ if test "$enable_utmpx" = "yes"; then
++ 	          [Define if utmpx should be used])
++ fi
++ 
++-AC_DEFINE_UNQUOTED(SHELL, ["$SHELL"], [The default shell.])
+++AC_DEFINE_UNQUOTED(SHELL, ["$RUNTIME_SHELL"], [The runtime shell.])
++ 
++ AM_GNU_GETTEXT_VERSION(0.16)
++ AM_GNU_GETTEXT([external], [need-ngettext])
