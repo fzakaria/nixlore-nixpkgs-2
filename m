@@ -1,72 +1,43 @@
-From: "Matthieu Coudron" <teto@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestions from code review
-Date: Wed, 14 Apr 2021 21:51:27 +0000
-Message-ID: <119467.patch.d9ce0277aa9a@nixpkgs.nixlore.dev>
-In-Reply-To: <119467@nixpkgs.nixlore.dev>
-References: <119467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] koka: take C compiler from targetPackages
+Date: Wed, 14 Apr 2021 21:52:13 +0000
+Message-ID: <119468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119467/commits/d9ce0277aa9a49913e75525e9572a97c35e5a38f
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119468
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/misc/vim-plugins/vim-utils.nix |  6 ++----
- pkgs/test/vim/configs.nix           | 10 ----------
- pkgs/test/vim/default.nix           |  2 --
- 3 files changed, 2 insertions(+), 16 deletions(-)
- delete mode 100644 pkgs/test/vim/configs.nix
+buildPackages.stdenv.cc.cc is a C compiler that runs on the build
+platform and produces binaries for the host platform. This is not
+what we want. Also pkgsHostTarget.stdenv.cc is not the compiler we
+want as stdenv always runs on the previous stage so to say (the stdenv
+is used to build the package set, in the case of cross compiling
+this is not done natively). Thus stdenv.targetPackages.stdenv.cc is what
+we want (note that I haven't really spent any thought on cross compiling
+a koka cross compiler, but it'll be a while until someone needs to do
+this).
 
-diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
-index 485b7ba7432a..c55e8aa0a011 100644
---- a/pkgs/misc/vim-plugins/vim-utils.nix
-+++ b/pkgs/misc/vim-plugins/vim-utils.nix
-@@ -196,7 +196,7 @@ let
-       depsOfOptionalPlugins = lib.subtractLists opt (findDependenciesRecursively opt);
-       startWithDeps = findDependenciesRecursively start;
-     in
--      ["mkdir -p $out/pack/${packageName}/start"]
-+      [ "mkdir -p $out/pack/${packageName}/start" ]
-       # To avoid confusion, even dependencies of optional plugins are added
-       # to `start` (except if they are explicitly listed as optional plugins).
-       ++ (builtins.map (link packageName "start") (lib.unique (startWithDeps ++ depsOfOptionalPlugins)))
-@@ -207,9 +207,7 @@ let
-       stdenv.mkDerivation {
-         name = "vim-pack-dir";
-         src = ./.;
--        installPhase = lib.concatStringsSep
--                          "\n"
--                          (lib.flatten (lib.mapAttrsToList packageLinks packages));
-+        installPhase = lib.concatStringsSep "\n" (lib.flatten (lib.mapAttrsToList packageLinks packages));
-         preferLocalBuild = true;
-       }
-     );
-diff --git a/pkgs/test/vim/configs.nix b/pkgs/test/vim/configs.nix
-deleted file mode 100644
-index 5f42e4297e07..000000000000
---- a/pkgs/test/vim/configs.nix
-+++ /dev/null
-@@ -1,10 +0,0 @@
--# nix-instantiate --eval --strict . -A tests.vimConfigs
--{ lib, pkgs }:
--
--with lib;
--lib.runTests {
--  testMandatoryCheck = {
--    expr = vimUtils.vimrcContent { customRC = ""; };
--    expected = "toto";
--  };
--}
-diff --git a/pkgs/test/vim/default.nix b/pkgs/test/vim/default.nix
-index 62679e781c9b..4ca004a60c34 100644
---- a/pkgs/test/vim/default.nix
-+++ b/pkgs/test/vim/default.nix
-@@ -1,5 +1,3 @@
--#
--#
- { vimUtils, vim_configurable, neovim, vimPlugins
- , lib, fetchFromGitHub,
- }:
+Testing would be appreciated.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119468
+base-commit: 29eb80c3868e869e7e798fdd964e0bea9c148a67
