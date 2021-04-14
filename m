@@ -1,33 +1,37 @@
-From: "rien" <rien@users.noreply.github.com>
+From: "Rien Maertens" <rien.maertens@posteo.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains.jdk: 11.0.10-b37 -> 11.0.10-b1427
-Date: Wed, 14 Apr 2021 09:27:32 +0000
-Message-ID: <119403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains.jdk: 11.0.10-b37 -> 11.0.10-b1427
+Date: Wed, 14 Apr 2021 09:27:33 +0000
+Message-ID: <119403.patch.f3e604b1d992@nixpkgs.nixlore.dev>
+In-Reply-To: <119403@nixpkgs.nixlore.dev>
+References: <119403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119403/commits/f3e604b1d992199478494f78e4fe1716926d0514
 X-GitHub-Login: rien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update jetbrains runtime to fix #119308. I can confirm ligatures are now working without crashes again.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119403
-base-commit: b3d70196ea1b4586414122ae1aadff5c37ef9611
+ pkgs/development/compilers/jetbrains-jdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
+index c94df8300951..4012aa260f8c 100644
+--- a/pkgs/development/compilers/jetbrains-jdk/default.nix
++++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
+@@ -2,12 +2,12 @@
+ 
+ openjdk11.overrideAttrs (oldAttrs: rec {
+   pname = "jetbrains-jdk";
+-  version = "11.0.10-b37";
++  version = "11.0.10-b1427";
+   src = fetchFromGitHub {
+     owner = "JetBrains";
+     repo = "JetBrainsRuntime";
+     rev = "jb${lib.replaceStrings ["."] ["_"] version}";
+-    sha256 = "0bcvwnwi29z000b1bk5dhfkd33xfp9899zc3idzifdwl7q42zi02";
++    sha256 = "sha256-2cn+FiFfGpp7CBeQMAASVZwTm6DOFaXaWxAL/nVC2Nk=";
+   };
+   patches = [];
+   meta = with lib; {
