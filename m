@@ -1,15 +1,21 @@
-From: "jacereda" <jacereda@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sysbench crashes on x86-64 machines without AVX
-Date: Wed, 14 Apr 2021 20:28:17 +0000
-Message-ID: <119446.c819810394@nixpkgs.nixlore.dev>
-In-Reply-To: <119446@nixpkgs.nixlore.dev>
-References: <119446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] courier-prime: init at unstable-2019-12-05
+Date: Wed, 14 Apr 2021 20:30:02 +0000
+Message-ID: <119190.rc613566231@nixpkgs.nixlore.dev>
+In-Reply-To: <119190.rc611621152@nixpkgs.nixlore.dev>
+References: <119190@nixpkgs.nixlore.dev> <119190.rc611621152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119446#issuecomment-819810394
-X-GitHub-Login: jacereda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119190#discussion_r613566231
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrong, there's indeed an upstream detection for the host CPU that, on some boxes, ends up using a `-march=xxx` flag. Passing `--with-gcc-arch=uknown` to `configure` seems to fix this problem.
+> diff --git a/pkgs/data/fonts/courier-prime/default.nix b/pkgs/data/fonts/courier-prime/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib, stdenv, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation rec {
+
+Changed.
