@@ -1,37 +1,19 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] tengine: Add passthru.tests
-Date: Wed, 14 Apr 2021 14:21:40 +0000
-Message-ID: <119427.patch.4aab79918e8b@nixpkgs.nixlore.dev>
-In-Reply-To: <119427@nixpkgs.nixlore.dev>
-References: <119427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tensorflow-haskell: Unbreak / update to Tensorflow 2.4
+Date: Wed, 14 Apr 2021 14:22:02 +0000
+Message-ID: <119411.r635681798@nixpkgs.nixlore.dev>
+In-Reply-To: <119411@nixpkgs.nixlore.dev>
+References: <119411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119427/commits/4aab79918e8bd911a2ba859113b0e6e3b9f3e923
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119411#pullrequestreview-635681798
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/tengine/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/servers/http/tengine/default.nix b/pkgs/servers/http/tengine/default.nix
-index db01edec3158..d7c8ea226feb 100644
---- a/pkgs/servers/http/tengine/default.nix
-+++ b/pkgs/servers/http/tengine/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchFromGitHub, openssl, zlib, pcre, libxml2, libxslt
--, substituteAll, gd, geoip, gperftools, jemalloc
-+, substituteAll, gd, geoip, gperftools, jemalloc, nixosTests
- , withDebug ? false
- , withMail ? false
- , withStream ? false
-@@ -113,6 +113,7 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     inherit modules;
-+    tests = nixosTests.nginx-variants.tengine;
-   };
- 
-   meta = {
+It looks like `tensorflow-core-ops`, `tensorflow-logging`, `tensorflow`, `tensorflow-opgen`, and `tensorflow-ops` are all marked as broken in `pkgs/development/haskell-modules/configuration-hackage2nix.yaml`.
+
+Could you remove them from the broken packages list (assuming that they all compile)?
