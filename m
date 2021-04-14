@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] step-ca: 0.15.6 -> 0.15.8
-Date: Wed, 14 Apr 2021 12:23:01 +0000
-Message-ID: <113872.closed.1618402981@nixpkgs.nixlore.dev>
-In-Reply-To: <113872@nixpkgs.nixlore.dev>
-References: <113872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [20.09] hugo: 0.74.3 -> 0.80.0
+Date: Wed, 14 Apr 2021 20:17:32 +0000
+Message-ID: <113721.c819804415@nixpkgs.nixlore.dev>
+In-Reply-To: <113721@nixpkgs.nixlore.dev>
+References: <113721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113872
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113721#issuecomment-819804415
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+??
