@@ -1,34 +1,33 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [gnome-40] vala_0_52: 0.52.0 -> 0.52.2
-Date: Wed, 14 Apr 2021 22:34:11 +0000
-Message-ID: <119480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fixup! vala_0_52: 0.52.0 -> 0.52.2
+Date: Wed, 14 Apr 2021 22:34:12 +0000
+Message-ID: <119480.patch.5637187d449c@nixpkgs.nixlore.dev>
+In-Reply-To: <119480@nixpkgs.nixlore.dev>
+References: <119480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119480/commits/5637187d449c4e1d35dba828c881eeed8da65164
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Just a version bump. I've not run across any GNOME 40 related issues while running it for the last week so I don't have much else I can think to contribute right now.
-
-For #117081
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119480
-base-commit: 5f0bceb6a5de1fc893ff3c550f1439e10105222e
+ pkgs/development/compilers/vala/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+index 82264511e9dd..dee64b92445a 100644
+--- a/pkgs/development/compilers/vala/default.nix
++++ b/pkgs/development/compilers/vala/default.nix
+@@ -137,8 +137,8 @@ in rec {
+   };
+ 
+   vala_0_52 = generic {
+-    version = "0.52.0";
+-    sha256 = "12y6p8wdjp01vmfhxg2cgh32xnyqq6ivblvrar9clnj6vc867qhx";
++    version = "0.52.2";
++    sha256 = "sha256-OjxGCAO6Zh5RO+PQmEtYPgVHP2AsdfqY6RdVUDcUqXs=";
+   };
+ 
+   vala = vala_0_52;
