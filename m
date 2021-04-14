@@ -1,19 +1,24 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aws-azure-login: init at 3.3.0
-Date: Wed, 14 Apr 2021 13:47:04 +0000
-Message-ID: <110634.c819531518@nixpkgs.nixlore.dev>
-In-Reply-To: <110634@nixpkgs.nixlore.dev>
-References: <110634@nixpkgs.nixlore.dev>
+Date: Wed, 14 Apr 2021 17:24:08 +0000
+Message-ID: <110634.rc613437569@nixpkgs.nixlore.dev>
+In-Reply-To: <110634.patch.e6a047b14bff@nixpkgs.nixlore.dev>
+References: <110634@nixpkgs.nixlore.dev> <110634.patch.e6a047b14bff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110634#issuecomment-819531518
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110634#discussion_r613437569
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > was netlify-cli already broken, by chance? This seems more trouble than it's worth at this point.
-> 
-> yeah, since a bit longer.
+> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+> @@ -13,6 +13,19 @@ let
+>          export NG_CLI_ANALYTICS=false
+>        '';
+>      };
+> +
+> +    aws-azure-login = super.aws-azure-login.override {
+> +      meta.platforms = pkgs.lib.platforms.linux;
 
-Great, thanks! I think this is ready for review then. It would be nice if someone could test on Darwin. For now, I've just done `meta.platforms = pkgs.lib.platforms.linux`.
+Why is there no libs in inputs? That should be changed in the future.
