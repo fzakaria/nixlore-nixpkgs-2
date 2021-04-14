@@ -1,40 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.foxundermoon.shell-format: init at 7.1.0
-Date: Wed, 14 Apr 2021 19:21:07 +0000
-Message-ID: <119451.rc613525958@nixpkgs.nixlore.dev>
-In-Reply-To: <119451.patch.165db62d93ab@nixpkgs.nixlore.dev>
-References: <119451@nixpkgs.nixlore.dev> <119451.patch.165db62d93ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] todofi.sh: init at 1.0.0
+Date: Wed, 14 Apr 2021 19:21:54 +0000
+Message-ID: <119334.rc613526397@nixpkgs.nixlore.dev>
+In-Reply-To: <119334.patch.599e88c994a0@nixpkgs.nixlore.dev>
+References: <119334@nixpkgs.nixlore.dev> <119334.patch.599e88c994a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119451#discussion_r613525958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119334#discussion_r613526397
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-> @@ -390,6 +390,21 @@ let
+> diff --git a/pkgs/applications/office/todofi.sh/default.nix b/pkgs/applications/office/todofi.sh/default.nix
+> @@ -0,0 +1,51 @@
 > [...]
-> +          maintainers = with maintainers; [ dbirks ];
-> +        };
-> +        mktplcRef = {
-> +          name = "shell-format";
-> +          publisher = "foxundermoon";
-> +          version = "7.1.0";
-> +          sha256 = "09z72mdr5bfdcb67xyzlv7lb9vyjlc3k9ackj4jgixfk40c68cnj";
-> +        };
+> +    gawk
+> +    gnugrep
+> +    gnused
+> +    rofi
+> +    todo-txt-cli
+> +  ];
+> +
+> +  fixupPhase = ''
 
 ```suggestion
-        mktplcRef = {
-          name = "shell-format";
-          publisher = "foxundermoon";
-          version = "7.1.0";
-          sha256 = "09z72mdr5bfdcb67xyzlv7lb9vyjlc3k9ackj4jgixfk40c68cnj";
-        };
-        meta = with lib; {
-          downloadPage = "https://marketplace.visualstudio.com/items?itemName=foxundermoon.shell-format";
-          homepage = "https://github.com/foxundermoon/vs-shell-format";
-          license = licenses.mit;
-          maintainers = with maintainers; [ dbirks ];
-        };
+  postFixup = ''
 ```
