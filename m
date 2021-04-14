@@ -1,37 +1,45 @@
-From: "Zak B. Elep" <zakame@zakame.net>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/38] perlPackages.MojoUserAgentCached: 1.12 -> 1.16
-Date: Wed, 14 Apr 2021 12:17:06 +0000
-Message-ID: <119417.patch.be59cca54ff5@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/38] perlPackages.HTTPAcceptLanguage: init at 0.02
+Date: Wed, 14 Apr 2021 12:17:07 +0000
+Message-ID: <119417.patch.f008fd5ed893@nixpkgs.nixlore.dev>
 In-Reply-To: <119417@nixpkgs.nixlore.dev>
 References: <119417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119417/commits/be59cca54ff56b12e8837c85ad713d3444f53c88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119417/commits/f008fd5ed893548bc834bfc6640fc321d2540e30
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 56e0d7c355a752d2aa4622a70115d19b5e1daf2f)
+(cherry picked from commit dca8f0d01ab6f73ab44e72979e8788cf7294c3d4)
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b016960383e8..08d02f12e669 100644
+index 08d02f12e669..82b9c66a404c 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -13075,10 +13075,10 @@ let
+@@ -9262,6 +9262,21 @@ let
+     buildInputs = [ TestNoWarnings ];
+   };
  
-   MojoUserAgentCached = buildPerlPackage {
-     pname = "Mojo-UserAgent-Cached";
--    version = "1.12";
-+    version = "1.16";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/N/NI/NICOMEN/Mojo-UserAgent-Cached-1.12.tar.gz";
--      sha256 = "08pa3sz63sq2y3g3lbhy2msbnx0myb2igmmc28cm3kaznryvsgwm";
-+      url = "mirror://cpan/authors/id/N/NI/NICOMEN/Mojo-UserAgent-Cached-1.16.tar.gz";
-+      sha256 = "17gp1kn97s1wv973w0g92alx13lmcvdan794471sfq2is6s6v1qd";
-     };
-     buildInputs = [ ModuleInstall ];
-     propagatedBuildInputs = [ AlgorithmLCSS CHI DataSerializer DevelStackTrace Mojolicious Readonly StringTruncate ];
++  HTTPAcceptLanguage = buildPerlModule {
++    pname = "HTTP-AcceptLanguage";
++    version = "0.02";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/Y/YA/YAPPO/HTTP-AcceptLanguage-0.02.tar.gz";
++      sha256 = "1bs29r72ibp0kmr3l1ypzszflpcw7z4yxxcgaijspsy99rb5yq1f";
++    };
++    buildInputs = [ ModuleBuildTiny ];
++    meta = {
++      homepage = "https://github.com/yappo/p5-HTTP-AcceptLanguage";
++      description = "Accept-Language header parser and find available language";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   HTTPBody = buildPerlPackage {
+     pname = "HTTP-Body";
+     version = "1.22";
