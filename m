@@ -1,15 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] Merge pull request #117947 from ttuegel/update-kde
-Date: Wed, 14 Apr 2021 08:16:31 +0000
-Message-ID: <119398.patch.e4d788f8a284@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.django_2: 2.2.19 -> 2.2.20
+Date: Wed, 14 Apr 2021 08:16:32 +0000
+Message-ID: <119398.patch.cf4a573ef17b@nixpkgs.nixlore.dev>
 In-Reply-To: <119398@nixpkgs.nixlore.dev>
 References: <119398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119398/commits/e4d788f8a284150f20a4dce39bf5fa4c293c79ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119398/commits/cf4a573ef17b812513f35801682adb28433df4fc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e4d788f8a284150f20a4dce39bf5fa4c293c79ba is a merge and has no patch of its own.]
+Fixes: CVE-2021-28658
+---
+ pkgs/development/python-modules/django/2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django/2.nix b/pkgs/development/python-modules/django/2.nix
+index 7d28d30e8621..991c353df179 100644
+--- a/pkgs/development/python-modules/django/2.nix
++++ b/pkgs/development/python-modules/django/2.nix
+@@ -6,13 +6,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "Django";
+-  version = "2.2.19";
++  version = "2.2.20";
+ 
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0hysjf8bz4g8xrn2cdx6pmawimpyr6ag2fg3jxsnc1byr3g3bhih";
++    sha256 = "0r3a6gbhwngxl172yy6n0sq5knibl2vxc0wbk1g8licfbzfgjs95";
+   };
+ 
+   patches = lib.optional withGdal
