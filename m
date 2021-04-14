@@ -1,15 +1,15 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] losslesscut-bin: init at 3.33.1
-Date: Fri, 09 Apr 2021 17:05:32 +0000
-Message-ID: <108512.c816824188@nixpkgs.nixlore.dev>
-In-Reply-To: <108512@nixpkgs.nixlore.dev>
-References: <108512@nixpkgs.nixlore.dev>
+Subject: Re: Feature Request: easily build flatpaks and/or appimages
+Date: Wed, 14 Apr 2021 17:23:46 +0000
+Message-ID: <108103.c819687823@nixpkgs.nixlore.dev>
+In-Reply-To: <108103@nixpkgs.nixlore.dev>
+References: <108103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108512#issuecomment-816824188
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108103#issuecomment-819687823
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ShamrockLee I'm not the person to ask but I would think passthru would be acceptable.
+nix-bundle works for this, and flakes makes it quite convenient for my purposes. Closing.
