@@ -1,60 +1,21 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sayonara: Scripts missing interpreter
-Date: Wed, 14 Apr 2021 12:47:39 +0000
-Message-ID: <119420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mailman-web-unstable: 2019-09-29 -> 2021-04-10
+Date: Wed, 14 Apr 2021 12:48:01 +0000
+Message-ID: <119135.c819491176@nixpkgs.nixlore.dev>
+In-Reply-To: <119135@nixpkgs.nixlore.dev>
+References: <119135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119420
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119135#issuecomment-819491176
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+> This PR changed the path mailman-web uses for its database, which broke the mailman module. @m1cr0man, did you test this PR with the Mailman NixOS module? I've reverted this PR in [d0ead90](https://github.com/NixOS/nixpkgs/commit/d0ead9021e93bbf162c7625627d426ea4206b9a4) and marked mailman-web as broken, since it's better to have somebody be unable to update than to update their system into something that's broken at runtime that they might not even notice.
 
-The `sayonara-ctl` and `sayonara-query` python scripts in `bin` need their interpreter to be patched (and the `pydbus` module available).
-```
-[nix-shell:/dev/shm]$ sayonara-ctl 
-/usr/bin/env: 'python3': No such file or directory
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-shell -p sayonara --run sayonara-ctl`
+Yes! Infact it was due to a database migration I was doing myself that necessitated the update.
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+What is the actual issue with the path here? It is working just fine on my system, although both my core and hyperkitty are set to use postgres not sqlite.
 
-They should work :stuck_out_tongue:.
-
-~~**Screenshots**~~
-~~If applicable, add screenshots to help explain your problem.~~
-
-~~**Additional context**~~
-~~Add any other context about the problem here.~~
-
-**Notify maintainers**
-
-@deepfire
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.0-139-generic, Ubuntu, 18.04.5 LTS (Bionic Beaver)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(bt1cn): `"nixpkgs-21.05pre281670.842f900e73c, nixgl, nixos-21.05pre270709.6b1057b452c"`
- - nixpkgs: `/home/bt1cn/.nix-defexpr/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: sayonara
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/119420
+I would rather fix the issue than mark it as broken. The package was over a year out of date on nixos.
