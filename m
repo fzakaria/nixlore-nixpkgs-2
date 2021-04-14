@@ -1,34 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pykmtronic: 0.0.3 -> 0.3.0
-Date: Wed, 14 Apr 2021 21:58:58 +0000
-Message-ID: <119470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pykmtronic: 0.0.3 -> 0.3.0
+Date: Wed, 14 Apr 2021 21:58:59 +0000
+Message-ID: <119470.patch.2839557ff82d@nixpkgs.nixlore.dev>
+In-Reply-To: <119470@nixpkgs.nixlore.dev>
+References: <119470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119470/commits/2839557ff82d123fdf837dee4d31fff4e40f958b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.3.0
-
-Change log: https://github.com/dgomes/pykmtronic/releases/tag/0.3.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119470
-base-commit: c5173fe20851def75a5676a69a0d09b9d24ae428
+ pkgs/development/python-modules/pykmtronic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pykmtronic/default.nix b/pkgs/development/python-modules/pykmtronic/default.nix
+index 7a055c1ed3fe..29a3f04e32cb 100644
+--- a/pkgs/development/python-modules/pykmtronic/default.nix
++++ b/pkgs/development/python-modules/pykmtronic/default.nix
+@@ -7,11 +7,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pykmtronic";
+-  version = "0.2.0";
++  version = "0.3.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "9d0301882f06a0c4865c89bb6c2a381c4a1ba6fe2a7a07d56351bdf5f96c9fa5";
++    sha256 = "sha256-8qLyBJp7C93x0PWbgDAtNEDJ5VLNfwZ3DRZfudRCBgo=";
+   };
+ 
+   propagatedBuildInputs = [ aiohttp lxml ];
