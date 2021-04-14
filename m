@@ -1,35 +1,49 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] python3Packages.woob: fix eval
-Date: Wed, 14 Apr 2021 12:58:24 +0000
-Message-ID: <119421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.woob: disable on python2
+Date: Wed, 14 Apr 2021 12:58:25 +0000
+Message-ID: <119421.patch.d4dcbb280878@nixpkgs.nixlore.dev>
+In-Reply-To: <119421@nixpkgs.nixlore.dev>
+References: <119421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119421/commits/d4dcbb28087854f1bc847bbaa0cd3c2161c2f5fb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Drops python2 support, the package was freshly inited in #119215, so I don't expect there to be a significant userbase.
-
-https://github.com/NixOS/nixpkgs/pull/119215#issuecomment-819487375
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The futures package was disabled for python3 and importing it causes an
+eval error.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119421
-base-commit: 963ba38ad93466cdab6c732a216e561a0b03099c
+ pkgs/development/python-modules/woob/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/woob/default.nix b/pkgs/development/python-modules/woob/default.nix
+index 15f2faa200ca..4794843a66d8 100644
+--- a/pkgs/development/python-modules/woob/default.nix
++++ b/pkgs/development/python-modules/woob/default.nix
+@@ -7,7 +7,6 @@
+ , cssselect
+ , dateutil
+ , feedparser
+-, futures
+ , gdata
+ , gnupg
+ , google-api-python-client
+@@ -30,6 +29,7 @@
+ buildPythonPackage rec {
+   pname = "woob";
+   version = "3.0";
++  disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -67,7 +67,7 @@ buildPythonPackage rec {
+     simplejson
+     termcolor
+     unidecode
+-  ] ++ lib.optionals isPy27 [ futures ];
++  ];
+ 
+   checkPhase = ''
+     nosetests
