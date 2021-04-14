@@ -1,39 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rien" <rien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] panotools: 2.9.19 -> 2.9.20
-Date: Wed, 14 Apr 2021 09:10:28 +0000
-Message-ID: <119400.c819364655@nixpkgs.nixlore.dev>
-In-Reply-To: <119400@nixpkgs.nixlore.dev>
-References: <119400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains.jdk: 11.0.10-b37 -> 11.0.10-b1427
+Date: Wed, 14 Apr 2021 09:27:32 +0000
+Message-ID: <119403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119400#issuecomment-819364655
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119403
+X-GitHub-Login: rien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119400` at e4168617 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package skipped due to time constraints:
+Update jetbrains runtime to fix #119308. I can confirm ligatures are now working without crashes again.
 
-- digikam
+###### Things done
 
-  3 packages built successfully:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- autopanosiftc
-- hugin
-- panotools
-
---------
-
-Result of `nixpkgs-review pr 119400` at e4168617 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package skipped due to time constraints:
-
-- digikam
-
-  3 packages built successfully:
-
-- autopanosiftc
-- hugin
-- panotools
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119403
+base-commit: b3d70196ea1b4586414122ae1aadff5c37ef9611
