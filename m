@@ -1,36 +1,36 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] tengine: Add modules to passthru
-Date: Wed, 14 Apr 2021 14:21:36 +0000
-Message-ID: <119427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] tengine: Add modules to passthru
+Date: Wed, 14 Apr 2021 14:21:37 +0000
+Message-ID: <119427.patch.fd10431871ad@nixpkgs.nixlore.dev>
+In-Reply-To: <119427@nixpkgs.nixlore.dev>
+References: <119427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119427/commits/fd10431871ad57e54d593f17928b2db576471d99
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Follow the interface of the `nginx` package and expose the enabled modules. This is used in the `nginx` module to enable the
+Follow the interface of the `nginx` package and expose the enabled
+modules. This is used in the `nginx` module to enable the
 `additionalModules` option.
-
-The `nginx-variants`-test broke with the addition of the `additionalModules` option in #116074. This fixes that.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119427
-base-commit: 55ac7d4580c9ab67848c98cb9519317a1cc399c8
+ pkgs/servers/http/tengine/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/servers/http/tengine/default.nix b/pkgs/servers/http/tengine/default.nix
+index 01e5c0950dcb..db01edec3158 100644
+--- a/pkgs/servers/http/tengine/default.nix
++++ b/pkgs/servers/http/tengine/default.nix
+@@ -111,6 +111,10 @@ stdenv.mkDerivation rec {
+     mv $out/sbin $out/bin
+   '';
+ 
++  passthru = {
++    inherit modules;
++  };
++
+   meta = {
+     description = "A web server based on Nginx and has many advanced features, originated by Taobao";
+     homepage    = "https://tengine.taobao.org";
