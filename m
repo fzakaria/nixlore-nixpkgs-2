@@ -1,72 +1,73 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kronosnet: init at 1.20
-Date: Wed, 14 Apr 2021 20:58:46 +0000
-Message-ID: <119460.patch.2c8dc8104a95@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] corosync: 2.4.5 -> 3.1.2
+Date: Wed, 14 Apr 2021 20:58:47 +0000
+Message-ID: <119460.patch.91b52a5dcd86@nixpkgs.nixlore.dev>
 In-Reply-To: <119460@nixpkgs.nixlore.dev>
 References: <119460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119460/commits/2c8dc8104a95e472a186ff98842c9709f7a77ada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119460/commits/91b52a5dcd862ff2b49cb68b6abc433f715b12e0
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/kronosnet/default.nix           | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/libraries/kronosnet/default.nix
+ pkgs/servers/corosync/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/kronosnet/default.nix b/pkgs/development/libraries/kronosnet/default.nix
-new file mode 100644
-index 000000000000..c74ff6716fee
---- /dev/null
-+++ b/pkgs/development/libraries/kronosnet/default.nix
-@@ -0,0 +1,33 @@
-+{ lib, stdenv, fetchFromGitHub
-+, autoreconfHook, pkg-config
-+, libqb, libxml2, libnl, lksctp-tools
-+, nss, openssl, bzip2, lzo, lz4, xz, zlib, zstd
-+, doxygen
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "kronosnet";
-+  version = "1.20";
-+
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-lP5W+4b9McU2Uqibh2SucIu2y4KluO3B1RpAJKgYq/M=";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook pkg-config doxygen ];
-+
-+  buildInputs = [
-+    libqb libxml2 libnl lksctp-tools
-+    nss openssl
-+    bzip2 lzo lz4 xz zlib zstd
-+  ];
-+
-+  meta = with lib; {
-+    description = "VPN on steroids";
-+    homepage = "https://kronosnet.org/";
-+    license = with licenses; [ lgpl21Plus gpl2Plus ];
-+    maintainers = with maintainers; [ ryantm ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 07a1b923ca32..e24c1d79d524 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15050,6 +15050,8 @@ in
-   krb5Full = krb5;
-   libkrb5 = krb5.override { type = "lib"; };
+diff --git a/pkgs/servers/corosync/default.nix b/pkgs/servers/corosync/default.nix
+index 5b4270a0a1c5..97b9f12b8f99 100644
+--- a/pkgs/servers/corosync/default.nix
++++ b/pkgs/servers/corosync/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, makeWrapper, pkg-config, nss, nspr, libqb
++{ lib, stdenv, fetchurl, makeWrapper, pkg-config, kronosnet, nss, nspr, libqb
+ , dbus, rdma-core, libstatgrab, net-snmp
+ , enableDbus ? false
+ , enableInfiniBandRdma ? false
+@@ -10,17 +10,17 @@ with lib;
  
-+  kronosnet = callPackage ../development/libraries/kronosnet { };
-+
-   l-smash = callPackage ../development/libraries/l-smash {
-     stdenv = gccStdenv;
+ stdenv.mkDerivation rec {
+   pname = "corosync";
+-  version = "2.4.5";
++  version = "3.1.2";
+ 
+   src = fetchurl {
+     url = "http://build.clusterlabs.org/corosync/releases/${pname}-${version}.tar.gz";
+-    sha256 = "0pxs18vci9kq3qnqsg5i1h35jrxxiccwbm0mzja3g8j3izdsyvmb";
++    sha256 = "sha256-eAypUbDeGa3GKF/wJ602dyTW5FlkvjWeCRXT6h0d4zw=";
    };
+ 
+   nativeBuildInputs = [ makeWrapper pkg-config ];
+ 
+   buildInputs = [
+-    nss nspr libqb
++    kronosnet nss nspr libqb
+   ] ++ optional enableDbus dbus
+     ++ optional enableInfiniBandRdma rdma-core
+     ++ optional enableMonitoring libstatgrab
+@@ -45,6 +45,8 @@ stdenv.mkDerivation rec {
+     "LOGROTATEDIR=$(out)/etc/logrotate.d"
+   ];
+ 
++  enableParallelBuilding = true;
++
+   preConfigure = optionalString enableInfiniBandRdma ''
+     # configure looks for the pkg-config files
+     # of librdmacm and libibverbs
+@@ -61,13 +63,11 @@ stdenv.mkDerivation rec {
+       --prefix PATH ":" "$out/sbin:${libqb}/sbin"
+   '';
+ 
+-  enableParallelBuilding = true;
+-
+   meta = {
+     homepage = "http://corosync.org/";
+     description = "A Group Communication System with features for implementing high availability within applications";
+     license = licenses.bsd3;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ montag451 ];
++    maintainers = with maintainers; [ montag451 ryantm ];
+   };
+ }
