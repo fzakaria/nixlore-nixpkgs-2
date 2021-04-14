@@ -1,96 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ilian" <ilian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 7.0-rc-2 -> 7.0
-Date: Wed, 14 Apr 2021 11:36:41 +0000
-Message-ID: <119409.c819450595@nixpkgs.nixlore.dev>
-In-Reply-To: <119409@nixpkgs.nixlore.dev>
-References: <119409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] oci-cli: init at 2.23.0
+Date: Wed, 14 Apr 2021 11:42:52 +0000
+Message-ID: <119412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119409#issuecomment-819450595
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119412
+X-GitHub-Login: ilian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119409` at 292285d4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Add the [official cli tool](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/cliconcepts.htm) to interact with the Oracle Cloud Infrastructure.
 
-  1 package marked as broken and skipped:
+###### Things done
 
-- impressive
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  5 packages failed to build:
-
-- frostwire <https://gist.github.com/e726b3cfa7f5dca3742c43130632b965>
-- ma1sd <https://gist.github.com/923ad8f8592992985420d05ff32a7bf6>
-- mxisd <https://gist.github.com/db371625030a181e86bc289f52d4b98b>
-- scenebuilder <https://gist.github.com/856b7b2446c1c93ab7cfb732a3026a8e>
-- shattered-pixel-dungeon <https://gist.github.com/ad58302e1346e7f02c120059c6284bd5>
-
-  5 packages built successfully:
-
-- gradle (gradle_7)
-- gscan2pdf
-- jadx
-- pdftk
-- scenic-view
-
-  3 suggestions:
-
-- warning: fixup-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/fixup-phase.md>
-
-`fixupPhase` should not be overridden, use `postFixup` instead.
-
-Near pkgs/development/tools/build-managers/gradle/default.nix:29:5:
-```
-   |
-29 |     fixupPhase = if (!stdenv.isLinux) then ":" else
-   |     ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/tools/build-managers/gradle/default.nix:48:5:
-```
-   |
-48 |     meta = {
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/tools/build-managers/gradle/default.nix:18:5:
-```
-   |
-18 |     installPhase = ''
-   |     ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
-
---------
-
-Result of `nixpkgs-review pr 119409` at 292285d4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- impressive
-
-  4 packages failed to build:
-
-- ma1sd <https://gist.github.com/4ba48d7bada025e1933e365dbcf820a5>
-- mxisd <https://gist.github.com/a808c8f18ff2bb7b353aa7df16a2063d>
-- scenebuilder <https://gist.github.com/dca82ef72181bb0a430b8e457e0b30d3>
-- shattered-pixel-dungeon <https://gist.github.com/74bbefc0c47c48d3d63613b1f494486a>
-
-  5 packages built successfully:
-
-- gradle (gradle_7)
-- gscan2pdf
-- jadx
-- pdftk
-- scenic-view
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119412
+base-commit: 24dc4599cb095741f26ac5744368373f28b7283f
