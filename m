@@ -1,28 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oci-containers: add support for environment file(s)
-Date: Wed, 14 Apr 2021 11:51:25 +0000
-Message-ID: <119379.rc613177846@nixpkgs.nixlore.dev>
-In-Reply-To: <119379.patch.f5922de1d76d@nixpkgs.nixlore.dev>
-References: <119379@nixpkgs.nixlore.dev> <119379.patch.f5922de1d76d@nixpkgs.nixlore.dev>
+Subject: searx: 0.18.0 -> 1.0.0
+Date: Wed, 14 Apr 2021 11:53:53 +0000
+Message-ID: <119414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119379#discussion_r613177846
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119414
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
-> @@ -59,6 +59,18 @@ let
->          '';
->          };
->  
-> +        environmentFile = mkOption {
-> +          type = with types; either path (listOf path);
+###### Checklist
 
-```suggestion
-        environmentFiles = mkOption {
-          type = with types; listOf path;
-```
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-I would suggest this for simplicity.
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name:
+
+current version: 0.18.0
+desired version: 1.0.0
+
+###### Notify maintainers
+
+maintainers: matejc fpletz globin danielfullmer
+
+###### Note for maintainers
+I think there are quite some changes also in the `settings.yml` file. This may be relevant for the declarative configuration available in NixOS.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/119414
