@@ -1,15 +1,17 @@
-From: "Riey" <Riey@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kime: init at 2.5.2
-Date: Thu, 15 Apr 2021 03:31:19 +0000
-Message-ID: <119058.c820031084@nixpkgs.nixlore.dev>
-In-Reply-To: <119058@nixpkgs.nixlore.dev>
-References: <119058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netbsd: fix cross-compilation to NetBSD
+Date: Thu, 15 Apr 2021 03:36:37 +0000
+Message-ID: <119508.r636243273@nixpkgs.nixlore.dev>
+In-Reply-To: <119508@nixpkgs.nixlore.dev>
+References: <119508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119058#issuecomment-820031084
-X-GitHub-Login: Riey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119508#pullrequestreview-636243273
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Can this merge now?
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
