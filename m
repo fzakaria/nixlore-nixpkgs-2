@@ -1,34 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/test/prometheus-exporters/bird: fix race condition
-Date: Thu, 15 Apr 2021 01:20:18 +0000
-Message-ID: <119498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/test/prometheus-exporters/bird: fix race condition
+Date: Thu, 15 Apr 2021 01:20:19 +0000
+Message-ID: <119498.patch.65234f091107@nixpkgs.nixlore.dev>
+In-Reply-To: <119498@nixpkgs.nixlore.dev>
+References: <119498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119498/commits/65234f091107959952095e2e45f5a4dd1d087004
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-https://hydra.nixos.org/build/141423969
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The bird socket would not always be instantly present, when the exporter
+was queried, leading to the test sometimes failing in its entirety.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119498
-base-commit: dcdf30a78a523296b5f9d44fb67afac485b64737
+ nixos/tests/prometheus-exporters.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index 62c0080dd516..cf3518286fdd 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -132,7 +132,9 @@ let
+       exporterTest = ''
+         wait_for_unit("prometheus-bird-exporter.service")
+         wait_for_open_port(9324)
+-        succeed("curl -sSf http://localhost:9324/metrics | grep -q 'MyObviousTestString'")
++        wait_until_succeeds(
++            "curl -sSf http://localhost:9324/metrics | grep -q 'MyObviousTestString'"
++        )
+       '';
+     };
+ 
