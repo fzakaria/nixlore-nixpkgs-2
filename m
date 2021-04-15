@@ -1,39 +1,33 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh: 1.9.0 -> 1.9.1
-Date: Thu, 15 Apr 2021 20:21:15 +0000
-Message-ID: <119565.patch.2f8a54eb0903@nixpkgs.nixlore.dev>
-In-Reply-To: <119565@nixpkgs.nixlore.dev>
-References: <119565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skopeo: 1.2.2 -> 1.2.3
+Date: Thu, 15 Apr 2021 20:21:27 +0000
+Message-ID: <119566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119565/commits/2f8a54eb09038d127e94b37a6b132b26e040c23b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119566
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cli/cli/releases/tag/v1.9.1
----
- .../version-management/git-and-tools/gh/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/containers/skopeo/releases/tag/v1.2.3
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-index d8b4e414f1c8..f7ea37ff408a 100644
---- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "gh";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "cli";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "03i1x1j07vpq81c9dmpvpya21hwz9q54zm4przvc12jadgb31y1i";
-+    sha256 = "1nrbz049nizrrfxdpws05gj0bqk47l4mrl4wcvfb6nwispc74ib0";
-   };
- 
-   vendorSha256 = "0j2jy7n7hca5ybwwgh7cvm77j96ngaq1a1l5bl70vjpd8hz2qapc";
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119566
+base-commit: fb19505c01c57542099396ffafa04f09c1835dd9
