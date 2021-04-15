@@ -1,77 +1,77 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pypinyin: init at 0.41.0
-Date: Thu, 15 Apr 2021 01:44:55 +0000
-Message-ID: <119501.patch.5cf4e89fefc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tts: 0.0.11 -> 0.0.12
+Date: Thu, 15 Apr 2021 01:44:56 +0000
+Message-ID: <119501.patch.a7ee5158ab29@nixpkgs.nixlore.dev>
 In-Reply-To: <119501@nixpkgs.nixlore.dev>
 References: <119501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119501/commits/5cf4e89fefc11c82e669f9b05b6f901b97fa9252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119501/commits/a7ee5158ab295f1749b1e728b3a035e3d0f9ae71
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pypinyin/default.nix       | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/pypinyin/default.nix
+ pkgs/tools/audio/tts/default.nix | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pypinyin/default.nix b/pkgs/development/python-modules/pypinyin/default.nix
-new file mode 100644
-index 000000000000..9615e07d7c74
---- /dev/null
-+++ b/pkgs/development/python-modules/pypinyin/default.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pypinyin";
-+  version = "0.41.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "mozillazg";
-+    repo = "python-pinyin";
-+    rev = "v${version}";
-+    sha256 = "1s01dd5n6cgjg24dmji0abxkyvr1yi18lx4rpm9z54v0q3wkccg9";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pytest.ini --replace \
-+      "--cov-report term-missing" ""
-+  '';
-+
-+  checkInputs = [
-+    pytestCheckHook
+diff --git a/pkgs/tools/audio/tts/default.nix b/pkgs/tools/audio/tts/default.nix
+index 59cb9caf55e6..3a10881b6055 100644
+--- a/pkgs/tools/audio/tts/default.nix
++++ b/pkgs/tools/audio/tts/default.nix
+@@ -2,6 +2,7 @@
+ , python3Packages
+ , fetchFromGitHub
+ , python3
++, fetchpatch
+ }:
+ 
+ # USAGE:
+@@ -9,23 +10,32 @@
+ # # pick your favorite vocoder/tts model
+ # $ tts-server --model_name tts_models/en/ljspeech/glow-tts --vocoder_name vocoder_models/universal/libri-tts/fullband-melgan
+ #
++# If you upgrade from an old version you may have to delete old models from ~/.local/share/tts
++# Also note that your tts version might not support all available models so check:
++#   https://github.com/coqui-ai/TTS/releases/tag/v0.0.12
++#
+ # For now, for deployment check the systemd unit in the pull request:
+ #   https://github.com/NixOS/nixpkgs/pull/103851#issue-521121136
+-#
+-# Check the latest release for compatible models:
+-#   https://github.com/coqui-ai/TTS/releases/tag/v0.0.11
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "tts";
+-  version = "0.0.11";
++  version = "0.0.12";
+ 
+   src = fetchFromGitHub {
+     owner = "coqui-ai";
+     repo = "TTS";
+     rev = "v${version}";
+-    sha256 = "0kk9bgiw2x5ybwz0v3zrfaxajl3lnccc9xmrwc295n2rfkmwxsis";
++    sha256 = "sha256-0M9wcdBmuTK+NvEGsXEdoYiVFjw8G2MRUwmi1PJgmzI=";
+   };
+ 
++  patches = [
++    # https://github.com/coqui-ai/TTS/pull/435
++    (fetchpatch {
++      url = "https://github.com/coqui-ai/TTS/commit/97f98e4c4584ef14ed2f4885aa02c162d9364a00.patch";
++      sha256 = "sha256-DAZYOOAe+6TYBF5ukFq5HRwm49askEvNEivuwb/oCWM=";
++    })
 +  ];
 +
-+  pytestFlagsArray = [
-+    "tests"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Chinese Characters to Pinyin - 汉字转拼音";
-+    homepage = "https://github.com/mozillazg/python-pinyin";
-+    changelog = "https://github.com/mozillazg/python-pinyin/blob/master/CHANGELOG.rst";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ hexa mic92 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b032c553a57e..6a8d489c062f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6210,6 +6210,8 @@ in {
- 
-   pypillowfight = callPackage ../development/python-modules/pypillowfight { };
- 
-+  pypinyin = callPackage ../development/python-modules/pypinyin { };
-+
-   pyplaato  = callPackage ../development/python-modules/pyplaato { };
- 
-   pyplatec = callPackage ../development/python-modules/pyplatec { };
+   preBuild = ''
+     # numba jit tries to write to its cache directory
+     export HOME=$TMPDIR
+@@ -39,6 +49,8 @@ python3Packages.buildPythonApplication rec {
+     sed -i -e 's!numpy==[^"]*!numpy!' requirements.txt setup.py
+     sed -i -e 's!umap-learn==[^"]*!umap-learn!' requirements.txt setup.py
+     # Not required for building/installation but for their development/ci workflow
++    sed -i -e '/black/d' requirements.txt
++    sed -i -e '/isor/d' requirements.txt
+     sed -i -e '/pylint/d' requirements.txt
+     sed -i -e '/cardboardlint/d' requirements.txt setup.py
+   '';
