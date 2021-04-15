@@ -1,33 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/rpcbind: don't run as nogroup
-Date: Thu, 15 Apr 2021 18:59:59 +0000
-Message-ID: <119559.patch.b8232cdfe7f8@nixpkgs.nixlore.dev>
-In-Reply-To: <119559@nixpkgs.nixlore.dev>
-References: <119559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openethereum: 3.2.1 -> 3.2.3
+Date: Thu, 15 Apr 2021 19:01:57 +0000
+Message-ID: <119557.c820663157@nixpkgs.nixlore.dev>
+In-Reply-To: <119557@nixpkgs.nixlore.dev>
+References: <119557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119559/commits/b8232cdfe7f8350a404ad7afb4819ea7cc7ab9f5
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119557#issuecomment-820663157
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/rpcbind.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/networking/rpcbind.nix b/nixos/modules/services/networking/rpcbind.nix
-index 0a5df6987092..7df9abaf4ea6 100644
---- a/nixos/modules/services/networking/rpcbind.nix
-+++ b/nixos/modules/services/networking/rpcbind.nix
-@@ -38,9 +38,8 @@ with lib;
-     };
- 
-     users.users.rpc = {
--      group = "nogroup";
-+      group = "rpc";
-       uid = config.ids.uids.rpc;
-     };
-   };
--
- }
+rust 1.51 changed some cargoHashes.
