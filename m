@@ -1,35 +1,26 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agi: init at 1.1.0-dev-20210413
-Date: Thu, 15 Apr 2021 00:16:14 +0000
-Message-ID: <119248.rc613664730@nixpkgs.nixlore.dev>
-In-Reply-To: <119248.rc611858579@nixpkgs.nixlore.dev>
-References: <119248@nixpkgs.nixlore.dev> <119248.rc611858579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.weasyprint: fix failing build
+Date: Thu, 15 Apr 2021 00:17:05 +0000
+Message-ID: <119270.rc613664967@nixpkgs.nixlore.dev>
+In-Reply-To: <119270.rc612554007@nixpkgs.nixlore.dev>
+References: <119270@nixpkgs.nixlore.dev> <119270.rc612554007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119248#discussion_r613664730
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119270#discussion_r613664967
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/agi/default.nix b/pkgs/tools/graphics/agi/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +      name = pname;
-> +      desktopName = "Android GPU Inspector";
-> +      exec = "agi";
-> +      icon = "agi";
-> +      type = "Application";
-> +      categories = "Development;Debugger;Graphics;3DGraphics";
-> +      terminal = "false";
-> +    }}/share/applications $out/share
+> diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
+> @@ -43,9 +43,15 @@ buildPythonPackage rec {
+>  
+>    FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
+>  
+> -  propagatedBuildInputs = [ cairosvg pyphen cffi cssselect lxml html5lib tinycss pygobject2 ];
+> +  propagatedBuildInputs = [ cairosvg pyphen cffi cssselect lxml html5lib tinycss ];
+>  
+> +  # pango patch can be removed after next release of weasyprint, see:
+> +  # https://github.com/Kozea/WeasyPrint/issues/1333#issuecomment-818062970
 
-Sure, that makes sense.
-
-I have not been able to get the function working, as with everything I've tried it simply ends up not copying over the desktop item.
-
-My WIP derivation using `copyDesktopItems`: https://gist.github.com/IvarWithoutBones/7671f660157b6ba8206a5f787122594f
-```
-~/nix/nixpkgs/pkgs/tools/graphics/agi > ls ./result/share/
-icons
-```
+Yeah, I'm not going to nitpick any further, just testing the build rn.
