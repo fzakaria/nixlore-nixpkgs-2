@@ -1,27 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Bump (lib)sidplayfp
-Date: Thu, 15 Apr 2021 05:56:05 +0000
-Message-ID: <116826.rc613775881@nixpkgs.nixlore.dev>
-In-Reply-To: <116826.rc613432294@nixpkgs.nixlore.dev>
-References: <116826@nixpkgs.nixlore.dev> <116826.rc613432294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_latest: 11 -> 12
+Date: Thu, 15 Apr 2021 17:51:31 +0000
+Message-ID: <116646.rc614276850@nixpkgs.nixlore.dev>
+In-Reply-To: <116646.rc596380072@nixpkgs.nixlore.dev>
+References: <116646@nixpkgs.nixlore.dev> <116646.rc596380072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116826#discussion_r613775881
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116646#discussion_r614276850
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libsidplayfp/default.nix b/pkgs/development/libraries/libsidplayfp/default.nix
-> @@ -1,45 +1,88 @@
+> diff --git a/pkgs/development/compilers/llvm/12/llvm.nix b/pkgs/development/compilers/llvm/12/llvm.nix
+> @@ -0,0 +1,188 @@
 > [...]
->  
->    outputs = [ "out" ]
-> -    ++ optionals docSupport [ "doc" ];
-> +    ++ lib.optionals docSupport [ "doc" ];
+> +  checkTarget = "check-all";
 > +
-> +  configureFlags = [
-> +    (lib.optionalString doCheck "--enable-tests")
-> +    "--enable-hardsid"
+> +  requiredSystemFeatures = [ "big-parallel" ];
+> +  meta = {
+> +    description = "Collection of modular and reusable compiler and toolchain technologies";
+> +    homepage    = "https://llvm.org/";
+> +    license     = lib.licenses.ncsa;
+> +    maintainers = with lib.maintainers; [ lovek323 raskin dtzWill primeos ];
 
-Moved it into a `++ lib.optional` after the fixed list of flags, looks better IMO.
+Fixed in #119550.
