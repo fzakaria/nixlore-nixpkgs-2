@@ -1,31 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wcslib: 7.5 -> 7.6
-Date: Thu, 15 Apr 2021 20:15:11 +0000
-Message-ID: <119504.rc614363177@nixpkgs.nixlore.dev>
-In-Reply-To: <119504.patch.1fe8564db892@nixpkgs.nixlore.dev>
-References: <119504@nixpkgs.nixlore.dev> <119504.patch.1fe8564db892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nx2elf: init at unstable-2020-05-26
+Date: Thu, 15 Apr 2021 20:18:07 +0000
+Message-ID: <119493.c820705079@nixpkgs.nixlore.dev>
+In-Reply-To: <119493@nixpkgs.nixlore.dev>
+References: <119493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119504#discussion_r614363177
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119493#issuecomment-820705079
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/astronomy/wcslib/default.nix b/pkgs/development/libraries/science/astronomy/wcslib/default.nix
-> @@ -2,19 +2,14 @@
-> [...]
-> -
-> -  prePatch = ''
-> -    substituteInPlace GNUmakefile --replace 2775 0775
-> -    substituteInPlace C/GNUmakefile --replace 2775 0775
-> -  '';
-> +  nativeBuildInputs = [ flex ];
->  
->    enableParallelBuilding = true;
+> Result of `nixpkgs-review pr 119493` at [b8f93bd](https://github.com/NixOS/nixpkgs/commit/b8f93bd9c808e6a7bd868494e0285234563cd8ee) run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 
+> 1 package built successfully:
+> 1 suggestion:
+> Result of `nixpkgs-review pr 119493` at [b8f93bd](https://github.com/NixOS/nixpkgs/commit/b8f93bd9c808e6a7bd868494e0285234563cd8ee) run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 
+> 1 package failed to build:
+> * [nx2elf](https://gist.github.com/5bc1cb3b1ce038b068acf554e04b77bc)
+> 
+> Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+> Please exercise your independent judgement.
 
-```suggestion
-  enableParallelBuilding = true;
-  
-  outputs = [ "out" "man" ];
-```
+I've set the platform to `x86_64-linux` for now, as I do not have a Darwin machine to test this on.
