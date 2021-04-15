@@ -1,19 +1,17 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/nginx: add upstreams examples
-Date: Wed, 14 Apr 2021 23:37:39 +0000
-Message-ID: <118447.r636161246@nixpkgs.nixlore.dev>
-In-Reply-To: <118447@nixpkgs.nixlore.dev>
-References: <118447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/moodle-dl: init module
+Date: Thu, 15 Apr 2021 00:16:44 +0000
+Message-ID: <118192.r636175727@nixpkgs.nixlore.dev>
+In-Reply-To: <118192@nixpkgs.nixlore.dev>
+References: <118192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118447#pullrequestreview-636161246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118192#pullrequestreview-636175727
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sorry I was just reading through https://pypi.org/project/moodle-dl/ and the documentation implies that `moodle-dl` may try to write to the `config.json` file. This would be a problem.
 
-LGTM :+1:, as long as @Ma27 agrees.
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Can you please comment on this?
