@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libreddit: init at 0.10.1
-Date: Tue, 13 Apr 2021 21:40:52 +0000
-Message-ID: <113185.rc612795127@nixpkgs.nixlore.dev>
-In-Reply-To: <113185.rc611680729@nixpkgs.nixlore.dev>
-References: <113185@nixpkgs.nixlore.dev> <113185.rc611680729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/sourcehut: init
+Date: Thu, 15 Apr 2021 02:46:27 +0000
+Message-ID: <113244.rc613719708@nixpkgs.nixlore.dev>
+In-Reply-To: <113244.rc605522597@nixpkgs.nixlore.dev>
+References: <113244@nixpkgs.nixlore.dev> <113244.rc605522597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113185#discussion_r612795127
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r613719708
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/libreddit.nix b/nixos/tests/libreddit.nix
-> @@ -0,0 +1,19 @@
+> diff --git a/pkgs/applications/version-management/sourcehut/git.nix b/pkgs/applications/version-management/sourcehut/git.nix
+> @@ -1,20 +1,31 @@
 > [...]
-> +
-> +{
-> +  name = "libreddit";
-> +  meta.maintainers = with maintainers; [ fab ];
-> +
-> +  nodes.machine =
-> +    { pkgs, ... }:
-> +    { services.libreddit.enable = true; };
+> +, srht
+> +, pygit2
+> +, scmsrht
+> +}:
+>  let
+> -  version = "0.61.10";
+> +  version = "0.72.8";
+> +  src = fetchgit {
 
-But why do we need to open ports? we could just connect to it on localhost.
+this one still needs submodules.
