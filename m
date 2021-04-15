@@ -1,27 +1,29 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nx2elf: init at unstable-2020-05-26
-Date: Thu, 15 Apr 2021 01:45:46 +0000
-Message-ID: <119493.rc613701178@nixpkgs.nixlore.dev>
-In-Reply-To: <119493.rc613700487@nixpkgs.nixlore.dev>
-References: <119493@nixpkgs.nixlore.dev> <119493.rc613700487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.ds: init at 1.3.0
+Date: Thu, 15 Apr 2021 01:46:21 +0000
+Message-ID: <119489.rc613701368@nixpkgs.nixlore.dev>
+In-Reply-To: <119489.patch.68d629d82922@nixpkgs.nixlore.dev>
+References: <119489@nixpkgs.nixlore.dev> <119489.patch.68d629d82922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119493#discussion_r613701178
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119489#discussion_r613701368
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/nx2elf/default.nix b/pkgs/tools/compression/nx2elf/default.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/development/php-packages/ds/default.nix b/pkgs/development/php-packages/ds/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +    repo = "nx2elf";
-> +    rev = "7212e82a77b84fcc18ef2d050970350dbf63649b";
-> +    sha256 = "1j4k5s86c6ixa3wdqh4cfm31fxabwn6jcjc6pippx8mii98ac806";
-> +  };
 > +
-> +  buildInputs = [ lz4 ];
+> +  buildInputs = [
+> +    pcre2
+> +  ];
 > +
-> +  preBuild = ''
+> +  internalDeps = with php.extensions; [
+> +    json
+> +  ];
 
-Done :+1:
+```suggestion
+  internalDeps = lib.optionals (lib.versionOlder php.version "8.0") [ php.extensions.json ];
+```
