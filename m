@@ -1,21 +1,32 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbsd.statHook: init
-Date: Thu, 15 Apr 2021 09:36:06 +0000
-Message-ID: <119507.c820282065@nixpkgs.nixlore.dev>
-In-Reply-To: <119507@nixpkgs.nixlore.dev>
-References: <119507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] siege: 4.0.7 -> 4.0.8
+Date: Thu, 15 Apr 2021 09:36:28 +0000
+Message-ID: <119525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119507#issuecomment-820282065
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119525
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MatthewCroughan ***@***.***> writes:
+###### Motivation for this change
+Update to latest upstream release 4.0.8
 
-> How come the closure relies on systemd-minimal?
+###### Things done
 
-fetchcvs -> openssh -> libfido2 -> systemd-minimal
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-What you're looking at is the build closure, not the runtime one, fwiw.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119525
+base-commit: 22c7e4f3d9e1a08e9083d4df160322c8b1d9ee19
