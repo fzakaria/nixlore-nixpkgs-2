@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gems: Added mime info path for mimemagic
-Date: Thu, 15 Apr 2021 18:45:24 +0000
-Message-ID: <117702.c820653444@nixpkgs.nixlore.dev>
-In-Reply-To: <117702@nixpkgs.nixlore.dev>
-References: <117702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtk-doc + json-glib: fix cross-compilation
+Date: Thu, 15 Apr 2021 19:18:47 +0000
+Message-ID: <117914.c820673004@nixpkgs.nixlore.dev>
+In-Reply-To: <117914@nixpkgs.nixlore.dev>
+References: <117914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117702#issuecomment-820653444
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117914#issuecomment-820673004
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The other commit that added this was 9b30cda2f6e301abc6f39e01902330d981b12a80 in #118736
+This is ready IMO. Let me know if there's anything still to be addressed.
