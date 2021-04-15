@@ -1,32 +1,38 @@
-From: "bhankas" <bhankas@users.noreply.github.com>
+From: "Payas Relekar" <relekarpayas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-org: 1.4.0 -> 1.5.0
-Date: Thu, 15 Apr 2021 16:27:15 +0000
-Message-ID: <119549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-org: 1.4.0 -> 1.5.0
+Date: Thu, 15 Apr 2021 16:27:16 +0000
+Message-ID: <119549.patch.be4d9d61551d@nixpkgs.nixlore.dev>
+In-Reply-To: <119549@nixpkgs.nixlore.dev>
+References: <119549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119549/commits/be4d9d61551dc4ada7e2c18594d88a1c96840fd0
 X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream package update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119549
-base-commit: 392d72c74d3c54368283369361c5f7eb52f36452
+ pkgs/applications/misc/go-org/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/go-org/default.nix b/pkgs/applications/misc/go-org/default.nix
+index cc2225af07ca..3e3bc67e8978 100644
+--- a/pkgs/applications/misc/go-org/default.nix
++++ b/pkgs/applications/misc/go-org/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "go-org";
+-  version = "1.4.0";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "niklasfasching";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-nMZzRbu3lxunIlnnmb49Ljt8oSiYpj+8gZ0u/OFRRDM=";
++    sha256 = "sha256-Wp8WEfRcrtn+VdcbehYcOJI5FkPQiyo6nLsTDvR7riE=";
+   };
+ 
+   vendorSha256 = "sha256-njx89Ims7GZql8sbVmH/E9gM/ONRWiPRLVs+FzsCSzI=";
