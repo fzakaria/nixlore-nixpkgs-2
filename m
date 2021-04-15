@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wcslib: 7.5 -> 7.6
-Date: Thu, 15 Apr 2021 20:42:28 +0000
-Message-ID: <119504.rc614378044@nixpkgs.nixlore.dev>
-In-Reply-To: <119504.patch.1fe8564db892@nixpkgs.nixlore.dev>
-References: <119504@nixpkgs.nixlore.dev> <119504.patch.1fe8564db892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libselinux: fix build with musl
+Date: Thu, 15 Apr 2021 20:45:58 +0000
+Message-ID: <119472.c820719446@nixpkgs.nixlore.dev>
+In-Reply-To: <119472@nixpkgs.nixlore.dev>
+References: <119472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119504#discussion_r614378044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119472#issuecomment-820719446
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/astronomy/wcslib/default.nix b/pkgs/development/libraries/science/astronomy/wcslib/default.nix
-> @@ -2,21 +2,18 @@
-> [...]
-> -  prePatch = ''
-> -    substituteInPlace GNUmakefile --replace 2775 0775
-> -    substituteInPlace C/GNUmakefile --replace 2775 0775
-> -  '';
-> +  nativeBuildInputs = [ flex ];
->  
->    enableParallelBuilding = true;
-> +
-
-```suggestion
-
-```
+@Uthar can you fix the merge conflict?
