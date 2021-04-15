@@ -1,77 +1,77 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] guile-lib: rewrite
-Date: Thu, 15 Apr 2021 15:27:52 +0000
-Message-ID: <119542.patch.08b221fa0d2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] guile-ncurses: rewrite
+Date: Thu, 15 Apr 2021 15:27:53 +0000
+Message-ID: <119542.patch.08694d24f119@nixpkgs.nixlore.dev>
 In-Reply-To: <119542@nixpkgs.nixlore.dev>
 References: <119542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119542/commits/08b221fa0d2e3c1241ada2ca3672abd0c469de07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119542/commits/08694d24f119432709099a7cd93097906303072d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../guile-modules/guile-lib/default.nix       | 29 ++++++++++++-------
- 1 file changed, 19 insertions(+), 10 deletions(-)
+ .../guile-modules/guile-ncurses/default.nix   | 31 +++++++++++++------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/guile-modules/guile-lib/default.nix b/pkgs/development/guile-modules/guile-lib/default.nix
-index 34299b345eeb..50c6a1daefb2 100644
---- a/pkgs/development/guile-modules/guile-lib/default.nix
-+++ b/pkgs/development/guile-modules/guile-lib/default.nix
-@@ -1,20 +1,29 @@
--{ lib, stdenv, fetchurl, guile, texinfo, pkg-config }:
+diff --git a/pkgs/development/guile-modules/guile-ncurses/default.nix b/pkgs/development/guile-modules/guile-ncurses/default.nix
+index 8f879249a23e..1e6418b0c3c7 100644
+--- a/pkgs/development/guile-modules/guile-ncurses/default.nix
++++ b/pkgs/development/guile-modules/guile-ncurses/default.nix
+@@ -1,18 +1,29 @@
+-{ lib, stdenv, fetchurl, pkg-config, guile, ncurses, libffi }:
 +{ lib
 +, stdenv
 +, fetchurl
-+, guile
 +, pkg-config
-+, texinfo
++, guile
++, libffi
++, ncurses
 +}:
  
- assert stdenv ? cc && stdenv.cc.isGNU;
- 
 -let
--  name = "guile-lib-${version}";
+-  name = "guile-ncurses-${version}";
 +stdenv.mkDerivation rec {
-+  pname = "guile-lib";
-   version = "0.2.6.1";
++  pname = "guile-ncurses";
+   version = "1.7";
 -in stdenv.mkDerivation {
 -  inherit name;
  
    src = fetchurl {
--    url = "mirror://savannah/guile-lib/${name}.tar.gz";
--    sha256 = "0aizxdif5dpch9cvs8zz5g8ds5s4xhfnwza2il5ji7fv2h7ks7bd";
-+    url = "mirror://savannah/${pname}/${pname}-${version}.tar.gz";
-+    hash = "sha256-bR09DxTbnSgLjUJ9bh3sRBfd0Cv/I71Zguy24mLrPyo=";
+-    url = "mirror://gnu/guile-ncurses/${name}.tar.gz";
+-    sha256 = "153vv75gb7l62sp3666rc97i63rnaqbx2rjar7d9b5w81fhwv4r5";
++    url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
++    hash = "sha256-JZPNoQuIl5XayUpm0RdWNg8TT2LZGDOuFoae9crZe5Q=";
    };
  
 -  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ guile texinfo ];
+-  buildInputs = [ guile ncurses libffi ];
 +  nativeBuildInputs = [
 +    pkg-config
 +  ];
 +  buildInputs = [
 +    guile
-+    texinfo
++    libffi
++    ncurses
 +  ];
  
-   doCheck = true;
- 
-@@ -25,6 +34,7 @@ in stdenv.mkDerivation {
-   '';
+   preConfigure = ''
+     configureFlags="$configureFlags --with-guilesitedir=$out/share/guile/site"
+@@ -29,6 +40,7 @@ in stdenv.mkDerivation {
+   doCheck = false;
  
    meta = with lib; {
-+    homepage = "https://www.nongnu.org/guile-lib/";
-     description = "A collection of useful Guile Scheme modules";
++    homepage = "https://www.gnu.org/software/guile-ncurses/";
+     description = "Scheme interface to the NCurses libraries";
      longDescription = ''
-       guile-lib is intended as an accumulation place for pure-scheme Guile
-@@ -32,7 +42,6 @@ in stdenv.mkDerivation {
-       modules into a coherent library.  Think "a down-scaled, limited-scope CPAN
-       for Guile".
+       GNU Guile-Ncurses is a library for the Guile Scheme interpreter that
+@@ -36,7 +48,6 @@ in stdenv.mkDerivation {
+       interface functionality is built on the ncurses libraries: curses, form,
+       panel, and menu.
      '';
--    homepage = "https://www.nongnu.org/guile-lib/";
-     license = licenses.gpl3Plus;
+-    homepage = "https://www.gnu.org/software/guile-ncurses/";
+     license = licenses.lgpl3Plus;
      maintainers = with maintainers; [ vyp ];
      platforms = platforms.gnu ++ platforms.linux;
