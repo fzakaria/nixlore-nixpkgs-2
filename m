@@ -1,98 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] lxqt: 0.16.0 -> 0.17.0
-Date: Thu, 15 Apr 2021 22:42:19 +0000
-Message-ID: <119577.c820772602@nixpkgs.nixlore.dev>
-In-Reply-To: <119577@nixpkgs.nixlore.dev>
-References: <119577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/dovecot: set isSystemUser for mailUser
+Date: Thu, 15 Apr 2021 22:45:02 +0000
+Message-ID: <119582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119577#issuecomment-820772602
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119582
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119577` at f34a8d03 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Fix eval with `services.dovecot2.mailUser` set after #115332 (cc @symphorien).
 
-  30 packages built successfully:
+Not sure if we want the second commit, that adds them to the test.
 
-- lxqt.compton-conf
-- lxqt.libfm-qt
-- lxqt.liblxqt
-- lxqt.libqtxdg
-- lxqt.libsysstat
-- lxqt.lximage-qt
-- lxqt.lxqt-about
-- lxqt.lxqt-admin
-- lxqt.lxqt-archiver
-- lxqt.lxqt-build-tools
-- lxqt.lxqt-config
-- lxqt.lxqt-globalkeys
-- lxqt.lxqt-notificationd
-- lxqt.lxqt-openssh-askpass
-- lxqt.lxqt-panel
-- lxqt.lxqt-policykit
-- lxqt.lxqt-powermanagement
-- lxqt.lxqt-qtplugin
-- lxqt.lxqt-runner
-- lxqt.lxqt-session
-- lxqt.lxqt-sudo
-- lxqt.lxqt-themes
-- lxqt.obconf-qt
-- lxqt.pavucontrol-qt
-- pcmanfm-qt (lxqt.pcmanfm-qt)
-- lxqt.qps
-- lxqt.qterminal
-- lxqt.qtermwidget
-- lxqt.screengrab
-- virt-manager-qt
+###### Things done
 
---------
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 119577` at f34a8d03 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  30 packages built successfully:
-
-- lxqt.compton-conf
-- lxqt.libfm-qt
-- lxqt.liblxqt
-- lxqt.libqtxdg
-- lxqt.libsysstat
-- lxqt.lximage-qt
-- lxqt.lxqt-about
-- lxqt.lxqt-admin
-- lxqt.lxqt-archiver
-- lxqt.lxqt-build-tools
-- lxqt.lxqt-config
-- lxqt.lxqt-globalkeys
-- lxqt.lxqt-notificationd
-- lxqt.lxqt-openssh-askpass
-- lxqt.lxqt-panel
-- lxqt.lxqt-policykit
-- lxqt.lxqt-powermanagement
-- lxqt.lxqt-qtplugin
-- lxqt.lxqt-runner
-- lxqt.lxqt-session
-- lxqt.lxqt-sudo
-- lxqt.lxqt-themes
-- lxqt.obconf-qt
-- lxqt.pavucontrol-qt
-- pcmanfm-qt (lxqt.pcmanfm-qt)
-- lxqt.qps
-- lxqt.qterminal
-- lxqt.qtermwidget
-- lxqt.screengrab
-- virt-manager-qt
-
-  1 suggestion:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-sudo is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/desktops/lxqt/lxqt-sudo/default.nix:35:3:
-```
-   |
-35 |   buildInputs = [
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119582
+base-commit: 3cee82ace355697555105624f3bb97d0649aa5e6
