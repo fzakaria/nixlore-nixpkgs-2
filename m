@@ -1,35 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/prometheus-exporters/bird: set router id
-Date: Thu, 15 Apr 2021 01:20:20 +0000
-Message-ID: <119498.patch.fc55a1bdd4a8@nixpkgs.nixlore.dev>
-In-Reply-To: <119498@nixpkgs.nixlore.dev>
-References: <119498@nixpkgs.nixlore.dev>
+Subject: Re: Please update Mozilla TTS/STT
+Date: Thu, 15 Apr 2021 01:21:08 +0000
+Message-ID: <119496.c819951121@nixpkgs.nixlore.dev>
+In-Reply-To: <119496@nixpkgs.nixlore.dev>
+References: <119496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119498/commits/fc55a1bdd4a863e354c3b7fa8bf19fb874949124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119496#issuecomment-819951121
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously bird would refuse to start up because the router id wasn't
-set.
+We are aware of the forks, we'll probably get to it before the branch-off.
 
-> bird[682]: Cannot determine router ID, please configure it manually
----
- nixos/tests/prometheus-exporters.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-index cf3518286fdd..9aa430c25a4f 100644
---- a/nixos/tests/prometheus-exporters.nix
-+++ b/nixos/tests/prometheus-exporters.nix
-@@ -118,6 +118,8 @@ let
-       metricProvider = {
-         services.bird2.enable = true;
-         services.bird2.config = ''
-+          router id 127.0.0.1;
-+
-           protocol kernel MyObviousTestString {
-             ipv4 {
-               import all;
+STT (DeepSpeech) was recently packaged, but does not build from source, so my interest in that package is limited.
