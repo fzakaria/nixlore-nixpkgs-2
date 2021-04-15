@@ -1,32 +1,43 @@
-From: "dmivankov" <dmivankov@users.noreply.github.com>
+From: "Dmitry Ivankov" <dmitry.ivankov@cognite.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-raze: 0.2.10 -> 0.12.0
-Date: Thu, 15 Apr 2021 11:30:48 +0000
-Message-ID: <119531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-raze: 0.2.10 -> 0.12.0
+Date: Thu, 15 Apr 2021 11:30:49 +0000
+Message-ID: <119531.patch.08fc7507cee8@nixpkgs.nixlore.dev>
+In-Reply-To: <119531@nixpkgs.nixlore.dev>
+References: <119531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119531/commits/08fc7507cee8214626425663478f8433b44515d7
 X-GitHub-Login: dmivankov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump to most recent release of cargo-raze https://github.com/google/cargo-raze/releases
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119531
-base-commit: 081b9423d4ae18836c7564b634627b214049f80e
+ pkgs/development/tools/rust/cargo-raze/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-raze/default.nix b/pkgs/development/tools/rust/cargo-raze/default.nix
+index 11a52e6ea08f..2e75c08b42bb 100644
+--- a/pkgs/development/tools/rust/cargo-raze/default.nix
++++ b/pkgs/development/tools/rust/cargo-raze/default.nix
+@@ -3,17 +3,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-raze";
+-  version = "0.2.10";
++  version = "0.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1fznh8jygzyzphw7762qc2jv0370z7qjqk1vkql0g246iqby8pq9";
++    sha256 = "161m4y6i4sgqi9mg3f3348f5cr0m45vhix4a4bcw54wnmhiklnnl";
+   };
+   sourceRoot = "source/impl";
+ 
+-  cargoSha256 = "1z20xc508a3slc1ii3hy09swvlyib14zwf9akxc0h24d5m48as1c";
++  cargoSha256 = "1vlywdq0bx6b1k3w1grisca0hvv2s4s88yxq7bil8nhm5ghjgxdr";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ curl libgit2 openssl ]
