@@ -1,34 +1,77 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] [20.09] chromium: 89.0.4389.128 -> 90.0.4430.85
-Date: Thu, 15 Apr 2021 16:59:05 +0000
-Message-ID: <119551@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] chromium: Switch from PipeWire 0.2 to the current 0.3.x releases
+Date: Thu, 15 Apr 2021 16:59:06 +0000
+Message-ID: <119551.patch.3241b92cd42a@nixpkgs.nixlore.dev>
+In-Reply-To: <119551@nixpkgs.nixlore.dev>
+References: <119551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119551/commits/3241b92cd42ada99396414b9d261246418c34453
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This should make it work more reliable and support additional features
+like window sharing. See [0] for more details.
 
-Backport of #119483.
-Not sure if this compiles - at least `nixosTests.chromium` needs to succeed.
+[0]: https://jgrulich.cz/2020/12/18/webrtc-chromium-updates-in-2020/
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 36e5fe006a5fae3d8a8a528340520aaf0be4658c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119551
-base-commit: 2774cee4105b644eaa23478dfceeca936122d4e6
+ pkgs/applications/networking/browsers/chromium/common.nix  | 5 +++--
+ pkgs/applications/networking/browsers/chromium/default.nix | 4 ++--
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 06595a432c3d..49442aa824c2 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -17,7 +17,7 @@
+ , protobuf, speechd, libXdamage, cups
+ , ffmpeg, libxslt, libxml2, at-spi2-core
+ , jre8
+-, pipewire_0_2
++, pipewire
+ , libva
+ , libdrm, wayland, mesa, libxkbcommon # Ozone
+ 
+@@ -140,7 +140,7 @@ let
+       libXScrnSaver libXcursor libXtst libxshmfence libGLU libGL
+       pciutils protobuf speechd libXdamage at-spi2-core
+       jre
+-      pipewire_0_2
++      pipewire
+       libva
+       libdrm wayland mesa.drivers libxkbcommon
+     ] ++ optional gnomeKeyringSupport libgnome-keyring3
+@@ -263,6 +263,7 @@ let
+       use_pulseaudio = true;
+       link_pulseaudio = true;
+     } // optionalAttrs (chromiumVersionAtLeast "89") {
++      rtc_pipewire_version = "0.3"; # TODO: Can be removed once ungoogled-chromium is at M90
+       # Disable PGO (defaults to 2 since M89) because it fails without additional changes:
+       # error: Could not read profile ../../chrome/build/pgo_profiles/chrome-linux-master-1610647094-405a32bcf15e5a84949640f99f84a5b9f61e2f2e.profdata: Unsupported instrumentation profile format version
+       chrome_pgo_phase = 0;
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 8c0bea17e044..5cb8ef5c3aba 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -2,7 +2,7 @@
+ , llvmPackages_11, ed, gnugrep, coreutils, xdg_utils
+ , glib, gtk3, gnome3, gsettings-desktop-schemas, gn, fetchgit
+ , libva ? null
+-, pipewire_0_2
++, pipewire
+ , gcc, nspr, nss, runCommand
+ , lib
+ 
+@@ -169,7 +169,7 @@ in stdenv.mkDerivation {
+ 
+   buildCommand = let
+     browserBinary = "${chromiumWV}/libexec/chromium/chromium";
+-    libPath = stdenv.lib.makeLibraryPath [ libva pipewire_0_2 ];
++    libPath = stdenv.lib.makeLibraryPath [ libva pipewire ];
+ 
+   in with stdenv.lib; ''
+     mkdir -p "$out/bin"
