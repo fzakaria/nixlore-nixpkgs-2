@@ -1,54 +1,53 @@
 From: "Thomas Bereknyei" <tomberek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] sourcehut.dispatchsrht: 0.14.9 -> 0.15.8
-Date: Thu, 15 Apr 2021 07:14:48 +0000
-Message-ID: <119517.patch.23e20cf4b99c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] sourcehut.pastesrht: 0.11.2 -> 0.12.1
+Date: Thu, 15 Apr 2021 07:14:49 +0000
+Message-ID: <119517.patch.a84aaa98869c@nixpkgs.nixlore.dev>
 In-Reply-To: <119517@nixpkgs.nixlore.dev>
 References: <119517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119517/commits/23e20cf4b99c679e2b2bfca09c49604d32ccbfc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119517/commits/a84aaa98869c21fe1ebce341caee0bf89f8bd7d1
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/sourcehut/dispatch.nix | 22 ++++++++++++-------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ .../version-management/sourcehut/paste.nix    | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/dispatch.nix b/pkgs/applications/version-management/sourcehut/dispatch.nix
-index 5ce140273ebd..637c6f9c1df4 100644
---- a/pkgs/applications/version-management/sourcehut/dispatch.nix
-+++ b/pkgs/applications/version-management/sourcehut/dispatch.nix
-@@ -1,14 +1,21 @@
+diff --git a/pkgs/applications/version-management/sourcehut/paste.nix b/pkgs/applications/version-management/sourcehut/paste.nix
+index dab518e70aee..0d8c91354937 100644
+--- a/pkgs/applications/version-management/sourcehut/paste.nix
++++ b/pkgs/applications/version-management/sourcehut/paste.nix
+@@ -1,14 +1,20 @@
 -{ lib, fetchgit, buildPythonPackage
--, srht, pyyaml, PyGithub }:
+-, srht, pyyaml }:
 +{ lib
 +, fetchFromSourcehut
 +, buildPythonPackage
 +, srht
 +, pyyaml
-+, PyGithub
 +, python
 +}:
  
  buildPythonPackage rec {
-   pname = "dispatchsrht";
--  version = "0.14.9";
-+  version = "0.15.8";
+   pname = "pastesrht";
+-  version = "0.11.2";
++  version = "0.12.1";
  
 -  src = fetchgit {
--    url = "https://git.sr.ht/~sircmpwn/dispatch.sr.ht";
+-    url = "https://git.sr.ht/~sircmpwn/paste.sr.ht";
 +  src = fetchFromSourcehut {
 +    owner = "~sircmpwn";
-+    repo = "dispatch.sr.ht";
++    repo = "paste.sr.ht";
      rev = version;
--    sha256 = "JUffuJTKY4I8CrJc8tJWL+CbJCZtiqtUSO9SgYoeux0=";
-+    sha256 = "sha256-zWCGPjIgMKHXHJUs9aciV7IFgo0rpahon6KXHDwcfss=";
+-    sha256 = "15hm5165v8a7ryw6i0vlf189slw4rp22cfgzznih18pbml7d0c8s";
++    sha256 = "sha256-QQhd2LeH9BLmlHilhsv+9fZ+RPNmEMSmOpFA3dsMBFc=";
    };
  
    nativeBuildInputs = srht.nativeBuildInputs;
-@@ -21,10 +28,9 @@ buildPythonPackage rec {
+@@ -20,10 +26,9 @@ buildPythonPackage rec {
  
    preBuild = ''
      export PKGVER=${version}
@@ -58,5 +57,5 @@ index 5ce140273ebd..637c6f9c1df4 100644
 -  dontUseSetuptoolsCheck = true;
 -
    meta = with lib; {
-     homepage = "https://dispatch.sr.ht/~sircmpwn/dispatch.sr.ht";
-     description = "Task dispatcher and service integration tool for the sr.ht network";
+     homepage = "https://git.sr.ht/~sircmpwn/paste.sr.ht";
+     description = "Ad-hoc text file hosting service for the sr.ht network";
