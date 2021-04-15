@@ -1,25 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuse: fix mount.fuse -o setuid=...
-Date: Thu, 15 Apr 2021 20:47:01 +0000
-Message-ID: <119562.rc614380615@nixpkgs.nixlore.dev>
-In-Reply-To: <119562.rc614348766@nixpkgs.nixlore.dev>
-References: <119562@nixpkgs.nixlore.dev> <119562.rc614348766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.tinydb: 4.1.1 -> 4.4.0
+Date: Thu, 15 Apr 2021 21:01:05 +0000
+Message-ID: <119570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119562#discussion_r614380615
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119570
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/fuse/common.nix b/pkgs/os-specific/linux/fuse/common.nix
-> @@ -54,13 +54,14 @@ in stdenv.mkDerivation rec {
->      # $PATH, so it should also work on non-NixOS systems.
->      export NIX_CFLAGS_COMPILE="-DFUSERMOUNT_DIR=\"/run/wrappers/bin\""
->  
-> -    sed -e 's@/bin/@${util-linux}/bin/@g' -i lib/mount_util.c
-> +    substituteInPlace lib/mount_util.c --replace /bin/ ${util-linux}/bin/
+###### Motivation for this change
+Update to latest upstream release 4.4.0
 
-```suggestion
-    substituteInPlace lib/mount_util.c --replace "/bin/" "${util-linux}/bin/"
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119570
+base-commit: df175b7f61d852dc599fe248b1a8666c312457bd
