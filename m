@@ -1,75 +1,55 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] guile-xcb: rewrite
-Date: Thu, 15 Apr 2021 15:27:58 +0000
-Message-ID: <119542.patch.1da34ac3c4cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] Reorder guile.* expressions in top-level/all-packages.nix
+Date: Thu, 15 Apr 2021 15:27:59 +0000
+Message-ID: <119542.patch.449365497b3f@nixpkgs.nixlore.dev>
 In-Reply-To: <119542@nixpkgs.nixlore.dev>
 References: <119542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119542/commits/1da34ac3c4cddc60fc72773ed9f048c3464b80a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119542/commits/449365497b3f26863c1cc7c210e057e259f89eaa
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This commit groups together the guile.* calls together.
 ---
- .../guile-modules/guile-xcb/default.nix       | 39 +++++++++++--------
- 1 file changed, 23 insertions(+), 16 deletions(-)
+ pkgs/top-level/all-packages.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/guile-modules/guile-xcb/default.nix b/pkgs/development/guile-modules/guile-xcb/default.nix
-index 2de445244259..72066313ecaa 100644
---- a/pkgs/development/guile-modules/guile-xcb/default.nix
-+++ b/pkgs/development/guile-modules/guile-xcb/default.nix
-@@ -1,29 +1,36 @@
--{ lib, stdenv, fetchurl, pkg-config, guile, texinfo }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, guile
-+, pkg-config
-+, texinfo
-+}:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ab2ef5d68f49..1b58eb7378b4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11650,15 +11650,6 @@ in
  
--let
--  name = "guile-xcb-${version}";
-+stdenv.mkDerivation rec {
-+  pname = "guile-xcb";
-   version = "1.3";
--in stdenv.mkDerivation {
--  inherit name;
+   groovy = callPackage ../development/interpreters/groovy { };
  
-   src = fetchurl {
--    url = "http://www.markwitmer.com/dist/${name}.tar.gz";
--    sha256 = "04dvbqdrrs67490gn4gkq9zk8mqy3mkls2818ha4p0ckhh0pm149";
-+    url = "http://www.markwitmer.com/dist/${pname}-${version}.tar.gz";
-+    hash = "sha256-iYR6AYSTgUsURAEJTWcdHlc0f8LzEftAIsfonBteuxE=";
-   };
+-  guile_1_8 = callPackage ../development/interpreters/guile/1.8.nix { };
+-
+-  # Needed for autogen
+-  guile_2_0 = callPackage ../development/interpreters/guile/2.0.nix { };
+-
+-  guile_2_2 = callPackage ../development/interpreters/guile { };
+-
+-  guile = guile_2_2;
+-
+   inherit (callPackages ../applications/networking/cluster/hadoop {
+     jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+   })
+@@ -12080,6 +12071,15 @@ in
  
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ guile texinfo ];
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+  buildInputs = [
-+    guile
-+    texinfo
-+  ];
+   gImageReader = callPackage ../applications/misc/gImageReader { };
  
--  preConfigure = ''
--    configureFlags="
--      --with-guile-site-dir=$out/share/guile/site
--      --with-guile-site-ccache-dir=$out/share/guile/site
--    ";
--  '';
-+  configureFlags = [
-+    "--with-guile-site-dir=$out/share/guile/site"
-+    "--with-guile-site-ccache-dir=$out/share/guile/site"
-+  ];
++  guile_1_8 = callPackage ../development/interpreters/guile/1.8.nix { };
++
++  # Needed for autogen
++  guile_2_0 = callPackage ../development/interpreters/guile/2.0.nix { };
++
++  guile_2_2 = callPackage ../development/interpreters/guile { };
++
++  guile = guile_2_2;
++
+   guile-cairo = callPackage ../development/guile-modules/guile-cairo { };
  
-   meta = with lib; {
--    description = "XCB bindings for Guile";
-     homepage = "http://www.markwitmer.com/guile-xcb/guile-xcb.html";
-+    description = "XCB bindings for Guile";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ vyp ];
-     platforms = platforms.linux;
+   guile-fibers = callPackage ../development/guile-modules/guile-fibers { };
