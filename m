@@ -1,85 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.tinydb: 4.1.1 -> 4.4.0
-Date: Thu, 15 Apr 2021 21:01:06 +0000
-Message-ID: <119570.patch.ea9d7e302ec0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] archivy: 1.1.1 -> 1.1.4
+Date: Thu, 15 Apr 2021 21:01:07 +0000
+Message-ID: <119570.patch.1a4bb8603560@nixpkgs.nixlore.dev>
 In-Reply-To: <119570@nixpkgs.nixlore.dev>
 References: <119570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119570/commits/ea9d7e302ec04521ea0f6956121c6a961b2ca92a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119570/commits/1a4bb860356054f28028fc3843e6ea7fdbb09f95
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tinydb/default.nix         | 32 ++++++++++++++-----
- 1 file changed, 24 insertions(+), 8 deletions(-)
+ pkgs/applications/misc/archivy/default.nix | 29 +++++++++++++++++-----
+ 1 file changed, 23 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tinydb/default.nix b/pkgs/development/python-modules/tinydb/default.nix
-index b267fa82854d..db162ecc2ac9 100644
---- a/pkgs/development/python-modules/tinydb/default.nix
-+++ b/pkgs/development/python-modules/tinydb/default.nix
-@@ -2,17 +2,16 @@
- , buildPythonPackage
- , pythonOlder
- , fetchFromGitHub
--, poetry
-+, poetry-core
-+, fetchpatch
- , pytestCheckHook
--, pytestcov
--, pytestrunner
- , pycodestyle
- , pyyaml
- }:
+diff --git a/pkgs/applications/misc/archivy/default.nix b/pkgs/applications/misc/archivy/default.nix
+index 70b3c71c0b39..6af4f67d8c65 100644
+--- a/pkgs/applications/misc/archivy/default.nix
++++ b/pkgs/applications/misc/archivy/default.nix
+@@ -1,15 +1,31 @@
+-{ lib, buildPythonApplication, fetchPypi, appdirs, attrs
+-, beautifulsoup4, click-plugins, elasticsearch, flask-compress
+-, flask_login, flask_wtf, html2text, python-dotenv, python-frontmatter
+-, requests, tinydb, validators, werkzeug, wtforms }:
++{ lib
++, buildPythonApplication
++, fetchPypi
++, appdirs
++, attrs
++, beautifulsoup4
++, click-plugins
++, elasticsearch
++, flask-compress
++, flask_login
++, flask_wtf
++, html2text
++, python-dotenv
++, python-frontmatter
++, requests
++, tinydb
++, validators
++, werkzeug
++, wtforms
++}:
  
- buildPythonPackage rec {
-   pname = "tinydb";
--  version = "4.1.1";
-+  version = "4.4.0";
-   disabled = pythonOlder "3.5";
-   format = "pyproject";
+ buildPythonApplication rec {
+   pname = "archivy";
+-  version = "1.1.1";
++  version = "1.1.4";
  
-@@ -20,20 +19,37 @@ buildPythonPackage rec {
-     owner = "msiemens";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "09cwdmpj91c6q7jympip1lrcd3idbm9cqblgvmrh0v1vy1iv2ki7";
-+    sha256 = "sha256-3FbsnLU7G4VVhI5NYRqCEQgo51zDeAkEhH69H52zr/w=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-yUXsTPb5oJYZA9MlHz7eLowRjD/ltq5VLTHeOMqcL/M=";
++    sha256 = "sha256-oSmwQcKvp9RABmc7aq6fdLOZapMauIi6+7azVTXVb30=";
    };
  
--  nativeBuildInputs = [ poetry ];
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  patches = [
-+    # Switch to poetry-core, https://github.com/msiemens/tinydb/pull/391
-+    (fetchpatch {
-+      name = "switch-to-peotry-core.patch";
-+      url = "https://github.com/msiemens/tinydb/commit/5b547c18e7ce9f5925d5943dfa47d408435a0da5.patch";
-+      sha256 = "19ma9ib020b82sn1mcr7sfysqbj8h6nbb365bih1x1wn3ym8xlbc";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace pytest.ini \
-+      --replace "--cov-append --cov-report term --cov tinydb" ""
-+  '';
+   # Relax some dependencies
+@@ -22,6 +38,7 @@ buildPythonApplication rec {
+       --replace 'python_frontmatter == 0.5.0' 'python_frontmatter' \
+       --replace 'requests ==' 'requests >=' \
+       --replace 'validators ==' 'validators >=' \
++      --replace 'tinydb ==' 'tinydb >='
+   '';
  
-   checkInputs = [
-     pytestCheckHook
--    pytestcov
-     pycodestyle
-     pyyaml
-   ];
- 
-+  pythonImportsCheck = [ "tinydb" ];
-+
-   meta = with lib; {
--    description = "A lightweight document oriented database written in pure Python with no external dependencies";
-+    description = "Lightweight document oriented database written in Python";
-     homepage = "https://tinydb.readthedocs.org/";
-     changelog = "https://tinydb.readthedocs.io/en/latest/changelog.html";
-     license = licenses.mit;
+   propagatedBuildInputs = [
