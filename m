@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/sourcehut: init
-Date: Thu, 15 Apr 2021 06:53:46 +0000
-Message-ID: <113244.c820166321@nixpkgs.nixlore.dev>
-In-Reply-To: <113244@nixpkgs.nixlore.dev>
-References: <113244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libreddit: init at 0.10.1
+Date: Thu, 15 Apr 2021 16:25:52 +0000
+Message-ID: <113185.rc614216576@nixpkgs.nixlore.dev>
+In-Reply-To: <113185.rc611680729@nixpkgs.nixlore.dev>
+References: <113185@nixpkgs.nixlore.dev> <113185.rc611680729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#issuecomment-820166321
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113185#discussion_r614216576
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As stated above, could you please create a separate PR for the version bumps?
+> diff --git a/nixos/tests/libreddit.nix b/nixos/tests/libreddit.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +
+> +{
+> +  name = "libreddit";
+> +  meta.maintainers = with maintainers; [ fab ];
+> +
+> +  nodes.machine =
+> +    { pkgs, ... }:
+> +    { services.libreddit.enable = true; };
+
+VM tests are expensive to run and should only be used when really necessary.
