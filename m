@@ -1,26 +1,17 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mautrix-signal: init at 0.1.1
-Date: Thu, 15 Apr 2021 00:26:56 +0000
-Message-ID: <119285.rc613667886@nixpkgs.nixlore.dev>
-In-Reply-To: <119285.rc613441628@nixpkgs.nixlore.dev>
-References: <119285@nixpkgs.nixlore.dev> <119285.rc613441628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib/lists: introduce ifilter0, uniqBy, uniq, and fastUnique
+Date: Thu, 15 Apr 2021 00:30:34 +0000
+Message-ID: <119286.c819935169@nixpkgs.nixlore.dev>
+In-Reply-To: <119286@nixpkgs.nixlore.dev>
+References: <119286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119285#discussion_r613667886
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119286#issuecomment-819935169
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/signald/default.nix b/pkgs/applications/networking/instant-messengers/signald/default.nix
-> @@ -0,0 +1,87 @@
-> +{ lib, stdenv, fetchurl, fetchgit, jre, coreutils, gradle_6, git, perl
-> +, makeWrapper }:
-> +
-> +let
-> +  pname = "signald";
-> +
-> +  version = "0.13.1";
-> +  src = fetchgit {
+> I considered using `filter`, …
 
-This package uses the .git directory sadly. I'll make a comment
+After starting to write a comment to this effect, explaining why `filter` was not used and providing a short implementation for a theoretical VLA-free `filter`, I realized that this `filter` should probably be implemented in `lib/lists` and then used by `uniq`. This turned into `ifilter0`, which justifies existing on a future VLA-free–`filter` Nix by taking an `ipred` that is passed the current index, similar to `imap0`. This also still allows `uniqBy` to avoid construction of `{value, isDup}` pairs (via an `elemAt list` call in `ipred`). `ifilter0` is clearer to read than the previous `uniqBy` (or even similarly commented `uniqBy`), and `uniqBy` is *much* simpler & clearer to read.
