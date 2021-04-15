@@ -1,60 +1,97 @@
 From: "Thomas Bereknyei" <tomberek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] sourcehut.hgsrht: 0.26.19 -> 0.27.4
-Date: Thu, 15 Apr 2021 07:14:54 +0000
-Message-ID: <119517.patch.199dd44d5e5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] sourcehut.coresrht: 0.65.2 -> 0.67.4
+Date: Thu, 15 Apr 2021 07:14:55 +0000
+Message-ID: <119517.patch.79ed074da2b4@nixpkgs.nixlore.dev>
 In-Reply-To: <119517@nixpkgs.nixlore.dev>
 References: <119517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119517/commits/199dd44d5e5c7929c42dceafff100c9069727701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119517/commits/79ed074da2b4bebb6c5679835366c8abbcef4b1c
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/sourcehut/hg.nix        | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ .../version-management/sourcehut/core.nix     | 45 +++++++++++++++----
+ 1 file changed, 36 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/hg.nix b/pkgs/applications/version-management/sourcehut/hg.nix
-index c8fa64c8b4d9..cddb76cabf25 100644
---- a/pkgs/applications/version-management/sourcehut/hg.nix
-+++ b/pkgs/applications/version-management/sourcehut/hg.nix
-@@ -1,14 +1,21 @@
--{ lib, fetchhg, buildPythonPackage
--, srht, hglib, scmsrht, unidiff }:
+diff --git a/pkgs/applications/version-management/sourcehut/core.nix b/pkgs/applications/version-management/sourcehut/core.nix
+index 69f8a7d4e458..d359d524eb29 100644
+--- a/pkgs/applications/version-management/sourcehut/core.nix
++++ b/pkgs/applications/version-management/sourcehut/core.nix
+@@ -1,24 +1,48 @@
+-{ lib, fetchgit, fetchNodeModules, buildPythonPackage
+-, pgpy, flask, bleach, humanize, html5lib, markdown, psycopg2, pygments
+-, requests, sqlalchemy, cryptography, beautifulsoup4, sqlalchemy-utils, prometheus_client
+-, celery, alembic, importlib-metadata, mistletoe
+-, sassc, nodejs
+-, writeText }:
 +{ lib
-+, fetchhg
++, fetchgit
++, fetchNodeModules
 +, buildPythonPackage
-+, srht
-+, hglib
-+, scmsrht
-+, unidiff
-+, python
++, pgpy
++, flask
++, bleach
++, misaka
++, humanize
++, html5lib
++, markdown
++, psycopg2
++, pygments
++, requests
++, sqlalchemy
++, cryptography
++, beautifulsoup4
++, sqlalchemy-utils
++, prometheus_client
++, celery
++, alembic
++, importlib-metadata
++, mistletoe
++, minio
++, sassc
++, nodejs
++, redis
++, writeText
 +}:
  
  buildPythonPackage rec {
-   pname = "hgsrht";
--  version = "0.26.19";
-+  version = "0.27.4";
+   pname = "srht";
+-  version = "0.65.2";
++  version = "0.67.4";
  
-   src = fetchhg {
-     url = "https://hg.sr.ht/~sircmpwn/hg.sr.ht";
+   src = fetchgit {
+     url = "https://git.sr.ht/~sircmpwn/core.sr.ht";
      rev = version;
--    sha256 = "0dc0lgqq8zdaywbd50dlxypk1lv0nffvqr3889v10ycy45qcfymv";
-+    sha256 = "1c0qfi0gmbfngvds6917fy9ii2iglawn429757rh7b4bvzn7n6mr";
+-    sha256 = "1jfp1vc8mink3c7ccacgnqx8hpkck82ipxiql38q1y9l8xcsah03";
++    sha256 = "sha256-XvzFfcBK5Mq8p7xEBAF/eupUE1kkUBh5k+ByM/WA9bc=";
++    fetchSubmodules = true;
    };
  
-   nativeBuildInputs = srht.nativeBuildInputs;
-@@ -22,10 +29,9 @@ buildPythonPackage rec {
+   node_modules = fetchNodeModules {
+     src = "${src}/srht";
+     nodejs = nodejs;
+-    sha256 = "0gwa2xb75g7fclrsr7r131kj8ri5gmhd96yw1iws5pmgsn2rlqi1";
++    sha256 = "sha256-IWKahdWv3qJ5DNyb1GB9JWYkZxghn6wzZe68clYXij8=";
+   };
  
-   preBuild = ''
-     export PKGVER=${version}
-+    export SRHT_PATH=${srht}/${python.sitePackages}/srht
-   '';
+   patches = [
+@@ -34,6 +58,7 @@ buildPythonPackage rec {
+     pgpy
+     flask
+     bleach
++    misaka
+     humanize
+     html5lib
+     markdown
+@@ -51,6 +76,8 @@ buildPythonPackage rec {
+     celery
+     alembic
+     importlib-metadata
++    minio
++    redis
+   ];
  
--  dontUseSetuptoolsCheck = true;
--
-   meta = with lib; {
-     homepage = "https://git.sr.ht/~sircmpwn/hg.sr.ht";
-     description = "Mercurial repository hosting service for the sr.ht network";
+   PKGVER = version;
