@@ -1,87 +1,81 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] guile-reader: rewrite
-Date: Thu, 15 Apr 2021 15:27:55 +0000
-Message-ID: <119542.patch.397fc14c1e57@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] guile-sdl: rewrite
+Date: Thu, 15 Apr 2021 15:27:56 +0000
+Message-ID: <119542.patch.60fcd0705f23@nixpkgs.nixlore.dev>
 In-Reply-To: <119542@nixpkgs.nixlore.dev>
 References: <119542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119542/commits/397fc14c1e57974b553df05a31305f04a75f86df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119542/commits/60fcd0705f2349dc9a074be243ea5b638c9eb9bd
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../guile-modules/guile-reader/default.nix    | 43 ++++++++++++-------
- 1 file changed, 28 insertions(+), 15 deletions(-)
+ .../guile-modules/guile-sdl/default.nix       | 38 +++++++++++++------
+ 1 file changed, 27 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/guile-modules/guile-reader/default.nix b/pkgs/development/guile-modules/guile-reader/default.nix
-index eaf402a86058..1675ac0e333a 100644
---- a/pkgs/development/guile-modules/guile-reader/default.nix
-+++ b/pkgs/development/guile-modules/guile-reader/default.nix
-@@ -1,36 +1,49 @@
--{ lib, stdenv, fetchurl, fetchpatch, pkg-config
--, gperf, guile, guile-lib, libffi }:
+diff --git a/pkgs/development/guile-modules/guile-sdl/default.nix b/pkgs/development/guile-modules/guile-sdl/default.nix
+index 8816e7b4ffcb..c6e250e6d717 100644
+--- a/pkgs/development/guile-modules/guile-sdl/default.nix
++++ b/pkgs/development/guile-modules/guile-sdl/default.nix
+@@ -1,5 +1,13 @@
+-{ lib, stdenv, fetchurl, pkg-config, guile, buildEnv
+-, SDL, SDL_image, SDL_ttf, SDL_mixer
 +{ lib
 +, stdenv
 +, fetchurl
-+, fetchpatch
-+, gperf
++, SDL
++, SDL_image
++, SDL_mixer
++, SDL_ttf
++, buildEnv
 +, guile
-+, guile-lib
-+, libffi
 +, pkg-config
-+}:
+ }:
  
  stdenv.mkDerivation rec {
--
-   pname = "guile-reader";
-   version = "0.6.3";
+@@ -8,25 +16,33 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
--    url = "http://download.savannah.nongnu.org/releases/guile-reader/${pname}-${version}.tar.gz";
--    sha256 = "sha256-OMK0ROrbuMDKt42QpE7D6/9CvUEMW4SpEBjO5+tk0rs=";
-+    url = "http://download.savannah.nongnu.org/releases/${pname}/${pname}-${version}.tar.gz";
-+    hash = "sha256-OMK0ROrbuMDKt42QpE7D6/9CvUEMW4SpEBjO5+tk0rs=";
+     url = "mirror://gnu/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "0cjgs012a9922hn6xqwj66w6qmfs3nycnm56hyykx5n3g5p7ag01";
++    hash = "sha256-ATx1bnnDlj69h6ZUy7wd2lVsuDGS424sFCIlJQLQTzI=";
    };
  
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ gperf guile guile-lib libffi ];
+-  nativeBuildInputs = [ pkg-config guile ];
+-
+-  buildInputs = [ SDL.dev SDL_image SDL_ttf SDL_mixer ];
+-
+-  GUILE_AUTO_COMPILE = 0;
 +  nativeBuildInputs = [
++    guile
 +    pkg-config
 +  ];
 +  buildInputs = [
-+    gperf
-+    guile
-+    guile-lib
-+    libffi
++    SDL.dev
++    SDL_image
++    SDL_mixer
++    SDL_ttf
 +  ];
  
-   GUILE_SITE="${guile-lib}/share/guile/site";
- 
-   configureFlags = [ "--with-guilemoduledir=$(out)/share/guile/site" ];
+   makeFlags = let
+-    sdl = buildEnv {
++    sdl-env = buildEnv {
+       name = "sdl-env";
+       paths = buildInputs;
+     };
+-  in [ "SDLMINUSI=-I${sdl}/include/SDL" ];
++  in [
++    "GUILE_AUTO_COMPILE=0"
++    "SDLMINUSI=-I${sdl-env}/include/SDL"
++  ];
  
    meta = with lib; {
-+    homepage = "https://www.nongnu.org/guile-reader/";
-     description = "A simple framework for building readers for GNU Guile";
-     longDescription = ''
--       Guile-Reader is a simple framework for building readers for GNU
--       Guile.
-+       Guile-Reader is a simple framework for building readers for GNU Guile.
- 
--       The idea is to make it easy to build procedures that extend
--       Guile's read procedure. Readers supporting various syntax
--       variants can easily be written, possibly by re-using existing
--       "token readers" of a standard Scheme readers. For example, it
--       is used to implement Skribilo's R5RS-derived document syntax.
-+       The idea is to make it easy to build procedures that extend Guile's read
-+       procedure. Readers supporting various syntax variants can easily be
-+       written, possibly by re-using existing "token readers" of a standard
-+       Scheme readers. For example, it is used to implement Skribilo's
-+       R5RS-derived document syntax.
-     '';
--    homepage = "https://www.nongnu.org/guile-reader/";
-     license = licenses.lgpl3Plus;
-     maintainers = with maintainers; [ AndersonTorres ];
-     platforms = platforms.gnu;
+-    description = "Guile bindings for SDL";
+     homepage = "https://www.gnu.org/software/guile-sdl/";
++    description = "Guile bindings for SDL";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ vyp ];
+     platforms = platforms.linux;
