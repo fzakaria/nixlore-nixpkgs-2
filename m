@@ -1,34 +1,32 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/dovecot: set isSystemUser for mailUser
-Date: Thu, 15 Apr 2021 22:45:02 +0000
-Message-ID: <119582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/dovecot: set isSystemUser for mailUser
+Date: Thu, 15 Apr 2021 22:45:03 +0000
+Message-ID: <119582.patch.6637ce9fd8dd@nixpkgs.nixlore.dev>
+In-Reply-To: <119582@nixpkgs.nixlore.dev>
+References: <119582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119582/commits/6637ce9fd8dda284bf3dec346ee2cb7a66ff80f6
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix eval with `services.dovecot2.mailUser` set after #115332 (cc @symphorien).
-
-Not sure if we want the second commit, that adds them to the test.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+needed after 7a87973b4ced86e1ba94ee84449979d6afebc9ea
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119582
-base-commit: 3cee82ace355697555105624f3bb97d0649aa5e6
+ nixos/modules/services/mail/dovecot.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+index a2298152b023..1ccfb357750b 100644
+--- a/nixos/modules/services/mail/dovecot.nix
++++ b/nixos/modules/services/mail/dovecot.nix
+@@ -405,7 +405,7 @@ in
+         };
+     } // optionalAttrs (cfg.createMailUser && cfg.mailUser != null) {
+       ${cfg.mailUser} =
+-        { description = "Virtual Mail User"; } // optionalAttrs (cfg.mailGroup != null)
++        { description = "Virtual Mail User"; isSystemUser = true; } // optionalAttrs (cfg.mailGroup != null)
+           { group = cfg.mailGroup; };
+     };
+ 
