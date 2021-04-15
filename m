@@ -1,69 +1,33 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "jefferai" <jefferai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.pymdstat: init at 0.4.2
-Date: Thu, 15 Apr 2021 21:21:44 +0000
-Message-ID: <119573.patch.fb46c46761c7@nixpkgs.nixlore.dev>
-In-Reply-To: <119573@nixpkgs.nixlore.dev>
-References: <119573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protobuf: 3.15.7 -> 3.15.8
+Date: Thu, 15 Apr 2021 21:23:39 +0000
+Message-ID: <119574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119573/commits/fb46c46761c7d720ba4e93959625bd02e690c619
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119574
+X-GitHub-Login: jefferai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pymdstat/default.nix       | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymdstat/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pymdstat/default.nix b/pkgs/development/python-modules/pymdstat/default.nix
-new file mode 100644
-index 000000000000..54c209697861
---- /dev/null
-+++ b/pkgs/development/python-modules/pymdstat/default.nix
-@@ -0,0 +1,30 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, python
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pymdstat";
-+  version = "0.4.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "nicolargo";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "01hj8vyd9f7610sqvzphpr033rvnazbwvl11gi18ia3yqlnlncp0";
-+  };
-+
-+  checkPhase = ''
-+    ${python.interpreter} $src/unitest.py
-+  '';
-+
-+  pythonImportsCheck = [ "pymdstat" ];
-+
-+  meta = with lib; {
-+    description = "A pythonic library to parse Linux /proc/mdstat file";
-+    homepage = "https://github.com/nicolargo/pymdstat";
-+    maintainers = with maintainers; [ rhoriguchi ];
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 855d63081cd6..38a709268846 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5995,6 +5995,8 @@ in {
- 
-   pymc3 = callPackage ../development/python-modules/pymc3 { };
- 
-+  pymdstat = callPackage ../development/python-modules/pymdstat { };
-+
-   pymediainfo = callPackage ../development/python-modules/pymediainfo { };
- 
-   pymediaroom = callPackage ../development/python-modules/pymediaroom { };
+https://github.com/protocolbuffers/protobuf/releases/tag/v3.15.8
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119574
+base-commit: fc141a889d05b05719f6b70f617cc500beea3c38
