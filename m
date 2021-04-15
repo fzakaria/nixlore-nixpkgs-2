@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.weasyprint: fix failing build
-Date: Thu, 15 Apr 2021 00:13:16 +0000
-Message-ID: <119270.rc613663790@nixpkgs.nixlore.dev>
+Date: Thu, 15 Apr 2021 00:14:55 +0000
+Message-ID: <119270.rc613664272@nixpkgs.nixlore.dev>
 In-Reply-To: <119270.rc612554007@nixpkgs.nixlore.dev>
 References: <119270@nixpkgs.nixlore.dev> <119270.rc612554007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119270#discussion_r613663790
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119270#discussion_r613664272
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  # pango patch can be removed after next release of weasyprint, see:
 > +  # https://github.com/Kozea/WeasyPrint/issues/1333#issuecomment-818062970
 
-There is no harm in putting the comment closer.
+Good to know. That said since I've already made a different change, is it now sufficient?
