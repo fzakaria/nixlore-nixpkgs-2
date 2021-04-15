@@ -1,17 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Stekke" <Stekke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnetCorePackages.sdk_5_0: 5.0.200 -> 5.0.202 and fix build failure of `osu-lazer` and `ryujinx`
-Date: Thu, 15 Apr 2021 16:32:03 +0000
-Message-ID: <119456.c820566395@nixpkgs.nixlore.dev>
-In-Reply-To: <119456@nixpkgs.nixlore.dev>
-References: <119456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Infnoise: init at master
+Date: Thu, 15 Apr 2021 16:33:08 +0000
+Message-ID: <119081.rc614221887@nixpkgs.nixlore.dev>
+In-Reply-To: <119081.rc614204009@nixpkgs.nixlore.dev>
+References: <119081@nixpkgs.nixlore.dev> <119081.rc614204009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119456#issuecomment-820566395
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119081#discussion_r614221887
+X-GitHub-Login: Stekke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I reverted changes of update script now, but they would not able to work until maintainers update their global `nixpkgs` to have this PR included (normally, until this PR gets into nixos-unstable).
+> diff --git a/pkgs/misc/drivers/infnoise/default.nix b/pkgs/misc/drivers/infnoise/default.nix
+> @@ -0,0 +1,43 @@
+> +{ lib, stdenv, fetchFromGitHub, libftdi }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "infnoise";
+> +  version = "2019-08-12";
 
-You should create your PRs from a recent master version anyway and not from nixos-unstable. Otherwise it is more likely to have merge conflicts and incompatibilities with other changes.
+Makes sense
