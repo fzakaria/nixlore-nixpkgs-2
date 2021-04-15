@@ -1,15 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-shell isn't working as expected on Xorg
-Date: Thu, 15 Apr 2021 06:25:33 +0000
-Message-ID: <119514.closed.1618467933@nixpkgs.nixlore.dev>
-In-Reply-To: <119514@nixpkgs.nixlore.dev>
-References: <119514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mikutter: 4.0.0 -> 4.1.4
+Date: Thu, 15 Apr 2021 06:26:28 +0000
+Message-ID: <119454.c820151341@nixpkgs.nixlore.dev>
+In-Reply-To: <119454@nixpkgs.nixlore.dev>
+References: <119454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119514
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119454#issuecomment-820151341
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 119454` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- mikutter
+- rubyPackages.gtk2 (rubyPackages_2_6.gtk2)
+- rubyPackages.pango (rubyPackages_2_6.pango)
+- rubyPackages_2_7.gtk2
+- rubyPackages_2_7.pango
+- rubyPackages_3_0.gtk2
+- rubyPackages_3_0.pango
