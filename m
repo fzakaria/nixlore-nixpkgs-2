@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] methane: init at 2.0.1
-Date: Thu, 15 Apr 2021 16:14:00 +0000
-Message-ID: <118377.r636875697@nixpkgs.nixlore.dev>
-In-Reply-To: <118377@nixpkgs.nixlore.dev>
-References: <118377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sphinx_rtd_theme: 0.4.3 -> 0.5.1
+Date: Thu, 15 Apr 2021 16:46:39 +0000
+Message-ID: <118180.c820575805@nixpkgs.nixlore.dev>
+In-Reply-To: <118180@nixpkgs.nixlore.dev>
+References: <118180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118377#pullrequestreview-636875697
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118180#issuecomment-820575805
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Pushed 80e725f3dc9daff0b720b4cb7d7088cdc65e015d to staging-next. Thank you.
