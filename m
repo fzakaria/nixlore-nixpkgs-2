@@ -1,29 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bhankas" <bhankas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sagemaker: 2.34.0 -> 2.35.0
-Date: Thu, 15 Apr 2021 16:23:57 +0000
-Message-ID: <119545.c820560962@nixpkgs.nixlore.dev>
-In-Reply-To: <119545@nixpkgs.nixlore.dev>
-References: <119545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-org: 1.4.0 -> 1.5.0
+Date: Thu, 15 Apr 2021 16:27:15 +0000
+Message-ID: <119549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119545#issuecomment-820560962
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119549
+X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119545` at 4a30b500 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Upstream package update
 
-  2 packages built successfully:
+###### Things done
 
-- python38Packages.sagemaker
-- python39Packages.sagemaker
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
---------
-
-Result of `nixpkgs-review pr 119545` at 4a30b500 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.sagemaker
-- python39Packages.sagemaker
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119549
+base-commit: 392d72c74d3c54368283369361c5f7eb52f36452
