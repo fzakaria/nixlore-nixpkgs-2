@@ -1,19 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "The-Compiler" <The-Compiler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sway (1.6) / wlroots (0.13.0) broke screen sharing and gnome3 pinentry popups
-Date: Thu, 15 Apr 2021 08:58:33 +0000
-Message-ID: <119445.c820252102@nixpkgs.nixlore.dev>
-In-Reply-To: <119445@nixpkgs.nixlore.dev>
-References: <119445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qutebrowser: 2.1.1 -> 2.2.0
+Date: Thu, 15 Apr 2021 09:05:18 +0000
+Message-ID: <119376.c820257807@nixpkgs.nixlore.dev>
+In-Reply-To: <119376@nixpkgs.nixlore.dev>
+References: <119376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119445#issuecomment-820252102
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119376#issuecomment-820257807
+X-GitHub-Login: The-Compiler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just noticed that on sway 1.6 my firefox launches in XWayland and not in Wayland mode.
-
-Something seems to be very fishy with how environment variables are handled here.
-
-EDIT: I may have started that instance of Firefox by cliking a link from something running in Xwayland (slack). So I wouldn't care about that for now.
+Alright - https://github.com/qutebrowser/qutebrowser/commit/febb921040b6670d9b1694a6ce55ae39384d1306 adds a `QUTE_QTWEBENGINE_VERSION_OVERRIDE`. If it's set incorrectly, the warning will still be logged (as the version parsed from the user agent is still the ultimate source of truth, and not affected by the override - only things that need to happen before the UA is available and thus are based on a pile of hacks are).
