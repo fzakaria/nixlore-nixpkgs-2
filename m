@@ -1,32 +1,85 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.tinydb: 4.1.1 -> 4.4.0
-Date: Thu, 15 Apr 2021 21:01:05 +0000
-Message-ID: <119570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.tinydb: 4.1.1 -> 4.4.0
+Date: Thu, 15 Apr 2021 21:01:06 +0000
+Message-ID: <119570.patch.ea9d7e302ec0@nixpkgs.nixlore.dev>
+In-Reply-To: <119570@nixpkgs.nixlore.dev>
+References: <119570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119570/commits/ea9d7e302ec04521ea0f6956121c6a961b2ca92a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 4.4.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119570
-base-commit: df175b7f61d852dc599fe248b1a8666c312457bd
+ .../python-modules/tinydb/default.nix         | 32 ++++++++++++++-----
+ 1 file changed, 24 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tinydb/default.nix b/pkgs/development/python-modules/tinydb/default.nix
+index b267fa82854d..db162ecc2ac9 100644
+--- a/pkgs/development/python-modules/tinydb/default.nix
++++ b/pkgs/development/python-modules/tinydb/default.nix
+@@ -2,17 +2,16 @@
+ , buildPythonPackage
+ , pythonOlder
+ , fetchFromGitHub
+-, poetry
++, poetry-core
++, fetchpatch
+ , pytestCheckHook
+-, pytestcov
+-, pytestrunner
+ , pycodestyle
+ , pyyaml
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "tinydb";
+-  version = "4.1.1";
++  version = "4.4.0";
+   disabled = pythonOlder "3.5";
+   format = "pyproject";
+ 
+@@ -20,20 +19,37 @@ buildPythonPackage rec {
+     owner = "msiemens";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "09cwdmpj91c6q7jympip1lrcd3idbm9cqblgvmrh0v1vy1iv2ki7";
++    sha256 = "sha256-3FbsnLU7G4VVhI5NYRqCEQgo51zDeAkEhH69H52zr/w=";
+   };
+ 
+-  nativeBuildInputs = [ poetry ];
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  patches = [
++    # Switch to poetry-core, https://github.com/msiemens/tinydb/pull/391
++    (fetchpatch {
++      name = "switch-to-peotry-core.patch";
++      url = "https://github.com/msiemens/tinydb/commit/5b547c18e7ce9f5925d5943dfa47d408435a0da5.patch";
++      sha256 = "19ma9ib020b82sn1mcr7sfysqbj8h6nbb365bih1x1wn3ym8xlbc";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace pytest.ini \
++      --replace "--cov-append --cov-report term --cov tinydb" ""
++  '';
+ 
+   checkInputs = [
+     pytestCheckHook
+-    pytestcov
+     pycodestyle
+     pyyaml
+   ];
+ 
++  pythonImportsCheck = [ "tinydb" ];
++
+   meta = with lib; {
+-    description = "A lightweight document oriented database written in pure Python with no external dependencies";
++    description = "Lightweight document oriented database written in Python";
+     homepage = "https://tinydb.readthedocs.org/";
+     changelog = "https://tinydb.readthedocs.io/en/latest/changelog.html";
+     license = licenses.mit;
