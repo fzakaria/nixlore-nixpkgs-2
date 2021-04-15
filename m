@@ -1,35 +1,38 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gccFun: use gcc9 for aarch64
-Date: Thu, 15 Apr 2021 02:06:42 +0000
-Message-ID: <119505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gccFun: use gcc9 for aarch64
+Date: Thu, 15 Apr 2021 02:06:43 +0000
+Message-ID: <119505.patch.bcdaf43b38ed@nixpkgs.nixlore.dev>
+In-Reply-To: <119505@nixpkgs.nixlore.dev>
+References: <119505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119505/commits/bcdaf43b38edd9c21afb11357d3d706f1d99e055
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 I'm assuming this was accidentally omitted in 22f1c746dfb, because I
 don't think it makes sense to use one version of gcc for gcc and another
 for gccFun.
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes: 22f1c746dfb ("stdenv: use gcc9 for aarch64")
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119505
-base-commit: e7adc44bb8ccccd88e7041b2f90c20b9330bee3a
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2a8c0368d7bc..d3207473d97e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10176,8 +10176,8 @@ in
+   gerbil-support = callPackage ../development/compilers/gerbil/gerbil-support.nix { };
+   gerbilPackages-unstable = gerbil-support.gerbilPackages-unstable; # NB: don't recurseIntoAttrs for (unstable!) libraries
+ 
+-  gccFun = callPackage (if (with stdenv.targetPlatform; isVc4 || libc == "relibc")
+-    then ../development/compilers/gcc/6
++  gccFun = callPackage (if (with stdenv.targetPlatform; isVc4 || libc == "relibc") then ../development/compilers/gcc/6
++    else if stdenv.targetPlatform.isAarch64 then ../development/compilers/gcc/9
+     else ../development/compilers/gcc/10);
+   gcc = if (with stdenv.targetPlatform; isVc4 || libc == "relibc")
+     then gcc6 else
