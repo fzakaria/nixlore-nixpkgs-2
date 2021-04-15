@@ -1,48 +1,38 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electron_12: 12.0.2 -> 12.0.4 & electron_11: 11.4.1 -> 11.4.3 & electron_10: 10.4.2 -> 10.4.3
-Date: Thu, 15 Apr 2021 22:14:53 +0000
-Message-ID: <119578.c820762703@nixpkgs.nixlore.dev>
-In-Reply-To: <119578@nixpkgs.nixlore.dev>
-References: <119578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.karton-mwdb-reporter: init at 1.0.0
+Date: Thu, 15 Apr 2021 22:16:11 +0000
+Message-ID: <119581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119578#issuecomment-820762703
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119581
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119578` at 55853a8e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Karton service that uploads analyzed artifacts and metadata to MWDB Core
 
-  8 packages built successfully:
+https://github.com/CERT-Polska/karton-mwdb-reporter
 
-- electron (electron_12)
-- electron_10
-- electron_11
-- element-desktop
-- nix-tour
-- stretchly
-- teleprompter
-- vieb
+Related to #81418
 
---------
+###### Things done
 
-Result of `nixpkgs-review pr 119578` at 55853a8e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  15 packages built successfully:
+CC @chivay
 
-- _1password-gui
-- electron (electron_12)
-- electron_10
-- electron_11
-- element-desktop
-- freetube
-- jitsi-meet-electron
-- logseq
-- nix-tour
-- obsidian
-- stretchly
-- super-productivity
-- teleprompter
-- todoist-electron
-- vieb
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119581
+base-commit: 3cee82ace355697555105624f3bb97d0649aa5e6
