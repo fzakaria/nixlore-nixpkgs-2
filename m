@@ -1,23 +1,19 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oci-containers: add support for environment file(s)
-Date: Thu, 15 Apr 2021 08:56:20 +0000
-Message-ID: <119379.rc613883645@nixpkgs.nixlore.dev>
-In-Reply-To: <119379.rc613177846@nixpkgs.nixlore.dev>
-References: <119379@nixpkgs.nixlore.dev> <119379.rc613177846@nixpkgs.nixlore.dev>
+Subject: Re: sway (1.6) / wlroots (0.13.0) broke screen sharing and gnome3 pinentry popups
+Date: Thu, 15 Apr 2021 08:58:33 +0000
+Message-ID: <119445.c820252102@nixpkgs.nixlore.dev>
+In-Reply-To: <119445@nixpkgs.nixlore.dev>
+References: <119445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119379#discussion_r613883645
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119445#issuecomment-820252102
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
-> @@ -59,6 +59,18 @@ let
->          '';
->          };
->  
-> +        environmentFile = mkOption {
-> +          type = with types; either path (listOf path);
+I've just noticed that on sway 1.6 my firefox launches in XWayland and not in Wayland mode.
 
-Ok I decided for the `environmentFiles` option as it is less ambiguous in naming and simpler.
+Something seems to be very fishy with how environment variables are handled here.
+
+EDIT: I may have started that instance of Firefox by cliking a link from something running in Xwayland (slack). So I wouldn't care about that for now.
