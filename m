@@ -1,52 +1,60 @@
 From: "Thomas Bereknyei" <tomberek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] sourcehut.scm: 0.22.4 -> 0.22.9
-Date: Thu, 15 Apr 2021 07:14:53 +0000
-Message-ID: <119517.patch.b8b10fcbd78e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] sourcehut.hgsrht: 0.26.19 -> 0.27.4
+Date: Thu, 15 Apr 2021 07:14:54 +0000
+Message-ID: <119517.patch.199dd44d5e5c@nixpkgs.nixlore.dev>
 In-Reply-To: <119517@nixpkgs.nixlore.dev>
 References: <119517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119517/commits/b8b10fcbd78ed2135b08088ffd8bb19048100f53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119517/commits/199dd44d5e5c7929c42dceafff100c9069727701
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/sourcehut/scm.nix      | 21 ++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ .../version-management/sourcehut/hg.nix        | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/scm.nix b/pkgs/applications/version-management/sourcehut/scm.nix
-index 615716d03afd..1f3852653601 100644
---- a/pkgs/applications/version-management/sourcehut/scm.nix
-+++ b/pkgs/applications/version-management/sourcehut/scm.nix
-@@ -1,15 +1,22 @@
--{ lib, fetchgit, buildPythonPackage
--, srht, redis, pyyaml, buildsrht
--, writeText }:
+diff --git a/pkgs/applications/version-management/sourcehut/hg.nix b/pkgs/applications/version-management/sourcehut/hg.nix
+index c8fa64c8b4d9..cddb76cabf25 100644
+--- a/pkgs/applications/version-management/sourcehut/hg.nix
++++ b/pkgs/applications/version-management/sourcehut/hg.nix
+@@ -1,14 +1,21 @@
+-{ lib, fetchhg, buildPythonPackage
+-, srht, hglib, scmsrht, unidiff }:
 +{ lib
-+, fetchFromSourcehut
++, fetchhg
 +, buildPythonPackage
 +, srht
-+, redis
-+, pyyaml
-+, buildsrht
-+, writeText
++, hglib
++, scmsrht
++, unidiff
++, python
 +}:
  
  buildPythonPackage rec {
-   pname = "scmsrht";
--  version = "0.22.4";
-+  version = "0.22.9";
+   pname = "hgsrht";
+-  version = "0.26.19";
++  version = "0.27.4";
  
--  src = fetchgit {
--    url = "https://git.sr.ht/~sircmpwn/scm.sr.ht";
-+  src = fetchFromSourcehut {
-+    owner = "~sircmpwn";
-+    repo = "scm.sr.ht";
+   src = fetchhg {
+     url = "https://hg.sr.ht/~sircmpwn/hg.sr.ht";
      rev = version;
--    sha256 = "1djyrwa44wml9lj3njy6qbxyc3g1msswbh0y9jyjzxh2c02bl3jn";
-+    sha256 = "sha256-327G6C8FW+iZx+167D7TQsFtV6FGc8MpMVo9L/cUUqU=";
+-    sha256 = "0dc0lgqq8zdaywbd50dlxypk1lv0nffvqr3889v10ycy45qcfymv";
++    sha256 = "1c0qfi0gmbfngvds6917fy9ii2iglawn429757rh7b4bvzn7n6mr";
    };
  
    nativeBuildInputs = srht.nativeBuildInputs;
+@@ -22,10 +29,9 @@ buildPythonPackage rec {
+ 
+   preBuild = ''
+     export PKGVER=${version}
++    export SRHT_PATH=${srht}/${python.sitePackages}/srht
+   '';
+ 
+-  dontUseSetuptoolsCheck = true;
+-
+   meta = with lib; {
+     homepage = "https://git.sr.ht/~sircmpwn/hg.sr.ht";
+     description = "Mercurial repository hosting service for the sr.ht network";
