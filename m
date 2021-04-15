@@ -1,15 +1,29 @@
-From: "zyansheep" <zyansheep@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnetCorePackages.sdk_5_0: 5.0.200 -> 5.0.202 and fix build failure of `osu-lazer` and `ryujinx`
-Date: Thu, 15 Apr 2021 01:43:07 +0000
-Message-ID: <119456.c819958069@nixpkgs.nixlore.dev>
-In-Reply-To: <119456@nixpkgs.nixlore.dev>
-References: <119456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nx2elf: init at unstable-2020-05-26
+Date: Thu, 15 Apr 2021 01:43:40 +0000
+Message-ID: <119493.rc613700487@nixpkgs.nixlore.dev>
+In-Reply-To: <119493.patch.786cf4683bb7@nixpkgs.nixlore.dev>
+References: <119493@nixpkgs.nixlore.dev> <119493.patch.786cf4683bb7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119456#issuecomment-819958069
-X-GitHub-Login: zyansheep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119493#discussion_r613700487
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-glad to see a PR for this, is there any way I can keep the previous version of osu while updating the rest of my system?
+> diff --git a/pkgs/tools/compression/nx2elf/default.nix b/pkgs/tools/compression/nx2elf/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    repo = "nx2elf";
+> +    rev = "7212e82a77b84fcc18ef2d050970350dbf63649b";
+> +    sha256 = "1j4k5s86c6ixa3wdqh4cfm31fxabwn6jcjc6pippx8mii98ac806";
+> +  };
+> +
+> +  buildInputs = [ lz4 ];
+> +
+> +  preBuild = ''
+
+```suggestion
+  postPatch = ''
+```
