@@ -1,105 +1,62 @@
 From: "Thomas Bereknyei" <tomberek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] sourcehut.metasrht: 0.51.2 -> 0.53.14
-Date: Thu, 15 Apr 2021 07:14:47 +0000
-Message-ID: <119517.patch.d0a25d554462@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] sourcehut.dispatchsrht: 0.14.9 -> 0.15.8
+Date: Thu, 15 Apr 2021 07:14:48 +0000
+Message-ID: <119517.patch.23e20cf4b99c@nixpkgs.nixlore.dev>
 In-Reply-To: <119517@nixpkgs.nixlore.dev>
 References: <119517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119517/commits/d0a25d554462580e1152caf0689a50091dce3bce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119517/commits/23e20cf4b99c679e2b2bfca09c49604d32ccbfc0
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/sourcehut/meta.nix     | 55 ++++++++++++-------
- 1 file changed, 36 insertions(+), 19 deletions(-)
+ .../version-management/sourcehut/dispatch.nix | 22 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/meta.nix b/pkgs/applications/version-management/sourcehut/meta.nix
-index b5b15520d253..a285d484ed2a 100644
---- a/pkgs/applications/version-management/sourcehut/meta.nix
-+++ b/pkgs/applications/version-management/sourcehut/meta.nix
-@@ -1,26 +1,42 @@
+diff --git a/pkgs/applications/version-management/sourcehut/dispatch.nix b/pkgs/applications/version-management/sourcehut/dispatch.nix
+index 5ce140273ebd..637c6f9c1df4 100644
+--- a/pkgs/applications/version-management/sourcehut/dispatch.nix
++++ b/pkgs/applications/version-management/sourcehut/dispatch.nix
+@@ -1,14 +1,21 @@
 -{ lib, fetchgit, buildPythonPackage
+-, srht, pyyaml, PyGithub }:
 +{ lib
 +, fetchFromSourcehut
 +, buildPythonPackage
- , buildGoModule
--, pgpy, srht, redis, bcrypt, qrcode, stripe, zxcvbn, alembic, pystache
--, sshpubkeys, weasyprint }:
--
-+, pgpy
 +, srht
-+, redis
-+, bcrypt
-+, qrcode
-+, stripe
-+, zxcvbn
-+, alembic
-+, pystache
-+, dnspython
-+, sshpubkeys
-+, weasyprint
-+, prometheus_client
++, pyyaml
++, PyGithub
 +, python
 +}:
- let
--  version = "0.51.2";
-+  version = "0.53.14";
  
--  buildAPI = src: buildGoModule {
-+  src = fetchFromSourcehut {
-+    owner = "~sircmpwn";
-+    repo = "meta.sr.ht";
-+    rev = version;
-+    sha256 = "sha256-/+r/XLDkcSTW647xPMh5bcJmR2xZNNH74AJ5jemna2k=";
-+  };
-+
-+  buildApi = src: buildGoModule {
-     inherit src version;
-     pname = "metasrht-api";
--
--    vendorSha256 = "0k7i7j604wqvzjavmcsw7g2x059jkkgrgz1qyvzlqc0y4ws59xkq";
-+    vendorSha256 = "sha256-eZyDrr2VcNMxI++18qUy7LA1Q1YDlWCoRtl00L8lfR4=";
-   };
--in buildPythonPackage rec {
--  pname = "metasrht";
--  inherit version;
+ buildPythonPackage rec {
+   pname = "dispatchsrht";
+-  version = "0.14.9";
++  version = "0.15.8";
  
 -  src = fetchgit {
--    url = "https://git.sr.ht/~sircmpwn/meta.sr.ht";
--    rev = version;
--    sha256 = "0c9y1hzx3dj0awxrhkzrcsmy6q9fqm6v6dbp9y1ria3v47xa3nv7";
--  };
-+in
-+buildPythonPackage rec {
-+  pname = "metasrht";
-+  inherit version src;
+-    url = "https://git.sr.ht/~sircmpwn/dispatch.sr.ht";
++  src = fetchFromSourcehut {
++    owner = "~sircmpwn";
++    repo = "dispatch.sr.ht";
+     rev = version;
+-    sha256 = "JUffuJTKY4I8CrJc8tJWL+CbJCZtiqtUSO9SgYoeux0=";
++    sha256 = "sha256-zWCGPjIgMKHXHJUs9aciV7IFgo0rpahon6KXHDwcfss=";
+   };
  
    nativeBuildInputs = srht.nativeBuildInputs;
- 
-@@ -36,19 +52,20 @@ in buildPythonPackage rec {
-     pystache
-     sshpubkeys
-     weasyprint
-+    prometheus_client
-+    dnspython
-   ];
+@@ -21,10 +28,9 @@ buildPythonPackage rec {
  
    preBuild = ''
      export PKGVER=${version}
 +    export SRHT_PATH=${srht}/${python.sitePackages}/srht
    '';
  
-   postInstall = ''
-     mkdir -p $out/bin
--    cp ${buildAPI "${src}/api"}/bin/api $out/bin/metasrht-api
-+    cp ${buildApi "${src}/api/"}/bin/api $out/bin/metasrht-api
-   '';
- 
 -  dontUseSetuptoolsCheck = true;
 -
    meta = with lib; {
-     homepage = "https://git.sr.ht/~sircmpwn/meta.sr.ht";
-     description = "Account management service for the sr.ht network";
+     homepage = "https://dispatch.sr.ht/~sircmpwn/dispatch.sr.ht";
+     description = "Task dispatcher and service integration tool for the sr.ht network";
