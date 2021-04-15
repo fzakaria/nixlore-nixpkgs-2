@@ -1,18 +1,15 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "shuxiao9058" <shuxiao9058@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Breaking glibc changes cause crashes due to impurities
-Date: Tue, 13 Apr 2021 21:56:07 +0000
-Message-ID: <95808.c819079456@nixpkgs.nixlore.dev>
-In-Reply-To: <95808@nixpkgs.nixlore.dev>
-References: <95808@nixpkgs.nixlore.dev>
+Subject: Re: Support for Apple Silicon (aarch64-darwin)
+Date: Thu, 15 Apr 2021 14:39:59 +0000
+Message-ID: <95903.c820482147@nixpkgs.nixlore.dev>
+In-Reply-To: <95903@nixpkgs.nixlore.dev>
+References: <95903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95808#issuecomment-819079456
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-820482147
+X-GitHub-Login: shuxiao9058
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-doh, running `rustup update` resolved my issue  
-i had tried removing ~/.cargo, forgot about ~/.rustup  
-
-thanks for the hint
+I'm using M1 mini, how is going with this issue now, any plan can build & run with arm ...
