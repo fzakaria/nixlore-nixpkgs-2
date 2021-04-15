@@ -1,24 +1,29 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add podgrab package and module
-Date: Thu, 15 Apr 2021 20:29:25 +0000
-Message-ID: <119443.r637101108@nixpkgs.nixlore.dev>
-In-Reply-To: <119443@nixpkgs.nixlore.dev>
-References: <119443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agi: init at 1.1.0-dev-20210413
+Date: Thu, 15 Apr 2021 20:29:38 +0000
+Message-ID: <119248.rc614371206@nixpkgs.nixlore.dev>
+In-Reply-To: <119248.rc611858579@nixpkgs.nixlore.dev>
+References: <119248@nixpkgs.nixlore.dev> <119248.rc611858579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119443#pullrequestreview-637101108
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119248#discussion_r614371206
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/graphics/agi/default.nix b/pkgs/tools/graphics/agi/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +      name = pname;
+> +      desktopName = "Android GPU Inspector";
+> +      exec = "agi";
+> +      icon = "agi";
+> +      type = "Application";
+> +      categories = "Development;Debugger;Graphics;3DGraphics";
+> +      terminal = "false";
+> +    }}/share/applications $out/share
 
-The module and test look good :+1:
+I've followed the example you posted, as I much prefer this over the `let ... in` block.
 
-If interested you can list yourself as maintainer of the module too.
-I think we're supposed to list maintainers on tests, so maybe consider adding yourself there if you don't mind.
-
-Thanks!
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Done :+1:
