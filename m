@@ -1,30 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zoxide: remove imports
-Date: Thu, 15 Apr 2021 05:57:24 +0000
-Message-ID: <119453.rc613776381@nixpkgs.nixlore.dev>
-In-Reply-To: <119453.patch.4b667f7e34de@nixpkgs.nixlore.dev>
-References: <119453@nixpkgs.nixlore.dev> <119453.patch.4b667f7e34de@nixpkgs.nixlore.dev>
+Subject: gnome-shell isn't working as expected on Xorg
+Date: Thu, 15 Apr 2021 06:05:05 +0000
+Message-ID: <119514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119453#discussion_r613776381
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119514
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/zoxide/default.nix b/pkgs/tools/misc/zoxide/default.nix
-> @@ -27,22 +20,7 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -    fish
-> -    powershell
-> -    shellcheck
-> -    shfmt
-> -    xonsh
-> -    zsh
-> -  ];
-> +  doCheck = true;
+BUG 
+Many apps do not respect certain settings such as the center window setting in gnome tweaks especially gnome-extension (specifically on Xorg)
 
-`doCheck` defaults to `true` :)
+Steps to reproduce the behavior:
+1. Switch to Gnome-on-Xorg
+2. Have two monitors plugged in
+3. Open Extensions
 
-```suggestion
-```
+Expected behavior
+The windows are supposed to respect the setting "center new windows" but many do not and extensions opens with the taskbar out of reach and inaccessible 
+
+![Screenshot from 2021-04-15 01-01-09](https://user-images.githubusercontent.com/82356436/114821393-1d702780-9d86-11eb-844d-1fc9012a8b13.png)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/119514
