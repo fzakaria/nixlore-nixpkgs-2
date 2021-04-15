@@ -1,33 +1,46 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electrs: 0.8.7 -> 0.8.9
-Date: Thu, 15 Apr 2021 13:21:37 +0000
-Message-ID: <119539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electrs: 0.8.7 -> 0.8.9
+Date: Thu, 15 Apr 2021 13:21:38 +0000
+Message-ID: <119539.patch.04f094a18add@nixpkgs.nixlore.dev>
+In-Reply-To: <119539@nixpkgs.nixlore.dev>
+References: <119539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119539/commits/04f094a18add13bc72d06b9427d7fa0632e42d4f
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- version update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119539
-base-commit: e754546ef7c3a7d5890f17dab7e6d03db16c1e1f
+ pkgs/applications/blockchains/electrs.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/electrs.nix b/pkgs/applications/blockchains/electrs.nix
+index b43a6edc5e51..30742f8d7199 100644
+--- a/pkgs/applications/blockchains/electrs.nix
++++ b/pkgs/applications/blockchains/electrs.nix
+@@ -6,20 +6,20 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "electrs";
+-  version = "0.8.7";
++  version = "0.8.9";
+ 
+   src = fetchFromGitHub {
+     owner = "romanz";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "101prhxg7dr701gwm4s15maxb7cf65hf85hc7ai53b404v39vm71";
++    sha256 = "01fli2k5yh4iwlds97p5c36q19s3zxrqhkzp9dsjbgsf7sv35r3y";
+   };
+ 
+   # needed for librocksdb-sys
+   nativeBuildInputs = [ llvmPackages.clang ];
+   LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
+ 
+-  cargoSha256 = "12ypx0rkpbjl4awzx8ga30qhiqqd56a24q4jwlxxnfpw9ks1z252";
++  cargoSha256 = "1rqpadlr9r4z2z825li6vi5a21hivc3bsn5ibxshrdrwiycyyxz8";
+ 
+   meta = with lib; {
+     description = "An efficient re-implementation of Electrum Server in Rust";
