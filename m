@@ -1,29 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tts: 0.0.9 -> 0.0.11
-Date: Thu, 15 Apr 2021 01:47:40 +0000
-Message-ID: <119501.rc613701758@nixpkgs.nixlore.dev>
-In-Reply-To: <119501.rc613701543@nixpkgs.nixlore.dev>
-References: <119501@nixpkgs.nixlore.dev> <119501.rc613701543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.couchbase: Remove extra emptry array
+Date: Thu, 15 Apr 2021 01:47:50 +0000
+Message-ID: <119502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119501#discussion_r613701758
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119502
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/tts/default.nix b/pkgs/tools/audio/tts/default.nix
-> @@ -12,19 +12,18 @@
-> [...]
-> -  version = "0.0.9";
-> +  version = "0.0.11";
->  
->    src = fetchFromGitHub {
-> -    owner = "mozilla";
-> +    owner = "coqui-ai";
->      repo = "TTS";
->      rev = "df5899daf4ba4ec89544edf94f9c2e105c544461";
+###### Motivation for this change
 
-Meh, `nix-update` isn't updating the hash and I don't know why.
+###### Things done
 
-Eh, the rev has no version reference....
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119502
+base-commit: 9eee6b3daf405790bc2abe6ae9a03582cc310f61
