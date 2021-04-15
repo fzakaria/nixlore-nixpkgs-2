@@ -1,15 +1,27 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mxisd: remove
-Date: Thu, 15 Apr 2021 06:32:23 +0000
-Message-ID: <119372.c820154524@nixpkgs.nixlore.dev>
-In-Reply-To: <119372@nixpkgs.nixlore.dev>
-References: <119372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zoxide: remove imports
+Date: Thu, 15 Apr 2021 06:40:03 +0000
+Message-ID: <119453.rc613795042@nixpkgs.nixlore.dev>
+In-Reply-To: <119453.rc613776381@nixpkgs.nixlore.dev>
+References: <119453@nixpkgs.nixlore.dev> <119453.rc613776381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119372#issuecomment-820154524
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119453#discussion_r613795042
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Needs a rebase and add a notice to https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/aliases.nix#L43 to help users understand the EOL.
+> diff --git a/pkgs/tools/misc/zoxide/default.nix b/pkgs/tools/misc/zoxide/default.nix
+> @@ -27,22 +20,7 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> -    fish
+> -    powershell
+> -    shellcheck
+> -    shfmt
+> -    xonsh
+> -    zsh
+> -  ];
+> +  doCheck = true;
+
+No clue, I don't use macOS.
