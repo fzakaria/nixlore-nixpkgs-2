@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mailman: add http listener for uwsgi
-Date: Thu, 15 Apr 2021 01:50:03 +0000
-Message-ID: <119503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mailman: add http listener for uwsgi
+Date: Thu, 15 Apr 2021 01:50:04 +0000
+Message-ID: <119503.patch.0e87b774bdee@nixpkgs.nixlore.dev>
+In-Reply-To: <119503@nixpkgs.nixlore.dev>
+References: <119503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119503/commits/0e87b774bdee9b0fc6f087b11fb05a9606348399
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +18,28 @@ since the default hyperkitty.baseUrl is not set up by the module.
 
 This adds a http listener to the uwsgi config and changes the default
 hyperkitty.baseUrl to connect to this http listener.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119503
-base-commit: 692e6c9cf55c55e3b62b717f1f83a417017b76ce
+ nixos/modules/services/mail/mailman.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
+index a5b17be349ce..84b0fbc5f6ec 100644
+--- a/nixos/modules/services/mail/mailman.nix
++++ b/nixos/modules/services/mail/mailman.nix
+@@ -165,7 +165,7 @@ in {
+ 
+         baseUrl = mkOption {
+           type = types.str;
+-          default = "http://localhost/hyperkitty/";
++          default = "http://localhost:18507/archives/";
+           description = ''
+             Where can Mailman connect to Hyperkitty's internal API, preferably on
+             localhost?
+@@ -391,6 +391,7 @@ in {
+           plugins = ["python3"];
+           home = pythonEnv;
+           module = "mailman_web.wsgi";
++          http = "127.0.0.1:18507";
+         };
+         uwsgiConfigFile = pkgs.writeText "uwsgi-mailman.json" (builtins.toJSON uwsgiConfig);
+       in {
