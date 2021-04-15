@@ -1,38 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.karton-mwdb-reporter: init at 1.0.0
-Date: Thu, 15 Apr 2021 22:16:11 +0000
-Message-ID: <119581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.beautifultable: init at 1.0.1
+Date: Thu, 15 Apr 2021 22:16:12 +0000
+Message-ID: <119581.patch.0681bd9e9a7d@nixpkgs.nixlore.dev>
+In-Reply-To: <119581@nixpkgs.nixlore.dev>
+References: <119581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119581/commits/0681bd9e9a7d9619096d7e92644d0a2ccb75b625
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Karton service that uploads analyzed artifacts and metadata to MWDB Core
-
-https://github.com/CERT-Polska/karton-mwdb-reporter
-
-Related to #81418
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-CC @chivay
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119581
-base-commit: 3cee82ace355697555105624f3bb97d0649aa5e6
+ .../python-modules/beautifultable/default.nix | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/beautifultable/default.nix
+
+diff --git a/pkgs/development/python-modules/beautifultable/default.nix b/pkgs/development/python-modules/beautifultable/default.nix
+new file mode 100644
+index 000000000000..def8f207ee80
+--- /dev/null
++++ b/pkgs/development/python-modules/beautifultable/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "beautifultable";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "pri22296";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "12ci6jy8qmbphsvzvj98466nlhclfzs0a0pmbsv3mf5bfcdwvbh7";
++  };
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pytestFlagsArray = [ "test.py" ];
++
++  pythonImportsCheck = [ "beautifultable" ];
++
++  meta = with lib; {
++    description = "Python package for printing visually appealing tables";
++    homepage = "https://github.com/CERT-Polska/mwdblib";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a6a269bafa1a..393dcfeb0f6e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -992,6 +992,8 @@ in {
+ 
+   beautifulsoup4 = callPackage ../development/python-modules/beautifulsoup4 { };
+ 
++  beautifultable = callPackage ../development/python-modules/beautifultable { };
++
+   bedup = callPackage ../development/python-modules/bedup { };
+ 
+   behave = callPackage ../development/python-modules/behave { };
