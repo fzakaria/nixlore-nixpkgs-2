@@ -1,49 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 1.8.1 -> 1.9.0
-Date: Thu, 15 Apr 2021 07:27:08 +0000
-Message-ID: <119516.c820186570@nixpkgs.nixlore.dev>
-In-Reply-To: <119516@nixpkgs.nixlore.dev>
-References: <119516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.wayland: init at 0.2
+Date: Thu, 15 Apr 2021 07:27:30 +0000
+Message-ID: <119429.rc613821518@nixpkgs.nixlore.dev>
+In-Reply-To: <119429.patch.fe0c35ba89c2@nixpkgs.nixlore.dev>
+References: <119429@nixpkgs.nixlore.dev> <119429.patch.fe0c35ba89c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119516#issuecomment-820186570
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119429#discussion_r613821518
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119516` at 3af3211b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/ocaml-modules/wayland/default.nix b/pkgs/development/ocaml-modules/wayland/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/talex5/ocaml-wayland/releases/download/v${version}/wayland-v${version}.tbz";
+> +    sha256 = "4eb323e42a8c64e9e49b15a588342bfcc1e99640305cb261d128c75612d9458c";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    xmlm
 
-  1 package built successfully:
-
-- gh (github-cli)
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/go-modules/generic/default.nix:220:5:
-```
-    |
-220 |     installPhase = args.installPhase or ''
-    |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild`.
-
-Near pkgs/development/go-modules/generic/default.nix:145:5:
-```
-    |
-145 |     buildPhase = args.buildPhase or ''
-    |     ^
-```
---------
-
-Result of `nixpkgs-review pr 119516` at 9e4a9540 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- gh (github-cli)
+The `xmlm` library needs not be propagated (only used to build the `wayland-scanner-ocaml` binary program.
