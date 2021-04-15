@@ -1,73 +1,162 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sparse: 0.11.2 -> 0.12.0
-Date: Thu, 15 Apr 2021 22:03:56 +0000
-Message-ID: <119580.patch.1fb145c0b2da@nixpkgs.nixlore.dev>
-In-Reply-To: <119580@nixpkgs.nixlore.dev>
-References: <119580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf: 3.15.7 -> 3.15.8
+Date: Thu, 15 Apr 2021 22:12:56 +0000
+Message-ID: <119574.c820761909@nixpkgs.nixlore.dev>
+In-Reply-To: <119574@nixpkgs.nixlore.dev>
+References: <119574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119580/commits/1fb145c0b2da361b4da648d7d108994b9f525b64
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119574#issuecomment-820761909
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sparse/default.nix         | 23 ++++++++++---------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+Result of `nixpkgs-review pr 119574` at cec8914f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/sparse/default.nix b/pkgs/development/python-modules/sparse/default.nix
-index 93ffa89c76c4..d958fd2ed703 100644
---- a/pkgs/development/python-modules/sparse/default.nix
-+++ b/pkgs/development/python-modules/sparse/default.nix
-@@ -2,38 +2,39 @@
- , buildPythonPackage
- , fetchPypi
- , isPy3k
--, dask
-+, numba
- , numpy
- , scipy
--, numba
--, pytest
-+  # Test Inputs
-+, pytestCheckHook
-+, dask
- }:
- 
- buildPythonPackage rec {
-   pname = "sparse";
--  version = "0.11.2";
-+  version = "0.12.0";
- 
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "bc5c35dbc81242237feb7a8e1f7d9c5e9dd9bb0910f6ec55f50dcc379082864f";
-+    sha256 = "2c95c3b8ee00211a5aa4ef5e46006d25bf35009a66e406b7ea9b25b327fb9516";
-   };
- 
--  checkInputs = [ pytest dask ];
-   propagatedBuildInputs = [
-+    numba
-     numpy
-     scipy
--    numba
-   ];
-+  checkInputs = [ pytestCheckHook dask ];
- 
--  checkPhase = ''
--    pytest sparse
--  '';
-+  pythonImportsCheck = [ "sparse" ];
- 
-   meta = with lib; {
-     description = "Sparse n-dimensional arrays computations";
--    homepage = "https://github.com/pydata/sparse/";
-+    homepage = "https://sparse.pydata.org/en/stable/";
-+    changelog = "https://sparse.pydata.org/en/stable/changelog.html";
-+    downloadPage = "https://github.com/pydata/sparse/releases/tag/${version}";
-     license = licenses.bsd3;
-     maintainers = [ maintainers.costrouc ];
-   };
+  193 packages marked as broken and skipped:
+
+- clickhouse
+- gnome3.gnome-books
+- gnome3.gnome-documents
+- gnunet-gtk
+- gtkd
+- libnats-c
+- libsForQt5.openbr
+- libsForQt512.akonadi-calendar
+- libsForQt512.akonadi-contacts
+- libsForQt512.akonadi-import-wizard
+- ...
+
+  2 packages failed to build:
+
+- python38Packages.gpapi <https://gist.github.com/474d67b2e4c51e3680165d23051aff29>
+- python39Packages.gpapi <https://gist.github.com/3433b9c5dd852f434b40186b374b1826>
+
+  770 packages skipped due to time constraints:
+
+- MIDIVisualizer
+- adapta-gtk-theme
+- almanah
+- anbox
+- anki
+- ankisyncd
+- apache-airflow
+- apkid
+- apostrophe
+- aravis
+- ...
+
+  32 packages built successfully:
+
+- criu
+- grpc
+- nanopb
+- protobuf (protobuf3_15)
+- protobufc
+- python38Packages.PyChromecast
+- python38Packages.aioesphomeapi
+- python38Packages.googleapis-common-protos
+- python38Packages.libarcus
+- python38Packages.mypy-protobuf
+- python38Packages.mysql-connector
+- python38Packages.proto-plus
+- python38Packages.protobuf
+- python38Packages.protobuf3-to-dict
+- python38Packages.pymumble
+- python38Packages.s2clientprotocol
+- python38Packages.snakebite
+- python38Packages.tensorboard-plugin-profile
+- python39Packages.PyChromecast
+- python39Packages.aioesphomeapi
+- python39Packages.googleapis-common-protos
+- python39Packages.libarcus
+- python39Packages.mypy-protobuf
+- python39Packages.mysql-connector
+- python39Packages.proto-plus
+- python39Packages.protobuf
+- python39Packages.protobuf3-to-dict
+- python39Packages.pymumble
+- python39Packages.s2clientprotocol
+- python39Packages.snakebite
+- python39Packages.tensorboard-plugin-profile
+- riemann_c_client
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 119574` at cec8914f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  185 packages marked as broken and skipped:
+
+- chaps
+- gnome3.gnome-books
+- gnome3.gnome-documents
+- gnunet-gtk
+- libnats-c
+- libsForQt5.openbr
+- libsForQt512.akonadi-calendar
+- libsForQt512.akonadi-contacts
+- libsForQt512.akonadi-import-wizard
+- libsForQt512.akonadiconsole
+- ...
+
+  2 packages failed to build:
+
+- python38Packages.gpapi <https://gist.github.com/6d5c9bd54791e4eb956769a70b1a67e6>
+- python39Packages.gpapi <https://gist.github.com/5829f85d1a40761b71ba41bebc5c7b39>
+
+  906 packages skipped due to time constraints:
+
+- MIDIVisualizer
+- adapta-gtk-theme
+- almanah
+- amarok (amarok-kf5)
+- anbox
+- angelfish
+- anki
+- ankisyncd
+- apache-airflow
+- apkid
+- ...
+
+  33 packages built successfully:
+
+- grpc
+- libphonenumber
+- nanopb
+- protobuf (protobuf3_15)
+- protobufc
+- python38Packages.PyChromecast
+- python38Packages.aioesphomeapi
+- python38Packages.googleapis-common-protos
+- python38Packages.libarcus
+- python38Packages.mypy-protobuf
+- python38Packages.mysql-connector
+- python38Packages.proto-plus
+- python38Packages.protobuf
+- python38Packages.protobuf3-to-dict
+- python38Packages.pymumble
+- python38Packages.s2clientprotocol
+- python38Packages.snakebite
+- python38Packages.tensorboard-plugin-profile
+- python39Packages.PyChromecast
+- python39Packages.aioesphomeapi
+- python39Packages.googleapis-common-protos
+- python39Packages.libarcus
+- python39Packages.mypy-protobuf
+- python39Packages.mysql-connector
+- python39Packages.proto-plus
+- python39Packages.protobuf
+- python39Packages.protobuf3-to-dict
+- python39Packages.pymumble
+- python39Packages.s2clientprotocol
+- python39Packages.snakebite
+- python39Packages.tensorboard-plugin-profile
+- riemann_c_client
+- rubyPackages_3_0.cld3
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
