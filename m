@@ -1,20 +1,27 @@
-From: "JonathanILevi" <JonathanILevi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: DMD Marked Broken
-Date: Thu, 15 Apr 2021 16:03:42 +0000
-Message-ID: <119548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] spotify-adblock: init at 1.4
+Date: Thu, 15 Apr 2021 16:06:44 +0000
+Message-ID: <119367.rc614202263@nixpkgs.nixlore.dev>
+In-Reply-To: <119367.patch.ba556122ca13@nixpkgs.nixlore.dev>
+References: <119367@nixpkgs.nixlore.dev> <119367.patch.ba556122ca13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119548
-X-GitHub-Login: JonathanILevi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119367#discussion_r614202263
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 @ThomasMader @lionello
+> diff --git a/pkgs/applications/audio/spotify/spotify-adblock.nix b/pkgs/applications/audio/spotify/spotify-adblock.nix
+> @@ -0,0 +1,217 @@
+> +{ fetchFromGitHub, spotify, spotify-unwrapped,
+> +  gtk3, libxkbcommon, # spotify-unwrapped-1.1.55.498
+> +  # copy paste from spotify/default.nix:
+> +  fetchurl, lib, stdenv, squashfsTools, xorg, alsaLib, makeWrapper, openssl, freetype
 
-DMD, on Master and Unstable, is marked as broken (88513c0) because hydra was failing to build it.  What is causing this issue? I just successfully built is on my rig.
-
-The commit to update DMD to 2.095.1 (7e05c58) was done since it was marked as broken but not remove it.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/119548
+```suggestion
+{ fetchFromGitHub, spotify, spotify-unwrapped
+, gtk3, libxkbcommon # spotify-unwrapped-1.1.55.498
+  # copy paste from spotify/default.nix:
+, fetchurl, lib, stdenv, squashfsTools, xorg, alsaLib, makeWrapper, openssl, freetype
+```
