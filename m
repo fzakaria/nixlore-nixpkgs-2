@@ -1,19 +1,24 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnetCorePackages.sdk_5_0: 5.0.200 -> 5.0.202 and fix build failure of `osu-lazer` and `ryujinx`
-Date: Thu, 15 Apr 2021 16:58:54 +0000
-Message-ID: <119456.r636924091@nixpkgs.nixlore.dev>
-In-Reply-To: <119456@nixpkgs.nixlore.dev>
-References: <119456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sysbench: avoid using flags specific to the build machine
+Date: Thu, 15 Apr 2021 16:59:00 +0000
+Message-ID: <119463.rc614242666@nixpkgs.nixlore.dev>
+In-Reply-To: <119463.patch.9f3eda1b6d4d@nixpkgs.nixlore.dev>
+References: <119463@nixpkgs.nixlore.dev> <119463.patch.9f3eda1b6d4d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119456#pullrequestreview-636924091
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119463#discussion_r614242666
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/misc/sysbench/default.nix b/pkgs/development/tools/misc/sysbench/default.nix
+> @@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "1sanvl2a52ff4shj62nw395zzgdgywplqvwip74ky8q7s6qjf5qy";
+>    };
+>  
+> +  configureFlags = [ "--with-gcc-arch=unknown" ];
 
-LGTM, thanks for your work!
-
-Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
+```suggestion
+  configureFlags = [ "--without-gcc-arch" ];
+```
