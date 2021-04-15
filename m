@@ -1,19 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dramaturg" <dramaturg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igraph: 0.9.1 -> 0.9.2
-Date: Thu, 15 Apr 2021 06:44:21 +0000
-Message-ID: <119447.c820161114@nixpkgs.nixlore.dev>
-In-Reply-To: <119447@nixpkgs.nixlore.dev>
-References: <119447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exoscale-cli: 1.27.1 -> 1.27.2
+Date: Thu, 15 Apr 2021 06:48:37 +0000
+Message-ID: <119488.r636323738@nixpkgs.nixlore.dev>
+In-Reply-To: <119488@nixpkgs.nixlore.dev>
+References: <119488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119447#issuecomment-820161114
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119488#pullrequestreview-636323738
+X-GitHub-Login: dramaturg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * yacc is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+Approved.
 
-@rmcgibbo There is no `yacc` in `buildInputs`.
+Builds and runs fine
 
-Correcting that in https://github.com/jtojnar/nixpkgs-hammering/pull/104.
+Reviewed-by: dramaturg <dramaturg@users.noreply.github.com>
