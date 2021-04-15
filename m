@@ -1,15 +1,27 @@
-From: "gares" <gares@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update elpi
-Date: Thu, 15 Apr 2021 19:19:29 +0000
-Message-ID: <119547.c820673378@nixpkgs.nixlore.dev>
-In-Reply-To: <119547@nixpkgs.nixlore.dev>
-References: <119547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.pysmartapp, python3Packages.pysmartthings, python3Packages.smhi, python3Packages.homeconnect
+Date: Thu, 15 Apr 2021 19:43:48 +0000
+Message-ID: <119555.rc614345284@nixpkgs.nixlore.dev>
+In-Reply-To: <119555.rc614323550@nixpkgs.nixlore.dev>
+References: <119555@nixpkgs.nixlore.dev> <119555.rc614323550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119547#issuecomment-820673378
-X-GitHub-Login: gares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119555#discussion_r614345284
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build coqPackages_8_11.coq-elpi coqPackages_8_11.hierarchy-builder coqPackages_8_12.coq-elpi coqPackages_8_12.hierarchy-builder coqPackages_8_13.coq-elpi coqPackages_8_13.hierarchy-builder
+> diff --git a/pkgs/development/python-modules/pysmartapp/default.nix b/pkgs/development/python-modules/pysmartapp/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    six
+> +    httpsig
+> +  ];
+> +
+> +  doCheck = false;
+
+The upstream repo contains [tests](https://github.com/andrewsayre/pysmartapp/tree/master/tests).
