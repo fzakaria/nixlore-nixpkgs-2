@@ -1,62 +1,61 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neocomp: 2019-03-12 -> unstable-2021-04-06
-Date: Thu, 15 Apr 2021 08:47:45 +0000
-Message-ID: <119512.c820243271@nixpkgs.nixlore.dev>
-In-Reply-To: <119512@nixpkgs.nixlore.dev>
-References: <119512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mx-puppet-discord: init at 2021-01-22
+Date: Thu, 15 Apr 2021 08:51:56 +0000
+Message-ID: <119510.c820246005@nixpkgs.nixlore.dev>
+In-Reply-To: <119510@nixpkgs.nixlore.dev>
+References: <119510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119512#issuecomment-820243271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119510#issuecomment-820246005
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119512` at 931c66a0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 119510` at c2db6eb8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- neocomp
+- mx-puppet-discord
 
   4 suggestions:
 
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-docbook_xml_dtd_45 is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
 
-Near pkgs/applications/window-managers/neocomp/default.nix:38:3:
+Near pkgs/development/node-packages/node-env.nix:409:14:
 ```
-   |
-38 |   buildInputs = [
-   |   ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-docbook-xsl-nons is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/applications/window-managers/neocomp/default.nix:38:3:
-```
-   |
-38 |   buildInputs = [
-   |   ^
+    |
+409 |       inherit dontNpmInstall preRebuild unpackPhase buildPhase;
+    |              ^
 ```
 - warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
 
-asciidoc is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+util-linux is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
 
-Near pkgs/applications/window-managers/neocomp/default.nix:38:3:
+Near pkgs/development/node-packages/node-env.nix:401:7:
 ```
-   |
-38 |   buildInputs = [
-   |   ^
+    |
+401 |       buildInputs = [ tarWrapper python nodejs ]
+    |       ^
 ```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-pkg-config is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+`installPhase` should probably contain `runHook preInstall`.
 
-Near pkgs/applications/window-managers/neocomp/default.nix:38:3:
+Near pkgs/development/node-packages/node-env.nix:416:7:
 ```
-   |
-38 |   buildInputs = [
-   |   ^
+    |
+416 |       installPhase = ''
+    |       ^
+```
+- warning: unused-argument
+
+Unused argument: `runtimeShell`.
+Near pkgs/servers/mx-puppet-discord/default.nix:1:47:
+```
+  |
+1 | { stdenv, fetchFromGitHub, pkgs, lib, nodejs, runtimeShell }:
+  |                                               ^
 ```
