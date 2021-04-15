@@ -1,17 +1,21 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscodium: 1.55.0 -> 1.55.2
-Date: Thu, 15 Apr 2021 09:28:20 +0000
-Message-ID: <119392.c820277275@nixpkgs.nixlore.dev>
-In-Reply-To: <119392@nixpkgs.nixlore.dev>
-References: <119392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qutebrowser: 2.1.1 -> 2.2.0
+Date: Thu, 15 Apr 2021 09:32:42 +0000
+Message-ID: <119376.c820279986@nixpkgs.nixlore.dev>
+In-Reply-To: <119376@nixpkgs.nixlore.dev>
+References: <119376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119392#issuecomment-820277275
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119376#issuecomment-820279986
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hijack for a nitpick: vscodium is using the wrong icon in /share/applications/codium.desktop
+Thanks a lot @The-Compiler! I think we found a nice solution which will work on any OS.
 
-![vscodium-wrong-desktop-icon](https://user-images.githubusercontent.com/12958815/114847089-9babe880-9ddd-11eb-8144-10285d56cedb.png)
+I pushed a commit which, at the moment, adds the following to the wrapper (obtained from `lib.getVersion qtwebengine`):
+```
+export QUTE_QTWEBENGINE_VERSION_OVERRIDE='5.15.3-a059e74'
+```
+It seems like qutebrowser's version parser has no problems with the commit hash after the version.
