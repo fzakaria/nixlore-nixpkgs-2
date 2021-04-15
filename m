@@ -1,35 +1,47 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netbsd: fix cross-compilation to NetBSD
-Date: Thu, 15 Apr 2021 03:28:01 +0000
-Message-ID: <119508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] netbsd: bison -> byacc
+Date: Thu, 15 Apr 2021 03:28:02 +0000
+Message-ID: <119508.patch.04297b6a3b15@nixpkgs.nixlore.dev>
+In-Reply-To: <119508@nixpkgs.nixlore.dev>
+References: <119508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119508/commits/04297b6a3b15d03ff8078c103dc158b72110b060
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-With these changes, I was able to cross-compile a statically linked NetBSD program from Linux, which I then tested on NetBSD:
-```
-nix-build -A pkgsCross.amd64-netbsd.pkgsStatic.netbsd.column
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+These are only mostly compatible, and libc won't build with bison.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119508
-base-commit: b60fc421303bf221df49bd1470e7912647f93f36
+ pkgs/os-specific/bsd/netbsd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
+index 2efa775c0163..c658ee578cca 100644
+--- a/pkgs/os-specific/bsd/netbsd/default.nix
++++ b/pkgs/os-specific/bsd/netbsd/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, stdenvNoCC, fetchcvs, lib, groff, mandoc, zlib, bison, flex
++{ stdenv, stdenvNoCC, fetchcvs, lib, groff, mandoc, zlib, byacc, flex
+ , makeSetupHook, writeText, buildPackages, splicePackages, symlinkJoin }:
+ 
+ let
+@@ -575,7 +575,7 @@ let
+     sha256 = "0630lbvz6v4ic13bfg8ccwfhqkgcv76bfdw9f36rfsnwfgpxqsmq";
+     meta.platforms = lib.platforms.netbsd;
+     nativeBuildInputs = [ makeMinimal install mandoc groff flex
+-                          bison genassym gencat lorder tsort statHook ];
++                          byacc genassym gencat lorder tsort statHook ];
+     extraPaths = [ sys.src ld_elf_so.src ];
+   };
+ 
+@@ -599,7 +599,7 @@ let
+                    librpcsvc.src libutil.src librt.src libcrypt.src ];
+     buildInputs = [ buildPackages.netbsd.headers csu ];
+     nativeBuildInputs = [ makeMinimal install mandoc groff flex
+-                          bison genassym gencat lorder tsort statHook ];
++                          byacc genassym gencat lorder tsort statHook ];
+     NIX_CFLAGS_COMPILE = "-B${csu}/lib";
+     meta.platforms = lib.platforms.netbsd;
+     SHLIBINSTALLDIR = "$(out)/lib";
