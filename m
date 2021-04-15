@@ -1,55 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libminc: hdf5 -> hdf5_1_10
-Date: Thu, 15 Apr 2021 23:06:29 +0000
-Message-ID: <119572.c820785629@nixpkgs.nixlore.dev>
-In-Reply-To: <119572@nixpkgs.nixlore.dev>
-References: <119572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Update emacs modes
+Date: Thu, 15 Apr 2021 23:07:31 +0000
+Message-ID: <119583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119572#issuecomment-820785629
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119583
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119572` at a7e66532 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package skipped due to time constraints:
+###### Things done
 
-- minc_widgets
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  11 packages built successfully:
-
-- EBTKS
-- bicgl
-- bicpl
-- conglomerate
-- ezminc
-- inormalize
-- libminc
-- minc_tools
-- mni_autoreg
-- n3
-- oobicpl
-
---------
-
-Result of `nixpkgs-review pr 119572` at a7e66532 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package skipped due to time constraints:
-
-- minc_widgets
-
-  11 packages built successfully:
-
-- EBTKS
-- bicgl
-- bicpl
-- conglomerate
-- ezminc
-- inormalize
-- libminc
-- minc_tools
-- mni_autoreg
-- n3
-- oobicpl
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119583
+base-commit: 3cee82ace355697555105624f3bb97d0649aa5e6
