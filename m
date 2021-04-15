@@ -1,19 +1,17 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kmail: fix calling ext. applications
-Date: Wed, 14 Apr 2021 22:49:36 +0000
-Message-ID: <108824.c819898799@nixpkgs.nixlore.dev>
-In-Reply-To: <108824@nixpkgs.nixlore.dev>
-References: <108824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] readline80 -> readline81
+Date: Thu, 15 Apr 2021 07:28:30 +0000
+Message-ID: <108721.c820187435@nixpkgs.nixlore.dev>
+In-Reply-To: <108721@nixpkgs.nixlore.dev>
+References: <108721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108824#issuecomment-819898799
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108721#issuecomment-820187435
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> libsForQt5.kmail: Ask if output path share/doc (5.6M) could be split with outputs = [ ... "doc" ];
-> ```
+OK, I rebuilt the few derivations that still used `readline80` with `readline81`, everything looks :+1: 
 
-See 2e2ab21 - is that what you asked for?
+Sorry for not noticing those conflicts earlier.
