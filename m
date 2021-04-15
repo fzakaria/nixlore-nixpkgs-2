@@ -1,58 +1,22 @@
-From: "jdelStrother" <jdelStrother@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/71] Native support for Apple Silicon
-Date: Wed, 14 Apr 2021 14:57:24 +0000
-Message-ID: <105026.c819585042@nixpkgs.nixlore.dev>
+Date: Thu, 15 Apr 2021 02:42:41 +0000
+Message-ID: <105026.c820016000@nixpkgs.nixlore.dev>
 In-Reply-To: <105026@nixpkgs.nixlore.dev>
 References: <105026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-819585042
-X-GitHub-Login: jdelStrother
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-820016000
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For what it's worth, here's how I've been using it:
-
-Clone https://github.com/thefloweringash/nixpkgs to ~/Developer/vendor/nixpkgs, and check out the apple-silicon branch
-
-For casual tests, you can run individual packages via nix-shell - eg:
-
-```sh
-nix-shell --argstr system aarch64-darwin -I nixpkgs=/Users/jon/Developer/vendor/nixpkgs -p nodejs-15_x
+The easy way to get started from scratch on an M1 computer is to run the regular installer which will install x86_64-darwin under rosetta. Then make sure that nix knows which platforms are supported, with the following in `/etc/nix/nix.conf`:
+```
+extra-platforms = x86_64-darwin aarch64-darwin
 ```
 
-will give you M1-native `node`.
+For testing individual packages, switching to the branch and evaluating with `localSystem = "aarch64-darwin"` should be sufficient.
 
-
-In a full-blown project with many dependencies, I use `niv` to manage sources. I've added the apple-silicon branch - 
-```shellsession
-$ niv add thefloweringash/nixpkgs -n apple-silicon -b apple-silicon
-```
- and then mix-and-match x86 & arm sources depending on which packages are working on the M1. Here's a sample of my shell.nix :
-
-```nix
-{
-  sources ? import ./nix/sources.nix,
-  pkgs ? import sources.nixpkgs {},
-  apple ? import sources.apple-silicon { localSystem = "aarch64-darwin"; }
-}:
-let
-  gems = pkgs.callPackage ./nix/bundlerEnv.nix { };
-  nodejs = apple.nodejs-15_x;
-in pkgs.mkShell {
-  buildInputs = [
-    nodejs
-    (apple.yarn.override { inherit nodejs; })
-    apple.memcached
-    pkgs.sox
-    pkgs.ffmpeg
-    gems
-  ];
-}
-```
-
-which gives me M1 node/yarn/memcached, and Rosetta sox/ffmpeg/ruby.
-
-
-(This isn't totally the full story - that's going to force aarch64-darwin binaries on all users of shell.nix, even on an intel mac, which is probably not going to go well.  So in my full config I check for the presence of a `./nix/m1` file and conditionally use the `apple` source package based on that. I can share it if it sounds interesting, but I think it's pretty hacky, would be interested to see what a better approach would be...)
+For testing that this branch does what it says it does, and doesn't break x86_64-darwin, I've been using this test: https://gist.github.com/thefloweringash/62d7b3f3e71cdc97c92fdcd320a492ad. I was waiting for the dependent pull requests to settle, so I haven't run it in a while. I also just noticed that I was ignoring the bootstrap tools internal test, so that will likely fail on cross and aarch64-darwin.
