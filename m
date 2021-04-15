@@ -1,75 +1,69 @@
 From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pysmart-smartx: init at 0.3.10
-Date: Thu, 15 Apr 2021 21:21:43 +0000
-Message-ID: <119573.patch.ff795a714b54@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pymdstat: init at 0.4.2
+Date: Thu, 15 Apr 2021 21:21:44 +0000
+Message-ID: <119573.patch.fb46c46761c7@nixpkgs.nixlore.dev>
 In-Reply-To: <119573@nixpkgs.nixlore.dev>
 References: <119573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119573/commits/ff795a714b5488c18d0bb73ad9ab8ef3b6328472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119573/commits/fb46c46761c7d720ba4e93959625bd02e690c619
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysmart-smartx/default.nix | 36 +++++++++++++++++++
+ .../python-modules/pymdstat/default.nix       | 30 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysmart-smartx/default.nix
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymdstat/default.nix
 
-diff --git a/pkgs/development/python-modules/pysmart-smartx/default.nix b/pkgs/development/python-modules/pysmart-smartx/default.nix
+diff --git a/pkgs/development/python-modules/pymdstat/default.nix b/pkgs/development/python-modules/pymdstat/default.nix
 new file mode 100644
-index 000000000000..66b789668a01
+index 000000000000..54c209697861
 --- /dev/null
-+++ b/pkgs/development/python-modules/pysmart-smartx/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/pymdstat/default.nix
+@@ -0,0 +1,30 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, isPy3k
-+, future
-+, pytestCheckHook
-+, mock
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pysmart-smartx";
-+  version = "0.3.10";
++  pname = "pymdstat";
++  version = "0.4.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "smartxworks";
-+    repo = "pySMART";
++    owner = "nicolargo";
++    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "1irl4nlgz3ds3aikraa9928gzn6hz8chfh7jnpmq2q7d2vqbdrjs";
++    sha256 = "01hj8vyd9f7610sqvzphpr033rvnazbwvl11gi18ia3yqlnlncp0";
 +  };
 +
-+  propagatedBuildInputs = [ future ];
++  checkPhase = ''
++    ${python.interpreter} $src/unitest.py
++  '';
 +
-+  # tests require contextlib.nested
-+  doCheck = !isPy3k;
-+
-+  checkInputs = [ pytestCheckHook mock ];
-+
-+  pythonImportsCheck = [ "pySMART" ];
++  pythonImportsCheck = [ "pymdstat" ];
 +
 +  meta = with lib; {
-+    description = "It's a fork of pySMART with lots of bug fix and enhances";
-+    homepage = "https://github.com/smartxworks/pySMART";
++    description = "A pythonic library to parse Linux /proc/mdstat file";
++    homepage = "https://github.com/nicolargo/pymdstat";
 +    maintainers = with maintainers; [ rhoriguchi ];
-+    license = licenses.gpl2Only;
++    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 599fdc92edab..855d63081cd6 100644
+index 855d63081cd6..38a709268846 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6357,6 +6357,8 @@ in {
+@@ -5995,6 +5995,8 @@ in {
  
-   pysmb = callPackage ../development/python-modules/pysmb { };
+   pymc3 = callPackage ../development/python-modules/pymc3 { };
  
-+  pysmart-smartx = callPackage ../development/python-modules/pysmart-smartx { };
++  pymdstat = callPackage ../development/python-modules/pymdstat { };
 +
-   pysmbc = callPackage ../development/python-modules/pysmbc { };
+   pymediainfo = callPackage ../development/python-modules/pymediainfo { };
  
-   pysmf = callPackage ../development/python-modules/pysmf { };
+   pymediaroom = callPackage ../development/python-modules/pymediaroom { };
