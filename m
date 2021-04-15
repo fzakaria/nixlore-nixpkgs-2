@@ -1,36 +1,41 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos/tinc: don't run as nogroup
-Date: Thu, 15 Apr 2021 18:59:54 +0000
-Message-ID: <119559.patch.6d78463a0812@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/telegraf: don't run as nogroup
+Date: Thu, 15 Apr 2021 18:59:55 +0000
+Message-ID: <119559.patch.1cdcb5e194e9@nixpkgs.nixlore.dev>
 In-Reply-To: <119559@nixpkgs.nixlore.dev>
 References: <119559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119559/commits/6d78463a08120f060b3c730acf3984ae032361c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119559/commits/1cdcb5e194e9125f76b18c2a59ee7b4817449e0e
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/tinc.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ nixos/modules/services/monitoring/telegraf.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/services/networking/tinc.nix b/nixos/modules/services/networking/tinc.nix
-index b6afd83a9abd..f71bc6e1e585 100644
---- a/nixos/modules/services/networking/tinc.nix
-+++ b/nixos/modules/services/networking/tinc.nix
-@@ -427,9 +427,12 @@ in
-       nameValuePair ("tinc.${network}") ({
-         description = "Tinc daemon user for ${network}";
-         isSystemUser = true;
-+        group = "tinc.${network}";
-       })
-     );
--
-+    users.groups = flip mapAttrs' cfg.networks (network: _:
-+      nameValuePair "tinc.${network}" {}
-+    );
-   };
+diff --git a/nixos/modules/services/monitoring/telegraf.nix b/nixos/modules/services/monitoring/telegraf.nix
+index bc30ca3b77cf..176a1635b587 100644
+--- a/nixos/modules/services/monitoring/telegraf.nix
++++ b/nixos/modules/services/monitoring/telegraf.nix
+@@ -73,6 +73,7 @@ in {
+         ExecReload="${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+         RuntimeDirectory = "telegraf";
+         User = "telegraf";
++        Group = "telegraf";
+         Restart = "on-failure";
+         # for ping probes
+         AmbientCapabilities = [ "CAP_NET_RAW" ];
+@@ -81,7 +82,10 @@ in {
  
-   meta.maintainers = with maintainers; [ minijackson ];
+     users.users.telegraf = {
+       uid = config.ids.uids.telegraf;
++      group = "telegraf";
+       description = "telegraf daemon user";
+     };
++
++    users.groups.telegraf = {};
+   };
+ }
