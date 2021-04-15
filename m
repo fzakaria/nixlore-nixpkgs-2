@@ -1,74 +1,40 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] chromiumDev: Fix the build
-Date: Thu, 15 Apr 2021 16:59:15 +0000
-Message-ID: <119551.patch.4be8cea2cf4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] chromium: get-commit-message.py: Deduplicate the CVE list
+Date: Thu, 15 Apr 2021 16:59:16 +0000
+Message-ID: <119551.patch.3f9c5da7251c@nixpkgs.nixlore.dev>
 In-Reply-To: <119551@nixpkgs.nixlore.dev>
 References: <119551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119551/commits/4be8cea2cf4ab511af7ba5f83f8dd5cf399d57c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119551/commits/3f9c5da7251c0e1db0c37fdba2f5b677a8ffc4cf
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mixing Python 2 and Python 3 causes issues with the Python dependencies.
-
-(cherry picked from commit acf402b0c086fff4eb2cbbeadce34b229d0dec0e)
+(cherry picked from commit de2edb81da1ad1d73cc02bca86bb65823b070702)
 ---
- .../networking/browsers/chromium/browser.nix      |  1 -
- .../networking/browsers/chromium/common.nix       | 15 +++++++++------
- 2 files changed, 9 insertions(+), 7 deletions(-)
+ .../networking/browsers/chromium/get-commit-message.py         | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
-index 4711e66a9c0c..b9a42e825f31 100644
---- a/pkgs/applications/networking/browsers/chromium/browser.nix
-+++ b/pkgs/applications/networking/browsers/chromium/browser.nix
-@@ -89,6 +89,5 @@ mkChromiumDerivation (base: rec {
-       then ["aarch64-linux" "x86_64-linux"]
-       else [];
-     timeout = 172800; # 48 hours (increased from the Hydra default of 10h)
--    broken = elem channel [ "dev" ];
-   };
- })
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index ae15421c1b71..fec04a6af285 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -7,7 +7,7 @@
- , xdg_utils, yasm, nasm, minizip, libwebp
- , libusb1, pciutils, nss, re2
+diff --git a/pkgs/applications/networking/browsers/chromium/get-commit-message.py b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
+index 1aafc6147fd9..e14e36426439 100755
+--- a/pkgs/applications/networking/browsers/chromium/get-commit-message.py
++++ b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
+@@ -6,6 +6,8 @@
+ import re
+ import textwrap
  
--, python2Packages, python3Packages, perl, pkgconfig
-+, python2Packages, perl, pkgconfig
- , nspr, systemd, kerberos
- , utillinux, alsaLib
- , bison, gperf
-@@ -130,8 +130,6 @@ let
-       ninja which python2Packages.python perl pkgconfig
-       python2Packages.ply python2Packages.jinja2 nodejs
-       gnutar python2Packages.setuptools
--    ] ++ optionals (chromiumVersionAtLeast "91") [
--      python3Packages.python
-     ];
++from collections import OrderedDict
++
+ import feedparser
+ import requests
  
-     buildInputs = defaultDependencies ++ [
-@@ -159,10 +157,15 @@ let
-       "b5b80df7dafba8cafa4c6c0ba2153dfda467dfc9" # add dependency on opus in webcodecs
-       "1r4wmwaxz5xbffmj5wspv2xj8s32j9p6jnwimjmalqg3al2ba64x"
-     ) ++ optional (chromiumVersionAtLeast "90")
--      ./fix-missing-atspi2-dependency.patch
--    ++ optional (chromiumVersionAtLeast "91")
-+      ./patches/fix-missing-atspi2-dependency.patch
-+    ++ optionals (chromiumVersionAtLeast "91") [
-       ./patches/closure_compiler-Use-the-Java-binary-from-the-system.patch
--    ;
-+      (githubPatch
-+        # Revert "Reland #7 of "Force Python 3 to be used in build.""
-+        "38b6a9a8e5901766613879b6976f207aa163588a"
-+        "1lvxbd7rl6hz5j6kh6q83yb6vd9g7anlqbai8g1w1bp6wdpgwvp9"
-+      )
-+    ];
- 
-     postPatch = ''
-       # remove unused third-party
+@@ -30,6 +32,7 @@ for entry in feed.entries:
+             fixes += " " + zero_days.group(0)
+         print('\n' + '\n'.join(textwrap.wrap(fixes, width=72)))
+     if cve_list := re.findall(r'CVE-[^: ]+', content):
++        cve_list = list(OrderedDict.fromkeys(cve_list))  # Remove duplicates but preserve the order
+         cve_string = ' '.join(cve_list)
+         print("\nCVEs:\n" + '\n'.join(textwrap.wrap(cve_string, width=72)))
+     break  # We only care about the most recent stable channel update
