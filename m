@@ -1,27 +1,19 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/peertube: init service
-Date: Thu, 15 Apr 2021 11:31:06 +0000
-Message-ID: <119110.rc613988626@nixpkgs.nixlore.dev>
-In-Reply-To: <119110.rc613666283@nixpkgs.nixlore.dev>
-References: <119110@nixpkgs.nixlore.dev> <119110.rc613666283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devilutionx: 1.2.0 -> 1.2.1
+Date: Thu, 15 Apr 2021 11:32:21 +0000
+Message-ID: <119395.c820352693@nixpkgs.nixlore.dev>
+In-Reply-To: <119395@nixpkgs.nixlore.dev>
+References: <119395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#discussion_r613988626
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119395#issuecomment-820352693
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
-> @@ -0,0 +1,431 @@
-> [...]
-> +    };
-> +
-> +    settings = lib.mkOption {
-> +      type = settingsFormat.type;
-> +      description = "Configuration for peertube";
-> +    };
-> +
-> +    extraSettings = lib.mkOption {
-
-Fixed.
+@karolchmist do you see any warnings in the console when you launch this? For example:
+```
+INFO: SFileOpenFile: Not found: ui_art\hero0.pcx
+INFO: Failed to load image meta
+```
