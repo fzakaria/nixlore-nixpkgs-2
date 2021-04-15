@@ -1,36 +1,78 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sayonara: 1.6.0-beta6 -> 1.6.0-beta7
-Date: Thu, 15 Apr 2021 07:28:50 +0000
-Message-ID: <119518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sayonara: 1.6.0-beta6 -> 1.6.0-beta7, add python & update script
+Date: Thu, 15 Apr 2021 07:28:51 +0000
+Message-ID: <119518.patch.f028bddd421f@nixpkgs.nixlore.dev>
+In-Reply-To: <119518@nixpkgs.nixlore.dev>
+References: <119518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119518/commits/f028bddd421f44bdace86458c07018827526b78e
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- Closes #119419
-- Closes #119420
-- Adds update script
-- Matching pname with attribute so the update script works
-  `sayonara` seems to be used by more distros than `sayonara-player` judging by repology - https://repology.org/project/sayonara/versions vs https://repology.org/project/sayonara-player/versions
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119518
-base-commit: 7bf3b1fe952dcc59a8d3e9c5f6c99d6401ee49c7
+ pkgs/applications/audio/sayonara/default.nix | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/sayonara/default.nix b/pkgs/applications/audio/sayonara/default.nix
+index 722333134d90..651ac20db220 100644
+--- a/pkgs/applications/audio/sayonara/default.nix
++++ b/pkgs/applications/audio/sayonara/default.nix
+@@ -1,6 +1,7 @@
+ { mkDerivation
+ , cmake
+ , fetchFromGitLab
++, nix-update-script
+ , gst_all_1
+ , lib
+ , libpulseaudio
+@@ -11,17 +12,23 @@
+ , qttools
+ , taglib
+ , zlib
++, python3
+ }:
+ 
++let
++  py = python3.withPackages (ps: with ps; [
++    pydbus
++  ]);
++in
+ mkDerivation rec {
+-  pname = "sayonara-player";
+-  version = "1.6.0-beta6";
++  pname = "sayonara";
++  version = "1.6.0-beta7";
+ 
+   src = fetchFromGitLab {
+     owner = "luciocarreras";
+     repo = "sayonara-player";
+     rev = version;
+-    sha256 = "sha256-SbJS0DQvbW++CNXbuDHQxFlLRb1kTtDdIdHOqu0YxeQ=";
++    sha256 = "14svszfldx32vn937rszd21rgl31vb5kzs0hnrg41ygx0br61rvd";
+   };
+ 
+   nativeBuildInputs = [ cmake ninja pkg-config qttools ];
+@@ -32,6 +39,7 @@ mkDerivation rec {
+     qtbase
+     taglib
+     zlib
++    py
+   ]
+   ++ (with gst_all_1; [
+     gstreamer
+@@ -54,6 +62,12 @@ mkDerivation rec {
+     qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
+   '';
+ 
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = pname;
++    };
++  };
++
+   meta = with lib; {
+     description = "Sayonara music player";
+     homepage = "https://sayonara-player.com/";
