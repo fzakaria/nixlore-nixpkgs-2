@@ -1,25 +1,36 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sysbench: avoid using flags specific to the build machine
-Date: Thu, 15 Apr 2021 17:04:04 +0000
-Message-ID: <119463.rc614246083@nixpkgs.nixlore.dev>
-In-Reply-To: <119463.rc614242666@nixpkgs.nixlore.dev>
-References: <119463@nixpkgs.nixlore.dev> <119463.rc614242666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_12: Improve and extend the meta attributes
+Date: Thu, 15 Apr 2021 17:07:25 +0000
+Message-ID: <119550.c820590029@nixpkgs.nixlore.dev>
+In-Reply-To: <119550@nixpkgs.nixlore.dev>
+References: <119550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119463#discussion_r614246083
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119550#issuecomment-820590029
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/sysbench/default.nix b/pkgs/development/tools/misc/sysbench/default.nix
-> @@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
->      sha256 = "1sanvl2a52ff4shj62nw395zzgdgywplqvwip74ky8q7s6qjf5qy";
->    };
->  
-> +  configureFlags = [ "--with-gcc-arch=unknown" ];
+Result of `nixpkgs-review pr 119550` at 28887e7f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Actually, does it work if we set
-```suggestion
-  configureFlags = [ "--with-gcc-arch=${targetPlatform.config}" ];
+  2 packages skipped due to time constraints:
+
+- llvmPackages_12.clang-manpages
+- llvmPackages_12.compiler-rt
+
+  1 package built successfully:
+
+- llvmPackages_12.libunwind
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/compilers/llvm/12/compiler-rt/default.nix:52:5:
+```
+   |
+52 |     ./compiler-rt-codesign.patch # Revert compiler-rt commit that makes codesign mandatory
+   |     ^
 ```
