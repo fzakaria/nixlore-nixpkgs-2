@@ -1,19 +1,29 @@
-From: "noonien" <noonien@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/libvirtd: extraConfig goes first
-Date: Thu, 15 Apr 2021 18:41:03 +0000
-Message-ID: <119353.c820650730@nixpkgs.nixlore.dev>
-In-Reply-To: <119353@nixpkgs.nixlore.dev>
-References: <119353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailspring: 1.8.0 -> 1.9.0
+Date: Thu, 15 Apr 2021 18:45:29 +0000
+Message-ID: <119515.rc614310538@nixpkgs.nixlore.dev>
+In-Reply-To: <119515.rc614150492@nixpkgs.nixlore.dev>
+References: <119515@nixpkgs.nixlore.dev> <119515.rc614150492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119353#issuecomment-820650730
-X-GitHub-Login: noonien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119515#discussion_r614310538
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps I should have mentioned it previously, but, the motivation for this change is to permit improving security for accessing the libvirt socket.
+> diff --git a/pkgs/applications/networking/mailreaders/mailspring/default.nix b/pkgs/applications/networking/mailreaders/mailspring/default.nix
+> @@ -64,10 +68,12 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+> +    runHook postInstall
+>    '';
+>  
+>    postFixup = /* sh */ ''
+> -    substituteInPlace $out/share/applications/mailspring.desktop \
+> +    substituteInPlace $out/share/applications/Mailspring.desktop \
+>        --replace /usr/bin $out/bin
 
-Since accessing the libvirt socket can basically give users root access, (like the docker socket does), and, because due to the way the module is currently written, the only way of accessing the socket as a non-root user, is to add it to the libvirt group, which basically makes `sudo` authentication useless.
+> This does not match anything.
 
-The change I proposed, fixes this by allowing the necessary settings to be made so that libvirt can do SASL authentication, using PAM, which means adding a user to the libvirt group doesn't automatically give the user non-authenticated root access
+Fixed, thanks!
