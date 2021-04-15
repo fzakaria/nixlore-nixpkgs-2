@@ -1,31 +1,59 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waybar: 0.9.5 -> 0.9.7
-Date: Thu, 15 Apr 2021 19:37:06 +0000
-Message-ID: <119561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waybar: 0.9.5 -> 0.9.7
+Date: Thu, 15 Apr 2021 19:37:07 +0000
+Message-ID: <119561.patch.0fce3c1237c9@nixpkgs.nixlore.dev>
+In-Reply-To: <119561@nixpkgs.nixlore.dev>
+References: <119561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119561/commits/0fce3c1237c9f7c571bd0dc16d923a7f00dcaa26
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119561
-base-commit: 578acc7a42aaf6ecc31f75dc9fbc8919899762a0
+ pkgs/applications/misc/waybar/default.nix | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
+index d730f966347c..6a3f33db27e6 100644
+--- a/pkgs/applications/misc/waybar/default.nix
++++ b/pkgs/applications/misc/waybar/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , meson
+ , pkg-config
+ , ninja
+@@ -28,26 +27,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "waybar";
+-  version = "0.9.5";
++  version = "0.9.7";
+ 
+   src = fetchFromGitHub {
+     owner = "Alexays";
+     repo = "Waybar";
+     rev = version;
+-    sha256 = "1kzrgqaclfk6gcwhknxn28xl74gm5swipgn8kk8avacb4nsw1l9q";
++    sha256 = "17cn4d3dx92v40jd9vl41smp8hh3gf5chd1j2f7l1lrpfpnllg5x";
+   };
+ 
+-  patches = [
+-    # XXX: REMOVE ON NEXT VERSION BUMP
+-    # Fixes compatibility of the bluetooth and network modules with linux kernel
+-    # >=5.11
+-    # c.f. https://github.com/Alexays/Waybar/issues/994
+-    (fetchpatch {
+-      url = "https://patch-diff.githubusercontent.com/raw/Alexays/Waybar/pull/1015.patch";
+-      sha256 = "sha256-jQZEM3Yru2yxcXAzapU47DoAv4ZoabrV80dH42I2OFk=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     meson ninja pkg-config scdoc wrapGAppsHook cmake
+   ] ++ lib.optional withMediaPlayer gobject-introspection;
