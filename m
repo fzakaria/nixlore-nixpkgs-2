@@ -1,36 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] chromiumBeta: 90.0.4430.70 -> 90.0.4430.72
-Date: Thu, 15 Apr 2021 16:59:17 +0000
-Message-ID: <119551.patch.44ffe82a2e37@nixpkgs.nixlore.dev>
-In-Reply-To: <119551@nixpkgs.nixlore.dev>
-References: <119551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sagemaker: 2.34.0 -> 2.35.0
+Date: Thu, 15 Apr 2021 16:59:18 +0000
+Message-ID: <119545.merged.1618505958@nixpkgs.nixlore.dev>
+In-Reply-To: <119545@nixpkgs.nixlore.dev>
+References: <119545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119551/commits/44ffe82a2e37fdcc9f555e205c6fb978194a8d11
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119545
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 14ec94a2fe40e1d9524c32792680d887ee8cfe3a)
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 81f9eff820f1..61cd10df3d5b 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -18,9 +18,9 @@
-     }
-   },
-   "beta": {
--    "version": "90.0.4430.70",
--    "sha256": "0jnyqnqwdccv3i55grd12wr2w5ffxyzmj2l3c1i24xawf2zdzyym",
--    "sha256bin64": "1lv9gz6llphyvlvn92yw1cyhj4i6jzhy1l7hk01418prmhb4nfws",
-+    "version": "90.0.4430.72",
-+    "sha256": "0hw916j55lm3qnidfp92i8w6zywdd47rhihn9pn23b7ziz58ik55",
-+    "sha256bin64": "1ddj2pk4m26dpl1ja0r56fvm67c1z1hq5rq5an8px6ixy78s2760",
-     "deps": {
-       "gn": {
-         "version": "2021-02-09",
+Merged into master as 394019c2e333f19fc311a907c4a6bb57f9ce1a89.
