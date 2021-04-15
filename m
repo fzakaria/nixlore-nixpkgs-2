@@ -1,35 +1,33 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libminc: hdf5 -> hdf5_1_10
-Date: Thu, 15 Apr 2021 21:20:34 +0000
-Message-ID: <119572.patch.a7e6653290a0@nixpkgs.nixlore.dev>
-In-Reply-To: <119572@nixpkgs.nixlore.dev>
-References: <119572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add couple python dependencies
+Date: Thu, 15 Apr 2021 21:21:41 +0000
+Message-ID: <119573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119572/commits/a7e6653290a0e19f9ddd7789909c0d6d2d3f953f
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119573
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- unbreaks build broken by merge of #117584/669636256265f6e47cc75126b7b003c4554d0acb
-- needed due to libminc test segfault (https://github.com/BIC-MNI/libminc/issues/114)
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 289682b22558..a1747b4aad00 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15860,7 +15860,9 @@ in
- 
-   libmilter = callPackage ../development/libraries/libmilter { };
- 
--  libminc = callPackage ../development/libraries/libminc { };
-+  libminc = callPackage ../development/libraries/libminc {
-+    hdf5 = hdf5_1_10;
-+  };
- 
-   libmirage = callPackage ../misc/emulators/cdemu/libmirage.nix { };
- 
+Add glances optional dependencies
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119573
+base-commit: 665a613811eb6b49868900e81226f36826c73503
