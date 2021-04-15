@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.pysmartapp, python3Packages.pysmartthings, python3Packages.smhi, python3Packages.homeconnect
-Date: Thu, 15 Apr 2021 19:45:21 +0000
-Message-ID: <119555.rc614346130@nixpkgs.nixlore.dev>
-In-Reply-To: <119555@nixpkgs.nixlore.dev>
-References: <119555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mujs: 1.0.9 -> 1.1.1
+Date: Thu, 15 Apr 2021 19:45:48 +0000
+Message-ID: <119521.merged.1618515948@nixpkgs.nixlore.dev>
+In-Reply-To: <119521@nixpkgs.nixlore.dev>
+References: <119521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119555#discussion_r614346130
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119521
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysmartapp/default.nix b/pkgs/development/python-modules/pysmartapp/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1i5f6as4f0jnba2zynni0v0y9fkf2qfavpyz73nk78as4j8ysnr9";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    six
-
-The [`install_requires`](https://github.com/andrewsayre/pysmartapp/blob/master/setup.py) do not mention `six`.
+Merged into master as 97678758b0dbb8cd6f53a6be3be6e4abbdc13d5b.
