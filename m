@@ -1,58 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioimaplib: 0.7.18 -> 0.8.0
-Date: Thu, 15 Apr 2021 12:30:30 +0000
-Message-ID: <119538.patch.f735bdfc0b71@nixpkgs.nixlore.dev>
-In-Reply-To: <119538@nixpkgs.nixlore.dev>
-References: <119538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] velero: 1.5.4 -> 1.6.0
+Date: Thu, 15 Apr 2021 12:31:14 +0000
+Message-ID: <119369.c820385416@nixpkgs.nixlore.dev>
+In-Reply-To: <119369@nixpkgs.nixlore.dev>
+References: <119369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119538/commits/f735bdfc0b71debefb80efcb5362f08843944dcc
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119369#issuecomment-820385416
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/aioimaplib/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+> Not sure that's the right way to do it.
+> Also, why do some packages in Go have this ? Is this related to inner working of the software or is there any other reason to do it?
+> I'm a maintainer on some other Go packages, so if I missed anything it'd be nice to know.
 
-diff --git a/pkgs/development/python-modules/aioimaplib/default.nix b/pkgs/development/python-modules/aioimaplib/default.nix
-index 6345755bffc7..df9748f1c849 100644
---- a/pkgs/development/python-modules/aioimaplib/default.nix
-+++ b/pkgs/development/python-modules/aioimaplib/default.nix
-@@ -8,20 +8,22 @@
- , nose
- , pyopenssl
- , pytestCheckHook
--, pythonOlder
-+, pythonAtLeast
- , pytz
- , tzlocal
- }:
- 
- buildPythonPackage rec {
-   pname = "aioimaplib";
--  version = "0.7.18";
-+  version = "0.8.0";
-+
-+  disabled = pythonAtLeast "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "bamthomas";
-     repo = pname;
-     rev = version;
--    sha256 = "037fxwmkdfb95cqcykrhn37p138wg9pvlsgdf45vyn1mhz5crky5";
-+    sha256 = "sha256-ume25EwLNB6szokHXonDXHGKVK76CiZYOBXVUf37/x8=";
-   };
- 
-   checkInputs = [
-@@ -36,9 +38,6 @@ buildPythonPackage rec {
-     tzlocal
-   ];
- 
--  # Project is using asynctest with doesn't work with Python 3.8 and above
--  # https://github.com/bamthomas/aioimaplib/issues/54
--  doCheck = pythonOlder "3.8";
-   pythonImportsCheck = [ "aioimaplib" ];
- 
-   meta = with lib; {
+As far as I know they are purely "cosmetics", I believe it serves for bug reports or something like a form of tracking, so you have not only the release but the commit that generated that binary, in a way it helps in reproducibility.
+
+At least that's what I understood by seeing codes like Velero, Popeye, K9S and others.
+
+I also do not know at the moment a way to deal with this automatically, in a way it is information that Nix has access to when it downloads a certain release, it is the last commit for that release.
+
+It might not be worth it to bump into it.
+
+@SuperSandro2000 do you know any way to access this type of information from Git during build?
