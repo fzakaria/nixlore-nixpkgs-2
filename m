@@ -1,47 +1,52 @@
 From: "Thomas Bereknyei" <tomberek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] sourcehut.hubsrht: 0.11.5 -> 0.13.1
-Date: Thu, 15 Apr 2021 07:14:52 +0000
-Message-ID: <119517.patch.0635dec1f698@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] sourcehut.scm: 0.22.4 -> 0.22.9
+Date: Thu, 15 Apr 2021 07:14:53 +0000
+Message-ID: <119517.patch.b8b10fcbd78e@nixpkgs.nixlore.dev>
 In-Reply-To: <119517@nixpkgs.nixlore.dev>
 References: <119517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119517/commits/0635dec1f69892d1397a5ab214b41ff150f25b66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119517/commits/b8b10fcbd78ed2135b08088ffd8bb19048100f53
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/sourcehut/hub.nix         | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ .../version-management/sourcehut/scm.nix      | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/hub.nix b/pkgs/applications/version-management/sourcehut/hub.nix
-index 8b6d92019976..17cb3fe4b614 100644
---- a/pkgs/applications/version-management/sourcehut/hub.nix
-+++ b/pkgs/applications/version-management/sourcehut/hub.nix
-@@ -1,14 +1,18 @@
+diff --git a/pkgs/applications/version-management/sourcehut/scm.nix b/pkgs/applications/version-management/sourcehut/scm.nix
+index 615716d03afd..1f3852653601 100644
+--- a/pkgs/applications/version-management/sourcehut/scm.nix
++++ b/pkgs/applications/version-management/sourcehut/scm.nix
+@@ -1,15 +1,22 @@
 -{ lib, fetchgit, buildPythonPackage
--, srht }:
+-, srht, redis, pyyaml, buildsrht
+-, writeText }:
 +{ lib
 +, fetchFromSourcehut
 +, buildPythonPackage
 +, srht
++, redis
++, pyyaml
++, buildsrht
++, writeText
 +}:
  
  buildPythonPackage rec {
-   pname = "hubsrht";
--  version = "0.11.5";
-+  version = "0.13.1";
+   pname = "scmsrht";
+-  version = "0.22.4";
++  version = "0.22.9";
  
 -  src = fetchgit {
--    url = "https://git.sr.ht/~sircmpwn/hub.sr.ht";
+-    url = "https://git.sr.ht/~sircmpwn/scm.sr.ht";
 +  src = fetchFromSourcehut {
 +    owner = "~sircmpwn";
-+    repo = "hub.sr.ht";
++    repo = "scm.sr.ht";
      rev = version;
--    sha256 = "0cysdfy1z69jaizblbq0ywpcvcnx57rlzg42k98kd9w2mqzj5173";
-+    sha256 = "sha256-Kqzy4mh5Nn1emzHBco/LVuXro/tW3NX+OYqdEwBSQ/U=";
+-    sha256 = "1djyrwa44wml9lj3njy6qbxyc3g1msswbh0y9jyjzxh2c02bl3jn";
++    sha256 = "sha256-327G6C8FW+iZx+167D7TQsFtV6FGc8MpMVo9L/cUUqU=";
    };
  
    nativeBuildInputs = srht.nativeBuildInputs;
