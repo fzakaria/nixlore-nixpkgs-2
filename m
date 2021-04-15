@@ -1,27 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add couple python dependencies
-Date: Thu, 15 Apr 2021 21:28:27 +0000
-Message-ID: <119573.rc614402973@nixpkgs.nixlore.dev>
-In-Reply-To: <119573.r637143765@nixpkgs.nixlore.dev>
-References: <119573@nixpkgs.nixlore.dev> <119573.r637143765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-proxy-virtwl: init at unstable-2021-04-15
+Date: Thu, 15 Apr 2021 21:28:29 +0000
+Message-ID: <119563.c820742727@nixpkgs.nixlore.dev>
+In-Reply-To: <119563@nixpkgs.nixlore.dev>
+References: <119563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119573#discussion_r614402973
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119563#issuecomment-820742727
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pySMART_smartx/default.nix b/pkgs/development/python-modules/pySMART_smartx/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +  pname = "pySMART.smartx";
-> +  version = "0.3.10";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "16chrzqz3ykpkikfdi71z1g31hm8pij5gs9p6fsxjd6r3awxj1zr";
-> +  };
-> +
+Result of `nixpkgs-review pr 119563` at 4c650768 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-checkPhase, pythonImportsCheck and maintainer missing.
+  1 package failed to build:
+
+- wayland-proxy-virtwl <https://gist.github.com/a8d2cc95a13df4ba2196d4828f002710>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 119563` at 954fd984 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- wayland-proxy-virtwl
