@@ -1,21 +1,19 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mikutter: 4.0.0 -> 4.1.4
-Date: Thu, 15 Apr 2021 17:59:12 +0000
-Message-ID: <119454.c820623153@nixpkgs.nixlore.dev>
-In-Reply-To: <119454@nixpkgs.nixlore.dev>
-References: <119454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] sourcehut: bump all versions
+Date: Thu, 15 Apr 2021 18:07:31 +0000
+Message-ID: <119517.r636983967@nixpkgs.nixlore.dev>
+In-Reply-To: <119517@nixpkgs.nixlore.dev>
+References: <119517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119454#issuecomment-820623153
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119517#pullrequestreview-636983967
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In addition to addressing review comments, I've made the following additional changes:
+Approved.
 
-- Fixed Darwin build
-- Added an `.app` bundle for Darwin
-- Added an `installCheck` test
+Builds fine locally, has trouble with go.pkg.dev probably due to rate limiting.
 
-The test probably wouldn't catch errors originating from the most fragile dependencies, namely ruby-gnome gems, but it's better than nothing.
+Reviewed-by: eadwu <eadwu@users.noreply.github.com>
