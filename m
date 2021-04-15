@@ -1,17 +1,24 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Update public-inbox to 1.8.0 and add systemd services
-Date: Sun, 11 Apr 2021 16:23:31 +0000
-Message-ID: <104457.c817333527@nixpkgs.nixlore.dev>
-In-Reply-To: <104457@nixpkgs.nixlore.dev>
-References: <104457@nixpkgs.nixlore.dev>
+Date: Thu, 15 Apr 2021 09:48:06 +0000
+Message-ID: <104457.rc613925001@nixpkgs.nixlore.dev>
+In-Reply-To: <104457.patch.fd2616c92c81@nixpkgs.nixlore.dev>
+References: <104457@nixpkgs.nixlore.dev> <104457.patch.fd2616c92c81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104457#issuecomment-817333527
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104457#discussion_r613925001
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ju1m any plans on updating this PR so we can merge it?
+> diff --git a/pkgs/servers/mail/public-inbox/default.nix b/pkgs/servers/mail/public-inbox/default.nix
+> @@ -1,42 +1,39 @@
+> -{ buildPerlPackage, lib, fetchurl, fetchpatch, makeWrapper
+> -, DBDSQLite, EmailMIME, IOSocketSSL, IPCRun, Plack, PlackMiddlewareReverseProxy
+> -, SearchXapian, TimeDate, URI
+> -, git, highlight, openssl, xapian
+> +{ stdenv, lib, fetchurl, fetchpatch, makeWrapper
+> +, perlPackages, git, gnumake, highlight, openssl, xapian
 
-Would be nice to use this to provide an archive for [nixpkgs-dev](https://lists.sr.ht/~andir/nixpkgs-dev).
+Why change to taking `perlPackages` when we are already in a perl package?
