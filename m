@@ -1,33 +1,33 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "JesusMtnez" <jesusmartinez93@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscx/ms-vsliveshare-vsliveshare: 1.0.4116 -> 1.0.4131
-Date: Thu, 15 Apr 2021 04:04:13 +0000
-Message-ID: <119509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscx/ms-vsliveshare-vsliveshare: 1.0.4116 -> 1.0.4131
+Date: Thu, 15 Apr 2021 04:04:14 +0000
+Message-ID: <119509.patch.06d591d87efe@nixpkgs.nixlore.dev>
+In-Reply-To: <119509@nixpkgs.nixlore.dev>
+References: <119509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119509/commits/06d591d87efe8e7ae200e7fc6a8cf1e50743690b
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade VSCode LiveShare to latest version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119509
-base-commit: c906464396cafd7adb3b682324cf1288a337a868
+ .../vscode-extensions/ms-vsliveshare-vsliveshare/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
+index 3023642e77cb..fb58c94cde9a 100644
+--- a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
++++ b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
+@@ -38,8 +38,8 @@ in ((vscode-utils.override { stdenv = gccStdenv; }).buildVscodeMarketplaceExtens
+   mktplcRef = {
+     name = "vsliveshare";
+     publisher = "ms-vsliveshare";
+-    version = "1.0.4116";
+-    sha256 = "1wrqmsrrc80agrw5ii4vcp2v6gzps9hvpjizwn30p0vf43mmw3mj";
++    version = "1.0.4131";
++    sha256 = "167fwb1nri9xs5bx14zdg2q3fsmlbihcvnk90fv9av8zirpwa3vs";
+   };
+ }).overrideAttrs({ nativeBuildInputs ? [], buildInputs ? [], ... }: {
+   nativeBuildInputs = nativeBuildInputs ++ [
