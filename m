@@ -1,44 +1,109 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boundary: 0.1.8 -> 0.2.0
-Date: Thu, 15 Apr 2021 12:06:26 +0000
-Message-ID: <119535.patch.01940a732837@nixpkgs.nixlore.dev>
-In-Reply-To: <119535@nixpkgs.nixlore.dev>
-References: <119535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_xanmod: 5.11.13 -> 5.11.14
+Date: Thu, 15 Apr 2021 12:06:48 +0000
+Message-ID: <119533.c820371635@nixpkgs.nixlore.dev>
+In-Reply-To: <119533@nixpkgs.nixlore.dev>
+References: <119533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119535/commits/01940a7328373a7a02670ff0d2d5e8f0e25c97ef
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119533#issuecomment-820371635
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/boundary/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/boundary/default.nix b/pkgs/tools/networking/boundary/default.nix
-index 50b3fa07782d..1eb445cfd3e0 100644
---- a/pkgs/tools/networking/boundary/default.nix
-+++ b/pkgs/tools/networking/boundary/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "boundary";
--  version = "0.1.8";
-+  version = "0.2.0";
- 
-   src =
-     let
-@@ -18,9 +18,9 @@ stdenv.mkDerivation rec {
-       };
-     in
-     fetchsrc version {
--      x86_64-linux = "sha256-CZueZqN1XoSmqOsocGwUoIZ5878uSHFYW2KDURWRHhM=";
--      aarch64-linux = "sha256-/pl9MzR4GFjiefc7Sde+jTGi/QaY3U/An8J5+KQR/68=";
--      x86_64-darwin = "sha256-kkqROFXvEpxRySByGtmGtFJPBr5Dw3BOPQ+bArqLxAA=";
-+      x86_64-linux = "sha256-4h1Lx+Et1AfX75Cn0YUhV4MkEtzP6ICqAHVKex3PBpg=";
-+      aarch64-linux = "sha256-i7gzv8GdDgikPT1tMia4xltEYiIZ/VNRbAiGF2o8oKA=";
-+      x86_64-darwin = "sha256-tleIY1loPE61n59Qc9CJeropRUvTBbcIA8xmB1SaMt8=";
-     };
- 
-   dontConfigure = true;
+  10 packages marked as broken and skipped:
+
+- linuxPackages_xanmod.isgx
+- linuxPackages_xanmod.ixgbevf
+- linuxPackages_xanmod.lttng-modules
+- linuxPackages_xanmod.ndiswrapper
+- linuxPackages_xanmod.nvidia_x11_legacy304
+- linuxPackages_xanmod.phc-intel
+- linuxPackages_xanmod.r8125
+- linuxPackages_xanmod.rtl8723bs
+- linuxPackages_xanmod.sch_cake
+- linuxPackages_xanmod.tbs
+
+  24 packages failed to build:
+
+- linuxPackages_xanmod.amdgpu-pro
+- linuxPackages_xanmod.anbox
+- linuxPackages_xanmod.ati_drivers_x11
+- linuxPackages_xanmod.chipsec
+- linuxPackages_xanmod.cryptodev
+- linuxPackages_xanmod.dpdk
+- linuxPackages_xanmod.ena
+- linuxPackages_xanmod.evdi
+- linuxPackages_xanmod.mbp2018-bridge-drv
+- linuxPackages_xanmod.mwprocapture
+- linuxPackages_xanmod.mxu11x0
+- linuxPackages_xanmod.nvidia_x11_beta
+- linuxPackages_xanmod.nvidia_x11_legacy340
+- linuxPackages_xanmod.nvidia_x11_legacy390
+- linuxPackages_xanmod.nvidia_x11_vulkan_beta
+- linuxPackages_xanmod.openafs_1_9
+- linuxPackages_xanmod.perf
+- linuxPackages_xanmod.rtl8192eu
+- linuxPackages_xanmod.rtl8812au
+- linuxPackages_xanmod.rtl8814au
+- linuxPackages_xanmod.rtl8821au
+- linuxPackages_xanmod.rtl88x2bu
+- linuxPackages_xanmod.rtl88xxau-aircrack
+- linuxPackages_xanmod.virtualboxGuestAdditions
+
+  51 packages built:
+
+- linuxPackages_xanmod.acpi_call
+- linuxPackages_xanmod.akvcam
+- linuxPackages_xanmod.asus-wmi-sensors
+- linuxPackages_xanmod.batman_adv
+- linuxPackages_xanmod.bbswitch
+- linuxPackages_xanmod.bcc
+- linuxPackages_xanmod.bpftrace
+- linuxPackages_xanmod.broadcom_sta
+- linuxPackages_xanmod.can-isotp
+- linuxPackages_xanmod.cpupower
+- linuxPackages_xanmod.ddcci-driver
+- linuxPackages_xanmod.digimend
+- linuxPackages_xanmod.facetimehd
+- linuxPackages_xanmod.fwts-efi-runtime
+- linuxPackages_xanmod.gcadapter-oc-kmod
+- linuxPackages_xanmod.hyperv-daemons
+- linuxPackages_xanmod.intel-speed-select
+- linuxPackages_xanmod.it87
+- linuxPackages_xanmod.jool
+- linuxPackages_xanmod.kernel
+- linuxPackages_xanmod.mba6x_bl
+- linuxPackages_xanmod.netatop
+- linuxPackages_xanmod.nvidia_x11
+- linuxPackages_xanmod.nvidiabl
+- linuxPackages_xanmod.oci-seccomp-bpf-hook
+- linuxPackages_xanmod.openafs
+- linuxPackages_xanmod.openrazer
+- linuxPackages_xanmod.ply
+- linuxPackages_xanmod.r8168
+- linuxPackages_xanmod.rtl8821ce
+- linuxPackages_xanmod.rtl8821cu
+- linuxPackages_xanmod.rtlwifi_new
+- linuxPackages_xanmod.sysdig
+- linuxPackages_xanmod.system76
+- linuxPackages_xanmod.system76-acpi
+- linuxPackages_xanmod.system76-io
+- linuxPackages_xanmod.systemtap
+- linuxPackages_xanmod.tmon
+- linuxPackages_xanmod.tp_smapi
+- linuxPackages_xanmod.turbostat
+- linuxPackages_xanmod.tuxedo-keyboard
+- linuxPackages_xanmod.usbip
+- linuxPackages_xanmod.v4l2loopback
+- linuxPackages_xanmod.v86d
+- linuxPackages_xanmod.vendor-reset
+- linuxPackages_xanmod.vhba
+- linuxPackages_xanmod.virtualbox
+- linuxPackages_xanmod.x86_energy_perf_policy
+- linuxPackages_xanmod.xpadneo
+- linuxPackages_xanmod.zenpower
+- linuxPackages_xanmod.zfs (linuxPackages_xanmod.zfsUnstable)
