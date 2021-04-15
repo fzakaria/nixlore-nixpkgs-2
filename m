@@ -1,17 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qutebrowser: 2.1.1 -> 2.2.0
-Date: Thu, 15 Apr 2021 06:51:30 +0000
-Message-ID: <119376.c820165063@nixpkgs.nixlore.dev>
-In-Reply-To: <119376@nixpkgs.nixlore.dev>
-References: <119376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zoxide: remove imports
+Date: Thu, 15 Apr 2021 06:53:20 +0000
+Message-ID: <119453.r636326833@nixpkgs.nixlore.dev>
+In-Reply-To: <119453@nixpkgs.nixlore.dev>
+References: <119453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119376#issuecomment-820165063
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119453#pullrequestreview-636326833
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does Nix have a way to automatically set the version number in the wrapper though, without manual changes needed?
+Approved.
 
-Yes, that's even easier than the patch.
+If you would squash all these commits into something like `zoxide: remove shell checkInputs`, that would be great :)
+
+Just need someone to confirm it still builds (and tests succeed) on Darwin before merging. (cc @SuperSandro2000)
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
