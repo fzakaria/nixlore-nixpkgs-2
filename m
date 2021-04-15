@@ -1,98 +1,77 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] guile-gnome: rewrite
-Date: Thu, 15 Apr 2021 15:27:51 +0000
-Message-ID: <119542.patch.03ba2b5039ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] guile-lib: rewrite
+Date: Thu, 15 Apr 2021 15:27:52 +0000
+Message-ID: <119542.patch.08b221fa0d2e@nixpkgs.nixlore.dev>
 In-Reply-To: <119542@nixpkgs.nixlore.dev>
 References: <119542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119542/commits/03ba2b5039abfe90d22ae00059726ca257d3bbae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119542/commits/08b221fa0d2e3c1241ada2ca3672abd0c469de07
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../guile-modules/guile-gnome/default.nix     | 48 +++++++++++++++----
- 1 file changed, 39 insertions(+), 9 deletions(-)
+ .../guile-modules/guile-lib/default.nix       | 29 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/guile-modules/guile-gnome/default.nix b/pkgs/development/guile-modules/guile-gnome/default.nix
-index 2dc07deac5c6..ead08ce0231b 100644
---- a/pkgs/development/guile-modules/guile-gnome/default.nix
-+++ b/pkgs/development/guile-modules/guile-gnome/default.nix
-@@ -1,7 +1,21 @@
--{ fetchurl, lib, stdenv, guile, guile-lib, gwrap
--, pkg-config, gconf, glib, gnome_vfs, gtk2
--, libglade, libgnome, libgnomecanvas, libgnomeui
--, pango, guile-cairo, texinfo
+diff --git a/pkgs/development/guile-modules/guile-lib/default.nix b/pkgs/development/guile-modules/guile-lib/default.nix
+index 34299b345eeb..50c6a1daefb2 100644
+--- a/pkgs/development/guile-modules/guile-lib/default.nix
++++ b/pkgs/development/guile-modules/guile-lib/default.nix
+@@ -1,20 +1,29 @@
+-{ lib, stdenv, fetchurl, guile, texinfo, pkg-config }:
 +{ lib
 +, stdenv
 +, fetchurl
-+, gconf
-+, glib
-+, gnome_vfs
-+, gtk2
 +, guile
-+, guile-cairo
-+, guile-lib
-+, gwrap
-+, libglade
-+, libgnome
-+, libgnomecanvas
-+, libgnomeui
-+, pango
 +, pkg-config
 +, texinfo
- }:
++}:
  
- stdenv.mkDerivation rec {
-@@ -10,20 +24,37 @@ stdenv.mkDerivation rec {
+ assert stdenv ? cc && stdenv.cc.isGNU;
+ 
+-let
+-  name = "guile-lib-${version}";
++stdenv.mkDerivation rec {
++  pname = "guile-lib";
+   version = "0.2.6.1";
+-in stdenv.mkDerivation {
+-  inherit name;
  
    src = fetchurl {
-     url = "mirror://gnu/guile-gnome/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "adabd48ed5993d8528fd604e0aa0d96ad81a61d06da6cdd68323572ad6c216c3";
-+    hash = "sha256-ravUjtWZPYUo/WBOCqDZatgaYdBtps3WgyNXKtbCFsM=";
+-    url = "mirror://savannah/guile-lib/${name}.tar.gz";
+-    sha256 = "0aizxdif5dpch9cvs8zz5g8ds5s4xhfnwza2il5ji7fv2h7ks7bd";
++    url = "mirror://savannah/${pname}/${pname}-${version}.tar.gz";
++    hash = "sha256-bR09DxTbnSgLjUJ9bh3sRBfd0Cv/I71Zguy24mLrPyo=";
    };
  
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ guile texinfo ];
 +  nativeBuildInputs = [
 +    pkg-config
++  ];
++  buildInputs = [
++    guile
 +    texinfo
 +  ];
-   buildInputs = [
--    texinfo guile gwrap pkg-config gconf glib gnome_vfs gtk2
--    libglade libgnome libgnomecanvas libgnomeui pango guile-cairo
-+    gconf
-+    glib
-+    gnome_vfs
-+    gtk2
-+    guile
-+    guile-cairo
-+    gwrap
-+    libglade
-+    libgnome
-+    libgnomecanvas
-+    libgnomeui
-+    pango
-   ] ++ lib.optional doCheck guile-lib;
  
-   # The test suite tries to open an X display, which fails.
-   doCheck = false;
+   doCheck = true;
  
--  GUILE_AUTO_COMPILE = 0;
-+  makeFlags = [
-+    "GUILE_AUTO_COMPILE=0"
-+  ];
+@@ -25,6 +34,7 @@ in stdenv.mkDerivation {
+   '';
  
    meta = with lib; {
-+    homepage = "https://www.gnu.org/software/guile-gnome/";
-     description = "GNOME bindings for GNU Guile";
++    homepage = "https://www.nongnu.org/guile-lib/";
+     description = "A collection of useful Guile Scheme modules";
      longDescription = ''
-       GNU guile-gnome brings the power of Scheme to your graphical application.
-@@ -32,7 +63,6 @@ stdenv.mkDerivation rec {
-       guile-gnome a comprehensive environment for developing modern
-       applications.
+       guile-lib is intended as an accumulation place for pure-scheme Guile
+@@ -32,7 +42,6 @@ in stdenv.mkDerivation {
+       modules into a coherent library.  Think "a down-scaled, limited-scope CPAN
+       for Guile".
      '';
--    homepage = "https://www.gnu.org/software/guile-gnome/";
-     license = licenses.gpl2Plus;
+-    homepage = "https://www.nongnu.org/guile-lib/";
+     license = licenses.gpl3Plus;
      maintainers = with maintainers; [ vyp ];
-     platforms = platforms.linux;
+     platforms = platforms.gnu ++ platforms.linux;
