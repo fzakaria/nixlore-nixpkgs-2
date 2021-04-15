@@ -1,32 +1,33 @@
-From: "Felix Tenley" <dev@felschr.com>
+From: "centromere" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/etebase-server: set users.users.etebase-server.isSystemUser
-Date: Thu, 15 Apr 2021 18:34:13 +0000
-Message-ID: <119556.patch.c97f1b11425c@nixpkgs.nixlore.dev>
-In-Reply-To: <119556@nixpkgs.nixlore.dev>
-References: <119556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openethereum: 3.2.1 -> 3.2.3
+Date: Thu, 15 Apr 2021 18:39:18 +0000
+Message-ID: <119557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119556/commits/c97f1b11425cf0efe14a8432fec90b5bab17070c
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119557
+X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- setting users.users.name.{isSystemUser,isNormalUser} is required since
-  #115332
----
- nixos/modules/services/misc/etebase-server.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/misc/etebase-server.nix b/nixos/modules/services/misc/etebase-server.nix
-index 31e0952b5b98..32a5a3ad8bd4 100644
---- a/nixos/modules/services/misc/etebase-server.nix
-+++ b/nixos/modules/services/misc/etebase-server.nix
-@@ -211,6 +211,7 @@ in
- 
-     users = optionalAttrs (cfg.user == defaultUser) {
-       users.${defaultUser} = {
-+        isSystemUser = true;
-         group = defaultUser;
-         home = cfg.dataDir;
-       };
+See: https://github.com/openethereum/openethereum/pull/366
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119557
+base-commit: 97240ec6953aa0bd53c87edc11623b8e0bcec287
