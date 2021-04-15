@@ -1,19 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boundary: 0.1.8 -> 0.2.0
-Date: Thu, 15 Apr 2021 12:08:38 +0000
-Message-ID: <119535.c820372672@nixpkgs.nixlore.dev>
-In-Reply-To: <119535@nixpkgs.nixlore.dev>
-References: <119535@nixpkgs.nixlore.dev>
+Subject: Re: Remote build with flakes fails
+Date: Thu, 15 Apr 2021 12:14:19 +0000
+Message-ID: <119448.c820375768@nixpkgs.nixlore.dev>
+In-Reply-To: <119448@nixpkgs.nixlore.dev>
+References: <119448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119535#issuecomment-820372672
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119448#issuecomment-820375768
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119535` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- boundary
+https://discourse.nixos.org/t/building-a-flake-based-nixos-system-remotely/11309/4
