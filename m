@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] courier-prime: init at unstable-2019-12-05
-Date: Thu, 15 Apr 2021 21:30:39 +0000
-Message-ID: <119190.merged.1618522239@nixpkgs.nixlore.dev>
-In-Reply-To: <119190@nixpkgs.nixlore.dev>
-References: <119190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sysbench: avoid using flags specific to the build machine
+Date: Thu, 15 Apr 2021 21:37:13 +0000
+Message-ID: <119463.rc614407294@nixpkgs.nixlore.dev>
+In-Reply-To: <119463.rc614242666@nixpkgs.nixlore.dev>
+References: <119463@nixpkgs.nixlore.dev> <119463.rc614242666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119190
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119463#discussion_r614407294
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d22c594347dad7b295908cdd8c286095ed9654d.
+> diff --git a/pkgs/development/tools/misc/sysbench/default.nix b/pkgs/development/tools/misc/sysbench/default.nix
+> @@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "1sanvl2a52ff4shj62nw395zzgdgywplqvwip74ky8q7s6qjf5qy";
+>    };
+>  
+> +  configureFlags = [ "--with-gcc-arch=unknown" ];
+
+@jacereda Did you try the second option?
