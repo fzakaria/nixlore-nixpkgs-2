@@ -1,38 +1,33 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "centromere" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add couple python dependencies
-Date: Thu, 15 Apr 2021 21:58:32 +0000
-Message-ID: <119573.rc614417395@nixpkgs.nixlore.dev>
-In-Reply-To: <119573.rc614402973@nixpkgs.nixlore.dev>
-References: <119573@nixpkgs.nixlore.dev> <119573.rc614402973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zcash: 4.3.0 -> 4.4.0
+Date: Thu, 15 Apr 2021 22:01:47 +0000
+Message-ID: <119579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119573#discussion_r614417395
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119579
+X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pySMART_smartx/default.nix b/pkgs/development/python-modules/pySMART_smartx/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +  pname = "pySMART.smartx";
-> +  version = "0.3.10";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "16chrzqz3ykpkikfdi71z1g31hm8pij5gs9p6fsxjd6r3awxj1zr";
-> +  };
-> +
+###### Motivation for this change
 
-Is `pythonImportsCheck` not part of the normal `buildPythonPackage`?
+Bump to latest version.
 
-```text
-...
-Executing pythonRemoveTestsDir
-Finished executing pythonRemoveTestsDir
-pythonCatchConflictsPhase
-pythonRemoveBinBytecodePhase
-pythonImportsCheckPhase
-Executing pythonImportsCheckPhase
-/nix/store/7a1qrxxdqd4r2vw837fg9yps7vgpipmq-python3.8-pySMART-smartx-0.3.10
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119579
+base-commit: 3783fb8475c4ff4a873bd873c240887d8c6587c4
