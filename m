@@ -1,21 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] innernet: init at 1.0.0
-Date: Thu, 15 Apr 2021 16:26:40 +0000
-Message-ID: <118007.rc614217109@nixpkgs.nixlore.dev>
-In-Reply-To: <118007.patch.be13d6aa35c6@nixpkgs.nixlore.dev>
-References: <118007@nixpkgs.nixlore.dev> <118007.patch.be13d6aa35c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gems: Added mime info path for mimemagic
+Date: Thu, 15 Apr 2021 18:01:51 +0000
+Message-ID: <117702.r636978223@nixpkgs.nixlore.dev>
+In-Reply-To: <117702@nixpkgs.nixlore.dev>
+References: <117702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118007#discussion_r614217109
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117702#pullrequestreview-636978223
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/innernet/default.nix b/pkgs/tools/networking/innernet/default.nix
-> @@ -0,0 +1,25 @@
-> +{ lib, stdenv, rustPlatform, fetchFromGitHub, llvmPackages, linuxHeaders, sqlite, darwin ? null }:
+Approved.
 
-```suggestion
-{ lib, stdenv, rustPlatform, fetchFromGitHub, llvmPackages, linuxHeaders, sqlite, Security }:
-```
+This change allows it to build for me.
+
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
