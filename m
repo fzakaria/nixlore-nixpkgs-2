@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please update Mozilla TTS/STT
-Date: Thu, 15 Apr 2021 01:21:08 +0000
-Message-ID: <119496.c819951121@nixpkgs.nixlore.dev>
-In-Reply-To: <119496@nixpkgs.nixlore.dev>
-References: <119496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbsd: Separate `out`, `dev`, and `man` outputs
+Date: Thu, 15 Apr 2021 01:24:41 +0000
+Message-ID: <119494.merged.1618449881@nixpkgs.nixlore.dev>
+In-Reply-To: <119494@nixpkgs.nixlore.dev>
+References: <119494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119496#issuecomment-819951121
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119494
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are aware of the forks, we'll probably get to it before the branch-off.
-
-STT (DeepSpeech) was recently packaged, but does not build from source, so my interest in that package is limited.
+Merged into master as 9eee6b3daf405790bc2abe6ae9a03582cc310f61.
