@@ -1,31 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.couchbase: Remove extra emptry array
-Date: Thu, 15 Apr 2021 01:47:50 +0000
-Message-ID: <119502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.couchbase: Remove extra emptry array
+Date: Thu, 15 Apr 2021 01:47:51 +0000
+Message-ID: <119502.patch.5ddeda6e19be@nixpkgs.nixlore.dev>
+In-Reply-To: <119502@nixpkgs.nixlore.dev>
+References: <119502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119502/commits/5ddeda6e19be1bc998be7c323b5bc9345d0a3aee
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119502
-base-commit: 9eee6b3daf405790bc2abe6ae9a03582cc310f61
+ pkgs/development/php-packages/couchbase/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/php-packages/couchbase/default.nix b/pkgs/development/php-packages/couchbase/default.nix
+index 3566c7916e55..24d4e02a3286 100644
+--- a/pkgs/development/php-packages/couchbase/default.nix
++++ b/pkgs/development/php-packages/couchbase/default.nix
+@@ -17,7 +17,7 @@ buildPecl {
+   broken = lib.versionAtLeast php.version "8.0";
+ 
+   buildInputs = [ libcouchbase zlib ];
+-  internalDeps = [] ++ lib.optionals (lib.versionOlder php.version "8.0") [ php.extensions.json ];
++  internalDeps = lib.optionals (lib.versionOlder php.version "8.0") [ php.extensions.json ];
+   peclDeps = [ php.extensions.igbinary ];
+ 
+   patches = [
