@@ -1,22 +1,27 @@
-From: "jacereda" <jacereda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sysbench: avoid using flags specific to the build machine
-Date: Thu, 15 Apr 2021 18:47:54 +0000
-Message-ID: <119463.rc614312247@nixpkgs.nixlore.dev>
-In-Reply-To: <119463.rc613596813@nixpkgs.nixlore.dev>
-References: <119463@nixpkgs.nixlore.dev> <119463.rc613596813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.pysmartapp, python3Packages.pysmartthings, python3Packages.smhi, python3Packages.homeconnect
+Date: Thu, 15 Apr 2021 19:03:48 +0000
+Message-ID: <119555.rc614322195@nixpkgs.nixlore.dev>
+In-Reply-To: <119555.r637036445@nixpkgs.nixlore.dev>
+References: <119555@nixpkgs.nixlore.dev> <119555.r637036445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119463#discussion_r614312247
-X-GitHub-Login: jacereda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119555#discussion_r614322195
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/sysbench/default.nix b/pkgs/development/tools/misc/sysbench/default.nix
-> @@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
->      sha256 = "1sanvl2a52ff4shj62nw395zzgdgywplqvwip74ky8q7s6qjf5qy";
->    };
->  
-> +  configureFlags = [ "--with-gcc-arch=unknown" ];
+> diff --git a/pkgs/development/python-modules/smhi/default.nix b/pkgs/development/python-modules/smhi/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  pythonImportsCheck = [ "smhi" ];
+> +
+> +  meta = with lib; {
+> +    description = "Python library to control Shelly";
+> +    homepage = "https://github.com/joysoftware/pypi_smhi";
+> +    changelog = "https://github.com/joysoftware/pypi_smhi/releases/tag/${version}";
+> +    license = with licenses; [ mit ];
+> +    maintainers = with maintainers; [ ];
 
-I'm not sure it should depend on the host platform... I guess it could depend on the target platform, but then, what's the default value for `avxSupport` for the hydra builds?
+Setting a maintainer is required.
