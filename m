@@ -1,88 +1,29 @@
-From: "Ulrik" <ulrik.strid@outlook.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.smhi: init at 1.0.13
-Date: Fri, 16 Apr 2021 15:00:09 +0000
-Message-ID: <119628.patch.c437a1d64850@nixpkgs.nixlore.dev>
-In-Reply-To: <119628@nixpkgs.nixlore.dev>
-References: <119628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] binutils-unwrapped, gcc, gdb: force targetPrefix if cross compiling
+Date: Fri, 16 Apr 2021 15:00:46 +0000
+Message-ID: <119625.c821238679@nixpkgs.nixlore.dev>
+In-Reply-To: <119625@nixpkgs.nixlore.dev>
+References: <119625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119628/commits/c437a1d6485088c57d1683dd23c2f4dfc1015681
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119625#issuecomment-821238679
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
----
- .../python-modules/smhi/default.nix           | 34 +++++++++++++++++++
- .../home-assistant/component-packages.nix     |  2 +-
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 37 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/smhi/default.nix
+For reference, this is the new failure when building `pkgsCross.gnu64.hello` on x86_64-linux:
 
-diff --git a/pkgs/development/python-modules/smhi/default.nix b/pkgs/development/python-modules/smhi/default.nix
-new file mode 100644
-index 000000000000..93d99d651503
---- /dev/null
-+++ b/pkgs/development/python-modules/smhi/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, aiohttp
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "smhi";
-+  version = "1.0.13";
-+
-+  src = fetchFromGitHub {
-+    owner = "joysoftware";
-+    repo = "pypi_smhi";
-+    rev = version;
-+    sha256 = "0vf52bx9x2yz95z8w8538f0sj3hqqpnkip1lj87xjzh7hh6bjfqa";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+  ];
-+
-+  # It connects to opendata-download-metfcst.smhi.se:443 during tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "smhi" ];
-+
-+  meta = with lib; {
-+    description = "Python library for accessing SMHI open forecast data";
-+    homepage = "https://github.com/joysoftware/pypi_smhi";
-+    changelog = "https://github.com/joysoftware/pypi_smhi/releases/tag/${version}";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ ulrikstrid ];
-+  };
-+}
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index f9e0e9a710db..ffe3baa8f9ab 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -760,7 +760,7 @@
-     "smartthings" = ps: with ps; [ aiohttp-cors hass-nabucasa pysmartapp pysmartthings ];
-     "smarttub" = ps: with ps; [ python-smarttub ];
-     "smarty" = ps: with ps; [ ]; # missing inputs: pysmarty
--    "smhi" = ps: with ps; [ ]; # missing inputs: smhi-pkg
-+    "smhi" = ps: with ps; [ smhi-pkg ];
-     "sms" = ps: with ps; [ python-gammu ];
-     "smtp" = ps: with ps; [ ];
-     "snapcast" = ps: with ps; [ snapcast ];
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f82fd43ca68e..14425c15902f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7897,6 +7897,8 @@ in {
- 
-   smdebug-rulesconfig = callPackage ../development/python-modules/smdebug-rulesconfig { };
- 
-+  smhi = callPackage ../development/python-modules/smhi { };
-+
-   smmap2 = throw "smmap2 has been deprecated, use smmap instead."; # added 2020-03-14
- 
-   smmap = callPackage ../development/python-modules/smmap { };
+```
+*** This configuration is not supported in the following subdirectories:
+     gnattools gotools target-libada target-libhsail-rt target-libphobos target-libbacktrace target-libgfortran target-libgo target-libffi target-libobjc target-liboffloadmic
+    (Any other directories should still work fine.)
+*** --with-headers is only supported when cross compiling
+builder for '/nix/store/jn1jnbb6wabgxhiafdbwbk809gag1nv3-x86_64-unknown-linux-gnu-stage-final-gcc-10.2.0.drv' failed with exit code 1
+error: build of '/nix/store/jn1jnbb6wabgxhiafdbwbk809gag1nv3-x86_64-unknown-linux-gnu-stage-final-gcc-10.2.0.drv' on 'ssh://edwin' failed: builder for '/nix/store/jn1jnbb6wabgxhiafdbwbk809gag1nv3-x86_64-unknown-linux-gnu-stage-final-gcc-10.2.0.drv' failed with exit code 1
+builder for '/nix/store/jn1jnbb6wabgxhiafdbwbk809gag1nv3-x86_64-unknown-linux-gnu-stage-final-gcc-10.2.0.drv' failed with exit code 1
+cannot build derivation '/nix/store/ri3gpxdij4pm5x6cljzkxa9qrdawxqdz-x86_64-unknown-linux-gnu-stage-final-gcc-wrapper-10.2.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/d2dyi5c0zqbaifz4r81sc9az78nmsk9p-stdenv-linux.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/7c8l5ikhlwkhlysf0j1byrwkj4h1s3w4-hello-2.10-x86_64-unknown-linux-gnu.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/7c8l5ikhlwkhlysf0j1byrwkj4h1s3w4-hello-2.10-x86_64-unknown-linux-gnu.drv' failed
+```
