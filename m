@@ -1,15 +1,29 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: osu-lazer doesn't build on latest unstable
-Date: Fri, 16 Apr 2021 18:55:38 +0000
-Message-ID: <119591.c821477026@nixpkgs.nixlore.dev>
-In-Reply-To: <119591@nixpkgs.nixlore.dev>
-References: <119591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.pysmartapp, python3Packages.pysmartthings, python3Packages.smhi, python3Packages.homeconnect
+Date: Fri, 16 Apr 2021 18:55:40 +0000
+Message-ID: <119628.rc615061307@nixpkgs.nixlore.dev>
+In-Reply-To: <119628.patch.3c80ccae5761@nixpkgs.nixlore.dev>
+References: <119628@nixpkgs.nixlore.dev> <119628.patch.3c80ccae5761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119591#issuecomment-821477026
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119628#discussion_r615061307
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`8dbc855b491f4050a8bbde0789949d52fb9082fe` is the first bad commit, bumping cacert from 3.60 to 3.63. I'll try reverting it and see if that fixes the issue.
+> diff --git a/pkgs/development/python-modules/pysmartthings/default.nix b/pkgs/development/python-modules/pysmartthings/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  propagatedBuildInputs = [
+> +    aiohttp
+> +  ];
+> +
+> +  pythonImportsCheck = [ "pysmartthings" ];
+> +
+> +  meta = with lib; {
+> +    description = "A python library for interacting with the SmartThings cloud API build with asyncio and aiohttp";
+
+```suggestion
+    description = "Python library for interacting with the SmartThings cloud API";
+```
