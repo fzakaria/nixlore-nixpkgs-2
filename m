@@ -1,27 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Coda-Coda" <Coda-Coda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/peertube: init service
-Date: Fri, 16 Apr 2021 05:46:39 +0000
-Message-ID: <119110.rc614575113@nixpkgs.nixlore.dev>
-In-Reply-To: <119110.rc613666627@nixpkgs.nixlore.dev>
-References: <119110@nixpkgs.nixlore.dev> <119110.rc613666627@nixpkgs.nixlore.dev>
+Subject: Re: Stretchly is out of date
+Date: Fri, 16 Apr 2021 05:58:37 +0000
+Message-ID: <119283.c820929025@nixpkgs.nixlore.dev>
+In-Reply-To: <119283@nixpkgs.nixlore.dev>
+References: <119283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#discussion_r614575113
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119283#issuecomment-820929025
+X-GitHub-Login: Coda-Coda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
-> @@ -0,0 +1,431 @@
-> [...]
-> +in {
-> +  options.services.peertube = {
-> +    enable = lib.mkEnableOption "Enable Peertube’s service";
-> +
-> +    user = lib.mkOption {
-> +      type = lib.types.str;
-> +      default = "peertube";
-> +      description = "User account under which Peertube runs";
-
-Updated.
+Thanks - I can’t now but I’ll have another look next week.
