@@ -1,37 +1,22 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyvmomi: fix the build
-Date: Fri, 16 Apr 2021 13:15:30 +0000
-Message-ID: <119616.patch.d4827fcb1d54@nixpkgs.nixlore.dev>
-In-Reply-To: <119616@nixpkgs.nixlore.dev>
-References: <119616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unstable-updater.nix now understands a branch argument
+Date: Fri, 16 Apr 2021 13:16:46 +0000
+Message-ID: <119610.rc614829695@nixpkgs.nixlore.dev>
+In-Reply-To: <119610.rc614814009@nixpkgs.nixlore.dev>
+References: <119610@nixpkgs.nixlore.dev> <119610.rc614814009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119616/commits/d4827fcb1d54743cc3945486a116efda54cddd55
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119610#discussion_r614829695
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvmomi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/common-updater/unstable-updater.nix b/pkgs/common-updater/unstable-updater.nix
+> @@ -8,6 +9,7 @@
+>  # This is an updater for unstable packages that should always use the latest
+>  # commit.
+>  { url ? null # The git url, if empty it will be set to src.url
+> +, branch ? null
 
-diff --git a/pkgs/development/python-modules/pyvmomi/default.nix b/pkgs/development/python-modules/pyvmomi/default.nix
-index 8f8ca6f1d7ac..b6a775327f42 100644
---- a/pkgs/development/python-modules/pyvmomi/default.nix
-+++ b/pkgs/development/python-modules/pyvmomi/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchFromGitHub, requests }:
-+{ lib, buildPythonPackage, fetchFromGitHub, requests, six }:
- 
- buildPythonPackage rec {
-   pname = "pyvmomi";
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   # requires old version of vcrpy
-   doCheck = false;
- 
--  propagatedBuildInputs = [ requests ];
-+  propagatedBuildInputs = [ requests six ];
- 
-   meta = with lib; {
-     description = "Python SDK for the VMware vSphere API that allows you to manage ESX, ESXi, and vCenter";
+Yes, but this is the git default. The intention is to simplify the code mostly, not to enforce some notion of a default branch. Setting the default value here means we always take the same code path.
