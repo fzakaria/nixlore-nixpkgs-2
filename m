@@ -1,35 +1,38 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] discourse: 2.6.3 -> 2.6.5, module fixes
-Date: Fri, 16 Apr 2021 07:51:56 +0000
-Message-ID: <119596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] discourse: 2.6.3 -> 2.6.5
+Date: Fri, 16 Apr 2021 07:51:57 +0000
+Message-ID: <119596.patch.2db1ae068d6e@nixpkgs.nixlore.dev>
+In-Reply-To: <119596@nixpkgs.nixlore.dev>
+References: <119596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119596/commits/2db1ae068d6eba2a7aa028167ac62ecd076477b4
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade `discourse` to the latest version and fix two module issues:
-
-- Fix plugin linking with multiple plugins (fixes #119584)
-- Make sure we fail on all password file errors
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119596
-base-commit: 262b73f8af242f9879801ecc23734286e801eed9
+ pkgs/servers/web-apps/discourse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
+index 900d69210923..4bcbee1d4283 100644
+--- a/pkgs/servers/web-apps/discourse/default.nix
++++ b/pkgs/servers/web-apps/discourse/default.nix
+@@ -6,13 +6,13 @@
+ }:
+ 
+ let
+-  version = "2.6.3";
++  version = "2.6.5";
+ 
+   src = fetchFromGitHub {
+     owner = "discourse";
+     repo = "discourse";
+     rev = "v${version}";
+-    sha256 = "sha256-lAIhVxvmjxEiru1KNxbFV+eDMLUGza/Dma3WU0ex0xs=";
++    sha256 = "sha256-JQUgHxs2Cl2LBpg/6JLhZxje4RmPREL1IPta84kXwPw=";
+   };
+ 
+   runtimeDeps = [
