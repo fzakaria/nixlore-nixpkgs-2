@@ -1,17 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/submitting-changes: remove incorrect remark
-Date: Fri, 16 Apr 2021 00:51:22 +0000
-Message-ID: <119331.r637244048@nixpkgs.nixlore.dev>
-In-Reply-To: <119331@nixpkgs.nixlore.dev>
-References: <119331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive.combine: split static $TEXMFDIST into a separate derivation
+Date: Fri, 16 Apr 2021 00:54:46 +0000
+Message-ID: <119362.c820833132@nixpkgs.nixlore.dev>
+In-Reply-To: <119362@nixpkgs.nixlore.dev>
+References: <119362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119331#pullrequestreview-637244048
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119362#issuecomment-820833132
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+I wonder, how is this different from `paths = pkgList.all`?
