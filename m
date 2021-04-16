@@ -1,15 +1,17 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: remove upstreamed armv7l patch
-Date: Fri, 16 Apr 2021 06:24:30 +0000
-Message-ID: <119590.merged.1618554270@nixpkgs.nixlore.dev>
-In-Reply-To: <119590@nixpkgs.nixlore.dev>
-References: <119590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dovecot: set isSystemUser for mailUser
+Date: Fri, 16 Apr 2021 06:30:21 +0000
+Message-ID: <119582.r637369162@nixpkgs.nixlore.dev>
+In-Reply-To: <119582@nixpkgs.nixlore.dev>
+References: <119582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119582#pullrequestreview-637369162
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 339f8138698efc512f2e4df4eb11b7c23cc2a9ee.
+Approved.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
