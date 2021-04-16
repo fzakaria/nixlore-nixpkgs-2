@@ -1,55 +1,100 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cryptomator: 1.5.13 -> 1.5.14
-Date: Fri, 16 Apr 2021 15:36:18 +0000
-Message-ID: <119635.patch.4f3907fc0f84@nixpkgs.nixlore.dev>
-In-Reply-To: <119635@nixpkgs.nixlore.dev>
-References: <119635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spice-protocol: 0.14.1 -> 0.14.3
+Date: Fri, 16 Apr 2021 15:36:38 +0000
+Message-ID: <119614.c821262231@nixpkgs.nixlore.dev>
+In-Reply-To: <119614@nixpkgs.nixlore.dev>
+References: <119614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119635/commits/4f3907fc0f84a39aebd8e48ef1dd2fb85efa84b5
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119614#issuecomment-821262231
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cryptomator/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
-index c866a527768f..1cc0045a5b24 100644
---- a/pkgs/tools/security/cryptomator/default.nix
-+++ b/pkgs/tools/security/cryptomator/default.nix
-@@ -6,20 +6,20 @@
- 
- let
-   pname = "cryptomator";
--  version = "1.5.13";
-+  version = "1.5.14";
- 
-   src = fetchFromGitHub {
-     owner = "cryptomator";
-     repo = "cryptomator";
-     rev = version;
--    sha256 = "1s9jl3nl6yfjzmilz9b8azk8592nd39xflzfdf38v6s4iiq86r8j";
-+    sha256 = "05zgan1i2dzipzw8x510lg2l40dz9hvk43nrwpi0kg9l1qs9sxrq";
-   };
- 
-   icons = fetchFromGitHub {
-     owner = "cryptomator";
-     repo = "cryptomator-linux";
-     rev = version;
--    sha256 = "1x6h6wp6yxnj576874xj3d2jm8jmb7918wprqvlz4sryxhlcssa7";
-+    sha256 = "0gb5sd5bkpxv4hff1i09rxr90pi5d15vjsfrk9m8221xiypqmccp";
-   };
- 
-   # perform fake build to make a fixed-output derivation out of the files downloaded from maven central (120MB)
-@@ -44,7 +44,7 @@ let
- 
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
--    outputHash = "06q8bqdz3c4i84wxl9z5861zwdsw8jzcvsbgxqrnh8rwi7500sa7";
-+    outputHash = "0gvpjc77g99vcwk77nknvg8z33xbskcfwx3015nhhc089b2frq02";
-   };
- 
- in stdenv.mkDerivation rec {
+Result of `nixpkgs-review pr 119614` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+6 packages marked as broken and skipped:
+
+- aqemu
+- linuxPackages-libre.virtualbox
+- linuxPackages_hardkernel_4_14.virtualbox
+- linuxPackages_hardkernel_latest.virtualbox
+- linuxPackages_latest-libre.virtualbox
+- multibootusb
+
+  8 packages failed to build and already failed to build on hydra master:
+
+- cot: log was empty
+- libvmi: log was empty
+- python39Packages.cot: log was empty
+- qemu_xen: log was empty
+- qemu_xen-light: log was empty
+- qubes-core-vchan-xen: log was empty
+- xen: log was empty
+- xen-slim: log was empty
+
+  9 packages failed to build and are new build failures:
+
+- (python38Packages.cot): log was empty
+- (qemu_xen_4_10): log was empty
+- (qemu_xen_4_10-light): log was empty
+- (xenPackages.xen-vanilla: log was empty
+- ,xenPackages.xen_4_10-vanilla: log was empty
+- ,xen_4_10): log was empty
+- (xenPackages.xen-slim: log was empty
+- ,xenPackages.xen_4_10-slim: log was empty
+- ,xen_4_10-slim): log was empty
+
+47 packages built:
+
+- alpine-make-vm-image
+- cloud-init
+- cloud-utils
+- gnome3.gnome-boxes
+- libguestfs
+- linuxPackages.virtualbox (linuxPackages_5_10.virtualbox)
+- linuxPackages_4_14.virtualbox
+- linuxPackages_4_19.virtualbox
+- linuxPackages_4_4.virtualbox
+- linuxPackages_4_9.virtualbox
+- linuxPackages_5_11.virtualbox (linuxPackages_latest.virtualbox)
+- linuxPackages_5_4.virtualbox
+- linuxPackages_hardened.virtualbox
+- linuxPackages_latest_hardened.virtualbox
+- linuxPackages_latest_xen_dom0.virtualbox
+- linuxPackages_latest_xen_dom0_hardened.virtualbox
+- linuxPackages_lqx.virtualbox
+- linuxPackages_testing_bcachefs.virtualbox
+- linuxPackages_xanmod.virtualbox
+- linuxPackages_xen_dom0.virtualbox
+- linuxPackages_xen_dom0_hardened.virtualbox
+- linuxPackages_zen.virtualbox
+- looking-glass-client
+- open-watcom-bin
+- out-of-tree
+- python38Packages.guestfs
+- python39Packages.guestfs
+- qemu
+- qemu-utils
+- qemu_kvm
+- qtemu
+- remmina
+- solo5
+- spice
+- spice-gtk
+- spice-protocol
+- spice-vdagent
+- vagrant
+- virt-manager
+- virt-manager-qt
+- virt-viewer
+- virtualbox
+- virtualboxHardened
+- virtualboxHeadless
+- virtualboxWithExtpack
+- x11spice
+- xorg.xf86videoqxl
