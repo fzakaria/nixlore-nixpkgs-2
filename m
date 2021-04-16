@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nx2elf: init at unstable-2020-05-26
-Date: Fri, 16 Apr 2021 22:58:50 +0000
-Message-ID: <119493.rc615159515@nixpkgs.nixlore.dev>
-In-Reply-To: <119493.patch.786cf4683bb7@nixpkgs.nixlore.dev>
-References: <119493@nixpkgs.nixlore.dev> <119493.patch.786cf4683bb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bookstack: 0.31.7 -> 21.04.3 + nixos/bookstack: use umask before echoing & clear cache before starting
+Date: Fri, 16 Apr 2021 23:00:17 +0000
+Message-ID: <119325.c821700210@nixpkgs.nixlore.dev>
+In-Reply-To: <119325@nixpkgs.nixlore.dev>
+References: <119325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119493#discussion_r615159515
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119325#issuecomment-821700210
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/nx2elf/default.nix b/pkgs/tools/compression/nx2elf/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    install -D nx2elf $out/bin/nx2elf
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/shuffle2/nx2elf";
-> +    description = "Convert Nintendo Switch executable files to ELFs";
-> +    license = licenses.unfree; # No license specified upstream
-> +    platforms = [ "x86_64-linux " ]; # Should work on Darwin as well, but this is untested. aarch64-linux fails.
+Hmm... I thought we had a nixos test for this module.
 
-```suggestion
-    platforms = [ "x86_64-linux" ]; # Should work on Darwin as well, but this is untested. aarch64-linux fails.
-```
+The module changes look good and I assume the package changes are good too.
