@@ -1,19 +1,19 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/hibernate: attempt to make slightly more robust
-Date: Fri, 16 Apr 2021 01:06:47 +0000
-Message-ID: <119587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/hibernate: use static netcat
+Date: Fri, 16 Apr 2021 01:06:48 +0000
+Message-ID: <119587.patch.25ff12b7a5ce@nixpkgs.nixlore.dev>
+In-Reply-To: <119587@nixpkgs.nixlore.dev>
+References: <119587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119587/commits/25ff12b7a5cefea0ee9d33d2814dafe16b495cec
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This attempts to make this test a little bit more robust: it's
-inherently janky, because the Nix store is only available over 9P
+inherently a bit janky, because the Nix store is only available over 9P
 and the mount doesn't get resumed properly across reboots, but this
 tries to make the best of it.
 
@@ -26,23 +26,47 @@ Switching to using a static binary, which is then explicitly copied to
 and run from /tmp seems to make this test pass much more robustly - at
 least, I haven't been able to make it fail after running it 100 times in
 this configuration.
-
-Fixes #119567.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119587
-base-commit: 294d1925af6462e55c76b49624b983036f0093b9
+ nixos/tests/hibernate.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/hibernate.nix b/nixos/tests/hibernate.nix
+index 8251c6e7ef85..5eecaf606a65 100644
+--- a/nixos/tests/hibernate.nix
++++ b/nixos/tests/hibernate.nix
+@@ -13,7 +13,10 @@ import ./make-test-python.nix (pkgs: {
+ 
+       networking.firewall.allowedTCPPorts = [ 4444 ];
+ 
+-      systemd.services.listener.serviceConfig.ExecStart = "${pkgs.netcat}/bin/nc -l 4444 -k";
++      systemd.services.listener.script = ''
++        cp ${pkgs.pkgsStatic.netcat}/bin/nc /tmp/nc
++        exec /tmp/nc -k -l 4444
++      '';
+     };
+ 
+     probe = { pkgs, ...}: {
+@@ -25,18 +28,22 @@ import ./make-test-python.nix (pkgs: {
+   # Therefore, machine just hangs on any Nix store access.
+   # To work around it we run a daemon which listens to a TCP connection and
+   # try to connect to it as a test.
++  # To make absolutely sure that we don't depend on paging things in from the
++  # now-inaccessible Nix store, we use a statically-linked version of netcat
++  # that we copy to /tmp.
+ 
+   testScript =
+     ''
+       machine.start()
++      probe.start()
+       machine.wait_for_unit("multi-user.target")
+       machine.succeed("mkswap /dev/vdb")
+       machine.succeed("swapon -a")
+       machine.start_job("listener")
+       machine.wait_for_open_port(4444)
++      probe.wait_for_unit("multi-user.target")
+       machine.succeed("systemctl hibernate &")
+       machine.wait_for_shutdown()
+-      probe.wait_for_unit("multi-user.target")
+       machine.start()
+       probe.wait_until_succeeds("echo test | nc machine 4444 -N")
+     '';
