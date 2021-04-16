@@ -1,31 +1,38 @@
-From: "reedrw" <reedrw@users.noreply.github.com>
+From: "Reed" <mrnitsuj1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] r2mod_cli: 1.0.7 -> 1.2.0
-Date: Fri, 16 Apr 2021 21:28:38 +0000
-Message-ID: <119663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] r2mod_cli: 1.0.7 -> 1.2.0
+Date: Fri, 16 Apr 2021 21:28:39 +0000
+Message-ID: <119663.patch.e5cbda2805ea@nixpkgs.nixlore.dev>
+In-Reply-To: <119663@nixpkgs.nixlore.dev>
+References: <119663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119663/commits/e5cbda2805ea9f65feff6de162cdc3785c8855cc
 X-GitHub-Login: reedrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119663
-base-commit: 4e211c1b09e70a1c4d0c164ea51497fd31c30c0b
+ pkgs/games/r2mod_cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/r2mod_cli/default.nix b/pkgs/games/r2mod_cli/default.nix
+index 6a7d12eadb16..169385576ac5 100644
+--- a/pkgs/games/r2mod_cli/default.nix
++++ b/pkgs/games/r2mod_cli/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "r2mod_cli";
+-  version = "1.0.7";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Foldex";
+     repo = "r2mod_cli";
+     rev = "v${version}";
+-    sha256 = "13n2y9gsgb8hnr64y083x9c90j3b4awcmdn81mqmwcydpby3q848";
++    sha256 = "sha256-VNqdVDBR6+eNOeUthPXLfz+0VoaNfSj4f04HLvjg6/0=";
+   };
+ 
+   buildInputs = [ bashInteractive ];
