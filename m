@@ -1,33 +1,42 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wrangler: 1.15.0 -> 1.16.0
-Date: Fri, 16 Apr 2021 12:48:35 +0000
-Message-ID: <119613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wrangler: 1.15.0 -> 1.16.0
+Date: Fri, 16 Apr 2021 12:48:36 +0000
+Message-ID: <119613.patch.d2c4c7ab8b73@nixpkgs.nixlore.dev>
+In-Reply-To: <119613@nixpkgs.nixlore.dev>
+References: <119613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119613/commits/d2c4c7ab8b737d03097ea22363647940ca3f453d
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-new wrangler version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119613
-base-commit: 262b73f8af242f9879801ecc23734286e801eed9
+ pkgs/development/tools/wrangler/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/wrangler/default.nix b/pkgs/development/tools/wrangler/default.nix
+index 5fc7b6a18071..84c335820ad5 100644
+--- a/pkgs/development/tools/wrangler/default.nix
++++ b/pkgs/development/tools/wrangler/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wrangler";
+-  version = "1.15.0";
++  version = "1.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cloudflare";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-/5iIdEUbesX+IRQQzeJazt3i/xAtghblct718EmYci4=";
++    sha256 = "sha256-ZOkoUMkpp89ON60xgz0ZzL9RAZeHstKTTl/UEc/y3Ls=";
+   };
+ 
+-  cargoSha256 = "sha256-6XWFhfY8QIl4S6zDyyM2YvFUoGMnKZQ3d/GT4yQWb7A=";
++  cargoSha256 = "sha256-Cppj3sRJzH8UiyM8lXT2dWqsWr83EApYKqYq3nJQZi8=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
