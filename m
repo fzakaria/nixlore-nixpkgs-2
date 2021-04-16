@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "mikesperber" <mikesperber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive.combine: split static $TEXMFDIST into a separate derivation
-Date: Fri, 16 Apr 2021 08:45:44 +0000
-Message-ID: <119362.reopened.1618562744@nixpkgs.nixlore.dev>
-In-Reply-To: <119362@nixpkgs.nixlore.dev>
-References: <119362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tensorflow-haskell: Unbreak / update to Tensorflow 2.4
+Date: Fri, 16 Apr 2021 09:10:45 +0000
+Message-ID: <119411.c821037663@nixpkgs.nixlore.dev>
+In-Reply-To: <119411@nixpkgs.nixlore.dev>
+References: <119411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119362
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119411#issuecomment-821037663
+X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@cdepillabout Yes, I see it: Sorry for that - I ran the tests in a slightly different environment, I see now. I'll investigate, but might take me a few days.
+
+Thanks for the feedback!
