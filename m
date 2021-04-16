@@ -1,91 +1,57 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plasma5: 5.21.3 -> 5.21.4
-Date: Fri, 16 Apr 2021 09:36:54 +0000
-Message-ID: <119598.c821052636@nixpkgs.nixlore.dev>
-In-Reply-To: <119598@nixpkgs.nixlore.dev>
-References: <119598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia-x11: 460.67 -> 460.73.01
+Date: Fri, 16 Apr 2021 09:41:25 +0000
+Message-ID: <119601.c821055036@nixpkgs.nixlore.dev>
+In-Reply-To: <119601@nixpkgs.nixlore.dev>
+References: <119601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119598#issuecomment-821052636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119601#issuecomment-821055036
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119598` at 2ef27e26 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 119601` at e4f3e9b0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  227 packages marked as broken and skipped:
+  4 packages marked as broken and skipped:
 
-- libsForQt512.akonadi-calendar
-- libsForQt512.akonadi-import-wizard
-- libsForQt512.akonadi-search
-- libsForQt512.akonadiconsole
-- libsForQt512.akregator
-- libsForQt512.alkimia
-- libsForQt512.baloo-widgets
-- libsForQt512.bluedevil
-- libsForQt512.bomber
-- libsForQt512.bovo
-- ...
+- linuxPackages-libre.nvidia_x11
+- linuxPackages_hardkernel_4_14.nvidia_x11
+- linuxPackages_hardkernel_latest.nvidia_x11
+- linuxPackages_latest-libre.nvidia_x11
 
-  258 packages skipped due to time constraints:
+  20 packages failed to build:
 
-- ajour
-- amarok (amarok-kf5)
-- calligra
-- carla
-- colord-kde
-- digikam
-- fly
-- grit
-- httpx
-- kdev-php
-- ...
+- bumblebee <https://gist.github.com/8e179afab7763fd1519e4aaf0c1c6bc3>
+- geekbench <https://gist.github.com/fc5577ce9d0e87a7d546673515277683>
+- linuxPackages.nvidia_x11 <https://gist.github.com/f7edd47572fff9259f87068b46cc31fe> (linuxPackages_5_10.nvidia_x11)
+- linuxPackages_4_14.nvidia_x11 <https://gist.github.com/a907fcaecd2977e0669f90dc06264946>
+- linuxPackages_4_19.nvidia_x11 <https://gist.github.com/261e6f57375dea939eb2a5c8831b95c8>
+- linuxPackages_4_4.nvidia_x11 <https://gist.github.com/d3627abed9960b11bac19b88874d01cc>
+- linuxPackages_4_9.nvidia_x11 <https://gist.github.com/e34d1116bbfdbaa7beaf9f385059f51a>
+- linuxPackages_5_11.nvidia_x11 <https://gist.github.com/bfad0a4ec76ea2288ace417756d5aaba> (linuxPackages_latest.nvidia_x11)
+- linuxPackages_5_4.nvidia_x11 <https://gist.github.com/fb840f39bac9e2e41efaaae2fb784f69>
+- linuxPackages_hardened.nvidia_x11 <https://gist.github.com/45a2af5028af36347bd5823c807d4d57>
+- linuxPackages_latest_hardened.nvidia_x11 <https://gist.github.com/7ce0d50b63b6a7bc0a7954c842cd463d>
+- linuxPackages_latest_xen_dom0.nvidia_x11 <https://gist.github.com/b69a8ed81e643060f5087d927d1f4c82>
+- linuxPackages_latest_xen_dom0_hardened.nvidia_x11 <https://gist.github.com/3206142bed828be135238d314eb042ad>
+- linuxPackages_lqx.nvidia_x11 <https://gist.github.com/950bf0274028ffc16af6caff2e208331>
+- linuxPackages_testing_bcachefs.nvidia_x11 <https://gist.github.com/beb984a9dc64f9cc7f3931a6e30f4d38>
+- linuxPackages_xanmod.nvidia_x11 <https://gist.github.com/e199e925df420bbee4dad3e90ad96301>
+- linuxPackages_xen_dom0.nvidia_x11 <https://gist.github.com/10bccb0fa3db7dac4cb5baf7f43e1721>
+- linuxPackages_xen_dom0_hardened.nvidia_x11 <https://gist.github.com/ec0a51730037da688e29001ba32caa46>
+- linuxPackages_zen.nvidia_x11 <https://gist.github.com/d5e80fa8d631c5439a8c377501e1c1a9>
+- primus <https://gist.github.com/fbd8f3b9bcc040ed6f1656dd6ffd2bba>
 
-  2 packages built successfully:
+  2 packages skipped due to time constraints:
 
-- entt
-- nimmm
+- python38Packages.TheanoWithCuda
+- python39Packages.TheanoWithCuda
 
-  4 suggestions:
+  1 package built successfully:
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- psensor
 
-`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
-
-Near pkgs/servers/rippled/default.nix:156:3:
-```
-    |
-156 |   checkPhase = ''
-    |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/terminal-emulators/nimmm/default.nix:51:5:
-```
-   |
-51 |     license = licenses.gpl3;
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/applications/terminal-emulators/nimmm/default.nix:39:3:
-```
-   |
-39 |   buildPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/terminal-emulators/nimmm/default.nix:44:3:
-```
-   |
-44 |   installPhase = ''
-   |   ^
-```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
