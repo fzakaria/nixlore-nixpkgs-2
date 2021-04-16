@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: 1.15.0 -> 1.16.0
-Date: Fri, 16 Apr 2021 13:44:26 +0000
-Message-ID: <119613.merged.1618580666@nixpkgs.nixlore.dev>
-In-Reply-To: <119613@nixpkgs.nixlore.dev>
-References: <119613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] discourse: 2.6.3 -> 2.6.5, module fixes
+Date: Fri, 16 Apr 2021 13:49:11 +0000
+Message-ID: <119596.r637718768@nixpkgs.nixlore.dev>
+In-Reply-To: <119596@nixpkgs.nixlore.dev>
+References: <119596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119613
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119596#pullrequestreview-637718768
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7ffdde842db9f3405524007fdd398a318bfdf87.
+Approved.
+
+Reviewed-by: sorki <sorki@users.noreply.github.com>
