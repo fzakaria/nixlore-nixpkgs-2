@@ -1,56 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.pysmartapp, python3Packages.pysmartthings, python3Packages.smhi, python3Packages.homeconnect
-Date: Fri, 16 Apr 2021 19:08:05 +0000
-Message-ID: <119628.rc615067963@nixpkgs.nixlore.dev>
-In-Reply-To: <119628.patch.bb6e3478633c@nixpkgs.nixlore.dev>
-References: <119628@nixpkgs.nixlore.dev> <119628.patch.bb6e3478633c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tmpmail: init at master
+Date: Fri, 16 Apr 2021 19:08:26 +0000
+Message-ID: <119653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119628#discussion_r615067963
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119653
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/homeconnect/default.nix b/pkgs/development/python-modules/homeconnect/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    requests
-> +    requests_oauthlib
-> +  ];
-> +
-> +  pythonImportsCheck = [ "homeconnect" ];
+###### Motivation for this change
+Adds `tmpmail` to nixpkgs
 
-```bash
-Check whether the following modules can be imported: homeconnect
-setuptoolsCheckPhase
-Executing setuptoolsCheckPhase
-running test
-WARNING: Testing via this command is deprecated and will be removed in a future version. Users looking for a generic test entry point independent of test runner are encouraged to use tox.
-running egg_info
-writing homeconnect.egg-info/PKG-INFO
-writing dependency_links to homeconnect.egg-info/dependency_links.txt
-writing requirements to homeconnect.egg-info/requires.txt
-writing top-level names to homeconnect.egg-info/top_level.txt
-reading manifest file 'homeconnect.egg-info/SOURCES.txt'
-reading manifest template 'MANIFEST.in'
-writing manifest file 'homeconnect.egg-info/SOURCES.txt'
-running build_ext
+###### Things done
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-OK
-[...]
-```
-
-Thus, 
-
-```suggestion
-  # Project has no tests
-  doCheck = false;
-  pythonImportsCheck = [ "homeconnect" ];
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119653
+base-commit: a03f318104db1a74791746595829de4c2d53e658
