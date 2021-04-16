@@ -1,17 +1,23 @@
-From: "konimex" <konimex@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neofetch: wrap with pciutils
-Date: Fri, 16 Apr 2021 16:28:38 +0000
-Message-ID: <119621.r637893825@nixpkgs.nixlore.dev>
-In-Reply-To: <119621@nixpkgs.nixlore.dev>
-References: <119621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mindustry: mark as broken
+Date: Fri, 16 Apr 2021 16:28:57 +0000
+Message-ID: <119637.rc614972774@nixpkgs.nixlore.dev>
+In-Reply-To: <119637.rc614967656@nixpkgs.nixlore.dev>
+References: <119637@nixpkgs.nixlore.dev> <119637.rc614967656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119621#pullrequestreview-637893825
-X-GitHub-Login: konimex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119637#discussion_r614972774
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
+> @@ -191,6 +191,6 @@ stdenv.mkDerivation rec {
+>      platforms = platforms.x86_64;
+>      # Hash mismatch on darwin:
+>      # https://github.com/NixOS/nixpkgs/pull/105590#issuecomment-737120293
+> -    broken = stdenv.isDarwin;
+> +    broken = true; #stdenv.isDarwin;
 
-Reviewed-by: konimex <konimex@users.noreply.github.com>
+I'd add the url of the upstream issue: https://github.com/Anuken/Mindustry/issues/5114
