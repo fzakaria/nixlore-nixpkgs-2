@@ -1,29 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.pysmartapp, python3Packages.pysmartthings, python3Packages.smhi, python3Packages.homeconnect
-Date: Fri, 16 Apr 2021 19:24:02 +0000
-Message-ID: <119628.rc615075795@nixpkgs.nixlore.dev>
-In-Reply-To: <119628.patch.c437a1d64850@nixpkgs.nixlore.dev>
-References: <119628@nixpkgs.nixlore.dev> <119628.patch.c437a1d64850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] conftest: 0.23.0 -> 0.24.0
+Date: Fri, 16 Apr 2021 19:24:22 +0000
+Message-ID: <119655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119628#discussion_r615075795
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119655
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/smhi/default.nix b/pkgs/development/python-modules/smhi/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +, requests-toolbelt
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "smhi";
-> +  version = "1.0.13";
-> +
-> +  src = fetchPypi {
+###### Motivation for this change
 
-The source tarball published on PyPI doesn't contains the tests but the source from GitHub does. It looks like that it will not be possible to run the tests as they want to communicate with `opendata-download-metfcst.smhi.se:443`.
+Bump conftest to `0.24.0`
 
-If that's the case add `doCheck = false;` and remove all test related inputs.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119655
+base-commit: 08546595671398eb7939eb5865d111351c546cf1
