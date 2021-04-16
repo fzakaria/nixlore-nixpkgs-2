@@ -1,38 +1,48 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] kodi.packages.inputstream-ffmpegdirect: 1.19.4 -> 1.21.1
-Date: Fri, 16 Apr 2021 23:07:29 +0000
-Message-ID: <119670.patch.928113b28d68@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] kodi.packages.pvr-iptvsimple: 7.5.1 -> 7.6.1
+Date: Fri, 16 Apr 2021 23:07:30 +0000
+Message-ID: <119670.patch.70c52ffdf11f@nixpkgs.nixlore.dev>
 In-Reply-To: <119670@nixpkgs.nixlore.dev>
 References: <119670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119670/commits/928113b28d68ad381475564bbe19653db415aea1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119670/commits/70c52ffdf11ff1af1b20fddb3367b9b7228d5056
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/kodi-packages/inputstream-ffmpegdirect/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../video/kodi-packages/pvr-iptvsimple/default.nix         | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/kodi-packages/inputstream-ffmpegdirect/default.nix b/pkgs/applications/video/kodi-packages/inputstream-ffmpegdirect/default.nix
-index 32b55d5e0cb2..f6ab6d2e95a9 100644
---- a/pkgs/applications/video/kodi-packages/inputstream-ffmpegdirect/default.nix
-+++ b/pkgs/applications/video/kodi-packages/inputstream-ffmpegdirect/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/applications/video/kodi-packages/pvr-iptvsimple/default.nix b/pkgs/applications/video/kodi-packages/pvr-iptvsimple/default.nix
+index 7fe0ed08e8fb..74c5973da540 100644
+--- a/pkgs/applications/video/kodi-packages/pvr-iptvsimple/default.nix
++++ b/pkgs/applications/video/kodi-packages/pvr-iptvsimple/default.nix
+@@ -1,21 +1,22 @@
+ { lib, rel, buildKodiBinaryAddon, fetchFromGitHub
+-, pugixml, zlib
++, xz, pugixml, zlib
+ , inputstream-adaptive, inputstream-ffmpegdirect, inputstream-rtmp
+ }:
+ 
  buildKodiBinaryAddon rec {
-   pname = "inputstream-ffmpegdirect";
-   namespace = "inputstream.ffmpegdirect";
--  version = "1.19.4";
-+  version = "1.21.1";
+   pname = "pvr-iptvsimple";
+   namespace = "pvr.iptvsimple";
+-  version = "7.5.1";
++  version = "7.6.1";
  
    src = fetchFromGitHub {
-     owner = "xbmc";
-     repo = "inputstream.ffmpegdirect";
+     owner = "kodi-pvr";
+     repo = "pvr.iptvsimple";
      rev = "${version}-${rel}";
--    sha256 = "1ppvs6zybbi73zq1qh8klyhj99byh61c6nijmb1gd5yhg7cywf72";
-+    sha256 = "1x5gj7iq74ysyfrzvp135m0pjz47zamcgw1v1334xd7xcx5q178p";
+-    sha256 = "1q470v9nipnrca0rbwvqlbxw9ccbl9s1k46hwwrh94vhyp5rjlib";
++    sha256 = "1g1ildl2l6nl63qbfhijcbmvr6z84nqhjsy2lgx3dy25cmcqzir9";
    };
  
-   extraBuildInputs = [ bzip2 zlib kodi.ffmpeg ];
+   extraBuildInputs = [
++    xz
+     pugixml
+     zlib
+   ];
