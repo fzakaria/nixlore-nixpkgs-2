@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] swagger-codegen3: init at 3.0.25
-Date: Fri, 16 Apr 2021 17:11:19 +0000
-Message-ID: <111930.rc615003808@nixpkgs.nixlore.dev>
-In-Reply-To: <111930.rc570322340@nixpkgs.nixlore.dev>
-References: <111930@nixpkgs.nixlore.dev> <111930.rc570322340@nixpkgs.nixlore.dev>
+Date: Fri, 16 Apr 2021 17:12:23 +0000
+Message-ID: <111930.rc615004370@nixpkgs.nixlore.dev>
+In-Reply-To: <111930.patch.d7fda9f65c9c@nixpkgs.nixlore.dev>
+References: <111930@nixpkgs.nixlore.dev> <111930.patch.d7fda9f65c9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111930#discussion_r615003808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111930#discussion_r615004370
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/swagger-codegen/default.nix b/pkgs/tools/networking/swagger-codegen/default.nix
-> @@ -11,8 +11,8 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/tools/networking/swagger-codegen3/default.nix b/pkgs/tools/networking/swagger-codegen3/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
->    src = fetchurl {
-> -    url = "https://repo1.maven.org/maven2/io/swagger/${pname}-cli/${version}/${jarfilename}";
-> -    sha256 = "06xx42ayh4xqpr71lq1hj7kv1v6m9ld9jm1d15fhs935zqckv32a";
 > +    url = "https://repo1.maven.org/maven2/io/swagger/codegen/v3/${pname}-cli/${version}/${jarfilename}";
-> +    sha256 = "0akkc0mdxp2mhn8dl3lwv6y11b718aza78cndn9p7736ffw5q6s0";
->    };
->  
->    phases = [ "installPhase" ];
+> +    sha256 = "1rdz45kmmg60fs7ddnla1xq30nah6s6rd18fqbjbjxng8r92brnd";
+> +  };
+> +
+> +  dontUnpack = true;
+> +
+> +  installPhase = ''
+> +    install -D "$src" "$out/share/java/${jarfilename}"
 
-You did not change this line. phases should not be overwritten in leaf packages.
+```suggestion
+    install -D $src $out/share/java/${jarfilename}
+```
