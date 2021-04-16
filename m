@@ -1,31 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dasisdormax" <dasisdormax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tremor-rs: 0.10.1 -> 0.11.0
-Date: Fri, 16 Apr 2021 16:11:13 +0000
-Message-ID: <118819.rc614961471@nixpkgs.nixlore.dev>
-In-Reply-To: <118819.patch.a5aa71ee4734@nixpkgs.nixlore.dev>
-References: <118819@nixpkgs.nixlore.dev> <118819.patch.a5aa71ee4734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] astc-encoder: init at 2.5
+Date: Fri, 16 Apr 2021 16:48:46 +0000
+Message-ID: <119018.rc614990004@nixpkgs.nixlore.dev>
+In-Reply-To: <119018.rc613523261@nixpkgs.nixlore.dev>
+References: <119018@nixpkgs.nixlore.dev> <119018.rc613523261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118819#discussion_r614961471
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119018#discussion_r614990004
+X-GitHub-Login: dasisdormax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/tremor-rs/default.nix b/pkgs/tools/misc/tremor-rs/default.nix
-> @@ -3,22 +3,29 @@
+> diff --git a/pkgs/tools/graphics/astc-encoder/default.nix b/pkgs/tools/graphics/astc-encoder/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
->    nativeBuildInputs = [ cmake pkg-config installShellFiles ];
->  
->    buildInputs = [ openssl ];
->  
-> +  # TODO export TREMOR_PATH($out/lib) variable
->    postInstall = ''
-> +    # Remove the static archive and the dynamic library
-> +    rm -rf $out/lib
+> +  postInstall = ''
+> +    mv $out/astcenc $out/bin;
+> +    ln -s $out/bin/astcenc-none $out/bin/astcenc;
+> +  '' + lib.optionalString stdenv.hostPlatform.isx86_64 ''
+> +    ln -sf $out/bin/astcenc-sse2 $out/bin/astcenc;
+> +  '';
+> +
+> +  outputs = [ "out" ];
 
-```suggestion
-    rm -r $out/lib
-```
-
-Do you know if we can disable building that all together? We do not need to compile something which we delete anyway.
+ah ok, good to know that this is the default.
