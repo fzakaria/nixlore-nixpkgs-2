@@ -1,13 +1,13 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/containers: make kernel assertion lenient
-Date: Fri, 16 Apr 2021 07:59:05 +0000
-Message-ID: <119595.rc614639619@nixpkgs.nixlore.dev>
+Date: Fri, 16 Apr 2021 07:59:46 +0000
+Message-ID: <119595.rc614639999@nixpkgs.nixlore.dev>
 In-Reply-To: <119595.rc614637165@nixpkgs.nixlore.dev>
 References: <119595@nixpkgs.nixlore.dev> <119595.rc614637165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119595#discussion_r614639619
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119595#discussion_r614639999
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    else
 > +      null;
 
-hah, I was under the impression that `or` applies to the last element only (i.e. this would fail if `kernelPackages` was empty); thanks!
+Yeah, I also had to check, but it seems to be smart enough :)
