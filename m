@@ -1,31 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yubioath-desktop: fix icon
-Date: Fri, 16 Apr 2021 21:41:58 +0000
-Message-ID: <119665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yubioath-desktop: fix icon
+Date: Fri, 16 Apr 2021 21:41:59 +0000
+Message-ID: <119665.patch.1766f3097179@nixpkgs.nixlore.dev>
+In-Reply-To: <119665@nixpkgs.nixlore.dev>
+References: <119665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119665/commits/1766f30971795e524eac5138bfa53c676ffaedad
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119665
-base-commit: 818dcc84921c321f60fa62bd2a77595b2dc77dd0
+ pkgs/applications/misc/yubioath-desktop/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/yubioath-desktop/default.nix b/pkgs/applications/misc/yubioath-desktop/default.nix
+index bb4b5afe1b28..9cfd7650c49f 100644
+--- a/pkgs/applications/misc/yubioath-desktop/default.nix
++++ b/pkgs/applications/misc/yubioath-desktop/default.nix
+@@ -44,7 +44,7 @@ mkDerivation rec {
+       cp resources/icons/*.{icns,ico,png,svg} $out/share/yubioath/icons
+       substituteInPlace $out/share/applications/com.yubico.yubioath.desktop \
+         --replace 'Exec=yubioath-desktop' "Exec=$out/bin/yubioath-desktop" \
+-        --replace 'Icon=yubioath' "Icon=$out/share/yubioath/icons/com.yubico.yubioath.png"
++        --replace 'Icon=com.yubico.yubioath' "Icon=$out/share/yubioath/icons/com.yubico.yubioath.png"
+   '';
+ 
+   meta = with lib; {
