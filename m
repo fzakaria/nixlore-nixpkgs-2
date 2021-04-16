@@ -1,20 +1,31 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agate: 3.0.1 -> 3.0.2
-Date: Fri, 16 Apr 2021 16:02:27 +0000
-Message-ID: <118813.c821278914@nixpkgs.nixlore.dev>
-In-Reply-To: <118813@nixpkgs.nixlore.dev>
-References: <118813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tremor-rs: 0.10.1 -> 0.11.0
+Date: Fri, 16 Apr 2021 16:11:13 +0000
+Message-ID: <118819.rc614961471@nixpkgs.nixlore.dev>
+In-Reply-To: <118819.patch.a5aa71ee4734@nixpkgs.nixlore.dev>
+References: <118819@nixpkgs.nixlore.dev> <118819.patch.a5aa71ee4734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118813#issuecomment-821278914
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118819#discussion_r614961471
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@06kellyjac looks like agate is broken:
+> diff --git a/pkgs/tools/misc/tremor-rs/default.nix b/pkgs/tools/misc/tremor-rs/default.nix
+> @@ -3,22 +3,29 @@
+> [...]
+>    nativeBuildInputs = [ cmake pkg-config installShellFiles ];
+>  
+>    buildInputs = [ openssl ];
+>  
+> +  # TODO export TREMOR_PATH($out/lib) variable
+>    postInstall = ''
+> +    # Remove the static archive and the dynamic library
+> +    rm -rf $out/lib
+
+```suggestion
+    rm -r $out/lib
 ```
-hash mismatch in fixed-output derivation '/nix/store/7p86s96yi8rby24xxwqd4lcvvi391sm6-agate-3.0.2-vendor.tar.gz':
-  wanted: sha256:1h2p1nfg7bs9dvy4853b9x450mxp3ibbs7kcbzb53y2y070vnnv5
-  got:    sha256:0jln4xq6f4zhmys02c05z9ijvqmsg3ip7ylb41hiikwsx2a69v0h
-```
+
+Do you know if we can disable building that all together? We do not need to compile something which we delete anyway.
