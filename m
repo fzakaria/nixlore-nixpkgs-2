@@ -1,13 +1,13 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] swagger-codegen3: init at 3.0.25
-Date: Thu, 15 Apr 2021 19:29:23 +0000
-Message-ID: <111930.rc614337078@nixpkgs.nixlore.dev>
+Date: Fri, 16 Apr 2021 17:11:19 +0000
+Message-ID: <111930.rc615003808@nixpkgs.nixlore.dev>
 In-Reply-To: <111930.rc570322340@nixpkgs.nixlore.dev>
 References: <111930@nixpkgs.nixlore.dev> <111930.rc570322340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111930#discussion_r614337078
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111930#discussion_r615003808
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    phases = [ "installPhase" ];
 
-What do you mean by messing it up? Could it be related to ^^^ or did I break something else?
+You did not change this line. phases should not be overwritten in leaf packages.
