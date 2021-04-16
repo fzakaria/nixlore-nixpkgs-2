@@ -1,38 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profanity: Enable clipboard support
+Subject: tuxedo-keyboard: 2019-08-26 -> v3.0.4
 Date: Fri, 16 Apr 2021 19:39:28 +0000
-Message-ID: <119654.c821520068@nixpkgs.nixlore.dev>
-In-Reply-To: <119654@nixpkgs.nixlore.dev>
-References: <119654@nixpkgs.nixlore.dev>
+Message-ID: <119658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119654#issuecomment-821520068
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119658
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119654` at fbffc54a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Checklist
 
-  1 package built successfully:
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-- profanity
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-  1 suggestion:
+###### Project name
+`nix search` name: tuxedo-keyboard
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+current version: 2019-08-26
+desired version: v3.0.4
 
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/networking/instant-messengers/profanity/default.nix:34:5:
-```
-   |
-34 |     ./patches/packages-osx.patch
-   |     ^
-```
---------
+###### Notify maintainers
 
-Result of `nixpkgs-review pr 119654` at fbffc54a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+maintainers: @blanky0230
 
-  1 package built successfully:
+###### Note for maintainers
 
-- profanity
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/119658
