@@ -1,43 +1,47 @@
 From: "eyjhb" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] displaylink: 5.3.1 -> 5.4.0
-Date: Fri, 16 Apr 2021 21:36:37 +0000
-Message-ID: <119664.patch.2bc26039f346@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] evdi: v1.7.2 -> unstable-20210401
+Date: Fri, 16 Apr 2021 21:36:38 +0000
+Message-ID: <119664.patch.e153deef61ad@nixpkgs.nixlore.dev>
 In-Reply-To: <119664@nixpkgs.nixlore.dev>
 References: <119664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119664/commits/2bc26039f34667943c9eaa33891fea73dd8ff3bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119664/commits/e153deef61ade71d17b02bbc82dd1d38f8f86c34
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/displaylink/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/evdi/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/displaylink/default.nix b/pkgs/os-specific/linux/displaylink/default.nix
-index bd50852bd9d4..ca3e38c2e707 100644
---- a/pkgs/os-specific/linux/displaylink/default.nix
-+++ b/pkgs/os-specific/linux/displaylink/default.nix
-@@ -20,17 +20,17 @@ let
- in
+diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
+index 0f56d0e95ca6..a8a0445e955d 100644
+--- a/pkgs/os-specific/linux/evdi/default.nix
++++ b/pkgs/os-specific/linux/evdi/default.nix
+@@ -2,13 +2,13 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "displaylink";
--  version = "5.3.1.34";
-+  version = "5.4.0-55.153";
+   pname = "evdi";
+-  version = "v1.7.2";
++  version = "unstable-20210401";
  
-   src = requireFile rec {
-     name = "displaylink.zip";
--    sha256 = "1c1kbjgpb71f73qnyl44rvwi6l4ivddq789rwvvh0ahw2jm324hy";
-+    sha256 = "1m2l3bnlfwfp94w7khr05npsbysg9mcyi7hi85n78xkd0xdcxml8";
-     message = ''
-       In order to install the DisplayLink drivers, you must first
-       comply with DisplayLink's EULA and download the binaries and
-       sources from here:
+   src = fetchFromGitHub {
+     owner = "DisplayLink";
+     repo = pname;
+-    rev = version;
+-    sha256 = "074j0xh037n8mc4isihfz9lap57wvxaxib32pvy6jhjl3wyik632";
++    rev = "b0b3d131b26df62664ca33775679eea7b70c47b1";
++    sha256 = "09apbvdc78bbqzja9z3b1wrwmqkv3k7cn3lll5gsskxjnqbhxk9y";
+   };
  
--      https://www.displaylink.com/downloads/file?id=1576
-+      https://www.synaptics.com/node/3751
- 
-       Once you have downloaded the file, please use the following
-       commands and re-run the installation:
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+@@ -33,6 +33,6 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     license = with licenses; [ lgpl21 gpl2 ];
+     homepage = "https://www.displaylink.com/";
+-    broken = versionOlder kernel.version "4.9" || stdenv.isAarch64;
++    broken = versionOlder kernel.version "4.19" || stdenv.isAarch64;
+   };
+ }
