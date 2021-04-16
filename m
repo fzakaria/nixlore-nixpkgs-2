@@ -1,25 +1,44 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] lxqt: 0.16.0 -> 0.17.0
-Date: Fri, 16 Apr 2021 01:00:32 +0000
-Message-ID: <119577.rc614487870@nixpkgs.nixlore.dev>
-In-Reply-To: <119577.rc614458536@nixpkgs.nixlore.dev>
-References: <119577@nixpkgs.nixlore.dev> <119577.rc614458536@nixpkgs.nixlore.dev>
+Subject: ELPA automation scripts generate a duplicate of shell-command-plus
+Date: Fri, 16 Apr 2021 01:02:46 +0000
+Message-ID: <119586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119577#discussion_r614487870
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119586
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/lxqt/obconf-qt/default.nix b/pkgs/desktops/lxqt/obconf-qt/default.nix
-> @@ -11,6 +11,7 @@
->  , lxqt-build-tools
->  , openbox
->  , lxqtUpdateScript
-> +, perl
->  }:
->  
->  mkDerivation rec {
+**Describe the bug**
 
-In this case is it correct to have `perl` as a propagated build input in `lxqt-build-tools`? With that it is not needed to add `perl` as an explicit dependence in `obconf-qt`, which successfully builds.
+When I ran the update script for updating ELPA packages, it generated a perfect duplication of ` shell-command-plus`. So I needed to patch the resulting file:
+
+https://github.com/NixOS/nixpkgs/pull/119583
+
+**To Reproduce**
+
+1. `./update-elpa`
+2. read file `./elpa-generated.nix`
+
+**Expected behavior**
+
+Every expression should appear once and only once.
+
+**Screenshots**
+
+https://gist.github.com/GrahamcOfBorg/e9bb441968b1a788b81125da3db0f8c1
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.100, NixOS, 20.09.20210308.f26c6dd (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210326_dd77f71`
+ - channels(root): `"nixos-21.03pre243434.e0759a49733, nixos-20.03-20.03.2964.252bfe01075, nixos-unstable-21.03pre243434.e0759a49733"`
+ - channels(anderson): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/119586
