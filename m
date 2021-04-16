@@ -1,17 +1,27 @@
-From: "d3zd3z" <d3zd3z@users.noreply.github.com>
+From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python38Packages.weasyprint: broken tests
-Date: Fri, 16 Apr 2021 18:43:44 +0000
-Message-ID: <118625.c821453177@nixpkgs.nixlore.dev>
-In-Reply-To: <118625@nixpkgs.nixlore.dev>
-References: <118625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tremor-rs: 0.10.1 -> 0.11.0
+Date: Fri, 16 Apr 2021 18:57:05 +0000
+Message-ID: <118819.rc615062056@nixpkgs.nixlore.dev>
+In-Reply-To: <118819.rc614961471@nixpkgs.nixlore.dev>
+References: <118819@nixpkgs.nixlore.dev> <118819.rc614961471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118625#issuecomment-821453177
-X-GitHub-Login: d3zd3z
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118819#discussion_r615062056
+X-GitHub-Login: akshatagarwl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In the meantime, does anyone have a workaround?
+> diff --git a/pkgs/tools/misc/tremor-rs/default.nix b/pkgs/tools/misc/tremor-rs/default.nix
+> @@ -3,22 +3,29 @@
+> [...]
+>    nativeBuildInputs = [ cmake pkg-config installShellFiles ];
+>  
+>    buildInputs = [ openssl ];
+>  
+> +  # TODO export TREMOR_PATH($out/lib) variable
+>    postInstall = ''
+> +    # Remove the static archive and the dynamic library
+> +    rm -rf $out/lib
 
-I was able to get it to build by commenting out the `pytest -k 'not test_font_stretch'` line (with a `#`).
+It came from the `tremor-script` crate which was built because of the `--all` flag. I have changed it to `-p tremor-cli` so it doesn't build the static library anymore.
