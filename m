@@ -1,31 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodi{-wayland,-gbm}: use LTS jdk11
-Date: Fri, 16 Apr 2021 12:28:21 +0000
-Message-ID: <119611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodi{-cli,-wayland,-gbm}: use LTS jdk11
+Date: Fri, 16 Apr 2021 12:28:22 +0000
+Message-ID: <119611.patch.b3ab5eb5f700@nixpkgs.nixlore.dev>
+In-Reply-To: <119611@nixpkgs.nixlore.dev>
+References: <119611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119611/commits/b3ab5eb5f700d13f91d9d99e71ccefedba7b0563
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119611
-base-commit: 37f49597e3e6e9126692e3741b58f0582e952340
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 95ea8405c499..9a753766ed29 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26838,10 +26838,12 @@ in
+   };
+ 
+   kodi-wayland = callPackage ../applications/video/kodi {
++    jre_headless = jdk11_headless;
+     waylandSupport = true;
+   };
+ 
+   kodi-gbm = callPackage ../applications/video/kodi {
++    jre_headless = jdk11_headless;
+     gbmSupport = true;
+   };
+ 
