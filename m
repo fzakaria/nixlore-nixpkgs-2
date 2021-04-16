@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] swagger-codegen3: init at 3.0.25
-Date: Fri, 16 Apr 2021 22:23:30 +0000
-Message-ID: <111930.rc615149527@nixpkgs.nixlore.dev>
+Date: Fri, 16 Apr 2021 22:29:19 +0000
+Message-ID: <111930.rc615151348@nixpkgs.nixlore.dev>
 In-Reply-To: <111930.rc570322340@nixpkgs.nixlore.dev>
 References: <111930@nixpkgs.nixlore.dev> <111930.rc570322340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111930#discussion_r615149527
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111930#discussion_r615151348
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    phases = [ "installPhase" ];
 
-You can do that in this PR.
+Ok, hopefully fixed. Thanks a million for your patience.
