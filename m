@@ -1,17 +1,17 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "vy-let" <vy-let@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM Crashes when displayManager.autoLogin is set
-Date: Fri, 16 Apr 2021 11:46:14 +0000
-Message-ID: <97795.c821118338@nixpkgs.nixlore.dev>
-In-Reply-To: <97795@nixpkgs.nixlore.dev>
-References: <97795@nixpkgs.nixlore.dev>
+Subject: Re: Update Swift to 5.3
+Date: Fri, 16 Apr 2021 16:52:30 +0000
+Message-ID: <97859.c821307772@nixpkgs.nixlore.dev>
+In-Reply-To: <97859@nixpkgs.nixlore.dev>
+References: <97859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97795#issuecomment-821118338
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97859#issuecomment-821307772
+X-GitHub-Login: vy-let
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't be marked as stale, there are still [people affected by this](https://www.reddit.com/r/NixOS/comments/mrq6z7/machine_doesnt_launch_sddm_after_switching_to/?utm_source=share&utm_medium=ios_app&utm_name=iossmf).
+Sorry, @tami5, the changes needed to match the Swift toolchain up with the libraries it needs are a bit beyond my skill set and understanding of the toolchain — and, to be honest, beyond my understanding of compilation inside Nix. Ultimately, I'm not a NixOS developer; I just wanted to try and make this work in my spare time. I daresay this might take anyone more than a few hours 😞
 
-Would it be wise to start a PR for the tweaks suggested by @ToxicFrog? They seem to work on hardware and configurations affected by this.
+I'm glad to see more of us who want it to work well. In the meantime, I'm doing what I need to do with Swift inside Docker. It's not ideal, but at least I can work with it in a supported environment.
