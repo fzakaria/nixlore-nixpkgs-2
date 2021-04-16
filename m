@@ -1,29 +1,34 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] binutils-unwrapped, gcc, gdb: force targetPrefix if cross compiling
-Date: Fri, 16 Apr 2021 15:00:46 +0000
-Message-ID: <119625.c821238679@nixpkgs.nixlore.dev>
-In-Reply-To: <119625@nixpkgs.nixlore.dev>
-References: <119625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] consul: 1.9.4 -> 1.9.5
+Date: Fri, 16 Apr 2021 15:03:01 +0000
+Message-ID: <119629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119625#issuecomment-821238679
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119629
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, this is the new failure when building `pkgsCross.gnu64.hello` on x86_64-linux:
+###### Motivation for this change
+Version bump. Fixes CVE-2020-25864 and CVE-2021-28156.
 
-```
-*** This configuration is not supported in the following subdirectories:
-     gnattools gotools target-libada target-libhsail-rt target-libphobos target-libbacktrace target-libgfortran target-libgo target-libffi target-libobjc target-liboffloadmic
-    (Any other directories should still work fine.)
-*** --with-headers is only supported when cross compiling
-builder for '/nix/store/jn1jnbb6wabgxhiafdbwbk809gag1nv3-x86_64-unknown-linux-gnu-stage-final-gcc-10.2.0.drv' failed with exit code 1
-error: build of '/nix/store/jn1jnbb6wabgxhiafdbwbk809gag1nv3-x86_64-unknown-linux-gnu-stage-final-gcc-10.2.0.drv' on 'ssh://edwin' failed: builder for '/nix/store/jn1jnbb6wabgxhiafdbwbk809gag1nv3-x86_64-unknown-linux-gnu-stage-final-gcc-10.2.0.drv' failed with exit code 1
-builder for '/nix/store/jn1jnbb6wabgxhiafdbwbk809gag1nv3-x86_64-unknown-linux-gnu-stage-final-gcc-10.2.0.drv' failed with exit code 1
-cannot build derivation '/nix/store/ri3gpxdij4pm5x6cljzkxa9qrdawxqdz-x86_64-unknown-linux-gnu-stage-final-gcc-wrapper-10.2.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/d2dyi5c0zqbaifz4r81sc9az78nmsk9p-stdenv-linux.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/7c8l5ikhlwkhlysf0j1byrwkj4h1s3w4-hello-2.10-x86_64-unknown-linux-gnu.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/7c8l5ikhlwkhlysf0j1byrwkj4h1s3w4-hello-2.10-x86_64-unknown-linux-gnu.drv' failed
-```
+https://github.com/hashicorp/consul/releases/tag/v1.9.5
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119629
+base-commit: 2461d457722bd10868e1b056e6b3b4dc43191ec6
