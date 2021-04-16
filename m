@@ -1,34 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.pysmartapp, python3Packages.pysmartthings, python3Packages.smhi, python3Packages.homeconnect
-Date: Fri, 16 Apr 2021 19:14:30 +0000
-Message-ID: <119628.rc615071107@nixpkgs.nixlore.dev>
-In-Reply-To: <119628.patch.068cae5cc868@nixpkgs.nixlore.dev>
-References: <119628@nixpkgs.nixlore.dev> <119628.patch.068cae5cc868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_xanmod: 5.11.14 -> 5.11.15
+Date: Fri, 16 Apr 2021 19:16:08 +0000
+Message-ID: <119650.c821509677@nixpkgs.nixlore.dev>
+In-Reply-To: <119650@nixpkgs.nixlore.dev>
+References: <119650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119628#discussion_r615071107
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119650#issuecomment-821509677
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysmartapp/default.nix b/pkgs/development/python-modules/pysmartapp/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "pysmartapp";
-> +  version = "0.3.3";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1i5f6as4f0jnba2zynni0v0y9fkf2qfavpyz73nk78as4j8ysnr9";
-> +  };
+Result of `nixpkgs-review pr 119650` at 5476e46e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  src = fetchFromGitHub {
-    owner = "andrewsayre";
-    repo = pname;
-    rev = version;
-    sha256 = "03wk44siqxl15pa46x5vkg4q0mnga34ir7qn897576z2ivbx7awh";
-  };
+  48 packages marked as broken and skipped:
+
+- linuxPackages_xanmod.acpi_call
+- linuxPackages_xanmod.akvcam
+- linuxPackages_xanmod.anbox
+- linuxPackages_xanmod.batman_adv
+- linuxPackages_xanmod.bcc
+- linuxPackages_xanmod.can-isotp
+- linuxPackages_xanmod.cryptodev
+- linuxPackages_xanmod.ddcci-driver
+- linuxPackages_xanmod.digimend
+- linuxPackages_xanmod.dpdk
+- ...
+
+  1 package failed to build:
+
+- linuxPackages_xanmod.perf <https://gist.github.com/14f7b7a759856d26103debf2dcb63038>
+
+  4 packages built successfully:
+
+- linuxPackages_xanmod.cpupower
+- linuxPackages_xanmod.hyperv-daemons
+- linuxPackages_xanmod.tmon
+- linuxPackages_xanmod.usbip
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/os-specific/linux/kernel/manual-config.nix:288:9:
 ```
+    |
+288 |         license = lib.licenses.gpl2;
+    |         ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
