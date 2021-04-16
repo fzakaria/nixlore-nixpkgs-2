@@ -1,27 +1,27 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swagger-codegen3: init at 3.0.25
-Date: Fri, 16 Apr 2021 17:29:29 +0000
-Message-ID: <111930.rc615014272@nixpkgs.nixlore.dev>
-In-Reply-To: <111930.rc570322340@nixpkgs.nixlore.dev>
-References: <111930@nixpkgs.nixlore.dev> <111930.rc570322340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] richgo: 0.3.3 -> 0.3.6
+Date: Fri, 16 Apr 2021 20:52:14 +0000
+Message-ID: <111825.rc615116455@nixpkgs.nixlore.dev>
+In-Reply-To: <111825.patch.7b0ab727ed33@nixpkgs.nixlore.dev>
+References: <111825@nixpkgs.nixlore.dev> <111825.patch.7b0ab727ed33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111930#discussion_r615014272
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111825#discussion_r615116455
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/swagger-codegen/default.nix b/pkgs/tools/networking/swagger-codegen/default.nix
-> @@ -11,8 +11,8 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/tools/richgo/default.nix b/pkgs/development/tools/richgo/default.nix
+> @@ -2,16 +2,16 @@
 > [...]
->    src = fetchurl {
-> -    url = "https://repo1.maven.org/maven2/io/swagger/${pname}-cli/${version}/${jarfilename}";
-> -    sha256 = "06xx42ayh4xqpr71lq1hj7kv1v6m9ld9jm1d15fhs935zqckv32a";
-> +    url = "https://repo1.maven.org/maven2/io/swagger/codegen/v3/${pname}-cli/${version}/${jarfilename}";
-> +    sha256 = "0akkc0mdxp2mhn8dl3lwv6y11b718aza78cndn9p7736ffw5q6s0";
->    };
+> +  version = "0.3.6";
 >  
->    phases = [ "installPhase" ];
+>    src = fetchFromGitHub {
+>      owner = "kyoh86";
+>      repo = "richgo";
+>      rev = "v${version}";
+> -    sha256 = "07ipa54c4mzm6yizgvkm6x5yim1xgv3f0xdxg35qziacdfcwd6m4";
+> +    sha256 = "sha256-ehhrJlB0XzLHkspvP6vL8MtrjE12baBFkbqWMD41/Sg=";
 
-Should I create a new PR for the original `swagger-codegen` (to get rid of the `installPhase`) or would you like me to do it here?
+not sure what format we use now, please verify that this is correct before merging
