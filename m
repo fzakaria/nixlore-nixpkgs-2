@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnetCorePackages.sdk_5_0: 5.0.200 -> 5.0.202 and fix build failure of `osu-lazer` and `ryujinx`
-Date: Fri, 16 Apr 2021 19:40:20 +0000
-Message-ID: <119456.merged.1618602020@nixpkgs.nixlore.dev>
-In-Reply-To: <119456@nixpkgs.nixlore.dev>
-References: <119456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_12: 12.0.0-rc5 -> 12.0.0
+Date: Fri, 16 Apr 2021 19:47:38 +0000
+Message-ID: <119541.c821523874@nixpkgs.nixlore.dev>
+In-Reply-To: <119541@nixpkgs.nixlore.dev>
+References: <119541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119456
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119541#issuecomment-821523874
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f93a4f2adda6eb21a69d9d2ef9e9d0b6f6a03c66.
+[Here's one](https://hydra.nixos.org/build/141497033/nixlog/1/tail) with LLVM 9.  Maybe some change in (some of) the build machines triggered these appearances.
