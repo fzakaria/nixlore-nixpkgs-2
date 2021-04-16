@@ -1,39 +1,43 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "eyjhb" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] displaylink: 5.3.1 -> 5.4.0 (+evdi)
-Date: Fri, 16 Apr 2021 21:36:36 +0000
-Message-ID: <119664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] displaylink: 5.3.1 -> 5.4.0
+Date: Fri, 16 Apr 2021 21:36:37 +0000
+Message-ID: <119664.patch.2bc26039f346@nixpkgs.nixlore.dev>
+In-Reply-To: <119664@nixpkgs.nixlore.dev>
+References: <119664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119664/commits/2bc26039f34667943c9eaa33891fea73dd8ff3bf
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New version of DisplayLink.
-
-They have NOT tagged the evdi version that DisplayLink requires, hence the unstable tag.
-
-I am not sure how to name the PR, once I am updating two packages in a single PR.
-I am doing both in this, as they heavily depend on each other.
-
-Tested on `652749c4ca7f2d4aa169fd4c24feb9ce8dc4fca9`, worked fine without a hitch.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119664
-base-commit: cf00ef6548e6562dd22aa0c61b44c366ce3c6637
+ pkgs/os-specific/linux/displaylink/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/displaylink/default.nix b/pkgs/os-specific/linux/displaylink/default.nix
+index bd50852bd9d4..ca3e38c2e707 100644
+--- a/pkgs/os-specific/linux/displaylink/default.nix
++++ b/pkgs/os-specific/linux/displaylink/default.nix
+@@ -20,17 +20,17 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "displaylink";
+-  version = "5.3.1.34";
++  version = "5.4.0-55.153";
+ 
+   src = requireFile rec {
+     name = "displaylink.zip";
+-    sha256 = "1c1kbjgpb71f73qnyl44rvwi6l4ivddq789rwvvh0ahw2jm324hy";
++    sha256 = "1m2l3bnlfwfp94w7khr05npsbysg9mcyi7hi85n78xkd0xdcxml8";
+     message = ''
+       In order to install the DisplayLink drivers, you must first
+       comply with DisplayLink's EULA and download the binaries and
+       sources from here:
+ 
+-      https://www.displaylink.com/downloads/file?id=1576
++      https://www.synaptics.com/node/3751
+ 
+       Once you have downloaded the file, please use the following
+       commands and re-run the installation:
