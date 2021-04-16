@@ -1,31 +1,34 @@
-From: "Julius de Bruijn" <julius+github@nauk.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] The driver download url has changed
-Date: Fri, 16 Apr 2021 09:15:03 +0000
-Message-ID: <119601.patch.952d9a35d380@nixpkgs.nixlore.dev>
-In-Reply-To: <119601@nixpkgs.nixlore.dev>
-References: <119601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdu: 4.10.0 -> 4.10.1
+Date: Fri, 16 Apr 2021 09:22:38 +0000
+Message-ID: <119602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119601/commits/952d9a35d38088d97e406e9b418977da02a7e5e7
-X-GitHub-Login: pimeys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119602
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Update to latest upstream release 4.10.1
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-index 75453d955ad0..2d325ab3d565 100644
---- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-@@ -51,7 +51,7 @@ let
-     src =
-       if stdenv.hostPlatform.system == "x86_64-linux" then
-         fetchurl {
--          url = args.url or "https://download.nvidia.com/XFree86/Linux-x86_64/${version}/NVIDIA-Linux-x86_64-${version}${pkgSuffix}.run";
-+          url = args.url or "https://us.download.nvidia.com/XFree86/Linux-x86_64/${version}/NVIDIA-Linux-x86_64-${version}${pkgSuffix}.run";
-           sha256 = sha256_64bit;
-         }
-       else if stdenv.hostPlatform.system == "i686-linux" then
+Change log: https://github.com/dundee/gdu/releases/tag/v4.10.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119602
+base-commit: 982bdad58472ab5275569da12a2953d2bc86f344
