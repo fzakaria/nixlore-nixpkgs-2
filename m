@@ -1,41 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmrender-resurrect: 0.0.8 -> 0.0.9
-Date: Fri, 16 Apr 2021 02:03:00 +0000
-Message-ID: <119588.c820856456@nixpkgs.nixlore.dev>
-In-Reply-To: <119588@nixpkgs.nixlore.dev>
-References: <119588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.remod-cli: init at 1.0.1
+Date: Fri, 16 Apr 2021 03:54:10 +0000
+Message-ID: <119589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119588#issuecomment-820856456
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119589
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119588` at b381d5e8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Adds the remod-cli tool to nixpkgs (https://github.com/samuela/remod). remod-cli is a user-friendly CLI for modifying and understanding file and directory permissions.
 
-  1 package built successfully:
+The changes in this PR are from following the instructions at `doc/languages-frameworks/node.section.md`.
 
-- gmrender-resurrect
+###### Things done
 
-  2 suggestions:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/tools/networking/gmrender-resurrect/default.nix:1:33:
-```
-  |
-1 | { lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pkg-config, makeWrapper, gstreamer
-  |                                 ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/networking/gmrender-resurrect/default.nix:34:7:
-```
-   |
-34 |       license = licenses.gpl2;
-   |       ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119589
+base-commit: 294d1925af6462e55c76b49624b983036f0093b9
