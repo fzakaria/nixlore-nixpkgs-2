@@ -1,12 +1,12 @@
 From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] swagger-codegen3: init at 3.0.25
-Date: Fri, 16 Apr 2021 17:27:15 +0000
-Message-ID: <111930.rc615012902@nixpkgs.nixlore.dev>
+Date: Fri, 16 Apr 2021 17:29:29 +0000
+Message-ID: <111930.rc615014272@nixpkgs.nixlore.dev>
 In-Reply-To: <111930.rc570322340@nixpkgs.nixlore.dev>
 References: <111930@nixpkgs.nixlore.dev> <111930.rc570322340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111930#discussion_r615012902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111930#discussion_r615014272
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    phases = [ "installPhase" ];
 
-Ah, gosh, I feel stupid now. I didn't notice that I've left v2 here as well (it changed in the meantime but I didn't do a rebase). Sorry!!!
+Should I create a new PR for the original `swagger-codegen` (to get rid of the `installPhase`) or would you like me to do it here?
