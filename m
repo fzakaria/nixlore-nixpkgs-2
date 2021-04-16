@@ -1,31 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] srt-live-server: init at 1.4.8
-Date: Fri, 16 Apr 2021 12:18:46 +0000
-Message-ID: <119606.c821134643@nixpkgs.nixlore.dev>
-In-Reply-To: <119606@nixpkgs.nixlore.dev>
-References: <119606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unstable-updater.nix now understands a branch argument
+Date: Fri, 16 Apr 2021 12:26:22 +0000
+Message-ID: <119610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119606#issuecomment-821134643
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119610
+X-GitHub-Login: attila-lendvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119606` at 0b018e65 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+the c2ffi project uses custom branches, and i would like to use an updater script for it.
 
-- srt-live-server
+see: https://github.com/NixOS/nixpkgs/pull/119564
 
-  1 suggestion:
+###### Status
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+This is pretty much untested, and requires someone who understand the updater machinery. I was hopelessly far from being able to test it.
 
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/applications/video/srt-live-server/default.nix:19:15:
-```
-   |
-19 |   patches = [ ./fix-insecure-printfs.patch ];
-   |               ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119610
+base-commit: 5c770035c8fa1e84b1362dc2fe6da30be0eef363
