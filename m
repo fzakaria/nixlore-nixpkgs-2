@@ -1,15 +1,32 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "reedrw" <reedrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] discourse: 2.6.3 -> 2.6.5, module fixes
-Date: Fri, 16 Apr 2021 14:06:48 +0000
-Message-ID: <119596.merged.1618582008@nixpkgs.nixlore.dev>
-In-Reply-To: <119596@nixpkgs.nixlore.dev>
-References: <119596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neofetch: wrap with pciutils
+Date: Fri, 16 Apr 2021 14:08:56 +0000
+Message-ID: <119621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119596
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119621
+X-GitHub-Login: reedrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7124e24a47d3c3f3329e80ca7a143ee9f37a6817.
+###### Motivation for this change
+neofetch uses `lspci` from `pciutils` to see what GPU you're using.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119621
+base-commit: f0efbe21f9ae1e17d1aca922708f1bdef605039d
