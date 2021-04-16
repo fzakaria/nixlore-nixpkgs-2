@@ -1,29 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add couple python dependencies
-Date: Fri, 16 Apr 2021 22:47:55 +0000
-Message-ID: <119573.rc615156658@nixpkgs.nixlore.dev>
-In-Reply-To: <119573.patch.fb46c46761c7@nixpkgs.nixlore.dev>
-References: <119573@nixpkgs.nixlore.dev> <119573.patch.fb46c46761c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kodi.packages.youtube: init at 6.8.10+matrix.1
+Date: Fri, 16 Apr 2021 23:04:18 +0000
+Message-ID: <119669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119573#discussion_r615156658
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119669
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymdstat/default.nix b/pkgs/development/python-modules/pymdstat/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    owner = "nicolargo";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "01hj8vyd9f7610sqvzphpr033rvnazbwvl11gi18ia3yqlnlncp0";
-> +  };
-> +
-> +  checkPhase = ''
-> +    python $src/unitest.py
+###### Motivation for this change
+https://discourse.nixos.org/t/kodi-plugin-with-python-dependencies/
 
-```suggestion
-    ${python.interpreter} $src/unitest.py
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119669
+base-commit: 2d5ea251675e5c00334e577f37acf988559bbc32
