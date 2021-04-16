@@ -1,32 +1,26 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bluejeans: 2.19.0 -> 2.21.3
-Date: Fri, 16 Apr 2021 10:51:32 +0000
-Message-ID: <119599.c821091955@nixpkgs.nixlore.dev>
-In-Reply-To: <119599@nixpkgs.nixlore.dev>
-References: <119599@nixpkgs.nixlore.dev>
+Date: Fri, 16 Apr 2021 10:52:02 +0000
+Message-ID: <119599.rc614747161@nixpkgs.nixlore.dev>
+In-Reply-To: <119599.patch.c6eb90a967c9@nixpkgs.nixlore.dev>
+References: <119599@nixpkgs.nixlore.dev> <119599.patch.c6eb90a967c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119599#issuecomment-821091955
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119599#discussion_r614747161
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119599` at af2136b9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/instant-messengers/bluejeans/default.nix b/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
+> @@ -108,7 +110,8 @@ stdenv.mkDerivation rec {
+>  
+>      makeWrapper $out/opt/BlueJeans/bluejeans-v2 $out/bin/bluejeans \
+>        --set LD_LIBRARY_PATH "${libPath}":"${placeholder "out"}"/opt/BlueJeans \
+> -      --set LD_PRELOAD "$out"/opt/BlueJeans/liblocaltime64_stub.so
+> +      --set LD_PRELOAD "$out"/opt/BlueJeans/liblocaltime64_stub.so \
+> +      --prefix PATH : ${xdg-utils}/bin
 
-  1 package built successfully:
-
-- bluejeans-gui
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/networking/instant-messengers/bluejeans/default.nix:126:5:
-```
-    |
-126 |     maintainers = with maintainers; [ ];
-    |     ^
+```suggestion
+      --prefix PATH : ${lib.makeBinPath [ xdg-utils ]}
 ```
