@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tts: 0.0.9 -> 0.0.11
-Date: Fri, 16 Apr 2021 07:12:35 +0000
-Message-ID: <119501.c820967882@nixpkgs.nixlore.dev>
-In-Reply-To: <119501@nixpkgs.nixlore.dev>
-References: <119501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_12: 12.0.0-rc5 -> 12.0.0
+Date: Fri, 16 Apr 2021 07:29:46 +0000
+Message-ID: <119541.c820977911@nixpkgs.nixlore.dev>
+In-Reply-To: <119541@nixpkgs.nixlore.dev>
+References: <119541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119501#issuecomment-820967882
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119541#issuecomment-820977911
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should already upgrade to 0.0.12: https://github.com/coqui-ai/TTS/commit/a53958ae3ae77e6692008202cdeb6d469737b75d
+It isn't new but occasionally we get error in one test: https://hydra.nixos.org/build/141548680
+```
+Failed Tests (1):
+  LLVM :: tools/llvm-exegesis/X86/uops-CMOV16rm-noreg.s
+```
+Not sure what to do about the cases; so far they just got restarted until succeeding.
