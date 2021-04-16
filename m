@@ -1,509 +1,91 @@
-From: "Stefan Lau" <github@stefanlau.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ja2-stracciatella 0.16.1 -> 0.17.0
-Date: Fri, 16 Apr 2021 09:36:53 +0000
-Message-ID: <119604.patch.cf8ebdc9c658@nixpkgs.nixlore.dev>
-In-Reply-To: <119604@nixpkgs.nixlore.dev>
-References: <119604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plasma5: 5.21.3 -> 5.21.4
+Date: Fri, 16 Apr 2021 09:36:54 +0000
+Message-ID: <119598.c821052636@nixpkgs.nixlore.dev>
+In-Reply-To: <119598@nixpkgs.nixlore.dev>
+References: <119598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119604/commits/cf8ebdc9c6587f3f5df254041607cc776c8b7c5e
-X-GitHub-Login: selaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119598#issuecomment-821052636
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/ja2-stracciatella/Cargo.lock       | 291 ------------------
- pkgs/games/ja2-stracciatella/default.nix      |  56 ++--
- .../remove-rust-buildstep.patch               |  78 ++++-
- pkgs/top-level/all-packages.nix               |   4 +-
- 4 files changed, 102 insertions(+), 327 deletions(-)
- delete mode 100644 pkgs/games/ja2-stracciatella/Cargo.lock
+Result of `nixpkgs-review pr 119598` at 2ef27e26 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/ja2-stracciatella/Cargo.lock b/pkgs/games/ja2-stracciatella/Cargo.lock
-deleted file mode 100644
-index d017e93e4dba..000000000000
---- a/pkgs/games/ja2-stracciatella/Cargo.lock
-+++ /dev/null
-@@ -1,291 +0,0 @@
--[[package]]
--name = "aho-corasick"
--version = "0.5.3"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--dependencies = [
-- "memchr 0.1.11 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "bitflags"
--version = "1.0.3"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--
--[[package]]
--name = "dtoa"
--version = "0.4.3"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--
--[[package]]
--name = "fuchsia-zircon"
--version = "0.3.3"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--dependencies = [
-- "bitflags 1.0.3 (registry+https://github.com/rust-lang/crates.io-index)",
-- "fuchsia-zircon-sys 0.3.3 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "fuchsia-zircon-sys"
--version = "0.3.3"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--
--[[package]]
--name = "getopts"
--version = "0.2.18"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--dependencies = [
-- "unicode-width 0.1.5 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "itoa"
--version = "0.4.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--
--[[package]]
--name = "kernel32-sys"
--version = "0.2.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--dependencies = [
-- "winapi 0.2.8 (registry+https://github.com/rust-lang/crates.io-index)",
-- "winapi-build 0.1.1 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "libc"
--version = "0.2.42"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--
--[[package]]
--name = "memchr"
--version = "0.1.11"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--dependencies = [
-- "libc 0.2.42 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "proc-macro2"
--version = "0.4.6"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--dependencies = [
-- "unicode-xid 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "quote"
--version = "0.6.3"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--dependencies = [
-- "proc-macro2 0.4.6 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "rand"
--version = "0.4.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--dependencies = [
-- "fuchsia-zircon 0.3.3 (registry+https://github.com/rust-lang/crates.io-index)",
-- "libc 0.2.42 (registry+https://github.com/rust-lang/crates.io-index)",
-- "winapi 0.3.5 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "regex"
--version = "0.1.80"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--dependencies = [
-- "aho-corasick 0.5.3 (registry+https://github.com/rust-lang/crates.io-index)",
-- "memchr 0.1.11 (registry+https://github.com/rust-lang/crates.io-index)",
-- "regex-syntax 0.3.9 (registry+https://github.com/rust-lang/crates.io-index)",
-- "thread_local 0.2.7 (registry+https://github.com/rust-lang/crates.io-index)",
-- "utf8-ranges 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "regex-syntax"
--version = "0.3.9"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--
--[[package]]
--name = "remove_dir_all"
--version = "0.5.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--dependencies = [
-- "winapi 0.3.5 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "serde"
--version = "1.0.70"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--
--[[package]]
--name = "serde_derive"
--version = "1.0.70"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--dependencies = [
-- "proc-macro2 0.4.6 (registry+https://github.com/rust-lang/crates.io-index)",
-- "quote 0.6.3 (registry+https://github.com/rust-lang/crates.io-index)",
-- "syn 0.14.4 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "serde_json"
--version = "1.0.22"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--dependencies = [
-- "dtoa 0.4.3 (registry+https://github.com/rust-lang/crates.io-index)",
-- "itoa 0.4.2 (registry+https://github.com/rust-lang/crates.io-index)",
-- "serde 1.0.70 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "shell32-sys"
--version = "0.1.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--dependencies = [
-- "winapi 0.2.8 (registry+https://github.com/rust-lang/crates.io-index)",
-- "winapi-build 0.1.1 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "stracciatella"
--version = "0.1.0"
--dependencies = [
-- "getopts 0.2.18 (registry+https://github.com/rust-lang/crates.io-index)",
-- "libc 0.2.42 (registry+https://github.com/rust-lang/crates.io-index)",
-- "regex 0.1.80 (registry+https://github.com/rust-lang/crates.io-index)",
-- "serde 1.0.70 (registry+https://github.com/rust-lang/crates.io-index)",
-- "serde_derive 1.0.70 (registry+https://github.com/rust-lang/crates.io-index)",
-- "serde_json 1.0.22 (registry+https://github.com/rust-lang/crates.io-index)",
-- "shell32-sys 0.1.2 (registry+https://github.com/rust-lang/crates.io-index)",
-- "tempdir 0.3.7 (registry+https://github.com/rust-lang/crates.io-index)",
-- "user32-sys 0.2.0 (registry+https://github.com/rust-lang/crates.io-index)",
-- "winapi 0.2.8 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "syn"
--version = "0.14.4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--dependencies = [
-- "proc-macro2 0.4.6 (registry+https://github.com/rust-lang/crates.io-index)",
-- "quote 0.6.3 (registry+https://github.com/rust-lang/crates.io-index)",
-- "unicode-xid 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "tempdir"
--version = "0.3.7"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--dependencies = [
-- "rand 0.4.2 (registry+https://github.com/rust-lang/crates.io-index)",
-- "remove_dir_all 0.5.1 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "thread-id"
--version = "2.0.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--dependencies = [
-- "kernel32-sys 0.2.2 (registry+https://github.com/rust-lang/crates.io-index)",
-- "libc 0.2.42 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "thread_local"
--version = "0.2.7"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--dependencies = [
-- "thread-id 2.0.0 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "unicode-width"
--version = "0.1.5"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--
--[[package]]
--name = "unicode-xid"
--version = "0.1.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--
--[[package]]
--name = "user32-sys"
--version = "0.2.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--dependencies = [
-- "winapi 0.2.8 (registry+https://github.com/rust-lang/crates.io-index)",
-- "winapi-build 0.1.1 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "utf8-ranges"
--version = "0.1.3"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--
--[[package]]
--name = "winapi"
--version = "0.2.8"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--
--[[package]]
--name = "winapi"
--version = "0.3.5"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--dependencies = [
-- "winapi-i686-pc-windows-gnu 0.4.0 (registry+https://github.com/rust-lang/crates.io-index)",
-- "winapi-x86_64-pc-windows-gnu 0.4.0 (registry+https://github.com/rust-lang/crates.io-index)",
--]
--
--[[package]]
--name = "winapi-build"
--version = "0.1.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--
--[[package]]
--name = "winapi-i686-pc-windows-gnu"
--version = "0.4.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--
--[[package]]
--name = "winapi-x86_64-pc-windows-gnu"
--version = "0.4.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--
--[metadata]
--"checksum aho-corasick 0.5.3 (registry+https://github.com/rust-lang/crates.io-index)" = "ca972c2ea5f742bfce5687b9aef75506a764f61d37f8f649047846a9686ddb66"
--"checksum bitflags 1.0.3 (registry+https://github.com/rust-lang/crates.io-index)" = "d0c54bb8f454c567f21197eefcdbf5679d0bd99f2ddbe52e84c77061952e6789"
--"checksum dtoa 0.4.3 (registry+https://github.com/rust-lang/crates.io-index)" = "6d301140eb411af13d3115f9a562c85cc6b541ade9dfa314132244aaee7489dd"
--"checksum fuchsia-zircon 0.3.3 (registry+https://github.com/rust-lang/crates.io-index)" = "2e9763c69ebaae630ba35f74888db465e49e259ba1bc0eda7d06f4a067615d82"
--"checksum fuchsia-zircon-sys 0.3.3 (registry+https://github.com/rust-lang/crates.io-index)" = "3dcaa9ae7725d12cdb85b3ad99a434db70b468c09ded17e012d86b5c1010f7a7"
--"checksum getopts 0.2.18 (registry+https://github.com/rust-lang/crates.io-index)" = "0a7292d30132fb5424b354f5dc02512a86e4c516fe544bb7a25e7f266951b797"
--"checksum itoa 0.4.2 (registry+https://github.com/rust-lang/crates.io-index)" = "5adb58558dcd1d786b5f0bd15f3226ee23486e24b7b58304b60f64dc68e62606"
--"checksum kernel32-sys 0.2.2 (registry+https://github.com/rust-lang/crates.io-index)" = "7507624b29483431c0ba2d82aece8ca6cdba9382bff4ddd0f7490560c056098d"
--"checksum libc 0.2.42 (registry+https://github.com/rust-lang/crates.io-index)" = "b685088df2b950fccadf07a7187c8ef846a959c142338a48f9dc0b94517eb5f1"
--"checksum memchr 0.1.11 (registry+https://github.com/rust-lang/crates.io-index)" = "d8b629fb514376c675b98c1421e80b151d3817ac42d7c667717d282761418d20"
--"checksum proc-macro2 0.4.6 (registry+https://github.com/rust-lang/crates.io-index)" = "effdb53b25cdad54f8f48843d67398f7ef2e14f12c1b4cb4effc549a6462a4d6"
--"checksum quote 0.6.3 (registry+https://github.com/rust-lang/crates.io-index)" = "e44651a0dc4cdd99f71c83b561e221f714912d11af1a4dff0631f923d53af035"
--"checksum rand 0.4.2 (registry+https://github.com/rust-lang/crates.io-index)" = "eba5f8cb59cc50ed56be8880a5c7b496bfd9bd26394e176bc67884094145c2c5"
--"checksum regex 0.1.80 (registry+https://github.com/rust-lang/crates.io-index)" = "4fd4ace6a8cf7860714a2c2280d6c1f7e6a413486c13298bbc86fd3da019402f"
--"checksum regex-syntax 0.3.9 (registry+https://github.com/rust-lang/crates.io-index)" = "f9ec002c35e86791825ed294b50008eea9ddfc8def4420124fbc6b08db834957"
--"checksum remove_dir_all 0.5.1 (registry+https://github.com/rust-lang/crates.io-index)" = "3488ba1b9a2084d38645c4c08276a1752dcbf2c7130d74f1569681ad5d2799c5"
--"checksum serde 1.0.70 (registry+https://github.com/rust-lang/crates.io-index)" = "0c3adf19c07af6d186d91dae8927b83b0553d07ca56cbf7f2f32560455c91920"
--"checksum serde_derive 1.0.70 (registry+https://github.com/rust-lang/crates.io-index)" = "3525a779832b08693031b8ecfb0de81cd71cfd3812088fafe9a7496789572124"
--"checksum serde_json 1.0.22 (registry+https://github.com/rust-lang/crates.io-index)" = "84b8035cabe9b35878adec8ac5fe03d5f6bc97ff6edd7ccb96b44c1276ba390e"
--"checksum shell32-sys 0.1.2 (registry+https://github.com/rust-lang/crates.io-index)" = "9ee04b46101f57121c9da2b151988283b6beb79b34f5bb29a58ee48cb695122c"
--"checksum syn 0.14.4 (registry+https://github.com/rust-lang/crates.io-index)" = "2beff8ebc3658f07512a413866875adddd20f4fd47b2a4e6c9da65cd281baaea"
--"checksum tempdir 0.3.7 (registry+https://github.com/rust-lang/crates.io-index)" = "15f2b5fb00ccdf689e0149d1b1b3c03fead81c2b37735d812fa8bddbbf41b6d8"
--"checksum thread-id 2.0.0 (registry+https://github.com/rust-lang/crates.io-index)" = "a9539db560102d1cef46b8b78ce737ff0bb64e7e18d35b2a5688f7d097d0ff03"
--"checksum thread_local 0.2.7 (registry+https://github.com/rust-lang/crates.io-index)" = "8576dbbfcaef9641452d5cf0df9b0e7eeab7694956dd33bb61515fb8f18cfdd5"
--"checksum unicode-width 0.1.5 (registry+https://github.com/rust-lang/crates.io-index)" = "882386231c45df4700b275c7ff55b6f3698780a650026380e72dabe76fa46526"
--"checksum unicode-xid 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)" = "fc72304796d0818e357ead4e000d19c9c174ab23dc11093ac919054d20a6a7fc"
--"checksum user32-sys 0.2.0 (registry+https://github.com/rust-lang/crates.io-index)" = "4ef4711d107b21b410a3a974b1204d9accc8b10dad75d8324b5d755de1617d47"
--"checksum utf8-ranges 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)" = "a1ca13c08c41c9c3e04224ed9ff80461d97e121589ff27c753a16cb10830ae0f"
--"checksum winapi 0.2.8 (registry+https://github.com/rust-lang/crates.io-index)" = "167dc9d6949a9b857f3451275e911c3f44255842c1f7a76f33c55103a909087a"
--"checksum winapi 0.3.5 (registry+https://github.com/rust-lang/crates.io-index)" = "773ef9dcc5f24b7d850d0ff101e542ff24c3b090a9768e03ff889fdef41f00fd"
--"checksum winapi-build 0.1.1 (registry+https://github.com/rust-lang/crates.io-index)" = "2d315eee3b34aca4797b2da6b13ed88266e6d612562a0c46390af8299fc699bc"
--"checksum winapi-i686-pc-windows-gnu 0.4.0 (registry+https://github.com/rust-lang/crates.io-index)" = "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6"
--"checksum winapi-x86_64-pc-windows-gnu 0.4.0 (registry+https://github.com/rust-lang/crates.io-index)" = "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
-diff --git a/pkgs/games/ja2-stracciatella/default.nix b/pkgs/games/ja2-stracciatella/default.nix
-index 4dfcc53d3397..4f186c3c60a1 100644
---- a/pkgs/games/ja2-stracciatella/default.nix
-+++ b/pkgs/games/ja2-stracciatella/default.nix
-@@ -1,45 +1,57 @@
--{ stdenv, fetchFromGitHub, cmake, SDL2, boost, fltk, rustPlatform }:
-+{ stdenv, lib, fetchurl, fetchFromGitHub, cmake, python, rustPlatform, SDL2, fltk, rapidjson, gtest, Carbon, Cocoa }:
- let
--  version = "0.16.1";
-+  version = "0.17.0";
-   src = fetchFromGitHub {
-     owner = "ja2-stracciatella";
-     repo = "ja2-stracciatella";
-     rev = "v${version}";
--    sha256 = "1pyn23syg70kiyfbs3pdlq0ixd2bxhncbamnic43rym3dmd52m29";
--  };
--  lockfile = ./Cargo.lock;
--  libstracciatellaSrc = stdenv.mkDerivation {
--    name = "libstracciatella-${version}-src";
--    src = "${src}/rust";
--    installPhase = ''
--      mkdir -p $out
--      cp -R ./* $out/
--      cp ${lockfile} $out/Cargo.lock
--    '';
-+    sha256 = "0m6rvgkba29jy3yq5hs1sn26mwrjl6mamqnv4plrid5fqaivhn6j";
-   };
-   libstracciatella = rustPlatform.buildRustPackage {
-     pname = "libstracciatella";
-     inherit version;
--    src = libstracciatellaSrc;
--    cargoSha256 = "15djs4xaz4y1hpfyfqxdgdasxr0b5idy9i5a7c8cmh0jkxjv8bqc";
--    doCheck = false;
-+    src = "${src}/rust";
-+    cargoSha256 = "0blb971cv9k6c460mwq3zq8vih687bdnb39b9gph1hr90pxjviba";
-+
-+    preBuild = ''
-+      mkdir -p $out/include/stracciatella
-+      export HEADER_LOCATION=$out/include/stracciatella/stracciatella.h
-+    '';
-+  };
-+  stringTheoryUrl = "https://github.com/zrax/string_theory/archive/3.1.tar.gz";
-+  stringTheory = fetchurl {
-+    url = stringTheoryUrl;
-+    sha256 = "1flq26kkvx2m1yd38ldcq2k046yqw07jahms8a6614m924bmbv41";
-   };
- in
- stdenv.mkDerivation {
-   pname = "ja2-stracciatella";
--  inherit src;
--  inherit version;
-+  inherit src version;
- 
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [ SDL2 fltk boost ];
-+  nativeBuildInputs = [ cmake python ];
-+  buildInputs = [ SDL2 fltk rapidjson gtest ] ++ lib.optionals stdenv.isDarwin [ Carbon Cocoa ];
- 
-   patches = [
-     ./remove-rust-buildstep.patch
-   ];
- 
-   preConfigure = ''
--    sed -i -e 's|rust-stracciatella|${libstracciatella}/lib/libstracciatella.so|g' CMakeLists.txt
--    cmakeFlagsArray+=("-DEXTRA_DATA_DIR=$out/share/ja2")
-+    # Use rust library built with nix
-+    substituteInPlace CMakeLists.txt \
-+      --replace lib/libstracciatella_c_api.a ${libstracciatella}/lib/libstracciatella_c_api.a \
-+      --replace include/stracciatella ${libstracciatella}/include/stracciatella \
-+      --replace bin/ja2-resource-pack ${libstracciatella}/bin/ja2-resource-pack
-+
-+    # Patch dependencies that are usually loaded by url
-+    substituteInPlace dependencies/lib-string_theory/builder/CMakeLists.txt.in \
-+      --replace ${stringTheoryUrl} file://${stringTheory}
-+
-+    cmakeFlagsArray+=("-DLOCAL_RAPIDJSON_LIB=OFF" "-DLOCAL_GTEST_LIB=OFF" "-DEXTRA_DATA_DIR=$out/share/ja2")
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    HOME=/tmp $out/bin/ja2 -unittests
-   '';
- 
-   meta = {
-diff --git a/pkgs/games/ja2-stracciatella/remove-rust-buildstep.patch b/pkgs/games/ja2-stracciatella/remove-rust-buildstep.patch
-index b86589fc6716..64e3c11b2502 100644
---- a/pkgs/games/ja2-stracciatella/remove-rust-buildstep.patch
-+++ b/pkgs/games/ja2-stracciatella/remove-rust-buildstep.patch
-@@ -1,21 +1,73 @@
- diff --git a/CMakeLists.txt b/CMakeLists.txt
--index f354370e0..c9fa23c6d 100644
-+index e4e5547af..a3017d197 100644
- --- a/CMakeLists.txt
- +++ b/CMakeLists.txt
--@@ -159,7 +159,6 @@ add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/src/externalized")
-+@@ -175,13 +175,12 @@ if(BUILD_LAUNCHER)
-+ endif()
-+ message(STATUS "Fltk Libraries: ${FLTK_LIBRARIES}")
-+ 
-+-set(JA2_INCLUDES "")
-++set(JA2_INCLUDES "include/stracciatella")
-+ set(JA2_SOURCES "")
-+ add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/src/externalized")
-  add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/src/game")
-  add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/src/sgp")
-- add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/src/slog")
---add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/rust")
-  add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/dependencies/lib-smacker")
--
-+-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/dependencies/lib-stracciatella")
-+ add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/dependencies/lib-string_theory")
-+ 
-  if(BUILD_LAUNCHER)
--@@ -235,8 +234,6 @@ copy_assets_dir_to_ja2_binary_after_build("externalized")
-- copy_assets_dir_to_ja2_binary_after_build("unittests")
-- copy_assets_dir_to_ja2_binary_after_build("mods")
--
---get_property(STRACCIATELLA_SHARED_LIB TARGET rust-stracciatella PROPERTY IMPORTED_LOCATION)
-+@@ -239,14 +238,12 @@ string(LENGTH "${CMAKE_SOURCE_DIR}/src/" SOURCE_PATH_SIZE)
-+ add_definitions("-DSOURCE_PATH_SIZE=${SOURCE_PATH_SIZE}")
-+ 
-+ add_executable(${JA2_BINARY} ${JA2_SOURCES})
-+-target_link_libraries(${JA2_BINARY} ${SDL2_LIBRARY} ${GTEST_LIBRARIES} smacker ${STRACCIATELLA_LIBRARIES} string_theory-internal)
-+-add_dependencies(${JA2_BINARY} stracciatella)
-++target_link_libraries(${JA2_BINARY} ${SDL2_LIBRARY} ${GTEST_LIBRARIES} smacker lib/libstracciatella_c_api.a dl pthread string_theory-internal)
-+ set_property(SOURCE ${CMAKE_SOURCE_DIR}/src/game/GameVersion.cc APPEND PROPERTY COMPILE_DEFINITIONS "GAME_VERSION=v${ja2-stracciatella_VERSION}")
-+ 
-+ if(BUILD_LAUNCHER)
-+     add_executable(${LAUNCHER_BINARY} ${LAUNCHER_SOURCES})
-+-    target_link_libraries(${LAUNCHER_BINARY} ${FLTK_LIBRARIES} ${STRACCIATELLA_LIBRARIES} string_theory-internal)
-+-    add_dependencies(${LAUNCHER_BINARY} stracciatella)
-++    target_link_libraries(${LAUNCHER_BINARY} ${FLTK_LIBRARIES} lib/libstracciatella_c_api.a dl pthread string_theory-internal)
-+ endif()
-+ 
-+ macro(copy_assets_dir_to_ja2_binary_after_build DIR)
-+@@ -375,12 +372,12 @@ set(CPACK_PACKAGE_FILE_NAME "${PROJECT_NAME}_${CPACK_PACKAGE_VERSION}_${PACKAGE_
-+ 
-+ include(CPack)
-+ 
-+-if (UNIX AND NOT MINGW AND NOT APPLE)
-++if (UNIX)
-+     install(TARGETS ${JA2_BINARY} RUNTIME DESTINATION bin)
-+     if(BUILD_LAUNCHER)
-+         install(TARGETS ${LAUNCHER_BINARY} RUNTIME DESTINATION bin)
-+     endif()
-+-    install(PROGRAMS "${CMAKE_BINARY_DIR}/lib-stracciatella/bin/ja2-resource-pack${CMAKE_EXECUTABLE_SUFFIX}" DESTINATION bin)
-++    install(PROGRAMS "bin/ja2-resource-pack" DESTINATION bin)
-+     install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/assets/externalized assets/mods assets/unittests DESTINATION share/ja2)
-+     if(WITH_EDITOR_SLF)
-+         install(FILES "${EDITORSLF_FILE}" DESTINATION share/ja2)
-+@@ -400,7 +397,7 @@ else()
-+     if(BUILD_LAUNCHER)
-+         install(TARGETS ${LAUNCHER_BINARY} RUNTIME DESTINATION .)
-+     endif()
-+-    install(PROGRAMS "${CMAKE_BINARY_DIR}/lib-stracciatella/bin/ja2-resource-pack${CMAKE_EXECUTABLE_SUFFIX}" DESTINATION .)
-++    install(PROGRAMS "bin/ja2-resource-pack" DESTINATION .)
-+     install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/assets/externalized assets/mods assets/unittests DESTINATION .)
-+     if(WITH_EDITOR_SLF)
-+         install(FILES "${EDITORSLF_FILE}" DESTINATION .)
-+@@ -428,12 +425,6 @@ if (MINGW)
-+     install(SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/install-dlls-mingw.cmake")
-+ endif()
-+ 
-+-if(APPLE)
-+-    file(GLOB APPLE_DIST_FILES "${CMAKE_CURRENT_SOURCE_DIR}/assets/distr-files-mac/*.txt")
-+-    install(FILES ${APPLE_DIST_FILES} DESTINATION .)
-+-    install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/dependencies/lib-SDL2-2.0.8-macos/SDL2.framework DESTINATION .)
-+-endif()
- -
-- if (MSVC OR APPLE)
--     add_custom_command(TARGET ${JA2_BINARY} POST_BUILD
--             COMMAND ${CMAKE_COMMAND} -E copy
-+ ## Uninstall
-+ 
-+ add_custom_templated_target("uninstall")
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 13be95c1d873..8e553efba822 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27684,7 +27684,9 @@ in
- 
-   ivan = callPackage ../games/ivan { };
- 
--  ja2-stracciatella = callPackage ../games/ja2-stracciatella { };
-+  ja2-stracciatella = callPackage ../games/ja2-stracciatella {
-+    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
-+  };
- 
-   katago = callPackage ../games/katago { };
- 
+  227 packages marked as broken and skipped:
+
+- libsForQt512.akonadi-calendar
+- libsForQt512.akonadi-import-wizard
+- libsForQt512.akonadi-search
+- libsForQt512.akonadiconsole
+- libsForQt512.akregator
+- libsForQt512.alkimia
+- libsForQt512.baloo-widgets
+- libsForQt512.bluedevil
+- libsForQt512.bomber
+- libsForQt512.bovo
+- ...
+
+  258 packages skipped due to time constraints:
+
+- ajour
+- amarok (amarok-kf5)
+- calligra
+- carla
+- colord-kde
+- digikam
+- fly
+- grit
+- httpx
+- kdev-php
+- ...
+
+  2 packages built successfully:
+
+- entt
+- nimmm
+
+  4 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+
+Near pkgs/servers/rippled/default.nix:156:3:
+```
+    |
+156 |   checkPhase = ''
+    |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/terminal-emulators/nimmm/default.nix:51:5:
+```
+   |
+51 |     license = licenses.gpl3;
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/applications/terminal-emulators/nimmm/default.nix:39:3:
+```
+   |
+39 |   buildPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/terminal-emulators/nimmm/default.nix:44:3:
+```
+   |
+44 |   installPhase = ''
+   |   ^
+```
