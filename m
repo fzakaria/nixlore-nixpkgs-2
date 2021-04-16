@@ -1,33 +1,41 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker-slim: 1.34.0 -> 1.35.0
-Date: Fri, 16 Apr 2021 00:43:34 +0000
-Message-ID: <119585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker-slim: 1.34.0 -> 1.35.0
+Date: Fri, 16 Apr 2021 00:43:35 +0000
+Message-ID: <119585.patch.5f84ac20bcc4@nixpkgs.nixlore.dev>
+In-Reply-To: <119585@nixpkgs.nixlore.dev>
+References: <119585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119585/commits/5f84ac20bcc47572e71a8e05b58d34488cbd36c2
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/docker-slim/docker-slim/releases/tag/1.35.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119585
-base-commit: 294d1925af6462e55c76b49624b983036f0093b9
+ pkgs/applications/virtualization/docker-slim/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/docker-slim/default.nix b/pkgs/applications/virtualization/docker-slim/default.nix
+index 889752b27034..e965b397f9fe 100644
+--- a/pkgs/applications/virtualization/docker-slim/default.nix
++++ b/pkgs/applications/virtualization/docker-slim/default.nix
+@@ -6,7 +6,7 @@
+ 
+ buildGoPackage rec {
+   pname = "docker-slim";
+-  version = "1.34.0";
++  version = "1.35.0";
+ 
+   goPackagePath = "github.com/docker-slim/docker-slim";
+ 
+@@ -14,7 +14,7 @@ buildGoPackage rec {
+     owner = "docker-slim";
+     repo = "docker-slim";
+     rev = version;
+-    sha256 = "1ynpd6yb1xc18y528sshd5k9nkz48h1zifj2w4sjh5n0864lna7b";
++    sha256 = "0j350rhyav844vhaa1f5idffflgs5h3c5zcazly9s5sf4invm49y";
+   };
+ 
+   subPackages = [ "cmd/docker-slim" "cmd/docker-slim-sensor" ];
