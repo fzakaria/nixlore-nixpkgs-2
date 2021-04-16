@@ -1,33 +1,37 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] youtube-dl: 2021.04.07 -> 2021.04.17
-Date: Fri, 16 Apr 2021 20:55:48 +0000
-Message-ID: <119660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] youtube-dl: 2021.04.07 -> 2021.04.17
+Date: Fri, 16 Apr 2021 20:55:49 +0000
+Message-ID: <119660.patch.0a036c406aff@nixpkgs.nixlore.dev>
+In-Reply-To: <119660@nixpkgs.nixlore.dev>
+References: <119660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119660/commits/0a036c406aff1688b3ffd43a1bc66c63e5684b34
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/ytdl-org/youtube-dl/releases/tag/2021.04.17
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119660
-base-commit: ab16ad87649b6ea845be46fa7df7e9466ed4e05d
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index fa17bea85852..66d8d9abe246 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -18,11 +18,11 @@ buildPythonPackage rec {
+   # The websites youtube-dl deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2021.04.07";
++  version = "2021.04.17";
+ 
+   src = fetchurl {
+     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "02d51l6gdjr3zhhi7ydf5kzv8dv4jzq0ygja7zb2h9k7hnl0l27m";
++    sha256 = "0hhfv9hdfvbxxqsll5bg5166jn20x9na9wbmy0dqww41dadgbvvm";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles makeWrapper ];
