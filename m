@@ -1,15 +1,28 @@
-From: "larsr" <larsr@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackage.stack ghci linking fails with missing symbol _dl_fatal_printf
-Date: Fri, 16 Apr 2021 10:12:58 +0000
-Message-ID: <118693.c821072222@nixpkgs.nixlore.dev>
-In-Reply-To: <118693@nixpkgs.nixlore.dev>
-References: <118693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs-lib/formats: support top level INI keys
+Date: Fri, 16 Apr 2021 11:33:43 +0000
+Message-ID: <118925.c821112723@nixpkgs.nixlore.dev>
+In-Reply-To: <118925@nixpkgs.nixlore.dev>
+References: <118925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118693#issuecomment-821072222
-X-GitHub-Login: larsr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118925#issuecomment-821112723
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl I'm not convinced this is a haskell bug.  It seems more related to how libc is built, don't you think? Can you help me add/find the right tag to add to alert the right people?  Thanks!
+Hm, a lot of fancy encodings have been proposed, but I kinda didn’t see the most obvious one:
+
+Add a `generators.toINIWithGlobalSection` that takes an attrset like
+
+```
+{ 
+  globalSection = {
+    a = "foo";
+    … more non-attrset keys
+  };
+  sections = {
+    … what can be passed to `generators.toINI`
+  };
+```
