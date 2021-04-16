@@ -1,38 +1,46 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] discourse: 2.6.3 -> 2.6.5
-Date: Fri, 16 Apr 2021 07:51:57 +0000
-Message-ID: <119596.patch.2db1ae068d6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/discourse: Fail on file errors
+Date: Fri, 16 Apr 2021 07:51:58 +0000
+Message-ID: <119596.patch.515fb48312f6@nixpkgs.nixlore.dev>
 In-Reply-To: <119596@nixpkgs.nixlore.dev>
 References: <119596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119596/commits/2db1ae068d6eba2a7aa028167ac62ecd076477b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119596/commits/515fb48312f6cb8e51bf0f24438b0faf92790afd
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Bash doesn't handle subshell errors properly if the result is used as
+input to a command. To cause the services to fail when the files can't
+be read, we need to assign the value to a variable, then export it
+separately.
 ---
- pkgs/servers/web-apps/discourse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/discourse.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
-index 900d69210923..4bcbee1d4283 100644
---- a/pkgs/servers/web-apps/discourse/default.nix
-+++ b/pkgs/servers/web-apps/discourse/default.nix
-@@ -6,13 +6,13 @@
- }:
+diff --git a/nixos/modules/services/web-apps/discourse.nix b/nixos/modules/services/web-apps/discourse.nix
+index 03ea002c9dee..38ca08c47595 100644
+--- a/nixos/modules/services/web-apps/discourse.nix
++++ b/nixos/modules/services/web-apps/discourse.nix
+@@ -726,7 +726,8 @@ in
+           export ADMIN_EMAIL="${cfg.admin.email}"
+           export ADMIN_NAME="${cfg.admin.fullName}"
+           export ADMIN_USERNAME="${cfg.admin.username}"
+-          export ADMIN_PASSWORD="$(<${cfg.admin.passwordFile})"
++          ADMIN_PASSWORD="$(<${cfg.admin.passwordFile})"
++          export ADMIN_PASSWORD
+           discourse-rake admin:create_noninteractively
  
- let
--  version = "2.6.3";
-+  version = "2.6.5";
+           discourse-rake themes:update
+@@ -938,7 +939,8 @@ in
+               set -o errexit -o pipefail -o nounset -o errtrace
+               shopt -s inherit_errexit
  
-   src = fetchFromGitHub {
-     owner = "discourse";
-     repo = "discourse";
-     rev = "v${version}";
--    sha256 = "sha256-lAIhVxvmjxEiru1KNxbFV+eDMLUGza/Dma3WU0ex0xs=";
-+    sha256 = "sha256-JQUgHxs2Cl2LBpg/6JLhZxje4RmPREL1IPta84kXwPw=";
-   };
+-              export api_key=$(<'${apiKeyPath}')
++              api_key=$(<'${apiKeyPath}')
++              export api_key
  
-   runtimeDeps = [
+               jq <${mail-receiver-json} \
+                  '.DISCOURSE_API_KEY = $ENV.api_key' \
