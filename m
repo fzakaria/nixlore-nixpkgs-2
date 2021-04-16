@@ -1,25 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmrender-resurrect: 0.0.8 -> 0.0.9
-Date: Fri, 16 Apr 2021 22:34:46 +0000
-Message-ID: <119588.rc615152829@nixpkgs.nixlore.dev>
-In-Reply-To: <119588.rc614763126@nixpkgs.nixlore.dev>
-References: <119588@nixpkgs.nixlore.dev> <119588.rc614763126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmpmail: init at master
+Date: Fri, 16 Apr 2021 22:36:18 +0000
+Message-ID: <119653.rc615153272@nixpkgs.nixlore.dev>
+In-Reply-To: <119653.patch.932a4ce6be42@nixpkgs.nixlore.dev>
+References: <119653@nixpkgs.nixlore.dev> <119653.patch.932a4ce6be42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119588#discussion_r615152829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119653#discussion_r615153272
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/gmrender-resurrect/default.nix b/pkgs/tools/networking/gmrender-resurrect/default.nix
-> @@ -39,8 +31,8 @@ in
->      meta = with lib; {
->        description = "Resource efficient UPnP/DLNA renderer, optimal for Raspberry Pi, CuBox or a general MediaServer";
->        homepage = "https://github.com/hzeller/gmrender-resurrect";
-> -      license = licenses.gpl2;
-> +      license = licenses.gpl2Plus;
->        platforms = platforms.linux;
-> -      maintainers = with maintainers; [ koral ashkitten ];
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8779,6 +8779,8 @@ in
+>  
+>    tmpwatch = callPackage ../tools/misc/tmpwatch  { };
+>  
+> +  tmpmail = callPackage ../applications/networking/tmpmail {  };
 
-Didn't read that. 👍🏼
+```suggestion
+  tmpmail = callPackage ../applications/networking/tmpmail { };
+```
