@@ -1,35 +1,30 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/discourse: Fix plugin linking
-Date: Fri, 16 Apr 2021 07:51:59 +0000
-Message-ID: <119596.patch.7310dd0da8e1@nixpkgs.nixlore.dev>
-In-Reply-To: <119596@nixpkgs.nixlore.dev>
-References: <119596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/containers: make kernel assertion lenient
+Date: Fri, 16 Apr 2021 07:55:25 +0000
+Message-ID: <119595.rc614637165@nixpkgs.nixlore.dev>
+In-Reply-To: <119595.patch.14120fa1924c@nixpkgs.nixlore.dev>
+References: <119595@nixpkgs.nixlore.dev> <119595.patch.14120fa1924c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119596/commits/7310dd0da8e13c542cd18c7601c2adfc4ad319de
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119595#discussion_r614637165
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When linking multiple plugins, the `ln` runs need to be separated by
-newlines..
+> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+> @@ -272,7 +272,17 @@ let
+> [...]
+> +  # error-out at runtime.
+> +  #
+> +  # [1]: https://github.com/NixOS/nixpkgs/issues/38509#issuecomment-817200996
+> +  kernelVersion =
+> +    if lib.hasAttrByPath ["boot" "kernelPackages" "kernel" "version"] config then
+> +      config.boot.kernelPackages.kernel.version
+> +    else
+> +      null;
 
-Fixes #119584.
----
- nixos/modules/services/web-apps/discourse.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/web-apps/discourse.nix b/nixos/modules/services/web-apps/discourse.nix
-index 38ca08c47595..00b58d502574 100644
---- a/nixos/modules/services/web-apps/discourse.nix
-+++ b/nixos/modules/services/web-apps/discourse.nix
-@@ -702,7 +702,7 @@ in
-           cp -r ${cfg.package}/share/discourse/config.dist/* /run/discourse/config/
-           cp -r ${cfg.package}/share/discourse/public.dist/* /run/discourse/public/
-           cp -r ${cfg.package}/share/discourse/plugins.dist/* /run/discourse/plugins/
--          ${lib.concatMapStrings (p: "ln -sf ${p} /run/discourse/plugins/") cfg.plugins}
-+          ${lib.concatMapStringsSep "\n" (p: "ln -sf ${p} /run/discourse/plugins/") cfg.plugins}
-           ln -sf /var/lib/discourse/uploads /run/discourse/public/uploads
-           ln -sf /var/lib/discourse/backups /run/discourse/public/backups
- 
+Perhaps I'm missing why this wouldn't work, but couldn't you just say 
+```suggestion
+  kernelVersion = config.boot.kernelPackages.kernel.version or null;
+```
