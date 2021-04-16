@@ -1,121 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "enderger" <enderger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] displaylink: 5.3.1 -> 5.4.0 (+evdi)
-Date: Fri, 16 Apr 2021 23:20:42 +0000
-Message-ID: <119664.c821719881@nixpkgs.nixlore.dev>
-In-Reply-To: <119664@nixpkgs.nixlore.dev>
-References: <119664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lbry: fix .desktop file
+Date: Fri, 16 Apr 2021 23:24:04 +0000
+Message-ID: <119671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119664#issuecomment-821719881
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119671
+X-GitHub-Login: enderger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119664` at dc974c47 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+During testing the `lbry` package, I found that due to the use of single quotes in the substitution of the desktop file, the path for `$out` is never expanded, thus breaking the desktop file. I missed this because said desktop file was being overriden by a local one, which I was unaware of.
 
-  5 packages marked as broken and skipped:
+###### Things done
 
-- linuxPackages-libre.evdi
-- linuxPackages_4_4.evdi
-- linuxPackages_hardkernel_4_14.evdi
-- linuxPackages_hardkernel_latest.evdi
-- linuxPackages_latest-libre.evdi
+- N/A Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- N/A Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- N/A Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- N/A Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- N/A Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 packages failed to build:
-
-- linuxPackages_4_14.evdi <https://gist.github.com/73511c1f3551bee04589d6a79eb1b6b9>
-- linuxPackages_4_9.evdi <https://gist.github.com/40b2bd31e659f745bffb52492b6d4a10>
-
-  1 package skipped due to time constraints:
-
-- displaylink
-
-  14 packages built successfully:
-
-- linuxPackages.evdi (linuxPackages_5_10.evdi)
-- linuxPackages_4_19.evdi
-- linuxPackages_5_11.evdi (linuxPackages_latest.evdi)
-- linuxPackages_5_4.evdi
-- linuxPackages_hardened.evdi
-- linuxPackages_latest_hardened.evdi
-- linuxPackages_latest_xen_dom0.evdi
-- linuxPackages_latest_xen_dom0_hardened.evdi
-- linuxPackages_lqx.evdi
-- linuxPackages_testing_bcachefs.evdi
-- linuxPackages_xanmod.evdi
-- linuxPackages_xen_dom0.evdi
-- linuxPackages_xen_dom0_hardened.evdi
-- linuxPackages_zen.evdi
-
-  7 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `systemd`.
-Near pkgs/os-specific/linux/displaylink/default.nix:7:3:
-```
-  |
-7 | , systemd
-  |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/os-specific/linux/evdi/default.nix:34:5:
-```
-   |
-34 |     license = with licenses; [ lgpl21 gpl2 ];
-   |     ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
-
-Near pkgs/os-specific/linux/evdi/default.nix:34:5:
-```
-   |
-34 |     license = with licenses; [ lgpl21 gpl2 ];
-   |     ^
-```
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/os-specific/linux/evdi/default.nix:1:33:
-```
-  |
-1 | { lib, stdenv, fetchFromGitHub, fetchpatch, kernel, libdrm }:
-  |                                 ^
-```
-- warning: unused-argument
-
-Unused argument: `substituteAll`.
-Near pkgs/os-specific/linux/displaylink/default.nix:10:3:
-```
-   |
-10 | , substituteAll
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/os-specific/linux/displaylink/default.nix:51:3:
-```
-   |
-51 |   installPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/os-specific/linux/evdi/default.nix:25:3:
-```
-   |
-25 |   installPhase = ''
-   |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119671
+base-commit: 2d5ea251675e5c00334e577f37acf988559bbc32
