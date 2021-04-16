@@ -1,34 +1,23 @@
-From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <kpg@posteo.net>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libselinux: fix build with musl
-Date: Fri, 16 Apr 2021 16:38:30 +0000
-Message-ID: <119641.patch.f1c080b6cc83@nixpkgs.nixlore.dev>
-In-Reply-To: <119641@nixpkgs.nixlore.dev>
-References: <119641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mindustry: mark as broken
+Date: Fri, 16 Apr 2021 16:50:27 +0000
+Message-ID: <119637.rc614991237@nixpkgs.nixlore.dev>
+In-Reply-To: <119637.rc614967656@nixpkgs.nixlore.dev>
+References: <119637@nixpkgs.nixlore.dev> <119637.rc614967656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119641/commits/f1c080b6cc832945c0ea505b64421e71fc5511c9
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119637#discussion_r614991237
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/libselinux/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
+> @@ -191,6 +191,6 @@ stdenv.mkDerivation rec {
+>      platforms = platforms.x86_64;
+>      # Hash mismatch on darwin:
+>      # https://github.com/NixOS/nixpkgs/pull/105590#issuecomment-737120293
+> -    broken = stdenv.isDarwin;
+> +    broken = true; #stdenv.isDarwin;
 
-diff --git a/pkgs/os-specific/linux/libselinux/default.nix b/pkgs/os-specific/linux/libselinux/default.nix
-index 6582c6d8e8d6..4b3055a5405c 100644
---- a/pkgs/os-specific/linux/libselinux/default.nix
-+++ b/pkgs/os-specific/linux/libselinux/default.nix
-@@ -43,6 +43,11 @@ stdenv.mkDerivation rec {
-     "LIBSEPOLA=${lib.getLib libsepol}/lib/libsepol.a"
-   ];
- 
-+  postPatch = lib.optionalString stdenv.hostPlatform.isMusl ''
-+    substituteInPlace src/procattr.c \
-+      --replace "#include <unistd.h>" ""
-+  '';
-+
-   preInstall = ''
-     mkdir -p $py/${python3.sitePackages}/selinux
-   '';
+Looks good! :+1:
