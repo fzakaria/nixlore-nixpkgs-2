@@ -1,127 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kakounePlugins: add pandoc.kak and update
-Date: Fri, 16 Apr 2021 21:21:17 +0000
-Message-ID: <119649.c821570489@nixpkgs.nixlore.dev>
-In-Reply-To: <119649@nixpkgs.nixlore.dev>
-References: <119649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcaca: refactor
+Date: Fri, 16 Apr 2021 21:23:29 +0000
+Message-ID: <119662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119649#issuecomment-821570489
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119662
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119649` at 8416de54 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Also add AndersonTorres as maintainer
 
-  6 packages built successfully:
+###### Motivation for this change
 
-- kakounePlugins.auto-pairs-kak
-- kakounePlugins.fzf-kak
-- kakounePlugins.kakoune-buffers
-- kakounePlugins.pandoc-kak
-- kakounePlugins.powerline-kak
-- kakounePlugins.tabs-kak
+###### Things done
 
-  10 suggestions:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/applications/editors/kakoune/plugins/build-kakoune-plugin.nix:30:5:
-```
-   |
-30 |     buildPhase = ":";
-   |     ^
-```
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license.
-
-Near pkgs/applications/editors/kakoune/plugins/generated.nix:219:5:
-```
-    |
-219 |     meta.homepage = "https://github.com/enricozb/tabs.kak/";
-    |     ^
-```
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license.
-
-Near pkgs/applications/editors/kakoune/plugins/generated.nix:159:5:
-```
-    |
-159 |     meta.homepage = "https://github.com/basbebe/pandoc.kak/";
-    |     ^
-```
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license.
-
-Near pkgs/applications/editors/kakoune/plugins/generated.nix:75:5:
-```
-   |
-75 |     meta.homepage = "https://github.com/Delapouite/kakoune-buffers/";
-   |     ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/editors/kakoune/plugins/generated.nix:219:5:
-```
-    |
-219 |     meta.homepage = "https://github.com/enricozb/tabs.kak/";
-    |     ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/editors/kakoune/plugins/generated.nix:159:5:
-```
-    |
-159 |     meta.homepage = "https://github.com/basbebe/pandoc.kak/";
-    |     ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/editors/kakoune/plugins/generated.nix:75:5:
-```
-   |
-75 |     meta.homepage = "https://github.com/Delapouite/kakoune-buffers/";
-   |     ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/editors/kakoune/plugins/generated.nix:27:5:
-```
-   |
-27 |     meta.homepage = "https://github.com/alexherbo2/auto-pairs.kak/";
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/applications/editors/kakoune/plugins/build-kakoune-plugin.nix:31:5:
-```
-   |
-31 |     configurePhase = ":";
-   |     ^
-```
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license.
-
-Near pkgs/applications/editors/kakoune/plugins/generated.nix:27:5:
-```
-   |
-27 |     meta.homepage = "https://github.com/alexherbo2/auto-pairs.kak/";
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119662
+base-commit: ab16ad87649b6ea845be46fa7df7e9466ed4e05d
