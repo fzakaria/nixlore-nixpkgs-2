@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "The-Compiler" <The-Compiler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bmake: add setupHook
-Date: Fri, 16 Apr 2021 12:56:48 +0000
-Message-ID: <119271.merged.1618577808@nixpkgs.nixlore.dev>
-In-Reply-To: <119271@nixpkgs.nixlore.dev>
-References: <119271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qutebrowser: 2.1.1 -> 2.2.0
+Date: Fri, 16 Apr 2021 13:26:59 +0000
+Message-ID: <119376.c821177432@nixpkgs.nixlore.dev>
+In-Reply-To: <119376@nixpkgs.nixlore.dev>
+References: <119376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119271
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119376#issuecomment-821177432
+X-GitHub-Login: The-Compiler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18632f10aed181cdb2c37d23057e6c3dffc8f0c4.
+> It seems like qutebrowser's version parser has no problems with the commit hash after the version.
+
+Yep, any non-numeric suffix is [deliberately ignored](https://github.com/qutebrowser/qutebrowser/blob/v2.2.0/qutebrowser/utils/utils.py#L119-L120) at the moment. Since PyQt development version numbers also look like `5.15.3.dev2101281751` I *think* this will probably stay that way.
