@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi: use LTS jdk11
-Date: Fri, 16 Apr 2021 11:50:37 +0000
-Message-ID: <119603.merged.1618573837@nixpkgs.nixlore.dev>
-In-Reply-To: <119603@nixpkgs.nixlore.dev>
-References: <119603@nixpkgs.nixlore.dev>
+Subject: Re: pandoc: binary copied to /nix/store and to /bin
+Date: Fri, 16 Apr 2021 11:50:43 +0000
+Message-ID: <119597.c821120526@nixpkgs.nixlore.dev>
+In-Reply-To: <119597@nixpkgs.nixlore.dev>
+References: <119597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119603
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119597#issuecomment-821120526
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 262b73f8af242f9879801ecc23734286e801eed9.
+Hm, I see. Yes, it looks like you had it installed globally (was this inside of a docker image?) by another means.
