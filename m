@@ -1,17 +1,19 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cage: 0.1.2.1 -> 0.1.3
-Date: Fri, 16 Apr 2021 15:11:19 +0000
-Message-ID: <119615.c821245712@nixpkgs.nixlore.dev>
-In-Reply-To: <119615@nixpkgs.nixlore.dev>
-References: <119615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] consul: 1.8.6 -> 1.8.10
+Date: Fri, 16 Apr 2021 15:12:27 +0000
+Message-ID: <119630.c821246412@nixpkgs.nixlore.dev>
+In-Reply-To: <119630@nixpkgs.nixlore.dev>
+References: <119630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119615#issuecomment-821245712
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119630#issuecomment-821246412
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The CI test also fails (on both architectures) so it seems reproducible and doesn't only affect your system. Have you tried reproducing the test by running `xterm` manually or via the Cage module? (Unfortunately it could even depend on the kernel/mesa driver.)
+Result of `nixpkgs-review pr 119630` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I ran `xterm` manually, not yet via the cage module. I'll try that I guess
+  1 package built:
+
+- consul
