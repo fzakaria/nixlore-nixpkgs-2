@@ -1,48 +1,31 @@
-From: "Attila Lendvai" <attila@lendvai.name>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unstable-updater.nix now understands a branch argument
-Date: Fri, 16 Apr 2021 12:26:23 +0000
-Message-ID: <119610.patch.6c876bac617b@nixpkgs.nixlore.dev>
-In-Reply-To: <119610@nixpkgs.nixlore.dev>
-References: <119610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kodi{-wayland,-gbm}: use LTS jdk11
+Date: Fri, 16 Apr 2021 12:28:21 +0000
+Message-ID: <119611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119610/commits/6c876bac617bc8bfda67891d320d8e34d24a2a7e
-X-GitHub-Login: attila-lendvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119611
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/common-updater/unstable-updater.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/common-updater/unstable-updater.nix b/pkgs/common-updater/unstable-updater.nix
-index d315c1027ab4..01f8ae2533e6 100644
---- a/pkgs/common-updater/unstable-updater.nix
-+++ b/pkgs/common-updater/unstable-updater.nix
-@@ -1,4 +1,5 @@
--{ writeShellScript
-+{ lib
-+, writeShellScript
- , coreutils
- , git
- , nix
-@@ -8,6 +9,7 @@
- # This is an updater for unstable packages that should always use the latest
- # commit.
- { url ? null # The git url, if empty it will be set to src.url
-+, branch ? null
- }:
- 
- let
-@@ -25,7 +27,9 @@ let
- 
-     # Get info about HEAD from a shallow git clone
-     tmpdir="$(${coreutils}/bin/mktemp -d)"
--    ${git}/bin/git clone --bare --depth=1 "$url" "$tmpdir"
-+    ${git}/bin/git clone --bare --depth=1 \
-+      ${lib.optionalString (branch != null) "--branch ${branch}"} \
-+      "$url" "$tmpdir"
-     pushd "$tmpdir"
-     commit_date="$(${git}/bin/git show -s --pretty='format:%cs')"
-     commit_sha="$(${git}/bin/git show -s --pretty='format:%H')"
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119611
+base-commit: 37f49597e3e6e9126692e3741b58f0582e952340
