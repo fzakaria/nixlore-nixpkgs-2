@@ -1,31 +1,61 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cage: 0.1.2.1 -> 0.1.3
-Date: Fri, 16 Apr 2021 13:13:16 +0000
-Message-ID: <119615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cage: 0.1.2.1 -> 0.1.3
+Date: Fri, 16 Apr 2021 13:13:17 +0000
+Message-ID: <119615.patch.4263479d3e02@nixpkgs.nixlore.dev>
+In-Reply-To: <119615@nixpkgs.nixlore.dev>
+References: <119615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119615/commits/4263479d3e02a47584d489b48b3bd39efd1337c7
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119615
-base-commit: c89bf4519524a2cc428b7da12d64cb1f76503335
+ pkgs/applications/window-managers/cage/default.nix | 9 ++-------
+ pkgs/top-level/all-packages.nix                    | 4 +---
+ 2 files changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/cage/default.nix b/pkgs/applications/window-managers/cage/default.nix
+index 103be0e53d76..1632ae027c0a 100644
+--- a/pkgs/applications/window-managers/cage/default.nix
++++ b/pkgs/applications/window-managers/cage/default.nix
+@@ -8,20 +8,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cage";
+-  version = "0.1.2.1";
++  version = "0.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Hjdskes";
+     repo = "cage";
+     rev = "v${version}";
+-    sha256 = "1i4rm3dpmk7gkl6hfs6a7vwz76ba7yqcdp63nlrdbnq81m9cy2am";
++    sha256 = "0ixl45g0m8b75gvbjm3gf5qg0yplspgs0xpm2619wn5sygc47sb1";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace meson.build --replace \
+-      "0.1.2" "${version}"
+-  '';
+-
+   nativeBuildInputs = [ meson ninja pkg-config wayland scdoc makeWrapper ];
+ 
+   buildInputs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 51658440cad3..0a491914c274 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22317,9 +22317,7 @@ in
+ 
+   caerbannog = callPackage ../applications/misc/caerbannog { };
+ 
+-  cage = callPackage ../applications/window-managers/cage {
+-    wlroots = wlroots_0_12;
+-  };
++  cage = callPackage ../applications/window-managers/cage { };
+ 
+   calf = callPackage ../applications/audio/calf {
+       inherit (gnome2) libglade;
