@@ -1,15 +1,27 @@
-From: "W1M0R" <W1M0R@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pandoc: binary copied to /nix/store and to /bin
-Date: Fri, 16 Apr 2021 10:54:07 +0000
-Message-ID: <119597.closed.1618570447@nixpkgs.nixlore.dev>
-In-Reply-To: <119597@nixpkgs.nixlore.dev>
-References: <119597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add couple python dependencies
+Date: Fri, 16 Apr 2021 10:58:54 +0000
+Message-ID: <119573.rc614750802@nixpkgs.nixlore.dev>
+In-Reply-To: <119573.rc614402973@nixpkgs.nixlore.dev>
+References: <119573@nixpkgs.nixlore.dev> <119573.rc614402973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119597
-X-GitHub-Login: W1M0R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119573#discussion_r614750802
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/pySMART_smartx/default.nix b/pkgs/development/python-modules/pySMART_smartx/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +  pname = "pySMART.smartx";
+> +  version = "0.3.10";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "16chrzqz3ykpkikfdi71z1g31hm8pij5gs9p6fsxjd6r3awxj1zr";
+> +  };
+> +
+
+I read the [documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck) entry and I've added the required check.
