@@ -1,34 +1,31 @@
-From: "d4g" <d4g@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tuxedo-keyboard: 2019-08-26 -> v3.0.4
-Date: Fri, 16 Apr 2021 19:39:28 +0000
-Message-ID: <119658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmpmail: init at master
+Date: Fri, 16 Apr 2021 19:39:50 +0000
+Message-ID: <119653.c821520258@nixpkgs.nixlore.dev>
+In-Reply-To: <119653@nixpkgs.nixlore.dev>
+References: <119653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119658
-X-GitHub-Login: d4g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119653#issuecomment-821520258
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Result of `nixpkgs-review pr 119653` at 46ec3c58 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+  1 package built successfully:
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+- tmpmail
 
-###### Project name
-`nix search` name: tuxedo-keyboard
+  1 suggestion:
 
-current version: 2019-08-26
-desired version: v3.0.4
+- warning: unused-argument
 
-###### Notify maintainers
-
-maintainers: @blanky0230
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/119658
+Unused argument: `stdenv`.
+Near pkgs/applications/networking/tmpmail/default.nix:1:8:
+```
+  |
+1 | { lib, stdenv, fetchFromGitHub, stdenvNoCC, w3m, curl, jq, makeWrapper}:
+  |        ^
+```
