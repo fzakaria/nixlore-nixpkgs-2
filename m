@@ -1,33 +1,42 @@
-From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
+From: "selaux" <selaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodi: use LTS jdk11
-Date: Fri, 16 Apr 2021 09:26:40 +0000
-Message-ID: <119603.patch.a26f8d20ea72@nixpkgs.nixlore.dev>
-In-Reply-To: <119603@nixpkgs.nixlore.dev>
-References: <119603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ja2-stracciatella 0.16.1 -> 0.17.0
+Date: Fri, 16 Apr 2021 09:36:52 +0000
+Message-ID: <119604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119603/commits/a26f8d20ea722a37e4cb492635805064970c812c
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119604
+X-GitHub-Login: selaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 13be95c1d873..2cd4f95ee658 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26831,7 +26831,9 @@ in
- 
-   kodiPackages = recurseIntoAttrs (kodi.packages);
- 
--  kodi = callPackage ../applications/video/kodi { };
-+  kodi = callPackage ../applications/video/kodi {
-+    jre_headless = jdk11_headless;
-+  };
- 
-   kodi-wayland = callPackage ../applications/video/kodi {
-     waylandSupport = true;
+`0.17.0` has been available for some time. The build is a little bit bigger as some dependencies are usually fetched during configure / build.
+
+###### Things done
+
+- Removed `Cargo.lock` since it is now included in the repository
+- Replaced patch file with `sed` calls, as much of it is dynamic
+- Removed `boost` as dependency and added `rapidjson`
+- Fetched non-included dependencies via `fetchurl`. Those are built and statically linked into the binary by the build itself.
+- Added darwin dependencies and tested build on darwin
+- Added `installCheckPhase` that runs unit tests. Those depend on installed files, so `checkPhase` was not possible
+
+---------
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119604
+base-commit: 715214faeb00363cd49d65ef7a5b03442fae0014
