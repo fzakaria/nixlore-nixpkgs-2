@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kakounePlugins: add pandoc.kak and update
-Date: Fri, 16 Apr 2021 22:14:36 +0000
-Message-ID: <119649.merged.1618611276@nixpkgs.nixlore.dev>
-In-Reply-To: <119649@nixpkgs.nixlore.dev>
-References: <119649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinx: 3.3.1 -> 3.5.4
+Date: Fri, 16 Apr 2021 22:14:42 +0000
+Message-ID: <119648.reopened.1618611282@nixpkgs.nixlore.dev>
+In-Reply-To: <119648@nixpkgs.nixlore.dev>
+References: <119648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119648
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0a23c473ae4ce833c3d25c9755fc6bc8240ac3d.
+Reopened.
