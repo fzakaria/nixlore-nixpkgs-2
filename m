@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: cannot download certdata2pem.py from any mirror
-Date: Fri, 16 Apr 2021 09:02:05 +0000
-Message-ID: <116764.closed.1618563725@nixpkgs.nixlore.dev>
-In-Reply-To: <116764@nixpkgs.nixlore.dev>
-References: <116764@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 100: openssl-1.1.1j: 2 advisories [9.8]
+Date: Sat, 17 Apr 2021 16:17:31 +0000
+Message-ID: <116905.c821848001@nixpkgs.nixlore.dev>
+In-Reply-To: <116905@nixpkgs.nixlore.dev>
+References: <116905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116764
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116905#issuecomment-821848001
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Yes - and sorry for the late reply. Had really busy days.
