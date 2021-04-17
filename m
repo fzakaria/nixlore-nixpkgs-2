@@ -1,38 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fosspay: init at unstable-2020-12-02
-Date: Sat, 17 Apr 2021 21:48:27 +0000
-Message-ID: <119750.rc615308217@nixpkgs.nixlore.dev>
-In-Reply-To: <119750.patch.62703e9f44ef@nixpkgs.nixlore.dev>
-References: <119750@nixpkgs.nixlore.dev> <119750.patch.62703e9f44ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] factorio/factorio-demo: 1.1.30 -> 1.1.32
+Date: Sat, 17 Apr 2021 21:49:02 +0000
+Message-ID: <119756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119750#discussion_r615308217
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119756
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/fosspay/default.nix b/pkgs/servers/fosspay/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    jinja2
-> +    flask_login
-> +    psycopg2
-> +    bcrypt
-> +    sqlalchemy-utils
-> +    pystache
-> +  ];
-> +  py3 = python3.withPackages ppkgs;
+###### Motivation for this change
 
-```suggestion
-  py3 = python3.withPackages(ps: with ps; [
-    stripe
-    flask
-    jinja2
-    flask_login
-    psycopg2
-    bcrypt
-    sqlalchemy-utils
-    pystache
-  ]);
-```
+https://forums.factorio.com/viewtopic.php?t=97844&p=543669
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119756
+base-commit: cb0f8c9feddd62b74579b3c026d28fe0d3136a91
