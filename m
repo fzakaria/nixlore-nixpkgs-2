@@ -1,31 +1,44 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] re2: 20201001 -> 20210401
-Date: Sat, 17 Apr 2021 19:34:49 +0000
-Message-ID: <119742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] re2: 20201001 -> 20210401
+Date: Sat, 17 Apr 2021 19:34:50 +0000
+Message-ID: <119742.patch.487a99b89e6a@nixpkgs.nixlore.dev>
+In-Reply-To: <119742@nixpkgs.nixlore.dev>
+References: <119742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119742/commits/487a99b89e6aac9947c2ff8f52ed5dfd95ce4a05
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119742
-base-commit: 58d4e340be66dedb081e171fa8ac21de68c7cbe8
+ pkgs/development/libraries/re2/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/re2/default.nix b/pkgs/development/libraries/re2/default.nix
+index 2d8d00597647..56703f142346 100644
+--- a/pkgs/development/libraries/re2/default.nix
++++ b/pkgs/development/libraries/re2/default.nix
+@@ -1,14 +1,18 @@
+ { lib, stdenv, fetchFromGitHub }:
+ 
++let
++  rev = "2021-04-01";
++in
++
+ stdenv.mkDerivation {
+   pname = "re2";
+-  version = "20201001";
++  version = builtins.replaceStrings [ "-" ] [ "" ] rev;
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "re2";
+-    rev = "2020-10-01";
+-    sha256 = "0a5f7av1pk6p3jxc2w6prl00lyrplap97m68hnhw7jllnwljk0bx";
++    inherit rev;
++    sha256 = "1iia0883lssj7ckbsr0n7yb3gdw24c8wnl2q5hhzlml23h4ipbh3";
+   };
+ 
+   preConfigure = ''
