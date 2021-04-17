@@ -1,17 +1,15 @@
 From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] re2: 20201001 -> 20210401
-Date: Sat, 17 Apr 2021 22:04:11 +0000
-Message-ID: <119742.r638277907@nixpkgs.nixlore.dev>
-In-Reply-To: <119742@nixpkgs.nixlore.dev>
-References: <119742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remake: 4.1 -> 4.3
+Date: Sat, 17 Apr 2021 22:05:24 +0000
+Message-ID: <119737.c821894130@nixpkgs.nixlore.dev>
+In-Reply-To: <119737@nixpkgs.nixlore.dev>
+References: <119737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119742#pullrequestreview-638277907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119737#issuecomment-821894130
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+It's less important than the commit messages, but would you mind changing the title of your PR to `remake: 4.1 -> 4.3` as well?
