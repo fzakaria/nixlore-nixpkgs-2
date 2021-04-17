@@ -1,16 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmpmail: init at master
-Date: Sat, 17 Apr 2021 06:52:49 +0000
-Message-ID: <119653.c821778371@nixpkgs.nixlore.dev>
-In-Reply-To: <119653@nixpkgs.nixlore.dev>
-References: <119653@nixpkgs.nixlore.dev>
+Subject: Re: n8n: fails to start on aarch64
+Date: Sat, 17 Apr 2021 06:58:52 +0000
+Message-ID: <119687.c821778950@nixpkgs.nixlore.dev>
+In-Reply-To: <119687@nixpkgs.nixlore.dev>
+References: <119687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119653#issuecomment-821778371
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119687#issuecomment-821778950
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope I squashed all commits correctly… 
-But it looks good to me @SuperSandro2000
+@purcell Can you please check if a basic call to `node` or `npm` on the raspberry is also crashing ?
