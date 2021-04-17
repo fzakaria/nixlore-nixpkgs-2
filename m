@@ -1,35 +1,43 @@
-From: "nixy" <nixy@users.noreply.github.com>
+From: "Michael Francis" <edude03@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.09] Added mime info path for mimemagic
-Date: Sat, 17 Apr 2021 22:15:30 +0000
-Message-ID: <119757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Added mime info path for mimemagic
+Date: Sat, 17 Apr 2021 22:15:31 +0000
+Message-ID: <119757.patch.5b191cfe0a0e@nixpkgs.nixlore.dev>
+In-Reply-To: <119757@nixpkgs.nixlore.dev>
+References: <119757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119757/commits/5b191cfe0a0e0dc6dd7009abcb6e8f22c060bad6
 X-GitHub-Login: nixy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The fixes done to make mimemagic continue to work with Nix should be backported to the current stable version since there is currently no version of mimemagic available that can be built without these fixes.
-
-Original commits/discussion in https://github.com/NixOS/nixpkgs/pull/117702
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit cb7b5a0dfdf30747164204c69927df26af338111)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119757
-base-commit: 5438e11ea34adf2b8111d80e360442077476ff53
+ pkgs/development/ruby-modules/gem-config/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index d9ece64caedd..1897f90344d5 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -25,7 +25,7 @@
+ , cairo, re2, rake, gobject-introspection, gdk-pixbuf, zeromq, czmq, graphicsmagick, libcxx
+ , file, libvirt, glib, vips, taglib, libopus, linux-pam, libidn, protobuf, fribidi, harfbuzz
+ , bison, flex, pango, python3, patchelf, binutils, freetds, wrapGAppsHook, atk
+-, bundler, libsass, libselinux ? null, libsepol ? null
++, bundler, libsass, libselinux ? null, libsepol ? null, shared-mime-info
+ }@args:
+ 
+ let
+@@ -378,6 +378,10 @@ in
+       export HOME=$TMPDIR
+     '';
+   };
++  
++  mimemagic = attrs: {
++    FREEDESKTOP_MIME_TYPES_PATH="${shared-mime-info}";
++  };
+ 
+   msgpack = attrs: {
+     buildInputs = [ msgpack ];
