@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnome3.{gnome-shell,metacity,gnome-flashback}: fix build
-Date: Sat, 17 Apr 2021 14:11:49 +0000
-Message-ID: <119690.merged.1618668709@nixpkgs.nixlore.dev>
-In-Reply-To: <119690@nixpkgs.nixlore.dev>
-References: <119690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging-next] python3Packages.deepdiff: fix build
+Date: Sat, 17 Apr 2021 14:18:25 +0000
+Message-ID: <119703.rc615260581@nixpkgs.nixlore.dev>
+In-Reply-To: <119703.rc615248876@nixpkgs.nixlore.dev>
+References: <119703@nixpkgs.nixlore.dev> <119703.rc615248876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119690
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119703#discussion_r615260581
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 85d9aa3a8b1fef006d0c30f7619a6c0701471604.
+> diff --git a/pkgs/development/python-modules/clevercsv/default.nix b/pkgs/development/python-modules/clevercsv/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +
+> +  pythonImportsCheck = [
+> +    "clevercsv"
+> +    "clevercsv.cparser"
+> +  ];
+> +
+> +  # tests cannot import clevercsv package
+> +  doCheck = false;
+
+Fixed. see comment.
