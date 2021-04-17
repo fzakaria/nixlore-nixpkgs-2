@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] plover.dev-with-plugins: init
-Date: Sat, 17 Apr 2021 14:27:04 +0000
-Message-ID: <119702.rc615261413@nixpkgs.nixlore.dev>
-In-Reply-To: <119702.patch.b846d83ec2c6@nixpkgs.nixlore.dev>
-References: <119702@nixpkgs.nixlore.dev> <119702.patch.b846d83ec2c6@nixpkgs.nixlore.dev>
+Subject: Re: ostree errors: TLS support is not available
+Date: Sat, 17 Apr 2021 14:27:08 +0000
+Message-ID: <119634.closed.1618669628@nixpkgs.nixlore.dev>
+In-Reply-To: <119634@nixpkgs.nixlore.dev>
+References: <119634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119702#discussion_r615261413
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119634
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/requests-futures/default.nix b/pkgs/development/python-modules/requests-futures/default.nix
-> @@ -0,0 +1,32 @@
-> +{ lib
-> +, buildPythonPackage
-> +, fetchFromGitHub
-> +, python
-
-```suggestion
-, requests
-, pythonOlder
-```
+Closed.
