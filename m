@@ -1,12 +1,12 @@
 From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] plover.dev-with-plugins: init
-Date: Sat, 17 Apr 2021 14:53:00 +0000
-Message-ID: <119702.rc615264313@nixpkgs.nixlore.dev>
-In-Reply-To: <119702.rc615261411@nixpkgs.nixlore.dev>
-References: <119702@nixpkgs.nixlore.dev> <119702.rc615261411@nixpkgs.nixlore.dev>
+Date: Sat, 17 Apr 2021 14:54:24 +0000
+Message-ID: <119702.rc615264437@nixpkgs.nixlore.dev>
+In-Reply-To: <119702.rc615261547@nixpkgs.nixlore.dev>
+References: <119702@nixpkgs.nixlore.dev> <119702.rc615261547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119702#discussion_r615264313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119702#discussion_r615264437
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/requests-futures/default.nix b/pkgs/development/python-modules/requests-futures/default.nix
 > @@ -0,0 +1,32 @@
 > [...]
-> +, python
-> +}:
+> +    rev = "f12604869b80c730192a84403f8a9b513c3f2520";
+> +    sha256 = "0a2n4gxpv7wlp7wxjppnigbwvc36zjam97xdzk1g8xg43jb6pjhd";
+> +  };
 > +
-> +assert python.pkgs.pythonAtLeast "3.3";
+> +  propagatedBuildInputs = [ python.pkgs.requests ];
 > +
-> +buildPythonPackage rec {
-> +  pname = "requests-futures";
-> +  version = "0.9.9-27-gf126048";
+> +  # tests try to access network
+> +  doCheck = false;
 
-thanks, i suspected there was a better solution
+cool, thanks
