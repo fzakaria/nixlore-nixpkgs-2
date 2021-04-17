@@ -1,31 +1,34 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/development/libraries/re2/default.nix
-Date: Sat, 17 Apr 2021 19:34:52 +0000
-Message-ID: <119742.patch.64e14c5e4e0c@nixpkgs.nixlore.dev>
-In-Reply-To: <119742@nixpkgs.nixlore.dev>
-References: <119742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grim: 1.3.1 -> 1.3.2
+Date: Sat, 17 Apr 2021 19:45:57 +0000
+Message-ID: <119743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119742/commits/64e14c5e4e0c1501d7c33edb165da30c73d7d96c
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119743
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/re2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+fixes rotation issue on sway 1.6
 
-diff --git a/pkgs/development/libraries/re2/default.nix b/pkgs/development/libraries/re2/default.nix
-index 886037aa576a..9b7a2e910117 100644
---- a/pkgs/development/libraries/re2/default.nix
-+++ b/pkgs/development/libraries/re2/default.nix
-@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "re2";
--    inherit rev;
-+    rev = version;
-     sha256 = "1iia0883lssj7ckbsr0n7yb3gdw24c8wnl2q5hhzlml23h4ipbh3";
-   };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+  - `/nix/store/x41mcqd9i52x1pwxri509kw77wcgfljc-grim-1.3.1	   68869352`
+  - `/nix/store/pybav0ai8xhh550gd775vyk5bhmn3a7a-grim-1.3.2	   68869352`
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119743
+base-commit: 3c28fc677cd3f037c5330b130d98b7e4098c8e18
