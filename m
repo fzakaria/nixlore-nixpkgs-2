@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pur: init at 5.4.0
-Date: Sat, 17 Apr 2021 21:00:10 +0000
-Message-ID: <119747.c821886890@nixpkgs.nixlore.dev>
-In-Reply-To: <119747@nixpkgs.nixlore.dev>
-References: <119747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hyperkitty: 1.3.3 -> 1.3.4
+Date: Sat, 17 Apr 2021 21:00:26 +0000
+Message-ID: <119680.rc615303884@nixpkgs.nixlore.dev>
+In-Reply-To: <119680.rc615265211@nixpkgs.nixlore.dev>
+References: <119680@nixpkgs.nixlore.dev> <119680.rc615265211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119747#issuecomment-821886890
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119680#discussion_r615303884
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119747` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/flufl/lock.nix b/pkgs/development/python-modules/flufl/lock.nix
+> @@ -1,13 +1,22 @@
+> [...]
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "0nzzd6l30ff6cwsrlrb94xzfja4wkyrqv3ydc6cz0hdbr766mmm8";
+> +    sha256 = "1bnapkg99r6mixn3kh314bqcfk8q54y0cvhjpj87j7dhjpsakfpz";
+> +  };
+> +
+> +  propagatedBuildInputs = [ atpublic psutil ];
+> +  checkInputs = [ pytest ];
 
-  2 packages built:
-
-- python38Packages.pur
-- python39Packages.pur
+Thanks for explaining.  Could we get that in the manual maybe?
