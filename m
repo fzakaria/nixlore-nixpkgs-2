@@ -1,17 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hyperpotamus: init at 0.38.2
-Date: Sat, 17 Apr 2021 09:35:53 +0000
-Message-ID: <118992.c821796606@nixpkgs.nixlore.dev>
-In-Reply-To: <118992@nixpkgs.nixlore.dev>
-References: <118992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libtransmission: init at 3.00
+Date: Sat, 17 Apr 2021 10:12:09 +0000
+Message-ID: <118998.merged.1618654329@nixpkgs.nixlore.dev>
+In-Reply-To: <118998@nixpkgs.nixlore.dev>
+References: <118998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118992#issuecomment-821796606
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118998
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why is this not using the global nodePackages?
-
-Good point, was unsure about nodejs-packaging. Hopefully fixed it now :)
+Merged into master as ec6d5ef4f087369326cbbf34df8e24e170cc55c6.
