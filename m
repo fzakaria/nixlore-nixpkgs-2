@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexget: 3.1.106 -> 3.1.110
-Date: Sat, 17 Apr 2021 21:53:44 +0000
-Message-ID: <119745.merged.1618696424@nixpkgs.nixlore.dev>
-In-Reply-To: <119745@nixpkgs.nixlore.dev>
-References: <119745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btrfs-heatmap: 8 -> 9; python.pkgs.btrfs: 11 -> 12
+Date: Sat, 17 Apr 2021 21:54:14 +0000
+Message-ID: <119753.c821892896@nixpkgs.nixlore.dev>
+In-Reply-To: <119753@nixpkgs.nixlore.dev>
+References: <119753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119745
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119753#issuecomment-821892896
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 744f5ff79ad042f7fddf0b7ca6e25a12be360d48.
+> Please update the commit messages according to the title.
+
+upstream calls them v12 and v9
