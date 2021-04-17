@@ -1,32 +1,32 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] font-awesome: 5.10.2 -> 5.15.3
-Date: Sat, 17 Apr 2021 17:37:21 +0000
-Message-ID: <119732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] font-awesome: 5.10.2 -> 5.15.3
+Date: Sat, 17 Apr 2021 17:37:22 +0000
+Message-ID: <119732.patch.fbb4f6bd0e88@nixpkgs.nixlore.dev>
+In-Reply-To: <119732@nixpkgs.nixlore.dev>
+References: <119732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119732/commits/fbb4f6bd0e88025620d10b5990b5452cbc5e5a5a
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Much newer upstream release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119732
-base-commit: d6e1af5d9c0e040c40eafcc3b4637f73e22edea2
+ pkgs/data/fonts/font-awesome-5/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/font-awesome-5/default.nix b/pkgs/data/fonts/font-awesome-5/default.nix
+index bcf02f1328e6..7f251232ebc1 100644
+--- a/pkgs/data/fonts/font-awesome-5/default.nix
++++ b/pkgs/data/fonts/font-awesome-5/default.nix
+@@ -39,7 +39,7 @@ in {
+     sha256 = "1j8i32dq6rrlv3kf2hnq81iqks06kczaxjks7nw3zyq1231winm9";
+   };
+   v5 = font-awesome {
+-    version = "5.10.2";
+-    sha256 = "0bg28zn2lhrcyj7mbavphkvw3hrbnjsnn84305ax93nj3qd0d4hx";
++    version = "5.15.3";
++    sha256 = "sha256-EDxk/yO3nMmtM/ytrAEgPYSBbep3rA3NrKkiqf3OsU0=";
+   };
+ }
