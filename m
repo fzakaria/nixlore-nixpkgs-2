@@ -1,31 +1,36 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Sat, 17 Apr 2021 17:25:06 +0000
-Message-ID: <119719.rc615280529@nixpkgs.nixlore.dev>
+Date: Sat, 17 Apr 2021 17:25:27 +0000
+Message-ID: <119719.rc615280577@nixpkgs.nixlore.dev>
 In-Reply-To: <119719@nixpkgs.nixlore.dev>
 References: <119719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r615280529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r615280577
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/seafile/libevhtp.nix b/pkgs/servers/seafile/libevhtp.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/servers/seafile/default.nix b/pkgs/servers/seafile/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "haiwen";
-> +    repo = "libevhtp";
-> +    rev = "18c649203f009ef1d77d6f8301eba09af3777adf";
-> +    sha256 = "1rf0jcy2lf8jbzpkhfgv289hc8zdy5zs6sn36k4vlqvilginxiid";
-> +  };
 > +
-> +  buildInputs = [ cmake libevent ];
+> +  meta = {
+> +    description =
+> +      "File syncing and sharing software with file encryption and group sharing, emphasis on reliability and high performance";
+> +    homepage = "https://github.com/haiwen/seafile";
+> +    license = lib.licenses.gpl2;
+> +    platforms = lib.platforms.linux;
+> +    maintainers = with lib.maintainers; [ greizgh ];
 
 ```suggestion
-  nativeBuildInputs = [ cmake ];
-
-  buildInputs = [ libevent ];
+  meta = {
+    description = "File syncing and sharing software with file encryption and group sharing, emphasis on reliability and high performance";
+    homepage = "https://github.com/haiwen/seafile";
+    license = licenses.gpl2;
+    platforms = platforms.linux;
+    maintainers = with maintainers; [ greizgh ];
 ```
+
+gpl2Only or gpl2Plus?
