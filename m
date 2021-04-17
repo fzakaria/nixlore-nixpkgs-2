@@ -1,42 +1,222 @@
-From: "wedens" <kirill.wedens@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tdrop: unstable-2020-05-14 -> 0.4.0
-Date: Sat, 17 Apr 2021 10:11:55 +0000
-Message-ID: <119696.patch.0c7e16694807@nixpkgs.nixlore.dev>
-In-Reply-To: <119696@nixpkgs.nixlore.dev>
-References: <119696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subversion_1_10: 1.10.6 -> 1.10.7
+Date: Sat, 17 Apr 2021 10:13:47 +0000
+Message-ID: <119695.c821800685@nixpkgs.nixlore.dev>
+In-Reply-To: <119695@nixpkgs.nixlore.dev>
+References: <119695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119696/commits/0c7e16694807f7aa23f0d176501259c549f7d1ee
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119695#issuecomment-821800685
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tdrop/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 119695` at b660a15b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/tdrop/default.nix b/pkgs/applications/misc/tdrop/default.nix
-index e8c42ab48d70..66708aa8135d 100644
---- a/pkgs/applications/misc/tdrop/default.nix
-+++ b/pkgs/applications/misc/tdrop/default.nix
-@@ -2,15 +2,15 @@
- , xwininfo, xdotool, xprop, gawk, coreutils
- , gnugrep, procps }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "tdrop";
--  version = "unstable-2020-05-14";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "noctuid";
-     repo = "tdrop";
--    rev = "a9f2862515e5c190ac61d394e7fe7e1039871b89";
--    sha256 = "1zxhihgba33k8byjsracsyhby9qpdngbly6c8hpz3pbsyag5liwc";
-+    rev = version;
-+    sha256 = "sha256-1umHwzpv4J8rZ0c0q+2dPsEk4vhFB4UerwI8ctIJUZg=";
-   };
- 
-   dontBuild = true;
+  1 package built successfully:
+
+- subversion_1_10
+
+  20 suggestions:
+
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/apxpi7w14qkvbkpiy89lryarxv9svngy-openssl-1.1.1k-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_fs-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/apxpi7w14qkvbkpiy89lryarxv9svngy-openssl-1.1.1k-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_diff-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/p9ly9bawmldzmsryzd048xx2cbj5h757-expat-2.2.10-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_fs_base-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/p9ly9bawmldzmsryzd048xx2cbj5h757-expat-2.2.10-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_client-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/p9ly9bawmldzmsryzd048xx2cbj5h757-expat-2.2.10-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_diff-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/apxpi7w14qkvbkpiy89lryarxv9svngy-openssl-1.1.1k-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_fs_util-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/p9ly9bawmldzmsryzd048xx2cbj5h757-expat-2.2.10-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_fs_x-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/p9ly9bawmldzmsryzd048xx2cbj5h757-expat-2.2.10-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_ra-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/apxpi7w14qkvbkpiy89lryarxv9svngy-openssl-1.1.1k-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_ra_local-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/apxpi7w14qkvbkpiy89lryarxv9svngy-openssl-1.1.1k-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_client-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/p9ly9bawmldzmsryzd048xx2cbj5h757-expat-2.2.10-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_delta-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/apxpi7w14qkvbkpiy89lryarxv9svngy-openssl-1.1.1k-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_fs_base-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/p9ly9bawmldzmsryzd048xx2cbj5h757-expat-2.2.10-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_fs-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/p9ly9bawmldzmsryzd048xx2cbj5h757-expat-2.2.10-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_fs_util-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/p9ly9bawmldzmsryzd048xx2cbj5h757-expat-2.2.10-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_fs_fs-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/apxpi7w14qkvbkpiy89lryarxv9svngy-openssl-1.1.1k-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_delta-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/apxpi7w14qkvbkpiy89lryarxv9svngy-openssl-1.1.1k-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_fs_fs-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/apxpi7w14qkvbkpiy89lryarxv9svngy-openssl-1.1.1k-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_fs_x-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/apxpi7w14qkvbkpiy89lryarxv9svngy-openssl-1.1.1k-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_ra-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/p9ly9bawmldzmsryzd048xx2cbj5h757-expat-2.2.10-dev/lib' doesn't match anything in file '/nix/store/cghvsabx6ihxnibcr8nfwz0rv8brk8zc-subversion-1.10.7/lib/libsvn_ra_local-1.la'
+Near pkgs/applications/version-management/subversion/default.nix:99:0:
+```
+   |
+99 |       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+   | ^
+```
