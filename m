@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdrop: unstable-2020-05-14 -> 0.4.0
-Date: Sat, 17 Apr 2021 14:30:32 +0000
-Message-ID: <119696.c821831517@nixpkgs.nixlore.dev>
-In-Reply-To: <119696@nixpkgs.nixlore.dev>
-References: <119696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "grub2: Properly disable zfs by default"
+Date: Sat, 17 Apr 2021 14:30:35 +0000
+Message-ID: <119708.c821831525@nixpkgs.nixlore.dev>
+In-Reply-To: <119708@nixpkgs.nixlore.dev>
+References: <119708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119696#issuecomment-821831517
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119708#issuecomment-821831525
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @wedens
+Sorry. I missed https://github.com/NixOS/nixpkgs/pull/117071 Both PRs, this one and the other one looks good enough for me,
+which one should I pick?
