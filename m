@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: fix docs cross compilation (again)
-Date: Sat, 17 Apr 2021 13:16:44 +0000
-Message-ID: <119705.c821821214@nixpkgs.nixlore.dev>
-In-Reply-To: <119705@nixpkgs.nixlore.dev>
-References: <119705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shfm: init at 0.4.2
+Date: Sat, 17 Apr 2021 13:17:00 +0000
+Message-ID: <119688.merged.1618665420@nixpkgs.nixlore.dev>
+In-Reply-To: <119688@nixpkgs.nixlore.dev>
+References: <119688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119705#issuecomment-821821214
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119688
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-<del>This will not build. I tried it before. You need to put buildPackages.gtk-doc into buildInputs when cross-compiling to trick it into thinking it has a gtk-doc, otherwise it will fail.<del>
+Merged into master as 72d6fa9bf20d7e6b8c6538c09e4608916b3462c2.
