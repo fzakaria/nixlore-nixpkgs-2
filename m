@@ -1,38 +1,33 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.reflex-dom: Remove obsolete override do fix build
-Date: Sat, 17 Apr 2021 09:02:15 +0000
-Message-ID: <119692.patch.2918f537ea5e@nixpkgs.nixlore.dev>
-In-Reply-To: <119692@nixpkgs.nixlore.dev>
-References: <119692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mtools: 4.0.26 -> 4.0.27
+Date: Sat, 17 Apr 2021 09:02:19 +0000
+Message-ID: <119693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119692/commits/2918f537ea5ee682ddf4a71dba76543dc8f0545f
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119693
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/haskell-modules/configuration-common.nix | 9 ---------
- 1 file changed, 9 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index b964a5c101ac..f313d65508d6 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1244,15 +1244,6 @@ self: super: {
-   # Tests disabled and broken override needed because of missing lib chrome-test-utils: https://github.com/reflex-frp/reflex-dom/issues/392
-   reflex-dom-core = doDistribute (unmarkBroken (dontCheck (doJailbreak super.reflex-dom-core)));
- 
--  # Tests disabled and broken override needed because of missing lib chrome-test-utils: https://github.com/reflex-frp/reflex-dom/issues/392
--  reflex-dom = appendPatch super.reflex-dom (pkgs.fetchpatch {
--    url = https://github.com/reflex-frp/reflex-dom/commit/6aed7b7ebb70372778f1a29a724fcb4de815ba04.patch;
--    sha256 = "1ndqw5r85axynmx55ld6qr8ik1i1mkh6wrnkzpxbwyil2ms8mxn0";
--    stripLen = 2;
--    extraPrefix = "";
--    includes = ["reflex-dom.cabal" ];
--  });
--
-   # add unreleased commit fixing version constraint as a patch
-   # Can be removed if https://github.com/lpeterse/haskell-utc/issues/8 is resolved
-   utc = appendPatch super.utc (pkgs.fetchpatch {
+###### Motivation for this change
+https://lists.gnu.org/archive/html/info-gnu/2021-04/msg00002.html
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119693
+base-commit: 715214faeb00363cd49d65ef7a5b03442fae0014
