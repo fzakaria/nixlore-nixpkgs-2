@@ -1,17 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] isabelle: 2020 -> 2021
-Date: Fri, 16 Apr 2021 21:31:46 +0000
-Message-ID: <115339.c821574675@nixpkgs.nixlore.dev>
-In-Reply-To: <115339@nixpkgs.nixlore.dev>
-References: <115339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwayland: 1.20.10 -> 21.1.1
+Date: Sat, 17 Apr 2021 17:40:48 +0000
+Message-ID: <115552.c821859497@nixpkgs.nixlore.dev>
+In-Reply-To: <115552@nixpkgs.nixlore.dev>
+References: <115552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115339#issuecomment-821574675
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115552#issuecomment-821859497
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For what it's worth, I've been using Isabelle 2021 with openjdk11 and I haven't had any problems so far.
-
-I'd imagine that if Isabelle lists openjdk15 as a dependency, then openjdk16 would probably also work fine since it's supposed to be backwards compatible?
+I have been test driving this PR for a while with sway and have found no obvious problems, so I think this is ready for merge.
