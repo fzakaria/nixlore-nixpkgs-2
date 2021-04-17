@@ -1,31 +1,109 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] with-shell: 2016-08-20 -> 2018-03-20
-Date: Sat, 17 Apr 2021 02:25:23 +0000
-Message-ID: <119679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] with-shell: 2016-08-20 -> 2018-03-20
+Date: Sat, 17 Apr 2021 02:25:24 +0000
+Message-ID: <119679.patch.af2b2fe34a5c@nixpkgs.nixlore.dev>
+In-Reply-To: <119679@nixpkgs.nixlore.dev>
+References: <119679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119679/commits/af2b2fe34a5cadd8907ebd348789bccddaf3e9de
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119679
-base-commit: e5cc06a1e806070693add4f231060a62b962fc44
+ pkgs/applications/misc/with-shell/default.nix | 76 ++++++++++++++++---
+ 1 file changed, 66 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/misc/with-shell/default.nix b/pkgs/applications/misc/with-shell/default.nix
+index daf697c16614..cf52d194f617 100644
+--- a/pkgs/applications/misc/with-shell/default.nix
++++ b/pkgs/applications/misc/with-shell/default.nix
+@@ -1,20 +1,76 @@
+-{ lib, stdenv, fetchFromGitHub }:
+-stdenv.mkDerivation {
+-  name = "with-2016-08-20";
++{ lib
++, stdenv
++, fetchFromGitHub
++, installShellFiles
++}:
++
++stdenv.mkDerivation rec {
++  pname = "with";
++  version = "unstable-2018-03-20";
++
+   src = fetchFromGitHub {
+     owner = "mchav";
+     repo = "With";
+-    rev = "cc2828bddd92297147d4365765f4ef36385f050a";
+-    sha256 = "10m2xv6icrdp6lfprw3a9hsrzb3bip19ipkbmscap0niddqgcl9b";
++    rev = "28eb40bbc08d171daabf0210f420477ad75e16d6";
++    hash = "sha256-mKHsLHs9/I+NUdb1t9wZWkPxXcsBlVWSj8fgZckXFXk=";
+   };
++
++  nativeBuildInputs = [ installShellFiles ];
++
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp with $out/bin/with
++    runHook preInstall
++    install -D with $out/bin/with
++    installShellCompletion --bash --name with.bash with.bash-completion
++    runHook postInstall
+   '';
+-  meta = {
++
++  meta = with lib; {
+     homepage = "https://github.com/mchav/With";
+     description = "Command prefixing for continuous workflow using a single tool";
+-    license = lib.licenses.asl20;
+-    platforms = lib.platforms.unix;
++    longDescription = ''
++      with is a Bash script that starts an interactive shell with where every
++      command is prefixed using <program>.
++
++      For example:
++
++      $ with git
++      git> add .
++      git> commit -a -m "Commited"
++      git> push
++
++      Can also be used for compound commands.
++
++      $ with java Primes
++      java Primes> 1
++      2
++      java Primes> 4
++      7
++
++      And to repeat commands:
++
++      $ with gcc -o output input.c
++      gcc -o -output input.c>
++      <enter>
++      Compiling...
++      gcc -o -output input.c>
++
++      To execute a shell command proper prefix line with :.
++
++      git> :ls
++
++      You can also drop, add, and replace different commands.
++
++      git> +add
++      git add> <some file>
++      git add> !commit
++      git commit> <arguments and message>
++      git commit> -
++      git>
++
++      To exit use either :q or :exit.
++    '';
++    license = licenses.asl20;
++    maintainers = with maintainers; [ AndersonTorres ];
++    platforms = platforms.unix;
+   };
+ }
