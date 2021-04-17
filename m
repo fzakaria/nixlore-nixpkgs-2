@@ -1,89 +1,79 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlformat: 0.17.0 -> 0.18.0
-Date: Sat, 17 Apr 2021 05:31:49 +0000
-Message-ID: <119686.patch.212adc0c99ba@nixpkgs.nixlore.dev>
-In-Reply-To: <119686@nixpkgs.nixlore.dev>
-References: <119686@nixpkgs.nixlore.dev>
+Subject: n8n: fails to start on aarch64
+Date: Sat, 17 Apr 2021 05:52:41 +0000
+Message-ID: <119687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119686/commits/212adc0c99ba152053b61d8479b47a672ef0c6c8
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119687
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ocaml-ppx/ocamlformat/releases/tag/0.18.0
----
- .../tools/ocaml/ocamlformat/default.nix       |  6 +++-
- .../tools/ocaml/ocamlformat/generic.nix       | 28 +++++++++++++++----
- 2 files changed, 27 insertions(+), 7 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
-index c3b4182a0b51..4c8a4b9e9d0c 100644
---- a/pkgs/development/tools/ocaml/ocamlformat/default.nix
-+++ b/pkgs/development/tools/ocaml/ocamlformat/default.nix
-@@ -52,5 +52,9 @@ rec {
-     version = "0.17.0";
-   };
- 
--  ocamlformat = ocamlformat_0_17_0;
-+  ocamlformat_0_18_0 = mkOCamlformat {
-+    version = "0.18.0";
-+  };
-+
-+  ocamlformat = ocamlformat_0_18_0;
- }
-diff --git a/pkgs/development/tools/ocaml/ocamlformat/generic.nix b/pkgs/development/tools/ocaml/ocamlformat/generic.nix
-index 69f26c5b8877..223ac39c6aa2 100644
---- a/pkgs/development/tools/ocaml/ocamlformat/generic.nix
-+++ b/pkgs/development/tools/ocaml/ocamlformat/generic.nix
-@@ -21,11 +21,10 @@ let src =
-       "0.15.1" = "1x6fha495sgk4z05g0p0q3zfqm5l6xzmf6vjm9g9g7c820ym2q9a";
-       "0.16.0" = "1vwjvvwha0ljc014v8jp8snki5zsqxlwd7x0dl0rg2i9kcmwc4mr";
-       "0.17.0" = "0f1lxp697yq61z8gqxjjaqd2ns8fd1vjfggn55x0gh9dx098p138";
-+      "0.18.0" = "0571kzmb1h03qj74090n3mg8wfbh29qqrkdjkai6rnl5chll86lq";
-     }."${version}";
--  }
--; in
--
--let ocamlPackages =
-+  };
-+  ocamlPackages =
-   if lib.versionAtLeast version "0.14.3"
-   then ocaml-ng.ocamlPackages
-   else ocaml-ng.ocamlPackages_4_07
-@@ -33,7 +32,7 @@ let ocamlPackages =
- 
- with ocamlPackages;
- 
--buildDunePackage rec {
-+buildDunePackage {
-   pname = "ocamlformat";
-   inherit src version;
- 
-@@ -45,7 +44,24 @@ buildDunePackage rec {
-   useDune2 = true;
- 
-   buildInputs =
--    if lib.versionAtLeast version "0.17.0"
-+    if lib.versionAtLeast version "0.18.0"
-+    then [
-+      base
-+      cmdliner
-+      fpath
-+      odoc
-+      re
-+      stdio
-+      uuseg
-+      uutf
-+      fix
-+      menhir
-+      dune-build-info
-+      ocaml-version
-+      # Changed since 0.16.0:
-+      (ppxlib.override { version = "0.22.0"; })
-+    ]
-+    else if lib.versionAtLeast version "0.17.0"
-     then [
-       base
-       cmdliner
+Wanted to try out n8n on a Raspberry Pi 4 running latest nixos-unstable, so I enabled it with no specific startup configuration, and it exits with the following error:
+```
+Apr 17 17:34:28 media n8n[447342]: #
+Apr 17 17:34:28 media n8n[447342]: # Fatal error in , line 0
+Apr 17 17:34:28 media n8n[447342]: # Check failed: reservation_.SetPermissions(protect_start, protect_size, permission).
+Apr 17 17:34:28 media n8n[447342]: #
+Apr 17 17:34:28 media n8n[447342]: #
+Apr 17 17:34:28 media n8n[447342]: #
+Apr 17 17:34:28 media n8n[447342]: #FailureMessage Object: 0x7fc9955fd8
+Apr 17 17:34:28 media n8n[447342]:  1: 0x9f42d8  [/nix/store/way40gr84vrk7plfm1kq9zabdjmc0jnm-nodejs-14.16.1/bin/node]
+Apr 17 17:34:28 media n8n[447342]:  2: 0x1469b34 V8_Fatal(char const*, ...) [/nix/store/way40gr84vrk7plfm1kq9zabdjmc0jnm-nodejs-14.16.1/bin/node]
+Apr 17 17:34:28 media n8n[447342]:  3: 0xd03d04  [/nix/store/way40gr84vrk7plfm1kq9zabdjmc0jnm-nodejs-14.16.1/bin/node]
+Apr 17 17:34:28 media n8n[447342]:  4: 0xd26cd0 v8::internal::PagedSpace::SetReadAndExecutable() [/nix/store/way40gr84vrk7plfm1kq9zabdjmc0jnm-nodejs-14.16.1/bin/node]
+Apr 17 17:34:28 media n8n[447342]:  5: 0xc55664 v8::internal::Isolate::Init(v8::internal::ReadOnlyDeserializer*, v8::internal::StartupDeserializer*) [/nix/store/way40gr84vrk7plfm1kq9zabdjmc0jnm-nodejs-14>
+Apr 17 17:34:28 media n8n[447342]:  6: 0x105997c  [/nix/store/way40gr84vrk7plfm1kq9zabdjmc0jnm-nodejs-14.16.1/bin/node]
+Apr 17 17:34:28 media n8n[447342]:  7: 0xb2bf3c v8::Isolate::Initialize(v8::Isolate*, v8::Isolate::CreateParams const&) [/nix/store/way40gr84vrk7plfm1kq9zabdjmc0jnm-nodejs-14.16.1/bin/node]
+Apr 17 17:34:28 media n8n[447342]:  8: 0x9c6e84 node::NodeMainInstance::NodeMainInstance(v8::Isolate::CreateParams*, uv_loop_s*, node::MultiIsolatePlatform*, std::vector<std::__cxx11::basic_string<char, >
+Apr 17 17:34:28 media n8n[447342]:  9: 0x955088 node::Start(int, char**) [/nix/store/way40gr84vrk7plfm1kq9zabdjmc0jnm-nodejs-14.16.1/bin/node]
+Apr 17 17:34:28 media n8n[447342]: 10: 0x7fa2ab97f0 __libc_start_main [/nix/store/al61kv9rp0rriqdfczyby59an2ax7xyz-glibc-2.32-40/lib/libc.so.6]
+Apr 17 17:34:28 media n8n[447342]: 11: 0x8ebe78 _start [/nix/store/way40gr84vrk7plfm1kq9zabdjmc0jnm-nodejs-14.16.1/bin/node]
+Apr 17 17:34:28 media systemd[1]: n8n.service: Main process exited, code=dumped, status=5/TRAP
+```
+I don't see any corresponding issues in github.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. aarch64 machine, nixos-unstable
+2. `services.n8n.enable = true`
+3. `nixos-rebuild switch`
+4. `journalctl -u n8n`
+
+**Expected behavior**
+
+Successful startup and accessible by web interface.
+
+**Screenshots**
+
+**Notify maintainers**
+
+@freezeboy, @arjunv27
+
+**Metadata**
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 5.4.79, NixOS, 21.05pre282432.311ceed827f (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixos-21.05pre282432.311ceed827f"`
+ - channels(steve): `""`
+ - channels(nixos): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+ - n8n
+# a list of nixos modules affected by the problem
+module:
+ - n8n
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/119687
