@@ -1,55 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: make AppRun substitutions constistent
-Date: Sat, 17 Apr 2021 11:43:25 +0000
-Message-ID: <119699.c821810101@nixpkgs.nixlore.dev>
-In-Reply-To: <119699@nixpkgs.nixlore.dev>
-References: <119699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages_8_13.QuickChick: init at 1.5.0
+Date: Sat, 17 Apr 2021 11:48:06 +0000
+Message-ID: <119700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119699#issuecomment-821810101
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119700
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119699` at 28de4ac6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build:
+Support for Coq 8.13
 
-- runwayml <https://gist.github.com/baf5fd169e8223877a117738518b314c>
+cc maintainer @jwiegley 
 
-  9 packages built successfully:
+###### Things done
 
-- apple-music-electron
-- betterdiscord-installer
-- crypto-org-wallet
-- lbry
-- nuclear
-- pcloud
-- timeular
-- trezor-suite
-- zettlr
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/networking/pcloud/default.nix:66:3:
-```
-   |
-66 |   installPhase = ''
-   |   ^
-```
-- warning: unused-argument
-
-Unused argument: `makeDesktopItem`.
-Near pkgs/applications/blockchains/crypto-org-wallet.nix:1:18:
-```
-  |
-1 | { lib, fetchurl, makeDesktopItem, appimageTools, imagemagick }:
-  |                  ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119700
+base-commit: 8db8975228581cb80f2b7581fd445afa4aab43f9
