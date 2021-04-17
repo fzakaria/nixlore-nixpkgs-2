@@ -1,21 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Abdillah" <Abdillah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_3.38_=E2=86=92_40?=
-Date: Fri, 16 Apr 2021 14:15:04 +0000
-Message-ID: <117081.c821208518@nixpkgs.nixlore.dev>
+Date: Sat, 17 Apr 2021 07:09:55 +0000
+Message-ID: <117081.c821780151@nixpkgs.nixlore.dev>
 In-Reply-To: <117081@nixpkgs.nixlore.dev>
 References: <117081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081#issuecomment-821208518
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081#issuecomment-821780151
+X-GitHub-Login: Abdillah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `vte` also has 0.64.0.
+In my case, there still some error (possibly after the rebase),
 
-gnome-calendar too but they did not push tarballs.
+- the gnome-shell missing EGL header (`mesa` dependency fixed this)
+- metacity missing `xorg.libXdestroy`
+- gnome-flashback missing `xorg.libXxf86vm`
 
-> I'll open a PR fixing that and librsvg in a bit.
-
- Already done with the rebase.
+And I'm wondering on how to make the animation smoother in Qemu? It seems increasing the `memsize` doesn't help.
