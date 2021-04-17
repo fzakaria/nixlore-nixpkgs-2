@@ -1,15 +1,24 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdrop: unstable-2020-05-14 -> 0.4.0
-Date: Sat, 17 Apr 2021 15:24:52 +0000
-Message-ID: <119696.merged.1618673092@nixpkgs.nixlore.dev>
-In-Reply-To: <119696@nixpkgs.nixlore.dev>
-References: <119696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.rails: 6.1.0 -> 6.1.3.1
+Date: Sat, 17 Apr 2021 15:28:25 +0000
+Message-ID: <119694.c821840607@nixpkgs.nixlore.dev>
+In-Reply-To: <119694@nixpkgs.nixlore.dev>
+References: <119694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119696
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119694#issuecomment-821840607
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cf9b1a78aa9bf94c33a68522b872f6447fe7080.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 119694` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- rubyPackages.rails (rubyPackages_2_6.rails)
+- rubyPackages_2_7.rails
+- rubyPackages_3_0.rails
