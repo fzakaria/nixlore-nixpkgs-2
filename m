@@ -1,16 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: add support for ARM variants
-Date: Sat, 17 Apr 2021 07:20:08 +0000
-Message-ID: <119683.r638205813@nixpkgs.nixlore.dev>
-In-Reply-To: <119683@nixpkgs.nixlore.dev>
-References: <119683@nixpkgs.nixlore.dev>
+Subject: Re: llvmPackages_12.llvm fails to build on wendy
+Date: Sat, 17 Apr 2021 07:23:56 +0000
+Message-ID: <119673.c821781492@nixpkgs.nixlore.dev>
+In-Reply-To: <119673@nixpkgs.nixlore.dev>
+References: <119673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119683#pullrequestreview-638205813
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119673#issuecomment-821781492
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't add support to `buildLayeredImage`.
-Please extract `baseJson` into a let binding so it can be reused between the two.
+@oconnorr: it's probably late for you (I hope I didn't confuse names), but you [encountered](https://logs.nix.samueldr.com/nixos/2020-11-15#4240569;) this issue some time ago.
