@@ -1,34 +1,32 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cryptomator: fix desktop integration
-Date: Sat, 17 Apr 2021 18:27:48 +0000
-Message-ID: <119738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cryptomator: fix desktop integration
+Date: Sat, 17 Apr 2021 18:27:49 +0000
+Message-ID: <119738.patch.fd478d01df45@nixpkgs.nixlore.dev>
+In-Reply-To: <119738@nixpkgs.nixlore.dev>
+References: <119738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119738/commits/fd478d01df453e9c86b6959577ad951bf93a72dd
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix Cryptomator not showing up in Desktop menu.
 Move the .desktop files from usr/share to share.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119738
-base-commit: c27aea5e879748c79acf3b6681194fcf184e3eba
+ pkgs/tools/security/cryptomator/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
+index 1cc0045a5b24..465e05077b2a 100644
+--- a/pkgs/tools/security/cryptomator/default.nix
++++ b/pkgs/tools/security/cryptomator/default.nix
+@@ -75,7 +75,7 @@ in stdenv.mkDerivation rec {
+       --set JAVA_HOME "${jre.home}"
+ 
+     # install desktop entry and icons
+-    cp -r ${icons}/resources/appimage/AppDir/usr $out/
++    cp -r ${icons}/resources/appimage/AppDir/usr/* $out/
+   '';
+ 
+   nativeBuildInputs = [ autoPatchelfHook maven makeWrapper wrapGAppsHook jdk ];
