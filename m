@@ -1,37 +1,50 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glib: fix docs cross compilation (again)
-Date: Sat, 17 Apr 2021 12:44:48 +0000
-Message-ID: <119705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glib: fix docs cross compilation (again)
+Date: Sat, 17 Apr 2021 12:44:49 +0000
+Message-ID: <119705.patch.f89cb8280ca9@nixpkgs.nixlore.dev>
+In-Reply-To: <119705@nixpkgs.nixlore.dev>
+References: <119705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119705/commits/f89cb8280ca9367e6e26f2cd337aa4c9f05c959c
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Do not depend on host gtk-doc when cross compiling (we do not use it there), and document why we need a host gtk-doc in the first place.
-
-(gtk-doc currently does not cross-build successfully, so building a useless host version is annoying).
-
-cc @Mic92 who did the previous attempt a month ago.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Do not depend on host gtk-doc when cross compiling (we do not use it
+there), and document why we need a host gtk-doc in the first place.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119705
-base-commit: 2534314225ee8bf23717da6ec84d79c1c880aeec
+ pkgs/development/libraries/glib/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index ce64bef95adb..fccd6ddb0417 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -92,13 +92,23 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     libelf setupHook pcre
+     bash gnum4 # install glib-gettextize and m4 macros for other apps to use
+-    gtk-doc
+   ] ++ optionals stdenv.isLinux [
+     libselinux
+     util-linuxMinimal # for libmount
+   ] ++ optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
+     AppKit Carbon Cocoa CoreFoundation CoreServices Foundation
+-  ]);
++  ]) ++ optionals (stdenv.hostPlatform == stdenv.buildPlatform) [
++    # Note: this needs to be both in buildInputs and nativeBuildInputs. The
++    # Meson gtkdoc module uses find_program to look it up (-> build dep), but
++    # glib's own Meson configuration uses the host pkg-config to find its
++    # version (-> host dep). We could technically go and fix this in glib, add
++    # pkg-config to depsBuildBuild, but this would be a futile exercise since
++    # Meson's gtkdoc integration does not support cross compilation[1] anyway
++    # and this derivation disables the docs build when cross compiling.
++    #
++    # [1] https://github.com/mesonbuild/meson/issues/2003
++    gtk-doc
++  ];
+ 
+   strictDeps = true;
+ 
