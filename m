@@ -1,63 +1,33 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/flexoptix-app: Add the module
-Date: Sat, 17 Apr 2021 16:35:25 +0000
-Message-ID: <119725.patch.7d6380769c6b@nixpkgs.nixlore.dev>
-In-Reply-To: <119725@nixpkgs.nixlore.dev>
-References: <119725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] oobicpl: unstable-2016-03-02 -> unstable-2020-08-12
+Date: Sat, 17 Apr 2021 16:37:29 +0000
+Message-ID: <119726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119725/commits/7d6380769c6b87e03f015cfe0376a0b7484a5b7c
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119726
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix            |  1 +
- nixos/modules/programs/flexoptix-app.nix | 25 ++++++++++++++++++++++++
- 2 files changed, 26 insertions(+)
- create mode 100644 nixos/modules/programs/flexoptix-app.nix
+###### Motivation for this change
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index f72be732216e..78e49a58be68 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -131,6 +131,7 @@
-   ./programs/file-roller.nix
-   ./programs/firejail.nix
-   ./programs/fish.nix
-+  ./programs/flexoptix-app.nix
-   ./programs/freetds.nix
-   ./programs/fuse.nix
-   ./programs/geary.nix
-diff --git a/nixos/modules/programs/flexoptix-app.nix b/nixos/modules/programs/flexoptix-app.nix
-new file mode 100644
-index 000000000000..93dcdfeb5147
---- /dev/null
-+++ b/nixos/modules/programs/flexoptix-app.nix
-@@ -0,0 +1,25 @@
-+{ config, pkgs, lib, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.programs.flexoptix-app;
-+in {
-+  options = {
-+    programs.flexoptix-app = {
-+      enable = mkEnableOption "FLEXOPTIX app + udev rules";
-+
-+      package = mkOption {
-+        description = "FLEXOPTIX app package to use";
-+        type = types.package;
-+        default = pkgs.flexoptix-app;
-+        defaultText = "\${pkgs.flexoptix-app}";
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+    services.udev.packages = [ cfg.package ];
-+  };
-+}
+- update bicpl and oobicpl to latest
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119726
+base-commit: ebcf1f92fe26b6589b1438b2c92dd1c71a67a088
