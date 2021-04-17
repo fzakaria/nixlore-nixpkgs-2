@@ -1,33 +1,36 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mtools: 4.0.26 -> 4.0.27
-Date: Sat, 17 Apr 2021 09:02:19 +0000
-Message-ID: <119693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mtools: 4.0.26 -> 4.0.27
+Date: Sat, 17 Apr 2021 09:02:20 +0000
+Message-ID: <119693.patch.63eda681e9f1@nixpkgs.nixlore.dev>
+In-Reply-To: <119693@nixpkgs.nixlore.dev>
+References: <119693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119693/commits/63eda681e9f1f516dcf441a13f6a0990509c371e
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-https://lists.gnu.org/archive/html/info-gnu/2021-04/msg00002.html
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119693
-base-commit: 715214faeb00363cd49d65ef7a5b03442fae0014
+ pkgs/tools/filesystems/mtools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/mtools/default.nix b/pkgs/tools/filesystems/mtools/default.nix
+index 4316e0ee4268..8f83f800b671 100644
+--- a/pkgs/tools/filesystems/mtools/default.nix
++++ b/pkgs/tools/filesystems/mtools/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mtools";
+-  version = "4.0.26";
++  version = "4.0.27";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/mtools/${pname}-${version}.tar.bz2";
+-    sha256 = "06pabnjc4r2vv3dzfm6q97g6jbp2k5bhmcdwv2cf25ka8y5ir7sk";
++    sha256 = "1crqi10adwfahj8xyw60lx70hkpcc5g00b5r8277cm2f4kcwi24w";
+   };
+ 
+   patches = lib.optional stdenv.isDarwin ./UNUSED-darwin.patch;
