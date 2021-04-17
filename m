@@ -1,31 +1,36 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.awkward: 1.1.2 -> 1.2.2
-Date: Sat, 17 Apr 2021 16:39:32 +0000
-Message-ID: <119727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.awkward: 1.1.2 -> 1.2.2
+Date: Sat, 17 Apr 2021 16:39:33 +0000
+Message-ID: <119727.patch.4e3361e2a785@nixpkgs.nixlore.dev>
+In-Reply-To: <119727@nixpkgs.nixlore.dev>
+References: <119727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119727/commits/4e3361e2a785179339d389f9da2a13188a776db2
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119727
-base-commit: ebcf1f92fe26b6589b1438b2c92dd1c71a67a088
+ pkgs/development/python-modules/awkward/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
+index a343306a5b9e..2acec8ccc6f1 100644
+--- a/pkgs/development/python-modules/awkward/default.nix
++++ b/pkgs/development/python-modules/awkward/default.nix
+@@ -10,11 +10,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "awkward";
+-  version = "1.1.2";
++  version = "1.2.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "4ae8371d9e6d5bd3e90f3686b433cebc0541c88072655d2c75ec58e79b5d6943";
++    sha256 = "89f126a072d3a6eee091e1afeed87e0b2ed3c34ed31a1814062174de3cab8d9b";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
