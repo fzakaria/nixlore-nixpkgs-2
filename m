@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvmPackages_12.llvm fails to build on wendy
-Date: Sat, 17 Apr 2021 07:38:32 +0000
-Message-ID: <119673.c821782957@nixpkgs.nixlore.dev>
-In-Reply-To: <119673@nixpkgs.nixlore.dev>
-References: <119673@nixpkgs.nixlore.dev>
+Subject: Re: n8n: fails to start on aarch64
+Date: Sat, 17 Apr 2021 07:39:11 +0000
+Message-ID: <119687.c821783025@nixpkgs.nixlore.dev>
+In-Reply-To: <119687@nixpkgs.nixlore.dev>
+References: <119687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119673#issuecomment-821782957
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119687#issuecomment-821783025
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roconnor: ⬆️  uh, same full name but this GitHub name is in `lib.maintainers`.
+In fact I run the `nixosTests.n8n` locally and it also fails inside virtualization, with an error that looks similar too :/
+I'm not sure what counter measures we can take, I also tried to update the software but the behavior is the same
