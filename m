@@ -1,40 +1,33 @@
-From: "Piper McCorkle" <contact@piperswe.me>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dockerTools: add support for ARM variants
-Date: Sat, 17 Apr 2021 04:31:22 +0000
-Message-ID: <119683.patch.4c7ba3fa1ce7@nixpkgs.nixlore.dev>
-In-Reply-To: <119683@nixpkgs.nixlore.dev>
-References: <119683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] podman: 3.1.0 -> 3.1.1
+Date: Sat, 17 Apr 2021 05:07:14 +0000
+Message-ID: <119684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119683/commits/4c7ba3fa1ce728e89c695b73f55af5993bfd231d
-X-GitHub-Login: piperswe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119684
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-32-bit ARM architectures require a variant field with the ARM version
-(e.g. "v5", "v6", or "v7")
----
- pkgs/build-support/docker/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 54eb13d38ff3..a713d8c1d567 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -63,6 +63,7 @@ let
-   # For the mapping from Nixpkgs system parameters to GOARCH, we can reuse the
-   # mapping from the go package.
-   defaultArch = go.GOARCH;
-+  defaultVariant = go.GOARM;
- 
- in
- rec {
-@@ -501,6 +502,7 @@ rec {
-           pure = writeText "${baseName}-config.json" (builtins.toJSON {
-             inherit created config;
-             architecture = defaultArch;
-+            variant = if defaultVariant != "" then "v${defaultVariant}" else null;
-             os = "linux";
-           });
-           impure = runCommand "${baseName}-config.json"
+###### Motivation for this change
+https://github.com/containers/podman/releases/tag/v3.1.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119684
+base-commit: 7919518f0235106d050c77837df5e338fb94de5d
