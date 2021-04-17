@@ -1,22 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sysbench: avoid using flags specific to the build machine
-Date: Sat, 17 Apr 2021 09:32:10 +0000
-Message-ID: <119463.rc615233129@nixpkgs.nixlore.dev>
-In-Reply-To: <119463.rc614242666@nixpkgs.nixlore.dev>
-References: <119463@nixpkgs.nixlore.dev> <119463.rc614242666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mikutter: 4.0.0 -> 4.1.4
+Date: Sat, 17 Apr 2021 09:42:13 +0000
+Message-ID: <119454.rc615234081@nixpkgs.nixlore.dev>
+In-Reply-To: <119454.rc615006041@nixpkgs.nixlore.dev>
+References: <119454@nixpkgs.nixlore.dev> <119454.rc615006041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119463#discussion_r615233129
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119454#discussion_r615234081
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/sysbench/default.nix b/pkgs/development/tools/misc/sysbench/default.nix
-> @@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
->      sha256 = "1sanvl2a52ff4shj62nw395zzgdgywplqvwip74ky8q7s6qjf5qy";
->    };
->  
-> +  configureFlags = [ "--with-gcc-arch=unknown" ];
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -453,6 +461,11 @@ in
+>        pcre
+>        xorg.libpthreadstubs
+>        xorg.libXdmcp
+> +    ] ++ lib.optionals stdenv.isDarwin [ darwin.DarwinTools ];
+> +    buildInputs = [ libdatrie libthai ] ++ lib.optionals stdenv.isLinux [
 
-They should definitely.
+Fixed.
