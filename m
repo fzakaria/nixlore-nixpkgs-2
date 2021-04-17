@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Update public-inbox to 1.8.0 and add systemd services
-Date: Fri, 16 Apr 2021 10:34:48 +0000
-Message-ID: <104457.rc614737983@nixpkgs.nixlore.dev>
+Date: Sat, 17 Apr 2021 19:39:34 +0000
+Message-ID: <104457.rc615296314@nixpkgs.nixlore.dev>
 In-Reply-To: <104457.rc613925643@nixpkgs.nixlore.dev>
 References: <104457@nixpkgs.nixlore.dev> <104457.rc613925643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104457#discussion_r614737983
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104457#discussion_r615296314
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +          gnumake
 > +          stdenv.cc
 
-Ah, I see -- Inline::C is different to XS, in that the code is generated at runtime.  So we can't compile at ahead of time and will need a C compiler.  In that case, the usual approach I've seen here (that is cross-friendly) is to wrap with `gcc` instead of `stdenv.cc.`
+Inline::C is cool and all, but...
+Has anyone mentioned to upstream that the lack of support for ahead of time compilation/the dependency on a compiler at runtime, is fairly annoying for packaging? I'm sure other package managers would also prefer to not add a dependency on gcc to public-inbox, I don't think that's just us. (And the public-inbox maintainer is, I think, very responsive to such concerns)
