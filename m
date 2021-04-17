@@ -1,114 +1,81 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.clevercsv: init at 0.6.7
-Date: Sat, 17 Apr 2021 12:18:35 +0000
-Message-ID: <119703.patch.a63e80407da4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.deepdiff: fix build and tests
+Date: Sat, 17 Apr 2021 12:18:36 +0000
+Message-ID: <119703.patch.f929c7cdf361@nixpkgs.nixlore.dev>
 In-Reply-To: <119703@nixpkgs.nixlore.dev>
 References: <119703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119703/commits/a63e80407da46ba7d71bb395a13cf65dd468607f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119703/commits/f929c7cdf361b131f928d6e5a4e28ae830a82d73
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Joerg Thalheim <joerg@thalheim.io>
 ---
- .../python-modules/clevercsv/default.nix      | 60 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/clevercsv/default.nix
+ .../python-modules/deepdiff/default.nix       | 39 ++++++++++++-------
+ 1 file changed, 24 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/clevercsv/default.nix b/pkgs/development/python-modules/clevercsv/default.nix
-new file mode 100644
-index 000000000000..36944b5dbec4
---- /dev/null
-+++ b/pkgs/development/python-modules/clevercsv/default.nix
-@@ -0,0 +1,60 @@
-+{ lib
-+, buildPythonPackage
+diff --git a/pkgs/development/python-modules/deepdiff/default.nix b/pkgs/development/python-modules/deepdiff/default.nix
+index 20aba1b4fa2b..7c72d1940319 100644
+--- a/pkgs/development/python-modules/deepdiff/default.nix
++++ b/pkgs/development/python-modules/deepdiff/default.nix
+@@ -1,34 +1,43 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
+-, mock
+-, jsonpickle
+-, mmh3
 +, fetchFromGitHub
-+, chardet
-+, cleo
-+, clikit
-+, pandas
-+, regex
-+, tabview
-+, python
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "clevercsv";
-+  version = "0.6.7";
++, click
+ , ordered-set
++, clevercsv
++, jsonpickle
+ , numpy
+ , pytestCheckHook
++, pyyaml
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "deepdiff";
+   version = "5.2.3";
 +  format = "setuptools";
-+
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "ae2cb98353309f93fbfdda4d77adb08fb303314d836bb6eac3d02ed71a10b40e";
++  # pypi source does not contain all fixtures required for tests
 +  src = fetchFromGitHub {
-+    owner = "alan-turing-institute";
-+    repo = "CleverCSV";
-+    rev = "v${version}";
-+    sha256 = "0j3959bji48pkp0vnk7yls5l75ywjl77jdkvzs62n5mi5lky88p9";
-+  };
-+
-+  propagatedBuildInputs = [
-+    chardet
-+    cleo
-+    clikit
-+    pandas
-+    regex
-+    tabview
-+  ];
-+
-+  pythonImportsCheck = [
-+    "clevercsv"
-+    "clevercsv.cparser"
-+  ];
-+
-+  checkPhase = ''
-+    # by linking the installed version the tests also have access to compiled native libraries
-+    rm -r clevercsv
-+    ln -s $out/${python.sitePackages}/clevercsv/ clevercsv
-+    # their ci only runs unit tests, there are also integration and fuzzing tests
-+    ${python.interpreter} -m unittest discover -v -f -s ./tests/test_unit
-+  '';
-+
-+  meta = with lib; {
-+    description = "CleverCSV is a Python package for handling messy CSV files";
-+    longDescription = ''
-+       CleverCSV is a Python package for handling messy CSV files. It provides
-+       a drop-in replacement for the builtin CSV module with improved dialect
-+       detection, and comes with a handy command line application for working
-+       with CSV files.
-+    '';
-+    homepage = "https://github.com/alan-turing-institute/CleverCSV";
-+    changelog = "https://github.com/alan-turing-institute/CleverCSV/blob/master/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ hexa ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7499fb7dbd3d..8dae2f8c1db0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2017,6 +2017,8 @@ in
- 
-   clasp = callPackage ../tools/misc/clasp { };
- 
-+  clevercsv = with python3Packages; toPythonApplication clevercsv;
-+
-   clevis = callPackage ../tools/security/clevis {
-     asciidoc = asciidoc-full;
++    owner = "seperman";
++    repo = "deepdiff";
++    rev = version;
++    sha256 = "0j3il23n3yfny6kzy2n67s0zsrqckck7x1ambqh29nzi0bqwslzk";
    };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d25569ecd266..32425fc76f22 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1343,6 +1343,8 @@ in {
  
-   cleo = callPackage ../development/python-modules/cleo { };
+-  # # Extra packages (may not be necessary)
+-  checkInputs = [
+-    mock
+-    numpy
+-    pytestCheckHook
++  propagatedBuildInputs = [
++    click
++    ordered-set
+   ];
  
-+  clevercsv = callPackage ../development/python-modules/clevercsv { };
+-  propagatedBuildInputs = [
++  pythonImportsCheck = [
++    "deepdiff"
++  ];
 +
-   clf = callPackage ../development/python-modules/clf { };
++  checkInputs = [
++    clevercsv
+     jsonpickle
+-    mmh3
+-    ordered-set
++    numpy
++    pytestCheckHook
++    pyyaml
+   ];
  
-   click = callPackage ../development/python-modules/click { };
+   meta = with lib; {
