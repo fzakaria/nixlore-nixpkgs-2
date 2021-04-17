@@ -1,27 +1,40 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdrop: unstable-2020-05-14 -> 0.4.0
-Date: Sat, 17 Apr 2021 10:31:16 +0000
-Message-ID: <119696.rc615238741@nixpkgs.nixlore.dev>
-In-Reply-To: <119696.rc615237864@nixpkgs.nixlore.dev>
-References: <119696@nixpkgs.nixlore.dev> <119696.rc615237864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: make AppRun substitutions constistent
+Date: Sat, 17 Apr 2021 10:40:20 +0000
+Message-ID: <119699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119696#discussion_r615238741
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119699
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/tdrop/default.nix b/pkgs/applications/misc/tdrop/default.nix
-> @@ -4,13 +4,13 @@
-> [...]
-> +  version = "0.4.0";
->  
->    src = fetchFromGitHub {
->      owner = "noctuid";
->      repo = "tdrop";
-> -    rev = "a9f2862515e5c190ac61d394e7fe7e1039871b89";
-> -    sha256 = "1zxhihgba33k8byjsracsyhby9qpdngbly6c8hpz3pbsyag5liwc";
-> +    rev = "bae687d38584824a61e34f12be0a298d74bcb411";
+###### Motivation for this change
 
-Makes sense. Thanks.
+Vast majority of `AppRun` substitutions use plain `${pname}` as a replacement:
+```
+substituteInPlace $out/share/applications/${pname}.desktop \
+--replace 'Exec=AppRun' 'Exec=${pname}'
+```
+However, there were some outliers. This PR fixes this and makes the usage consistent.
+
+Supersedes https://github.com/NixOS/nixpkgs/pull/119671
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119699
+base-commit: 09da9d9473bc85d7ec59a771f148106ec94bf02f
