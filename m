@@ -1,63 +1,62 @@
 From: "Greizgh" <greizgh@ephax.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] django-statici18n: init at 2.0.1
-Date: Sat, 17 Apr 2021 15:53:48 +0000
-Message-ID: <119719.patch.48934ca5c14c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] django-formtools: init at 2.2
+Date: Sat, 17 Apr 2021 15:53:49 +0000
+Message-ID: <119719.patch.87eaa6260ea8@nixpkgs.nixlore.dev>
 In-Reply-To: <119719@nixpkgs.nixlore.dev>
 References: <119719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719/commits/48934ca5c14c4c5726eb4534afa99e0943898116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719/commits/87eaa6260ea8477e274ab24b4160dab85251125e
 X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-statici18n/default.nix             | 24 +++++++++++++++++++
+ .../django-formtools/default.nix              | 23 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-statici18n/default.nix
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-formtools/default.nix
 
-diff --git a/pkgs/development/python-modules/django-statici18n/default.nix b/pkgs/development/python-modules/django-statici18n/default.nix
+diff --git a/pkgs/development/python-modules/django-formtools/default.nix b/pkgs/development/python-modules/django-formtools/default.nix
 new file mode 100644
-index 000000000000..88c63319a89d
+index 000000000000..faca36c2a98b
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-statici18n/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, lib, buildPythonPackage, fetchPypi, django, django_appconf }:
++++ b/pkgs/development/python-modules/django-formtools/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, lib, buildPythonPackage, fetchPypi, django, python }:
 +
 +buildPythonPackage rec {
-+  pname = "django-statici18n";
-+  version = "2.0.1";
++  pname = "django-formtools";
++  version = "2.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0cqwfirzjbanibq3mfz9lcwqnc8655zpysf9hk9g3lbwj2m478sp";
++    sha256 = "1chkbl188yj6hvhh1wgjpfgql553k6hrfwxzb8vv4lfdq41jq9y5";
 +  };
 +
-+  propagatedBuildInputs = [ django django_appconf ];
-+
-+  # pypi package does not contains test harness
-+  # source tarball requires setting up a config
-+  doCheck = false;
++  propagatedBuildInputs = [ django ];
++  checkPhase = ''
++    ${python.interpreter} -m django test --settings=tests.settings
++  '';
 +
 +  meta = with lib; {
-+    description = "Helper for generating Javascript catalog to static files";
-+    homepage = "https://github.com/zyegfryed/django-statici18n";
++    description = "A set of high-level abstractions for Django forms";
++    homepage = "https://github.com/jazzband/django-formtools";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ greizgh schmittlauch ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 71ce88d4672f..3594a7c92398 100644
+index 3594a7c92398..c2c960f94ee9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2177,6 +2177,8 @@ in {
+@@ -2108,6 +2108,8 @@ in {
  
-   django-sr = callPackage ../development/python-modules/django-sr { };
+   django-filter = callPackage ../development/python-modules/django-filter { };
  
-+  django-statici18n = callPackage ../development/python-modules/django-statici18n { };
++  django-formtools = callPackage ../development/python-modules/django-formtools { };
 +
-   django-storages = callPackage ../development/python-modules/django-storages { };
+   django-gravatar2 = callPackage ../development/python-modules/django-gravatar2 { };
  
-   django_tagging = callPackage ../development/python-modules/django_tagging { };
+   django_guardian = callPackage ../development/python-modules/django_guardian { };
