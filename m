@@ -1,23 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: Update Cargo hash
-Date: Sat, 17 Apr 2021 07:05:32 +0000
-Message-ID: <119640.rc615218853@nixpkgs.nixlore.dev>
-In-Reply-To: <119640.rc615214401@nixpkgs.nixlore.dev>
-References: <119640@nixpkgs.nixlore.dev> <119640.rc615214401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat-extras: 20200515-dev -> 2021.04.06
+Date: Sat, 17 Apr 2021 07:07:45 +0000
+Message-ID: <119689.c821779883@nixpkgs.nixlore.dev>
+In-Reply-To: <119689@nixpkgs.nixlore.dev>
+References: <119689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119640#discussion_r615218853
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119689#issuecomment-821779883
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-> @@ -33,7 +33,7 @@ buildPythonPackage rec {
->      inherit src;
->      sourceRoot = "${pname}-${version}/${cargoRoot}";
->      name = "${pname}-${version}";
-> -    sha256 = "1wisxmq26b8ml144m2458sgcbk8jpv419j01qmffsrfy50x9i1yw";
-> +    sha256 = "1m6smky4nahwlp4hn6yzibrcxlbsw4nx162dsq48vlw8h1lgjl62";
+Result of `nixpkgs-review pr 119689` at 2a441ee4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I've converted this to a draft for in the meanwhile
+  5 packages built successfully:
+
+- bat-extras.batdiff
+- bat-extras.batgrep
+- bat-extras.batman
+- bat-extras.batwatch
+- bat-extras.prettybat
+
+--------
+
+Result of `nixpkgs-review pr 119689` at 2a441ee4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built successfully:
+
+- bat-extras.batdiff
+- bat-extras.batgrep
+- bat-extras.batman
+- bat-extras.batwatch
+- bat-extras.prettybat
