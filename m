@@ -1,27 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ja2-stracciatella 0.16.1 -> 0.17.0
-Date: Sat, 17 Apr 2021 15:33:04 +0000
-Message-ID: <119604.rc615268406@nixpkgs.nixlore.dev>
-In-Reply-To: <119604.rc615148630@nixpkgs.nixlore.dev>
-References: <119604@nixpkgs.nixlore.dev> <119604.rc615148630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libmodsecurity: 3.0.3 -> 3.0.4
+Date: Sat, 17 Apr 2021 15:33:50 +0000
+Message-ID: <119715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119604#discussion_r615268406
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119715
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/ja2-stracciatella/default.nix b/pkgs/games/ja2-stracciatella/default.nix
-> @@ -1,45 +1,64 @@
-> [...]
-> +    substituteInPlace CMakeLists.txt \
-> +      --replace lib/libstracciatella_c_api.a ${libstracciatella}/lib/libstracciatella_c_api.a \
-> +      --replace include/stracciatella ${libstracciatella}/include/stracciatella \
-> +      --replace bin/ja2-resource-pack ${libstracciatella}/bin/ja2-resource-pack
-> +
-> +    # Patch dependencies that are usually loaded by url
-> +    substituteInPlace dependencies/lib-string_theory/builder/CMakeLists.txt.in \
-> +      --replace ${stringTheoryUrl} file://${stringTheory}
+###### Motivation for this change
 
-Well than we keep it how it is.
+Fixes CVE-2019-19889.
+
+Release notes:
+https://github.com/SpiderLabs/ModSecurity/releases/tag/v3.0.4
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- libmodsecurity
+- tengine
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119715
+base-commit: 7bf5d700c5c7b24c1e8f9e6ffde54171d37c12cb
