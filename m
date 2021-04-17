@@ -1,41 +1,36 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rubyPackages.rails: 6.1.0 -> 6.1.3.1
-Date: Sat, 17 Apr 2021 09:33:17 +0000
-Message-ID: <119694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rubyPackages.rails: 6.1.0 -> 6.1.3.1
+Date: Sat, 17 Apr 2021 09:33:18 +0000
+Message-ID: <119694.patch.de2a86c9bc21@nixpkgs.nixlore.dev>
+In-Reply-To: <119694@nixpkgs.nixlore.dev>
+References: <119694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119694/commits/de2a86c9bc2118cd427df97afdda48697d64c0a0
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes CVE-2021-22880 and CVE-2021-22881.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- rubyPackages.rails
-- rubyPackages_2_7.rails
-- rubyPackages_3_0.rails
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119694
-base-commit: e1e163ee0987e47ab90d5b2020d871a00b1d186f
+ pkgs/top-level/ruby-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
+index b25f854bdd06..594e66f598d9 100644
+--- a/pkgs/top-level/ruby-packages.nix
++++ b/pkgs/top-level/ruby-packages.nix
+@@ -1863,10 +1863,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "06r2kjl4ylfgw08gjxvlwqdy1lgmgsylwnysk1d0qr6q3nd0nvg6";
++      sha256 = "1yl6wy2gfvjkq0457plwadk7jwx5sbpqxl9aycbphskisis9g238";
+       type = "gem";
+     };
+-    version = "6.1.0";
++    version = "6.1.3.1";
+   };
+   rails-dom-testing = {
+     dependencies = ["activesupport" "nokogiri"];
