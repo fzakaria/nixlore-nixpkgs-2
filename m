@@ -1,15 +1,15 @@
-From: "rowanG077" <rowanG077@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pyopencl is not working. undefined symbol: clSetProgramSpecializationConstant
-Date: Fri, 16 Apr 2021 12:41:45 +0000
-Message-ID: <116266.c821146486@nixpkgs.nixlore.dev>
-In-Reply-To: <116266@nixpkgs.nixlore.dev>
-References: <116266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add instructions to remove a package
+Date: Sat, 17 Apr 2021 19:24:41 +0000
+Message-ID: <116475.c821874593@nixpkgs.nixlore.dev>
+In-Reply-To: <116475@nixpkgs.nixlore.dev>
+References: <116475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116266#issuecomment-821146486
-X-GitHub-Login: rowanG077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116475#issuecomment-821874593
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@b12f No, unfortunately not. The use case for me what to use Futhark. But that has the option to use C ffi bindings so I did that.
+Can you add your review again?
