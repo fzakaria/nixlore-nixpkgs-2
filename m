@@ -1,27 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hyperkitty: 1.3.3 -> 1.3.4
-Date: Sat, 17 Apr 2021 17:45:10 +0000
-Message-ID: <119680.rc615282886@nixpkgs.nixlore.dev>
-In-Reply-To: <119680.rc615265211@nixpkgs.nixlore.dev>
-References: <119680@nixpkgs.nixlore.dev> <119680.rc615265211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spice-vdagent: 0.20.0 -> 0.21.0
+Date: Sat, 17 Apr 2021 17:56:47 +0000
+Message-ID: <119734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119680#discussion_r615282886
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119734
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flufl/lock.nix b/pkgs/development/python-modules/flufl/lock.nix
-> @@ -1,13 +1,22 @@
-> [...]
->    src = fetchPypi {
->      inherit pname version;
-> -    sha256 = "0nzzd6l30ff6cwsrlrb94xzfja4wkyrqv3ydc6cz0hdbr766mmm8";
-> +    sha256 = "1bnapkg99r6mixn3kh314bqcfk8q54y0cvhjpj87j7dhjpsakfpz";
-> +  };
-> +
-> +  propagatedBuildInputs = [ atpublic psutil ];
-> +  checkInputs = [ pytest ];
+###### Motivation for this change
 
-Because setuptools test will no longer be called in some future and upstream does need to support this method otherwise it will fail silently.
+Fixes CVE-2020-25650, CVE-2020-25651, CVE-2020-25652 and CVE-2020-25653.
+
+Changelog:
+https://gitlab.freedesktop.org/spice/linux/vd_agent/-/blob/spice-vdagent-0.21.0/CHANGELOG.md
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- spice-vdagent
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119734
+base-commit: c27aea5e879748c79acf3b6681194fcf184e3eba
