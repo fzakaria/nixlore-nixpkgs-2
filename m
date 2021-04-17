@@ -1,26 +1,33 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Parasrah" <Parasrah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_*.llvm: fix building on older CPUs
-Date: Sat, 17 Apr 2021 23:16:57 +0000
-Message-ID: <119676.rc615315453@nixpkgs.nixlore.dev>
-In-Reply-To: <119676.rc615312043@nixpkgs.nixlore.dev>
-References: <119676@nixpkgs.nixlore.dev> <119676.rc615312043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-task: 3.3.0 -> 3.4.1
+Date: Sat, 17 Apr 2021 23:17:03 +0000
+Message-ID: <119761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119676#discussion_r615315453
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119761
+X-GitHub-Login: Parasrah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/exegesis-force-bdver2.patch b/pkgs/development/compilers/llvm/exegesis-force-bdver2.patch
-> @@ -0,0 +1,11 @@
-> +diff --git a/test/tools/llvm-exegesis/X86/uops-CMOV16rm-noreg.s b/test/tools/llvm-exegesis/X86/uops-CMOV16rm-noreg.s
-> +index 3fc1f31d54dc..a4c9bdd92131 100644
-> +--- a/test/tools/llvm-exegesis/X86/uops-CMOV16rm-noreg.s
-> ++++ b/test/tools/llvm-exegesis/X86/uops-CMOV16rm-noreg.s
-> +@@ -1,5 +1,6 @@
-> + # RUN: llvm-exegesis -mode=uops -opcode-name=CMOV16rm  -benchmarks-file=%t.CMOV16rm-uops.yaml
-> + # RUN: FileCheck -check-prefixes=CHECK-YAML -input-file=%t.CMOV16rm-uops.yaml %s
-> ++# RUN: sed -i 's,cpu_name:.*,cpu_name: bdver2,g' %t.CMOV16rm-uops.yaml
+###### Motivation for this change
 
-Yeah, I filed an upstream bug; I think that was what the intent of the -mcpu=bdver2 flag in the line below was - looking at the code of llvm-exegesis, it's not actually used at all unless in benchmark mode.
+update go-task
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119761
+base-commit: 744f5ff79ad042f7fddf0b7ca6e25a12be360d48
