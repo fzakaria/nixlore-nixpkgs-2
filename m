@@ -1,31 +1,31 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.py: fix homepage link
-Date: Sat, 17 Apr 2021 08:33:01 +0000
-Message-ID: <119691.patch.c6cc128f30cc@nixpkgs.nixlore.dev>
-In-Reply-To: <119691@nixpkgs.nixlore.dev>
-References: <119691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cryptography: Update Cargo hash
+Date: Sat, 17 Apr 2021 08:36:09 +0000
+Message-ID: <119640.rc615227548@nixpkgs.nixlore.dev>
+In-Reply-To: <119640.rc615214401@nixpkgs.nixlore.dev>
+References: <119640@nixpkgs.nixlore.dev> <119640.rc615214401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119691/commits/c6cc128f30ccf2a5570aa9efce57ac015e65341e
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119640#discussion_r615227548
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/py/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+> @@ -33,7 +33,7 @@ buildPythonPackage rec {
+>      inherit src;
+>      sourceRoot = "${pname}-${version}/${cargoRoot}";
+>      name = "${pname}-${version}";
+> -    sha256 = "1wisxmq26b8ml144m2458sgcbk8jpv419j01qmffsrfy50x9i1yw";
+> +    sha256 = "1m6smky4nahwlp4hn6yzibrcxlbsw4nx162dsq48vlw8h1lgjl62";
 
-diff --git a/pkgs/development/python-modules/py/default.nix b/pkgs/development/python-modules/py/default.nix
-index aa12deabb37e..3ccf853d7c6f 100644
---- a/pkgs/development/python-modules/py/default.nix
-+++ b/pkgs/development/python-modules/py/default.nix
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Library with cross-python path, ini-parsing, io, code, log facilities";
--    homepage = "https://pylib.readthedocs.org/";
-+    homepage = "https://py.readthedocs.io/";
-     license = licenses.mit;
-   };
- }
+@centromere I am still wondering why building fails for you. Even though the hash is now invalid due to the cargo vendoring changes, it's a fixed-output derivation, so the vendor tarball with the old hash should still be retrieved from the binary cache. This happens on my machine if when build the vendor tarball with the old hash:
+
+```
+❯ nix-build -A python3Packages.cryptography.cargoDeps
+this path will be fetched (8.64 MiB download, 8.83 MiB unpacked):
+  /nix/store/fri4y3fiyadjvsyxmwn15f69rbcssm51-cryptography-3.4.7-vendor.tar.gz
+copying path '/nix/store/fri4y3fiyadjvsyxmwn15f69rbcssm51-cryptography-3.4.7-vendor.tar.gz' from 'https://cache.nixos.org'...
+/nix/store/fri4y3fiyadjvsyxmwn15f69rbcssm51-cryptography-3.4.7-vendor.tar.gz
+```
