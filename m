@@ -1,44 +1,61 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shadowsocks-rust: 1.10.5 -> 1.10.7
-Date: Sat, 17 Apr 2021 21:45:35 +0000
-Message-ID: <119755.patch.dabbf9d44734@nixpkgs.nixlore.dev>
-In-Reply-To: <119755@nixpkgs.nixlore.dev>
-References: <119755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btrfs-heatmap: 8 -> 9; python.pkgs.btrfs: 11 -> 12
+Date: Sat, 17 Apr 2021 21:47:13 +0000
+Message-ID: <119753.c821892151@nixpkgs.nixlore.dev>
+In-Reply-To: <119753@nixpkgs.nixlore.dev>
+References: <119753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119755/commits/dabbf9d447340a1624b9a200e783773d9a253ac2
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119753#issuecomment-821892151
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/shadowsocks/shadowsocks-rust/releases/tag/v1.10.6
-https://github.com/shadowsocks/shadowsocks-rust/releases/tag/v1.10.7
----
- pkgs/tools/networking/shadowsocks-rust/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 119753` at 096b69e7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/shadowsocks-rust/default.nix b/pkgs/tools/networking/shadowsocks-rust/default.nix
-index 5b5d8ee1545e..971570717331 100644
---- a/pkgs/tools/networking/shadowsocks-rust/default.nix
-+++ b/pkgs/tools/networking/shadowsocks-rust/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "shadowsocks-rust";
--  version = "1.10.5";
-+  version = "1.10.7";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "shadowsocks";
-     repo = pname;
--    sha256 = "0nagn7792qniczzv0912h89bn8rm8hyikdiw7cqwknx0hw8dwz1z";
-+    sha256 = "08k5j469750bhlq49qc5nwc2jjgmy9qsm58nf2jfwhxlpflv12sc";
-   };
- 
--  cargoSha256 = "0arqc0wnvfkmk8xzsdc6fvd1adazrw950ld8xyh7r588pyphjmhn";
-+  cargoSha256 = "1r8w5cdygd26m95q9qpqa85aixx25jr510hpjlllbpfvm7zjpbqk";
- 
-   RUSTC_BOOTSTRAP = 1;
- 
+  3 packages built successfully:
+
+- btrfs-heatmap
+- python38Packages.btrfs
+- python39Packages.btrfs
+
+  3 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `fetchurl`.
+Near pkgs/tools/filesystems/btrfs-heatmap/default.nix:5:3:
+```
+  |
+5 | , fetchurl
+  |   ^
+```
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/btrfs/default.nix:18:0:
+```
+   |
+18 |     description = "Inspect btrfs filesystems";
+   | ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/filesystems/btrfs-heatmap/default.nix:24:3:
+```
+   |
+24 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 119753` at 2c8cbbb0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- btrfs-heatmap
+- python38Packages.btrfs
+- python39Packages.btrfs
