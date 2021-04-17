@@ -1,16 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "grub2: Properly disable zfs by default"
-Date: Sat, 17 Apr 2021 14:30:35 +0000
-Message-ID: <119708.c821831525@nixpkgs.nixlore.dev>
-In-Reply-To: <119708@nixpkgs.nixlore.dev>
-References: <119708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subversion_1_10: 1.10.6 -> 1.10.7
+Date: Sat, 17 Apr 2021 14:31:17 +0000
+Message-ID: <119695.merged.1618669877@nixpkgs.nixlore.dev>
+In-Reply-To: <119695@nixpkgs.nixlore.dev>
+References: <119695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119708#issuecomment-821831525
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119695
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry. I missed https://github.com/NixOS/nixpkgs/pull/117071 Both PRs, this one and the other one looks good enough for me,
-which one should I pick?
+Merged into master as 0bb7055f9a4e595d31b0ba0006c39b0dad97f69d.
