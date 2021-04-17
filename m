@@ -1,50 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macchina: init at 0.6.9
-Date: Sat, 17 Apr 2021 18:21:26 +0000
-Message-ID: <119736.c821865796@nixpkgs.nixlore.dev>
-In-Reply-To: <119736@nixpkgs.nixlore.dev>
-References: <119736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] remake: 4.1 -> 4.3
+Date: Sat, 17 Apr 2021 18:23:30 +0000
+Message-ID: <119737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119736#issuecomment-821865796
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119737
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119736` at 1e99a15d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+###### Things done
+~~remark builds directly from source using autoreconfHook~~
 
-- macchina
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
+______
 
-- warning: unused-argument
+Pinging maintainer : @bjornfor
 
-Unused argument: `stdenv`.
-Near pkgs/tools/misc/macchina/default.nix:1:8:
-```
-  |
-1 | { lib, stdenv, rustPlatform, fetchFromGitHub, installShellFiles }:
-  |        ^
-```
---------
-
-Result of `nixpkgs-review pr 119736` at 1e99a15d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- macchina
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `stdenv`.
-Near pkgs/tools/misc/macchina/default.nix:1:8:
-```
-  |
-1 | { lib, stdenv, rustPlatform, fetchFromGitHub, installShellFiles }:
-  |        ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119737
+base-commit: 6a707e80e658d0db5c0a173281d7fb2c8e7ebe64
