@@ -1,39 +1,23 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] subversion_1_10: 1.10.6 -> 1.10.7
-Date: Sat, 17 Apr 2021 15:15:04 +0000
-Message-ID: <119714.patch.b6ff29c640ab@nixpkgs.nixlore.dev>
-In-Reply-To: <119714@nixpkgs.nixlore.dev>
-References: <119714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "grub2: Properly disable zfs by default"
+Date: Sat, 17 Apr 2021 15:16:30 +0000
+Message-ID: <119708.c821838794@nixpkgs.nixlore.dev>
+In-Reply-To: <119708@nixpkgs.nixlore.dev>
+References: <119708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119714/commits/b6ff29c640abe0dcf98975966865f5ed7e2295e2
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119708#issuecomment-821838794
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2020-17525.
+> Also I am not sure why grub zfs support is needed if you don't boot from zfs...
 
-Release announcement:
-https://lists.apache.org/thread.html/r86eb93bd4e12c126203f61e9bd42f9a3905117842b481d20e15fd61f%40%3Cannounce.subversion.apache.org%3E
+I don't use zfs so I don't know if this is actually the case.
 
-(cherry picked from commit b660a15ba8845592942589f4d5d215134d8bd7b2)
----
- pkgs/applications/version-management/subversion/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I think @quyse https://github.com/NixOS/nixpkgs/pull/99386#issuecomment-798813567 meant they want to boot from zfs but the documentation doesn't specify you have to set `boot.initrd.supportedFilesystems = ["zfs"]` to do so. I changed the wiki documentation (although it's not needed for now)
 
-diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
-index dffe3fadd74b..c045c9378836 100644
---- a/pkgs/applications/version-management/subversion/default.nix
-+++ b/pkgs/applications/version-management/subversion/default.nix
-@@ -117,8 +117,8 @@ in {
-   };
- 
-   subversion_1_10 = common {
--    version = "1.10.6";
--    sha256 = "19zc215mhpnm92mlyl5jbv57r5zqp6cavr3s2g9yglp6j4kfgj0q";
-+    version = "1.10.7";
-+    sha256 = "1nhrd8z6c94sc0ryrzpyd98qdn5a5g3x0xv1kdb9da4drrk8y2ww";
-     extraBuildInputs = [ lz4 utf8proc ];
-   };
- 
+>  Well nevertheless now it is impossible to have zfs specified in any mounts and not have grub with zfs unless you force it not to.
+
+I know but better than before which was always enabling zfs support. Also this could probably be changed at some point in time but then there would need to be release notes and probably waiting a few releases. I'm not interested in doing that though right now as I'm not using zfs at all.
