@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_*.llvm: fix building on older CPUs
-Date: Sat, 17 Apr 2021 22:34:31 +0000
-Message-ID: <119676.rc615312043@nixpkgs.nixlore.dev>
-In-Reply-To: <119676.patch.9d6b4cea8d2c@nixpkgs.nixlore.dev>
-References: <119676@nixpkgs.nixlore.dev> <119676.patch.9d6b4cea8d2c@nixpkgs.nixlore.dev>
+Date: Sat, 17 Apr 2021 22:38:41 +0000
+Message-ID: <119676.rc615312456@nixpkgs.nixlore.dev>
+In-Reply-To: <119676.rc615312043@nixpkgs.nixlore.dev>
+References: <119676@nixpkgs.nixlore.dev> <119676.rc615312043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119676#discussion_r615312043
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119676#discussion_r615312456
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > + # RUN: FileCheck -check-prefixes=CHECK-YAML -input-file=%t.CMOV16rm-uops.yaml %s
 > ++# RUN: sed -i 's,cpu_name:.*,cpu_name: bdver2,g' %t.CMOV16rm-uops.yaml
 
-Why is this here and not one line higher, by the way?
+No particular reason; it could be one line higher. It doesn't affect any of the lines that FileCheck is checking so it doesn't really make much of a difference.
