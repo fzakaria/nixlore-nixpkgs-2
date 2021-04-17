@@ -1,31 +1,30 @@
 From: "Greizgh" <greizgh@ephax.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] pysearpc: init at 3.2.0
-Date: Sat, 17 Apr 2021 15:53:50 +0000
-Message-ID: <119719.patch.793a6d84ef90@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] oniguruma: enable posix API
+Date: Sat, 17 Apr 2021 15:53:51 +0000
+Message-ID: <119719.patch.abe6b7ee708c@nixpkgs.nixlore.dev>
 In-Reply-To: <119719@nixpkgs.nixlore.dev>
 References: <119719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719/commits/793a6d84ef90f21b2c57be11bff1c8acdfc71556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719/commits/abe6b7ee708c02aeb168ca20a3d3fa2ef29a21c1
 X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/oniguruma/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c2c960f94ee9..03c5e5b2bf77 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6954,6 +6954,8 @@ in {
+diff --git a/pkgs/development/libraries/oniguruma/default.nix b/pkgs/development/libraries/oniguruma/default.nix
+index 016207c13060..ea87000f5aa8 100644
+--- a/pkgs/development/libraries/oniguruma/default.nix
++++ b/pkgs/development/libraries/oniguruma/default.nix
+@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
+   };
  
-   pysdl2 = callPackage ../development/python-modules/pysdl2 { };
+   nativeBuildInputs = [ autoreconfHook ];
++  configureFlags = [ "--enable-posix-api=yes" ];
  
-+  pysearpc = toPythonModule pkgs.libsearpc;
-+
-   pysendfile = callPackage ../development/python-modules/pysendfile { };
- 
-   pysensors = callPackage ../development/python-modules/pysensors { };
+   meta = with lib; {
+     homepage = "https://github.com/kkos/oniguruma";
