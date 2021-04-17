@@ -1,32 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sta: unstable-2016-01-25 -> unstable-2020-05-10
-Date: Sat, 17 Apr 2021 16:49:10 +0000
-Message-ID: <119722.c821852327@nixpkgs.nixlore.dev>
-In-Reply-To: <119722@nixpkgs.nixlore.dev>
-References: <119722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oobicpl: unstable-2016-03-02 -> unstable-2020-08-12
+Date: Sat, 17 Apr 2021 16:57:48 +0000
+Message-ID: <119726.c821853599@nixpkgs.nixlore.dev>
+In-Reply-To: <119726@nixpkgs.nixlore.dev>
+References: <119726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119722#issuecomment-821852327
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119726#issuecomment-821853599
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119722` at fb9c0867 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- sta
-
-  1 suggestion:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-autoreconfHook is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/tools/misc/sta/default.nix:18:3:
+Results of `nixpkgs-review`:
 ```
-   |
-18 |   buildInputs = [ autoreconfHook ];
-   |   ^
+5 packages built:
+bicgl bicpl conglomerate ezminc oobicpl
 ```
