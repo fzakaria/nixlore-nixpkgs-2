@@ -1,33 +1,34 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/tools/build-managers/remake/default.nix
-Date: Sat, 17 Apr 2021 18:23:32 +0000
-Message-ID: <119737.patch.42f339e2143d@nixpkgs.nixlore.dev>
-In-Reply-To: <119737@nixpkgs.nixlore.dev>
-References: <119737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cryptomator: fix desktop integration
+Date: Sat, 17 Apr 2021 18:27:48 +0000
+Message-ID: <119738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119737/commits/42f339e2143d2c234cb1860b063df926320a2357
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119738
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/remake/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/build-managers/remake/default.nix b/pkgs/development/tools/build-managers/remake/default.nix
-index 6e4a483c53ff..dc3920d17474 100644
---- a/pkgs/development/tools/build-managers/remake/default.nix
-+++ b/pkgs/development/tools/build-managers/remake/default.nix
-@@ -25,8 +25,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     pkg-config
-   ];
--  buildInputs = [ readline ] ++
--      lib.optionals guileSupport [ guile ];
-+  buildInputs = [ readline ]
-+    ++ lib.optionals guileSupport [ guile ];
- 
-   # make check fails, see https://github.com/rocky/remake/issues/117
- 
+Fix Cryptomator not showing up in Desktop menu.
+Move the .desktop files from usr/share to share.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119738
+base-commit: c27aea5e879748c79acf3b6681194fcf184e3eba
