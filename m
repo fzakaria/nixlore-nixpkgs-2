@@ -1,15 +1,19 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Kernels 2021-04-15
-Date: Sat, 17 Apr 2021 21:28:43 +0000
-Message-ID: <119543.c821890195@nixpkgs.nixlore.dev>
-In-Reply-To: <119543@nixpkgs.nixlore.dev>
-References: <119543@nixpkgs.nixlore.dev>
+Subject: Re: Please update Mozilla TTS/STT
+Date: Sat, 17 Apr 2021 21:35:00 +0000
+Message-ID: <119496.c821890864@nixpkgs.nixlore.dev>
+In-Reply-To: <119496@nixpkgs.nixlore.dev>
+References: <119496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119543#issuecomment-821890195
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119496#issuecomment-821890864
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5.10.30 is working fine in my two NixOS master in vmware machines.
+@rvolosatovs can you update deepspeech to the new repo, call it stt and deprecate deepspeech?
+
+how to deprecate a package is documented here: https://github.com/NixOS/nixpkgs/pull/116475
+
+please add a review. when anything is unclear, i would like to improve it
