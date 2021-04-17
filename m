@@ -1,36 +1,40 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] tor: 0.4.4.7 -> 0.4.4.8
-Date: Sat, 17 Apr 2021 18:56:26 +0000
-Message-ID: <119741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor: 0.4.4.7 -> 0.4.4.8
+Date: Sat, 17 Apr 2021 18:56:27 +0000
+Message-ID: <119741.patch.3b6dfb3e6a34@nixpkgs.nixlore.dev>
+In-Reply-To: <119741@nixpkgs.nixlore.dev>
+References: <119741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119741/commits/3b6dfb3e6a3458b344783b1d0b5e62535674f95a
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes CVE-2021-28089 and CVE-2021-28090.
 
 Release announcement:
 https://blog.torproject.org/node/2009
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119741
-base-commit: ddffe08acde6835e21041bf7b0276c771fb615b1
+ pkgs/tools/security/tor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
+index c3ef85f20872..81748758436b 100644
+--- a/pkgs/tools/security/tor/default.nix
++++ b/pkgs/tools/security/tor/default.nix
+@@ -15,11 +15,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tor";
+-  version = "0.4.4.7";
++  version = "0.4.4.8";
+ 
+   src = fetchurl {
+     url = "https://dist.torproject.org/${pname}-${version}.tar.gz";
+-    sha256 = "1vh5kdx7s74il8a6gr7jydbpv0an01nla4y2r8w7h33z2wk2jv9j";
++    sha256 = "0ivmrdb8gw105lm2ybd0cja0cni0apb8akx4gn3z8irds8w1dbac";
+   };
+ 
+   outputs = [ "out" "geoip" ];
