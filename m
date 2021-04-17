@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Sat, 17 Apr 2021 07:22:51 +0000
-Message-ID: <119398.c821781381@nixpkgs.nixlore.dev>
-In-Reply-To: <119398@nixpkgs.nixlore.dev>
-References: <119398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [20.09] element: 1.7.24 -> 1.7.25
+Date: Sat, 17 Apr 2021 07:50:53 +0000
+Message-ID: <119241.merged.1618645853@nixpkgs.nixlore.dev>
+In-Reply-To: <119241@nixpkgs.nixlore.dev>
+References: <119241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119398#issuecomment-821781381
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119241
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems there are still very many regressions in python packages, maybe mostly a consequence of #117452.
-
-I will have a further look later today.
+Merged into release-20.09 as 82f8d5af215fd381104f4b13ef2391e840d21226.
