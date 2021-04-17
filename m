@@ -1,36 +1,33 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailspring: 1.9.0 -> 1.9.1
-Date: Sat, 17 Apr 2021 05:22:41 +0000
-Message-ID: <119685.patch.03e50cf13926@nixpkgs.nixlore.dev>
-In-Reply-To: <119685@nixpkgs.nixlore.dev>
-References: <119685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlformat: 0.17.0 -> 0.18.0
+Date: Sat, 17 Apr 2021 05:31:48 +0000
+Message-ID: <119686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119685/commits/03e50cf1392623f410a5e8847500d78ec8a5ef5d
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119686
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/mailspring/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/mailspring/default.nix b/pkgs/applications/networking/mailreaders/mailspring/default.nix
-index 9389b7576c3e..a27f3c87e03f 100644
---- a/pkgs/applications/networking/mailreaders/mailspring/default.nix
-+++ b/pkgs/applications/networking/mailreaders/mailspring/default.nix
-@@ -18,11 +18,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mailspring";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   src = fetchurl {
-     url = "https://github.com/Foundry376/Mailspring/releases/download/${version}/mailspring-${version}-amd64.deb";
--    sha256 = "ISwNFR8M377+J7WoG9MlblF8r5yRTgCxEGszZCjqW/k=";
-+    sha256 = "mfpwDYRpFULD9Th8tI5yqb5RYWZJHarbWYpfKS3Q6mE=";
-   };
- 
-   nativeBuildInputs = [
+###### Motivation for this change
+https://github.com/ocaml-ppx/ocamlformat/releases/tag/0.18.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119686
+base-commit: 7919518f0235106d050c77837df5e338fb94de5d
