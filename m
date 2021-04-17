@@ -1,15 +1,23 @@
-From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tremor-rs: 0.10.1 -> 0.11.0
-Date: Sat, 17 Apr 2021 05:40:59 +0000
-Message-ID: <118819.c821771342@nixpkgs.nixlore.dev>
-In-Reply-To: <118819@nixpkgs.nixlore.dev>
-References: <118819@nixpkgs.nixlore.dev>
+Subject: Re: firefox-bin wrong ELF class
+Date: Sat, 17 Apr 2021 07:07:02 +0000
+Message-ID: <118824.c821779796@nixpkgs.nixlore.dev>
+In-Reply-To: <118824@nixpkgs.nixlore.dev>
+References: <118824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118819#issuecomment-821771342
-X-GitHub-Login: akshatagarwl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118824#issuecomment-821779796
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @SuperSandro2000 for all the help. btw are your sure about the `cargoSha256` suggested change? All the tests that I did was done with the old one because the new one was failing. But apparently the CI passes
+I can run `pkgsi686Linux.gnome3.gedit` on KDE and open save/open dialog boxes.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.88, NixOS, 20.09.2555.41dddb12837 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixos-20.09.3732.91b77fe6942"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
