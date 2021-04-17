@@ -1,35 +1,31 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nullmailer: set isSystemUser for user
-Date: Sat, 17 Apr 2021 01:48:18 +0000
-Message-ID: <119677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nullmailer: set isSystemUser for user
+Date: Sat, 17 Apr 2021 01:48:19 +0000
+Message-ID: <119677.patch.3b839e79ef23@nixpkgs.nixlore.dev>
+In-Reply-To: <119677@nixpkgs.nixlore.dev>
+References: <119677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119677/commits/3b839e79ef235f897c6c5e437a00157587695588
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is required due to #115332.
-
-cc @symphorien
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is required after 7a87973b4ced86e1ba94ee84449979d6afebc9ea
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119677
-base-commit: e5cc06a1e806070693add4f231060a62b962fc44
+ nixos/modules/services/mail/nullmailer.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/mail/nullmailer.nix b/nixos/modules/services/mail/nullmailer.nix
+index fe3f8ef9b391..ce143a472b01 100644
+--- a/nixos/modules/services/mail/nullmailer.nix
++++ b/nixos/modules/services/mail/nullmailer.nix
+@@ -203,6 +203,7 @@ with lib;
+     users = {
+       users.${cfg.user} = {
+         description = "Nullmailer relay-only mta user";
++        isSystemUser = true;
+         group = cfg.group;
+       };
+ 
