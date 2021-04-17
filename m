@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox caches might refer to garbage collected builds.
-Date: Sat, 17 Apr 2021 06:51:29 +0000
-Message-ID: <119439.c821778272@nixpkgs.nixlore.dev>
-In-Reply-To: <119439@nixpkgs.nixlore.dev>
-References: <119439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_12: 12.0.0-rc5 -> 12.0.0
+Date: Sat, 17 Apr 2021 07:04:58 +0000
+Message-ID: <119541.c821779548@nixpkgs.nixlore.dev>
+In-Reply-To: <119541@nixpkgs.nixlore.dev>
+References: <119541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119439#issuecomment-821778272
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119541#issuecomment-821779548
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We might able to generate `gToolkitBuildID` from `$out`. What is the restrictions of `gToolkitBuildID`?  Only numbers? Should it be monotonic?
+@primeos: was it intentional not to bump `llvmPackages_latest`?
