@@ -1,71 +1,31 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] oobicpl: unstable-2016-03-02 -> unstable-2020-08-12
-Date: Sat, 17 Apr 2021 16:37:31 +0000
-Message-ID: <119726.patch.03518371afe2@nixpkgs.nixlore.dev>
-In-Reply-To: <119726@nixpkgs.nixlore.dev>
-References: <119726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.awkward: 1.1.2 -> 1.2.2
+Date: Sat, 17 Apr 2021 16:39:32 +0000
+Message-ID: <119727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119726/commits/03518371afe250c2c78186393296e6bf49ff0494
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119727
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/biology/oobicpl/default.nix       | 32 ++++++++++++-------
- 1 file changed, 20 insertions(+), 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/science/biology/oobicpl/default.nix b/pkgs/development/libraries/science/biology/oobicpl/default.nix
-index 626e6475ba18..7f1112311d6b 100644
---- a/pkgs/development/libraries/science/biology/oobicpl/default.nix
-+++ b/pkgs/development/libraries/science/biology/oobicpl/default.nix
-@@ -1,28 +1,36 @@
--{ lib, stdenv, fetchFromGitHub, cmake, libminc, bicpl, arguments, pcre-cpp }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, libminc
-+, bicpl
-+, arguments
-+, pcre-cpp }:
- 
- stdenv.mkDerivation rec {
-   pname = "oobicpl";
--  version = "unstable-2016-03-02";
--
--  owner = "BIC-MNI";
-+  version = "unstable-2020-08-12";
- 
-   src = fetchFromGitHub {
--    inherit owner;
-+    owner  = "BIC-MNI";
-     repo   = pname;
--    rev    = "bc062a65dead2e58461f5afb37abedfa6173f10c";
--    sha256 = "05l4ml9djw17bgdnrldhcxydrzkr2f2scqlyak52ph5azj5n4zsx";
-+    rev    = "a9409da8a5bb4925438f32aff577b6333faec28b";
-+    sha256 = "0b4chjhr32wbb1sash8cq1jfnr7rzdq84hif8anlrjqd3l0gw357";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-+
-   buildInputs = [ libminc bicpl arguments pcre-cpp ];
- 
--  cmakeFlags = [ "-DLIBMINC_DIR=${libminc}/lib/cmake"
--                 "-DBICPL_DIR=${bicpl}/lib"
--                 "-DARGUMENTS_DIR=${arguments}/lib"
--                 "-DOOBICPL_BUILD_SHARED_LIBS=TRUE" ];
-+  cmakeFlags = [
-+    "-DLIBMINC_DIR=${libminc}/lib/cmake"
-+    "-DBICPL_DIR=${bicpl}/lib"
-+    "-DARGUMENTS_DIR=${arguments}/lib"
-+    "-DOOBICPL_BUILD_SHARED_LIBS=TRUE"
-+  ];
- 
-   meta = with lib; {
--    homepage = "https://github.com/${owner}/${pname}";
-+    homepage = "https://github.com/BIC-MNI/oobicpl";
-     description = "Brain Imaging Centre object-oriented programming library (and tools)";
-     maintainers = with maintainers; [ bcdarwin ];
-     platforms = platforms.unix;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119727
+base-commit: ebcf1f92fe26b6589b1438b2c92dd1c71a67a088
