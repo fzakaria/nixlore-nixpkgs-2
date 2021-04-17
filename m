@@ -1,27 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add couple python dependencies
-Date: Sat, 17 Apr 2021 15:47:23 +0000
-Message-ID: <119573.rc615269981@nixpkgs.nixlore.dev>
-In-Reply-To: <119573.patch.f4c9dc066f8b@nixpkgs.nixlore.dev>
-References: <119573@nixpkgs.nixlore.dev> <119573.patch.f4c9dc066f8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Make cross stdenv with llvmPackages_7 and useLLVM work again
+Date: Sat, 17 Apr 2021 15:51:40 +0000
+Message-ID: <119717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119573#discussion_r615269981
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119717
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sparklines/default.nix b/pkgs/development/python-modules/sparklines/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "deeplook";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "1hfxp5c4wbyddy7fgmnda819w3dia3i6gqb2323dr2z016p84r7l";
-> +  };
-> +
-> +  buildInputs = [ future ];
+###### Motivation for this change
 
-future is required at runtime (https://github.com/deeplook/sparklines/blob/v0.4.2/sparklines/__main__.py#L8) and must go to propagatedBuildInputs.
+This makes cross compilation work again when `stdenv.hostPlatform.useLLVM` is true and `llvmPackages` points to `llvmPackages_7`. There were the following problems:
+
+* `libcxxabi` wouldn't evaluate for `useLLVM == true` since in that case `libunwind` would be passed as an argument. This PR makes `libunwind` an optional dependency of `libcxxabi` again and packages `libunwind` of llvm 7 as well.
+* `lldClang` passed `--unwindlib` to `clang`, but this option was introduced for clang 9. This PR backports this change for clang 7 similarly to how it was done for clang 8.
+
+`tests.cross.llvm.hello.musl64` now works again!
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119717
+base-commit: b2a1e04eed74af0be495ae078e12e5be97b89d1e
