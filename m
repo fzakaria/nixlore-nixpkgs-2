@@ -1,32 +1,67 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ptcollab: 0.3.5.1 -> 0.4.0
-Date: Sat, 17 Apr 2021 21:22:48 +0000
-Message-ID: <119751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ptcollab: 0.3.5.1 -> 0.4.0
+Date: Sat, 17 Apr 2021 21:22:49 +0000
+Message-ID: <119751.patch.3ff497aaab98@nixpkgs.nixlore.dev>
+In-Reply-To: <119751@nixpkgs.nixlore.dev>
+References: <119751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119751/commits/3ff497aaab9870fdbefbd6f5016843d93c255fe5
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Simple version bump.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119751
-base-commit: 6279b1b2b61dbc8ef2901b18d436a64d853f6747
+ pkgs/applications/audio/ptcollab/default.nix | 22 ++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/audio/ptcollab/default.nix b/pkgs/applications/audio/ptcollab/default.nix
+index 36495986201f..f5752dd96f4a 100644
+--- a/pkgs/applications/audio/ptcollab/default.nix
++++ b/pkgs/applications/audio/ptcollab/default.nix
+@@ -1,26 +1,40 @@
+ { mkDerivation
+-, lib, stdenv
++, lib
++, stdenv
+ , fetchFromGitHub
++, nix-update-script
+ , qmake
+ , qtbase
+ , qtmultimedia
+ , libvorbis
++, rtmidi
+ }:
+ 
+ mkDerivation rec {
+   pname = "ptcollab";
+-  version = "0.3.5.1";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "yuxshao";
+     repo = "ptcollab";
+     rev = "v${version}";
+-    sha256 = "1ahfxjm1chz8k65rs7rgn4s2bgippq58fjcxl8fr21pzn718wqf1";
++    sha256 = "1yfnf47saxxj17x0vyxihr343kp7gz3fashzky79j80sqlm6ng85";
+   };
+ 
++  postPatch = ''
++    substituteInPlace src/editor.pro \
++      --replace '/usr/include/rtmidi' '${rtmidi}/include/rtmidi'
++  '';
++
+   nativeBuildInputs = [ qmake ];
+ 
+-  buildInputs = [ qtbase qtmultimedia libvorbis ];
++  buildInputs = [ qtbase qtmultimedia libvorbis rtmidi ];
++
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = pname;
++    };
++  };
+ 
+   meta = with lib; {
+     description = "Experimental pxtone editor where you can collaborate with friends";
