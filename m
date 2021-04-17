@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scenebuilder: init at 15.0.1 + scenic-view: init at 11.0.2
-Date: Mon, 12 Apr 2021 15:33:32 +0000
-Message-ID: <110398.merged.1618241612@nixpkgs.nixlore.dev>
-In-Reply-To: <110398@nixpkgs.nixlore.dev>
-References: <110398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bucklespring: init at 2021-01-21
+Date: Sat, 17 Apr 2021 22:27:46 +0000
+Message-ID: <110454.rc615311545@nixpkgs.nixlore.dev>
+In-Reply-To: <110454.rc562530112@nixpkgs.nixlore.dev>
+References: <110454@nixpkgs.nixlore.dev> <110454.rc562530112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110398
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110454#discussion_r615311545
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39c17f77a53011509ca6c23b88f3e8a51ddeccb7.
+> diff --git a/pkgs/applications/audio/bucklespring/default.nix b/pkgs/applications/audio/bucklespring/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +, libX11
+> +}:
+> +
+> +with lib;
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "bucklespring";
+> +  version = "2021-01-21";
+
+`git-*` is significantly shorter and doesn't suggest instability
+repology also seems to parse the date correctly and ignore it due to the `git-` part
