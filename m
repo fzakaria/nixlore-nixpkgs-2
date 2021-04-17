@@ -1,32 +1,100 @@
-From: "Rouven Czerwinski" <rouven@czerwinskis.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] font-awesome: 5.10.2 -> 5.15.3
-Date: Sat, 17 Apr 2021 17:37:22 +0000
-Message-ID: <119732.patch.fbb4f6bd0e88@nixpkgs.nixlore.dev>
-In-Reply-To: <119732@nixpkgs.nixlore.dev>
-References: <119732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spice-protocol: 0.14.1 -> 0.14.3
+Date: Sat, 17 Apr 2021 17:38:55 +0000
+Message-ID: <119614.c821859255@nixpkgs.nixlore.dev>
+In-Reply-To: <119614@nixpkgs.nixlore.dev>
+References: <119614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119732/commits/fbb4f6bd0e88025620d10b5990b5452cbc5e5a5a
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119614#issuecomment-821859255
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/font-awesome-5/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-diff --git a/pkgs/data/fonts/font-awesome-5/default.nix b/pkgs/data/fonts/font-awesome-5/default.nix
-index bcf02f1328e6..7f251232ebc1 100644
---- a/pkgs/data/fonts/font-awesome-5/default.nix
-+++ b/pkgs/data/fonts/font-awesome-5/default.nix
-@@ -39,7 +39,7 @@ in {
-     sha256 = "1j8i32dq6rrlv3kf2hnq81iqks06kczaxjks7nw3zyq1231winm9";
-   };
-   v5 = font-awesome {
--    version = "5.10.2";
--    sha256 = "0bg28zn2lhrcyj7mbavphkvw3hrbnjsnn84305ax93nj3qd0d4hx";
-+    version = "5.15.3";
-+    sha256 = "sha256-EDxk/yO3nMmtM/ytrAEgPYSBbep3rA3NrKkiqf3OsU0=";
-   };
- }
+Result of `nixpkgs-review pr 119614` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+6 packages marked as broken and skipped:
+
+- aqemu
+- linuxPackages-libre.virtualbox
+- linuxPackages_hardkernel_4_14.virtualbox
+- linuxPackages_hardkernel_latest.virtualbox
+- linuxPackages_latest-libre.virtualbox
+- multibootusb
+
+  6 packages failed to build and already failed to build on hydra master:
+
+- libvmi: log was empty
+- qemu_xen: log was empty
+- qemu_xen-light: log was empty
+- qubes-core-vchan-xen: log was empty
+- xen: log was empty
+- xen-slim: log was empty
+
+  8 packages failed to build and are new build failures:
+
+- (qemu_xen_4_10): log was empty
+- (qemu_xen_4_10-light): log was empty
+- (xenPackages.xen-vanilla: log was empty
+- ,xenPackages.xen_4_10-vanilla: log was empty
+- ,xen_4_10): log was empty
+- (xenPackages.xen-slim: log was empty
+- ,xenPackages.xen_4_10-slim: log was empty
+- ,xen_4_10-slim): log was empty
+
+50 packages built:
+
+- alpine-make-vm-image
+- cloud-init
+- cloud-utils
+- cot (python38Packages.cot)
+- gnome3.gnome-boxes
+- libguestfs
+- linuxPackages.virtualbox (linuxPackages_5_10.virtualbox)
+- linuxPackages_4_14.virtualbox
+- linuxPackages_4_19.virtualbox
+- linuxPackages_4_4.virtualbox
+- linuxPackages_4_9.virtualbox
+- linuxPackages_5_11.virtualbox (linuxPackages_latest.virtualbox)
+- linuxPackages_5_4.virtualbox
+- linuxPackages_hardened.virtualbox
+- linuxPackages_latest_hardened.virtualbox
+- linuxPackages_latest_xen_dom0.virtualbox
+- linuxPackages_latest_xen_dom0_hardened.virtualbox
+- linuxPackages_lqx.virtualbox
+- linuxPackages_testing_bcachefs.virtualbox
+- linuxPackages_xanmod.virtualbox
+- linuxPackages_xen_dom0.virtualbox
+- linuxPackages_xen_dom0_hardened.virtualbox
+- linuxPackages_zen.virtualbox
+- looking-glass-client
+- open-watcom-bin
+- out-of-tree
+- python38Packages.guestfs
+- python39Packages.cot
+- python39Packages.guestfs
+- qemu
+- qemu-utils
+- qemu_full
+- qemu_kvm
+- qtemu
+- remmina
+- solo5
+- spice
+- spice-gtk
+- spice-protocol
+- spice-vdagent
+- vagrant
+- virt-manager
+- virt-manager-qt
+- virt-viewer
+- virtualbox
+- virtualboxHardened
+- virtualboxHeadless
+- virtualboxWithExtpack
+- x11spice
+- xorg.xf86videoqxl
