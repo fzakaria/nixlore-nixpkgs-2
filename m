@@ -1,15 +1,15 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 20.09: evdi-v1.7.2 fails to build against linuxPackages_5_11
-Date: Sat, 17 Apr 2021 23:56:11 +0000
-Message-ID: <119762.c821904426@nixpkgs.nixlore.dev>
-In-Reply-To: <119762@nixpkgs.nixlore.dev>
-References: <119762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Make cross stdenv with llvmPackages_7 and useLLVM work again
+Date: Sat, 17 Apr 2021 23:59:19 +0000
+Message-ID: <119717.merged.1618703959@nixpkgs.nixlore.dev>
+In-Reply-To: <119717@nixpkgs.nixlore.dev>
+References: <119717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119762#issuecomment-821904426
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119717
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/119664 fixed in newer version of evdi.
+Merged into staging as d4d49c1066a698ba618874ccd0054a7e9bb48970.
