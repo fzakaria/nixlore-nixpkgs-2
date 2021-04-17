@@ -1,49 +1,33 @@
 From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] plover.dev-with-plugins: init
-Date: Sat, 17 Apr 2021 12:17:04 +0000
-Message-ID: <119702.patch.afe2082395af@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] plover.dev: remove unneeded postPatch
+Date: Sat, 17 Apr 2021 12:17:05 +0000
+Message-ID: <119702.patch.e56884f07836@nixpkgs.nixlore.dev>
 In-Reply-To: <119702@nixpkgs.nixlore.dev>
 References: <119702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119702/commits/afe2082395aff44fafa45a03d89a2cf08e8310fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119702/commits/e56884f078367066af496211415b344519fc9523
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/plover/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/plover/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/applications/misc/plover/default.nix b/pkgs/applications/misc/plover/default.nix
-index e35c8f570077..0ca1c5a7dbce 100644
+index 0ca1c5a7dbce..eb5255549dad 100644
 --- a/pkgs/applications/misc/plover/default.nix
 +++ b/pkgs/applications/misc/plover/default.nix
-@@ -75,10 +75,12 @@ rec {
-       sha256 = "sha256-7OyGmSwOvoqwbBgXdfUUmwvjszUNRPlD4XyBeJ29vBg=";
+@@ -46,10 +46,6 @@ rec {
+       sha256 = "1jm6rajlh8nm1b1331pyvp20vxxfwi4nb8wgqlkznf0kkdvfa78a";
      };
  
--    propagatedBuildInputs = [
-+    buildInputs = [
-       # plover.dev
-       dev
-+    ];
- 
-+    propagatedBuildInputs = [
-       pip pkginfo pygments
-       readme_renderer requests
-       requests-cache requests-futures
-@@ -95,4 +97,12 @@ rec {
-       maintainers = with maintainers; [ evils ];
-     };
-   };
-+
-+  dev-with-plugins = dev.overrideAttrs (old: {
-+    pname = "plover-with-plugins";
-+    propagatedBuildInputs = old.propagatedBuildInputs ++ [ plugins-manager ];
-+
-+    # the plugin manager installs plugins as local python packages
-+    permitUserSite = true;
-+  });
- }
+-    # I'm not sure why we don't find PyQt5 here but there's a similar
+-    # sed on many of the platforms Plover builds for
+-    postPatch = "sed -i /PyQt5/d setup.cfg";
+-
+     checkInputs           = [ pytest mock ];
+     propagatedBuildInputs = [
+       Babel pyqt5 xlib pyserial
