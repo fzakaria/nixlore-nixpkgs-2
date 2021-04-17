@@ -1,54 +1,24 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.slob: unstable-2016-11-03 -> unstable-2020-06-26
-Date: Sat, 17 Apr 2021 16:31:55 +0000
-Message-ID: <119724.patch.96419f3b6eda@nixpkgs.nixlore.dev>
-In-Reply-To: <119724@nixpkgs.nixlore.dev>
-References: <119724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] jhead: 3.04 -> 3.06.0.1
+Date: Sat, 17 Apr 2021 16:34:29 +0000
+Message-ID: <119716.c821850386@nixpkgs.nixlore.dev>
+In-Reply-To: <119716@nixpkgs.nixlore.dev>
+References: <119716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119724/commits/96419f3b6edafa7da4cc10837cf7aabeda81d3a1
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119716#issuecomment-821850386
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/slob/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 119716` at d3524eff run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/slob/default.nix b/pkgs/development/python-modules/slob/default.nix
-index 09359d2798d8..72af69e3e7c2 100644
---- a/pkgs/development/python-modules/slob/default.nix
-+++ b/pkgs/development/python-modules/slob/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage {
-   pname = "slob";
--  version = "unstable-2016-11-03";
-+  version = "unstable-2020-06-26";
-   disabled = !isPy3k;
- 
-   src = fetchFromGitHub {
-     owner = "itkach";
-     repo = "slob";
--    rev = "d1ed71e4778729ecdfc2fe27ed783689a220a6cd";
--    sha256 = "1r510s4r124s121wwdm9qgap6zivlqqxrhxljz8nx0kv0cdyypi5";
-+    rev = "018588b59999c5c0eb42d6517fdb84036f3880cb";
-+    sha256 = "01195hphjnlcvgykw143rf06s6y955sjc1r825a58vhjx7hj54zh";
-   };
- 
-   propagatedBuildInputs = [ PyICU ];
-@@ -24,10 +24,11 @@ buildPythonPackage {
-     ${python.interpreter} -m unittest slob
-   '';
- 
-+  pythonImportsCheck = [ "slob" ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/itkach/slob/";
-     description = "Reference implementation of the slob (sorted list of blobs) format";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Only;
-   };
--
- }
+  1 package marked as broken and skipped:
+
+- vimiv
+
+  2 packages built successfully:
+
+- image_optim
+- jhead
