@@ -1,31 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [staging-next] python3Packages.deepdiff: fix build
-Date: Sat, 17 Apr 2021 15:58:52 +0000
-Message-ID: <119703.rc615271236@nixpkgs.nixlore.dev>
-In-Reply-To: <119703.patch.a63e80407da4@nixpkgs.nixlore.dev>
-References: <119703@nixpkgs.nixlore.dev> <119703.patch.a63e80407da4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: use https for github URIs
+Date: Sat, 17 Apr 2021 15:59:36 +0000
+Message-ID: <119720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119703#discussion_r615271236
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119720
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/clevercsv/default.nix b/pkgs/development/python-modules/clevercsv/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  pythonImportsCheck = [
-> +    "clevercsv"
-> +    "clevercsv.cparser"
-> +  ];
-> +
-> +  checkPhase = ''
-> +    # by linking the installed version the tests also have access to compiled native libraries
-> +    rm -rf clevercsv
+###### Motivation for this change
 
-```suggestion
-    rm -r clevercsv
-```
+###### Things done
 
-Normally -f is not required and hides if the directory changes.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119720
+base-commit: d89513b96aa5c08ed5e18688e2a001cf0b5b2500
