@@ -1,52 +1,71 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bicpl: unstable-2017-09-10 -> unstable-2020-10-15
-Date: Sat, 17 Apr 2021 16:37:30 +0000
-Message-ID: <119726.patch.bc7f4759ec1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] oobicpl: unstable-2016-03-02 -> unstable-2020-08-12
+Date: Sat, 17 Apr 2021 16:37:31 +0000
+Message-ID: <119726.patch.03518371afe2@nixpkgs.nixlore.dev>
 In-Reply-To: <119726@nixpkgs.nixlore.dev>
 References: <119726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119726/commits/bc7f4759ec1f577fe84222b6111f344def3e7af5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119726/commits/03518371afe250c2c78186393296e6bf49ff0494
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/biology/bicpl/default.nix      | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ .../science/biology/oobicpl/default.nix       | 32 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/biology/bicpl/default.nix b/pkgs/development/libraries/science/biology/bicpl/default.nix
-index 0bdcbf5a828a..5cf63e342242 100644
---- a/pkgs/development/libraries/science/biology/bicpl/default.nix
-+++ b/pkgs/development/libraries/science/biology/bicpl/default.nix
-@@ -2,16 +2,14 @@
+diff --git a/pkgs/development/libraries/science/biology/oobicpl/default.nix b/pkgs/development/libraries/science/biology/oobicpl/default.nix
+index 626e6475ba18..7f1112311d6b 100644
+--- a/pkgs/development/libraries/science/biology/oobicpl/default.nix
++++ b/pkgs/development/libraries/science/biology/oobicpl/default.nix
+@@ -1,28 +1,36 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, libminc, bicpl, arguments, pcre-cpp }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, libminc
++, bicpl
++, arguments
++, pcre-cpp }:
  
  stdenv.mkDerivation rec {
-   pname = "bicpl";
--  version = "unstable-2017-09-10";
+   pname = "oobicpl";
+-  version = "unstable-2016-03-02";
 -
 -  owner = "BIC-MNI";
-+  version = "unstable-2020-10-15";
++  version = "unstable-2020-08-12";
  
-   # current master is significantly ahead of most recent release, so use Git version:
    src = fetchFromGitHub {
 -    inherit owner;
 +    owner  = "BIC-MNI";
      repo   = pname;
--    rev    = "612a63e740fadb162fcf27ee00da6a18dec4d5a9";
--    sha256 = "1vv9gi184bkvp3f99v9xmmw1ly63ip5b09y7zdjn39g7kmwzrga7";
-+    rev    = "a58af912a71a4c62014975b89ef37a8e72de3c9d";
-+    sha256 = "0iw0pmr8xrifbx5l8a0xidfqbm1v8hwzqrw0lcmimxlzdihyri0g";
+-    rev    = "bc062a65dead2e58461f5afb37abedfa6173f10c";
+-    sha256 = "05l4ml9djw17bgdnrldhcxydrzkr2f2scqlyak52ph5azj5n4zsx";
++    rev    = "a9409da8a5bb4925438f32aff577b6333faec28b";
++    sha256 = "0b4chjhr32wbb1sash8cq1jfnr7rzdq84hif8anlrjqd3l0gw357";
    };
  
    nativeBuildInputs = [ cmake ];
-@@ -23,7 +21,7 @@ stdenv.mkDerivation rec {
-   # internal_volume_io.h: No such file or directory
++
+   buildInputs = [ libminc bicpl arguments pcre-cpp ];
+ 
+-  cmakeFlags = [ "-DLIBMINC_DIR=${libminc}/lib/cmake"
+-                 "-DBICPL_DIR=${bicpl}/lib"
+-                 "-DARGUMENTS_DIR=${arguments}/lib"
+-                 "-DOOBICPL_BUILD_SHARED_LIBS=TRUE" ];
++  cmakeFlags = [
++    "-DLIBMINC_DIR=${libminc}/lib/cmake"
++    "-DBICPL_DIR=${bicpl}/lib"
++    "-DARGUMENTS_DIR=${arguments}/lib"
++    "-DOOBICPL_BUILD_SHARED_LIBS=TRUE"
++  ];
  
    meta = with lib; {
 -    homepage = "https://github.com/${owner}/${pname}";
-+    homepage = "https://github.com/BIC-MNI/bicpl";
-     description = "Brain Imaging Centre programming library";
++    homepage = "https://github.com/BIC-MNI/oobicpl";
+     description = "Brain Imaging Centre object-oriented programming library (and tools)";
      maintainers = with maintainers; [ bcdarwin ];
      platforms = platforms.unix;
