@@ -1,81 +1,55 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.deepdiff: fix build and tests
-Date: Sat, 17 Apr 2021 12:18:36 +0000
-Message-ID: <119703.patch.f929c7cdf361@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.deepdiff: 5.2.3 -> 5.3.0
+Date: Sat, 17 Apr 2021 12:18:37 +0000
+Message-ID: <119703.patch.fd97b66ec6b4@nixpkgs.nixlore.dev>
 In-Reply-To: <119703@nixpkgs.nixlore.dev>
 References: <119703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119703/commits/f929c7cdf361b131f928d6e5a4e28ae830a82d73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119703/commits/fd97b66ec6b41faf527d694fdca7b1f0786f9a1e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also expose cli under the `deepdiff` attribute.
 ---
- .../python-modules/deepdiff/default.nix       | 39 ++++++++++++-------
- 1 file changed, 24 insertions(+), 15 deletions(-)
+ pkgs/development/python-modules/deepdiff/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                      | 2 ++
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/deepdiff/default.nix b/pkgs/development/python-modules/deepdiff/default.nix
-index 20aba1b4fa2b..7c72d1940319 100644
+index 7c72d1940319..83140ff0bb00 100644
 --- a/pkgs/development/python-modules/deepdiff/default.nix
 +++ b/pkgs/development/python-modules/deepdiff/default.nix
-@@ -1,34 +1,43 @@
- { lib
- , buildPythonPackage
--, fetchPypi
--, mock
--, jsonpickle
--, mmh3
-+, fetchFromGitHub
-+, click
- , ordered-set
-+, clevercsv
-+, jsonpickle
- , numpy
- , pytestCheckHook
-+, pyyaml
- }:
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
    pname = "deepdiff";
-   version = "5.2.3";
-+  format = "setuptools";
+-  version = "5.2.3";
++  version = "5.3.0";
+   format = "setuptools";
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "ae2cb98353309f93fbfdda4d77adb08fb303314d836bb6eac3d02ed71a10b40e";
-+  # pypi source does not contain all fixtures required for tests
-+  src = fetchFromGitHub {
-+    owner = "seperman";
-+    repo = "deepdiff";
-+    rev = version;
-+    sha256 = "0j3il23n3yfny6kzy2n67s0zsrqckck7x1ambqh29nzi0bqwslzk";
+   # pypi source does not contain all fixtures required for tests
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "seperman";
+     repo = "deepdiff";
+     rev = version;
+-    sha256 = "0j3il23n3yfny6kzy2n67s0zsrqckck7x1ambqh29nzi0bqwslzk";
++    sha256 = "1izw2qpd93nj948zakamjn7q7dlmmr7sapg0c65hxvs0nmij8sl4";
    };
  
--  # # Extra packages (may not be necessary)
--  checkInputs = [
--    mock
--    numpy
--    pytestCheckHook
-+  propagatedBuildInputs = [
-+    click
-+    ordered-set
-   ];
+   propagatedBuildInputs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8dae2f8c1db0..120f33419bc7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28559,6 +28559,8 @@ in
  
--  propagatedBuildInputs = [
-+  pythonImportsCheck = [
-+    "deepdiff"
-+  ];
+   dcm2niix = callPackage ../applications/science/biology/dcm2niix { };
+ 
++  deepdiff = with python3Packages; toPythonApplication deepdiff;
 +
-+  checkInputs = [
-+    clevercsv
-     jsonpickle
--    mmh3
--    ordered-set
-+    numpy
-+    pytestCheckHook
-+    pyyaml
-   ];
+   deepsea = callPackage ../tools/security/deepsea { };
  
-   meta = with lib; {
+   deeptools = callPackage ../applications/science/biology/deeptools { python = python3; };
