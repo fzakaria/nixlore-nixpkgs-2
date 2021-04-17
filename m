@@ -1,15 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (ssh) authentication fails for root with empty password on netboot image
-Date: Sat, 17 Apr 2021 14:10:17 +0000
-Message-ID: <119710.c821828724@nixpkgs.nixlore.dev>
-In-Reply-To: <119710@nixpkgs.nixlore.dev>
-References: <119710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnome3.{gnome-shell,metacity,gnome-flashback}: fix build
+Date: Sat, 17 Apr 2021 14:11:18 +0000
+Message-ID: <119690.c821828860@nixpkgs.nixlore.dev>
+In-Reply-To: <119690@nixpkgs.nixlore.dev>
+References: <119690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119710#issuecomment-821828724
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119690#issuecomment-821828860
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not clear to me yet if there is any way to enable extended logging for pam somewhere, or if there are other debugging techniques for this. The pamtester tool *is* packaged but that ~~basically only seems to tell you what is already visble in the sshd log.~~ also only says "Authentication failure" as well.
+Thanks. This is already broken  on staging-next so let’s fix it there.
