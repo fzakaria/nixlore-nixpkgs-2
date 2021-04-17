@@ -1,17 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] uboot: Init ubootLibretechAC, using buildUBootMesonGXL
-Date: Sat, 17 Apr 2021 01:38:31 +0000
-Message-ID: <119371.c821745656@nixpkgs.nixlore.dev>
-In-Reply-To: <119371@nixpkgs.nixlore.dev>
-References: <119371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_12: 12.0.0-rc5 -> 12.0.0
+Date: Sat, 17 Apr 2021 01:51:59 +0000
+Message-ID: <119541.c821747848@nixpkgs.nixlore.dev>
+In-Reply-To: <119541@nixpkgs.nixlore.dev>
+References: <119541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119371#issuecomment-821745656
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119541#issuecomment-821747848
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice to hear. Note that most of the PR changes are part of #101454, mainly I was interested in your opinion about the amlogic separation of concern, and looks like it's fine :).
-
-I'll rebase and undraft this PR once #101454 is made compatible with the last three commits of this PR, and merged.
+I filed #119673 for this. Basically, if it builds on wendy, it'll break :(
