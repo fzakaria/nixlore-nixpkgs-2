@@ -1,88 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "chessai" <chessai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ostree: fix TLS errors
-Date: Fri, 16 Apr 2021 23:25:58 +0000
-Message-ID: <119661.c821721227@nixpkgs.nixlore.dev>
-In-Reply-To: <119661@nixpkgs.nixlore.dev>
-References: <119661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] init duckling service
+Date: Sat, 17 Apr 2021 00:20:02 +0000
+Message-ID: <119672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119661#issuecomment-821721227
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119672
+X-GitHub-Login: chessai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119661` at a350ad30 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+NOTE: Currently, pkgs.haskellPackages.duckling doesn't build (tests don't build due to configure error). I've pushed a hackage revision to duckling which should fix this and be picked up by nixpkgs in the coming day(s). This probably shouldn't be merged until then.
 
-  2 packages marked as broken and skipped:
+Also I tested and ran this on my machine (by editing my local nixos configs) and it runs fine.
 
-- libsForQt512.discover
-- libsForQt514.discover
+###### Motivation for this change
+Add a module for the https://github.com/facebook/duckling service
 
-  1 package failed to build:
+###### Things done
 
-- pantheon.appcenter <https://gist.github.com/b2073df5572fecde7e754f0e7f464ec1>
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  14 packages built successfully:
-
-- flatpak
-- flatpak-builder
-- gnome-builder
-- gnome3.gnome-software
-- haskellPackages.gi-ostree
-- libsForQt5.discover (libsForQt515.discover ,plasma5Packages.discover)
-- malcontent-ui
-- minishift
-- ostree
-- pantheon.sideload
-- rpm-ostree
-- vala-language-server
-- xdg-desktop-portal
-- xdg-desktop-portal-gtk
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/tools/misc/ostree/default.nix:3:3:
-```
-  |
-3 | , fetchpatch
-  |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
-
---------
-
-Result of `nixpkgs-review pr 119661` at a350ad30 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- libsForQt512.discover
-- libsForQt514.discover
-
-  1 package failed to build:
-
-- pantheon.appcenter <https://gist.github.com/364e63416d4fabc2b4dbaccc550b1c82>
-
-  14 packages built successfully:
-
-- flatpak
-- flatpak-builder
-- gnome-builder
-- gnome3.gnome-software
-- haskellPackages.gi-ostree
-- libsForQt5.discover (libsForQt515.discover ,plasma5Packages.discover)
-- malcontent-ui
-- minishift
-- ostree
-- pantheon.sideload
-- rpm-ostree
-- vala-language-server
-- xdg-desktop-portal
-- xdg-desktop-portal-gtk
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119672
+base-commit: e50164a7ce00019cba2b07b5ec0fc85f22ec72c0
