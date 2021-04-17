@@ -1,17 +1,32 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_12.llvm: fix building on older CPUs
-Date: Sat, 17 Apr 2021 17:36:27 +0000
-Message-ID: <119678.c821858937@nixpkgs.nixlore.dev>
-In-Reply-To: <119678@nixpkgs.nixlore.dev>
-References: <119678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] font-awesome: 5.10.2 -> 5.15.3
+Date: Sat, 17 Apr 2021 17:37:21 +0000
+Message-ID: <119732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119678#issuecomment-821858937
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119732
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I filed this upstream: https://bugs.llvm.org/show_bug.cgi?id=50013
+###### Motivation for this change
+Much newer upstream release.
 
-They're moving to GitHub for issues eventually, which I think will lower the per-contributor reporting overhead vs. needing another new account on a separate bugtracker.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119732
+base-commit: d6e1af5d9c0e040c40eafcc3b4637f73e22edea2
