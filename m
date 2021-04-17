@@ -1,31 +1,38 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] inxi: 3.3.03-1 -> 3.3.04-1 and remove myself as maintainer
-Date: Sat, 17 Apr 2021 17:00:43 +0000
-Message-ID: <119729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] inxi: 3.3.03-1 -> 3.3.04-1
+Date: Sat, 17 Apr 2021 17:00:44 +0000
+Message-ID: <119729.patch.c7b8db43af8d@nixpkgs.nixlore.dev>
+In-Reply-To: <119729@nixpkgs.nixlore.dev>
+References: <119729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119729/commits/c7b8db43af8d900caadd721566a0be658c7c9aab
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119729
-base-commit: ebcf1f92fe26b6589b1438b2c92dd1c71a67a088
+ pkgs/tools/system/inxi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/inxi/default.nix b/pkgs/tools/system/inxi/default.nix
+index d529e9cf0255..bf14187e3f1b 100644
+--- a/pkgs/tools/system/inxi/default.nix
++++ b/pkgs/tools/system/inxi/default.nix
+@@ -22,13 +22,13 @@ let
+     ++ recommendedDisplayInformationPrograms;
+ in stdenv.mkDerivation rec {
+   pname = "inxi";
+-  version = "3.3.03-1";
++  version = "3.3.04-1";
+ 
+   src = fetchFromGitHub {
+     owner = "smxi";
+     repo = "inxi";
+     rev = version;
+-    sha256 = "sha256-OFjhMlBR1QUYUvpuFATCWZWZp2dop30Iz8qVCIK2UN0=";
++    sha256 = "sha256-/EutIHQGLiRcRD/r8LJYG7oJBb7EAhR5cn6QiC7zMOc=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
