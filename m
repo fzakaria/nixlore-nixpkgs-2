@@ -1,46 +1,37 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "uonr" <uonr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awstats: 7.7.0 -> 7.8.0
-Date: Sat, 17 Apr 2021 14:41:18 +0000
-Message-ID: <119712.patch.c2834fd6dd1c@nixpkgs.nixlore.dev>
-In-Reply-To: <119712@nixpkgs.nixlore.dev>
-References: <119712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ddclient: add support for IPv6
+Date: Sat, 17 Apr 2021 14:44:47 +0000
+Message-ID: <119713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119712/commits/c2834fd6dd1cf3a8e8eaf90b5d865e0911a92b45
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119713
+X-GitHub-Login: uonr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2020-29600.
----
- pkgs/tools/system/awstats/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/awstats/default.nix b/pkgs/tools/system/awstats/default.nix
-index 88162780cb70..e0fb92b519f7 100644
---- a/pkgs/tools/system/awstats/default.nix
-+++ b/pkgs/tools/system/awstats/default.nix
-@@ -2,11 +2,11 @@
- 
- perlPackages.buildPerlPackage rec {
-   pname = "awstats";
--  version = "7.7";
-+  version = "7.8";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/awstats/${pname}-${version}.tar.gz";
--    sha256 = "0z3p77jnpjilajs9yv87r8xla2x1gjqlvrhpbgbh5ih73386v3j2";
-+    sha256 = "1f6l0hd01jmz7hpg0py8qixxiq50n8gl37iypayskxmy05z8craa";
-   };
- 
-   postPatch = ''
-@@ -54,7 +54,7 @@ perlPackages.buildPerlPackage rec {
- 
-   meta = with lib; {
-     description = "Real-time logfile analyzer to get advanced statistics";
--    homepage = "http://awstats.org";
-+    homepage = "https://awstats.org";
-     license = licenses.gpl3Plus;
-     platforms = platforms.unix;
-   };
+`ddclient` package missing a dependency, so can't make IPv6 request.
+
+###### Things done
+
+add `IOSocketInet6` perl package to support IPv6 request.
+
+add `ipv6` service option to enable IPv6.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119713
+base-commit: e223f84cd8c279b892c53f5d779d6e63eb4277eb
