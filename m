@@ -1,31 +1,16 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: Update Cargo hash
-Date: Sat, 17 Apr 2021 06:48:55 +0000
-Message-ID: <119640.rc615217428@nixpkgs.nixlore.dev>
-In-Reply-To: <119640.rc615214401@nixpkgs.nixlore.dev>
-References: <119640@nixpkgs.nixlore.dev> <119640.rc615214401@nixpkgs.nixlore.dev>
+Subject: Re: n8n: fails to start on aarch64
+Date: Sat, 17 Apr 2021 06:50:00 +0000
+Message-ID: <119687.c821778124@nixpkgs.nixlore.dev>
+In-Reply-To: <119687@nixpkgs.nixlore.dev>
+References: <119687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119640#discussion_r615217428
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119687#issuecomment-821778124
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-> @@ -33,7 +33,7 @@ buildPythonPackage rec {
->      inherit src;
->      sourceRoot = "${pname}-${version}/${cargoRoot}";
->      name = "${pname}-${version}";
-> -    sha256 = "1wisxmq26b8ml144m2458sgcbk8jpv419j01qmffsrfy50x9i1yw";
-> +    sha256 = "1m6smky4nahwlp4hn6yzibrcxlbsw4nx162dsq48vlw8h1lgjl62";
-
-This is really odd. I can still build the cargo dependencies successfully with the old hash:
-
-```
-❯ nix-build -A python3Packages.cryptography.cargoDeps --check
-[...]
-/nix/store/fri4y3fiyadjvsyxmwn15f69rbcssm51-cryptography-3.4.7-vendor.tar.gz
-```
-
-However, stubbing a fake hash gives the new hash (`1m6smky5...`). The tarballs and unpacked tar files differ. However, the contents of the unpacked tarballs are identical, as well as `ls -lR` output (so, doesn't seem to be any visible metadata change).
+Hi, I just tried the binary on my machine from master, looks ok, but it is not an aarch64.
+I will look into it, but I won't be able to verify the behavior on this arch
