@@ -1,15 +1,19 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: haskellPackages.tensorflow: 2020-05-22 -> 2020-11-14
-Date: Wed, 14 Apr 2021 13:10:25 +0000
-Message-ID: <111399.closed.1618405825@nixpkgs.nixlore.dev>
-In-Reply-To: <111399@nixpkgs.nixlore.dev>
-References: <111399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/nebula: add basic module
+Date: Sat, 17 Apr 2021 19:59:31 +0000
+Message-ID: <111518.r638271520@nixpkgs.nixlore.dev>
+In-Reply-To: <111518@nixpkgs.nixlore.dev>
+References: <111518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111399
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111518#pullrequestreview-638271520
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
