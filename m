@@ -1,37 +1,94 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] subversion_1_10: 1.10.6 -> 1.10.7
-Date: Sat, 17 Apr 2021 09:57:01 +0000
-Message-ID: <119695.patch.b660a15ba884@nixpkgs.nixlore.dev>
-In-Reply-To: <119695@nixpkgs.nixlore.dev>
-References: <119695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtools: 4.0.26 -> 4.0.27
+Date: Sat, 17 Apr 2021 10:05:43 +0000
+Message-ID: <119693.c821799802@nixpkgs.nixlore.dev>
+In-Reply-To: <119693@nixpkgs.nixlore.dev>
+References: <119693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119695/commits/b660a15ba8845592942589f4d5d215134d8bd7b2
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119693#issuecomment-821799802
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2020-17525.
+Result of `nixpkgs-review pr 119693` at 63eda681 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Release announcement:
-https://lists.apache.org/thread.html/r86eb93bd4e12c126203f61e9bd42f9a3905117842b481d20e15fd61f%40%3Cannounce.subversion.apache.org%3E
----
- pkgs/applications/version-management/subversion/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  1 package marked as broken and skipped:
 
-diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
-index d6cad454026c..18eaea0dd60a 100644
---- a/pkgs/applications/version-management/subversion/default.nix
-+++ b/pkgs/applications/version-management/subversion/default.nix
-@@ -112,8 +112,8 @@ let
- 
- in {
-   subversion_1_10 = common {
--    version = "1.10.6";
--    sha256 = "19zc215mhpnm92mlyl5jbv57r5zqp6cavr3s2g9yglp6j4kfgj0q";
-+    version = "1.10.7";
-+    sha256 = "1nhrd8z6c94sc0ryrzpyd98qdn5a5g3x0xv1kdb9da4drrk8y2ww";
-     extraBuildInputs = [ lz4 utf8proc ];
-   };
- 
+- multibootusb
+
+  9 packages built successfully:
+
+- fwanalyzer
+- fwup
+- gnome3.gnome-boxes
+- ipxe
+- memtest86-efi
+- mtools
+- syslinux
+- unetbootin
+- wimlib
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/filesystems/mtools/default.nix:19:3:
+```
+   |
+19 |   meta = with lib; {
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/filesystems/mtools/default.nix:23:5:
+```
+   |
+23 |     license = licenses.gpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 119693` at 63eda681 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages marked as broken and skipped:
+
+- multibootusb
+- unetbootin
+- wimlib
+
+  5 packages built successfully:
+
+- fwanalyzer
+- fwup
+- gnome3.gnome-boxes
+- memtest86-efi
+- mtools
+
+  2 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/filesystems/mtools/default.nix:23:5:
+```
+   |
+23 |     license = licenses.gpl3;
+   |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/filesystems/mtools/default.nix:19:3:
+```
+   |
+19 |   meta = with lib; {
+   |   ^
+```
