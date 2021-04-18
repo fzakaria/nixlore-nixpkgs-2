@@ -1,19 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-docs: when to prefer passthru.tests over installCheckPhase
-Date: Sun, 18 Apr 2021 10:33:28 +0000
-Message-ID: <119731.c821970131@nixpkgs.nixlore.dev>
-In-Reply-To: <119731@nixpkgs.nixlore.dev>
-References: <119731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kramdown-rfc2629: 1.4.1 -> 1.4.2
+Date: Sun, 18 Apr 2021 10:35:40 +0000
+Message-ID: <119782.c821970364@nixpkgs.nixlore.dev>
+In-Reply-To: <119782@nixpkgs.nixlore.dev>
+References: <119782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119731#issuecomment-821970131
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119782#issuecomment-821970364
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ... ofborg will run the tests for derivations that it builds. That issue seems to say ofbord usually checks derivations it doesn't build at least evaluate correctly, but that that doesn't work for passthru derivations.
+Result of `nixpkgs-review pr 119782` at 908b4c61 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes.
+  3 packages built successfully:
 
-It's easy it overlook and people would assume a ✅  from `ofborg` means that it's okay and nobody notices until it fails on Hydra.
+- rubyPackages.kramdown-rfc2629 (rubyPackages_2_6.kramdown-rfc2629)
+- rubyPackages_2_7.kramdown-rfc2629
+- rubyPackages_3_0.kramdown-rfc2629
