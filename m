@@ -1,42 +1,47 @@
 From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] brscan4: 0.4.9-1 -> 0.4.10-1
-Date: Sun, 18 Apr 2021 17:49:06 +0000
-Message-ID: <119818.patch.f907aadb1d8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] brscan4: minor improvments
+Date: Sun, 18 Apr 2021 17:49:07 +0000
+Message-ID: <119818.patch.d8a256010a18@nixpkgs.nixlore.dev>
 In-Reply-To: <119818@nixpkgs.nixlore.dev>
 References: <119818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119818/commits/f907aadb1d8e5356c4d06867257e41507d4ba222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119818/commits/d8a256010a1898e3da5fa5ed269a4eeb2e502c98
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../graphics/sane/backends/brscan4/default.nix             | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/applications/graphics/sane/backends/brscan4/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/graphics/sane/backends/brscan4/default.nix b/pkgs/applications/graphics/sane/backends/brscan4/default.nix
-index 9713618d79ab..1959713dbe50 100644
+index 1959713dbe50..6fcb58305565 100644
 --- a/pkgs/applications/graphics/sane/backends/brscan4/default.nix
 +++ b/pkgs/applications/graphics/sane/backends/brscan4/default.nix
-@@ -11,16 +11,15 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "brscan4";
--  version = "0.4.9-1";
-+  version = "0.4.10-1";
-   src = {
-     "i686-linux" = fetchurl {
-       url = "http://download.brother.com/welcome/dlf006646/${pname}-${version}.i386.deb";
--      sha256 = "0pkg9aqvnkpjnb9cgzf7lxw2g4jqrf2w98irkv22r0gfsfs3nwma";
-+      sha256 = "sha256-ymIAg+rfSYP5uzsAM1hUYZacJ0PXmKEoljNtb0pgGMw=";
-     };
-     "x86_64-linux" = fetchurl {
--
-       url = "https://download.brother.com/welcome/dlf006645/${pname}-${version}.amd64.deb";
--      sha256 = "0kakkl8rmsi2yr3f8vd1kk8vsl9g2ijhqil1cvvbwrhwgi0b7ai7";
-+      sha256 = "sha256-Gpr5456MCNpyam3g2qPo7S3aEZFMaUGR8bu7YmRY8xk=";
-     };
-   }."${stdenv.hostPlatform.system}";
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libusb-compat-0_1 ];
+   dontBuild = true;
  
+-  patchPhase = ''
++  postPatch = ''
+     ${myPatchElf "opt/brother/scanner/brscan4/brsaneconfig4"}
+ 
+     RPATH=${libusb-compat-0_1.out}/lib
+@@ -44,6 +44,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   installPhase = with lib; ''
++    runHook preInstall
+     PATH_TO_BRSCAN4="opt/brother/scanner/brscan4"
+     mkdir -p $out/$PATH_TO_BRSCAN4
+     cp -rp $PATH_TO_BRSCAN4/* $out/$PATH_TO_BRSCAN4
+@@ -78,6 +79,7 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/etc/udev/rules.d
+     cp -p ${udevRules}/etc/udev/rules.d/*.rules \
+       $out/etc/udev/rules.d
++    runHook postInstall
+   '';
+ 
+   dontStrip = true;
