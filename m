@@ -1,15 +1,33 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backport oauth2_proxy: 6.0.0 -> 7.0.1 [security]
-Date: Sun, 18 Apr 2021 21:05:21 +0000
-Message-ID: <119795.c822061329@nixpkgs.nixlore.dev>
-In-Reply-To: <119795@nixpkgs.nixlore.dev>
-References: <119795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] eternity-engine: 3.42.02 -> 4.02.00
+Date: Sun, 18 Apr 2021 21:08:55 +0000
+Message-ID: <119829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119795#issuecomment-822061329
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119829
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, 7.0.1 should use Go 1.16: https://github.com/oauth2-proxy/oauth2-proxy/pull/1054 (nixpkgs code forces Go 1.15)
+###### Motivation for this change
+
+Version is way too obsolete and unable to run map sets like Heartland by skillsaw.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119829
+base-commit: b9e4b02b388bba1be475b16fa2681c85799fbb66
