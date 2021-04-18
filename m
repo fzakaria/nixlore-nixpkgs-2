@@ -1,31 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: set isSystemUser
-Date: Sun, 18 Apr 2021 14:15:59 +0000
-Message-ID: <119803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: set isSystemUser
+Date: Sun, 18 Apr 2021 14:16:00 +0000
+Message-ID: <119803.patch.15cd5fc57ead@nixpkgs.nixlore.dev>
+In-Reply-To: <119803@nixpkgs.nixlore.dev>
+References: <119803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119803/commits/15cd5fc57ead4d312acbc3edad680ebe4fc0706a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119803
-base-commit: 5a333c5f091b88007caf1041bbb651867a449c5a
+ nixos/modules/services/web-servers/nginx/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 389911ffcce8..b9ff13329550 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -879,6 +879,7 @@ in
+     users.users = optionalAttrs (cfg.user == "nginx") {
+       nginx = {
+         group = cfg.group;
++        isSystemUser = true;
+         uid = config.ids.uids.nginx;
+       };
+     };
