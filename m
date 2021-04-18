@@ -1,30 +1,19 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx: set isSystemUser
-Date: Sun, 18 Apr 2021 14:16:00 +0000
-Message-ID: <119803.patch.15cd5fc57ead@nixpkgs.nixlore.dev>
-In-Reply-To: <119803@nixpkgs.nixlore.dev>
-References: <119803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpcap: fix build on NetBSD
+Date: Sun, 18 Apr 2021 14:25:03 +0000
+Message-ID: <119796.r638335719@nixpkgs.nixlore.dev>
+In-Reply-To: <119796@nixpkgs.nixlore.dev>
+References: <119796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119803/commits/15cd5fc57ead4d312acbc3edad680ebe4fc0706a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119796#pullrequestreview-638335719
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-servers/nginx/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 389911ffcce8..b9ff13329550 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -879,6 +879,7 @@ in
-     users.users = optionalAttrs (cfg.user == "nginx") {
-       nginx = {
-         group = cfg.group;
-+        isSystemUser = true;
-         uid = config.ids.uids.nginx;
-       };
-     };
+LGTM, the worst outcome of this is converting an evaluation failure into a build failure for some platforms.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
