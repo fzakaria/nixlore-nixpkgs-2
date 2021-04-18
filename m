@@ -1,33 +1,42 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytest-subprocess: 1.0.1 -> 1.1.0
-Date: Sun, 18 Apr 2021 18:42:03 +0000
-Message-ID: <119823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytest-subprocess: 1.0.1 -> 1.1.0
+Date: Sun, 18 Apr 2021 18:42:04 +0000
+Message-ID: <119823.patch.b66295b80a42@nixpkgs.nixlore.dev>
+In-Reply-To: <119823@nixpkgs.nixlore.dev>
+References: <119823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119823/commits/b66295b80a423953a02d1d8d23613c2a6f6ba9ea
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/aklajnert/pytest-subprocess/releases/tag/1.1.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119823
-base-commit: 415dbdd71c566d4336a792da1eeb0af9b7b34e5d
+ .../python-modules/pytest-subprocess/default.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-subprocess/default.nix b/pkgs/development/python-modules/pytest-subprocess/default.nix
+index d0c54c1acfb4..aeacd084eec1 100644
+--- a/pkgs/development/python-modules/pytest-subprocess/default.nix
++++ b/pkgs/development/python-modules/pytest-subprocess/default.nix
+@@ -10,15 +10,15 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest-subprocess";
+-  version = "1.0.1";
++  version = "1.1.0";
+ 
+-  disabled = pythonOlder "3.4";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "aklajnert";
+     repo = "pytest-subprocess";
+     rev = version;
+-    sha256 = "16ghwyv1vy45dd9cysjvcvvpm45958x071id2qrvgaziy2j6yx3j";
++    sha256 = "sha256-r6WNDdvZAHMG1kPtLJlCwvhbVG1gC1NEvRfta+Chxnk=";
+   };
+ 
+   buildInputs = [
