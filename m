@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] netbsd.sys: fix build
-Date: Sun, 18 Apr 2021 16:48:10 +0000
-Message-ID: <119793.c822022089@nixpkgs.nixlore.dev>
-In-Reply-To: <119793@nixpkgs.nixlore.dev>
-References: <119793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.awkward: 1.1.2 -> 1.2.2
+Date: Sun, 18 Apr 2021 16:49:25 +0000
+Message-ID: <119727.c822022284@nixpkgs.nixlore.dev>
+In-Reply-To: <119727@nixpkgs.nixlore.dev>
+References: <119727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119793#issuecomment-822022089
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119727#issuecomment-822022284
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I've changed my mind and added the `meta.platforms` line.
+`nixpkgs-review` happy, macos 10.14 & nixos x86_64
