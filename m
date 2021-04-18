@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kubernetes: Remove or update the dashboard
-Date: Sun, 18 Apr 2021 23:14:05 +0000
-Message-ID: <101072.c822080829@nixpkgs.nixlore.dev>
-In-Reply-To: <101072@nixpkgs.nixlore.dev>
-References: <101072@nixpkgs.nixlore.dev>
+Subject: Re: fluffychat: flutter-based Matrix client
+Date: Sun, 18 Apr 2021 23:58:17 +0000
+Message-ID: <101111.c822089340@nixpkgs.nixlore.dev>
+In-Reply-To: <101111@nixpkgs.nixlore.dev>
+References: <101111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101072#issuecomment-822080829
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101111#issuecomment-822089340
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+No, this isn't.
