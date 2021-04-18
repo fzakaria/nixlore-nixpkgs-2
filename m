@@ -1,27 +1,22 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nnn: don't make supported tools a requirement
-Date: Sun, 18 Apr 2021 17:59:12 +0000
-Message-ID: <119816.rc615432905@nixpkgs.nixlore.dev>
-In-Reply-To: <119816.rc615431722@nixpkgs.nixlore.dev>
-References: <119816@nixpkgs.nixlore.dev> <119816.rc615431722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] python3Packages.pikepdf: add patch for CVE-2021-29421
+Date: Sun, 18 Apr 2021 18:01:04 +0000
+Message-ID: <119787.rc615433123@nixpkgs.nixlore.dev>
+In-Reply-To: <119787.rc615428871@nixpkgs.nixlore.dev>
+References: <119787@nixpkgs.nixlore.dev> <119787.rc615428871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119816#discussion_r615432905
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119787#discussion_r615433123
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/nnn/default.nix b/pkgs/applications/misc/nnn/default.nix
-> @@ -1,48 +1,97 @@
-> [...]
-> +      ++ lib.optional withIcons [ "O_ICONS=1" ]
-> +      ++ lib.optional withNerdIcons [ "O_NERD=1" ];
-> +
-> +    # shell completions
-> +    postInstall = ''
-> +      install -Dm555 misc/auto-completion/bash/nnn-completion.bash $out/share/bash-completion/completions/nnn.bash
-> +      install -Dm555 misc/auto-completion/zsh/_nnn -t $out/share/zsh/site-functions
-> +      install -Dm555 misc/auto-completion/fish/nnn.fish -t $out/share/fish/vendor_completions.d
+> diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
+> @@ -2,6 +2,7 @@
+>  , buildPythonPackage
+>  , defusedxml
+>  , fetchPypi
+> +, fetchpatch
 
-Fixed.
+Oh yeah. Duh.
