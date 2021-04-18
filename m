@@ -1,71 +1,67 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] boringssl: 2019-12-04 -> 2021-04-18
-Date: Sun, 18 Apr 2021 16:57:49 +0000
-Message-ID: <119813.patch.11838150a711@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nginxQuic: init
+Date: Sun, 18 Apr 2021 16:57:50 +0000
+Message-ID: <119813.patch.4a3bb1868364@nixpkgs.nixlore.dev>
 In-Reply-To: <119813@nixpkgs.nixlore.dev>
 References: <119813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119813/commits/11838150a711e52b3a914c7331eb80e748a6338f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119813/commits/4a3bb18683644848ca3b0fc7eca23b4927ab3d89
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../libraries/boringssl/default.nix           | 33 ++++++++++++++-----
- 1 file changed, 25 insertions(+), 8 deletions(-)
+ pkgs/servers/http/nginx/quic.nix | 21 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  9 +++++++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/servers/http/nginx/quic.nix
 
-diff --git a/pkgs/development/libraries/boringssl/default.nix b/pkgs/development/libraries/boringssl/default.nix
-index aa3eeef48a55..f8c27f96dcc1 100644
---- a/pkgs/development/libraries/boringssl/default.nix
-+++ b/pkgs/development/libraries/boringssl/default.nix
-@@ -1,22 +1,39 @@
--{ lib, stdenv, fetchgit, cmake, perl, go }:
-+{ lib
-+, stdenv
-+, fetchgit
-+, cmake
-+, ninja
-+, perl
-+, buildGoModule
-+}:
- 
- # reference: https://boringssl.googlesource.com/boringssl/+/2661/BUILDING.md
--stdenv.mkDerivation {
-+buildGoModule {
-   pname = "boringssl";
--  version = "2019-12-04";
-+  version = "2021-04-18";
- 
-   src = fetchgit {
-     url    = "https://boringssl.googlesource.com/boringssl";
--    rev    = "243b5cc9e33979ae2afa79eaa4e4c8d59db161d4";
--    sha256 = "1ak27dln0zqy2vj4llqsb99g03sk0sg25wlp09b58cymrh3gccvl";
-+    rev    = "468cde90ca58421d63f4dfeaebcf8bb3fccb4127";
-+    sha256 = "0gaqcbvp6r5fq265mckmg0i0rjab0bhxkxcvfxp3ar5dm7q88w39";
-   };
- 
--  nativeBuildInputs = [ cmake perl go ];
-+  nativeBuildInputs = [ cmake ninja perl ];
- 
--  makeFlags = [ "GOCACHE=$(TMPDIR)/go-cache" ];
-+  vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
+diff --git a/pkgs/servers/http/nginx/quic.nix b/pkgs/servers/http/nginx/quic.nix
+new file mode 100644
+index 000000000000..062520a3d13e
+--- /dev/null
++++ b/pkgs/servers/http/nginx/quic.nix
+@@ -0,0 +1,21 @@
++{ callPackage, fetchhg, boringssl, ... } @ args:
 +
-+  # hack to get both go and cmake configure phase
-+  # (if we use postConfigure then cmake will loop runHook postConfigure)
-+  preBuild = ''
-+    cmakeConfigurePhase
++callPackage ./generic.nix args {
++  src = fetchhg {
++    url = "https://hg.nginx.org/nginx-quic";
++    rev = "47a43b011dec"; # branch=quic
++    sha256 = "1d4d1v4zbnf5qlfl79pi7sficn1h7zm6kk7llm24yyhlsvssz10x";
++  };
++
++  preConfigure = ''
++    ln -s auto/configure configure
 +  '';
 +
-+  buildPhase = ''
-+    ninjaBuildPhase
-+  '';
++  configureFlags = [
++    "--with-http_v3_module"
++    "--with-http_quic_module"
++    "--with-stream_quic_module"
++  ];
++
++  version = "quic";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 46b33f6ab7f9..a01eb941592a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18679,6 +18679,15 @@ in
  
-   # CMAKE_OSX_ARCHITECTURES is set to x86_64 by Nix, but it confuses boringssl on aarch64-linux.
--  cmakeFlags = lib.optionals (stdenv.isLinux) [ "-DCMAKE_OSX_ARCHITECTURES=" ];
-+  cmakeFlags = [ "-GNinja" ] ++ lib.optionals (stdenv.isLinux) [ "-DCMAKE_OSX_ARCHITECTURES=" ];
+   nginx = nginxStable;
  
-   installPhase = ''
-     mkdir -p $bin/bin $out/include $out/lib
++  nginxQuic = callPackage ../servers/http/nginx/quic.nix {
++    withPerl = false;
++    # We don't use `with` statement here on purpose!
++    # See https://github.com/NixOS/nixpkgs/pull/10474/files#r42369334
++    modules = [ nginxModules.rtmp nginxModules.dav nginxModules.moreheaders ];
++    # Use latest boringssl to allow http3 support
++    openssl = boringssl;
++  };
++
+   nginxStable = callPackage ../servers/http/nginx/stable.nix {
+     withPerl = false;
+     # We don't use `with` statement here on purpose!
