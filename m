@@ -1,69 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traitor: init at 0.0.3
-Date: Sun, 18 Apr 2021 12:08:30 +0000
-Message-ID: <119792.patch.1c038b1c5abf@nixpkgs.nixlore.dev>
-In-Reply-To: <119792@nixpkgs.nixlore.dev>
-References: <119792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] netbsd.sys: fix build
+Date: Sun, 18 Apr 2021 12:09:09 +0000
+Message-ID: <119793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119792/commits/1c038b1c5abf834400a95154384e9a0f6c8f1a88
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119793
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/traitor/default.nix | 30 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/tools/security/traitor/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/traitor/default.nix b/pkgs/tools/security/traitor/default.nix
-new file mode 100644
-index 000000000000..8718c92cd3d7
---- /dev/null
-+++ b/pkgs/tools/security/traitor/default.nix
-@@ -0,0 +1,30 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "traitor";
-+  version = "0.0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "liamg";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0mffh4k87ybl0mpglgi2yfwksygrh62mcmkcmfcbszlh5pagsch1";
-+  };
-+
-+  vendorSha256 = null;
-+
-+  meta = with lib; {
-+    description = "Automatic Linux privilege escalation";
-+    longDescription = ''
-+      Automatically exploit low-hanging fruit to pop a root shell. Traitor packages
-+      up a bunch of methods to exploit local misconfigurations and vulnerabilities
-+      (including most of GTFOBins) in order to pop a root shell.
-+    '';
-+    homepage = "https://github.com/liamg/traitor";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 565f68e9206e..8f02c1a63052 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9138,6 +9138,8 @@ in
- 
-   tradcpp = callPackage ../development/tools/tradcpp { };
- 
-+  traitor = callPackage ../tools/security/traitor { };
-+
-   tre = callPackage ../development/libraries/tre { };
- 
-   tremor-rs = callPackage ../tools/misc/tremor-rs { };
+Tested with
+
+    nix-build -A pkgsCross.x86_64-netbsd.netbsd.sys
+
+I haven't tested what happens if I try to build it on Linux without going through pkgsCross.
+
+Note that despite the comment above the package definition, this is **not** the full NetBSD kernel, only the headers, firmware and bootloader.  I would like it to also build the kernel, but haven't managed to get that working yet (but I'm probably close).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119793
+base-commit: 2095c2cd0da9e780bd4b1bccf5335e43ceb2cca5
