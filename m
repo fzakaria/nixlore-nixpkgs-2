@@ -1,45 +1,33 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "yvt" <yvt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zrepl: 0.3.1 -> 0.4.0
-Date: Sun, 18 Apr 2021 15:56:15 +0000
-Message-ID: <119808.patch.6b68b969760b@nixpkgs.nixlore.dev>
-In-Reply-To: <119808@nixpkgs.nixlore.dev>
-References: <119808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spin: enable darwin support
+Date: Sun, 18 Apr 2021 16:05:12 +0000
+Message-ID: <119809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119808/commits/6b68b969760bc90a65398587c7747cfc2ea6a8e9
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119809
+X-GitHub-Login: yvt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zrepl/zrepl/compare/v0.3.1...v0.4.0
+###### Motivation for this change
 
-Most notably (IMO), a new status UI!
+`spin` is marked as being only supported on Linux, but it's actually fully functional on Darwin as well.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/backup/zrepl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/backup/zrepl/default.nix b/pkgs/tools/backup/zrepl/default.nix
-index 8d5a51598774..a7111633545e 100644
---- a/pkgs/tools/backup/zrepl/default.nix
-+++ b/pkgs/tools/backup/zrepl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "zrepl";
--  version = "0.3.1";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "zrepl";
-     repo = "zrepl";
-     rev = "v${version}";
--    sha256 = "sha256-wtUL8GGSJxn9yEdyTWKtkHODfxxLOxojNPlPLRjI9xo=";
-+    sha256 = "5Bp8XGCjibDJgeAjW98rcABuddI+CV4Fh3hFJaKKwbo=";
-   };
- 
--  vendorSha256 = "sha256-4LBX0bD8qirFaFkV52QFU50lEW4eae6iObIa5fFT/wA=";
-+  vendorSha256 = "MwmYiK2z7ZK5kKBZV7K6kCZRSd7v5Sgjoih1eeOh6go=";
- 
-   subPackages = [ "." ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/119809
+base-commit: f71101e0c74a13763ca4acf7676cf66a479d0894
