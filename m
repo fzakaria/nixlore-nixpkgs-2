@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Make cross stdenv with llvmPackages_7 and useLLVM work again
-Date: Sat, 17 Apr 2021 23:59:19 +0000
-Message-ID: <119717.merged.1618703959@nixpkgs.nixlore.dev>
-In-Reply-To: <119717@nixpkgs.nixlore.dev>
-References: <119717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ostree: fix TLS errors
+Date: Sun, 18 Apr 2021 00:14:11 +0000
+Message-ID: <119661.c821906465@nixpkgs.nixlore.dev>
+In-Reply-To: <119661@nixpkgs.nixlore.dev>
+References: <119661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119717
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119661#issuecomment-821906465
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d4d49c1066a698ba618874ccd0054a7e9bb48970.
+I'm not sure. If you mean "is this broken in 20.09" then I just checked and yes, there's the same problem. I don't know how much anyone uses ostree directly though, and it works fine when used through flatpak for some reason, so it might not be important to backport this fix.
