@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screenkey: 1.2 -> 1.4
-Date: Sun, 18 Apr 2021 17:34:04 +0000
-Message-ID: <119805.merged.1618767244@nixpkgs.nixlore.dev>
-In-Reply-To: <119805@nixpkgs.nixlore.dev>
-References: <119805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remake: 4.1 -> 4.3
+Date: Sun, 18 Apr 2021 17:36:29 +0000
+Message-ID: <119737.c822029372@nixpkgs.nixlore.dev>
+In-Reply-To: <119737@nixpkgs.nixlore.dev>
+References: <119737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119805
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119737#issuecomment-822029372
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67194df0d75d54584f7d2180345c83ab06243cd4.
+OK, I'll use the release tarball.
