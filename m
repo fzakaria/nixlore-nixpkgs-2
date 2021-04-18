@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nginxQuic package and boringssl update
-Date: Sun, 18 Apr 2021 17:07:44 +0000
-Message-ID: <119813.rc615426926@nixpkgs.nixlore.dev>
+Date: Sun, 18 Apr 2021 17:07:58 +0000
+Message-ID: <119813.rc615426966@nixpkgs.nixlore.dev>
 In-Reply-To: <119813.patch.4a3bb1868364@nixpkgs.nixlore.dev>
 References: <119813@nixpkgs.nixlore.dev> <119813.patch.4a3bb1868364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119813#discussion_r615426926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119813#discussion_r615426966
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,5 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  nginxQuic = callPackage ../servers/http/nginx/quic.nix {
 > +    withPerl = false;
-> +    # We don't use `with` statement here on purpose!
-> +    # See https://github.com/NixOS/nixpkgs/pull/10474/files#r42369334
-> +    modules = [ nginxModules.rtmp nginxModules.dav nginxModules.moreheaders ];
 
-How should I change the quic package in the module? I would need to copy this expression and adapt it right? Maybe we should mention this.
+I am curious why perl is disabled?
