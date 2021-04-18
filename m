@@ -1,37 +1,30 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] netbsd.uuencode: init at 8.0
-Date: Sun, 18 Apr 2021 12:09:11 +0000
-Message-ID: <119793.patch.05e8b0de1a94@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] netbsd.sys: add missing uudecode dependency
+Date: Sun, 18 Apr 2021 12:09:12 +0000
+Message-ID: <119793.patch.8603012521b9@nixpkgs.nixlore.dev>
 In-Reply-To: <119793@nixpkgs.nixlore.dev>
 References: <119793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119793/commits/05e8b0de1a94d47ef073ae791f7494bd0b3fc5e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119793/commits/8603012521b9ef7e758580de25e5e70ae650b045
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required to build the NetBSD kernel.
 ---
- pkgs/os-specific/bsd/netbsd/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/os-specific/bsd/netbsd/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index 4e4d5bb1b7fe..7576d4a75cb9 100644
+index 7576d4a75cb9..7688f7db5da8 100644
 --- a/pkgs/os-specific/bsd/netbsd/default.nix
 +++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -379,6 +379,13 @@ let
-       (fetchNetBSD "tools/Makefile.host" "8.0" "1p23dsc4qrv93vc6gzid9w2479jwswry9qfn88505s0pdd7h6nvp")
-     ];
-   };
-+
-+  uudecode = mkDerivation {
-+    path = "usr.bin/uudecode";
-+    version = "8.0";
-+    sha256 = "00a3zmh15pg4vx6hz0kaa5mi8d2b1sj4h512d7p6wbvxq6mznwcn";
-+    NIX_CFLAGS_COMPILE = lib.optional stdenv.isLinux "-DNO_BASE64";
-+  };
-   ##
-   ## END COMMAND LINE TOOLS
-   ##
+@@ -417,6 +417,7 @@ let
+     version = "8.0";
+     sha256 = "123ilg8fqmp69bw6bs6nh98fpi1v2n9lamrzar61p27ji6sj7g0w";
+     propagatedBuildInputs = [ include ];
++    nativeBuildInputs = [ makeMinimal install tsort lorder statHook uudecode ];
+     #meta.platforms = lib.platforms.netbsd;
+     extraPaths = [ common.src ];
+     MKKMOD = "no";
