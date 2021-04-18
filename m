@@ -1,27 +1,23 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: Remove CONFIG_BLK_DEV_RAM=y (remove /dev/ram* devices)
-Date: Sun, 18 Apr 2021 19:49:18 +0000
-Message-ID: <119770.c822049990@nixpkgs.nixlore.dev>
-In-Reply-To: <119770@nixpkgs.nixlore.dev>
-References: <119770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] displaylink: 5.3.1 -> 5.4.0 (+evdi)
+Date: Sun, 18 Apr 2021 19:50:01 +0000
+Message-ID: <119664.r638361857@nixpkgs.nixlore.dev>
+In-Reply-To: <119664@nixpkgs.nixlore.dev>
+References: <119664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119770#issuecomment-822049990
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119664#pullrequestreview-638361857
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It probably should be enabled as a module, rather than disabled.
+looks like evdi has dropped support for `4.14` and `4.9`, please update the `broken` attribute
 
-It is a tristate option.
-
- - https://github.com/torvalds/linux/blob/f5ce0466dc96326e07b52b8fc170c91bc234beb3/drivers/block/Kconfig#L285-L303
-
-> To compile this driver as a module, choose M here: the module will be called brd. An alias "rd" has been defined for historical reasons.
-
-This way, if this change breaks a user's workflow, it will be only a module away, rather than a kernel rebuild away.
-
-* * *
-
-Quick edit: Oh, this might not be disabling it. A build needs to be looked at. It might automatically be enabled as a module by the kernel config script.
+```
+  broken = versionOlder kernel.version "4.19" || stdenv.isAarch64;
+```
+```
+3 packages failed to build:
+displaylink linuxPackages_4_14.evdi linuxPackages_4_9.evdi
+```
