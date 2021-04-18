@@ -1,27 +1,27 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remake: 4.1 -> 4.3
-Date: Sun, 18 Apr 2021 17:55:57 +0000
-Message-ID: <119737.rc615432441@nixpkgs.nixlore.dev>
-In-Reply-To: <119737.rc615353006@nixpkgs.nixlore.dev>
-References: <119737@nixpkgs.nixlore.dev> <119737.rc615353006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nnn: don't make supported tools a requirement
+Date: Sun, 18 Apr 2021 17:59:12 +0000
+Message-ID: <119816.rc615432905@nixpkgs.nixlore.dev>
+In-Reply-To: <119816.rc615431722@nixpkgs.nixlore.dev>
+References: <119816@nixpkgs.nixlore.dev> <119816.rc615431722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119737#discussion_r615432441
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119816#discussion_r615432905
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/remake/default.nix b/pkgs/development/tools/build-managers/remake/default.nix
-> @@ -1,27 +1,68 @@
+> diff --git a/pkgs/applications/misc/nnn/default.nix b/pkgs/applications/misc/nnn/default.nix
+> @@ -1,48 +1,97 @@
 > [...]
-> +    owner = "rocky";
-> +    repo = "remake";
-> +    rev = "release_${remakeVersion}%2Bdbg-${dbgVersion}";
-> +    sha256 = "0fidz2jpy2c9pn16xv485jv575kikhs0dlcdh1qfl5l8xv1px79a";
-> +  };
-> +  po_files = fetchftpdir {
-> +    url = "http://translationproject.org/latest/make";
-> +    sha256 = "0y8sw9isjmbb8466lh14sk70zl49nyql2nf6494ln6083jzsgcil";
+> +      ++ lib.optional withIcons [ "O_ICONS=1" ]
+> +      ++ lib.optional withNerdIcons [ "O_NERD=1" ];
+> +
+> +    # shell completions
+> +    postInstall = ''
+> +      install -Dm555 misc/auto-completion/bash/nnn-completion.bash $out/share/bash-completion/completions/nnn.bash
+> +      install -Dm555 misc/auto-completion/zsh/_nnn -t $out/share/zsh/site-functions
+> +      install -Dm555 misc/auto-completion/fish/nnn.fish -t $out/share/fish/vendor_completions.d
 
-The general question is still open, but for remake the choice is made.
+Fixed.
