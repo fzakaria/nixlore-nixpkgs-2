@@ -1,22 +1,32 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-docs: when to prefer passthru.tests over installCheckPhase
-Date: Sun, 18 Apr 2021 23:56:04 +0000
-Message-ID: <119731.c822089022@nixpkgs.nixlore.dev>
-In-Reply-To: <119731@nixpkgs.nixlore.dev>
-References: <119731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mbedtls: 2.16.9 -> 2.26.0
+Date: Sun, 18 Apr 2021 23:58:44 +0000
+Message-ID: <119838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119731#issuecomment-822089022
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119838
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On discourse I said:
-> the nixpkgs manual ... is thin on how you’d write a test from scratch or what would be meaningful.
+###### Motivation for this change
+Progress in the julia packaging (https://github.com/NixOS/nixpkgs/pull/117881) has revealed that nixpkg's version of mbedtls is a few months old. Julia 1.6 now requires >= 2.24.0.
 
-This PR is already a well-scoped stepwise improvement that bites off a big part of `how you'd write a test from scratch`, so I decided to sketch out how I think about `what would be meaningful` in case it helps clarify whether anything is missing or should be shaded differently? I don't want to force a broader scope or gum the PR up, so I'm posting it in the discourse thread: https://discourse.nixos.org/t/contributor-retention/12412/75
+###### Things done
 
-The main place I think it intersects with the how-to documentation already in this PR:
-- Without a resource covering what to test, I imagine some readers will see the help/version example here as a straightforward example of a test that is good/desirable or at least acceptable. It might be good to drop some breadcrumbs about where it sits on the various scales (Is it just a trivial example that was once acceptable but would get laughed out of PR review these days? Is it the minimum-meaningful test, or all we should aspire until everything is at this level?)
-    - If it is trivial, saying so is probably enough. If it is meaningful, a quick high-level note on ~why it's meaningful might be a good stop-gap for orienting people towards appropriate values?
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119838
+base-commit: 5cacbc77323d3871c2fbdad33f6f216bd65bfdaf
