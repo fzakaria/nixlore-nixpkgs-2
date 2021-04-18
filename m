@@ -1,19 +1,123 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] netbsd.sys: fix build
-Date: Sun, 18 Apr 2021 13:05:36 +0000
-Message-ID: <119793.c821988812@nixpkgs.nixlore.dev>
-In-Reply-To: <119793@nixpkgs.nixlore.dev>
-References: <119793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mpir: Add --enable-fat build option
+Date: Sun, 18 Apr 2021 13:08:29 +0000
+Message-ID: <119791.c821989249@nixpkgs.nixlore.dev>
+In-Reply-To: <119791@nixpkgs.nixlore.dev>
+References: <119791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119793#issuecomment-821988812
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119791#issuecomment-821989249
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Native compilation on x86_64-linux fails
+Result of `nixpkgs-review pr 119791` at a2760598 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think that's fine.  This package should probably be NetBSD-only, but the meta.platforms line is commented out for some reason.  I'd like to leave it that way for now until I have a better handle on why that might have been.
+  10 packages marked as broken and skipped:
 
-Sound okay to you?
+- gnuradio3_7
+- gnuradio3_7Packages.ais
+- gnuradio3_7Packages.gnuradio
+- gnuradio3_7Packages.gsm
+- gnuradio3_7Packages.limesdr
+- gnuradio3_7Packages.nacl
+- gnuradio3_7Packages.osmosdr
+- gnuradio3_7Packages.rds
+- libsForQt512.alkimia
+- polymake
+
+  16 packages skipped due to time constraints:
+
+- arb
+- gfan
+- gnss-sdr
+- gnuradio
+- gnuradio3_7Minimal
+- gnuradio3_8
+- gnuradio3_8Minimal
+- gnuradio3_8Packages.gnuradio
+- gnuradio3_8Packages.limesdr
+- gnuradio3_8Packages.osmosdr
+- ...
+
+  10 packages built successfully:
+
+- flint
+- kmymoney
+- libsForQt5.alkimia (libsForQt515.alkimia ,plasma5Packages.alkimia)
+- libsForQt514.alkimia
+- mpir
+- pynac
+- python38Packages.symengine
+- python39Packages.symengine
+- singular
+- symengine
+
+  1 suggestion:
+
+- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
+
+`configureFlags` cannot contain spaces, please use `configureFlagsArray` in Bash.
+
+Near pkgs/development/libraries/mpir/default.nix:14:3:
+```
+   |
+14 |   configureFlags = [ "--enable-cxx --enable-fat" ];
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 119791` at a2760598 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  9 packages marked as broken and skipped:
+
+- gnuradio3_7
+- gnuradio3_7Packages.ais
+- gnuradio3_7Packages.gnuradio
+- gnuradio3_7Packages.gsm
+- gnuradio3_7Packages.limesdr
+- gnuradio3_7Packages.nacl
+- gnuradio3_7Packages.osmosdr
+- gnuradio3_7Packages.rds
+- libsForQt512.alkimia
+
+  19 packages skipped due to time constraints:
+
+- arb
+- gfan
+- gnss-sdr
+- gnuradio
+- gnuradio3_7Minimal
+- gnuradio3_8
+- gnuradio3_8Minimal
+- gnuradio3_8Packages.gnuradio
+- gnuradio3_8Packages.limesdr
+- gnuradio3_8Packages.osmosdr
+- ...
+
+  10 packages built successfully:
+
+- flint
+- kmymoney
+- libsForQt5.alkimia (libsForQt515.alkimia ,plasma5Packages.alkimia)
+- libsForQt514.alkimia
+- mpir
+- pynac
+- python38Packages.symengine
+- python39Packages.symengine
+- singular
+- symengine
+
+  1 suggestion:
+
+- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
+
+`configureFlags` cannot contain spaces, please use `configureFlagsArray` in Bash.
+
+Near pkgs/development/libraries/mpir/default.nix:14:3:
+```
+   |
+14 |   configureFlags = [ "--enable-cxx --enable-fat" ];
+   |   ^
+```
