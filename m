@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sway (1.6) / wlroots (0.13.0) broke screen sharing and gnome3 pinentry popups
-Date: Sun, 18 Apr 2021 13:08:56 +0000
-Message-ID: <119445.c821989297@nixpkgs.nixlore.dev>
-In-Reply-To: <119445@nixpkgs.nixlore.dev>
-References: <119445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] searx: 0.18.0 -> 1.0.0
+Date: Sun, 18 Apr 2021 13:12:22 +0000
+Message-ID: <119529.r638329487@nixpkgs.nixlore.dev>
+In-Reply-To: <119529@nixpkgs.nixlore.dev>
+References: <119529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119445#issuecomment-821989297
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119529#pullrequestreview-638329487
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/screen-sharing-with-wayland-gnome/12449/4
+Builds, macos 10.14 & nixos tests pass, x86_64.
+
+If you really wanted to get _some_ assurance back without the `checkPhase` you could add a `pythonImportsCheck`. I realize this is more an application than a module, but the `toPythonModule` implies that it is used as a module in at least some capacity.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
