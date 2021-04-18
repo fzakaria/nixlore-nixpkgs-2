@@ -1,34 +1,40 @@
-From: "LuisChDev" <LuisChDev@users.noreply.github.com>
+From: "Luis Chavarriaga" <luischa123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] H, inline-r: not broken
-Date: Sun, 18 Apr 2021 07:01:05 +0000
-Message-ID: <119775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] H, inline-r: not broken
+Date: Sun, 18 Apr 2021 07:01:06 +0000
+Message-ID: <119775.patch.affe735b7758@nixpkgs.nixlore.dev>
+In-Reply-To: <119775@nixpkgs.nixlore.dev>
+References: <119775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119775/commits/affe735b775899ede1f6ba4dde5677d655b7d9ea
 X-GitHub-Login: LuisChDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 These packages were marked as broken but build fine and pass their
 respective tests.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119775
-base-commit: c39e723434cab3f7d3e1c74da053f4319d2a976f
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 32561bf51d0f..c0d9d803cd46 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -5951,7 +5951,6 @@ broken-packages:
+   - gw
+   - gyah-bin
+   - gym-http-api
+-  - H
+   - h-booru
+   - h-gpgme
+   - h-reversi
+@@ -7193,7 +7192,6 @@ broken-packages:
+   - inject-function
+   - inline-asm
+   - inline-java
+-  - inline-r
+   - inserts
+   - inspector-wrecker
+   - instana-haskell-trace-sdk
