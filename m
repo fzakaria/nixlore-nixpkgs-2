@@ -1,31 +1,22 @@
-From: "polygon" <polygon@wh2.tu-dresden.de>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mpir: Fix configureFlags to be array
-Date: Sun, 18 Apr 2021 11:59:00 +0000
-Message-ID: <119791.patch.c4d78cea8f11@nixpkgs.nixlore.dev>
-In-Reply-To: <119791@nixpkgs.nixlore.dev>
-References: <119791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtwebengine, webkitgtk: try harder to avoid timeouts
+Date: Sun, 18 Apr 2021 12:06:43 +0000
+Message-ID: <119777.rc615389661@nixpkgs.nixlore.dev>
+In-Reply-To: <119777.patch.b0dae10ba7b8@nixpkgs.nixlore.dev>
+References: <119777@nixpkgs.nixlore.dev> <119777.patch.b0dae10ba7b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119791/commits/c4d78cea8f119eb048e2775a626c1c5f4e7e3b07
-X-GitHub-Login: polygon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119777#discussion_r615389661
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mpir/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+> @@ -236,12 +236,14 @@ qtModule {
+>      sed 's/${lib.head (lib.splitString "-" version)} /${qtCompatVersion} /' -i "$out"/lib/cmake/*/*Config.cmake
+>    '';
+>  
+> +  requiredSystemFeatures = [ "big-parallel" ];
 
-diff --git a/pkgs/development/libraries/mpir/default.nix b/pkgs/development/libraries/mpir/default.nix
-index feb110f7eab2..5e68ad80fc2e 100644
---- a/pkgs/development/libraries/mpir/default.nix
-+++ b/pkgs/development/libraries/mpir/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1fvmhrqdjs925hzr2i8bszm50h00gwsh17p2kn2pi51zrxck9xjj";
-   };
- 
--  configureFlags = [ "--enable-cxx --enable-fat" ];
-+  configureFlags = [ "--enable-cxx" "--enable-fat" ];
- 
-   meta = {
-     inherit version;
+For my own education, what does this do?
