@@ -1,40 +1,37 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge pull request #112953 from r-ryantm/auto-update/oauth2-proxy
-Date: Sun, 18 Apr 2021 12:13:17 +0000
-Message-ID: <119795.patch.a9de2867b3c3@nixpkgs.nixlore.dev>
-In-Reply-To: <119795@nixpkgs.nixlore.dev>
-References: <119795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libpcap: fix build on NetBSD
+Date: Sun, 18 Apr 2021 12:19:27 +0000
+Message-ID: <119796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119795/commits/a9de2867b3c3cc1752cd7a6f251c5e89d6f90fe9
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119796
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oauth2_proxy: 7.0.0 -> 7.0.1
+###### Motivation for this change
 
-(cherry picked from commit 344243bb4737d0301fcd8ce12449b1d6a1933609)
+Tested with
+
+    nix-build -A pkgsCross.x86_64-netbsd.libpcap
+
+On staging.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/servers/oauth2_proxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/oauth2_proxy/default.nix b/pkgs/servers/oauth2_proxy/default.nix
-index 8e57e253435a..7c2bcbe4740a 100644
---- a/pkgs/servers/oauth2_proxy/default.nix
-+++ b/pkgs/servers/oauth2_proxy/default.nix
-@@ -2,12 +2,12 @@
- 
- buildGoModule rec {
-   pname = "oauth2-proxy";
--  version = "7.0.0";
-+  version = "7.0.1";
- 
-   src = fetchFromGitHub {
-     repo = pname;
-     owner = "oauth2-proxy";
--    sha256 = "sha256-yH60mfuYRv31I0DOEtWxqGCzKOwDYsQh4yjvYO3vq3I=";
-+    sha256 = "sha256-PvoCR+JYaQeHlnO6H75LcY7Lszi1nNNe6SCd3sJJ6R4=";
-     rev = "v${version}";
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/119796
+base-commit: faab9ed66b27a1c191cf8cd5135a167ec2100191
