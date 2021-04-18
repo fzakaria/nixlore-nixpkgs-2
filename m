@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] react-static: init at 7.5.3
-Date: Sun, 18 Apr 2021 17:37:27 +0000
-Message-ID: <119807.merged.1618767447@nixpkgs.nixlore.dev>
-In-Reply-To: <119807@nixpkgs.nixlore.dev>
-References: <119807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] backport oauth2_proxy: 6.0.0 -> 7.0.1 [security]
+Date: Sun, 18 Apr 2021 17:38:11 +0000
+Message-ID: <119795.c822029625@nixpkgs.nixlore.dev>
+In-Reply-To: <119795@nixpkgs.nixlore.dev>
+References: <119795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119807
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119795#issuecomment-822029625
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef77ef9416ce7a4030f7473738bbeeda9d2a05ac.
+Sadly, no: https://github.com/oauth2-proxy/oauth2-proxy/releases/tag/v7.0.0
+Our alternative is keeping this bug and/or marking oauth2-proxy as insecure.
