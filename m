@@ -1,23 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.pysmartapp, python3Packages.pysmartthings, python3Packages.smhi, python3Packages.homeconnect
-Date: Sun, 18 Apr 2021 23:44:52 +0000
-Message-ID: <119628.c822087215@nixpkgs.nixlore.dev>
-In-Reply-To: <119628@nixpkgs.nixlore.dev>
-References: <119628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] seren: init at 0.0.21
+Date: Sun, 18 Apr 2021 23:49:21 +0000
+Message-ID: <119837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119628#issuecomment-822087215
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119837
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You have to split commit d745cea according to the package which is touched and then squash it. In the current situation it would not be possible to revert that commit without additional work if there is a issue with one packages. 
+###### Motivation for this change
+Adds Seren, a great TUI/Ncurses VoIP app to nixpkgs
 
-The commits should be prefixed with `python3Packages.`, e.g., `python3Packages.homeconnect: init at 0.6.3`. The commit for the maintainer list should be like `maintainers: add ulrikstrid`. To be sure check the commit history.
+I compiled using `pkgsCross` for all of the listed `platforms`.
 
-> This is my first PR to nixpkgs, I don't know what's the best practice for adding multiple packages.
+###### Things done
 
-Usually it's more efficient to stick to one topic/issue/package (incl. dependencies) in a PR but there is no hard requirement to do it that way. Smaller PR are easier to review and to update.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-For Home Assistant dependencies it will be required to update the `component-packages` listing and if possible to enable the tests. This means that 8 more commits could be needed here. Sure, collecting multiple packages in one PR save some time when running `nix-review` but there could be a lot of rebasing and wasted time for debugging build failures.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119837
+base-commit: 4216cf5aee04260b8433cc8bd6eecaee8ed1e687
