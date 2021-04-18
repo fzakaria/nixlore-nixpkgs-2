@@ -1,48 +1,41 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [staging] openssl: fix bin installation for static builds
-Date: Sun, 18 Apr 2021 19:28:32 +0000
-Message-ID: <119825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openssl: fix bin installation for static builds
+Date: Sun, 18 Apr 2021 19:28:33 +0000
+Message-ID: <119825.patch.c8e1261e26ce@nixpkgs.nixlore.dev>
+In-Reply-To: <119825@nixpkgs.nixlore.dev>
+References: <119825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119825/commits/c8e1261e26ce0719d43eb67a4c09f11d3840a930
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix bin dir installation for static builds
-
-#119398
-before:
-```
-$ tree /nix/store/zbr5skxl8j7y4xyqr7vip3hj75g5g41m-openssl-1.0.2e-bin/
-/nix/store/zbr5skxl8j7y4xyqr7vip3hj75g5g41m-openssl-1.0.2e-bin/
-├── c_rehash
-└── openssl
-```
-after
-```
-$ tree result-bin
-result-bin
-└── bin
-    ├── c_rehash
-    └── openssl
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119825
-base-commit: 6929a896cf17964216897effe766ba1745ab51c6
+ pkgs/development/libraries/openssl/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index f6d45f66b1af..5ea2817de966 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -123,8 +123,6 @@ let
+       if [ -n "$(echo $out/lib/*.so $out/lib/*.dylib $out/lib/*.dll)" ]; then
+           rm "$out/lib/"*.a
+       fi
+-
+-      mkdir -p $bin
+     '' + lib.optionalString (!stdenv.hostPlatform.isWindows)
+       # Fix bin/c_rehash's perl interpreter line
+       #
+@@ -140,7 +138,8 @@ let
+       substituteInPlace $out/bin/c_rehash --replace ${buildPackages.perl}/bin/perl "/usr/bin/env perl"
+     '' +
+     ''
+-      mv $out/bin $bin/
++      mkdir -p $bin
++      mv $out/bin $bin/bin
+ 
+       mkdir $dev
+       mv $out/include $dev/
