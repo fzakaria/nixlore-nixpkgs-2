@@ -1,27 +1,28 @@
-From: "obfusk" <obfusk@users.noreply.github.com>
+From: "mjsir911" <mjsir911@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jiten: init at 1.0.0
-Date: Sat, 17 Apr 2021 11:04:58 +0000
-Message-ID: <110900.rc615241587@nixpkgs.nixlore.dev>
-In-Reply-To: <110900.rc615002526@nixpkgs.nixlore.dev>
-References: <110900@nixpkgs.nixlore.dev> <110900.rc615002526@nixpkgs.nixlore.dev>
+Subject: Re: package php-with-extensions-7.3.25 be without phpize,and no php-dev package
+Date: Sun, 18 Apr 2021 08:44:25 +0000
+Message-ID: <110826.c821956348@nixpkgs.nixlore.dev>
+In-Reply-To: <110826@nixpkgs.nixlore.dev>
+References: <110826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110900#discussion_r615241587
-X-GitHub-Login: obfusk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110826#issuecomment-821956348
+X-GitHub-Login: mjsir911
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/jiten/default.nix b/pkgs/applications/misc/jiten/default.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +    export JITEN_FINAL=yes            # build & package *.sqlite3
-> +  '';
-> +
-> +  postPatch = ''
-> +    sed -i 's!/bin/bash!'"$(command -v bash)"'!' Makefile jiten/res/jmdict/Makefile
-> +  '';
-> +
-> +  checkPhase = "make test";
+I'm running into this issue, but I need an environment where `php-config` points to a `php` binary that has an additional extension, `tokenizer` built in.
 
-I had to revert that b/c it tries to run Python tests instead of the `test` target from the `Makefile`.
+I understand why this line doesn't work, but my latest attempt at this:
+```nix
+(pkgs.php80.unwrapped.dev.withExtensions ({all, ...}: with all; [tokenizer]))
+```
+
+Doesn't work because `phpWithExtensions`'s `symlinkJoin`'s `paths` is only passed in `php` & not `php.dev`, right?
+
+I think a simple fix would be to add it, but that would bloat the `php` packages and basically undo putting development stuff in `php.dev`. What's the solution?
+
+Ideally `symlinkJoin` could work with multiple outputs, but that seems like a bigger ask & has additional complications
+
+BTW this is all happening because my extension is using `gen_stub.php` during compile-time
