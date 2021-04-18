@@ -1,56 +1,52 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.tlc:_20200328_=E2=86=92_20210316?=
-Date: Sun, 18 Apr 2021 04:16:38 +0000
-Message-ID: <119771.patch.f28e67cab040@nixpkgs.nixlore.dev>
-In-Reply-To: <119771@nixpkgs.nixlore.dev>
-References: <119771@nixpkgs.nixlore.dev>
+Subject: python310: build is broken on macOS
+Date: Sun, 18 Apr 2021 05:00:18 +0000
+Message-ID: <119772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119771/commits/f28e67cab0408ee77732003f093be65a605fde71
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119772
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/tlc/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+This seems to have been broken for a while (before 04f436940c85b68a5dc6b69d93a9aa542cf3bf6c at least).
 
-diff --git a/pkgs/development/coq-modules/tlc/default.nix b/pkgs/development/coq-modules/tlc/default.nix
-index 6bbad1c6c2b1..1e212b44e725 100644
---- a/pkgs/development/coq-modules/tlc/default.nix
-+++ b/pkgs/development/coq-modules/tlc/default.nix
-@@ -1,23 +1,29 @@
- { lib, mkCoqDerivation, coq, version ? null }:
- 
--with lib; mkCoqDerivation {
-+with lib; (mkCoqDerivation {
-   pname = "tlc";
-   owner = "charguer";
-   inherit version;
-   displayVersion = { tlc = false; };
-   defaultVersion = with versions; switch coq.coq-version [
-+    { case = range "8.12" "8.13"; out = "20210316"; }
-     { case = range "8.10" "8.12"; out = "20200328"; }
-     { case = range "8.6"  "8.12"; out = "20181116"; }
-   ] null;
-+  release."20210316".sha256 = "1hlavnx20lxpf2iydbbxqmim9p8wdwv4phzp9ypij93yivih0g4a";
-   release."20200328".sha256 = "16vzild9gni8zhgb3qhmka47f8zagdh03k6nssif7drpim8233lx";
-   release."20181116".sha256 = "032lrbkxqm9d3fhf6nv1kq2z0mqd3czv3ijlbsjwnfh12xck4vpl";
- 
--  installFlags = [ "CONTRIB=$(out)/lib/coq/${coq.coq-version}/user-contrib" ];
--
-   meta = {
-     homepage = "http://www.chargueraud.org/softs/tlc/";
-     description = "A non-constructive library for Coq";
-     license = licenses.free;
-     maintainers = [ maintainers.vbgl ];
-   };
--}
-+}).overrideAttrs (x:
-+  if versionAtLeast x.version "20210316"
-+  then {}
-+  else {
-+    installFlags = [ "CONTRIB=$(out)/lib/coq/${coq.coq-version}/user-contrib" ];
-+  }
-+)
+Build log
+<pre>
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/6qjykfvkri219wk15gjijkfjs9ci0588-Python-3.10.0a5.tar.xz
+source root is Python-3.10.0a5
+setting SOURCE_DATE_EPOCH to timestamp 1612298741 of file Python-3.10.0a5/Misc/NEWS
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+applying patch /nix/store/345r2zz7pgiyk91j89qlf7mhs95jrv6f-no-ldconfig.patch
+patching file Lib/ctypes/util.py
+applying patch /nix/store/lpfs02z2i2hamz9f50p4bz6v0fs0600j-mimetypes.patch
+patching file Lib/mimetypes.py
+applying patch /nix/store/9kwzs3pplms8sijf55sdryypzvic4x1s-python-3.x-distutils-C++.patch
+patching file Lib/_osx_support.py
+patching file Lib/distutils/cygwinccompiler.py
+Hunk #1 succeeded at 123 (offset -2 lines).
+Hunk #2 succeeded at 140 (offset -2 lines).
+Hunk #3 succeeded at 170 (offset -2 lines).
+Hunk #4 succeeded at 310 (offset -2 lines).
+patching file Lib/distutils/sysconfig.py
+Hunk #1 FAILED at 170.
+Hunk #2 FAILED at 187.
+Hunk #3 succeeded at 231 (offset 23 lines).
+2 out of 3 hunks FAILED -- saving rejects to file Lib/distutils/sysconfig.py.rej
+patching file Lib/distutils/unixccompiler.py
+Hunk #3 FAILED at 183.
+1 out of 3 hunks FAILED -- saving rejects to file Lib/distutils/unixccompiler.py.rej
+patching file Makefile.pre.in
+Hunk #1 succeeded at 619 (offset 35 lines).
+</pre>
+
+Perhaps https://github.com/NixOS/nixpkgs/blob/38cef0ba3b4c215cf1d4d03d137c66d948bdf1be/pkgs/development/interpreters/python/cpython/default.nix#L211 and https://github.com/NixOS/nixpkgs/blob/38cef0ba3b4c215cf1d4d03d137c66d948bdf1be/pkgs/development/interpreters/python/cpython/default.nix#L230 need adjusting to include 3.10? Unfortunately I don’t know much about CPython so I don’t feel confident in diagnosing the exact issue or prescribing a resolution for it.
+
+cc @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/119772
