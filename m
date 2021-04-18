@@ -1,33 +1,77 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] not for merge: test if ofborg tests passthru.tests
-Date: Sun, 18 Apr 2021 10:09:29 +0000
-Message-ID: <119784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] not for merge: test if ofborg tests passthru.tests
+Date: Sun, 18 Apr 2021 10:09:30 +0000
+Message-ID: <119784.patch.f6a33cfe9212@nixpkgs.nixlore.dev>
+In-Reply-To: <119784@nixpkgs.nixlore.dev>
+References: <119784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119784/commits/f6a33cfe92127b233170487faf3c17200ffde700
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 please ignore :)
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119784
-base-commit: c6df94ce561456492babc7628042fdc1c5fa0d5a
+ .../networking/seaweedfs/default.nix          | 47 ++++++++++++-------
+ 1 file changed, 29 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/applications/networking/seaweedfs/default.nix b/pkgs/applications/networking/seaweedfs/default.nix
+index 23d2d498d6c0..4b60d10711bc 100644
+--- a/pkgs/applications/networking/seaweedfs/default.nix
++++ b/pkgs/applications/networking/seaweedfs/default.nix
+@@ -1,24 +1,35 @@
+-{ lib, fetchFromGitHub, buildGoModule }:
++{ lib
++, fetchFromGitHub
++, buildGoModule
++, runCommand
++}:
+ 
+-buildGoModule rec {
+-  pname = "seaweedfs";
+-  version = "2.36";
++let
++  seaweedfs = buildGoModule rec {
++    pname = "seaweedfs";
++    version = "2.36";
+ 
+-  src = fetchFromGitHub {
+-    owner = "chrislusf";
+-    repo = "seaweedfs";
+-    rev = version;
+-    sha256 = "sha256-BVn+mV5SjyODcT+O8LXfGA42/Si5+GrdkjP0tAPiuTM=";
+-  };
++    src = fetchFromGitHub {
++      owner = "chrislusf";
++      repo = "seaweedfs";
++      rev = version;
++      sha256 = "sha256-BVn+mV5SjyODcT+O8LXfGA42/Si5+GrdkjP0tAPiuTM=";
++    };
++
++    vendorSha256 = "sha256-qdgnoh+53o3idCfpkEFGK88aUVb2F6oHlSRZncs2hyY=";
+ 
+-  vendorSha256 = "sha256-qdgnoh+53o3idCfpkEFGK88aUVb2F6oHlSRZncs2hyY=";
++    subPackages = [ "weed" ];
+ 
+-  subPackages = [ "weed" ];
++    passthru.tests.check-version = runCommand "weed-version" {} ''
++      ${seaweedfs}/bin/weed version | grep -Fw ${version}x
++      mkdir $out
++    '';
+ 
+-  meta = with lib; {
+-    description = "Simple and highly scalable distributed file system";
+-    homepage = "https://github.com/chrislusf/seaweedfs";
+-    maintainers = [ maintainers.raboof ];
+-    license = licenses.asl20;
++    meta = with lib; {
++      description = "Simple and highly scalable distributed file system";
++      homepage = "https://github.com/chrislusf/seaweedfs";
++      maintainers = [ maintainers.raboof ];
++      license = licenses.asl20;
++    };
+   };
+-}
++in seaweedfs
