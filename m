@@ -1,33 +1,34 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openssl: add BSD cross support
-Date: Sun, 18 Apr 2021 23:14:50 +0000
-Message-ID: <119834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openssl: remove redundant platform check
+Date: Sun, 18 Apr 2021 23:14:51 +0000
+Message-ID: <119834.patch.0c15a756a4ac@nixpkgs.nixlore.dev>
+In-Reply-To: <119834@nixpkgs.nixlore.dev>
+References: <119834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119834/commits/0c15a756a4ac8e1856534514f9288ce560b4d936
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Previously, OpenSSL wouldn't even evaluate when cross-compiling to BSD.  With this change, it still won't build, but should build on x86_64-netbsd once staging is merged.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is already covered by the x86_64-linux check above.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119834
-base-commit: 9162925dc4e26867404a4875286cbfdbcc3d2756
+ pkgs/development/libraries/openssl/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index fda0c71655a6..92f9a1111959 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -77,9 +77,7 @@ let
+                                      (stdenv.hostPlatform.parsed.cpu.bits != 32)
+                                      (toString stdenv.hostPlatform.parsed.cpu.bits)}"
+         else if stdenv.hostPlatform.isLinux
+-          then (if stdenv.hostPlatform.isx86_64
+-            then "./Configure linux-x86_64"
+-            else "./Configure linux-generic${toString stdenv.hostPlatform.parsed.cpu.bits}")
++          then "./Configure linux-generic${toString stdenv.hostPlatform.parsed.cpu.bits}"
+         else if stdenv.hostPlatform.isiOS
+           then "./Configure ios${toString stdenv.hostPlatform.parsed.cpu.bits}-cross"
+         else
