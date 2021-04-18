@@ -1,31 +1,58 @@
-From: "thyol" <thyol@pm.me>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] getty -> autovt
-Date: Sun, 18 Apr 2021 11:49:53 +0000
-Message-ID: <119790.patch.43946a627e52@nixpkgs.nixlore.dev>
-In-Reply-To: <119790@nixpkgs.nixlore.dev>
-References: <119790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kissfft: 131 -> 131.1.0
+Date: Sun, 18 Apr 2021 11:56:51 +0000
+Message-ID: <119758.c821980083@nixpkgs.nixlore.dev>
+In-Reply-To: <119758@nixpkgs.nixlore.dev>
+References: <119758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119790/commits/43946a627e5288f277e91cd79e392982f4713588
-X-GitHub-Login: thyol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119758#issuecomment-821980083
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/ttys/getty.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 119758` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
-index 2480e681de8d..6d2f2b3dffde 100644
---- a/nixos/modules/services/ttys/getty.nix
-+++ b/nixos/modules/services/ttys/getty.nix
-@@ -106,7 +106,7 @@ in
-     # nixos.label would not rebuild manual pages
-     services.getty.greetingLine = mkDefault ''<<< Welcome to NixOS ${config.system.nixos.label} (\m) - \l >>>'';
- 
--    systemd.services."getty@" =
-+    systemd.services."autovt@" =
-       { serviceConfig.ExecStart = [
-           "" # override upstream default with an empty ExecStart
-           (gettyCmd "--noclear --keep-baud %I 115200,38400,9600 $TERM")
+  3 packages built:
+
+- ardour_5
+- kissfft
+- qm-dsp
+
+---
+
+Result of `nixpkgs-review pr 119758` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- ardour_5
+- kissfft
+- qm-dsp
+
+---
+
+Result of `nixpkgs-review pr 119758` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 packages built:
+
+- kissfft
+
+---
+
+Tested on all 3 platforms:
+```sh
+$ nix-build -E '
+with import ./. { };
+
+kissfft.override {
+  datatype = "float";
+  withTools = true;
+  enableOpenmp = true;
+}
+'
+$ ./result/bin/fastconv-float-openmp
+# Doesn't crash
+$ cat ./result/lib/pkgconfig/kissfft.pc
+# Looks fine
+```
