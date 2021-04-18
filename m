@@ -1,27 +1,27 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oh-my-git: init at 0.6.4
-Date: Sun, 18 Apr 2021 06:55:34 +0000
-Message-ID: <119642.rc615352614@nixpkgs.nixlore.dev>
-In-Reply-To: <119642.rc615333705@nixpkgs.nixlore.dev>
-References: <119642@nixpkgs.nixlore.dev> <119642.rc615333705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remake: 4.1 -> 4.3
+Date: Sun, 18 Apr 2021 06:58:33 +0000
+Message-ID: <119737.rc615353006@nixpkgs.nixlore.dev>
+In-Reply-To: <119737.patch.42f339e2143d@nixpkgs.nixlore.dev>
+References: <119737@nixpkgs.nixlore.dev> <119737.patch.42f339e2143d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119642#discussion_r615352614
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119737#discussion_r615353006
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/oh-my-git/default.nix b/pkgs/games/oh-my-git/default.nix
-> @@ -0,0 +1,113 @@
+> diff --git a/pkgs/development/tools/build-managers/remake/default.nix b/pkgs/development/tools/build-managers/remake/default.nix
+> @@ -1,27 +1,68 @@
 > [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://ohmygit.org/";
-> +    description = "An interactive Git learning game";
-> +    license = with licenses; [ blueOak100 ];
-> +    platforms   = [ "x86_64-linux" ];
+> +    owner = "rocky";
+> +    repo = "remake";
+> +    rev = "release_${remakeVersion}%2Bdbg-${dbgVersion}";
+> +    sha256 = "0fidz2jpy2c9pn16xv485jv575kikhs0dlcdh1qfl5l8xv1px79a";
+> +  };
+> +  po_files = fetchftpdir {
+> +    url = "http://translationproject.org/latest/make";
+> +    sha256 = "0y8sw9isjmbb8466lh14sk70zl49nyql2nf6494ln6083jzsgcil";
 
-I can try to get it to run under darwin. For that i need to adjust `godot*` (setting the build `platform`, conditionally adding the linux/darwin specific dependencies (e.g `alsaLib`) and so on.
+`http://translationproject.org/latest/make` seems like a very mutable URL, and will surely soon break. Is there no better URL?
