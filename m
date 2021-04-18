@@ -1,31 +1,102 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbsd: add myself as maintainer
-Date: Sun, 18 Apr 2021 12:31:55 +0000
-Message-ID: <119799.patch.d8a6f55942ab@nixpkgs.nixlore.dev>
-In-Reply-To: <119799@nixpkgs.nixlore.dev>
-References: <119799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] python3Packages.pikepdf: add patch for CVE-2021-29421
+Date: Sun, 18 Apr 2021 12:32:29 +0000
+Message-ID: <119787.c821984629@nixpkgs.nixlore.dev>
+In-Reply-To: <119787@nixpkgs.nixlore.dev>
+References: <119787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119799/commits/d8a6f55942aba0467a7f50003d5549a1e2c819bb
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119787#issuecomment-821984629
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/bsd/netbsd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 119787` at 3e30d017 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index 2aed04c41bdd..d7ee21821090 100644
---- a/pkgs/os-specific/bsd/netbsd/default.nix
-+++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -61,7 +61,7 @@ let
-     builder = ./builder.sh;
- 
-     meta = with lib; {
--      maintainers = with maintainers; [matthewbauer];
-+      maintainers = with maintainers; [ matthewbauer qyliss ];
-       platforms = platforms.unix;
-       license = licenses.bsd2;
-     };
+  1 package failed to build:
+
+- ocrmypdf <https://gist.github.com/54a6fa1c2b9375805f6405e52f98c4e5>
+
+  5 packages built successfully:
+
+- img2pdf (python38Packages.img2pdf)
+- pdfarranger
+- python37Packages.img2pdf
+- python37Packages.pikepdf
+- python38Packages.pikepdf
+
+  3 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/development/python-modules/pikepdf/default.nix:5:3:
+```
+  |
+5 | , fetchpatch
+  |   ^
+```
+- warning: unused-argument
+
+Unused argument: `python3`.
+Near pkgs/development/python-modules/pikepdf/default.nix:17:3:
+```
+   |
+17 | , python3
+   |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/pikepdf/default.nix:35:5:
+```
+   |
+35 |     ./1.18.0-CVE-2021-29421.patch
+   |     ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 119787` at 3e30d017 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built successfully:
+
+- img2pdf (python38Packages.img2pdf)
+- ocrmypdf
+- pdfarranger
+- python37Packages.img2pdf
+- python37Packages.pikepdf
+- python38Packages.pikepdf
+
+  3 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `python3`.
+Near pkgs/development/python-modules/pikepdf/default.nix:17:3:
+```
+   |
+17 | , python3
+   |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/pikepdf/default.nix:35:5:
+```
+   |
+35 |     ./1.18.0-CVE-2021-29421.patch
+   |     ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/development/python-modules/pikepdf/default.nix:5:3:
+```
+  |
+5 | , fetchpatch
+  |   ^
+```
