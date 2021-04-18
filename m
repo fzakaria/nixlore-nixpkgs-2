@@ -1,37 +1,28 @@
-From: "Antkibo" <hxd.1996@gmail.com>
+From: "oyren" <oyren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Remove unused import makeWrapper
-Date: Sun, 18 Apr 2021 21:09:00 +0000
-Message-ID: <119829.patch.4c02fd540d7c@nixpkgs.nixlore.dev>
-In-Reply-To: <119829@nixpkgs.nixlore.dev>
-References: <119829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] portfolio: 0.51.2 -> 0.52.0
+Date: Sun, 18 Apr 2021 21:09:31 +0000
+Message-ID: <119830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119829/commits/4c02fd540d7c5c68eaaf89af617162f24720d76d
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119830
+X-GitHub-Login: oyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/eternity-engine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/games/eternity-engine/default.nix b/pkgs/games/eternity-engine/default.nix
-index bf400854480e..4c768138e064 100644
---- a/pkgs/games/eternity-engine/default.nix
-+++ b/pkgs/games/eternity-engine/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, cmake, libGL, SDL2, SDL2_mixer, SDL2_net, fetchFromGitHub, makeWrapper }:
-+{ lib, stdenv, cmake, libGL, SDL2, SDL2_mixer, SDL2_net, fetchFromGitHub }:
- 
- stdenv.mkDerivation rec {
-   pname = "eternity-engine";
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0dlz7axbiw003bgwk2hl43w8r2bwnxhi042i1xwdiwaja0cpnf5y";
-   };
- 
--  nativeBuildInputs = [ cmake makeWrapper ];
-+  nativeBuildInputs = [ cmake ];
-   buildInputs = [ libGL SDL2 SDL2_mixer SDL2_net ];
- 
-   postPatch = ''
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119830
+base-commit: b9e4b02b388bba1be475b16fa2681c85799fbb66
