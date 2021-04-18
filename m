@@ -1,26 +1,36 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nginxQuic package and boringssl update
-Date: Sun, 18 Apr 2021 17:18:16 +0000
-Message-ID: <119813.rc615428178@nixpkgs.nixlore.dev>
-In-Reply-To: <119813.rc615426926@nixpkgs.nixlore.dev>
-References: <119813@nixpkgs.nixlore.dev> <119813.rc615426926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cython: move gdb to checkInputs
+Date: Sun, 18 Apr 2021 17:19:14 +0000
+Message-ID: <119815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119813#discussion_r615428178
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119815
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18665,6 +18665,15 @@ in
->  
->    nginx = nginxStable;
->  
-> +  nginxQuic = callPackage ../servers/http/nginx/quic.nix {
-> +    withPerl = false;
-> +    # We don't use `with` statement here on purpose!
-> +    # See https://github.com/NixOS/nixpkgs/pull/10474/files#r42369334
-> +    modules = [ nginxModules.rtmp nginxModules.dav nginxModules.moreheaders ];
+###### Motivation for this change
 
-There's also quiche as alternative quic server, has different options and works via a patch + a seperate rust library linked into nginx.
+Reduce build closure size.
+
+https://github.com/archlinux/svntogit-community/blob/a000800169b5609f7f15db39c5aff6ca44ec7207/trunk/PKGBUILD#L13
+https://github.com/Homebrew/homebrew-core/blob/8220fedc6f5cc66e8c439702f4e28c91591a3cef/Formula/cython.rb#L20
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119815
+base-commit: 2095c2cd0da9e780bd4b1bccf5335e43ceb2cca5
