@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: put the different ansible versions in the python-packages set.
-Date: Sun, 18 Apr 2021 15:28:09 +0000
-Message-ID: <119609.c822009702@nixpkgs.nixlore.dev>
-In-Reply-To: <119609@nixpkgs.nixlore.dev>
-References: <119609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpcap: fix build on NetBSD
+Date: Sun, 18 Apr 2021 15:30:59 +0000
+Message-ID: <119796.merged.1618759859@nixpkgs.nixlore.dev>
+In-Reply-To: <119796@nixpkgs.nixlore.dev>
+References: <119796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119609#issuecomment-822009702
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119796
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ansible may need some libraries to work at all (for instance in my case, the kubernetes module requires openshift which I packaged but haven't upstreamed yet).
+Merged into master as 43445e942295e3056abd0f557bd4b324bf76e27d.
