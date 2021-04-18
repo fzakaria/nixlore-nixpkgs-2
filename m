@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: add version check to passthru.tests
-Date: Sun, 18 Apr 2021 08:24:05 +0000
-Message-ID: <119636.c821954051@nixpkgs.nixlore.dev>
-In-Reply-To: <119636@nixpkgs.nixlore.dev>
-References: <119636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdcc: clarify license and use nativeBuildInputs
+Date: Sun, 18 Apr 2021 08:32:43 +0000
+Message-ID: <119776.merged.1618734763@nixpkgs.nixlore.dev>
+In-Reply-To: <119776@nixpkgs.nixlore.dev>
+References: <119776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119636#issuecomment-821954051
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119776
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119636` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Merged into master as c6df94ce561456492babc7628042fdc1c5fa0d5a.
