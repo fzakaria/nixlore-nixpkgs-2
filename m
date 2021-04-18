@@ -1,27 +1,15 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remake: 4.1 -> 4.3
-Date: Sun, 18 Apr 2021 09:33:49 +0000
-Message-ID: <119737.rc615371044@nixpkgs.nixlore.dev>
-In-Reply-To: <119737.rc615353226@nixpkgs.nixlore.dev>
-References: <119737@nixpkgs.nixlore.dev> <119737.rc615353226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdcc: 4.0.0 -> 4.1.0
+Date: Sun, 18 Apr 2021 09:42:08 +0000
+Message-ID: <119701.c821963031@nixpkgs.nixlore.dev>
+In-Reply-To: <119701@nixpkgs.nixlore.dev>
+References: <119701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119737#discussion_r615371044
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119701#issuecomment-821963031
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/remake/default.nix b/pkgs/development/tools/build-managers/remake/default.nix
-> @@ -1,27 +1,68 @@
-> [...]
->  
->    patches = [
->      ./glibc-2.27-glob.patch
-> +    # remake tries to rsync the translations
-> +    # file from http://translationproject.org/latest/make
-> +    # to the po/ directory
-> +    # but the below postPatch does already that
-> +    ./no-rsync.patch
-
-Is this comment too wordy ?
+I'll try to compile my code with this, but I've lost the hardware to run it.
