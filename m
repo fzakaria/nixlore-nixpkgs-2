@@ -1,19 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frangipanni: 0.4.2 -> 0.5.0
-Date: Sun, 18 Apr 2021 15:17:21 +0000
-Message-ID: <119492.c822007936@nixpkgs.nixlore.dev>
-In-Reply-To: <119492@nixpkgs.nixlore.dev>
-References: <119492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.37.0 -> 0.37.1
+Date: Sun, 18 Apr 2021 15:18:14 +0000
+Message-ID: <119484.c822008096@nixpkgs.nixlore.dev>
+In-Reply-To: <119484@nixpkgs.nixlore.dev>
+References: <119484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119492#issuecomment-822007936
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119484#issuecomment-822008096
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119492` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- frangipanni
+Builds, binary runs, nixos x86_64 & macos 10.14
