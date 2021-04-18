@@ -1,27 +1,34 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "LuisChDev" <LuisChDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remake: 4.1 -> 4.3
-Date: Sun, 18 Apr 2021 07:00:52 +0000
-Message-ID: <119737.rc615353226@nixpkgs.nixlore.dev>
-In-Reply-To: <119737.patch.42f339e2143d@nixpkgs.nixlore.dev>
-References: <119737@nixpkgs.nixlore.dev> <119737.patch.42f339e2143d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] H, inline-r: not broken
+Date: Sun, 18 Apr 2021 07:01:05 +0000
+Message-ID: <119775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119737#discussion_r615353226
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119775
+X-GitHub-Login: LuisChDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/remake/default.nix b/pkgs/development/tools/build-managers/remake/default.nix
-> @@ -1,27 +1,68 @@
-> [...]
->  
->    patches = [
->      ./glibc-2.27-glob.patch
-> +    # remake tries to rsync the translations
-> +    # file from http://translationproject.org/latest/make
-> +    # to the po/ directory
-> +    # but the below postPatch does already that
-> +    ./no-rsync.patch
 
-:scream:
+###### Motivation for this change
+These packages were marked as broken but build fine and pass their
+respective tests.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119775
+base-commit: c39e723434cab3f7d3e1c74da053f4319d2a976f
