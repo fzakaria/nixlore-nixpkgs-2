@@ -1,23 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] displaylink: 5.3.1 -> 5.4.0 (+evdi)
-Date: Sun, 18 Apr 2021 19:50:01 +0000
-Message-ID: <119664.r638361857@nixpkgs.nixlore.dev>
-In-Reply-To: <119664@nixpkgs.nixlore.dev>
-References: <119664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kissfft: 131 -> 131.1.0
+Date: Sun, 18 Apr 2021 19:57:43 +0000
+Message-ID: <119758.r638362423@nixpkgs.nixlore.dev>
+In-Reply-To: <119758@nixpkgs.nixlore.dev>
+References: <119758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119664#pullrequestreview-638361857
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119758#pullrequestreview-638362423
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like evdi has dropped support for `4.14` and `4.9`, please update the `broken` attribute
+Approved.
 
-```
-  broken = versionOlder kernel.version "4.19" || stdenv.isAarch64;
-```
-```
-3 packages failed to build:
-displaylink linuxPackages_4_14.evdi linuxPackages_4_9.evdi
-```
+WFM nixos x86_64 too.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
