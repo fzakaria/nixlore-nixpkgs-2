@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Sun, 18 Apr 2021 17:41:13 +0000
-Message-ID: <119398.c822030067@nixpkgs.nixlore.dev>
-In-Reply-To: <119398@nixpkgs.nixlore.dev>
-References: <119398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydrogen: 1.0.1 -> 1.0.2
+Date: Sun, 18 Apr 2021 18:00:58 +0000
+Message-ID: <119500.merged.1618768858@nixpkgs.nixlore.dev>
+In-Reply-To: <119500@nixpkgs.nixlore.dev>
+References: <119500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119398#issuecomment-822030067
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119500
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @vcunat @FRidh what do you think about merging #117081 into staging-next/master after this is merged? The changes were reasonably tested and I just rebased it again onto staging-next.
-
-I'm okay with this, and in the RFC85 I gave exception to desktop managers about merging breaking changes. As long as it improves the user experience, it's good.
+Merged into master as 528b3af3065d79645021f334cd7ca7a2476c5e50.
