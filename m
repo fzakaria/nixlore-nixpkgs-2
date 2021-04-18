@@ -1,29 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libreddit: init at 0.10.1
-Date: Fri, 16 Apr 2021 19:39:46 +0000
-Message-ID: <113185.rc615083689@nixpkgs.nixlore.dev>
-In-Reply-To: <113185.rc611680729@nixpkgs.nixlore.dev>
-References: <113185@nixpkgs.nixlore.dev> <113185.rc611680729@nixpkgs.nixlore.dev>
+Date: Sun, 18 Apr 2021 23:05:57 +0000
+Message-ID: <113185.rc615469195@nixpkgs.nixlore.dev>
+In-Reply-To: <113185.rc611681469@nixpkgs.nixlore.dev>
+References: <113185@nixpkgs.nixlore.dev> <113185.rc611681469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113185#discussion_r615083689
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113185#discussion_r615469195
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/libreddit.nix b/nixos/tests/libreddit.nix
-> @@ -0,0 +1,19 @@
+> diff --git a/nixos/modules/services/misc/libreddit.nix b/nixos/modules/services/misc/libreddit.nix
+> @@ -0,0 +1,66 @@
 > [...]
+> +        type =  types.str;
+> +        description = "The address to listen on";
+> +      };
 > +
-> +{
-> +  name = "libreddit";
-> +  meta.maintainers = with maintainers; [ fab ];
-> +
-> +  nodes.machine =
-> +    { pkgs, ... }:
-> +    { services.libreddit.enable = true; };
+> +      port = mkOption {
+> +        default = 8080;
+> +        example = 8000;
+> +        type = types.ints.u16;
 
-> VM tests are expensive to run and should only be used when really necessary.
-
-Maybe use `lowPrio`? Or add a `meta` that will build it only locally?
+Changed, thanks.
