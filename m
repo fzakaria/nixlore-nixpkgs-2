@@ -1,62 +1,29 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] lxqt: 0.16.0 -> 0.17.0
-Date: Sun, 18 Apr 2021 17:00:41 +0000
-Message-ID: <119577.rc615426127@nixpkgs.nixlore.dev>
-In-Reply-To: <119577.rc614458536@nixpkgs.nixlore.dev>
-References: <119577@nixpkgs.nixlore.dev> <119577.rc614458536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nginxQuic package and boringssl update
+Date: Sun, 18 Apr 2021 17:04:04 +0000
+Message-ID: <119813.rc615426425@nixpkgs.nixlore.dev>
+In-Reply-To: <119813.patch.953079454860@nixpkgs.nixlore.dev>
+References: <119813@nixpkgs.nixlore.dev> <119813.patch.953079454860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119577#discussion_r615426127
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119813#discussion_r615426425
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/lxqt/obconf-qt/default.nix b/pkgs/desktops/lxqt/obconf-qt/default.nix
-> @@ -11,6 +11,7 @@
->  , lxqt-build-tools
->  , openbox
->  , lxqtUpdateScript
-> +, perl
->  }:
->  
->  mkDerivation rec {
+> diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+> @@ -151,6 +151,18 @@ with lib;
+> [...]
+> +    http3 = mkOption {
+> +      type = types.bool;
+> +      default = false;
+> +      description = ''
+> +        Whether to enable HTTP 3.
+> +        This requires <literal>services.nginx.package = pkgs.nginxQuic;</literal>
+> +        Note that HTTP 3 support is experimental and
+> +        *not* recommended for production.
 
-@SuperSandro2000 do you mean something like the following (which also works)?
-
-``` patch
-diff --git a/pkgs/desktops/lxqt/lxqt-build-tools/default.nix b/pkgs/desktops/lxqt/lxqt-build-tools/default.nix
-index 27fda636103..b7dff56774c 100644
---- a/pkgs/desktops/lxqt/lxqt-build-tools/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-build-tools/default.nix
-@@ -31,14 +31,22 @@ mkDerivation rec {
-     qtbase
-     glib
-     pcre
--  ];
--
--  propagatedBuildInputs = [
-     perl # needed by LXQtTranslateDesktop.cmake
-   ];
- 
-   setupHook = ./setup-hook.sh;
- 
-+  postPatch = ''
-+    # Explicitly define the perl binary location. Otherwise
-+    # every package which uses lxqt-build-tools would have to find
-+    # perl using cmake again, and for that it would need to depend on
-+    # perl.
-+
-+    substituteInPlace cmake/modules/LXQtTranslateDesktop.cmake \
-+      --replace "find_package(Perl REQUIRED)" "# find_package(Perl REQUIRED)" \
-+      --replace "\''${PERL_EXECUTABLE}" "${perl}/bin/perl"
-+  '';
-+
-   # We're dependent on this macro doing add_definitions in most places
-   # But we have the setup-hook to set the values.
-   postInstall = ''
--- 
-2.31.1
+```suggestion
+        *not* yet recommended for production.
 ```
-
-I am not sure it is better than propagating the perl dependence, because it makes the nix expression a little more complicated. What do you think?
