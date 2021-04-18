@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glibc: always compile with a gcc stdenv
-Date: Sun, 18 Apr 2021 10:50:38 +0000
-Message-ID: <119786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glibc: always compile with a gcc stdenv
+Date: Sun, 18 Apr 2021 10:50:39 +0000
+Message-ID: <119786.patch.b90cd11c48d2@nixpkgs.nixlore.dev>
+In-Reply-To: <119786@nixpkgs.nixlore.dev>
+References: <119786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119786/commits/b90cd11c48d2c22bf7d60b1fe12cdb0040bf2823
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,23 +24,48 @@ unbreak a lot of cross compilation tests, I have tested:
 Basing against staging because this change only really makes sense if
 useLLVM works with llvmPackages_7 which is only the case in staging at
 the moment.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119786
-base-commit: 5478217883e97b74a2c96f664d6e263925e7bbcf
+ pkgs/top-level/all-packages.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8a5bb51863ef..30fd9cd48288 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10257,10 +10257,12 @@ in
+     stripped = false;
+   }));
+ 
+-  crossLibcStdenv = overrideCC stdenv
+-    (if stdenv.hostPlatform.useLLVM or false
+-     then buildPackages.llvmPackages_8.lldClangNoLibc
+-     else buildPackages.gccCrossStageStatic);
++  gccCrossLibcStdenv = overrideCC stdenv buildPackages.gccCrossStageStatic;
++
++  crossLibcStdenv =
++    if stdenv.hostPlatform.useLLVM or false
++    then overrideCC stdenv buildPackages.llvmPackages_8.lldClangNoLibc
++    else gccCrossLibcStdenv;
+ 
+   # The GCC used to build libc for the target platform. Normal gccs will be
+   # built with, and use, that cross-compiled libc.
+@@ -14463,7 +14465,9 @@ in
+     inherit (darwin.apple_sdk.frameworks) Cocoa Kernel;
+   };
+ 
+-  glibc = callPackage ../development/libraries/glibc { };
++  glibc = callPackage ../development/libraries/glibc {
++    stdenv = gccStdenv; # doesn't compile without gcc
++  };
+ 
+   # Provided by libc on Operating Systems that use the Extensible Linker Format.
+   elf-header =
+@@ -14479,7 +14483,7 @@ in
+ 
+   # Being redundant to avoid cycles on boot. TODO: find a better way
+   glibcCross = callPackage ../development/libraries/glibc {
+-    stdenv = crossLibcStdenv;
++    stdenv = gccCrossLibcStdenv; # doesn't compile without gcc
+   };
+ 
+   muslCross = musl.override {
