@@ -1,32 +1,37 @@
-From: =?utf-8?q?Humberto_Rond=C3=B3n?= <46423646+Antkibo@users.noreply.github.com>
+From: "Antkibo" <hxd.1996@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] Update source domain to https
-Date: Sun, 18 Apr 2021 21:08:59 +0000
-Message-ID: <119829.patch.b8ae07088b37@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Remove unused import makeWrapper
+Date: Sun, 18 Apr 2021 21:09:00 +0000
+Message-ID: <119829.patch.4c02fd540d7c@nixpkgs.nixlore.dev>
 In-Reply-To: <119829@nixpkgs.nixlore.dev>
 References: <119829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119829/commits/b8ae07088b3743aa36b9265842d5bdbf6a8155f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119829/commits/4c02fd540d7c5c68eaaf89af617162f24720d76d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/games/eternity-engine/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/games/eternity-engine/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/games/eternity-engine/default.nix b/pkgs/games/eternity-engine/default.nix
-index d92d75e12e8b..bf400854480e 100644
+index bf400854480e..4c768138e064 100644
 --- a/pkgs/games/eternity-engine/default.nix
 +++ b/pkgs/games/eternity-engine/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-   '';
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, cmake, libGL, SDL2, SDL2_mixer, SDL2_net, fetchFromGitHub, makeWrapper }:
++{ lib, stdenv, cmake, libGL, SDL2, SDL2_mixer, SDL2_net, fetchFromGitHub }:
  
-   meta = {
--    homepage = "http://doomworld.com/eternity";
-+    homepage = "https://doomworld.com/eternity";
-     description = "New school Doom port by James Haley";
-     license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.linux;
+ stdenv.mkDerivation rec {
+   pname = "eternity-engine";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0dlz7axbiw003bgwk2hl43w8r2bwnxhi042i1xwdiwaja0cpnf5y";
+   };
+ 
+-  nativeBuildInputs = [ cmake makeWrapper ];
++  nativeBuildInputs = [ cmake ];
+   buildInputs = [ libGL SDL2 SDL2_mixer SDL2_net ];
+ 
+   postPatch = ''
