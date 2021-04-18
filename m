@@ -1,31 +1,27 @@
 From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/trafficserver: init
-Date: Sun, 18 Apr 2021 10:23:18 +0000
-Message-ID: <119172.rc615376922@nixpkgs.nixlore.dev>
-In-Reply-To: <119172.rc615362599@nixpkgs.nixlore.dev>
-References: <119172@nixpkgs.nixlore.dev> <119172.rc615362599@nixpkgs.nixlore.dev>
+Date: Sun, 18 Apr 2021 10:25:16 +0000
+Message-ID: <119172.rc615377104@nixpkgs.nixlore.dev>
+In-Reply-To: <119172.rc615362429@nixpkgs.nixlore.dev>
+References: <119172@nixpkgs.nixlore.dev> <119172.rc615362429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119172#discussion_r615376922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119172#discussion_r615377104
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/trafficserver.nix b/nixos/modules/services/web-servers/trafficserver.nix
-> @@ -0,0 +1,322 @@
+> diff --git a/pkgs/servers/http/trafficserver/default.nix b/pkgs/servers/http/trafficserver/default.nix
+> @@ -0,0 +1,194 @@
 > [...]
-> +    systemd.packages = [ pkgs.trafficserver ];
+> +    # the configure script can't auto-locate the following from buildInputs
+> +    "--with-lzma=${xz.dev}"
+> +    "--with-zlib=${zlib.dev}"
+> +    (lib.withFeatureAs withHiredis "hiredis" hiredis)
+> +  ];
 > +
-> +    # Traffic Server does privilege handling independently of systemd, and
-> +    # therefore should be started as root
-> +    systemd.services.trafficserver = {
-> +      enable = true;
-> +      serviceConfig = {
-> +        ExecStopPost = "";
+> +  installFlags = [
+> +    "pkgsysconfdir=$(out)/etc/trafficserver"
 
-I've removed this along with the `PIDFile` directive.
-
-These were originally needed because the upstream systemd unit file was using `/bin/rm` inside `ExecStopPost` to cleanup PID files, which could be done better with `PIDFile`.
-
-It's no longer necessary now because it's part of the upstreamed changes.
+Fixed.
