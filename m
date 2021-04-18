@@ -1,72 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumneko-lua-language-server: 1.16.0 -> 1.20.2
-Date: Sun, 18 Apr 2021 13:34:29 +0000
-Message-ID: <119801.c821992543@nixpkgs.nixlore.dev>
-In-Reply-To: <119801@nixpkgs.nixlore.dev>
-References: <119801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redis: add withSystemd argument
+Date: Sun, 18 Apr 2021 13:41:51 +0000
+Message-ID: <119802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119801#issuecomment-821992543
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119802
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119801` at d844469c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+Allow to easily disable the systemd dependency.
 
-- sumneko-lua-language-server
+###### Things done
 
-  2 suggestions:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/tools/sumneko-lua-language-server/default.nix:33:3:
-```
-   |
-33 |   installPhase = ''
-   |   ^
-```
-- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
-
-`ninjaFlags` cannot contain spaces, please use `ninjaFlagsArray` in Bash.
-
-Near pkgs/development/tools/sumneko-lua-language-server/default.nix:24:3:
-```
-   |
-24 |   ninjaFlags = [
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 119801` at d844469c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- sumneko-lua-language-server
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/tools/sumneko-lua-language-server/default.nix:33:3:
-```
-   |
-33 |   installPhase = ''
-   |   ^
-```
-- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
-
-`ninjaFlags` cannot contain spaces, please use `ninjaFlagsArray` in Bash.
-
-Near pkgs/development/tools/sumneko-lua-language-server/default.nix:24:3:
-```
-   |
-24 |   ninjaFlags = [
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119802
+base-commit: 9b3ab07eba81c5a583c8c3be25ad69746ae7eba0
