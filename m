@@ -1,27 +1,63 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remake: 4.1 -> 4.3
-Date: Sun, 18 Apr 2021 06:58:33 +0000
-Message-ID: <119737.rc615353006@nixpkgs.nixlore.dev>
-In-Reply-To: <119737.patch.42f339e2143d@nixpkgs.nixlore.dev>
-References: <119737@nixpkgs.nixlore.dev> <119737.patch.42f339e2143d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vimPlugins.LanguageClient-neovim:_0.1.160_?= =?utf-8?q?=E2=86=92_0.1.161?=
+Date: Sun, 18 Apr 2021 06:58:56 +0000
+Message-ID: <119774.c821944916@nixpkgs.nixlore.dev>
+In-Reply-To: <119774@nixpkgs.nixlore.dev>
+References: <119774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119737#discussion_r615353006
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119774#issuecomment-821944916
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/remake/default.nix b/pkgs/development/tools/build-managers/remake/default.nix
-> @@ -1,27 +1,68 @@
-> [...]
-> +    owner = "rocky";
-> +    repo = "remake";
-> +    rev = "release_${remakeVersion}%2Bdbg-${dbgVersion}";
-> +    sha256 = "0fidz2jpy2c9pn16xv485jv575kikhs0dlcdh1qfl5l8xv1px79a";
-> +  };
-> +  po_files = fetchftpdir {
-> +    url = "http://translationproject.org/latest/make";
-> +    sha256 = "0y8sw9isjmbb8466lh14sk70zl49nyql2nf6494ln6083jzsgcil";
+Result of `nixpkgs-review pr 119774` at 63fca8b6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`http://translationproject.org/latest/make` seems like a very mutable URL, and will surely soon break. Is there no better URL?
+  2 packages built successfully:
+
+- spacevim
+- vimPlugins.LanguageClient-neovim
+
+  4 suggestions:
+
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
