@@ -1,52 +1,49 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python3Packages.thinc: fix build
-Date: Sun, 18 Apr 2021 18:03:20 +0000
-Message-ID: <119819.patch.317156d3678c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python3Packages.keyring: always use importlib-metadata
+Date: Sun, 18 Apr 2021 18:03:21 +0000
+Message-ID: <119819.patch.050a6cf83d89@nixpkgs.nixlore.dev>
 In-Reply-To: <119819@nixpkgs.nixlore.dev>
 References: <119819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119819/commits/317156d3678ce650664a11c679e5e8b509cd6f13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119819/commits/050a6cf83d89a7b5e6209b961c960346921bbe17
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/thinc/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/keyring/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
-index ceefc2fd9d14..a92d349e9928 100644
---- a/pkgs/development/python-modules/thinc/default.nix
-+++ b/pkgs/development/python-modules/thinc/default.nix
-@@ -16,6 +16,7 @@
- , pathlib
- , plac
- , preshed
-+, pydantic
- , srsly
- , tqdm
- , wasabi
-@@ -47,6 +48,7 @@ buildPythonPackage rec {
-     preshed
-     srsly
-     tqdm
-+    pydantic
-     wasabi
-   ] ++ lib.optional (pythonOlder "3.4") pathlib;
+diff --git a/pkgs/development/python-modules/keyring/default.nix b/pkgs/development/python-modules/keyring/default.nix
+index e7340561cdc5..79283ff6e774 100644
+--- a/pkgs/development/python-modules/keyring/default.nix
++++ b/pkgs/development/python-modules/keyring/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, buildPythonPackage, fetchPypi, pythonOlder
++{ lib, stdenv, buildPythonPackage, fetchPypi, pythonOlder, fetchpatch
+ , setuptools-scm
+ , importlib-metadata
+ , dbus-python
+@@ -25,15 +25,16 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
-@@ -61,11 +63,9 @@ buildPythonPackage rec {
-   doCheck = false;
+-  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
+-    importlib-metadata
+-  ] ++ lib.optionals stdenv.isLinux [
++  propagatedBuildInputs = [
++    # this should be optional, however, it has a different API
++    importlib-metadata # see https://github.com/jaraco/keyring/issues/503#issuecomment-798973205
++
+     dbus-python
+     jeepney
+     secretstorage
+   ];
  
-   postPatch = ''
--    substituteInPlace setup.py \
-+    substituteInPlace setup.cfg \
-       --replace "blis>=0.4.0,<0.8.0" "blis>=0.4.0,<1.0" \
--      --replace "catalogue>=0.0.7,<1.1.0" "catalogue>=0.0.7,<3.0" \
--      --replace "plac>=0.9.6,<1.2.0" "plac>=0.9.6,<2.0" \
--      --replace "srsly>=0.0.6,<1.1.0" "srsly>=0.0.6,<3.0"
-+      --replace "pydantic>=1.7.1,<1.8.0" "pydantic~=1.7"
-   '';
+-  pythonImportsCheck = [ "keyring" ];
++  pythonImportsCheck = [ "keyring" "keyring.backend" ];
  
-   checkPhase = ''
+   meta = with lib; {
+     description = "Store and access your passwords safely";
