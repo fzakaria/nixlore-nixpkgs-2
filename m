@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging requests: scenebuilder
-Date: Mon, 12 Apr 2021 15:33:33 +0000
-Message-ID: <90243.closed.1618241613@nixpkgs.nixlore.dev>
-In-Reply-To: <90243@nixpkgs.nixlore.dev>
-References: <90243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: replace substituteInPlace to patch
+Date: Sun, 18 Apr 2021 23:12:58 +0000
+Message-ID: <90339.c822080579@nixpkgs.nixlore.dev>
+In-Reply-To: <90339@nixpkgs.nixlore.dev>
+References: <90339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90243
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90339#issuecomment-822080579
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
