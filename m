@@ -1,15 +1,21 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pandoc: binary copied to /nix/store and to /bin
-Date: Sun, 18 Apr 2021 07:55:47 +0000
-Message-ID: <119597.c821950627@nixpkgs.nixlore.dev>
-In-Reply-To: <119597@nixpkgs.nixlore.dev>
-References: <119597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5.qtwebengine, webkitgtk: try harder to avoid timeouts
+Date: Sun, 18 Apr 2021 08:03:43 +0000
+Message-ID: <119777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119597#issuecomment-821950627
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119777
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, yes, then the docker build code must duplicate it instead of symlinking; But it could also be hardlinking so that needs to be inspected.
+I hope this will improve the situation on aarch64-linux.
+I don't think it could make anything worse.
+Recent staging-next timeouts:
+https://hydra.nixos.org/build/141551270
+https://hydra.nixos.org/build/141547098
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119777
+base-commit: 36faabcd7c0f53bca8e2e8566c80c0697db8ac52
