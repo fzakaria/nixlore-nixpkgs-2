@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "greizgh" <greizgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_uutils-coreutils:_install_symlinks_again_by_con?= =?utf-8?q?verting_to_stdenv.mkDe=E2=80=A6?=
-Date: Sun, 18 Apr 2021 07:47:15 +0000
-Message-ID: <116269.c821949683@nixpkgs.nixlore.dev>
-In-Reply-To: <116269@nixpkgs.nixlore.dev>
-References: <116269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/promtail: add supplementary groups option
+Date: Sun, 18 Apr 2021 10:15:00 +0000
+Message-ID: <116327.closed.1618740900@nixpkgs.nixlore.dev>
+In-Reply-To: <116327@nixpkgs.nixlore.dev>
+References: <116327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116269#issuecomment-821949683
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116327
+X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+Closed without merging.
