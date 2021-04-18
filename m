@@ -1,32 +1,31 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/dnsdist: dndist.conf -> dnsdist.conf
-Date: Sun, 18 Apr 2021 11:38:33 +0000
-Message-ID: <119788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/dnsdist: dndist.conf -> dnsdist.conf
+Date: Sun, 18 Apr 2021 11:38:34 +0000
+Message-ID: <119788.patch.dc282fc3f3c1@nixpkgs.nixlore.dev>
+In-Reply-To: <119788@nixpkgs.nixlore.dev>
+References: <119788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119788/commits/dc282fc3f3c1f0454ebd7120d9e5ac38f8e0b609
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Was setting up a local dnsdist server and noticed the typo in `configFile`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119788
-base-commit: faab9ed66b27a1c191cf8cd5135a167ec2100191
+ nixos/modules/services/networking/dnsdist.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/dnsdist.nix b/nixos/modules/services/networking/dnsdist.nix
+index 3584915d0aa3..c7c6a79864cb 100644
+--- a/nixos/modules/services/networking/dnsdist.nix
++++ b/nixos/modules/services/networking/dnsdist.nix
+@@ -4,7 +4,7 @@ with lib;
+ 
+ let
+   cfg = config.services.dnsdist;
+-  configFile = pkgs.writeText "dndist.conf" ''
++  configFile = pkgs.writeText "dnsdist.conf" ''
+     setLocal('${cfg.listenAddress}:${toString cfg.listenPort}')
+     ${cfg.extraConfig}
+   '';
