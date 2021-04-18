@@ -1,32 +1,35 @@
-From: "sophrosyne97" <sophrosyne97@users.noreply.github.com>
+From: "sophrosyne97" <joshuaortiz@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dwmblocks: init at 1.0
-Date: Sun, 18 Apr 2021 23:30:43 +0000
-Message-ID: <119836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add sophrosyne
+Date: Sun, 18 Apr 2021 23:30:44 +0000
+Message-ID: <119836.patch.a6fb208ef054@nixpkgs.nixlore.dev>
+In-Reply-To: <119836@nixpkgs.nixlore.dev>
+References: <119836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119836/commits/a6fb208ef0546d30d2c82d2b67aeac32d1e35516
 X-GitHub-Login: sophrosyne97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-As a dwm user I find it convenient to use dwmblocks as a simple status bar to display system information.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119836
-base-commit: bf7940d1a8537bd1749bd39109851a73b112e4ef
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a4d4b1461688..cd79de19fe01 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9191,6 +9191,12 @@
+       fingerprint = "0EC3 FA89 EFBA B421 F82E  40B0 2567 6BCB FFAD 76B1";
+     }];
+   };
++  sophrosyne = {
++    email = "joshuaortiz@tutanota.com";
++    github = "sophrosyne97";
++    githubId = 53029739;
++    name = "Joshua Ortiz";
++  };
+   sorki = {
+     email = "srk@48.io";
+     github = "sorki";
