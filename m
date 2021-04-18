@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [staging-next] python3Packages:*, fixes
-Date: Sun, 18 Apr 2021 19:29:30 +0000
-Message-ID: <119819.c822047061@nixpkgs.nixlore.dev>
-In-Reply-To: <119819@nixpkgs.nixlore.dev>
-References: <119819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spin: update homepage to https
+Date: Sun, 18 Apr 2021 19:35:16 +0000
+Message-ID: <119814.c822047872@nixpkgs.nixlore.dev>
+In-Reply-To: <119814@nixpkgs.nixlore.dev>
+References: <119814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119819#issuecomment-822047061
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119814#issuecomment-822047872
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python3Packages.nassl` is fixed by #119825
+This can also be done automatically with `./maintainers/scripts/update-redirected-urls.sh`
