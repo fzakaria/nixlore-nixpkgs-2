@@ -1,23 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spin: enable darwin support
-Date: Sun, 18 Apr 2021 17:10:21 +0000
-Message-ID: <119809.rc615427252@nixpkgs.nixlore.dev>
-In-Reply-To: <119809.patch.f20af76473ff@nixpkgs.nixlore.dev>
-References: <119809@nixpkgs.nixlore.dev> <119809.patch.f20af76473ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spin: update homepage to https
+Date: Sun, 18 Apr 2021 17:11:01 +0000
+Message-ID: <119814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119809#discussion_r615427252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119814
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/spin/default.nix b/pkgs/development/tools/analysis/spin/default.nix
-> @@ -40,7 +40,7 @@ in stdenv.mkDerivation rec {
->      description = "Formal verification tool for distributed software systems";
->      homepage = "http://spinroot.com/";
->      license = licenses.free;
-> -    platforms = platforms.linux;
-> +    platforms = platforms.linux ++ platforms.darwin;
+###### Motivation for this change
 
-for next time: this could probably use platforms.unix.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119814
+base-commit: bcb8079a93322d4fec98d6f0ba7fc433610e5bc1
