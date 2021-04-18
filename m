@@ -1,45 +1,40 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Conda is out of date
-Date: Sun, 18 Apr 2021 22:29:54 +0000
-Message-ID: <119832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.systems.doubles.all: reorganize
+Date: Sun, 18 Apr 2021 22:30:59 +0000
+Message-ID: <119833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119832
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119833
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+###### Motivation for this change
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+The previous mess was partially grouped by OS, and partially grouped
+by architecture, which made it very difficult to know where to add new
+entries.
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+I've chosen to group by OS entirely, because OSes are likely to
+maintain exhaustive lists of supported architectures, but it's far
+less likely we'd be able to find exhaustive lists of supported OSes
+for every architecture.
 
-###### Project name
-`nix search` name: conda
+###### Things done
 
-current version: 4.6.14
-desired version: 4.9.2
-
-###### Notify maintainers
-
-maintainers: @jluttine @bhipple
-
-The current version in nixpkgs 4.6.14 is about 2 years old and has many issues that have been fixed since.
-
-Tried upgrading it in https://github.com/mausch/nixpkgs/commit/e1a43684368c3fc4314e0834e4326fd9dfd5af38 .
-
-However when I run `conda-install` I get:
-`/home/mauricio/.conda/conda.exe: error while loading shared libraries: libz.so.1: cannot open shared object file: No such file or directory`
-
-As you can see I tried adding zlib to the list of dependencies but still getting the same error.
-
-Workaround: Use the current version and upgrade conda with conda itself: `conda install conda=4.9.2`
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/119832
+GitHub: https://github.com/NixOS/nixpkgs/pull/119833
+base-commit: 112a3b08e9bcffa58e0f79af0072fc8273933b87
