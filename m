@@ -1,15 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Hoverbear" <Hoverbear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ostree: fix TLS errors
-Date: Sun, 18 Apr 2021 05:52:58 +0000
-Message-ID: <119661.c821939068@nixpkgs.nixlore.dev>
-In-Reply-To: <119661@nixpkgs.nixlore.dev>
-References: <119661@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_vimPlugins.LanguageClient-neovim:_0.1.160_=E2=86=92?= =?utf-8?q?_0.1.161?=
+Date: Sun, 18 Apr 2021 06:12:41 +0000
+Message-ID: <119774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119661#issuecomment-821939068
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119774
+X-GitHub-Login: Hoverbear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-would be great if you could test https://github.com/NixOS/nixpkgs/pull/119773
+###### Motivation for this change
+
+Update to 0.1.161, [changelog](https://github.com/autozimu/LanguageClient-neovim/blob/0.1.161/CHANGELOG.md#01161).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119774
+base-commit: 38cef0ba3b4c215cf1d4d03d137c66d948bdf1be
