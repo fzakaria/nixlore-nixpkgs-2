@@ -1,15 +1,36 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spin: update homepage to https
-Date: Sun, 18 Apr 2021 19:35:16 +0000
-Message-ID: <119814.c822047872@nixpkgs.nixlore.dev>
-In-Reply-To: <119814@nixpkgs.nixlore.dev>
-References: <119814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbeaver: 21.0.2 -> 21.0.3
+Date: Sun, 18 Apr 2021 19:49:04 +0000
+Message-ID: <119826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119814#issuecomment-822047872
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119826
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can also be done automatically with `./maintainers/scripts/update-redirected-urls.sh`
+###### Motivation for this change
+Update to latest release (https://github.com/dbeaver/dbeaver/releases/tag/21.0.3). Need to apply a patch to fix the github URL of a dependency (XX.github.**com** no longer redirects to XX.github.**io** since April 15).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```
+/nix/store/ma9mwansqpcvnc0232gim0xhr7hik1h4-dbeaver-ce-21.0.2	 1344015400
+/nix/store/fnwz5mgqqffl7yri98vqxdsr0bqvrjsi-dbeaver-ce-21.0.3	 1344450104
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119826
+base-commit: 90725c7c6dd0cfdce5eb27ae0df45b8a1ecea739
