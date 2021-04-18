@@ -1,33 +1,31 @@
-From: "yvt" <yvt@users.noreply.github.com>
+From: "yvt" <i@yvt.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spin: enable darwin support
-Date: Sun, 18 Apr 2021 16:05:12 +0000
-Message-ID: <119809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spin: enable darwin support
+Date: Sun, 18 Apr 2021 16:05:13 +0000
+Message-ID: <119809.patch.f20af76473ff@nixpkgs.nixlore.dev>
+In-Reply-To: <119809@nixpkgs.nixlore.dev>
+References: <119809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119809/commits/f20af76473ff76e71b3c67a310bd4d8555f5190a
 X-GitHub-Login: yvt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`spin` is marked as being only supported on Linux, but it's actually fully functional on Darwin as well.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119809
-base-commit: f71101e0c74a13763ca4acf7676cf66a479d0894
+ pkgs/development/tools/analysis/spin/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/analysis/spin/default.nix b/pkgs/development/tools/analysis/spin/default.nix
+index 58bb58fa2b0c..a15421eee27e 100644
+--- a/pkgs/development/tools/analysis/spin/default.nix
++++ b/pkgs/development/tools/analysis/spin/default.nix
+@@ -40,7 +40,7 @@ in stdenv.mkDerivation rec {
+     description = "Formal verification tool for distributed software systems";
+     homepage = "http://spinroot.com/";
+     license = licenses.free;
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ pSub ];
+   };
+ }
