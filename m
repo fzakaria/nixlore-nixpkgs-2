@@ -1,24 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/labeler.yml: add bsd label
-Date: Sun, 18 Apr 2021 20:44:03 +0000
-Message-ID: <119828.rc615451614@nixpkgs.nixlore.dev>
-In-Reply-To: <119828.rc615450893@nixpkgs.nixlore.dev>
-References: <119828@nixpkgs.nixlore.dev> <119828.rc615450893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] python3Packages.pikepdf: add patch for CVE-2021-29421
+Date: Sun, 18 Apr 2021 20:50:30 +0000
+Message-ID: <119787.c822059132@nixpkgs.nixlore.dev>
+In-Reply-To: <119787@nixpkgs.nixlore.dev>
+References: <119787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119828#discussion_r615451614
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119787#issuecomment-822059132
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/labeler.yml b/.github/labeler.yml
-> @@ -5,6 +5,10 @@
->    - pkgs/development/libraries/agda/**/*
->    - pkgs/top-level/agda-packages.nix
->  
-> +"6.topic: bsd":
-> +  - pkgs/os-specific/bsd
-> +  - pkgs/stdenv/freebsd
-
-Ah yes, you're right.  I shouldn't have rushed so much!
+@ofborg build ocrmypdf
