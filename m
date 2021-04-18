@@ -1,23 +1,23 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-docs: when to prefer passthru.tests over installCheckPhase
-Date: Sun, 18 Apr 2021 07:47:06 +0000
-Message-ID: <119731.rc615358291@nixpkgs.nixlore.dev>
-In-Reply-To: <119731.rc615281494@nixpkgs.nixlore.dev>
-References: <119731@nixpkgs.nixlore.dev> <119731.rc615281494@nixpkgs.nixlore.dev>
+Subject: Re: Amazon-init fails due to OOM - t3a.nano ec2 instance with 512 MB RAM
+Date: Sun, 18 Apr 2021 07:49:24 +0000
+Message-ID: <119760.c821949921@nixpkgs.nixlore.dev>
+In-Reply-To: <119760@nixpkgs.nixlore.dev>
+References: <119760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119731#discussion_r615358291
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119760#issuecomment-821949921
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -706,6 +706,9 @@ to `~/.gdbinit`. GDB will then be able to find debug information installed via `
-> 
->  The installCheck phase checks whether the package was installed correctly by running its test suite against the installed directories. The default `installCheck` calls `make installcheck`.
-> 
-> +Because this adds overhead to every build, it is usually recommended to add the test to
-> +<xref linkend="var-meta-tests"/> instead.
+I have a similar use case and have hit the same problem.
 
-that's a great distinction, updated to make that more clear
+I am currently working on a slightly different solution though. I'm working on extending the `amazon-init` module so that it'll also support shell scripts in `user-data`.
+
+My current idea is to check whether `user-data` starts with a shebang `#!` line. If so, `amazon-init` would just run that script, if not it'll fall back to the old behaviour.
+
+You can create the swapfile in that script.
+
+Edit: here's the current prototype: https://github.com/urbas/nixpkgs/commit/db5b547b2542d01661ad602b437d88e3c75a8606
