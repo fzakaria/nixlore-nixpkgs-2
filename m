@@ -1,17 +1,15 @@
-From: "fiksn" <fiksn@users.noreply.github.com>
+From: "queezle42" <queezle42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Amazon-init fails due to OOM - t3a.nano ec2 instance with 512 MB RAM
-Date: Sun, 18 Apr 2021 20:00:01 +0000
-Message-ID: <119760.c822051583@nixpkgs.nixlore.dev>
-In-Reply-To: <119760@nixpkgs.nixlore.dev>
-References: <119760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: Remove CONFIG_BLK_DEV_RAM=y (remove /dev/ram* devices)
+Date: Sun, 18 Apr 2021 20:11:58 +0000
+Message-ID: <119770.c822053414@nixpkgs.nixlore.dev>
+In-Reply-To: <119770@nixpkgs.nixlore.dev>
+References: <119770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119760#issuecomment-822051583
-X-GitHub-Login: fiksn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119770#issuecomment-822053414
+X-GitHub-Login: queezle42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What I'd do is something like this https://github.com/fiksn/nixpkgs/commit/7cac000e2dddc0e835b5054d9f540c1bc8fa45f8. (Open for improvement suggestions). I feel there should be some test for this, but not sure how to even approach it. Will try to build an AMI using `nix-build . -A config.system.build.amazonImage --argstr system x86_64-linux`.
-
-Edit: Had some trouble with this, nix-build was segfaulting on my machine but I was able to workaround with `GC_DONT_GC=1` as suggested in https://github.com/NixOS/nix/issues/4246#issuecomment-759300553
+@samueldr Yes, I have verified that before creating the PR. It's also in the initial description ("Removing the option restores it to it's default value of 'm'"), but I guess the PR is a bit verbose :smile:
