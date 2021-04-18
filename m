@@ -1,23 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nginxQuic package and boringssl update
-Date: Sun, 18 Apr 2021 17:07:58 +0000
-Message-ID: <119813.rc615426966@nixpkgs.nixlore.dev>
-In-Reply-To: <119813.patch.4a3bb1868364@nixpkgs.nixlore.dev>
-References: <119813@nixpkgs.nixlore.dev> <119813.patch.4a3bb1868364@nixpkgs.nixlore.dev>
+Date: Sun, 18 Apr 2021 17:08:18 +0000
+Message-ID: <119813.r638349383@nixpkgs.nixlore.dev>
+In-Reply-To: <119813@nixpkgs.nixlore.dev>
+References: <119813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119813#discussion_r615426966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119813#pullrequestreview-638349383
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18665,6 +18665,15 @@ in
->  
->    nginx = nginxStable;
->  
-> +  nginxQuic = callPackage ../servers/http/nginx/quic.nix {
-> +    withPerl = false;
-
-I am curious why perl is disabled?
+Some ideas I had while reading. Good idea.
