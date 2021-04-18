@@ -1,29 +1,15 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-docs: when to prefer passthru.tests over installCheckPhase
-Date: Sun, 18 Apr 2021 15:19:51 +0000
-Message-ID: <119731.rc615413462@nixpkgs.nixlore.dev>
-In-Reply-To: <119731.patch.d09e0be1c487@nixpkgs.nixlore.dev>
-References: <119731@nixpkgs.nixlore.dev> <119731.patch.d09e0be1c487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lua-resty-openidc: 1.7.2-1 -> 1.7.4-1
+Date: Sun, 18 Apr 2021 15:21:13 +0000
+Message-ID: <119723.merged.1618759273@nixpkgs.nixlore.dev>
+In-Reply-To: <119723@nixpkgs.nixlore.dev>
+References: <119723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119731#discussion_r615413462
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119723
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-> @@ -134,7 +134,29 @@ Attribute Set `lib.platforms` defines [various common lists](https://github.com/
-> [...]
->  :::
->  
-> -An attribute set with as values tests. A test is a derivation, which builds successfully when the test passes, and fails to build otherwise. A derivation that is a test needs to have `meta.timeout` defined.
-> +An attribute set with tests as values. A test is a derivation, which builds successfully when the test passes, and fails to build otherwise. A derivation that is a test needs to have `meta.timeout` defined.
-> +
-> +#### Regular tests
-> +
-> +Tests that are part of the source package are commonly executed in the `installCheckPhase`. For tests that are introduced in nixpkgs, adding them to `passthru.tests` is preferable because `installCheckPhase` introduces overhead for every build, where `passthru.tests` can be executed independently of the build.
-
-```suggestion
-Tests that are part of the source package are often executed in the `installCheckPhase`. Prefer `passthru.tests` for tests added in nixpkgs because `installCheckPhase` adds overhead to each build but we can run `passthru.tests` independently.
-```
+Merged into master as d0a243c4babf502463293f289361f82359ff00c8.
