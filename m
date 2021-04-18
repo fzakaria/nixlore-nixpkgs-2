@@ -1,36 +1,34 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.cython: move gdb to checkInputs
-Date: Sun, 18 Apr 2021 17:19:14 +0000
-Message-ID: <119815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.cython: move gdb to checkInputs
+Date: Sun, 18 Apr 2021 17:19:15 +0000
+Message-ID: <119815.patch.957d642a5e14@nixpkgs.nixlore.dev>
+In-Reply-To: <119815@nixpkgs.nixlore.dev>
+References: <119815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119815/commits/957d642a5e147c9f1a14d4da2a69811b9dd48eed
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Reduce build closure size.
-
-https://github.com/archlinux/svntogit-community/blob/a000800169b5609f7f15db39c5aff6ca44ec7207/trunk/PKGBUILD#L13
-https://github.com/Homebrew/homebrew-core/blob/8220fedc6f5cc66e8c439702f4e28c91591a3cef/Formula/cython.rb#L20
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119815
-base-commit: 2095c2cd0da9e780bd4b1bccf5335e43ceb2cca5
+ pkgs/development/python-modules/Cython/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/Cython/default.nix b/pkgs/development/python-modules/Cython/default.nix
+index c09f1586fd6f..dcede9506e32 100644
+--- a/pkgs/development/python-modules/Cython/default.nix
++++ b/pkgs/development/python-modules/Cython/default.nix
+@@ -37,9 +37,9 @@ in buildPythonPackage rec {
+     pkg-config
+   ];
+   checkInputs = [
+-    numpy ncurses
++    gdb numpy ncurses
+   ];
+-  buildInputs = [ glibcLocales gdb ];
++  buildInputs = [ glibcLocales ];
+   LC_ALL = "en_US.UTF-8";
+ 
+   patches = [
