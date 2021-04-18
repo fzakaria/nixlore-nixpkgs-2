@@ -1,30 +1,15 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/trafficserver: init
-Date: Sun, 18 Apr 2021 09:55:16 +0000
-Message-ID: <119172.rc615373648@nixpkgs.nixlore.dev>
-In-Reply-To: <119172.rc615362388@nixpkgs.nixlore.dev>
-References: <119172@nixpkgs.nixlore.dev> <119172.rc615362388@nixpkgs.nixlore.dev>
+Subject: Re: `rustracer` fails to build on unstable
+Date: Sun, 18 Apr 2021 10:00:05 +0000
+Message-ID: <119155.c821966365@nixpkgs.nixlore.dev>
+In-Reply-To: <119155@nixpkgs.nixlore.dev>
+References: <119155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119172#discussion_r615373648
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119155#issuecomment-821966365
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/trafficserver/default.nix b/pkgs/servers/http/trafficserver/default.nix
-> @@ -0,0 +1,194 @@
-> [...]
-> +  '';
-> +
-> +  configureFlags = [
-> +    "--enable-layout=NixOS"
-> +    "--enable-experimental-plugins"
-> +    (lib.enableFeature enableWCCP "wccp")
-> +
-> +    # the configure script can't auto-locate the following from buildInputs
-
-It wouldn't work because the upstream build script only searches inside `/usr` and `/usr/local` unless the location is manually specified.
-
-https://github.com/apache/trafficserver/blob/9f9594fd34275263cf3a9f47f643c14144dc8f6c/build/lzma.m4#L51
-https://github.com/apache/trafficserver/blob/9f9594fd34275263cf3a9f47f643c14144dc8f6c/build/zlib.m4#L49
+I assume this is because the `cargoSha256` already points to an existing store-path in your local store. You'll probably have to set it to an empty value first (`lib.fakeSha256`).
