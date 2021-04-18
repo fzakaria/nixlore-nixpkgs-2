@@ -1,67 +1,48 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] netbsd.sys: actually build the kernel
-Date: Sun, 18 Apr 2021 19:18:51 +0000
-Message-ID: <119824.patch.ddcb48cc3d17@nixpkgs.nixlore.dev>
-In-Reply-To: <119824@nixpkgs.nixlore.dev>
-References: <119824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [staging] openssl: fix bin installation for static builds
+Date: Sun, 18 Apr 2021 19:28:32 +0000
+Message-ID: <119825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119824/commits/ddcb48cc3d176bae330a3d9fd0dfcc4038f1085b
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119825
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before, we were only building the headers, firmware, and bootloader.
+###### Motivation for this change
+Fix bin dir installation for static builds
 
-CONFIG could be overridden to use another pre-defined kernel, but
-there's no way to pass a custom kernel configuration yet.
+#119398
+before:
+```
+$ tree /nix/store/zbr5skxl8j7y4xyqr7vip3hj75g5g41m-openssl-1.0.2e-bin/
+/nix/store/zbr5skxl8j7y4xyqr7vip3hj75g5g41m-openssl-1.0.2e-bin/
+├── c_rehash
+└── openssl
+```
+after
+```
+$ tree result-bin
+result-bin
+└── bin
+    ├── c_rehash
+    └── openssl
+```
+###### Things done
 
-Tested booting the built kernel in a NetBSD VM.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/bsd/netbsd/default.nix | 29 ++++++++++++++++++++++---
- 1 file changed, 26 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index c94f00f47824..112a70917cff 100644
---- a/pkgs/os-specific/bsd/netbsd/default.nix
-+++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -433,12 +433,35 @@ let
-     path = "sys";
-     version = "8.0";
-     sha256 = "123ilg8fqmp69bw6bs6nh98fpi1v2n9lamrzar61p27ji6sj7g0w";
-+
-+    CONFIG = "GENERIC";
-+
-     propagatedBuildInputs = [ include ];
--    nativeBuildInputs = [ makeMinimal install tsort lorder statHook uudecode ];
-+    nativeBuildInputs = [
-+      makeMinimal install tsort lorder statHook uudecode config genassym
-+    ];
-+
-+    postConfigure = ''
-+      pushd arch/$MACHINE/conf
-+      config $CONFIG
-+      popd
-+    '';
-+
-+    makeFlags = [ "FIRMWAREDIR=$(out)/libdata/firmware" ];
-+    hardeningDisable = [ "pic" ];
-+    MKKMOD = "no";
-+    NIX_CFLAGS_COMPILE = [ "-Wa,--no-warn" ];
-+
-+    postBuild = ''
-+      make -C arch/$MACHINE/compile/$CONFIG $makeFlags
-+    '';
-+
-+    postInstall = ''
-+      cp arch/$MACHINE/compile/$CONFIG/netbsd $out
-+    '';
-+
-     meta.platforms = lib.platforms.netbsd;
-     extraPaths = [ common.src ];
--    MKKMOD = "no";
--    makeFlags = [ "FIRMWAREDIR=$(out)/libdata/firmware" ];
-   };
- 
-   headers = symlinkJoin {
+GitHub: https://github.com/NixOS/nixpkgs/pull/119825
+base-commit: 6929a896cf17964216897effe766ba1745ab51c6
