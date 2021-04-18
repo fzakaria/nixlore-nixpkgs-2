@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipses: 2020-12 -> 2021-03
-Date: Sun, 18 Apr 2021 14:34:37 +0000
-Message-ID: <119730.c822001077@nixpkgs.nixlore.dev>
-In-Reply-To: <119730@nixpkgs.nixlore.dev>
-References: <119730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: 2020.20210408 -> 2020.20210324 (tlnet-final)
+Date: Sun, 18 Apr 2021 14:42:07 +0000
+Message-ID: <119697.c822002251@nixpkgs.nixlore.dev>
+In-Reply-To: <119697@nixpkgs.nixlore.dev>
+References: <119697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119730#issuecomment-822001077
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119697#issuecomment-822002251
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/creating-a-custom-eclipse-installation-with-a-github-project/12479/5
+@GrahamcOfBorg builx tests.texlive
