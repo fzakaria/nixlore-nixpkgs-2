@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hotdoc: needed for updating gst_all_1 derivations
-Date: Fri, 09 Apr 2021 10:08:32 +0000
-Message-ID: <98762.closed.1617962912@nixpkgs.nixlore.dev>
-In-Reply-To: <98762@nixpkgs.nixlore.dev>
-References: <98762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] physlock: expose option to mute kernel messages when locked
+Date: Sun, 18 Apr 2021 23:12:54 +0000
+Message-ID: <98914.c822080564@nixpkgs.nixlore.dev>
+In-Reply-To: <98914@nixpkgs.nixlore.dev>
+References: <98914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98762
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98914#issuecomment-822080564
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
