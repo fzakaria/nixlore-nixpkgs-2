@@ -1,34 +1,31 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox-wrapper: unset GDK_BACKEND with forceWayland
-Date: Sun, 18 Apr 2021 15:22:33 +0000
-Message-ID: <119804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-wrapper: unset GDK_BACKEND with forceWayland
+Date: Sun, 18 Apr 2021 15:22:34 +0000
+Message-ID: <119804.patch.e51af606bda1@nixpkgs.nixlore.dev>
+In-Reply-To: <119804@nixpkgs.nixlore.dev>
+References: <119804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119804/commits/e51af606bda17d53f84469f1bbd76fc68c52d4ac
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Slack was setting GDK_BACKEND=x11, breaking forceWayland
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119804
-base-commit: d0a243c4babf502463293f289361f82359ff00c8
+ pkgs/applications/networking/browsers/firefox/wrapper.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index 390b26a1b9ee..1a2f60cca02e 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -268,6 +268,7 @@ let
+             --set MOZ_ALLOW_DOWNGRADE 1 \
+             ${lib.optionalString forceWayland ''
+               --set MOZ_ENABLE_WAYLAND "1" \
++              --unset GDK_BACKEND \
+             ''}${lib.optionalString (browser ? gtk3)
+                 ''--prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
+                   --suffix XDG_DATA_DIRS : '${gnome3.adwaita-icon-theme}/share'
