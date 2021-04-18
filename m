@@ -1,77 +1,22 @@
-From: "matthewcroughan" <matt@croughan.sh>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seren: init at 0.0.21
-Date: Sun, 18 Apr 2021 23:49:22 +0000
-Message-ID: <119837.patch.fdc157bc3fa6@nixpkgs.nixlore.dev>
-In-Reply-To: <119837@nixpkgs.nixlore.dev>
-References: <119837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-docs: when to prefer passthru.tests over installCheckPhase
+Date: Sun, 18 Apr 2021 23:56:04 +0000
+Message-ID: <119731.c822089022@nixpkgs.nixlore.dev>
+In-Reply-To: <119731@nixpkgs.nixlore.dev>
+References: <119731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119837/commits/fdc157bc3fa68e0bef222e5801f5cb611890695b
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119731#issuecomment-822089022
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- .../instant-messengers/seren/default.nix      | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/seren/default.nix
+On discourse I said:
+> the nixpkgs manual ... is thin on how you’d write a test from scratch or what would be meaningful.
 
-diff --git a/pkgs/applications/networking/instant-messengers/seren/default.nix b/pkgs/applications/networking/instant-messengers/seren/default.nix
-new file mode 100644
-index 000000000000..63cefbd2ffd1
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/seren/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, alsaLib
-+, libopus
-+, libogg
-+, gmp
-+, ncurses
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "seren";
-+  version = "0.0.21";
-+
-+  buildInputs = [ alsaLib libopus libogg gmp ncurses ];
-+
-+  src = fetchurl {
-+    url = "http://holdenc.altervista.org/seren/downloads/${pname}-${version}.tar.gz";
-+    sha256 = "sha256-adI365McrJkvTexvnWjMzpHcJkLY3S/uWfE8u4yuqho=";
-+  };
-+
-+  meta = with lib; {
-+    description = "A simple ncurses VoIP program based on the Opus codec";
-+    longDescription = ''
-+      Seren is a simple VoIP program based on the Opus codec
-+      that allows you to create a voice conference from the terminal, with up to 10
-+      participants, without having to register accounts, exchange emails, or add
-+      people to contact lists. All you need to join an existing conference is the
-+      host name or IP address of one of the participants.
-+    '';
-+    homepage = "http://holdenc.altervista.org/seren/";
-+    changelog = "http://holdenc.altervista.org/seren/";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ matthewcroughan nixinator ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cdf28b9782c7..0a4e3d99940b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11420,6 +11420,8 @@ in
-     gputils = null;
-   };
- 
-+  seren = callPackage ../applications/networking/instant-messengers/seren { };
-+
-   serialdv = callPackage ../development/libraries/serialdv {  };
- 
-   serpent = callPackage ../development/compilers/serpent { };
+This PR is already a well-scoped stepwise improvement that bites off a big part of `how you'd write a test from scratch`, so I decided to sketch out how I think about `what would be meaningful` in case it helps clarify whether anything is missing or should be shaded differently? I don't want to force a broader scope or gum the PR up, so I'm posting it in the discourse thread: https://discourse.nixos.org/t/contributor-retention/12412/75
+
+The main place I think it intersects with the how-to documentation already in this PR:
+- Without a resource covering what to test, I imagine some readers will see the help/version example here as a straightforward example of a test that is good/desirable or at least acceptable. It might be good to drop some breadcrumbs about where it sits on the various scales (Is it just a trivial example that was once acceptable but would get laughed out of PR review these days? Is it the minimum-meaningful test, or all we should aspire until everything is at this level?)
+    - If it is trivial, saying so is probably enough. If it is meaningful, a quick high-level note on ~why it's meaningful might be a good stop-gap for orienting people towards appropriate values?
