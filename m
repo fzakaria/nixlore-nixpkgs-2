@@ -1,23 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrepl: 0.3.1 -> 0.4.0
-Date: Sun, 18 Apr 2021 20:39:56 +0000
-Message-ID: <119808.r638365561@nixpkgs.nixlore.dev>
-In-Reply-To: <119808@nixpkgs.nixlore.dev>
-References: <119808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/labeler.yml: add bsd label
+Date: Sun, 18 Apr 2021 20:44:03 +0000
+Message-ID: <119828.rc615451614@nixpkgs.nixlore.dev>
+In-Reply-To: <119828.rc615450893@nixpkgs.nixlore.dev>
+References: <119828@nixpkgs.nixlore.dev> <119828.rc615450893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119808#pullrequestreview-638365561
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119828#discussion_r615451614
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/labeler.yml b/.github/labeler.yml
+> @@ -5,6 +5,10 @@
+>    - pkgs/development/libraries/agda/**/*
+>    - pkgs/top-level/agda-packages.nix
+>  
+> +"6.topic: bsd":
+> +  - pkgs/os-specific/bsd
+> +  - pkgs/stdenv/freebsd
 
-LGTM
-
-Result of nixpkgs-review pr 119808 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- zrepl
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Ah yes, you're right.  I shouldn't have rushed so much!
