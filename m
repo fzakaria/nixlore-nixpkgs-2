@@ -1,27 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtwebengine, webkitgtk: try harder to avoid timeouts
-Date: Sun, 18 Apr 2021 08:37:57 +0000
-Message-ID: <119777.rc615364392@nixpkgs.nixlore.dev>
-In-Reply-To: <119777.rc615364208@nixpkgs.nixlore.dev>
-References: <119777@nixpkgs.nixlore.dev> <119777.rc615364208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub2_efi: fix cross-compilation
+Date: Sun, 18 Apr 2021 08:51:33 +0000
+Message-ID: <119711.rc615366033@nixpkgs.nixlore.dev>
+In-Reply-To: <119711.patch.4df002c43283@nixpkgs.nixlore.dev>
+References: <119711@nixpkgs.nixlore.dev> <119711.patch.4df002c43283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119777#discussion_r615364392
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119711#discussion_r615366033
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-> @@ -177,11 +177,14 @@ stdenv.mkDerivation rec {
-> [...]
-> +
->    meta = {
->      description = "Web content rendering engine, GTK port";
->      homepage = "https://webkitgtk.org/";
->      license = licenses.bsd2;
->      platforms = platforms.linux ++ platforms.darwin;
->      maintainers = teams.gnome.members;
-> +    timeout = 172800; # 48 hours (increased from the Hydra default of 10h)
+> diff --git a/pkgs/tools/misc/grub/2.0x.nix b/pkgs/tools/misc/grub/2.0x.nix
+> @@ -64,6 +64,7 @@ stdenv.mkDerivation rec {
+>      echo 'echo "Compile grub2 with { kbdcompSupport = true; } to enable support for this command."' >> util/grub-kbdcomp.in
+>    '';
+>  
+> +  depsBuildBuild = [ buildPackages.stdenv.cc ];
 
-Could be.  I just copied the whole line from chromium.
+Does just `cc` or `stdenv.cc`  not work here?
