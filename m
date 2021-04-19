@@ -1,17 +1,31 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "yanganto" <yanganto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] taskwarrior-tui: 0.10.4 -> 0.13.12
-Date: Mon, 19 Apr 2021 08:58:45 +0000
-Message-ID: <119806.c822299933@nixpkgs.nixlore.dev>
-In-Reply-To: <119806@nixpkgs.nixlore.dev>
-References: <119806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] himalaya: init at 0.2.6
+Date: Mon, 19 Apr 2021 09:26:34 +0000
+Message-ID: <119852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119806#issuecomment-822299933
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119852
+X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should it crash like when starting without a config on a headless system?
+###### Motivation for this change
 
-Maybe the problem is that there is no TaskWarrior in the dependencies. It wasn't available in previous releases, so I decided not to add it.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119852
+base-commit: b081b8786ba09f9fb0c875e766f84657d5be0669
