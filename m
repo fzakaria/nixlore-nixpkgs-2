@@ -1,42 +1,21 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Apply suggestions from code review
-Date: Mon, 19 Apr 2021 19:58:23 +0000
-Message-ID: <119892.patch.59740b02a7a6@nixpkgs.nixlore.dev>
-In-Reply-To: <119892@nixpkgs.nixlore.dev>
-References: <119892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] himalaya: init at 0.2.6
+Date: Mon, 19 Apr 2021 19:59:57 +0000
+Message-ID: <119852.rc616139253@nixpkgs.nixlore.dev>
+In-Reply-To: <119852.patch.41f00c89185c@nixpkgs.nixlore.dev>
+References: <119852@nixpkgs.nixlore.dev> <119852.patch.41f00c89185c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119892/commits/59740b02a7a61c49c2e1a65c927148b8480b4aaf
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119852#discussion_r616139253
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/deezer-python/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/networking/mailreaders/himalaya/default.nix b/pkgs/applications/networking/mailreaders/himalaya/default.nix
+> @@ -0,0 +1,32 @@
+> +{ lib, stdenv, rustPlatform, fetchFromGitHub, openssl, pkg-config, installShellFiles, enableCompletions ? stdenv.hostPlatform == stdenv.buildPlatform }:
 
-diff --git a/pkgs/development/python-modules/deezer-python/default.nix b/pkgs/development/python-modules/deezer-python/default.nix
-index 7d7c54658a3f..cff9a666691d 100644
---- a/pkgs/development/python-modules/deezer-python/default.nix
-+++ b/pkgs/development/python-modules/deezer-python/default.nix
-@@ -13,6 +13,8 @@
- buildPythonPackage rec {
-   pname = "deezer-python";
-   version = "2.2.2";
-+  disabled = pythonOlder "3.6";
-+  format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "browniebroke";
-@@ -21,10 +23,6 @@ buildPythonPackage rec {
-     sha256 = "1l8l4lxlqsj921gk1mxcilp11jx31addiyd9pk604aldgqma709y";
-   };
- 
--  disabled = pythonOlder "3.6";
--
--  format = "pyproject";
--
-   nativeBuildInputs = [
-     poetry-core
-   ];
+```suggestion
+{ lib, stdenv, rustPlatform, fetchFromGitHub, openssl, pkg-config, installShellFiles, enableCompletions ? stdenv.hostPlatform == stdenv.buildPlatform, Security, libiconv }:
+```
