@@ -1,19 +1,31 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] nixos/pam: rework of the entire module
-Date: Sun, 18 Apr 2021 17:30:38 +0000
-Message-ID: <105319.c822028506@nixpkgs.nixlore.dev>
-In-Reply-To: <105319@nixpkgs.nixlore.dev>
-References: <105319@nixpkgs.nixlore.dev>
+Date: Mon, 19 Apr 2021 01:36:15 +0000
+Message-ID: <105319.rc615495295@nixpkgs.nixlore.dev>
+In-Reply-To: <105319.patch.e36c614688f9@nixpkgs.nixlore.dev>
+References: <105319@nixpkgs.nixlore.dev> <105319.patch.e36c614688f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105319#issuecomment-822028506
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105319#discussion_r615495295
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently stumbling in the dark with PAM, slowly making some sense of some things in https://github.com/NixOS/nixpkgs/issues/119710 , if we can do anything to improve the debugging experience, that would be cool.
+> diff --git a/nixos/modules/security/pam/default.nix b/nixos/modules/security/pam/default.nix
+> @@ -0,0 +1,190 @@
+> [...]
+> +
+> +      control = mkOption {
+> +        type = utils.pam.controlType;
+> +        description = ''
+> +          The PAM control for this entry. It can be either on of the
+> +          historical basic control keywords, of a set of result-actions pairs.
+> +        '';
+> +        apply = value: if isString value then value else
 
-As a small note, `pam_unix.so` also takes an `audit` flag which the man page says gives more output than `debug` but I haven't really confirmed that.
+Don't use `apply`, it leaks the module implementation to the outside, since `config.the.option`, accessible from all modules, will have this function applied already. This also makes it difficult for other modules to reuse this option's value. In this case parsing would be needed.
 
-I'm currently waiting for a large rebuild, but the `--enable-debug` flag may be of interest; adding a flag to the nix package and a flag in the module to toggle it.
+You can achieve this with a `let in` binding instead.
+
+Same for all the other uses of `apply`
