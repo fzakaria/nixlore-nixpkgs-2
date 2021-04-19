@@ -1,25 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] lxqt: 0.16.0 -> 0.17.0
-Date: Mon, 19 Apr 2021 03:07:05 +0000
-Message-ID: <119577.rc615516585@nixpkgs.nixlore.dev>
-In-Reply-To: <119577.rc614458536@nixpkgs.nixlore.dev>
-References: <119577@nixpkgs.nixlore.dev> <119577.rc614458536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nginxQuic package and boringssl update
+Date: Mon, 19 Apr 2021 03:10:07 +0000
+Message-ID: <119813.rc615517354@nixpkgs.nixlore.dev>
+In-Reply-To: <119813.rc615426926@nixpkgs.nixlore.dev>
+References: <119813@nixpkgs.nixlore.dev> <119813.rc615426926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119577#discussion_r615516585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119813#discussion_r615517354
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/lxqt/obconf-qt/default.nix b/pkgs/desktops/lxqt/obconf-qt/default.nix
-> @@ -11,6 +11,7 @@
->  , lxqt-build-tools
->  , openbox
->  , lxqtUpdateScript
-> +, perl
->  }:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18665,6 +18665,15 @@ in
 >  
->  mkDerivation rec {
+>    nginx = nginxStable;
+>  
+> +  nginxQuic = callPackage ../servers/http/nginx/quic.nix {
+> +    withPerl = false;
+> +    # We don't use `with` statement here on purpose!
+> +    # See https://github.com/NixOS/nixpkgs/pull/10474/files#r42369334
+> +    modules = [ nginxModules.rtmp nginxModules.dav nginxModules.moreheaders ];
 
-Doing ``-DPERL_LOCATION=...`` would be ideal.
+If I wanted to add another module this wouldn't be easily possible right now.
