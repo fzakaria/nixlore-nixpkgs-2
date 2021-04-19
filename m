@@ -1,58 +1,59 @@
-From: "HexF" <HexF@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Upgrading to Linux Kernel 5.10 destroys performance
-Date: Mon, 19 Apr 2021 03:36:45 +0000
-Message-ID: <119842@nixpkgs.nixlore.dev>
+Subject: Re: (ssh) authentication fails for root with empty password on netboot image
+Date: Mon, 19 Apr 2021 03:44:09 +0000
+Message-ID: <119710.c822145048@nixpkgs.nixlore.dev>
+In-Reply-To: <119710@nixpkgs.nixlore.dev>
+References: <119710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119842
-X-GitHub-Login: HexF
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119710#issuecomment-822145048
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+To quote myself from https://github.com/NixOS/nixpkgs/issues/16884, with regards to appling a function to override the PAM strings :
 
-System performance is hurt when kernel 5.10 is used.
+This solves a longstanding question I've had. It would be good to document this.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Run some sort of performance benchmark (in my case, I launched Minecraft and loaded a world, and observed the average fps while running around)
-2. Switch to kernel 5.10 and reboot.
-3. Run this test again, and observe the average FPS drop (in my case from 60fps capped to ~10fps)
+(Generally good to be thorough in that one documents creation, destruction, mutation..wait wasn't there an acronym for that? https://en.wikipedia.org/wiki/Create,_read,_update,_and_delete I guess - and do this for each orthogonal component.)
 
-**Expected behavior**
-
-Performance should remain consistent between the 2 kernel versions.
-
-**Additional context**
-
-Minecraft probably isn't the best data-driven test, I'd be happy to try other test between the versions.
-
-I ran a whole bunch of `git bisect` and found that 285301cd1f3ec4521be8a9b816a99a095c34715c caused performance issues.
-
-**Notify maintainers**
-
-@mweinelt 
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.108, NixOS, 21.05.20210331.efd9121 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201205_a5d85d0`
- - channels(thobson): `"home-manager, nixpkgs-21.05pre273941.a2b0ea6865b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
+Here is an almost-minimal expression demonstrating this functionality:
+```nix
+#! /usr/bin/env nix-shell
+#! nix-shell -i "nix-build -A etc" -p""
+let
+  modules = [ ({lib, ...}: {
+    options.networking.firewall.enable = lib.mkOption {  
+      apply = v: builtins.trace v v; # Should trace `false`
+      };
+    config.networking.firewall.enable = false;
+    }) ];
+in rec {
+  result = import <nixpkgs/nixos/lib/eval-config.nix> { inherit modules; };
+  inherit (result.config.system.build) etc;
+  }
 ```
+- [ ] But I don't know why this is in options.networking whereas with nbp's example it should be config.networking?
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/119842
+Combining this with a submodule (thanks @infinisil for the submodule example the other day), here is a demonstration adding some flags to https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/security/pam.nix#L389 (observe the content of `/etc/pam.d/su`):
+```nix
+#! /usr/bin/env nix-shell
+#! nix-shell -i "nix-build -A etc" -p""
+let
+  module = {lib, ...}: with lib // lib.types; {
+    options.security.pam.services = mkOption {
+      type = attrsOf (submodule ({...}: {
+        options.text = mkOption {
+          apply = v: builtins.replaceStrings [ "pam_unix.so" ] [ "pam_unix.so audit debug" ] v; 
+          };
+        }));     
+      };
+    };
+in rec {
+  result = import <nixpkgs/nixos/lib/eval-config.nix> { modules = [ module ]; };
+  etc = result.config.system.build.etc;
+  }
+
+```
+Though I'm now left with some questions on how this is supposed to work... what happens if you do this multiple times? (priority system like always?)
