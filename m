@@ -1,17 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swaylock-effects: 1.6-2 -> 1.6-3
-Date: Mon, 19 Apr 2021 20:00:07 +0000
-Message-ID: <119869.c822745924@nixpkgs.nixlore.dev>
-In-Reply-To: <119869@nixpkgs.nixlore.dev>
-References: <119869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qrcp: 0.7.0 -> 0.8.1
+Date: Mon, 19 Apr 2021 20:00:54 +0000
+Message-ID: <119880.rc616139762@nixpkgs.nixlore.dev>
+In-Reply-To: <119880.rc616034479@nixpkgs.nixlore.dev>
+References: <119880@nixpkgs.nixlore.dev> <119880.rc616034479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119869#issuecomment-822745924
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119880#discussion_r616139762
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ymatsiuk thanks!
+> diff --git a/pkgs/tools/networking/qrcp/default.nix b/pkgs/tools/networking/qrcp/default.nix
+> @@ -5,19 +5,27 @@
+> [...]
+>    subPackages = [ "." ];
+>  
+> +  postInstall = ''
+> +    # generate completion scripts for qrcp
+> +    mkdir -p "$out/share/"{bash-completion/completions,fish/vendor_completions.d,zsh/site-functions}
+> +    $out/bin/qrcp completion bash > "$out/share/bash-completion/completions/qrcp"
+> +    $out/bin/qrcp completion fish > "$out/share/fish/vendor_completions.d/qrcp.fish"
+> +    $out/bin/qrcp completion zsh  > "$out/share/zsh/site-functions/_qrcp"
 
-Decided to backport this (7c23e16b65694437fcfbc4101755934cc0f56213) and the previous bump (e3307d287131a5c560100363cd548858e9c5ecd6) to 20.09. Both seem to have relevant bugfixes and no breaking changes.
+Done
