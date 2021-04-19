@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] himalaya: init at 0.2.6
-Date: Mon, 19 Apr 2021 16:05:52 +0000
-Message-ID: <119852.rc615980528@nixpkgs.nixlore.dev>
-In-Reply-To: <119852.patch.41f00c89185c@nixpkgs.nixlore.dev>
-References: <119852@nixpkgs.nixlore.dev> <119852.patch.41f00c89185c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] giph: init at 1.1.1
+Date: Mon, 19 Apr 2021 16:07:44 +0000
+Message-ID: <119871.c822589651@nixpkgs.nixlore.dev>
+In-Reply-To: <119871@nixpkgs.nixlore.dev>
+References: <119871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119852#discussion_r615980528
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119871#issuecomment-822589651
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/himalaya/default.nix b/pkgs/applications/networking/mailreaders/himalaya/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "1fl3lingb4wdh6bz4calzbibixg44wnnwi1qh0js1ijp8b6ll560";
-> +  };
-> +
-> +  cargoSha256 = "10p8di71w7hn36b1994wgk33fnj641lsp80zmccinlg5fiwyzncx";
-> +
-> +  nativeBuildInputs = [ openssl pkgconfig installShellFiles ];
+I get where you're coming from, but the README states them as optional, so I wanted to stick to that.
 
-```suggestion
-  nativeBuildInputs = [ openssl pkg-config installShellFiles ];
-```
+Since they're true by default I don't see much harm in making them easier to be not-installed
