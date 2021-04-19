@@ -1,30 +1,33 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] iSCSI HA storage cluster/SAN: drbd, pacemaker, corosync, iSCSI LIO
-Date: Mon, 19 Apr 2021 21:45:24 +0000
-Message-ID: <119904.c822806978@nixpkgs.nixlore.dev>
-In-Reply-To: <119904@nixpkgs.nixlore.dev>
-References: <119904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Teams: create a Determinate Systems team
+Date: Mon, 19 Apr 2021 22:00:58 +0000
+Message-ID: <119906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119904#issuecomment-822806978
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119906
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119904` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  7 packages failed to build:
+In preparation of several PRs referring to this team.
 
-- libvmi
-- qemu_xen (qemu_xen_4_10)
-- qemu_xen-light (qemu_xen_4_10-light)
-- qubes-core-vchan-xen
-- xen
-- xen-light
-- xen-slim
+###### Things done
 
-  2 packages built:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- drbd (drbd-utils)
-- resource-agents
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119906
+base-commit: 70673680e8c58cb10678d7d01146f73a3e6dfa28
