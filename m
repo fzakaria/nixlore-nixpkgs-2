@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] re2: 20201001 -> 20210401
-Date: Mon, 19 Apr 2021 00:28:28 +0000
-Message-ID: <119742.rc615483058@nixpkgs.nixlore.dev>
+Date: Mon, 19 Apr 2021 00:28:31 +0000
+Message-ID: <119742.rc615483064@nixpkgs.nixlore.dev>
 In-Reply-To: <119742.patch.64e14c5e4e0c@nixpkgs.nixlore.dev>
 References: <119742@nixpkgs.nixlore.dev> <119742.patch.64e14c5e4e0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119742#discussion_r615483058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119742#discussion_r615483064
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,8 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +  rev = "2021-04-01";
 > +in
 > +
->  stdenv.mkDerivation {
 
 ```suggestion
-stdenv.mkDerivation rec {
 ```
