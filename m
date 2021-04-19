@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "yihuang" <yihuang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: netatalk pulls in X11, even with environment.noXlibs
-Date: Mon, 19 Apr 2021 00:53:25 +0000
-Message-ID: <100997.closed.1618793605@nixpkgs.nixlore.dev>
-In-Reply-To: <100997@nixpkgs.nixlore.dev>
-References: <100997@nixpkgs.nixlore.dev>
+Subject: Re: buildGoModules: switch runVend flag don't rebuild vendor derivation
+Date: Mon, 19 Apr 2021 08:18:08 +0000
+Message-ID: <100680.c822272282@nixpkgs.nixlore.dev>
+In-Reply-To: <100680@nixpkgs.nixlore.dev>
+References: <100680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100997
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100680#issuecomment-822272282
+X-GitHub-Login: yihuang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+We recently switched to [gomod2nix](https://github.com/tweag/gomod2nix).
