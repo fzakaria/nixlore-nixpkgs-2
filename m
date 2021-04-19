@@ -1,27 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CHOWTapeModel: init at unstable-2020-12-12
-Date: Tue, 13 Apr 2021 20:10:00 +0000
-Message-ID: <106746.rc612743646@nixpkgs.nixlore.dev>
-In-Reply-To: <106746.rc559766199@nixpkgs.nixlore.dev>
-References: <106746@nixpkgs.nixlore.dev> <106746.rc559766199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-media-sdk: 20.4.1 -> 20.5.0
+Date: Mon, 19 Apr 2021 21:59:13 +0000
+Message-ID: <106708.closed.1618869553@nixpkgs.nixlore.dev>
+In-Reply-To: <106708@nixpkgs.nixlore.dev>
+References: <106708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106746#discussion_r612743646
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106708
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/CHOWTapeModel/default.nix b/pkgs/applications/audio/CHOWTapeModel/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    cp ${pname}  $out/bin
-> +    cp ../../../../Manual/ChowTapeManual.pdf $out/share/doc/${pname}/
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://github.com/jatinchowdhury18/AnalogTapeModel";
-> +    description = "Physical modelling signal processing for analog tape recording. LV2, VST3 and standalone";
-> +    license = with licenses; [ gpl3 ];
-
-Turns out we guessed wrong...
+Closed without merging.
