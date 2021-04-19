@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: snaps created with snapTools.makeSnap are broken if used with snapd >=2.36
-Date: Sun, 18 Apr 2021 23:14:29 +0000
-Message-ID: <100618.c822080929@nixpkgs.nixlore.dev>
-In-Reply-To: <100618@nixpkgs.nixlore.dev>
-References: <100618@nixpkgs.nixlore.dev>
+Subject: Re: netatalk pulls in X11, even with environment.noXlibs
+Date: Mon, 19 Apr 2021 00:52:00 +0000
+Message-ID: <100997.c822100832@nixpkgs.nixlore.dev>
+In-Reply-To: <100997@nixpkgs.nixlore.dev>
+References: <100997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100618#issuecomment-822080929
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100997#issuecomment-822100832
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+#101022 fixed the problem with pycairo it seems, ~however another dependency here via dbus has sprung up:~ 
+
+All good now I think building with `noXLibs`. Thanks!
