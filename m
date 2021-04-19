@@ -1,38 +1,22 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.unite: 50 -> 51
-Date: Mon, 19 Apr 2021 07:21:23 +0000
-Message-ID: <119847.patch.b5f4cdd90afc@nixpkgs.nixlore.dev>
-In-Reply-To: <119847@nixpkgs.nixlore.dev>
-References: <119847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudatoolkit-{9,9_0,9_1,9_2}: remove
+Date: Mon, 19 Apr 2021 07:30:05 +0000
+Message-ID: <119783.c822241120@nixpkgs.nixlore.dev>
+In-Reply-To: <119783@nixpkgs.nixlore.dev>
+References: <119783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119847/commits/b5f4cdd90afc0ddaae7d7cd60a3a6f3ffb663322
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119783#issuecomment-822241120
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/extensions/unite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > I also feel that there's no need to keep so many versions of cudatoolkit around.
+> > Maybe we could even go further than that?
+> 
+> I agree that less is more. What versions do you propose to remove? I think we should keep two major versions. Some machine learning libraries are trailing a bit behind and e.g. with PyTorch 1.7.x there were issues with some convolution layers with CUDA 11.
+> 
+> I guess we could keep the latest point version for the last two major versions? Currently that would mean keeping only 10.2 and 11.3.
 
-diff --git a/pkgs/desktops/gnome-3/extensions/unite/default.nix b/pkgs/desktops/gnome-3/extensions/unite/default.nix
-index efb793cb1bd1..20acb214609f 100644
---- a/pkgs/desktops/gnome-3/extensions/unite/default.nix
-+++ b/pkgs/desktops/gnome-3/extensions/unite/default.nix
-@@ -1,13 +1,13 @@
- { lib, stdenv, gnome3, fetchFromGitHub, xprop, glib }:
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-extension-unite";
--  version = "50";
-+  version = "51";
- 
-   src = fetchFromGitHub {
-     owner = "hardpixel";
-     repo = "unite-shell";
-     rev = "v${version}";
--    sha256 = "14n9lrjbxcmvcjnh6zbwlc1paqfhbg81lj0y2d35sh1c2fbsb7d9";
-+    sha256 = "0mic7h5l19ly79l02inm33992ffkxsh618d6zbr39gvn4405g6wk";
-   };
- 
-   uuid = "unite@hardpixel.eu";
+Sounds good for me. 👍
