@@ -1,12 +1,12 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pixelnuke: init 2019-05-19
-Date: Mon, 19 Apr 2021 08:04:16 +0000
-Message-ID: <119709.rc615627824@nixpkgs.nixlore.dev>
+Date: Mon, 19 Apr 2021 08:06:00 +0000
+Message-ID: <119709.rc615628975@nixpkgs.nixlore.dev>
 In-Reply-To: <119709.patch.881f3f44429e@nixpkgs.nixlore.dev>
 References: <119709@nixpkgs.nixlore.dev> <119709.patch.881f3f44429e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119709#discussion_r615627824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119709#discussion_r615628975
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,8 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/graphics/pixelnuke/default.nix b/pkgs/applications/graphics/pixelnuke/default.nix
 > @@ -0,0 +1,34 @@
-> +{ lib, stdenv, fetchFromGitHub, libevent, glew, glfw, ... }:
+> [...]
+> +  buildPhase = ''
+> +    cd pixelnuke
+> +    make
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp ./pixelnuke $out/bin/
 
 ```suggestion
-{ lib, stdenv, fetchFromGitHub, libevent, glew, glfw }:
+    install -Dm755 ./pixelnuke $out/bin/pixelnuke
 ```
