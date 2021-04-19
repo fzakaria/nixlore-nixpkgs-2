@@ -1,37 +1,40 @@
-From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
+From: "Subhrajyoti Sen" <subhrajyoti12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ktlint: 0.40.0 -> 0.41.0
-Date: Mon, 19 Apr 2021 15:47:11 +0000
-Message-ID: <119877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ktlint: 0.40.0 -> 0.41.0
+Date: Mon, 19 Apr 2021 15:47:12 +0000
+Message-ID: <119877.patch.990a78b13694@nixpkgs.nixlore.dev>
+In-Reply-To: <119877@nixpkgs.nixlore.dev>
+References: <119877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119877/commits/990a78b136942a337eeba832befe62c5b4662f06
 X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://github.com/pinterest/ktlint/releases/tag/0.41.0
 
 ktlint has been permanently moved from https://github.com/shyiko to  https://github.com/pinterest
-
-###### Things done
-
-- Bumped version
-- Updated github repository link due to ownership transfer
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119877
-base-commit: 43eb1ec9f229bd473f9f2906539caa0215c73c2e
+ pkgs/development/tools/ktlint/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/ktlint/default.nix b/pkgs/development/tools/ktlint/default.nix
+index 4abe6b6d17fa..1e2505025d40 100644
+--- a/pkgs/development/tools/ktlint/default.nix
++++ b/pkgs/development/tools/ktlint/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ktlint";
+-  version = "0.40.0";
++  version = "0.41.0";
+ 
+   src = fetchurl {
+-    url = "https://github.com/shyiko/ktlint/releases/download/${version}/ktlint";
+-    sha256 = "17n1xdalz38h9p4ylcpkbbqp22b1np5l8y5l3r58kaf9k8p6cfa7";
++    url = "https://github.com/pinterest/ktlint/releases/download/${version}/ktlint";
++    sha256 = "10z1010k25i40iv7v339csmbs83hmwjv1004jikckb78wncd12s3";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
