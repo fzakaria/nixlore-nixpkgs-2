@@ -1,37 +1,76 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] iSCSI HA storage cluster/SAN: drbd, pacemaker, corosync, iSCSI LIO
-Date: Mon, 19 Apr 2021 21:24:48 +0000
-Message-ID: <119904@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] resource-agents: init at 4.8.0
+Date: Mon, 19 Apr 2021 21:24:49 +0000
+Message-ID: <119904.patch.37d6dd82e0f6@nixpkgs.nixlore.dev>
+In-Reply-To: <119904@nixpkgs.nixlore.dev>
+References: <119904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119904/commits/37d6dd82e0f6bc9732fd1123692e168941d97c45
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-drbd used to contain the kernel module code and the userspace
-tools. The kernel module continues to be available in the drbd
-project, but is also included with the linux kernel directly, so is
-probably unnecessary to include. The userpsace tools were split into
-drbd-utils, which are packaged here.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119904
-base-commit: 1f4dedfa64cef880c30b4818574778f167dcef00
+ .../linux/resource-agents/default.nix         | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/resource-agents/default.nix
+
+diff --git a/pkgs/os-specific/linux/resource-agents/default.nix b/pkgs/os-specific/linux/resource-agents/default.nix
+new file mode 100644
+index 000000000000..bc334e65c8ad
+--- /dev/null
++++ b/pkgs/os-specific/linux/resource-agents/default.nix
+@@ -0,0 +1,37 @@
++{ lib, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, pkg-config
++, python3
++, glib
++}:
++
++stdenv.mkDerivation rec {
++  pname = "resource-agents";
++  version = "4.8.0";
++
++  src = fetchFromGitHub {
++    owner = "ClusterLabs";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256:1mdrwr3yqdqaifh3ynnhzdc59yfn4x00iygxqvh33p53jgf7cqir";
++  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
++
++  buildInputs = [
++    glib
++    python3
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/ClusterLabs/resource-agents";
++    description = "Combined repository of OCF agents from the RHCS and Linux-HA projects";
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ ryantm ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 34cf48f154d6..76c8e320f4fc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20601,6 +20601,8 @@ in
+ 
+   regionset = callPackage ../os-specific/linux/regionset { };
+ 
++  resource-agents = callPackage ../os-specific/linux/resource-agents { };
++
+   rfkill_udev = callPackage ../os-specific/linux/rfkill/udev.nix { };
+ 
+   riscv-pk = callPackage ../misc/riscv-pk { };
