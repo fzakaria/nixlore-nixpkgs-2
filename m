@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teck-programmer: init at 1.1.1
-Date: Mon, 19 Apr 2021 11:20:31 +0000
-Message-ID: <118228.rc615760834@nixpkgs.nixlore.dev>
-In-Reply-To: <118228.rc615321232@nixpkgs.nixlore.dev>
-References: <118228@nixpkgs.nixlore.dev> <118228.rc615321232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haxe: add 4.1 and 4.0 compiler versions
+Date: Mon, 19 Apr 2021 12:18:17 +0000
+Message-ID: <118112.c822421990@nixpkgs.nixlore.dev>
+In-Reply-To: <118112@nixpkgs.nixlore.dev>
+References: <118112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118228#discussion_r615760834
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118112#issuecomment-822421990
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/teck-programmer.nix b/nixos/modules/programs/teck-programmer.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  config = mkIf cfg.enable {
-> +    environment.systemPackages = [ cfg.package ];
-> +    services.udev.packages = [
-> +      (pkgs.runCommand "teck-udev-rules" { } ''
-> +        mkdir -p $out/etc/udev/rules.d
-> +        ln -s -t $out/etc/udev/rules.d ${cfg.package}/lib/node_modules/teck-programmer/40-teck.rules
-> +      '')
-> +    ];
-
-Thanks for the answer. I'm good either way.
+@ofborg build haxe_4_0 haxe_4_1 ocamlPackages.ocaml_extlib ocamlPackages.ocaml_extlib-1-7-7
