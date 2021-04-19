@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] julia: cleanup/reorganisation
-Date: Sun, 18 Apr 2021 22:37:57 +0000
-Message-ID: <117881.c822073794@nixpkgs.nixlore.dev>
-In-Reply-To: <117881@nixpkgs.nixlore.dev>
-References: <117881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] innernet: init at 1.0.0
+Date: Mon, 19 Apr 2021 02:33:03 +0000
+Message-ID: <118007.merged.1618799583@nixpkgs.nixlore.dev>
+In-Reply-To: <118007@nixpkgs.nixlore.dev>
+References: <118007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117881#issuecomment-822073794
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118007
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/get-going-with-julia-on-nixos-in-under-an-hour/12530/4
+Merged into master as cd251bfd119411e014625548b85c7a52944a490a.
