@@ -1,59 +1,17 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "HexF" <HexF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (ssh) authentication fails for root with empty password on netboot image
-Date: Mon, 19 Apr 2021 03:44:09 +0000
-Message-ID: <119710.c822145048@nixpkgs.nixlore.dev>
-In-Reply-To: <119710@nixpkgs.nixlore.dev>
-References: <119710@nixpkgs.nixlore.dev>
+Subject: Re: Upgrading to Linux Kernel 5.10 destroys performance
+Date: Mon, 19 Apr 2021 03:48:38 +0000
+Message-ID: <119842.c822146177@nixpkgs.nixlore.dev>
+In-Reply-To: <119842@nixpkgs.nixlore.dev>
+References: <119842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119710#issuecomment-822145048
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119842#issuecomment-822146177
+X-GitHub-Login: HexF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To quote myself from https://github.com/NixOS/nixpkgs/issues/16884, with regards to appling a function to override the PAM strings :
-
-This solves a longstanding question I've had. It would be good to document this.
-
-(Generally good to be thorough in that one documents creation, destruction, mutation..wait wasn't there an acronym for that? https://en.wikipedia.org/wiki/Create,_read,_update,_and_delete I guess - and do this for each orthogonal component.)
-
-Here is an almost-minimal expression demonstrating this functionality:
-```nix
-#! /usr/bin/env nix-shell
-#! nix-shell -i "nix-build -A etc" -p""
-let
-  modules = [ ({lib, ...}: {
-    options.networking.firewall.enable = lib.mkOption {  
-      apply = v: builtins.trace v v; # Should trace `false`
-      };
-    config.networking.firewall.enable = false;
-    }) ];
-in rec {
-  result = import <nixpkgs/nixos/lib/eval-config.nix> { inherit modules; };
-  inherit (result.config.system.build) etc;
-  }
-```
-- [ ] But I don't know why this is in options.networking whereas with nbp's example it should be config.networking?
-
-Combining this with a submodule (thanks @infinisil for the submodule example the other day), here is a demonstration adding some flags to https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/security/pam.nix#L389 (observe the content of `/etc/pam.d/su`):
-```nix
-#! /usr/bin/env nix-shell
-#! nix-shell -i "nix-build -A etc" -p""
-let
-  module = {lib, ...}: with lib // lib.types; {
-    options.security.pam.services = mkOption {
-      type = attrsOf (submodule ({...}: {
-        options.text = mkOption {
-          apply = v: builtins.replaceStrings [ "pam_unix.so" ] [ "pam_unix.so audit debug" ] v; 
-          };
-        }));     
-      };
-    };
-in rec {
-  result = import <nixpkgs/nixos/lib/eval-config.nix> { modules = [ module ]; };
-  etc = result.config.system.build.etc;
-  }
-
-```
-Though I'm now left with some questions on how this is supposed to work... what happens if you do this multiple times? (priority system like always?)
+From discussion in the discord, I ran `cat /proc/cpuinfo | grep MHz` on both 5.4 and 5.10:
+* 5.4, under load gave roughly 4GHz
+* 5.10, under load gave 700MHz
