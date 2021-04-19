@@ -1,10 +1,12 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "Gabriel Gonzalez" <Gabriel439@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix build of `parameterized` package
-Date: Mon, 19 Apr 2021 18:41:08 +0000
-Message-ID: <119888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.parameterized: Re-enable without tests
+Date: Mon, 19 Apr 2021 18:41:09 +0000
+Message-ID: <119888.patch.5e4c5aa3030e@nixpkgs.nixlore.dev>
+In-Reply-To: <119888@nixpkgs.nixlore.dev>
+References: <119888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119888/commits/5e4c5aa3030eceb4f28522b5f83957d402edc94d
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,20 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 The package builds without the test suite
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The upstream issue is: https://github.com/louispan/parameterized/issues/2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119888
-base-commit: 312d27c4ba2554cd5d41f50e15b890ce76cb26d5
+ pkgs/development/haskell-modules/configuration-common.nix       | 1 +
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index f313d65508d6..1fb265e2b13a 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -326,6 +326,7 @@ self: super: {
+   optional = dontCheck super.optional;
+   orgmode-parse = dontCheck super.orgmode-parse;
+   os-release = dontCheck super.os-release;
++  parameterized = dontCheck super.parameterized; # https://github.com/louispan/parameterized/issues/2
+   persistent-redis = dontCheck super.persistent-redis;
+   pipes-extra = dontCheck super.pipes-extra;
+   pipes-websockets = dontCheck super.pipes-websockets;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index f1b953553b81..c145e869f0bb 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -8813,7 +8813,6 @@ broken-packages:
+   - Paraiso
+   - Parallel-Arrows-Eden
+   - parallel-tasks
+-  - parameterized
+   - parameterized-utils
+   - paranoia
+   - parco
