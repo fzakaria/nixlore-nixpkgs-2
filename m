@@ -1,36 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox-esr: 78.9.0esr -> 78.10.0esr
-Date: Mon, 19 Apr 2021 12:02:03 +0000
-Message-ID: <119862.patch.af13285fff5d@nixpkgs.nixlore.dev>
-In-Reply-To: <119862@nixpkgs.nixlore.dev>
-References: <119862@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_Add_a_warning_comment_on_commits_that_violate_h?= =?utf-8?q?ttps://github.com/NixO=E2=80=A6?=
+Date: Mon, 19 Apr 2021 12:02:26 +0000
+Message-ID: <119859.c822412968@nixpkgs.nixlore.dev>
+In-Reply-To: <119859@nixpkgs.nixlore.dev>
+References: <119859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119862/commits/af13285fff5d893eb8426e6cc88056f52cb5a9ac
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119859#issuecomment-822412968
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/78.10.0/releasenotes/
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 2b9b924a249f..9629c590122f 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -32,10 +32,10 @@ rec {
- 
-   firefox-esr-78 = common rec {
-     pname = "firefox-esr";
--    ffversion = "78.9.0esr";
-+    ffversion = "78.10.0esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "28582fc0a03fb50c0a817deb1083817bb7f2f5d38e98439bf655ed4ee18c83568b3002a59ef76edf357bfb11f55832a221d14130f116aac19d850768fba3ac8b";
-+      sha512 = "5e2cf137dc781855542c29df6152fa74ba749801640ade3cf01487ce993786b87a4f603d25c0af9323e67c7e15c75655523428c1c1426527b8623c7ded9f5946";
-     };
- 
-     meta = {
+I'm a bit sceptical whether it is good UX to automatically flag commits that are still deemed acceptable (e. g. evaluation fixes which don't benefit from going through a PR).
