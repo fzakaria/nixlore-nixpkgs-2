@@ -1,22 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: undistract-me
-Date: Mon, 19 Apr 2021 16:33:12 +0000
-Message-ID: <119879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] firefox: Remove `SNAP_NAME=firefox` in wrapper
+Date: Mon, 19 Apr 2021 16:38:02 +0000
+Message-ID: <119878.merged.1618850282@nixpkgs.nixlore.dev>
+In-Reply-To: <119878@nixpkgs.nixlore.dev>
+References: <119878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119879
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119878
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A bash utility; "Notifies you when long-running terminal commands complete."
-
-**Metadata**
-
-* homepage URL: https://github.com/jml/undistract-me
-* license: "All of undistract-me, including this file, is made available with the Expat license. See LICENSE for details."
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/119879
+Merged into release-20.09 as 3e03e6da127b664774eddd61f30186a9026feb21.
