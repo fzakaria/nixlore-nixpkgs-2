@@ -1,37 +1,74 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] clamav: 0.102.4 -> 0.103.0
-Date: Mon, 19 Apr 2021 23:04:33 +0000
-Message-ID: <119909.patch.58d395ee642c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] clamav: enable unit tests, add libjson-c, disable rar explicitly
+Date: Mon, 19 Apr 2021 23:04:34 +0000
+Message-ID: <119909.patch.ea92322095f0@nixpkgs.nixlore.dev>
 In-Reply-To: <119909@nixpkgs.nixlore.dev>
 References: <119909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119909/commits/58d395ee642c2edc66063c2ba3eb944e68b93bb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119909/commits/ea92322095f06993a691e4727b5e120bafc2f87f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52d5ebe0671e90a66689136124486f2a7eba19c9)
+- Add libjson-c dependency for --gen-json functionality.
+- Disable rar functionality
+  - Because it uses non-free software
+  - Because it doesn't work properly without extra patches
+  - This didn't work before either, but a warning was added about
+    failing to load the rar library
+- Enable unit tests and add check dependency for that
+
+(cherry picked from commit b7bdab77eb96fa0548ca23817bf4df44b7318e84)
 ---
- pkgs/tools/security/clamav/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/clamav/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/security/clamav/default.nix b/pkgs/tools/security/clamav/default.nix
-index fb523c5299ce..3c09951f24f8 100644
+index 3c09951f24f8..d0c9003f1ba2 100644
 --- a/pkgs/tools/security/clamav/default.nix
 +++ b/pkgs/tools/security/clamav/default.nix
-@@ -5,11 +5,11 @@
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, pkgconfig
+ , zlib, bzip2, libiconv, libxml2, openssl, ncurses, curl, libmilter, pcre2
+-, libmspack, systemd, Foundation
++, libmspack, systemd, Foundation, json_c, check
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "clamav";
--  version = "0.102.4";
-+  version = "0.103.0";
+@@ -17,9 +17,10 @@ stdenv.mkDerivation rec {
+     substituteInPlace Makefile.in --replace ' etc ' ' '
+   '';
  
-   src = fetchurl {
-     url = "https://www.clamav.net/downloads/production/${pname}-${version}.tar.gz";
--    sha256 = "06rrzyrhnr0rswryijpbbzywr6387rv8qjq8sb8cl3h2d1m45ggf";
-+    sha256 = "0ih5x1rscg2m64y0z20njj7435q8k7ss575cfw7aipdzfx979a9j";
-   };
++  enableParallelBuilding = true;
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [
+-    zlib bzip2 libxml2 openssl ncurses curl libiconv libmilter pcre2 libmspack
++    zlib bzip2 libxml2 openssl ncurses curl libiconv libmilter pcre2 libmspack json_c check
+   ] ++ stdenv.lib.optional stdenv.isLinux systemd
+     ++ stdenv.lib.optional stdenv.isDarwin Foundation;
  
-   # don't install sample config files into the absolute sysconfdir folder
+@@ -31,8 +32,11 @@ stdenv.mkDerivation rec {
+     "--with-xml=${libxml2.dev}"
+     "--with-openssl=${openssl.dev}"
+     "--with-libcurl=${curl.dev}"
++    "--with-libjson=${json_c.dev}"
+     "--with-system-libmspack"
+     "--enable-milter"
++    "--disable-unrar" # disable unrar because it's non-free and requires some extra patching to work properly
++    "--enable-check"
+   ] ++ stdenv.lib.optional stdenv.isLinux
+     "--with-systemdsystemunitdir=$(out)/lib/systemd";
+ 
+@@ -41,6 +45,10 @@ stdenv.mkDerivation rec {
+     cp etc/*.sample $out/etc
+   '';
+ 
++  # Only required for the unit tests
++  hardeningDisable = [ "format" ];
++  doCheck = true;
++
+   meta = with stdenv.lib; {
+     homepage = "https://www.clamav.net";
+     description = "Antivirus engine designed for detecting Trojans, viruses, malware and other malicious threats";
