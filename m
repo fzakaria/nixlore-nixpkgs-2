@@ -1,33 +1,40 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "Michael Reilly" <OmnipotentEntity@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] katago: 1.8.1 -> 1.8.2
-Date: Mon, 19 Apr 2021 17:27:34 +0000
-Message-ID: <119886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] katago: 1.8.1 -> 1.8.2
+Date: Mon, 19 Apr 2021 17:27:35 +0000
+Message-ID: <119886.patch.72d78d890189@nixpkgs.nixlore.dev>
+In-Reply-To: <119886@nixpkgs.nixlore.dev>
+References: <119886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119886/commits/72d78d8901893f461817ef844eecdf95e377aec0
 X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119886
-base-commit: 5c69c9943409ed065c7ea77a9c326eb9ab268d64
+ pkgs/games/katago/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/katago/default.nix b/pkgs/games/katago/default.nix
+index 50b6caee6214..7a91b698c1cb 100644
+--- a/pkgs/games/katago/default.nix
++++ b/pkgs/games/katago/default.nix
+@@ -33,14 +33,14 @@ let
+ 
+ in env.mkDerivation rec {
+   pname = "katago";
+-  version = "1.8.1";
+-  githash = "73bc3e38b3490cbe00179c9c37f5385dfd60c6bc";
++  version = "1.8.2";
++  githash = "b846bddd88fbc5353e4a93fa514f6cbf45358362";
+ 
+   src = fetchFromGitHub {
+     owner = "lightvector";
+     repo = "katago";
+     rev = "v${version}";
+-    sha256 = "sha256-Rj6fgj1ZQgYhz6TrZk5b8dCMsCPk5N3qN3kgqV+UEDc=";
++    sha256 = "sha256-kL+y2rsEiC5GGDlWrbzxlJvLxHDCuvVT6CDOlUtXpDk=";
+   };
+ 
+   fakegit = writeShellScriptBin "git" "echo ${githash}";
