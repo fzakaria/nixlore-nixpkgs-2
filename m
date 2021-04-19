@@ -1,29 +1,19 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: add instructions to remove a package
-Date: Mon, 19 Apr 2021 03:12:01 +0000
-Message-ID: <116475.rc615517801@nixpkgs.nixlore.dev>
-In-Reply-To: <116475.patch.c0b5d5bb9e85@nixpkgs.nixlore.dev>
-References: <116475@nixpkgs.nixlore.dev> <116475.patch.c0b5d5bb9e85@nixpkgs.nixlore.dev>
+Date: Mon, 19 Apr 2021 03:13:26 +0000
+Message-ID: <116475.r638429928@nixpkgs.nixlore.dev>
+In-Reply-To: <116475@nixpkgs.nixlore.dev>
+References: <116475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116475#discussion_r615517801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116475#pullrequestreview-638429928
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
-> @@ -82,6 +82,52 @@ If a security fix applies to both master and a stable release then, similar to r
-> [...]
-> +
-> +    project was discontinued in march 2021. the program does not work anymore because ebay changed the login.
-> +
-> +    https://web.archive.org/web/20210315205723/http://www.jbidwatcher.com/
-> +    ```
-> +
-> +1. Push changes to your GitHub fork with `git push`
-> +1. Create a pull request against nixpkgs. Mention the package maintainer.
+Changes requested.
 
-```suggestion
-1. Create a pull request against Nixpkgs. Mention the package maintainer.
-```
+Overall structure looks OK. Suggested grammatical/phrasing fixes. Not sure if the list numbering staying at `1.` was intentional or not.
+
+EDIT: list numbering is fine on export
