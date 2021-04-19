@@ -1,35 +1,36 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] lua: support non-Darwin non-Linux OSes; clean up
-Date: Mon, 19 Apr 2021 11:45:12 +0000
-Message-ID: <119860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] lua: don't always set LUA_USE_LINUX
+Date: Mon, 19 Apr 2021 11:45:13 +0000
+Message-ID: <119860.patch.57832e625c55@nixpkgs.nixlore.dev>
+In-Reply-To: <119860@nixpkgs.nixlore.dev>
+References: <119860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119860/commits/57832e625c556e77aba380ef0280c6f88c62e9cd
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See commit messages.
-
-With these changes I can now build `pkgsCross.x86_64-netbsd.lua`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- B ilt on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is supposed to be automatically set by Lua's Makefile if PLAT is
+set appropriately, but it was being overridden by us overridding
+CFLAGS.  Setting it manually was a hack.  The correct thing to do was
+to make sure SYSCFLAGS (where Lua's Makefile puts LUA_USE_LINUX) was
+still included in our custom CFLAGS.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119860
-base-commit: 96df3c3794dd87ed419a3c34024ad46bf3c66ab9
+ pkgs/development/interpreters/lua-5/interpreter.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
+index 35a074add097..9cad009d4266 100644
+--- a/pkgs/development/interpreters/lua-5/interpreter.nix
++++ b/pkgs/development/interpreters/lua-5/interpreter.nix
+@@ -49,7 +49,7 @@ self = stdenv.mkDerivation rec {
+   configurePhase = ''
+     runHook preConfigure
+ 
+-    makeFlagsArray+=(CFLAGS="-DLUA_USE_LINUX -O2 -fPIC${if compat then " -DLUA_COMPAT_ALL" else ""}" )
++    makeFlagsArray+=(CFLAGS='-O2 -fPIC${lib.optionalString compat " -DLUA_COMPAT_ALL"} $(SYSCFLAGS)' )
+     makeFlagsArray+=(${lib.optionalString stdenv.isDarwin "CC=\"$CC\""}${lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) " 'AR=${stdenv.hostPlatform.config}-ar rcu'"})
+ 
+     installFlagsArray=( TO_BIN="lua luac" INSTALL_DATA='cp -d' \
