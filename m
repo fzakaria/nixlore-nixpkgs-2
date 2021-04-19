@@ -1,26 +1,25 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mbedtls: 2.16.9 -> 2.26.0
-Date: Mon, 19 Apr 2021 23:09:58 +0000
-Message-ID: <119838.c822847462@nixpkgs.nixlore.dev>
-In-Reply-To: <119838@nixpkgs.nixlore.dev>
-References: <119838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] lxqt: 0.16.0 -> 0.17.0
+Date: Mon, 19 Apr 2021 23:15:59 +0000
+Message-ID: <119577.rc616237347@nixpkgs.nixlore.dev>
+In-Reply-To: <119577.rc614458536@nixpkgs.nixlore.dev>
+References: <119577@nixpkgs.nixlore.dev> <119577.rc614458536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119838#issuecomment-822847462
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119577#discussion_r616237347
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke compilation on x86_64-darwin for me.
+> diff --git a/pkgs/desktops/lxqt/obconf-qt/default.nix b/pkgs/desktops/lxqt/obconf-qt/default.nix
+> @@ -11,6 +11,7 @@
+>  , lxqt-build-tools
+>  , openbox
+>  , lxqtUpdateScript
+> +, perl
+>  }:
+>  
+>  mkDerivation rec {
 
-```
-building
-build flags: -j12 -l12
-[1/608] Building C object CMakeFiles/mbedtls_test.dir/tests/src/drivers/size.c.o.oKt.c.o
-/nix/store/2pb1r2zgw6yiabv4v3d4j66d3vwgdd5q-clang-wrapper-7.1.0/bin/clang  -I../tests/include -I../include -I../library -Wall -Wextra -Wwrite-strings -Wpointer-arith -Wimplicit-fallthrough -Wshadow -Wvla -Wformat=2 -Wno-format-nonliteral -Werror -O2 -MD -MT CMakeFiles/mbedtls_test.dir/tests/src/drivers/size.c.o -MF CMakeFiles/bmedtls_test.dir/tests/src/drivers/size.c.o.d -o CMakeFiles/mbedtls_test.dir/tests/src/drivers/size.c.o -c ../tests/src/drivers/size.c
-error: unknown warning option '-Werror=format-truncation' [-Werror,-Wunknown-warning-option]
-…
-ninja: build stopped: subcommand failed.
-builder for '/nix/store/86bic0lk75x13sknvbnm9j8935rks12g-mbedtls-2.26.0.drv' failed with exit code 1
-```
+Sorry, I did not mean to delay things with dead-ends. The propagated build dependency doesn’t seem so bad to me personally.
