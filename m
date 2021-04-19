@@ -1,29 +1,27 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giph: init at 1.1.1
-Date: Mon, 19 Apr 2021 15:37:32 +0000
-Message-ID: <119871.rc615957576@nixpkgs.nixlore.dev>
-In-Reply-To: <119871.patch.3ee493146d77@nixpkgs.nixlore.dev>
-References: <119871@nixpkgs.nixlore.dev> <119871.patch.3ee493146d77@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lua: support non-Darwin non-Linux OSes; clean up
+Date: Mon, 19 Apr 2021 15:40:52 +0000
+Message-ID: <119860.rc615960495@nixpkgs.nixlore.dev>
+In-Reply-To: <119860.rc615947457@nixpkgs.nixlore.dev>
+References: <119860@nixpkgs.nixlore.dev> <119860.rc615947457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119871#discussion_r615957576
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119860#discussion_r615960495
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/giph/default.nix b/pkgs/applications/video/giph/default.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
+> @@ -29,28 +38,30 @@ self = stdenv.mkDerivation rec {
 > [...]
-> +
-> +stdenvNoCC.mkDerivation rec {
-> +  pname = "giph";
-> +  version = "1.1.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "phisch";
-> +    repo = "giph";
+> -    "PLAT=linux"
+> -  ]) ++ (if stdenv.buildPlatform != stdenv.hostPlatform then [
+> -    "CC=${stdenv.hostPlatform.config}-gcc"
+> -    "RANLIB=${stdenv.hostPlatform.config}-ranlib"
+> -  ] else [])
+> -  ;
+> +    "PLAT=${plat}"
+> +    "CC=${stdenv.cc.targetPrefix}gcc"
 
-```suggestion
-    repo = pname;
-```
+Ah yes I think you're right.  Do we have any way of testing Darwin at the moment, since it doesn't seem to be working on OfBorg?
