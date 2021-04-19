@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywemo: fix tests
-Date: Mon, 19 Apr 2021 17:33:12 +0000
-Message-ID: <119882.r639131561@nixpkgs.nixlore.dev>
-In-Reply-To: <119882@nixpkgs.nixlore.dev>
-References: <119882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgsync: init at 0.6.6
+Date: Mon, 19 Apr 2021 17:34:21 +0000
+Message-ID: <119884.c822647889@nixpkgs.nixlore.dev>
+In-Reply-To: <119884@nixpkgs.nixlore.dev>
+References: <119884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119882#pullrequestreview-639131561
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119884#issuecomment-822647889
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Oh right, should I add an alias like `pgsync = rubyPackages.pgsync` on `top-level/all-packages`?
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+(EDIT: It is already on `pkgs/top-level/ruby-packages.nix`)
