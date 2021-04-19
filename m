@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.earlybird:_0.1.5_=E2=86=92_1.1.0?=
-Date: Mon, 19 Apr 2021 19:35:16 +0000
-Message-ID: <119292.c822731084@nixpkgs.nixlore.dev>
-In-Reply-To: <119292@nixpkgs.nixlore.dev>
-References: <119292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: 2.32-40 -> 2.32-46
+Date: Mon, 19 Apr 2021 20:02:34 +0000
+Message-ID: <119396.c822747474@nixpkgs.nixlore.dev>
+In-Reply-To: <119396@nixpkgs.nixlore.dev>
+References: <119396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119292#issuecomment-822731084
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119396#issuecomment-822747474
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocaml-ng.ocamlPackages_4_12.earlybird
+@jonringer this has to wait until at least May 14th, correct?
