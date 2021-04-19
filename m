@@ -1,27 +1,31 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "pborzenkov" <pborzenkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] himalaya: init at 0.2.6
-Date: Mon, 19 Apr 2021 09:39:55 +0000
-Message-ID: <119852.rc615696610@nixpkgs.nixlore.dev>
-In-Reply-To: <119852.patch.41f00c89185c@nixpkgs.nixlore.dev>
-References: <119852@nixpkgs.nixlore.dev> <119852.patch.41f00c89185c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gops: 0.3.17 -> 0.3.18
+Date: Mon, 19 Apr 2021 09:44:12 +0000
+Message-ID: <119854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119852#discussion_r615696610
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119854
+X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/himalaya/default.nix b/pkgs/applications/networking/mailreaders/himalaya/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    $out/bin/himalaya completion fish > $out/completions/himalaya.fish
-> +    installShellCompletion --fish $out/completions/himalaya.fish
-> +
-> +    $out/bin/himalaya completion zsh > $out/completions/_himalaya
-> +    installShellCompletion --zsh $out/completions/_himalaya
-> +
-> +    rm -r $out/completions
-> +  '';
+###### Motivation for this change
 
-Is there a better way of getting these completions? I doubt calling the resulting binary on the building machine will work well with cross-compilation.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119854
+base-commit: 80b600af2998bab1b89f1673002c94da29952bfb
