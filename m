@@ -1,15 +1,37 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lua: support non-Darwin non-Linux OSes; clean up
-Date: Mon, 19 Apr 2021 12:31:11 +0000
-Message-ID: <119860.c822429377@nixpkgs.nixlore.dev>
-In-Reply-To: <119860@nixpkgs.nixlore.dev>
-References: <119860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-bin: 87.0 -> 88.0
+Date: Mon, 19 Apr 2021 12:33:28 +0000
+Message-ID: <119867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119860#issuecomment-822429377
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119867
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like `LUA_USE_LINUX` was doing something after all.  Investigating...
+###### Motivation for this change
+
+The release notes are not updated yet.
+
+https://www.mozilla.org/en-US/firefox/88.0/releasenotes/
+
+See also #119862.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119867
+base-commit: 21a0a2de9b488c549e9ac007fe4a3f83fbe72c06
