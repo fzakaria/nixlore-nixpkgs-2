@@ -1,32 +1,27 @@
-From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] calibre: remove `enableParallelBuilding = true`
-Date: Mon, 19 Apr 2021 11:24:31 +0000
-Message-ID: <119858.patch.fc191f27fc75@nixpkgs.nixlore.dev>
-In-Reply-To: <119858@nixpkgs.nixlore.dev>
-References: <119858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtwebengine, webkitgtk: try harder to avoid timeouts
+Date: Mon, 19 Apr 2021 11:24:48 +0000
+Message-ID: <119777.rc615763292@nixpkgs.nixlore.dev>
+In-Reply-To: <119777.rc615364208@nixpkgs.nixlore.dev>
+References: <119777@nixpkgs.nixlore.dev> <119777.rc615364208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119858/commits/fc191f27fc75d52d0ae496c634135248fb9a151a
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119777#discussion_r615763292
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is enabled by default.
----
- pkgs/applications/misc/calibre/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+> @@ -177,11 +177,14 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+>    meta = {
+>      description = "Web content rendering engine, GTK port";
+>      homepage = "https://webkitgtk.org/";
+>      license = licenses.bsd2;
+>      platforms = platforms.linux ++ platforms.darwin;
+>      maintainers = teams.gnome.members;
+> +    timeout = 172800; # 48 hours (increased from the Hydra default of 10h)
 
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index 5f0739b1d9c2..11667ea39506 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -62,8 +62,6 @@ mkDerivation rec {
- 
-   dontUseQmakeConfigure = true;
- 
--  enableParallelBuilding = true;
--
-   nativeBuildInputs = [ pkg-config qmake removeReferencesTo ];
- 
-   buildInputs = [
+I dropped the `meta.timeout` changes for now, as they seemed far less important than the other part anyway.
