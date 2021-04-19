@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] oci-image: init scripts to build and upload image
-Date: Mon, 19 Apr 2021 19:09:58 +0000
-Message-ID: <119856.rc616109858@nixpkgs.nixlore.dev>
-In-Reply-To: <119856.rc615978379@nixpkgs.nixlore.dev>
-References: <119856@nixpkgs.nixlore.dev> <119856.rc615978379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywemo: fix tests
+Date: Mon, 19 Apr 2021 19:12:31 +0000
+Message-ID: <119882.c822717469@nixpkgs.nixlore.dev>
+In-Reply-To: <119882@nixpkgs.nixlore.dev>
+References: <119882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119856#discussion_r616109858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119882#issuecomment-822717469
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/maintainers/scripts/oci/create-image.sh b/nixos/maintainers/scripts/oci/create-image.sh
-> @@ -0,0 +1,11 @@
-> [...]
-> +export NIXOS_CONFIG=$(dirname $(readlink -f $0))/../../../modules/virtualisation/oci-image.nix
-> +
-> +nix-build '<nixpkgs/nixos>' \
-> +   -A config.system.build.OCIImage \
-> +   --argstr system x86_64-linux \
-> +   --option system-features kvm \
-> +   -o oci-image \
-> +   -j 8
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on
+ a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-The reason we are normally not doing this is that if you have 32 cores you might not want to use them all for one build.
+Result of `nixpkgs-review pr 119882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+3 packages built:
+
+- home-assistant
+- python38Packages.pywemo
+- python39Packages.pywemo
+
+----
+
+build two times and seems to work
