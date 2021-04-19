@@ -1,19 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] oci-image: init scripts to build and upload image
-Date: Mon, 19 Apr 2021 16:04:19 +0000
-Message-ID: <119856.rc615979316@nixpkgs.nixlore.dev>
-In-Reply-To: <119856.patch.371cebacb563@nixpkgs.nixlore.dev>
-References: <119856@nixpkgs.nixlore.dev> <119856.patch.371cebacb563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gops: 0.3.17 -> 0.3.18
+Date: Mon, 19 Apr 2021 16:05:08 +0000
+Message-ID: <119854.merged.1618848308@nixpkgs.nixlore.dev>
+In-Reply-To: <119854@nixpkgs.nixlore.dev>
+References: <119854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119856#discussion_r615979316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119854
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/maintainers/scripts/oci/upload-image.sh b/nixos/maintainers/scripts/oci/upload-image.sh
-> @@ -0,0 +1,98 @@
-> +#!/bin/sh -eu
-
-I would prefer using bash explicitly because /bin/sh is bash on nixpkgs but dash/ash/etc on other systems.
+Merged into master as 189f64e8c65963c3d1b7637a213c3394a56c0183.
