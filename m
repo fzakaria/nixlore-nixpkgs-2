@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "iko-soy" <iko-soy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] runLaTeX: added dependency search path argument.
-Date: Mon, 19 Apr 2021 18:53:25 +0000
-Message-ID: <119883.rc616095102@nixpkgs.nixlore.dev>
-In-Reply-To: <119883.patch.f442957911c2@nixpkgs.nixlore.dev>
-References: <119883@nixpkgs.nixlore.dev> <119883.patch.f442957911c2@nixpkgs.nixlore.dev>
+Date: Mon, 19 Apr 2021 18:57:17 +0000
+Message-ID: <119883.rc616097595@nixpkgs.nixlore.dev>
+In-Reply-To: <119883.rc616095102@nixpkgs.nixlore.dev>
+References: <119883@nixpkgs.nixlore.dev> <119883.rc616095102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119883#discussion_r616095102
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119883#discussion_r616097595
+X-GitHub-Login: iko-soy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +          searchPath' = [(dirOf key)] ++ searchPath;
 
-This makes `dirOf key` take precedence over `searchPath`, do we want that?
+I think there is no obviously right answer, however, what I was thinking is: if the file being imported is right next to a file (in the same folder), it seems like it should take precedence.
