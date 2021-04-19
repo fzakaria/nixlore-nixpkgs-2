@@ -1,27 +1,35 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems.doubles.all: reorganize
-Date: Mon, 19 Apr 2021 08:40:03 +0000
-Message-ID: <119833.rc615653153@nixpkgs.nixlore.dev>
-In-Reply-To: <119833.patch.cf5d480a06a3@nixpkgs.nixlore.dev>
-References: <119833@nixpkgs.nixlore.dev> <119833.patch.cf5d480a06a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poke: 1.1 -> 1.2
+Date: Mon, 19 Apr 2021 08:41:21 +0000
+Message-ID: <119851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119833#discussion_r615653153
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119851
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
-> @@ -3,53 +3,53 @@ let
-> [...]
-> +    linux = [
-> +      "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux"
-> +      "armv7l-linux" "i686-linux" "mipsel-linux" "powerpc64-linux"
-> +      "powerpc64le-linux" "riscv32-linux" "riscv64-linux" "x86_64-linux"
-> +    ];
->  
-> -    "x86_64-redox"
-> +    mmix = [ "mmix-mmixware" ];
 
-I think MMIX is the architecture's name, not the OS'?
+###### Motivation for this change
+
+See https://lists.gnu.org/archive/html/info-gnu/2021-04/msg00003.html
+for release information.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ X Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119851
+base-commit: f4d89f28d78102add4f615783618dd5a437bf6fe
