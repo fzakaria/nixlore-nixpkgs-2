@@ -1,15 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: cleanup overrides
-Date: Mon, 19 Apr 2021 18:38:06 +0000
-Message-ID: <119356.c822688066@nixpkgs.nixlore.dev>
-In-Reply-To: <119356@nixpkgs.nixlore.dev>
-References: <119356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kime: init at 2.5.2
+Date: Mon, 19 Apr 2021 18:45:19 +0000
+Message-ID: <119058.merged.1618857919@nixpkgs.nixlore.dev>
+In-Reply-To: <119058@nixpkgs.nixlore.dev>
+References: <119058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119356#issuecomment-822688066
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119058
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Rebased on `master` to fix merge conflict)
+Merged into master as b0899c7d3bce66f5f7a2cae6a5725c406cad1954.
