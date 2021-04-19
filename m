@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libreddit: init at 0.10.1
-Date: Sun, 18 Apr 2021 23:05:57 +0000
-Message-ID: <113185.rc615469195@nixpkgs.nixlore.dev>
-In-Reply-To: <113185.rc611681469@nixpkgs.nixlore.dev>
-References: <113185@nixpkgs.nixlore.dev> <113185.rc611681469@nixpkgs.nixlore.dev>
+Date: Mon, 19 Apr 2021 12:33:37 +0000
+Message-ID: <113185.rc615806773@nixpkgs.nixlore.dev>
+In-Reply-To: <113185.patch.1c5bdf76e978@nixpkgs.nixlore.dev>
+References: <113185@nixpkgs.nixlore.dev> <113185.patch.1c5bdf76e978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113185#discussion_r615469195
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113185#discussion_r615806773
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/libreddit.nix b/nixos/modules/services/misc/libreddit.nix
 > @@ -0,0 +1,66 @@
 > [...]
-> +        type =  types.str;
-> +        description = "The address to listen on";
-> +      };
 > +
-> +      port = mkOption {
-> +        default = 8080;
-> +        example = 8000;
-> +        type = types.ints.u16;
+> +  let
+> +    cfg = config.services.libreddit;
+> +
+> +    args = concatStringsSep " " ([
+> +      "--port ${toString cfg.port}"
+> +      "--address ${cfg.address}"
+> +    ] ++ optional cfg.redirect "--redirect-https");
 
-Changed, thanks.
+This implies we need an ssl certificate. I don't see one. Can you please explain?
