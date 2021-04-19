@@ -1,40 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioimaplib: 0.8.0 -> 0.9.0
-Date: Mon, 19 Apr 2021 09:49:32 +0000
-Message-ID: <119853.c822335218@nixpkgs.nixlore.dev>
-In-Reply-To: <119853@nixpkgs.nixlore.dev>
-References: <119853@nixpkgs.nixlore.dev>
+Subject: Re: Upgrading to Linux Kernel 5.10 destroys performance
+Date: Mon, 19 Apr 2021 09:51:23 +0000
+Message-ID: <119842.c822336721@nixpkgs.nixlore.dev>
+In-Reply-To: <119842@nixpkgs.nixlore.dev>
+References: <119842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119853#issuecomment-822335218
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119842#issuecomment-822336721
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119853` at 266deaa9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.aioimaplib
-- python39Packages.aioimaplib
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `pythonAtLeast`.
-Near pkgs/development/python-modules/aioimaplib/default.nix:11:3:
-```
-   |
-11 | , pythonAtLeast
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 119853` at da64c39d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.aioimaplib
-- python39Packages.aioimaplib
+I _think_ this might be a dupe of #119746?
