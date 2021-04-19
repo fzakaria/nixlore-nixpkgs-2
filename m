@@ -1,31 +1,43 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "D Anzorge" <d.anzorge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] todoman: add setuptools-scm dependency
-Date: Mon, 19 Apr 2021 22:29:09 +0000
-Message-ID: <119908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] todoman: add setuptools-scm dependency
+Date: Mon, 19 Apr 2021 22:29:10 +0000
+Message-ID: <119908.patch.57d549edde0f@nixpkgs.nixlore.dev>
+In-Reply-To: <119908@nixpkgs.nixlore.dev>
+References: <119908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119908/commits/57d549edde0f1188e53f3a59c41aa1e69de802db
 X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-todoman currently fails to build due to missing setuptools-scm
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119908
-base-commit: 70673680e8c58cb10678d7d01146f73a3e6dfa28
+ pkgs/applications/office/todoman/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/office/todoman/default.nix b/pkgs/applications/office/todoman/default.nix
+index 4011879ddb83..5894c6c3e141 100644
+--- a/pkgs/applications/office/todoman/default.nix
++++ b/pkgs/applications/office/todoman/default.nix
+@@ -6,7 +6,7 @@
+ }:
+ 
+ let
+-  inherit (python3.pkgs) buildPythonApplication fetchPypi;
++  inherit (python3.pkgs) buildPythonApplication fetchPypi setuptools-scm;
+ in
+ buildPythonApplication rec {
+   pname = "todoman";
+@@ -17,8 +17,11 @@ buildPythonApplication rec {
+     sha256 = "e7e5cab13ecce0562b1f13f46ab8cbc079caed4b462f2371929f8a4abff2bcbe";
+   };
+ 
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
+   nativeBuildInputs = [
+     installShellFiles
++    setuptools-scm
+   ];
+   propagatedBuildInputs = with python3.pkgs; [
+     atomicwrites
