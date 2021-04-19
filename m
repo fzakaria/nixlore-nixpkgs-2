@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix build of `parameterized` package
-Date: Mon, 19 Apr 2021 19:04:07 +0000
-Message-ID: <119888.c822706447@nixpkgs.nixlore.dev>
-In-Reply-To: <119888@nixpkgs.nixlore.dev>
-References: <119888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brscan4: 0.4.9-1 -> 0.4.10-1
+Date: Mon, 19 Apr 2021 19:05:57 +0000
+Message-ID: <119818.merged.1618859157@nixpkgs.nixlore.dev>
+In-Reply-To: <119818@nixpkgs.nixlore.dev>
+References: <119818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119888#issuecomment-822706447
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119818
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, that fixes the build indeed!
-
-Could you open an issue upstream and link it in a comment in `configuration-common.nix`, so it's easier to track we can remove the override, as well? Also it'd be nice if you could edit the commit message to be in [line with the others](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes).
+Merged into master as 312d27c4ba2554cd5d41f50e15b890ce76cb26d5.
