@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] awstats: 7.7.0 -> 7.8.0
-Date: Mon, 19 Apr 2021 17:28:10 +0000
-Message-ID: <119735.merged.1618853290@nixpkgs.nixlore.dev>
-In-Reply-To: <119735@nixpkgs.nixlore.dev>
-References: <119735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant: 2021.4.5 -> 2021.4.6
+Date: Mon, 19 Apr 2021 17:28:35 +0000
+Message-ID: <119881.r639127520@nixpkgs.nixlore.dev>
+In-Reply-To: <119881@nixpkgs.nixlore.dev>
+References: <119881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119735
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119881#pullrequestreview-639127520
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 9a1672105db0eebe8ef59f310397435f2d0298d0.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 119881 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- home-assistant
+- python38Packages.pymetno
+- python39Packages.pymetno
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
