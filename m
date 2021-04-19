@@ -1,22 +1,37 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudatoolkit-{9,9_0,9_1,9_2}: remove
-Date: Mon, 19 Apr 2021 07:30:05 +0000
-Message-ID: <119783.c822241120@nixpkgs.nixlore.dev>
-In-Reply-To: <119783@nixpkgs.nixlore.dev>
-References: <119783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfsUnstable: 2.0.4 -> 2.1.0-rc3
+Date: Mon, 19 Apr 2021 07:36:59 +0000
+Message-ID: <119848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119783#issuecomment-822241120
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119848
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I also feel that there's no need to keep so many versions of cudatoolkit around.
-> > Maybe we could even go further than that?
-> 
-> I agree that less is more. What versions do you propose to remove? I think we should keep two major versions. Some machine learning libraries are trailing a bit behind and e.g. with PyTorch 1.7.x there were issues with some convolution layers with CUDA 11.
-> 
-> I guess we could keep the latest point version for the last two major versions? Currently that would mean keeping only 10.2 and 11.3.
+###### Motivation for this change
 
-Sounds good for me. 👍
+New release candidate https://github.com/openzfs/zfs/releases/tag/zfs-2.1.0-rc3
+
+Please read the commit message.
+
+Replaces #118616
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119848
+base-commit: dcd8ba20307e14be3bfc7eb567e9dd24ad579274
