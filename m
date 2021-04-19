@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-media-sdk: 20.4.1 -> 20.5.1
-Date: Sun, 18 Apr 2021 13:00:48 +0000
-Message-ID: <116190.c821988219@nixpkgs.nixlore.dev>
-In-Reply-To: <116190@nixpkgs.nixlore.dev>
-References: <116190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] OctoPrint-plugins: M84MotorsOff, CostEstimation, DisplayProgress, Telegram
+Date: Mon, 19 Apr 2021 02:55:34 +0000
+Message-ID: <116474.merged.1618800934@nixpkgs.nixlore.dev>
+In-Reply-To: <116474@nixpkgs.nixlore.dev>
+References: <116474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116190#issuecomment-821988219
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116474
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-Reminder: This Pull Request is **awaiting merger**. If you are the assigned reviewer with commit permission, please have a look. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Merged into master as 0f2e71aaeda7f329ca306989aee7d0c1caacfd58.
