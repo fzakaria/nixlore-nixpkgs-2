@@ -1,27 +1,17 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] julia: cleanup/reorganisation
-Date: Mon, 19 Apr 2021 05:45:52 +0000
-Message-ID: <117881.rc615555606@nixpkgs.nixlore.dev>
-In-Reply-To: <117881.rc612582636@nixpkgs.nixlore.dev>
-References: <117881@nixpkgs.nixlore.dev> <117881.rc612582636@nixpkgs.nixlore.dev>
+Date: Mon, 19 Apr 2021 08:17:20 +0000
+Message-ID: <117881.c822271771@nixpkgs.nixlore.dev>
+In-Reply-To: <117881@nixpkgs.nixlore.dev>
+References: <117881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117881#discussion_r615555606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117881#issuecomment-822271771
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/patches/1.6/0005-nix-Enable-parallel-unit-tests-for-sandbox.patch b/pkgs/development/compilers/julia/patches/1.6/0005-nix-Enable-parallel-unit-tests-for-sandbox.patch
-> @@ -0,0 +1,30 @@
-> [...]
-> ++++ b/test/runtests.jl
-> +@@ -83,8 +83,9 @@ prepend!(tests, linalg_tests)
-> + import LinearAlgebra
-> + cd(@__DIR__) do
-> +     n = 1
-> +-    if net_on
-> +-        n = min(Sys.CPU_THREADS, length(tests))
-> ++    if net_on || haskey(ENV, "NIX_BUILD_CORES")
+First of all, thank you @samuela for the mbed TLS version bump. I have enabled the asserts for `1.6.nix` now.
 
-No, the patched source will be what is installed along with the derivation. So `if true` will lead to anyone running the test suite, even post-install, getting this behaviour.
+I worked in all the above suggestions and pushed a new version. However, I also took the opportunity to move testing from the check phase to the install check phase (this was something I had planned further down the line anyway). This uncovered one issues with stripping (addressed) and also fortunately made some of the patches cleaner as the Julia install script resolved a subset of the shared library issues. Lastly, I added the promised README. Reviews and feedback is of course welcome, but at this stage with tests passing I would be about as confident as I can be that this can be merged; I can then move to PkgEvalNix to see how well the ecosystem works. Darwin still freaks me out though, no idea how much I can trust the tests passing for it.
