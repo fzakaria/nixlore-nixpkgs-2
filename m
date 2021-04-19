@@ -1,35 +1,35 @@
-From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
+From: "pmenke-de" <pmenke-de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Core dump at login when using `services.xserver.extraLayouts`
-Date: Mon, 19 Apr 2021 21:42:49 +0000
-Message-ID: <119811.c822805523@nixpkgs.nixlore.dev>
-In-Reply-To: <119811@nixpkgs.nixlore.dev>
-References: <119811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] jetbrains.clion: add patchelf invocations for new binaries
+Date: Mon, 19 Apr 2021 21:43:37 +0000
+Message-ID: <119905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119811#issuecomment-822805523
-X-GitHub-Login: attila-lendvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119905
+X-GitHub-Login: pmenke-de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj thank you!
+###### Motivation for this change
+version 2021.1 of clion (introduced with 3839373) has introduced additional clang related binaries which need patching.
+`clangd` and `clazy-standalone` also need the provided `libclazyPlugin.so` on the rpath.
 
-FTR, if i save the file as `/etc/nixos/xkb/symbols/hu_attila`, then i can do the following to test it from the terminal:
+I'm not really a specialist for patchelf or ld library loading. Especially i am unsure if the provided `libclazyPlugin.so.13git` needs to be / should be patchelf'd too. The application seems to "work for me" without that though.
 
-```
-setxkbmap -I/etc/nixos/xkb hu_attila -print | xkbcomp -I/etc/nixos/xkb - $DISPLAY
-```
+###### Things done
 
-**and** at the same time i can also add this to my nixos config to use it:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-  services.xserver.extraLayouts.hu_attila = {
-    description = "Attila's modified hu layout";
-    languages   = [ "hun" ];
-    symbolsFile = ./xkb/symbols/hu_attila;
-  };
-```
-
-but back to the original issue: if it's easy to add, then it would be nice if the xkb config could be compiled and the output sanity checked at build time. and/or add this hint to the documentation about how to test your config manually. it would have spared me a long compile, and being locked out from the GUI login.
-
-but feel free to close this issue if it's not feasible.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119905
+base-commit: 3f2a3dd3e912c1e81f8d5372414dd8af0e8e4161
