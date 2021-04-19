@@ -1,31 +1,36 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] warzone2100: 4.0.0 -> 4.0.1
-Date: Mon, 19 Apr 2021 19:35:32 +0000
-Message-ID: <119890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] warzone2100: 4.0.0 -> 4.0.1
+Date: Mon, 19 Apr 2021 19:35:33 +0000
+Message-ID: <119890.patch.93bda2706887@nixpkgs.nixlore.dev>
+In-Reply-To: <119890@nixpkgs.nixlore.dev>
+References: <119890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119890/commits/93bda2706887bc3aca2f632cbe786811e8e98ada
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119890
-base-commit: f4d89f28d78102add4f615783618dd5a437bf6fe
+ pkgs/games/warzone2100/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/warzone2100/default.nix b/pkgs/games/warzone2100/default.nix
+index a90f76743d73..c0707ed5e864 100644
+--- a/pkgs/games/warzone2100/default.nix
++++ b/pkgs/games/warzone2100/default.nix
+@@ -39,11 +39,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   inherit pname;
+-  version  = "4.0.0";
++  version  = "4.0.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/${pname}/releases/${version}/${pname}_src.tar.xz";
+-    sha256 = "1d94072yns2xrjpagw1mqq7iyywhwz7vn3lgjdwmbgjy79jzcs1k";
++    sha256 = "1f8a4kflslsjl8jrryhwg034h1yc9y3y1zmllgww3fqkz3aj4xik";
+   };
+ 
+   buildInputs = [
