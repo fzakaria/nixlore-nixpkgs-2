@@ -1,31 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_Add_a_warning_comment_on_commits_that_violate_h?= =?utf-8?q?ttps://github.com/NixO=E2=80=A6?=
-Date: Mon, 19 Apr 2021 12:01:47 +0000
-Message-ID: <119859.rc615786225@nixpkgs.nixlore.dev>
-In-Reply-To: <119859.patch.436161a2b83c@nixpkgs.nixlore.dev>
-References: <119859@nixpkgs.nixlore.dev> <119859.patch.436161a2b83c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firefox: 87.0 -> 88.0; firefox-esr: 78.9.0esr -> 78.10.0esr
+Date: Mon, 19 Apr 2021 12:02:01 +0000
+Message-ID: <119862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119859#discussion_r615786225
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119862
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/direct-push.yml b/.github/workflows/direct-push.yml
-> @@ -0,0 +1,28 @@
-> [...]
-> +        ISMERGE=$(curl -H 'Accept: application/vnd.github.groot-preview+json' -H "authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" https://api.github.com/repos/${{ env.GITHUB_REPOSITORY }}/commits/${{ env.GITHUB_SHA }}/pulls | jq -r '.[] | select(.merge_commit_sha == "${{ env.GITHUB_SHA }}") | any')
-> +        echo "::set-output name=ismerge::$ISMERGE"
-> +    - name: Warn if the commit was a direct push
-> +      if: steps.ismerge.outputs.ismerge != 'true'
-> +      uses: peter-evans/commit-comment@v1
-> +      with:
-> +        body: |
-> +          @${{ github.actor }} pushed a commit directly to master/release branch
+###### Motivation for this change
 
-```suggestion
-          @${{ github.actor }}, you pushed a commit directly to master/release branch
-```
+https://www.mozilla.org/en-US/firefox/88.0/releasenotes/
+https://www.mozilla.org/en-US/firefox/78.10.0/releasenotes/
 
-Otherwise I think it sounds a little passive aggressive.
+https://www.mozilla.org/en-US/security/advisories/mfsa2021-16/
+https://www.mozilla.org/en-US/security/advisories/mfsa2021-15/
+
+###### Things done
+
+- Tested on
+  - [x] x86_64, X11
+  - [x] x86_64, Wayland
+  - [ ] aarch64, X11
+  - [ ] aarch64, Wayland
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119862
+base-commit: abf3a8af7c387f8392c92501c81080655c21166e
