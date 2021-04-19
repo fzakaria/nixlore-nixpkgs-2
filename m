@@ -1,31 +1,28 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Mon, 19 Apr 2021 11:59:01 +0000
-Message-ID: <119719.rc615784216@nixpkgs.nixlore.dev>
-In-Reply-To: <119719.patch.7b7f3dfbe4db@nixpkgs.nixlore.dev>
-References: <119719@nixpkgs.nixlore.dev> <119719.patch.7b7f3dfbe4db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopls: fix privacy breach
+Date: Mon, 19 Apr 2021 12:00:45 +0000
+Message-ID: <119861.c822412048@nixpkgs.nixlore.dev>
+In-Reply-To: <119861@nixpkgs.nixlore.dev>
+References: <119861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r615784216
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119861#issuecomment-822412048
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
-> @@ -0,0 +1,272 @@
-> [...]
-> +
-> +in {
-> +
-> +  ###### Interface
-> +
-> +  options.services.seafile = {
-> +    enable = mkEnableOption ''
-> +      Enable Seafile Server.
+Result of `nixpkgs-review pr 119861` at 2796cfa5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-      Seafile Server.
-```
+  2 packages built successfully:
 
-Otherwise this will render as "Whether to enable Enable SeafileServer..".
+- gopls
+- vimPlugins.vim-go
+
+--------
+
+Result of `nixpkgs-review pr 119861` at 2796cfa5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- gopls
