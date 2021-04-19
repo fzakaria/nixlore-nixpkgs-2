@@ -1,86 +1,461 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mbedtls: 2.16.9 -> 2.26.0
-Date: Mon, 19 Apr 2021 00:58:19 +0000
-Message-ID: <119838.c822102071@nixpkgs.nixlore.dev>
-In-Reply-To: <119838@nixpkgs.nixlore.dev>
-References: <119838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] python3Packages.bleach: add patches for CVE-2021-23980
+Date: Mon, 19 Apr 2021 00:59:14 +0000
+Message-ID: <119835.c822102232@nixpkgs.nixlore.dev>
+In-Reply-To: <119835@nixpkgs.nixlore.dev>
+References: <119835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119838#issuecomment-822102071
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119835#issuecomment-822102232
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my machine (x86-64):
+Result of `nixpkgs-review pr 119835` at a2eb4c81 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  18 packages marked as broken and skipped:
+
+- ihaskell
+- python27Packages.robotframework-tools
+- python37Packages.Nikola
+- python37Packages.intake
+- python37Packages.myfitnesspal
+- python37Packages.qasm2image
+- python37Packages.robotframework-tools
+- python37Packages.scikit-tda
+- python37Packages.skein
+- python38Packages.Nikola
+- ...
+
+  6 packages skipped due to time constraints:
+
+- matrix-synapse
+- python37Packages.cufflinks
+- python37Packages.datashader
+- python37Packages.qiskit
+- python37Packages.qiskit-aqua
+- python38Packages.datashader
+
+  175 packages built successfully:
+
+- apache-airflow (python37Packages.apache-airflow)
+- cq-editor
+- evdevremapkeys
+- isso
+- jupyter
+- keepkey_agent (python38Packages.keepkey_agent)
+- ledger_agent (python38Packages.ledger_agent)
+- luigi
+- mailman-web (python38Packages.mailman-web)
+- mnemosyne
+- pynagsystemd
+- python27Packages.bleach
+- python27Packages.ipympl
+- python27Packages.ipywidgets
+- python27Packages.jupyter
+- python27Packages.modeled
+- python27Packages.moretools
+- python27Packages.nbconvert
+- python27Packages.nix-kernel
+- python27Packages.notebook
+- python27Packages.notedown
+- python27Packages.readme
+- python27Packages.readme_renderer
+- python27Packages.restview
+- python27Packages.widgetsnbextension
+- python27Packages.zetup
+- python37Packages.Pweave
+- python37Packages.ansible-kernel
+- python37Packages.ansible-runner
+- python37Packages.batchspawner
+- python37Packages.bleach
+- python37Packages.colorcet
+- python37Packages.dockerspawner
+- python37Packages.fints
+- python37Packages.gtts
+- python37Packages.holoviews
+- python37Packages.hvplot
+- python37Packages.ipydatawidgets
+- python37Packages.ipympl
+- python37Packages.ipyvue
+- python37Packages.ipyvuetify
+- python37Packages.ipywidgets
+- python37Packages.jupyter
+- python37Packages.jupyter-sphinx
+- python37Packages.jupyterhub
+- python37Packages.jupyterhub-ldapauthenticator
+- python37Packages.jupyterhub-systemdspawner
+- python37Packages.jupyterhub-tmpauthenticator
+- python37Packages.jupyterlab
+- python37Packages.jupyterlab-git
+- python37Packages.jupyterlab_launcher
+- python37Packages.jupyterlab_server
+- python37Packages.keepkey_agent
+- python37Packages.kmapper
+- python37Packages.ledger_agent
+- python37Packages.libagent
+- python37Packages.lightparam
+- python37Packages.livelossplot
+- python37Packages.mailman-web
+- python37Packages.modeled
+- python37Packages.moretools
+- python37Packages.nagiosplugin
+- python37Packages.nbclient
+- python37Packages.nbconflux
+- python37Packages.nbconvert
+- python37Packages.nbdime
+- python37Packages.nbsmoke
+- python37Packages.nbsphinx
+- python37Packages.nix-kernel
+- python37Packages.notebook
+- python37Packages.notedown
+- python37Packages.oauthenticator
+- python37Packages.papermill
+- python37Packages.perfplot
+- python37Packages.phik
+- python37Packages.postorius
+- python37Packages.python-daemon
+- python37Packages.qiskit-aer
+- python37Packages.qiskit-ibmq-provider
+- python37Packages.qiskit-ignis
+- python37Packages.qiskit-terra
+- python37Packages.readme
+- python37Packages.readme_renderer
+- python37Packages.restview
+- python37Packages.rich
+- python37Packages.runway-python
+- python37Packages.salmon-mail
+- python37Packages.spyder
+- python37Packages.spyder_3
+- python37Packages.stytra
+- python37Packages.toggl-cli
+- python37Packages.trezor_agent
+- python37Packages.twine
+- python37Packages.vega
+- python37Packages.widgetsnbextension
+- python37Packages.zetup
+- python38Packages.Pweave
+- python38Packages.ansible-kernel
+- python38Packages.ansible-runner
+- python38Packages.batchspawner
+- python38Packages.bleach
+- python38Packages.colorcet
+- python38Packages.cufflinks
+- python38Packages.dockerspawner
+- python38Packages.fints
+- python38Packages.gtts
+- python38Packages.holoviews
+- python38Packages.hvplot
+- python38Packages.ipydatawidgets
+- python38Packages.ipympl
+- python38Packages.ipyvue
+- python38Packages.ipyvuetify
+- python38Packages.ipywidgets
+- python38Packages.jupyter
+- python38Packages.jupyter-sphinx
+- python38Packages.jupyterhub
+- python38Packages.jupyterhub-ldapauthenticator
+- python38Packages.jupyterhub-systemdspawner
+- python38Packages.jupyterhub-tmpauthenticator
+- python38Packages.jupyterlab
+- python38Packages.jupyterlab-git
+- python38Packages.jupyterlab_launcher
+- python38Packages.jupyterlab_server
+- python38Packages.kmapper
+- python38Packages.libagent
+- python38Packages.lightparam
+- python38Packages.livelossplot
+- python38Packages.modeled
+- python38Packages.moretools
+- python38Packages.nagiosplugin
+- python38Packages.nbclient
+- python38Packages.nbconflux
+- python38Packages.nbconvert
+- python38Packages.nbdime
+- python38Packages.nbsmoke
+- python38Packages.nbsphinx
+- python38Packages.nix-kernel
+- python38Packages.notebook
+- python38Packages.notedown
+- python38Packages.oauthenticator
+- python38Packages.papermill
+- python38Packages.perfplot
+- python38Packages.phik
+- python38Packages.postorius
+- python38Packages.python-daemon
+- python38Packages.qiskit
+- python38Packages.qiskit-aer
+- python38Packages.qiskit-aqua
+- python38Packages.qiskit-ibmq-provider
+- python38Packages.qiskit-ignis
+- python38Packages.qiskit-terra
+- python38Packages.readme
+- python38Packages.readme_renderer
+- python38Packages.restview
+- python38Packages.rich
+- python38Packages.runway-python
+- python38Packages.salmon-mail
+- spyder (python38Packages.spyder)
+- python38Packages.spyder_3
+- python38Packages.stytra
+- python38Packages.toggl-cli
+- trezor_agent (python38Packages.trezor_agent)
+- python38Packages.twine
+- python38Packages.vega
+- python38Packages.widgetsnbextension
+- python38Packages.zetup
+- sourcehut.buildsrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/bleach/default.nix:24:5:
 ```
-> nix-shell -p nixpkgs-review --run "nixpkgs-review pr 119838"
-$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/119838/head:refs/nixpkgs-review/1
-From https://github.com/NixOS/nixpkgs
- + fe938d5ab5f...ac271763167 refs/pull/119838/head -> refs/nixpkgs-review/1  (forced update)
-$ git worktree add /home/skainswo/.cache/nixpkgs-review/pr-119838/nixpkgs 5cacbc77323d3871c2fbdad33f6f216bd65bfdaf
-Preparing worktree (detached HEAD 5cacbc77323)
-Updating files: 100% (25459/25459), done.
-HEAD is now at 5cacbc77323 Merge pull request #119823 from dotlambda/pytest-subprocess-1.1.10
-$ nix-env -f /home/skainswo/.cache/nixpkgs-review/pr-119838/nixpkgs -qaP --xml --out-path --show-trace
-$ git merge --no-commit ac27176316752d40f61e29f6efbfd9932e384746
-Automatic merge went well; stopped before committing as requested
-$ nix-env -f /home/skainswo/.cache/nixpkgs-review/pr-119838/nixpkgs -qaP --xml --out-path --show-trace --meta
-41 packages updated:
-bctoolbox belcard belle-sip belr bzrtp dislocker dolphin-emu dolphin-emu gauche gauche-bootstrap haxe haxe haxe hiawatha hxcpp hxcs hxjava hxnodejs liblinphone lime linphone-desktop lutris lutris polarssl (2.16.9 → 2.26.0) mbedtls (2.16.9 → 2.26.0) mediastreamer2 msilbc msopenh264-unstable neko obs-gstreamer obs-move-transition obs-multi-rtmp obs-ndi obs-studio obs-v4l2sink obs-wlrobs ortp privoxy shadowsocks-libev trx yojimbo
-
-$ nix --experimental-features nix-command build --no-link --keep-going --option build-use-sandbox relaxed -f /home/skainswo/.cache/nixpkgs-review/pr-119838/build.nix
-error: builder for '/nix/store/m7hb15a97j5mzlfsl5bqj3vwic5fnyl3-InstallNDISDK_v4_Linux.tar.gz.drv' failed with exit code 1;
-       last 10 log lines:
-       >
-       >   https://ndi.tv/sdk/
-       >
-       > Once you have downloaded the file, please use the following command and
-       > re-run the installation:
-       >
-       >   $ nix-prefetch-url file://$PWD/InstallNDISDK_v4_Linux.tar.gz
-       >
-       > ***
-       >
-       For full logs, run 'nix log /nix/store/m7hb15a97j5mzlfsl5bqj3vwic5fnyl3-InstallNDISDK_v4_Linux.tar.gz.drv'.
-error: 1 dependencies of derivation '/nix/store/m8pmsh9l5w1ah8mv58lbcr8dvda27sbx-ndi-4.drv' failed to build
-error: builder for '/nix/store/rzzsfw4b3aq2i2vvycfxk072vwdps8md-scout-runtime-0.20201203.1.tar.gz.drv' failed with exit code 1;
-       last 7 log lines:
-       >
-       > trying https://repo.steampowered.com/steamrt-images-scout/snapshots/0.20201203.1/steam-runtime.tar.xz
-       > curl: Can't open
-       > curl: '/nix/store/0yd9cm656yl63q2wg76il267l9gcnac6-scout-runtime-0.20201203.1.t
-       > curl: ar.gz'!
-       > curl: (23) Failed writing received data to disk/application
-       > error: cannot download scout-runtime-0.20201203.1.tar.gz from any mirror
-       For full logs, run 'nix log /nix/store/rzzsfw4b3aq2i2vvycfxk072vwdps8md-scout-runtime-0.20201203.1.tar.gz.drv'.
-error: 1 dependencies of derivation '/nix/store/i13s2dq882k0c02ibxlys2l2wch1ibj3-steam-runtime-0.20201203.1.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/2269pg5x87hizl7qllchajy1r7s8w8hp-steam-runtime-wrapped.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/g6s53zsrdlia2q4np3chb3iycmv6a7x4-steam-usr-multi.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/vvwm6yzwjbp358msvzxy8947lhhqar9y-obs-ndi-4.9.1.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/p33my824kcshkqmqd1dj19dmn8gxx4hw-steam-fhs.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/mflgg9vld7hk7zva7zvmvvxd8vssyk3h-steam.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/4ydlpqzajcm2jkhil6sscj70ab95804h-steam.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/n91mi1vl30m7h6kkl2s9hr47pi7657mz-lutris-usr-target.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/v1jaa0hagapcavjxd336913hyd20f7sy-lutris-fhs.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/0xf095vw99bqkd4mm3v8nd9z31yyzyxq-lutris.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/j3gq6plkvhh8vncdlm066fc2fzi43wmm-lutris.drv' failed to build
-error: 2 dependencies of derivation '/nix/store/kjbydgl6kws71lyn24m8ajdw1jn21bgs-env.drv' failed to build
-
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/119838
-
-2 packages failed to build:
-lutris obs-ndi
-
-38 packages built:
-bctoolbox belcard belle-sip belr bzrtp dislocker dolphinEmu dolphinEmuMaster gauche gaucheBootstrap haxe haxePackages.hxcpp haxePackages.hxcs haxePackages.hxjava haxePackages.hxnodejs_4 haxe_3_2 haxe_3_4 hiawatha liblinphone lime linphone lutris-free mbedtls mediastreamer mediastreamer-openh264 msilbc neko obs-gstreamer obs-move-transition obs-multi-rtmp obs-studio obs-v4l2sink obs-wlrobs ortp privoxy shadowsocks-libev trx yojimbo
-
-error: build log of '/nix/store/j3gq6plkvhh8vncdlm066fc2fzi43wmm-lutris.drv' is not available
-error: build log of '/nix/store/vvwm6yzwjbp358msvzxy8947lhhqar9y-obs-ndi-4.9.1.drv' is not available
-$ nix-shell /home/skainswo/.cache/nixpkgs-review/pr-119838/shell.nix
-
-[nix-shell:~/.cache/nixpkgs-review/pr-119838]$ 
+   |
+24 |     (fetchpatch {
+   |     ^
 ```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
 
-Looks like the obs-ndi failure is due to it requiring a license to be accepted or something. `lutris` seems to be due to a network error.
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/bleach/default.nix:23:5:
+```
+   |
+23 |     ./3.1.5-CVE-2021-23980.patch
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 119835` at a2eb4c81 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  21 packages marked as broken and skipped:
+
+- cq-editor
+- mnemosyne
+- python27Packages.robotframework-tools
+- python37Packages.Nikola
+- python37Packages.datashader
+- python37Packages.intake
+- python37Packages.kmapper
+- python37Packages.myfitnesspal
+- python37Packages.qasm2image
+- python37Packages.robotframework-tools
+- ...
+
+  10 packages failed to build:
+
+- python37Packages.qiskit-aer <https://gist.github.com/0c79af677857933a7f63ec90d7046fec>
+- python37Packages.qiskit-ibmq-provider <https://gist.github.com/6c945548359ed01e25aa733da0ae2825>
+- python37Packages.qiskit-ignis <https://gist.github.com/dcda9c9023b9bc8b469f9d1c11d6f681>
+- python37Packages.qiskit-terra <https://gist.github.com/b7bb408d5fcc505826ec505bb235ab5c>
+- python38Packages.qiskit <https://gist.github.com/38580c263eceec2617474f069522db63>
+- python38Packages.qiskit-aer <https://gist.github.com/2d15d603a52e130154fb78ef31c624be>
+- python38Packages.qiskit-aqua <https://gist.github.com/302457144ed38b82503ce50af3e5edfe>
+- python38Packages.qiskit-ibmq-provider <https://gist.github.com/12965cb3ea169c298351177ff6bb452a>
+- python38Packages.qiskit-ignis <https://gist.github.com/c28fbf7670f9ddc98aa9ce0eb5f00aa0>
+- python38Packages.qiskit-terra <https://gist.github.com/7a137b7ca2c5e5ad39133d2cff185ac2>
+
+  6 packages skipped due to time constraints:
+
+- apache-airflow (python37Packages.apache-airflow)
+- jupyter
+- matrix-synapse
+- python37Packages.cufflinks
+- python37Packages.qiskit
+- python37Packages.qiskit-aqua
+
+  159 packages built successfully:
+
+- evdevremapkeys
+- isso
+- keepkey_agent (python38Packages.keepkey_agent)
+- ledger_agent (python38Packages.ledger_agent)
+- luigi
+- mailman-web (python38Packages.mailman-web)
+- pynagsystemd
+- python27Packages.bleach
+- python27Packages.ipympl
+- python27Packages.ipywidgets
+- python27Packages.jupyter
+- python27Packages.modeled
+- python27Packages.moretools
+- python27Packages.nbconvert
+- python27Packages.nix-kernel
+- python27Packages.notebook
+- python27Packages.notedown
+- python27Packages.readme
+- python27Packages.readme_renderer
+- python27Packages.restview
+- python27Packages.widgetsnbextension
+- python27Packages.zetup
+- python37Packages.Pweave
+- python37Packages.ansible-kernel
+- python37Packages.ansible-runner
+- python37Packages.batchspawner
+- python37Packages.bleach
+- python37Packages.colorcet
+- python37Packages.dockerspawner
+- python37Packages.fints
+- python37Packages.gtts
+- python37Packages.holoviews
+- python37Packages.hvplot
+- python37Packages.ipydatawidgets
+- python37Packages.ipympl
+- python37Packages.ipyvue
+- python37Packages.ipyvuetify
+- python37Packages.ipywidgets
+- python37Packages.jupyter
+- python37Packages.jupyter-sphinx
+- python37Packages.jupyterhub
+- python37Packages.jupyterhub-ldapauthenticator
+- python37Packages.jupyterhub-systemdspawner
+- python37Packages.jupyterhub-tmpauthenticator
+- python37Packages.jupyterlab
+- python37Packages.jupyterlab-git
+- python37Packages.jupyterlab_launcher
+- python37Packages.jupyterlab_server
+- python37Packages.keepkey_agent
+- python37Packages.ledger_agent
+- python37Packages.libagent
+- python37Packages.lightparam
+- python37Packages.livelossplot
+- python37Packages.mailman-web
+- python37Packages.modeled
+- python37Packages.moretools
+- python37Packages.nagiosplugin
+- python37Packages.nbclient
+- python37Packages.nbconflux
+- python37Packages.nbconvert
+- python37Packages.nbdime
+- python37Packages.nbsmoke
+- python37Packages.nbsphinx
+- python37Packages.nix-kernel
+- python37Packages.notebook
+- python37Packages.notedown
+- python37Packages.oauthenticator
+- python37Packages.papermill
+- python37Packages.perfplot
+- python37Packages.phik
+- python37Packages.postorius
+- python37Packages.python-daemon
+- python37Packages.readme
+- python37Packages.readme_renderer
+- python37Packages.restview
+- python37Packages.rich
+- python37Packages.runway-python
+- python37Packages.salmon-mail
+- python37Packages.spyder
+- python37Packages.spyder_3
+- python37Packages.stytra
+- python37Packages.toggl-cli
+- python37Packages.trezor_agent
+- python37Packages.twine
+- python37Packages.vega
+- python37Packages.widgetsnbextension
+- python37Packages.zetup
+- python38Packages.Pweave
+- python38Packages.ansible-kernel
+- python38Packages.ansible-runner
+- python38Packages.batchspawner
+- python38Packages.bleach
+- python38Packages.colorcet
+- python38Packages.cufflinks
+- python38Packages.dockerspawner
+- python38Packages.fints
+- python38Packages.gtts
+- python38Packages.holoviews
+- python38Packages.hvplot
+- python38Packages.ipydatawidgets
+- python38Packages.ipympl
+- python38Packages.ipyvue
+- python38Packages.ipyvuetify
+- python38Packages.ipywidgets
+- python38Packages.jupyter
+- python38Packages.jupyter-sphinx
+- python38Packages.jupyterhub
+- python38Packages.jupyterhub-ldapauthenticator
+- python38Packages.jupyterhub-systemdspawner
+- python38Packages.jupyterhub-tmpauthenticator
+- python38Packages.jupyterlab
+- python38Packages.jupyterlab-git
+- python38Packages.jupyterlab_launcher
+- python38Packages.jupyterlab_server
+- python38Packages.libagent
+- python38Packages.lightparam
+- python38Packages.livelossplot
+- python38Packages.modeled
+- python38Packages.moretools
+- python38Packages.nagiosplugin
+- python38Packages.nbclient
+- python38Packages.nbconflux
+- python38Packages.nbconvert
+- python38Packages.nbdime
+- python38Packages.nbsmoke
+- python38Packages.nbsphinx
+- python38Packages.nix-kernel
+- python38Packages.notebook
+- python38Packages.notedown
+- python38Packages.oauthenticator
+- python38Packages.papermill
+- python38Packages.perfplot
+- python38Packages.phik
+- python38Packages.postorius
+- python38Packages.python-daemon
+- python38Packages.readme
+- python38Packages.readme_renderer
+- python38Packages.restview
+- python38Packages.rich
+- python38Packages.runway-python
+- python38Packages.salmon-mail
+- spyder (python38Packages.spyder)
+- python38Packages.spyder_3
+- python38Packages.stytra
+- python38Packages.toggl-cli
+- trezor_agent (python38Packages.trezor_agent)
+- python38Packages.twine
+- python38Packages.vega
+- python38Packages.widgetsnbextension
+- python38Packages.zetup
+- sourcehut.buildsrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/bleach/default.nix:24:5:
+```
+   |
+24 |     (fetchpatch {
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/python-modules/bleach/default.nix:23:5:
+```
+   |
+23 |     ./3.1.5-CVE-2021-23980.patch
+   |     ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
