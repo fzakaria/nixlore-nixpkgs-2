@@ -1,34 +1,43 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] oauth2_proxy: add patch for CVE-2021-21291
-Date: Mon, 19 Apr 2021 20:46:10 +0000
-Message-ID: <119899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oauth2_proxy: add patch for CVE-2021-21291
+Date: Mon, 19 Apr 2021 20:46:11 +0000
+Message-ID: <119899.patch.d266f7e938d4@nixpkgs.nixlore.dev>
+In-Reply-To: <119899@nixpkgs.nixlore.dev>
+References: <119899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119899/commits/d266f7e938d41a899f3efce8d90464849bd73507
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2021-21291
-
-The function in patched hasn't been touched in 13 months previous to the patch, other than being relocated in the same file. The interface around it looks to be the same judging by its tests. `OAuthProxy.whitelistDomains` is still an array of strings in the same format. And sure enough the patch applies without a hitch and the added test passes.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119899
-base-commit: 7c23e16b65694437fcfbc4101755934cc0f56213
+ pkgs/servers/oauth2_proxy/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/oauth2_proxy/default.nix b/pkgs/servers/oauth2_proxy/default.nix
+index 4c506c9fd3a3..199d949c2289 100644
+--- a/pkgs/servers/oauth2_proxy/default.nix
++++ b/pkgs/servers/oauth2_proxy/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, fetchpatch }:
+ 
+ buildGoModule rec {
+   pname = "oauth2-proxy";
+@@ -11,6 +11,14 @@ buildGoModule rec {
+     rev = "v${version}";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2021-21291.patch";
++      url = "https://github.com/oauth2-proxy/oauth2-proxy/commit/780ae4f3c99b579cb2ea9845121caebb6192f725.patch";
++      sha256 = "066cr6ml69pinw3j9rspjy2h3dvqmf4bvmdxvalb1ws3z0xkn4ag";
++    })
++  ];
++
+   vendorSha256 = "1hrk3h729kcc77fq44kiywmyzk5a78v7bm5d2yl76lfxxdcdric7";
+ 
+   # Taken from https://github.com/oauth2-proxy/oauth2-proxy/blob/master/Makefile
