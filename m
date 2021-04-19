@@ -1,40 +1,37 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/seafile: init service
+Subject: [PATCH 1/1] networkmanager: 1.30.2 -> 1.30.4
 Date: Mon, 19 Apr 2021 12:24:32 +0000
-Message-ID: <119719.rc615800721@nixpkgs.nixlore.dev>
-In-Reply-To: <119719.patch.32e6d672bc70@nixpkgs.nixlore.dev>
-References: <119719@nixpkgs.nixlore.dev> <119719.patch.32e6d672bc70@nixpkgs.nixlore.dev>
+Message-ID: <119864.patch.32f7b1cc689c@nixpkgs.nixlore.dev>
+In-Reply-To: <119864@nixpkgs.nixlore.dev>
+References: <119864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r615800721
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119864/commits/32f7b1cc689cdd588391f0e38b3bf12f9b9514c1
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/seafile-server/default.nix b/pkgs/servers/seafile-server/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +, vala, cmake }:
-> +
-> +let
-> +  libevhtp = import ./libevhtp.nix {
-> +    inherit stdenv lib fetchFromGitHub cmake libevent;
-> +  };
-> +  oniguruma = import ./oniguruma.nix { inherit stdenv lib fetchFromGitHub cmake; };
-> +in stdenv.mkDerivation rec {
+Fixes: CVE-2021-20297
+---
+ pkgs/tools/networking/networkmanager/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I'm getting errors when trying some of these programs out:
-
-```
-~/nixpkgs ((792b8f64…))> /nix/store/kmhchjnd2ixm8n7bq23p6map8550qwig-seafile-server-8.0.4/bin/seafile-admin --help                                                                                                                                         
-  File "/nix/store/kmhchjnd2ixm8n7bq23p6map8550qwig-seafile-server-8.0.4/bin/seafile-admin", line 12
-    print 'Python 3 not supported yet. Quit now'
-          ^
-SyntaxError: Missing parentheses in call to 'print'. Did you mean print('Python 3 not supported yet. Quit now')?
-```
-
-And this one says nothing:
-```
-~/nixpkgs ((792b8f64…))> /nix/store/kmhchjnd2ixm8n7bq23p6map8550qwig-seafile-server-8.0.4/bin/seaf-server --help
-```
+diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
+index c2de2ed8adb9..e87ca7905494 100644
+--- a/pkgs/tools/networking/networkmanager/default.nix
++++ b/pkgs/tools/networking/networkmanager/default.nix
+@@ -10,11 +10,11 @@ let
+   pythonForDocs = python3.withPackages (pkgs: with pkgs; [ pygobject3 ]);
+ in stdenv.mkDerivation rec {
+   pname = "networkmanager";
+-  version = "1.30.2";
++  version = "1.30.4";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/NetworkManager/${lib.versions.majorMinor version}/NetworkManager-${version}.tar.xz";
+-    sha256 = "sha256-DI6A53h3hg5KTmq0oPfNwRhuNWtlsEKnUYlxiLiJRNI=";
++    sha256 = "1461fbk9564rlncxjq2glmwzd8dgm6z5jcqihrrwx8rf44jbfl30";
+   };
+ 
+   outputs = [ "out" "dev" "devdoc" "man" "doc" ];
