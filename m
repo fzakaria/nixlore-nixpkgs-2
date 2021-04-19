@@ -1,19 +1,31 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mbedtls: 2.16.9 -> 2.26.0
-Date: Mon, 19 Apr 2021 01:03:29 +0000
-Message-ID: <119838.c822103415@nixpkgs.nixlore.dev>
-In-Reply-To: <119838@nixpkgs.nixlore.dev>
-References: <119838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord: remove unused input
+Date: Mon, 19 Apr 2021 01:29:57 +0000
+Message-ID: <119840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119838#issuecomment-822103415
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119840
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you leave a comment next to the `no auto update` comment indicating that it's disabled due to repology listing dev releases as release versions (from [0ee02a9](https://github.com/NixOS/nixpkgs/commit/0ee02a9d42b5fe1825b0f7cee7a9986bb4ba975d)) - was wondering if there was some structural reason that had been done.
-> 
-> Otherwise, seems reasonable to me.
+###### Motivation for this change
 
-Should be resolved in https://github.com/NixOS/nixpkgs/pull/119838/commits/ffe009394a8537c18daffebde3d6ff282b4d196a!
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119840
+base-commit: a28d31ed86c1738efe1d8ab57833b8c7fef544e5
