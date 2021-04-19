@@ -1,17 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mpir: Add --enable-fat build option
-Date: Mon, 19 Apr 2021 03:05:53 +0000
-Message-ID: <119791.r638429884@nixpkgs.nixlore.dev>
-In-Reply-To: <119791@nixpkgs.nixlore.dev>
-References: <119791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] lxqt: 0.16.0 -> 0.17.0
+Date: Mon, 19 Apr 2021 03:07:05 +0000
+Message-ID: <119577.rc615516585@nixpkgs.nixlore.dev>
+In-Reply-To: <119577.rc614458536@nixpkgs.nixlore.dev>
+References: <119577@nixpkgs.nixlore.dev> <119577.rc614458536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119791#pullrequestreview-638429884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119577#discussion_r615516585
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/desktops/lxqt/obconf-qt/default.nix b/pkgs/desktops/lxqt/obconf-qt/default.nix
+> @@ -11,6 +11,7 @@
+>  , lxqt-build-tools
+>  , openbox
+>  , lxqtUpdateScript
+> +, perl
+>  }:
+>  
+>  mkDerivation rec {
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Doing ``-DPERL_LOCATION=...`` would be ideal.
