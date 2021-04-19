@@ -1,21 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] himalaya: init at 0.2.6
-Date: Mon, 19 Apr 2021 19:59:57 +0000
-Message-ID: <119852.rc616139253@nixpkgs.nixlore.dev>
-In-Reply-To: <119852.patch.41f00c89185c@nixpkgs.nixlore.dev>
-References: <119852@nixpkgs.nixlore.dev> <119852.patch.41f00c89185c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swaylock-effects: 1.6-2 -> 1.6-3
+Date: Mon, 19 Apr 2021 20:00:07 +0000
+Message-ID: <119869.c822745924@nixpkgs.nixlore.dev>
+In-Reply-To: <119869@nixpkgs.nixlore.dev>
+References: <119869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119852#discussion_r616139253
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119869#issuecomment-822745924
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/himalaya/default.nix b/pkgs/applications/networking/mailreaders/himalaya/default.nix
-> @@ -0,0 +1,32 @@
-> +{ lib, stdenv, rustPlatform, fetchFromGitHub, openssl, pkg-config, installShellFiles, enableCompletions ? stdenv.hostPlatform == stdenv.buildPlatform }:
+@ymatsiuk thanks!
 
-```suggestion
-{ lib, stdenv, rustPlatform, fetchFromGitHub, openssl, pkg-config, installShellFiles, enableCompletions ? stdenv.hostPlatform == stdenv.buildPlatform, Security, libiconv }:
-```
+Decided to backport this (7c23e16b65694437fcfbc4101755934cc0f56213) and the previous bump (e3307d287131a5c560100363cd548858e9c5ecd6) to 20.09. Both seem to have relevant bugfixes and no breaking changes.
