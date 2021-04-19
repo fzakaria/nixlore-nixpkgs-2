@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "breuerfelix" <breuerfelix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/docs: fix example for code-generated modules
-Date: Fri, 09 Apr 2021 16:05:51 +0000
-Message-ID: <114128.merged.1617984351@nixpkgs.nixlore.dev>
-In-Reply-To: <114128@nixpkgs.nixlore.dev>
-References: <114128@nixpkgs.nixlore.dev>
+Subject: Re: linux-5.10.17 nvidia modules build failed
+Date: Mon, 19 Apr 2021 08:31:18 +0000
+Message-ID: <114075.c822280864@nixpkgs.nixlore.dev>
+In-Reply-To: <114075@nixpkgs.nixlore.dev>
+References: <114075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114128
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114075#issuecomment-822280864
+X-GitHub-Login: breuerfelix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 842f900e73c7ce985218cc4f455e34d1d56475c1.
+I need the 5.10 Kernel for my AMD 5600 CPU (which adds support like reading out temperature).  
+Is there a fix around to use nvidia + latest kernel ? @astrojhgu is just downgrading his kernel version which is not what i want.
