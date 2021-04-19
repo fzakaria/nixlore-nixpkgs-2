@@ -1,97 +1,102 @@
-From: "Antonio Yang" <yanganto@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] himalaya: init at 0.2.6
-Date: Mon, 19 Apr 2021 09:26:35 +0000
-Message-ID: <119852.patch.41f00c89185c@nixpkgs.nixlore.dev>
-In-Reply-To: <119852@nixpkgs.nixlore.dev>
-References: <119852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] openssh: 8.5p1 -> 8.6p1
+Date: Mon, 19 Apr 2021 09:28:43 +0000
+Message-ID: <119845.c822320695@nixpkgs.nixlore.dev>
+In-Reply-To: <119845@nixpkgs.nixlore.dev>
+References: <119845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119852/commits/41f00c89185c1297f05c2fbcd25a0927f6c69f91
-X-GitHub-Login: yanganto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119845#issuecomment-822320695
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- make shell completion optional
-- specify security and libiconv for apple
----
- .../mailreaders/himalaya/default.nix          | 54 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/applications/networking/mailreaders/himalaya/default.nix
+Result of `nixpkgs-review pr 119845` at 35da81b9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/mailreaders/himalaya/default.nix b/pkgs/applications/networking/mailreaders/himalaya/default.nix
-new file mode 100644
-index 000000000000..76f1e92d5f5b
---- /dev/null
-+++ b/pkgs/applications/networking/mailreaders/himalaya/default.nix
-@@ -0,0 +1,54 @@
-+{ lib
-+, stdenv
-+, rustPlatform
-+, fetchFromGitHub
-+, openssl
-+, pkg-config
-+, installShellFiles
-+, enableCompletions ? stdenv.hostPlatform == stdenv.buildPlatform
-+, Security
-+, libiconv
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "himalaya";
-+  version = "0.2.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "soywod";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1fl3lingb4wdh6bz4calzbibixg44wnnwi1qh0js1ijp8b6ll560";
-+  };
-+
-+  cargoSha256 = "10p8di71w7hn36b1994wgk33fnj641lsp80zmccinlg5fiwyzncx";
-+
-+  nativeBuildInputs = [ ]
-+    ++ lib.optionals (enableCompletions) [ installShellFiles ]
-+    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ pkg-config ];
-+
-+  buildInputs =
-+    if stdenv.hostPlatform.isDarwin then [
-+      Security
-+      libiconv
-+    ] else [
-+      openssl
-+    ];
-+
-+  # The completions are correctly installed, and there is issue that himalaya
-+  # generate empty completion files without mail configure.
-+  # This supposed to be fixed in 0.2.7
-+  postInstall = lib.optionalString enableCompletions ''
-+    # Install shell function
-+    installShellCompletion --cmd himalaya \
-+      --bash <($out/bin/himalaya completion bash) \
-+      --fish <($out/bin/himalaya completion fish) \
-+      --zsh <($out/bin/himalaya completion zsh)
-+  '';
-+
-+  meta = with lib; {
-+    description = "CLI email client written in Rust";
-+    homepage = "https://github.com/soywod/himalaya";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ yanganto ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 039a95b6c0dc..9c0753a01e31 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23479,6 +23479,10 @@ in
- 
-   hexedit = callPackage ../applications/editors/hexedit { };
- 
-+  himalaya = callPackage ../applications/networking/mailreaders/himalaya {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
-+
-   hipchat = callPackage ../applications/networking/instant-messengers/hipchat { };
- 
-   hivelytracker = callPackage ../applications/audio/hivelytracker { };
+  477 packages marked as broken and skipped:
+
+- agdaPackages.iowa-stdlib
+- aldor
+- aqemu
+- atom-beta
+- autotrace
+- bareos
+- bonfire
+- cassandra_2_1
+- cassandra_2_2
+- dockbarx
+- ...
+
+  5096 packages skipped due to time constraints:
+
+- AusweisApp2
+- DisnixWebService
+- Fabric (python38Packages.Fabric)
+- MIDIVisualizer
+- R
+- Sylk
+- _1password-gui
+- abcl
+- abiword
+- accountsservice
+- ...
+
+  56 packages built successfully:
+
+- cargo
+- common-updater-scripts
+- czkawka
+- diff-so-fancy
+- gibo
+- git
+- git-latexdiff
+- git-reparent
+- git-standup
+- git-sync
+- git-test
+- gitweb
+- gnome3.gnome-session-ctl
+- librsvg (gnome3.librsvg)
+- greetd.dlm
+- greetd.tuigreet
+- greetd.wlgreet
+- handlr
+- iconnamingutils
+- kakounePlugins.powerline-kak
+- krankerl
+- lychee
+- macchina
+- nix-pin
+- nix-prefetch-git
+- openssh
+- python38Packages.GitPython
+- python38Packages.aiohttp
+- python38Packages.aiohttp-cors
+- python38Packages.arrow
+- python38Packages.brotlipy
+- python38Packages.construct
+- python38Packages.cryptography
+- python38Packages.dateparser
+- python38Packages.fs
+- python38Packages.jeepney
+- python38Packages.keyring
+- python38Packages.oauthlib
+- python38Packages.pyftpdlib
+- python38Packages.pyjwt
+- python38Packages.pyopenssl
+- python38Packages.pytest-fixture-config
+- python38Packages.requests-toolbelt (python38Packages.requests_toolbelt)
+- python38Packages.secretstorage
+- python38Packages.service-identity
+- python38Packages.setuptools-git
+- python38Packages.sshpubkeys
+- python38Packages.trio
+- python38Packages.trustme
+- rdocker
+- rust-cbindgen
+- shellharden
+- ssh-ident
+- swaywsr
+- trunk
+- wrapGAppsHook
