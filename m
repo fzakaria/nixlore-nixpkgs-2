@@ -1,15 +1,15 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] physlock: expose option to mute kernel messages when locked
-Date: Mon, 19 Apr 2021 00:02:53 +0000
-Message-ID: <98914.c822090189@nixpkgs.nixlore.dev>
-In-Reply-To: <98914@nixpkgs.nixlore.dev>
-References: <98914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flat-remix-gtk: init at 20201129
+Date: Mon, 19 Apr 2021 15:22:08 +0000
+Message-ID: <98637.merged.1618845728@nixpkgs.nixlore.dev>
+In-Reply-To: <98637@nixpkgs.nixlore.dev>
+References: <98637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98914#issuecomment-822090189
-X-GitHub-Login: ghuntley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98637
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not stale
+Merged into master as 5ce1675efb0eb069b5a7fb32f282f352085d397f.
