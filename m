@@ -1,31 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qrcp: 0.7.0 -> 0.8.1
-Date: Mon, 19 Apr 2021 17:18:34 +0000
-Message-ID: <119880.rc616034479@nixpkgs.nixlore.dev>
-In-Reply-To: <119880.patch.7aecbba1789d@nixpkgs.nixlore.dev>
-References: <119880@nixpkgs.nixlore.dev> <119880.patch.7aecbba1789d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant: 2021.4.5 -> 2021.4.6
+Date: Mon, 19 Apr 2021 17:18:51 +0000
+Message-ID: <119881.c822638478@nixpkgs.nixlore.dev>
+In-Reply-To: <119881@nixpkgs.nixlore.dev>
+References: <119881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119880#discussion_r616034479
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119881#issuecomment-822638478
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/qrcp/default.nix b/pkgs/tools/networking/qrcp/default.nix
-> @@ -5,19 +5,27 @@
-> [...]
->    subPackages = [ "." ];
->  
-> +  postInstall = ''
-> +    # generate completion scripts for qrcp
-> +    mkdir -p "$out/share/"{bash-completion/completions,fish/vendor_completions.d,zsh/site-functions}
-> +    $out/bin/qrcp completion bash > "$out/share/bash-completion/completions/qrcp"
-> +    $out/bin/qrcp completion fish > "$out/share/fish/vendor_completions.d/qrcp.fish"
-> +    $out/bin/qrcp completion zsh  > "$out/share/zsh/site-functions/_qrcp"
+Result of `nixpkgs-review pr 119881` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    installShellCompletion --bash <($out/bin/qrcp completion bash)
-    installShellCompletion --fish ($out/bin/qrcp completion fish)
-    installShellCompletion --zsh ($out/bin/qrcp completion zsh)
-```
+  3 packages built:
+
+- home-assistant
+- python38Packages.pymetno
+- python39Packages.pymetno
