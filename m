@@ -1,19 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] openssh: 8.5p1 -> 8.6p1
-Date: Mon, 19 Apr 2021 17:21:19 +0000
-Message-ID: <119845.r639121113@nixpkgs.nixlore.dev>
-In-Reply-To: <119845@nixpkgs.nixlore.dev>
-References: <119845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] lxqt: 0.16.0 -> 0.17.0
+Date: Mon, 19 Apr 2021 17:21:41 +0000
+Message-ID: <119577.rc616036488@nixpkgs.nixlore.dev>
+In-Reply-To: <119577.rc614458536@nixpkgs.nixlore.dev>
+References: <119577@nixpkgs.nixlore.dev> <119577.rc614458536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119845#pullrequestreview-639121113
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119577#discussion_r616036488
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/desktops/lxqt/obconf-qt/default.nix b/pkgs/desktops/lxqt/obconf-qt/default.nix
+> @@ -11,6 +11,7 @@
+>  , lxqt-build-tools
+>  , openbox
+>  , lxqtUpdateScript
+> +, perl
+>  }:
+>  
+>  mkDerivation rec {
 
-diff LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+For me I would keep the propagated dependence solution. It is the simplest and most readable, and it works.
