@@ -1,15 +1,15 @@
-From: "alsoijw" <alsoijw@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox-bin wrong ELF class
-Date: Sun, 18 Apr 2021 19:41:57 +0000
-Message-ID: <118824.closed.1618774917@nixpkgs.nixlore.dev>
-In-Reply-To: <118824@nixpkgs.nixlore.dev>
-References: <118824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam-packages: init elixir_ls 0.7.0
+Date: Mon, 19 Apr 2021 10:22:29 +0000
+Message-ID: <118950.merged.1618827749@nixpkgs.nixlore.dev>
+In-Reply-To: <118950@nixpkgs.nixlore.dev>
+References: <118950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118824
-X-GitHub-Login: alsoijw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118950
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as aa41080e22e3bc8712e1587a453a19f90acc11bf.
