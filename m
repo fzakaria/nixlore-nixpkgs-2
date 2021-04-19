@@ -1,30 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] giph: init at 1.1.1
-Date: Mon, 19 Apr 2021 15:50:28 +0000
-Message-ID: <119871.rc615968319@nixpkgs.nixlore.dev>
-In-Reply-To: <119871.patch.3ee493146d77@nixpkgs.nixlore.dev>
-References: <119871@nixpkgs.nixlore.dev> <119871.patch.3ee493146d77@nixpkgs.nixlore.dev>
+Date: Mon, 19 Apr 2021 15:50:39 +0000
+Message-ID: <119871.r639031847@nixpkgs.nixlore.dev>
+In-Reply-To: <119871@nixpkgs.nixlore.dev>
+References: <119871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119871#discussion_r615968319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119871#pullrequestreview-639031847
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/giph/default.nix b/pkgs/applications/video/giph/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +, fetchFromGitHub
-> +, ffmpeg
-> +, xdotool
-> +, withSlop ? true
-> +, slop
-> +, withNotify ? true
-> +, libnotify
-> +, withPgrep ? true
+Changes requested.
 
-```suggestion
-, slop
-, libnotify
-```
+I don't think those options are really required.
