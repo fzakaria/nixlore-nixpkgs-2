@@ -1,33 +1,37 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Teams: create a Determinate Systems team
-Date: Mon, 19 Apr 2021 22:00:58 +0000
-Message-ID: <119906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] teams: init determinatesystems
+Date: Mon, 19 Apr 2021 22:00:59 +0000
+Message-ID: <119906.patch.705227c558f2@nixpkgs.nixlore.dev>
+In-Reply-To: <119906@nixpkgs.nixlore.dev>
+References: <119906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119906/commits/705227c558f2a3c28151b72c259a216cbf4fcfa6
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In preparation of several PRs referring to this team.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119906
-base-commit: 70673680e8c58cb10678d7d01146f73a3e6dfa28
+ maintainers/team-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 39c9b7671873..f4a21c95eb00 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -56,6 +56,14 @@ with lib.maintainers; {
+     scope = "Group registration for D. E. Shaw employees who collectively maintain packages.";
+   };
+ 
++  determinatesystems = {
++    # Verify additions to this team with at least one already existing member of the team.
++    members = [
++      grahamc
++    ];
++    scope = "Group registration for packages maintained by Determinate Systems.";
++  };
++
+   freedesktop = {
+     members = [ jtojnar worldofpeace ];
+     scope = "Maintain Freedesktop.org packages for graphical desktop.";
