@@ -1,47 +1,27 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] lua: use stdenv.cc.targetPrefix
-Date: Mon, 19 Apr 2021 11:45:17 +0000
-Message-ID: <119860.patch.25d4f0d334ef@nixpkgs.nixlore.dev>
-In-Reply-To: <119860@nixpkgs.nixlore.dev>
-References: <119860@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_Add_a_warning_comment_on_commits_that_violate_h?= =?utf-8?q?ttps://github.com/NixO=E2=80=A6?=
+Date: Mon, 19 Apr 2021 11:45:18 +0000
+Message-ID: <119859.rc615775568@nixpkgs.nixlore.dev>
+In-Reply-To: <119859.patch.436161a2b83c@nixpkgs.nixlore.dev>
+References: <119859@nixpkgs.nixlore.dev> <119859.patch.436161a2b83c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119860/commits/25d4f0d334ef4a24a11a41dafd3595c26d954f41
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119859#discussion_r615775568
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This evaluates to an empty string when not cross compiling, so by
-using this instead of stdenv.hostPlatform.config we can eliminate a
-conditional.
----
- pkgs/development/interpreters/lua-5/interpreter.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+> diff --git a/.github/workflows/direct-push.yml b/.github/workflows/direct-push.yml
+> @@ -0,0 +1,28 @@
+> [...]
+> +      GITHUB_REPOSITORY: ${{ github.repository }}
+> +    steps:
+> +    - name: Check if commit is a merge commit
+> +      id: ismerge
+> +      run: |
+> +        ISMERGE=$(curl -H 'Accept: application/vnd.github.groot-preview+json' -H "authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" https://api.github.com/repos/${{ env.GITHUB_REPOSITORY }}/commits/${{ env.GITHUB_SHA }}/pulls | jq -r '.[] | select(.merge_commit_sha == "${{ env.GITHUB_SHA }}") | any')
+> +        echo "::set-output name=ismerge::$ISMERGE"
+> +    - name: Warn is it was a direct push
 
-diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
-index cb31bf52eebc..973e9296435e 100644
---- a/pkgs/development/interpreters/lua-5/interpreter.nix
-+++ b/pkgs/development/interpreters/lua-5/interpreter.nix
-@@ -54,17 +54,15 @@ self = stdenv.mkDerivation rec {
-     "LDFLAGS=-fPIC"
-     "V=${luaversion}"
-     "PLAT=${plat}"
--  ] ++ (if stdenv.buildPlatform != stdenv.hostPlatform then [
--    "CC=${stdenv.hostPlatform.config}-gcc"
--    "RANLIB=${stdenv.hostPlatform.config}-ranlib"
--  ] else [])
--  ;
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+    "RANLIB=${stdenv.cc.targetPrefix}ranlib"
-+  ];
- 
-   configurePhase = ''
-     runHook preConfigure
- 
-     makeFlagsArray+=(CFLAGS='-O2 -fPIC${lib.optionalString compat " -DLUA_COMPAT_ALL"} $(SYSCFLAGS)' )
--    makeFlagsArray+=(${lib.optionalString stdenv.isDarwin "CC=\"$CC\""}${lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) " 'AR=${stdenv.hostPlatform.config}-ar rcu'"})
-+    makeFlagsArray+=(${lib.optionalString stdenv.isDarwin "CC=\"$CC\""}${lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) " 'AR=${stdenv.cc.targetPrefix}ar rcu'"})
- 
-     installFlagsArray=( TO_BIN="lua luac" INSTALL_DATA='cp -d' \
-       TO_LIB="${if stdenv.isDarwin then "liblua.${version}.dylib" else "liblua.a liblua.so liblua.so.${luaversion} liblua.so.${version}"}" )
+Possibly a typo here? Should this say "Warn that it was a direct push"?
