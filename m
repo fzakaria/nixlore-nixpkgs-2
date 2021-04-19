@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yanganto" <yanganto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_Add_a_warning_comment_on_commits_that_violate_h?= =?utf-8?q?ttps://github.com/NixO=E2=80=A6?=
-Date: Mon, 19 Apr 2021 19:16:09 +0000
-Message-ID: <119859.rc616113514@nixpkgs.nixlore.dev>
-In-Reply-To: <119859.rc615977326@nixpkgs.nixlore.dev>
-References: <119859@nixpkgs.nixlore.dev> <119859.rc615977326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] himalaya: init at 0.2.6
+Date: Mon, 19 Apr 2021 19:20:08 +0000
+Message-ID: <119852.rc616115936@nixpkgs.nixlore.dev>
+In-Reply-To: <119852.rc615696610@nixpkgs.nixlore.dev>
+References: <119852@nixpkgs.nixlore.dev> <119852.rc615696610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119859#discussion_r616113514
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119852#discussion_r616115936
+X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/direct-push.yml b/.github/workflows/direct-push.yml
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/applications/networking/mailreaders/himalaya/default.nix b/pkgs/applications/networking/mailreaders/himalaya/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +      uses: peter-evans/commit-comment@v1
-> +      with:
-> +        body: |
-> +          @${{ github.actor }}, you pushed a commit directly to master/release branch
-> +          instead of going through a Pull Request.
+> +    $out/bin/himalaya completion fish > $out/completions/himalaya.fish
+> +    installShellCompletion --fish $out/completions/himalaya.fish
 > +
-> +          That's highly discouraged beyond the few exceptions listed
-> +          on https://github.com/NixOS/nixpkgs/issues/118661.
+> +    $out/bin/himalaya completion zsh > $out/completions/_himalaya
+> +    installShellCompletion --zsh $out/completions/_himalaya
+> +
+> +    rm -r $out/completions
+> +  '';
 
-Makes sense. I was just not sure if Refined GitHub does it.
+Thanks for suggestion.
