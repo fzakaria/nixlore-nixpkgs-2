@@ -1,26 +1,32 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "hurricanehrndz" <hurricanehrndz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add instructions to remove a package
-Date: Mon, 19 Apr 2021 03:15:41 +0000
-Message-ID: <116475.rc615518559@nixpkgs.nixlore.dev>
-In-Reply-To: <116475.patch.c0b5d5bb9e85@nixpkgs.nixlore.dev>
-References: <116475@nixpkgs.nixlore.dev> <116475.patch.c0b5d5bb9e85@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powershell: 7.1.0 -> 7.1.3
+Date: Mon, 19 Apr 2021 15:55:08 +0000
+Message-ID: <116068.c822579982@nixpkgs.nixlore.dev>
+In-Reply-To: <116068@nixpkgs.nixlore.dev>
+References: <116068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116475#discussion_r615518559
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116068#issuecomment-822579982
+X-GitHub-Login: hurricanehrndz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
-> @@ -82,6 +82,52 @@ If a security fix applies to both master and a stable release then, similar to r
->  
->  Critical security fixes may by-pass the staging branches and be delivered directly to release branches such as `master` and `release-*`.
->  
-> +## Deprecating/removing packages {#submitting-changes-deprecating-packages}
-> +
-> +There is currently no policy when to remove a package.
-> +
-> +It should always be attempted to find a new maintainer or fix smaller issues first.
+Yes it did, I will try and get an error and do some troubleshooting.
 
-Before removing a package, one should try to find a new maintainer or fix smaller issues first.
+On Fri., Apr. 16, 2021, 3:38 a.m. ShrykeWindgrace, ***@***.***>
+wrote:
+
+> @hurricanehrndz <https://github.com/hurricanehrndz> Admittedly I did not
+> test it exhaustively on an osx system (I do not have access to one). I
+> asically changed the version and corresponding sha256 of the artifacts. Did
+> the 7.1.0 (previous version in nix) work for you?
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/116068#issuecomment-821053478>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/ABMJBTJWWHESIKYF64VEA2TTJAASTANCNFSM4ZCQKMWQ>
+> .
+>
