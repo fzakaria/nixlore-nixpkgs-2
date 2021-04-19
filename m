@@ -1,31 +1,43 @@
-From: "tuxinaut" <tuxinaut@users.noreply.github.com>
+From: =?utf-8?q?Denny_Sch=C3=A4fer?= <denny.schaefer@tuxinaut.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lychee: 0.5.0 -> 0.7.0
-Date: Mon, 19 Apr 2021 21:07:10 +0000
-Message-ID: <119902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lychee: 0.5.0 -> 0.7.0
+Date: Mon, 19 Apr 2021 21:07:11 +0000
+Message-ID: <119902.patch.7d6fb7ec3bdb@nixpkgs.nixlore.dev>
+In-Reply-To: <119902@nixpkgs.nixlore.dev>
+References: <119902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119902/commits/7d6fb7ec3bdb5d35c9c925ed6df1e9dd403f7dac
 X-GitHub-Login: tuxinaut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119902
-base-commit: c3870f2bb5d1f631d7f6b31d744f25272c9a4dd7
+ pkgs/tools/networking/lychee/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/lychee/default.nix b/pkgs/tools/networking/lychee/default.nix
+index 40353ea278cb..72f5b6f57fd2 100644
+--- a/pkgs/tools/networking/lychee/default.nix
++++ b/pkgs/tools/networking/lychee/default.nix
+@@ -7,16 +7,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "lychee";
+-  version = "0.5.0";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lycheeverse";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "03dsp0384mwr51dkqfl25xba0m17sppabiz7slhxcig89b0ksykm";
++    rev = version;
++    sha256 = "0kpwpbv0dqb0p4bxjlcjas6x1n91rdsvy2psrc1nyr1sh6gb1q5j";
+   };
+ 
+-  cargoSha256 = "08y2wpm2qgm2jsy257b2p2anxy4q3bj2kfdr5cnb6wnaz9g4ypq2";
++  cargoSha256 = "1b915zkg41n3azk4hhg6fgc83n7iq8p7drvdyil2m2a4qdjvp9r3";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
