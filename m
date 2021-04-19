@@ -1,45 +1,102 @@
-From: "pmenke" <nixos@pmenke.de>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] jetbrains.clion: add patchelf invocations for new binaries
-Date: Mon, 19 Apr 2021 21:43:38 +0000
-Message-ID: <119905.patch.dd2c1dd5c864@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] jetbrains.clion: switch to autoPatchelfHook
+Date: Mon, 19 Apr 2021 21:43:39 +0000
+Message-ID: <119905.patch.110a062a7bf9@nixpkgs.nixlore.dev>
 In-Reply-To: <119905@nixpkgs.nixlore.dev>
 References: <119905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119905/commits/dd2c1dd5c864331394946d288b505ebf199ce149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119905/commits/110a062a7bf9b89a0a0d0675600e42d963713190
 X-GitHub-Login: pmenke-de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-version 2021.1 of clion (introduced with 3839373) has introduced additional clang related binaries which need patching.
-clangd and clazy-standalone also need the provided libclazyPlugin.so on the rpath.
 ---
- pkgs/applications/editors/jetbrains/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../editors/jetbrains/default.nix             | 59 ++++---------------
+ 1 file changed, 13 insertions(+), 46 deletions(-)
 
 diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index fff9c8a2de6c..771c1f731754 100644
+index 771c1f731754..a37028f3d45f 100644
 --- a/pkgs/applications/editors/jetbrains/default.nix
 +++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -65,12 +65,19 @@ let
-             --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}:$gdbLibPath" \
-             bin/gdb/linux/bin/gdbserver
+@@ -1,6 +1,9 @@
+ { lib, stdenv, callPackage, fetchurl
+ , jdk, cmake, libxml2, zlib, python3, ncurses5
+ , dotnet-sdk_3
++, autoPatchelfHook
++, glib
++, libdbusmenu-glib
+ , vmopts ? null
+ }:
  
-+          clangPath=$out/clion-${version}/bin/clang/linux/
-           patchelf --set-interpreter $interp \
+@@ -25,6 +28,15 @@ let
+         platforms = platforms.linux;
+       };
+     }).overrideAttrs (attrs: {
++      nativeBuildInputs = (attrs.nativeBuildInputs or []) ++ optional (stdenv.isLinux) [
++        autoPatchelfHook
++      ];
++      buildInputs = (attrs.buildInputs or []) ++ optional (stdenv.isLinux) [
++        python3
++        stdenv.cc.cc
++        libdbusmenu-glib
++      ];
++      dontAutoPatchelf = true;
+       postFixup = (attrs.postFixup or "") + optionalString (stdenv.isLinux) ''
+         (
+           cd $out/clion-${version}
+@@ -32,52 +44,7 @@ let
+           rm -rf bin/cmake/linux
+           ln -s ${cmake} bin/cmake/linux
+ 
+-          lldbLibPath=$out/clion-${version}/bin/lldb/linux/lib
+-          interp="$(cat $NIX_CC/nix-support/dynamic-linker)"
+-          ln -s ${ncurses5.out}/lib/libtinfo.so.5 $lldbLibPath/libtinfo.so.5
+-
+-          patchelf --set-interpreter $interp \
+-            --set-rpath "${lib.makeLibraryPath [ libxml2 zlib stdenv.cc.cc.lib ]}:$lldbLibPath" \
+-            bin/lldb/linux/bin/lldb-server
+-
+-          for i in LLDBFrontend lldb lldb-argdumper; do
+-            patchelf --set-interpreter $interp \
+-              --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}:$lldbLibPath" \
+-              "bin/lldb/linux/bin/$i"
+-          done
+-
+-          patchelf \
+-            --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}:$lldbLibPath" \
+-            bin/lldb/linux/lib/python3.*/lib-dynload/zlib.cpython-*-x86_64-linux-gnu.so
+-
+-          patchelf \
+-            --set-rpath "${lib.makeLibraryPath [ libxml2 zlib stdenv.cc.cc.lib python3 ]}:$lldbLibPath" \
+-            bin/lldb/linux/lib/liblldb.so
+-
+-          gdbLibPath=$out/clion-${version}/bin/gdb/linux/lib
+-          patchelf \
+-            --set-rpath "$gdbLibPath" \
+-            bin/gdb/linux/lib/python3.*/lib-dynload/zlib.cpython-*-x86_64-linux-gnu.so
+-          patchelf --set-interpreter $interp \
+-            --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib zlib ]}:$gdbLibPath" \
+-            bin/gdb/linux/bin/gdb
+-          patchelf --set-interpreter $interp \
+-            --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}:$gdbLibPath" \
+-            bin/gdb/linux/bin/gdbserver
+-
+-          clangPath=$out/clion-${version}/bin/clang/linux/
+-          patchelf --set-interpreter $interp \
+-            --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib zlib ]}:$clangPath" \
+-            bin/clang/linux/clangd
+-          patchelf --set-interpreter $interp \
 -            --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib zlib ]}" \
-+            --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib zlib ]}:$clangPath" \
-             bin/clang/linux/clangd
-           patchelf --set-interpreter $interp \
-             --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib zlib ]}" \
-             bin/clang/linux/clang-tidy
-+          patchelf --set-interpreter $interp \
-+            --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib zlib ]}" \
-+            bin/clang/linux/llvm-symbolizer
-+          patchelf --set-interpreter $interp \
-+            --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib zlib ]}:$clangPath" \
-+            bin/clang/linux/clazy-standalone
+-            bin/clang/linux/clang-tidy
+-          patchelf --set-interpreter $interp \
+-            --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib zlib ]}" \
+-            bin/clang/linux/llvm-symbolizer
+-          patchelf --set-interpreter $interp \
+-            --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib zlib ]}:$clangPath" \
+-            bin/clang/linux/clazy-standalone
++          autoPatchelf $PWD/bin
  
            wrapProgram $out/bin/clion \
              --set CL_JDK "${jdk}"
