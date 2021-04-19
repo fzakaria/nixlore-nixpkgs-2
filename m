@@ -1,19 +1,19 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qrcp: 0.7.0 -> 0.8.1
-Date: Mon, 19 Apr 2021 20:08:52 +0000
-Message-ID: <119880.c822751305@nixpkgs.nixlore.dev>
-In-Reply-To: <119880@nixpkgs.nixlore.dev>
-References: <119880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywemo: fix tests
+Date: Mon, 19 Apr 2021 20:10:26 +0000
+Message-ID: <119882.r639265403@nixpkgs.nixlore.dev>
+In-Reply-To: <119882@nixpkgs.nixlore.dev>
+References: <119882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119880#issuecomment-822751305
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119882#pullrequestreview-639265403
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119880` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Locally I never hit that issue.
 
-- qrcp
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
