@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netbsd.sys: actually build the kernel
-Date: Mon, 19 Apr 2021 18:04:38 +0000
-Message-ID: <119824.merged.1618855478@nixpkgs.nixlore.dev>
-In-Reply-To: <119824@nixpkgs.nixlore.dev>
-References: <119824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] giph: init at 1.1.1
+Date: Mon, 19 Apr 2021 18:08:40 +0000
+Message-ID: <119871.c822669430@nixpkgs.nixlore.dev>
+In-Reply-To: <119871@nixpkgs.nixlore.dev>
+References: <119871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119824
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119871#issuecomment-822669430
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 383afd76e88ecf0b6605b39e690812f9bba011bd.
+After thinking a bit, all of those features are often used ones, so i reckon they are best non-optional.
+
+Merged your changes @SuperSandro2000
