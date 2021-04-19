@@ -1,31 +1,43 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] nixos/virtualisation: always use EFI for OCI
-Date: Mon, 19 Apr 2021 10:45:59 +0000
-Message-ID: <119856.patch.d5d4b0848807@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] maintainers/scripts/oci: make scripts fail on error
+Date: Mon, 19 Apr 2021 10:46:00 +0000
+Message-ID: <119856.patch.c655cdb53639@nixpkgs.nixlore.dev>
 In-Reply-To: <119856@nixpkgs.nixlore.dev>
 References: <119856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119856/commits/d5d4b08488077f46ed701537951abae8f6a7ff76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119856/commits/c655cdb53639febca043b56ce022f510b1bc6814
 X-GitHub-Login: ilian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/oci-options.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/maintainers/scripts/oci/create-image.sh | 2 ++
+ nixos/maintainers/scripts/oci/upload-image.sh | 2 ++
+ 2 files changed, 4 insertions(+)
 
-diff --git a/nixos/modules/virtualisation/oci-options.nix b/nixos/modules/virtualisation/oci-options.nix
-index 15c7b30863db..0dfedc6a530c 100644
---- a/nixos/modules/virtualisation/oci-options.nix
-+++ b/nixos/modules/virtualisation/oci-options.nix
-@@ -3,7 +3,7 @@
-   options = {
-     oci = {
-       efi = lib.mkOption {
--        default = pkgs.stdenv.hostPlatform.isAarch64;
-+        default = true;
-         internal = true;
-         description = ''
-           Whether the OCI instance is using EFI.
+diff --git a/nixos/maintainers/scripts/oci/create-image.sh b/nixos/maintainers/scripts/oci/create-image.sh
+index c01b49e0cce4..0d7332a0b272 100755
+--- a/nixos/maintainers/scripts/oci/create-image.sh
++++ b/nixos/maintainers/scripts/oci/create-image.sh
+@@ -1,5 +1,7 @@
+ #! /usr/bin/env bash
+ 
++set -euo pipefail
++
+ export NIX_PATH=nixpkgs=$(dirname $(readlink -f $0))/../../../..
+ export NIXOS_CONFIG=$(dirname $(readlink -f $0))/../../../modules/virtualisation/oci-image.nix
+ 
+diff --git a/nixos/maintainers/scripts/oci/upload-image.sh b/nixos/maintainers/scripts/oci/upload-image.sh
+index ef5413b26ba2..aa187db04564 100755
+--- a/nixos/maintainers/scripts/oci/upload-image.sh
++++ b/nixos/maintainers/scripts/oci/upload-image.sh
+@@ -1,5 +1,7 @@
+ #! /usr/bin/env bash
+ 
++set -euo pipefail
++
+ script_dir="$(dirname $(readlink -f $0))"
+ nixpkgs_root="$script_dir/../../../.."
+ export NIX_PATH="nixpkgs=$nixpkgs_root"
