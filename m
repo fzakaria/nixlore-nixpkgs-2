@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Mon, 19 Apr 2021 03:12:26 +0000
-Message-ID: <119719.rc615517896@nixpkgs.nixlore.dev>
-In-Reply-To: <119719.patch.48934ca5c14c@nixpkgs.nixlore.dev>
-References: <119719@nixpkgs.nixlore.dev> <119719.patch.48934ca5c14c@nixpkgs.nixlore.dev>
+Date: Mon, 19 Apr 2021 03:12:38 +0000
+Message-ID: <119719.rc615517941@nixpkgs.nixlore.dev>
+In-Reply-To: <119719.patch.87eaa6260ea8@nixpkgs.nixlore.dev>
+References: <119719@nixpkgs.nixlore.dev> <119719.patch.87eaa6260ea8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r615517896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r615517941
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-statici18n/default.nix b/pkgs/development/python-modules/django-statici18n/default.nix
-> @@ -0,0 +1,22 @@
+> diff --git a/pkgs/development/python-modules/django-formtools/default.nix b/pkgs/development/python-modules/django-formtools/default.nix
+> @@ -0,0 +1,20 @@
 > [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0cqwfirzjbanibq3mfz9lcwqnc8655zpysf9hk9g3lbwj2m478sp";
+> +    sha256 = "1chkbl188yj6hvhh1wgjpfgql553k6hrfwxzb8vv4lfdq41jq9y5";
 > +  };
 > +
-> +  propagatedBuildInputs = [ django django_appconf ];
+> +  doCheck = false; # require tox and multiple python versions
+> +  propagatedBuildInputs = [ django ];
 > +
-> +  # pypi package does not contains test harness
+> +  meta = {
+> +    description = "A set of high-level abstractions for Django forms";
 
-Can we fetch the upstream repo instead?
+Missing license.
