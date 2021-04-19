@@ -1,27 +1,21 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qrcp: 0.7.0 -> 0.8.1
-Date: Mon, 19 Apr 2021 20:07:59 +0000
-Message-ID: <119880.rc616143785@nixpkgs.nixlore.dev>
-In-Reply-To: <119880.rc616034479@nixpkgs.nixlore.dev>
-References: <119880@nixpkgs.nixlore.dev> <119880.rc616034479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywemo: fix tests
+Date: Mon, 19 Apr 2021 20:08:05 +0000
+Message-ID: <119882.c822750838@nixpkgs.nixlore.dev>
+In-Reply-To: <119882@nixpkgs.nixlore.dev>
+References: <119882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119880#discussion_r616143785
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119882#issuecomment-822750838
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/qrcp/default.nix b/pkgs/tools/networking/qrcp/default.nix
-> @@ -5,19 +5,27 @@
-> [...]
->    subPackages = [ "." ];
->  
-> +  postInstall = ''
-> +    # generate completion scripts for qrcp
-> +    mkdir -p "$out/share/"{bash-completion/completions,fish/vendor_completions.d,zsh/site-functions}
-> +    $out/bin/qrcp completion bash > "$out/share/bash-completion/completions/qrcp"
-> +    $out/bin/qrcp completion fish > "$out/share/fish/vendor_completions.d/qrcp.fish"
-> +    $out/bin/qrcp completion zsh  > "$out/share/zsh/site-functions/_qrcp"
+Result of `nixpkgs-review pr 119882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Resolve the conversation, if you fixed it
+  3 packages built:
+
+- home-assistant
+- python38Packages.pywemo
+- python39Packages.pywemo
