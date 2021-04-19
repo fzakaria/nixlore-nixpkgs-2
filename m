@@ -1,54 +1,31 @@
-From: "KyleOndy" <KyleOndy@users.noreply.github.com>
+From: "tuxinaut" <tuxinaut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.vim-dispatch-neovim: init at 2017-01-18
-Date: Mon, 19 Apr 2021 21:06:09 +0000
-Message-ID: <119901.patch.29bb1cfff332@nixpkgs.nixlore.dev>
-In-Reply-To: <119901@nixpkgs.nixlore.dev>
-References: <119901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lychee: 0.5.0 -> 0.7.0
+Date: Mon, 19 Apr 2021 21:07:10 +0000
+Message-ID: <119902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119901/commits/29bb1cfff33274a2e34065f39dc41f0873951b2b
-X-GitHub-Login: KyleOndy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119902
+X-GitHub-Login: tuxinaut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 96f2f9121ea5..5404aaeb7322 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -5606,6 +5606,18 @@ let
-     meta.homepage = "https://github.com/tpope/vim-dispatch/";
-   };
- 
-+  vim-dispatch-neovim = buildVimPluginFrom2Nix {
-+    pname = "vim-dispatch-neovim";
-+    version = "2017-01-18";
-+    src = fetchFromGitHub {
-+      owner = "radenling";
-+      repo = "vim-dispatch-neovim";
-+      rev = "c8c4e21a95c25032a041002f9bf6e45a75a73021";
-+      sha256 = "111n3f7lv9nkpj200xh0fwbi3scjqyivpw5fwdjdyiqzd6qabxml";
-+    };
-+    meta.homepage = "https://github.com/radenling/vim-dispatch-neovim/";
-+  };
-+
-   vim-docbk = buildVimPluginFrom2Nix {
-     pname = "vim-docbk";
-     version = "2015-04-01";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index eea07035b832..9369a9b7ccd0 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -496,6 +496,7 @@ qnighy/lalrpop.vim
- qpkorr/vim-bufkill
- Quramy/tsuquyomi
- racer-rust/vim-racer
-+radenling/vim-dispatch-neovim
- rafaqz/ranger.vim
- rafi/awesome-vim-colorschemes
- raghur/fruzzy
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119902
+base-commit: c3870f2bb5d1f631d7f6b31d744f25272c9a4dd7
