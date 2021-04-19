@@ -1,15 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_Add_a_warning_comment_on_commits_that_violate_h?= =?utf-8?q?ttps://github.com/NixO=E2=80=A6?=
-Date: Mon, 19 Apr 2021 12:02:26 +0000
-Message-ID: <119859.c822412968@nixpkgs.nixlore.dev>
-In-Reply-To: <119859@nixpkgs.nixlore.dev>
-References: <119859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/seafile: init service
+Date: Mon, 19 Apr 2021 12:03:42 +0000
+Message-ID: <119719.rc615787430@nixpkgs.nixlore.dev>
+In-Reply-To: <119719.patch.7b7f3dfbe4db@nixpkgs.nixlore.dev>
+References: <119719@nixpkgs.nixlore.dev> <119719.patch.7b7f3dfbe4db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119859#issuecomment-822412968
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r615787430
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a bit sceptical whether it is good UX to automatically flag commits that are still deemed acceptable (e. g. evaluation fixes which don't benefit from going through a PR).
+> diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
+> @@ -0,0 +1,272 @@
+> [...]
+> +              done
+> +              rm ${seahubDir}/media/avatars
+> +              cp -rf ${pkgs.python3Packages.seahub}/media/avatars ${seahubDir}/media/
+> +              chmod -R 0755 ${seahubDir}/media/avatars
+> +              # init database
+> +              ${pkgs.python3Packages.seahub}/manage.py migrate
+> +              # create admin account
+> +              ${pkgs.expect}/bin/expect -c 'spawn ${pkgs.python3Packages.seahub}/manage.py createsuperuser --email=${cfg.adminEmail}; expect "Password: "; send "${cfg.initialAdminPassword}\r"; expect "Password (again): "; send "${cfg.initialAdminPassword}\r"; expect "Superuser created successfully."'
+
+Should we leave this up to the sysadmin to complete as a task afterwards? We could avoid storing a password in the nix store which will become out of date anyways.
