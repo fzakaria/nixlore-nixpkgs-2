@@ -1,63 +1,35 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zen-kernels: 5.11.14 -> 5.11.15
-Date: Mon, 19 Apr 2021 14:45:13 +0000
-Message-ID: <119873.patch.0036ccebc2db@nixpkgs.nixlore.dev>
-In-Reply-To: <119873@nixpkgs.nixlore.dev>
-References: <119873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacsPackages.melpaPackages.zmq: preventive fix for module-file-suffix change needed for emacs 28
+Date: Mon, 19 Apr 2021 14:46:53 +0000
+Message-ID: <119874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119873/commits/0036ccebc2dbe99778d344fce73cff74d20eba33
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119874
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-lqx.nix | 4 ++--
- pkgs/os-specific/linux/kernel/linux-zen.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-lqx.nix b/pkgs/os-specific/linux/kernel/linux-lqx.nix
-index 5e4d752f1d76..8662fbbd18bc 100644
---- a/pkgs/os-specific/linux/kernel/linux-lqx.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-lqx.nix
-@@ -1,7 +1,7 @@
- { lib, fetchFromGitHub, buildLinux, linux_zen, ... } @ args:
- 
- let
--  version = "5.11.14";
-+  version = "5.11.15";
-   suffix = "lqx1";
- in
- 
-@@ -14,7 +14,7 @@ buildLinux (args // {
-     owner = "zen-kernel";
-     repo = "zen-kernel";
-     rev = "v${version}-${suffix}";
--    sha256 = "0kgr6c3mpc9nmg4m2qfk58bji95paq3jwqsyl3h55xk40gshka32";
-+    sha256 = "1dwibknj4q8cd3mim679mrb4j8yi7p4q9qjcb4rwvw0yzgxmz3lv";
-   };
- 
-   extraMeta = {
-diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
-index d97e4d6aa0e7..92aaa9574580 100644
---- a/pkgs/os-specific/linux/kernel/linux-zen.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-zen.nix
-@@ -1,7 +1,7 @@
- { lib, fetchFromGitHub, buildLinux, ... } @ args:
- 
- let
--  version = "5.11.14";
-+  version = "5.11.15";
-   suffix = "zen1";
- in
- 
-@@ -14,7 +14,7 @@ buildLinux (args // {
-     owner = "zen-kernel";
-     repo = "zen-kernel";
-     rev = "v${version}-${suffix}";
--    sha256 = "1n49h9s3jyvrdy662b6j9xjbmhxxdczk980vrlgs09fg5ny0k59a";
-+    sha256 = "0n9wm0lpwkqd79112k03lxp4hc898nvs2jjw3hxzggn5wk4i2dz9";
-   };
- 
-   extraMeta = {
+###### Motivation for this change
+
+This is needed to take advantage of https://github.com/nnicandro/emacs-zmq/pull/29 once it lands MELPA.
+If this is not applied, emacs-zmq will fail to load its native library on emacs 28 on darwin.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119874
+base-commit: bf7940d1a8537bd1749bd39109851a73b112e4ef
