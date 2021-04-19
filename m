@@ -1,27 +1,31 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qrcp: 0.7.0 -> 0.8.1
-Date: Mon, 19 Apr 2021 20:00:54 +0000
-Message-ID: <119880.rc616139762@nixpkgs.nixlore.dev>
-In-Reply-To: <119880.rc616034479@nixpkgs.nixlore.dev>
-References: <119880@nixpkgs.nixlore.dev> <119880.rc616034479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] himalaya: init at 0.2.6
+Date: Mon, 19 Apr 2021 20:02:20 +0000
+Message-ID: <119852.c822747332@nixpkgs.nixlore.dev>
+In-Reply-To: <119852@nixpkgs.nixlore.dev>
+References: <119852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119880#discussion_r616139762
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119852#issuecomment-822747332
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/qrcp/default.nix b/pkgs/tools/networking/qrcp/default.nix
-> @@ -5,19 +5,27 @@
-> [...]
->    subPackages = [ "." ];
->  
-> +  postInstall = ''
-> +    # generate completion scripts for qrcp
-> +    mkdir -p "$out/share/"{bash-completion/completions,fish/vendor_completions.d,zsh/site-functions}
-> +    $out/bin/qrcp completion bash > "$out/share/bash-completion/completions/qrcp"
-> +    $out/bin/qrcp completion fish > "$out/share/fish/vendor_completions.d/qrcp.fish"
-> +    $out/bin/qrcp completion zsh  > "$out/share/zsh/site-functions/_qrcp"
+If the completions were being installed properly before, then they're broken now.
 
-Done
+```
+Executing cargoInstallHook
+Cannot open config file
+ ↳ No such file or directory (os error 2)
+Cannot open config file
+ ↳ No such file or directory (os error 2)
+Cannot open config file
+ ↳ No such file or directory (os error 2)
+Finished cargoInstallHook
+```
+
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-119852]$ ll results/himalaya/share/bash-completion/completions/himalaya.bash 
+-r--r--r-- 1 root root 0 Jan  1  1970 results/himalaya/share/bash-completion/completions/himalaya.bash
+```
