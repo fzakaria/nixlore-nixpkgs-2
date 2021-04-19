@@ -1,31 +1,16 @@
-From: "hurricanehrndz" <hurricanehrndz@users.noreply.github.com>
+From: "clord" <clord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powershell: 7.1.0 -> 7.1.3
-Date: Mon, 19 Apr 2021 22:54:24 +0000
-Message-ID: <116068.c822841223@nixpkgs.nixlore.dev>
-In-Reply-To: <116068@nixpkgs.nixlore.dev>
-References: <116068@nixpkgs.nixlore.dev>
+Subject: Re: Status of macOS
+Date: Mon, 19 Apr 2021 22:57:24 +0000
+Message-ID: <116341.c822842397@nixpkgs.nixlore.dev>
+In-Reply-To: <116341@nixpkgs.nixlore.dev>
+References: <116341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116068#issuecomment-822841223
-X-GitHub-Login: hurricanehrndz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116341#issuecomment-822842397
+X-GitHub-Login: clord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Second issue maybe related to this:
-https://github.com/PowerShell/PowerShell/issues/6675
-
-This is my working overlay
-```nix
-inputs@{ ... }:
-final: prev:
-
-{
-  powershell = prev.powershell.overrideAttrs (old: {
-    installPhase = ''
-      chmod +x pwsh
-    '' + old.installPhase;
-    installCheckPhase = "";
-  });
-}
-```
+I hit an issue on an m1 and my intel BigSur machine relating to dylibs not found. I commented with my findings on the issue for this here: https://github.com/NixOS/nixpkgs/issues/80177
+- edit:  oops, resolved
