@@ -1,33 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] firefox: 87.0 -> 88.0; firefox-esr: 78.9.0esr -> 78.10.0esr
-Date: Mon, 19 Apr 2021 12:02:01 +0000
-Message-ID: <119862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] firefox: 87.0 -> 88.0
+Date: Mon, 19 Apr 2021 12:02:02 +0000
+Message-ID: <119862.patch.8fe28fb30876@nixpkgs.nixlore.dev>
+In-Reply-To: <119862@nixpkgs.nixlore.dev>
+References: <119862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119862/commits/8fe28fb308763ec3cad29d2ed0d3ff3cb105cc05
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://www.mozilla.org/en-US/firefox/88.0/releasenotes/
-https://www.mozilla.org/en-US/firefox/78.10.0/releasenotes/
-
-https://www.mozilla.org/en-US/security/advisories/mfsa2021-16/
-https://www.mozilla.org/en-US/security/advisories/mfsa2021-15/
-
-###### Things done
-
-- Tested on
-  - [x] x86_64, X11
-  - [x] x86_64, Wayland
-  - [ ] aarch64, X11
-  - [ ] aarch64, Wayland
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119862
-base-commit: abf3a8af7c387f8392c92501c81080655c21166e
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 7a3fc9b9a078..2b9b924a249f 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -7,10 +7,10 @@ in
+ rec {
+   firefox = common rec {
+     pname = "firefox";
+-    ffversion = "87.0";
++    ffversion = "88.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "c1c08be2283e7a162c8be2f2647ec2bb85cab592738dc45e4b4ffb72969229cc0019a30782a4cb27f09a13b088c63841071dd202b3543dfba295140a7d6246a4";
++      sha512 = "f58f44f2f0d0f54eae5ab4fa439205feb8b9209b1bf2ea2ae0c9691e9e583bae2cbd4033edb5bdf4e37eda5b95fca688499bed000fe26ced8ff4bbc49347ce31";
+     };
+ 
+     meta = {
