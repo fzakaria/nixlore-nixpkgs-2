@@ -1,27 +1,54 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mar1d: 0.2.0 -> 0.3.0
-Date: Tue, 20 Apr 2021 22:03:24 +0000
-Message-ID: <119979.rc617063010@nixpkgs.nixlore.dev>
-In-Reply-To: <119979.rc617058579@nixpkgs.nixlore.dev>
-References: <119979@nixpkgs.nixlore.dev> <119979.rc617058579@nixpkgs.nixlore.dev>
+Subject: bat-extras: fails in checkPhase on Darwin
+Date: Tue, 20 Apr 2021 22:05:09 +0000
+Message-ID: <119987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119979#discussion_r617063010
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119987
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/mar1d/default.nix b/pkgs/games/mar1d/default.nix
-> @@ -62,9 +39,9 @@ stdenv.mkDerivation rec {
-> [...]
->        You must view the world as mario does, as a one dimensional line.
->      '';
-> -    homepage = "https://github.com/olynch/fp_mario";
-> +    homepage = "https://mar1d.com";
->      license = licenses.agpl3;
->      maintainers = with maintainers; [ taeer ];
-> -    platforms = platforms.linux;
-> +    platforms = platforms.linux ++ platforms.unix;
+**Describe the bug**
+With the recent `bat-extras` update (#119689), the derivations fail during `checkPhase` on Darwin. This is due to the test framework using `getconf`, which seems to be present in the Linux stdenv but is not present in the Darwin stdenv.
 
-Oh, unix includes linux?
+This can be fixed by adding `getconf` to the `checkInputs` of both the `core` derivation and all `script` derivations.
+
+Unfortunately I am not able to submit a PR at this time.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. On Darwin, run `nix-build --no-out-link -A bat-extras.batgrep '<nixpkgs>'`
+
+**Expected behavior**
+It should build
+
+**Notify maintainers**
+
+@bbigras
+
+**Metadata**
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 20.3.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.4pre19700101_c235bed`
+ - channels(root): `"nixpkgs-21.05pre283554.d9448c95c5d"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+- bat-extras.batdiff
+- bat-extras.batgrep
+- bat-extras.batman
+- bat-extras.batwatch
+- bat-extras.prettybat
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/119987
