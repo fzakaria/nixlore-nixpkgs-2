@@ -1,85 +1,66 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python2.pkgs.vivisect: init at 0.1.0
-Date: Tue, 20 Apr 2021 23:10:17 +0000
-Message-ID: <120001.patch.8e013f3fa887@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python.pkgs.plugnplay: init at 0.5.4
+Date: Tue, 20 Apr 2021 23:10:18 +0000
+Message-ID: <120001.patch.088f388bd2a6@nixpkgs.nixlore.dev>
 In-Reply-To: <120001@nixpkgs.nixlore.dev>
 References: <120001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120001/commits/8e013f3fa887fb620659c3ce5564388ee605df19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120001/commits/088f388bd2a6cbca5aad7e443e8cac9a6f0ca018
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/vivisect/default.nix       | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/vivisect/default.nix
+ .../python-modules/plugnplay/default.nix      | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/plugnplay/default.nix
 
-diff --git a/pkgs/development/python-modules/vivisect/default.nix b/pkgs/development/python-modules/vivisect/default.nix
+diff --git a/pkgs/development/python-modules/plugnplay/default.nix b/pkgs/development/python-modules/plugnplay/default.nix
 new file mode 100644
-index 000000000000..0d86f2ffbd99
+index 000000000000..259fe96028a9
 --- /dev/null
-+++ b/pkgs/development/python-modules/vivisect/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/plugnplay/default.nix
+@@ -0,0 +1,27 @@
 +{ lib
 +, buildPythonPackage
-+, isPy3k
 +, fetchPypi
-+, pyasn1
-+, pyasn1-modules
-+, cxxfilt
-+, msgpack
-+, pycparser
 +}:
 +buildPythonPackage rec {
-+  pname = "vivisect";
-+  version = "0.1.0";
-+  disabled = isPy3k;
++  pname = "plugnplay";
++  version = "0.5.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "ed5e8c24684841d30dc7b41f2bee87c0198816a453417ae2e130b7845ccb2629";
++    sha256 = "877e2d2500a45aaf31e5175f9f46182088d3e2d64c1c6b9ff6c778ae0ee594c8";
 +  };
 +
-+  propagatedBuildInputs = [
-+    pyasn1
-+    pyasn1-modules
-+    cxxfilt
-+    msgpack
-+    pycparser
-+  ];
-+
-+  preBuild = ''
-+    sed "s@==.*'@'@" -i setup.py
-+  '';
-+
-+  # requires another repo for test files
++  # no tests
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "vivisect"
++    "plugnplay"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Pure python disassembler, debugger, emulator, and static analysis framework";
-+    homepage = "https://github.com/vivisect/vivisect";
-+    license = licenses.asl20;
++    description = "A Generic plug-in system for python applications";
++    homepage = "https://github.com/daltonmatos/plugnplay";
++    license = licenses.gpl2Only;
 +    maintainers = teams.determinatesystems.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3cea2db7e944..cf06b199979f 100644
+index cf06b199979f..0b919ba4b7d9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8873,6 +8873,8 @@ in {
+@@ -5299,6 +5299,8 @@ in {
  
-   vispy = callPackage ../development/python-modules/vispy { };
+   pluginbase = callPackage ../development/python-modules/pluginbase { };
  
-+  vivisect = callPackage ../development/python-modules/vivisect { };
++  plugnplay = callPackage ../development/python-modules/plugnplay { };
 +
-   vmprof = callPackage ../development/python-modules/vmprof { };
+   plugwise = callPackage ../development/python-modules/plugwise { };
  
-   vncdo = callPackage ../development/python-modules/vncdo { };
+   plum-py = callPackage ../development/python-modules/plum-py { };
