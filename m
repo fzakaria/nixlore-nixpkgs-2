@@ -1,33 +1,38 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnomeExtensions.unite: 51 -> 52
-Date: Tue, 20 Apr 2021 06:06:13 +0000
-Message-ID: <119924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnomeExtensions.unite: 51 -> 52
+Date: Tue, 20 Apr 2021 06:06:14 +0000
+Message-ID: <119924.patch.0e82bf3fc611@nixpkgs.nixlore.dev>
+In-Reply-To: <119924@nixpkgs.nixlore.dev>
+References: <119924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119924/commits/0e82bf3fc611f3e92df2a9a2df2620df04bbf864
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Still works with gnome [3.38](https://github.com/hardpixel/unite-shell/blob/v52/unite@hardpixel.eu/metadata.json#L2).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119924
-base-commit: 865110942454456f0a627eef6f3d59c5c8e7b2eb
+ pkgs/desktops/gnome-3/extensions/unite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/extensions/unite/default.nix b/pkgs/desktops/gnome-3/extensions/unite/default.nix
+index 20acb214609f..d3a6cec0e342 100644
+--- a/pkgs/desktops/gnome-3/extensions/unite/default.nix
++++ b/pkgs/desktops/gnome-3/extensions/unite/default.nix
+@@ -1,13 +1,13 @@
+ { lib, stdenv, gnome3, fetchFromGitHub, xprop, glib }:
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-extension-unite";
+-  version = "51";
++  version = "52";
+ 
+   src = fetchFromGitHub {
+     owner = "hardpixel";
+     repo = "unite-shell";
+     rev = "v${version}";
+-    sha256 = "0mic7h5l19ly79l02inm33992ffkxsh618d6zbr39gvn4405g6wk";
++    sha256 = "1zahng79m2gw27fb2sw8zyk2n07qc0hbn02g5mfqzhwk62g97v4y";
+   };
+ 
+   uuid = "unite@hardpixel.eu";
