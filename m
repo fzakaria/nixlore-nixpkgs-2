@@ -1,99 +1,83 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/19] python3.pkgs.extractcode: init at 21.2.24
-Date: Tue, 20 Apr 2021 23:35:29 +0000
-Message-ID: <120009.patch.4c77db5984d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/19] python3.pkgs.pymaven-patch: init at 0.3.0
+Date: Tue, 20 Apr 2021 23:35:30 +0000
+Message-ID: <120009.patch.157f3eae602f@nixpkgs.nixlore.dev>
 In-Reply-To: <120009@nixpkgs.nixlore.dev>
 References: <120009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/4c77db5984d0fedfb796e30b47f2b350423c79f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/157f3eae602f91b497fb0b28e1889cf7729c8edf
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/extractcode/default.nix    | 60 +++++++++++++++++++
+ .../python-modules/pymaven-patch/default.nix  | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/extractcode/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymaven-patch/default.nix
 
-diff --git a/pkgs/development/python-modules/extractcode/default.nix b/pkgs/development/python-modules/extractcode/default.nix
+diff --git a/pkgs/development/python-modules/pymaven-patch/default.nix b/pkgs/development/python-modules/pymaven-patch/default.nix
 new file mode 100644
-index 000000000000..481324d72923
+index 000000000000..e3a70ede0602
 --- /dev/null
-+++ b/pkgs/development/python-modules/extractcode/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/development/python-modules/pymaven-patch/default.nix
+@@ -0,0 +1,44 @@
 +{ lib
 +, fetchPypi
 +, buildPythonPackage
-+, setuptools-scm
-+, typecode
-+, patch
-+, extractcode-libarchive
-+, extractcode-7z
++, pbr
++, requests
++, six
++, lxml
 +, pytestCheckHook
-+, pytest-xdist
++, pytest-cov
++, mock
 +}:
 +buildPythonPackage rec {
-+  pname = "extractcode";
-+  version = "21.2.24";
++  pname = "pymaven-patch";
++  version = "0.3.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "f91638dbf523b80df90ac184c25d5cd1ea24cac53f67a6bb7d7b389867e0744b";
++    sha256 = "d55b29bd4aeef3510904a12885eb6856b5bd48f3e29925a123461429f9ad85c0";
 +  };
 +
-+  dontConfigure = true;
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
 +  propagatedBuildInputs = [
-+    typecode
-+    patch
-+    extractcode-libarchive
-+    extractcode-7z
++    pbr
++    requests
++    six
++    lxml
 +  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
-+    pytest-xdist
-+  ];
-+
-+  # cli test tests the cli which we can't do until after install
-+  disabledTestPaths = [
-+    "tests/test_extractcode_cli.py"
-+  ];
-+
-+  # test_uncompress_* wants to use a binary to extract instead of the provided library
-+  disabledTests = [
-+    "test_uncompress_lz4_basic"
-+    "test_extract_tarlz4_basic"
++    pytest-cov
++    mock
 +  ];
 +
 +  pythonImportsCheck = [
-+    "extractcode"
++    "pymaven"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A mostly universal archive extractor using z7zip, libarchve, other libraries and the Python standard library for reliable archive extraction";
-+    homepage = "https://github.com/nexB/extractcode";
++    description = "Python access to maven";
++    homepage = "https://github.com/nexB/pymaven";
 +    license = licenses.asl20;
 +    maintainers = teams.determinatesystems.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c59b5a315688..dbd33078456e 100644
+index dbd33078456e..7dbd6893ef69 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2301,6 +2301,8 @@ in {
+@@ -6112,6 +6112,8 @@ in {
  
-   exrex = callPackage ../development/python-modules/exrex { };
+   pymatgen-lammps = callPackage ../development/python-modules/pymatgen-lammps { };
  
-+  extractcode = callPackage ../development/python-modules/extractcode { };
++  pymaven-patch = callPackage ../development/python-modules/pymaven-patch { };
 +
-   extras = callPackage ../development/python-modules/extras { };
+   pymavlink = callPackage ../development/python-modules/pymavlink { };
  
-   eyeD3 = callPackage ../development/python-modules/eyed3 { };
+   pymazda = callPackage ../development/python-modules/pymazda { };
