@@ -1,70 +1,75 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3.pkgs.multimethod: init at 1.5
-Date: Tue, 20 Apr 2021 23:14:40 +0000
-Message-ID: <120003.patch.1e93e6097058@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3.pkgs.woodblock: init at 0.1.7
+Date: Tue, 20 Apr 2021 23:14:41 +0000
+Message-ID: <120003.patch.f688feca4122@nixpkgs.nixlore.dev>
 In-Reply-To: <120003@nixpkgs.nixlore.dev>
 References: <120003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120003/commits/1e93e609705801b1e5c155929eb023d1c0015463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120003/commits/f688feca4122846214243a0b92a79cee40afab76
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/multimethod/default.nix    | 31 +++++++++++++++++++
+ .../python-modules/woodblock/default.nix      | 36 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/multimethod/default.nix
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/woodblock/default.nix
 
-diff --git a/pkgs/development/python-modules/multimethod/default.nix b/pkgs/development/python-modules/multimethod/default.nix
+diff --git a/pkgs/development/python-modules/woodblock/default.nix b/pkgs/development/python-modules/woodblock/default.nix
 new file mode 100644
-index 000000000000..ded279cd8606
+index 000000000000..7497ad154890
 --- /dev/null
-+++ b/pkgs/development/python-modules/multimethod/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/woodblock/default.nix
+@@ -0,0 +1,36 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, pytestCheckHook
-+, pytest-cov
++, click
++, multimethod
++, numpy
 +}:
 +buildPythonPackage rec {
-+  pname = "multimethod";
-+  version = "1.5";
++  pname = "woodblock";
++  version = "0.1.7";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "b9c6f85ecf187f14a3951fff319643e1fac3086d757dec64f2469e1fd136b65d";
++    sha256 = "c0347ece920b7009d94551983a01f42db02920ca8d7b0ff36d24a337e2c937f7";
 +  };
 +
-+  checkInputs = [
-+    pytestCheckHook
-+    pytest-cov
++  propagatedBuildInputs = [
++    click
++    multimethod
++    numpy
 +  ];
 +
-+  pythomImportsCheck = [
-+    "multimethod"
++  # no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "woodblock"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Multiple argument dispatching";
-+    homepage = "https://github.com/coady/multimethod";
-+    license = licenses.asl20;
++    description = "A framework to generate file carving test data";
++    homepage = "https://github.com/fkie-cad/woodblock";
++    license = licenses.mit;
 +    maintainers = teams.determinatesystems.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 01219719acc6..980589c59457 100644
+index 980589c59457..76396b928aad 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4499,6 +4499,8 @@ in {
+@@ -9023,6 +9023,8 @@ in {
  
-   multi_key_dict = callPackage ../development/python-modules/multi_key_dict { };
+   woob = callPackage ../development/python-modules/woob { };
  
-+  multimethod = callPackage ../development/python-modules/multimethod { };
++  woodblock = callPackage ../development/python-modules/woodblock { };
 +
-   multipledispatch = callPackage ../development/python-modules/multipledispatch { };
+   word2vec = callPackage ../development/python-modules/word2vec { };
  
-   multiprocess = callPackage ../development/python-modules/multiprocess { };
+   wordcloud = callPackage ../development/python-modules/wordcloud { };
