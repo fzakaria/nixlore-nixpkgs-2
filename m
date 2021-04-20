@@ -1,45 +1,39 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] python3.pkgs.extractcode-libarchive: init at 21.4.4
-Date: Tue, 20 Apr 2021 23:35:32 +0000
-Message-ID: <120009.patch.c27b9e0a68bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] python3.pkgs.typecode-libmagic: init at 21.4.4
+Date: Tue, 20 Apr 2021 23:35:33 +0000
+Message-ID: <120009.patch.8c53f702cc84@nixpkgs.nixlore.dev>
 In-Reply-To: <120009@nixpkgs.nixlore.dev>
 References: <120009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/c27b9e0a68bd568f11c63a956605733c5467aebb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/8c53f702cc8407a81c2bf18217c8108290ecd90e
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/extractcode/libarchive.nix | 62 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 12 ++++
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/python-modules/extractcode/libarchive.nix
+ .../python-modules/typecode/libmagic.nix      | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/typecode/libmagic.nix
 
-diff --git a/pkgs/development/python-modules/extractcode/libarchive.nix b/pkgs/development/python-modules/extractcode/libarchive.nix
+diff --git a/pkgs/development/python-modules/typecode/libmagic.nix b/pkgs/development/python-modules/typecode/libmagic.nix
 new file mode 100644
-index 000000000000..0d5e7f318589
+index 000000000000..9b652e664e52
 --- /dev/null
-+++ b/pkgs/development/python-modules/extractcode/libarchive.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/python-modules/typecode/libmagic.nix
+@@ -0,0 +1,51 @@
 +{ lib
 +, fetchFromGitHub
 +, buildPythonPackage
-+, libarchive
-+, libb2
-+, bzip2
-+, expat
-+, lz4
-+, lzma
-+, zlib
-+, zstd
 +, plugincode
-+, pytestCheckHook
++, file
++, zlib
++, pytest
 +}:
 +buildPythonPackage rec {
-+  pname = "extractcode-libarchive";
++  pname = "typecode-libmagic";
 +  version = "21.4.4";
 +
 +  src = fetchFromGitHub {
@@ -49,63 +43,50 @@ index 000000000000..0d5e7f318589
 +    sha256 = "xnUGDMS34iMVMGo/nZwRarGzzbj3X4Rt+YHvvKpmy6A=";
 +  };
 +
-+  sourceRoot = "source/builtins/extractcode_libarchive-linux";
-+
-+  preBuild = ''
-+    pushd src/extractcode_libarchive/lib
-+
-+    rm *.so *.so.*
-+    ln -s ${lib.getLib libarchive}/lib/libarchive.so libarchive.so
-+    ln -s ${lib.getLib libb2}/lib/libb2.so libb2-la3511.so.1
-+    ln -s ${lib.getLib bzip2}/lib/libbz2.so libbz2-la3511.so.1.0
-+    ln -s ${lib.getLib expat}/lib/libexpat.so libexpat-la3511.so.1
-+    ln -s ${lib.getLib lz4}/lib/liblz4.so liblz4-la3511.so.1
-+    ln -s ${lib.getLib lzma}/lib/liblzma.so liblzma-la3511.so.5
-+    ln -s ${lib.getLib zlib}/lib/libz.so libz-la3511.so.1
-+    ln -s ${lib.getLib zstd}/lib/libzstd.so libzstd-la3511.so.1
-+
-+    popd
-+  '';
++  sourceRoot = "source/builtins/typecode_libmagic-linux";
 +
 +  propagatedBuildInputs = [
 +    plugincode
 +  ];
 +
++  preBuild = ''
++    pushd src/typecode_libmagic
++
++    rm data/magic.mgc lib/libmagic.so lib/libz-lm539.so.1
++    ln -s ${file}/share/misc/magic.mgc data/magic.mgc
++    ln -s ${file}/lib/libmagic.so lib/libmagic.so
++    ln -s ${zlib}/lib/libz.so lib/libz-lm539.so.1
++
++    popd
++  '';
++
 +  # no tests
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "extractcode_libarchive"
++    "typecode_libmagic"
 +  ];
 +
 +  meta = with lib; {
 +    description = "A ScanCode Toolkit plugin to provide pre-built binary libraries and utilities and their locations";
-+    homepage = "https://github.com/nexB/scancode-plugins/tree/main/builtins/extractcode_libarchive-linux";
-+    license = with licenses; [ asl20 bsd2 ];
++    homepage = "https://github.com/nexB/scancode-plugins/tree/main/builtins/typecode_libmagic-linux";
++    license = licenses.asl20;
 +    maintainers = teams.determinatesystems.members;
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1c0b73a36b46..34aa137c7137 100644
+index 34aa137c7137..ce0c1cc1dc31 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2307,6 +2307,18 @@ in {
-     inherit (pkgs) p7zip;
-   };
+@@ -8756,6 +8756,10 @@ in {
  
-+  extractcode-libarchive = callPackage ../development/python-modules/extractcode/libarchive.nix {
-+    inherit (pkgs)
-+      libarchive
-+      libb2
-+      bzip2
-+      expat
-+      lz4
-+      lzma
-+      zlib
-+      zstd;
+   typecode = callPackage ../development/python-modules/typecode { };
+ 
++  typecode-libmagic = callPackage ../development/python-modules/typecode/libmagic.nix {
++    inherit (pkgs) file zlib;
 +  };
 +
-   extras = callPackage ../development/python-modules/extras { };
+   typed-ast = callPackage ../development/python-modules/typed-ast { };
  
-   eyeD3 = callPackage ../development/python-modules/eyed3 { };
+   typeguard = callPackage ../development/python-modules/typeguard { };
