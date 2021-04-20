@@ -1,54 +1,32 @@
-From: "Philipp" <philipp+dev@xndr.de>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nheko: 0.8.1 -> 0.8.2
-Date: Tue, 20 Apr 2021 16:31:35 +0000
-Message-ID: <119962.patch.2e896fce98a9@nixpkgs.nixlore.dev>
-In-Reply-To: <119962@nixpkgs.nixlore.dev>
-References: <119962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cagebreak: 1.6.0 -> 1.7.0
+Date: Tue, 20 Apr 2021 16:31:55 +0000
+Message-ID: <119963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119962/commits/2e896fce98a9e7266a3ecc87cb28d3360147e045
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119963
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/nheko/default.nix         | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Tests still failing, related to the failure in https://github.com/NixOS/nixpkgs/pull/119615
 
-diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-index 927f89c94939..b097864af431 100644
---- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-@@ -7,7 +7,6 @@
- , lmdb
- , lmdbxx
- , libsecret
--, tweeny
- , mkDerivation
- , qtbase
- , qtkeychain
-@@ -30,13 +29,13 @@
- 
- mkDerivation rec {
-   pname = "nheko";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "Nheko-Reborn";
-     repo = "nheko";
-     rev = "v${version}";
--    sha256 = "1v7k3ifzi05fdr06hmws1wkfl1bmhrnam3dbwahp086vkj0r8524";
-+    sha256 = "sha256-w4l91/W6F1FL+Q37qWSjYRHv4vad/10fxdKwfNeEwgw=";
-   };
- 
-   nativeBuildInputs = [
-@@ -47,7 +46,6 @@ mkDerivation rec {
- 
-   buildInputs = [
-     nlohmann_json
--    tweeny
-     mtxclient
-     olm
-     boost17x
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119963
+base-commit: 48d32faaf11c51bb43dedf4f4e5cb30a7c70c275
