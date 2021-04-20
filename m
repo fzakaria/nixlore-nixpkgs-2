@@ -1,21 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jslight90" <jslight90@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.mpv-playlistmanager: init at unstable-2021-03-09
-Date: Tue, 20 Apr 2021 16:58:13 +0000
-Message-ID: <119898.c823445717@nixpkgs.nixlore.dev>
-In-Reply-To: <119898@nixpkgs.nixlore.dev>
-References: <119898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] iSCSI HA storage cluster/SAN: drbd, pacemaker, corosync, iSCSI LIO
+Date: Tue, 20 Apr 2021 17:00:34 +0000
+Message-ID: <119904.c823447118@nixpkgs.nixlore.dev>
+In-Reply-To: <119904@nixpkgs.nixlore.dev>
+References: <119904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119898#issuecomment-823445717
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119904#issuecomment-823447118
+X-GitHub-Login: jslight90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think most of the other mpv scripts to not need a C compiler but use `stdenv`; worth patching in another PR?
+> ping @jslight90
 
-Sure, go ahead.
-
-> Perhaps this should be put to mpv/mpv plugin maintainers?
-
-There isn't really such group. Just change it and if all plugins still work we can merge it.
+I'm working on setting up a SAN system with these changes.  I'll update with results within the next couple weeks.
