@@ -1,32 +1,54 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haxe_4_1,haxe_4_2: fix build on Darwin
-Date: Tue, 20 Apr 2021 19:31:35 +0000
-Message-ID: <119973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haxe_4_1,haxe_4_2: fix build on Darwin
+Date: Tue, 20 Apr 2021 19:31:36 +0000
+Message-ID: <119973.patch.e2bb60a11fad@nixpkgs.nixlore.dev>
+In-Reply-To: <119973@nixpkgs.nixlore.dev>
+References: <119973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119973/commits/e2bb60a11fadae8b45e945d533148af0ff8e5a7e
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Haxe 4.1 and 4.2 require `Security` on Darwin, noticed it earlier today while trying to use them on my machine for the first time.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119973
-base-commit: f86b57d708878c671bc19346db3d9f124b75c4da
+ pkgs/development/compilers/haxe/default.nix | 5 +++--
+ pkgs/top-level/all-packages.nix             | 4 +++-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/haxe/default.nix b/pkgs/development/compilers/haxe/default.nix
+index cd64c282b74c..c9e5a097de1f 100644
+--- a/pkgs/development/compilers/haxe/default.nix
++++ b/pkgs/development/compilers/haxe/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, coreutils, ocaml-ng, zlib, pcre, neko, mbedtls }:
++{ lib, stdenv, fetchFromGitHub, coreutils, ocaml-ng, zlib, pcre, neko, mbedtls, Security }:
+ 
+ let
+   ocamlDependencies = version:
+@@ -31,7 +31,8 @@ let
+       inherit version;
+ 
+       buildInputs = [ zlib pcre neko ]
+-        ++ lib.optional (lib.versionAtLeast version "4.1") [ mbedtls ]
++        ++ lib.optional (lib.versionAtLeast version "4.1") mbedtls
++        ++ lib.optional (lib.versionAtLeast version "4.1" && stdenv.isDarwin) Security
+         ++ ocamlDependencies version;
+ 
+       src = fetchFromGitHub {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ccc5d2776efb..c90a2faadb3f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10616,7 +10616,9 @@ in
+       graphviz = graphviz-nox;
+     });
+ 
+-  inherit (callPackage ../development/compilers/haxe { })
++  inherit (callPackage ../development/compilers/haxe {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  })
+     haxe_4_2
+     haxe_4_1
+     haxe_4_0
