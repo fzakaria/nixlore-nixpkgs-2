@@ -1,27 +1,50 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_Add_a_warning_comment_on_commits_that_violate_h?= =?utf-8?q?ttps://github.com/NixO=E2=80=A6?=
-Date: Tue, 20 Apr 2021 07:12:51 +0000
-Message-ID: <119859.rc616405486@nixpkgs.nixlore.dev>
-In-Reply-To: <119859.rc615976064@nixpkgs.nixlore.dev>
-References: <119859@nixpkgs.nixlore.dev> <119859.rc615976064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbedtls: fix x86_64-darwin build
+Date: Tue, 20 Apr 2021 07:27:18 +0000
+Message-ID: <119923.c823044445@nixpkgs.nixlore.dev>
+In-Reply-To: <119923@nixpkgs.nixlore.dev>
+References: <119923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119859#discussion_r616405486
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119923#issuecomment-823044445
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/direct-push.yml b/.github/workflows/direct-push.yml
-> @@ -0,0 +1,28 @@
-> [...]
-> +        ISMERGE=$(curl -H 'Accept: application/vnd.github.groot-preview+json' -H "authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" https://api.github.com/repos/${{ env.GITHUB_REPOSITORY }}/commits/${{ env.GITHUB_SHA }}/pulls | jq -r '.[] | select(.merge_commit_sha == "${{ env.GITHUB_SHA }}") | any')
-> +        echo "::set-output name=ismerge::$ISMERGE"
-> +    - name: Warn if the commit was a direct push
-> +      if: steps.ismerge.outputs.ismerge != 'true'
-> +      uses: peter-evans/commit-comment@v1
-> +      with:
-> +        body: |
-> +          @${{ github.actor }}, you pushed a commit directly to master/release branch
+Result of `nixpkgs-review pr 119923` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-It will ping the pusher.
+  8 packages marked broken and skipped:
+
+- belcard
+- belle-sip
+- belr
+- bzrtp
+- dolphinEmuMaster
+- gauche
+- lime
+- ortp
+
+  6 packages failed to build:
+
+- haxe (haxe_4_2)
+- hxcpp (haxePackages.hxcpp)
+- haxePackages.hxcs
+- haxePackages.hxjava
+- haxePackages.hxnodejs_4
+- haxe_4_1
+
+  10 packages built:
+
+- gaucheBootstrap
+- haxe_3_2
+- haxe_3_4
+- haxe_4_0
+- hiawatha
+- mbedtls
+- neko
+- privoxy
+- shadowsocks-libev
+- yojimbo
+
+(All 6 build failures are unrelated to this PR.)
