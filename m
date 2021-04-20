@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.deezer-python: init at 2.2.2
-Date: Tue, 20 Apr 2021 21:14:04 +0000
-Message-ID: <119892.rc617035657@nixpkgs.nixlore.dev>
-In-Reply-To: <119892.rc616879969@nixpkgs.nixlore.dev>
-References: <119892@nixpkgs.nixlore.dev> <119892.rc616879969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.09] clamav: 0.102.4 -> 0.103.2
+Date: Tue, 20 Apr 2021 21:16:21 +0000
+Message-ID: <119909.c823605239@nixpkgs.nixlore.dev>
+In-Reply-To: <119909@nixpkgs.nixlore.dev>
+References: <119909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119892#discussion_r617035657
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119909#issuecomment-823605239
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deezer-python/default.nix b/pkgs/development/python-modules/deezer-python/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +
-> +  disabled = !isPy3k;
-> +
-> +  propagatedBuildInputs = [ requests tornado ];
-> +
-> +  meta = with lib; {
-> +    description = "A friendly Python wrapper around the Deezer API";
-> +    inherit (src.meta) homepage;
+Hold on. I think debian has patches for 0.102.4:
 
-I am lazy.
+https://security-tracker.debian.org/tracker/CVE-2021-1405
 
-I can't click on the inherit when reviewing and need to search/copy the homepage when wanting to lookup more information.
+and CVE-2021-1404 and CVE-2021-1252 apparently don't affect clamav before 0.103.0
