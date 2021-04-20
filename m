@@ -1,57 +1,86 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "David Arnold" <dar@xoe.solutions>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] init: devshell for hands-on onboarding
-Date: Tue, 20 Apr 2021 17:31:03 +0000
-Message-ID: <119966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] init: devshell for hands-on onboarding
+Date: Tue, 20 Apr 2021 17:31:04 +0000
+Message-ID: <119966.patch.5044f8d84b2b@nixpkgs.nixlore.dev>
+In-Reply-To: <119966@nixpkgs.nixlore.dev>
+References: <119966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119966/commits/5044f8d84b2b6296cc71fffcf1e24af5c6894c76
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://discourse.nixos.org/t/contributor-retention/12412/77?u=blaggacao
-
-> From a drive-by contributor perspective, I can imagine how this could have massive impact:
->
->  - numtide/devshell 1 (with friendly useful MOTD!)
->  - started up with nix develop
->  - with a decent and well organized set of commands (not more than X)
->  - and also some templates per language / framework
->  - so that I can do something around the lines of nix-tmpl goModule > folder/default.nix
->  - and of course other shift-left amenities such as nixpkgs-review
->
-> Regulars within every package subsystem would be encouraged to keep their templates up to date according to latest best practices, so they can also save on chore tasks / reviews.
-
-stripped down to:
-
-> The good thing: we could start with a devshell that incorporates and wires up the obvious parts, such as nixpkgs-fmt, nixpkgs-review.
-
-#### Current look & feel:
-
-```console
-$ nix develop
-🔨 Welcome to nixpkgs
-
-[general commands]
-
-  menu    - prints this menu
-
-[linters]
-
-  evalnix - Check Nix parsing
-  fmt     - Check Nix formatting
-
-[nixpkgs]$
-```
-
-#### Other low hanging fruits:
-
-- [git hooks](https://github.com/xoe-labs/nixpkgs/pull/3/files)
-- [github cli](https://github.com/xoe-labs/nixpkgs/pull/4)
-- ... ? &larr; please, make your suggestions
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119966
-base-commit: 4f8cfd1c2e307576c7a88934e1ff42a8d46388f5
+ devshell.toml | 19 +++++++++++++++++++
+ flake.nix     |  5 +++++
+ shell.nix     | 17 +++++++++++++++++
+ 3 files changed, 41 insertions(+)
+ create mode 100644 devshell.toml
+ create mode 100644 shell.nix
+
+diff --git a/devshell.toml b/devshell.toml
+new file mode 100644
+index 000000000000..998a3cad71c0
+--- /dev/null
++++ b/devshell.toml
+@@ -0,0 +1,19 @@
++[devshell]
++name = "nixpkgs"
++packages = [
++  "fd",
++  "nixpkgs-fmt",
++]
++
++[[commands]]
++name = "fmt"
++help = "Check Nix formatting"
++category = "linters"
++command = "nixpkgs-fmt ${@} ."
++
++[[commands]]
++name = "evalnix"
++help = "Check Nix parsing"
++category = "linters"
++command = "fd --extension nix --exec nix-instantiate --parse --quiet {} >/dev/null"
++
+diff --git a/flake.nix b/flake.nix
+index 537f91ee5e71..a42e6f50fcfc 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -63,6 +63,11 @@
+       });
+ 
+       checks.x86_64-linux.tarball = jobs.tarball;
++      devShell = {
++        x86_64-linux = import ./shell.nix { system = "x86_64-linux"; };
++        x86_64-darwin = import ./shell.nix { system = "x86_64-darwin"; };
++        aarch64-linux = import ./shell.nix { system = "aarch64-linux"; };
++      };
+ 
+       htmlDocs = {
+         nixpkgsManual = jobs.manual;
+diff --git a/shell.nix b/shell.nix
+new file mode 100644
+index 000000000000..219445ea6c18
+--- /dev/null
++++ b/shell.nix
+@@ -0,0 +1,17 @@
++{ system ? builtins.currentSystem }:
++let
++  # nixpkgs / devshell is only used for development. Don't add it to the flake.lock.
++  devshellGitRev = "709fe4d04a9101c9d224ad83f73416dce71baf21";
++
++  nixpkgsSrc = ./.;
++
++  devshellSrc = fetchTarball {
++    url = "https://github.com/numtide/devshell/archive/${devshellGitRev}.tar.gz";
++    sha256 = "1px9cqfshfqs1b7ypyxch3s3ymr4xgycy1krrcg7b97rmmszvsqr";
++  };
++
++  pkgs = import nixpkgsSrc { inherit system; };
++  devshell = import devshellSrc { inherit system pkgs; };
++
++in
++devshell.fromTOML ./devshell.toml
