@@ -1,51 +1,40 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jellyfin-mpv-shim: 2.0.0 -> 2.0.1
-Date: Tue, 20 Apr 2021 06:53:03 +0000
-Message-ID: <119927.patch.ae1064e7c36a@nixpkgs.nixlore.dev>
-In-Reply-To: <119927@nixpkgs.nixlore.dev>
-References: <119927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cosign: 0.2.0 -> 0.3.0
+Date: Tue, 20 Apr 2021 06:57:59 +0000
+Message-ID: <119928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119927/commits/ae1064e7c36abc440568e972f3cd998e5c988cd5
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119928
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/jellyfin-mpv-shim/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/video/jellyfin-mpv-shim/default.nix b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-index df01172ff17d..651234be8e43 100644
---- a/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-+++ b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-@@ -5,7 +5,6 @@
- , jinja2
- , mpv
- , pillow
--, pydantic
- , pystray
- , python-mpv-jsonipc
- , pywebview
-@@ -14,18 +13,17 @@
- 
- buildPythonApplication rec {
-   pname = "jellyfin-mpv-shim";
--  version = "2.0.0";
-+  version = "2.0.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-YAZnNSzgAGYSb45VINRCPeUUbbtuOp/bLbIqz/90W6g=";
-+    sha256 = "sha256-NXDLqQzCUfDPoKNPrmIn5FMedMKYxtDhkawRE2lg/vI=";
-   };
- 
-   propagatedBuildInputs = [
-     jellyfin-apiclient-python
-     mpv
-     pillow
--    pydantic
-     python-mpv-jsonipc
- 
-     # gui dependencies
+Release notes:
+https://github.com/sigstore/cosign/releases/tag/v0.3.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cosign
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119928
+base-commit: da6777798d1a497c5b43dec85d378d4dfdd203f2
