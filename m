@@ -1,51 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add vim plugins vimade and rnvimr
-Date: Tue, 20 Apr 2021 19:29:02 +0000
-Message-ID: <119969.c823543860@nixpkgs.nixlore.dev>
-In-Reply-To: <119969@nixpkgs.nixlore.dev>
-References: <119969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haxe_4_1,haxe_4_2: fix build on Darwin
+Date: Tue, 20 Apr 2021 19:31:35 +0000
+Message-ID: <119973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119969#issuecomment-823543860
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119973
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119969` at 753f0731 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Haxe 4.1 and 4.2 require `Security` on Darwin, noticed it earlier today while trying to use them on my machine for the first time.
 
-  10 packages built successfully:
+###### Things done
 
-- spacevim
-- vimPlugins.gitsigns-nvim
-- vimPlugins.lualine-nvim
-- vimPlugins.neogit
-- vimPlugins.nvim-toggleterm-lua
-- vimPlugins.nvim-tree-lua
-- vimPlugins.rnvimr
-- vimPlugins.vim-matchup
-- vimPlugins.vimade
-- vimPlugins.vimoutliner
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119973
+base-commit: f86b57d708878c671bc19346db3d9f124b75c4da
