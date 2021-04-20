@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] losslesscut-bin: init at 3.33.1
-Date: Sun, 18 Apr 2021 13:55:08 +0000
-Message-ID: <108512.merged.1618754108@nixpkgs.nixlore.dev>
-In-Reply-To: <108512@nixpkgs.nixlore.dev>
-References: <108512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
+Date: Tue, 20 Apr 2021 20:19:20 +0000
+Message-ID: <108063.c823573954@nixpkgs.nixlore.dev>
+In-Reply-To: <108063@nixpkgs.nixlore.dev>
+References: <108063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108512
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#issuecomment-823573954
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56a4d9857a269a3df89cb9b5ea99917e83850620.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/rfc-0072-fcp-switch-to-commonmark-for-documentation/9560/6
