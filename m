@@ -1,35 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scapy: 2.4.4 -> 2.4.5
-Date: Tue, 20 Apr 2021 13:46:54 +0000
-Message-ID: <119947.c823287895@nixpkgs.nixlore.dev>
-In-Reply-To: <119947@nixpkgs.nixlore.dev>
-References: <119947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust-analyzer: 2021-04-12 -> 2021-04-19
+Date: Tue, 20 Apr 2021 14:02:09 +0000
+Message-ID: <119956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119947#issuecomment-823287895
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119956
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119947` at 0677f980 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Version bump.
 
-  5 packages built successfully:
+###### Things done
 
-- evillimiter
-- home-assistant
-- john
-- python38Packages.scapy
-- python39Packages.scapy
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+  3 packages built:
+  rust-analyzer rust-analyzer-unwrapped vscode-extensions.matklad.rust-analyzer
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
---------
-
-Result of `nixpkgs-review pr 119947` at 0677f980 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built successfully:
-
-- evillimiter
-- home-assistant
-- john
-- python38Packages.scapy
-- python39Packages.scapy
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119956
+base-commit: d9448c95c5d557d0b2e8bfe13e8865e4b1e3943f
