@@ -1,32 +1,61 @@
-From: "akshgpt7" <akshgpt7@users.noreply.github.com>
+From: "Aksh Gupta" <akshgpt7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jql: init at 2.9.4
-Date: Tue, 20 Apr 2021 19:21:31 +0000
-Message-ID: <119970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jql: init at 2.9.4
+Date: Tue, 20 Apr 2021 19:21:32 +0000
+Message-ID: <119970.patch.2512e59befbf@nixpkgs.nixlore.dev>
+In-Reply-To: <119970@nixpkgs.nixlore.dev>
+References: <119970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119970/commits/2512e59befbfffee184422d62cd9e6be1cc20b65
 X-GitHub-Login: akshgpt7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`jql` is a JSON Query Language CLI tool built with Rust.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119970
-base-commit: f86b57d708878c671bc19346db3d9f124b75c4da
+ pkgs/development/tools/jql/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/tools/jql/default.nix
+
+diff --git a/pkgs/development/tools/jql/default.nix b/pkgs/development/tools/jql/default.nix
+new file mode 100644
+index 000000000000..381a53f0f1e5
+--- /dev/null
++++ b/pkgs/development/tools/jql/default.nix
+@@ -0,0 +1,22 @@
++{ lib, fetchFromGitHub, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "jql";
++  version = "2.9.4";
++
++  src = fetchFromGitHub {
++    owner = "yamafaktory";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1rwnmp2rnzwc7anmk7nr8l4ncza8s1f8sn0r2la4ai2sx1iqn06h";
++  };
++
++  cargoSha256 = "1c83mmdxci7l3c6ja5fhk4cak1gcbg0r0nlpbpims5gi16nf99r3";
++
++  meta = with lib; {
++    description = "A JSON Query Language CLI tool built with Rust";
++    homepage = "https://github.com/yamafaktory/jql";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ akshgpt7 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ad05948227ed..f1e27041fab5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5743,6 +5743,8 @@ in
+ 
+   jq = callPackage ../development/tools/jq { };
+ 
++  jql = callPackage ../development/tools/jql { };
++
+   jo = callPackage ../development/tools/jo { };
+ 
+   jrnl = python3Packages.callPackage ../applications/misc/jrnl { };
