@@ -1,32 +1,94 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docs: correct some english
-Date: Tue, 20 Apr 2021 00:56:39 +0000
-Message-ID: <119915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docs: correct some english
+Date: Tue, 20 Apr 2021 00:56:40 +0000
+Message-ID: <119915.patch.7b5850ee1b7d@nixpkgs.nixlore.dev>
+In-Reply-To: <119915@nixpkgs.nixlore.dev>
+References: <119915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119915/commits/7b5850ee1b7d952aab3d6fac1f01f6764eff1b9a
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-the phrasing seemed a bit awkward to me
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119915
-base-commit: e70b485cdbdfce5dac6aa9ebb0cee611945bfeaf
+ doc/contributing/reviewing-contributions.xml | 22 ++++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/doc/contributing/reviewing-contributions.xml b/doc/contributing/reviewing-contributions.xml
+index 991db77bc584..7f83834bd8ea 100644
+--- a/doc/contributing/reviewing-contributions.xml
++++ b/doc/contributing/reviewing-contributions.xml
+@@ -170,60 +170,60 @@
+   </para>
+ 
+   <para>
+-   Reviewing process:
++   Review process:
+   </para>
+ 
+   <itemizedlist>
+    <listitem>
+     <para>
+-     Ensure that the package versioning is fitting the guidelines.
++     Ensure that the package versioning fits the guidelines.
+     </para>
+    </listitem>
+    <listitem>
+     <para>
+-     Ensure that the commit name is fitting the guidelines.
++     Ensure that the commit name fits the guidelines.
+     </para>
+    </listitem>
+    <listitem>
+     <para>
+-     Ensure that the meta field contains correct information.
++     Ensure that the meta fields contain correct information.
+     </para>
+     <itemizedlist>
+      <listitem>
+       <para>
+-       License must be checked to be fitting upstream license.
++       License must match the upstream license.
+       </para>
+      </listitem>
+      <listitem>
+       <para>
+-       Platforms should be set or the package will not get binary substitutes.
++       Platforms should be set (or the package will not get binary substitutes).
+       </para>
+      </listitem>
+      <listitem>
+       <para>
+-       A maintainer must be set. This can be the package submitter or a community member that accepts to take maintainership of the package.
++       Maintainers must be set. This can be the package submitter or a community member that accepts taking up maintainership of the package.
+       </para>
+      </listitem>
+     </itemizedlist>
+    </listitem>
+    <listitem>
+     <para>
+-     Ensure that the code contains no typos.
++     Report detected typos.
+     </para>
+    </listitem>
+    <listitem>
+     <para>
+-     Ensure the package source.
++     Ensure the package source:
+     </para>
+     <itemizedlist>
+      <listitem>
+       <para>
+-       Mirrors urls should be used when available.
++       Uses mirror URLs when available.
+       </para>
+      </listitem>
+      <listitem>
+       <para>
+-       The most appropriate function should be used (e.g. packages from GitHub should use <literal>fetchFromGitHub</literal>).
++       Uses the most appropriate functions (e.g. packages from GitHub should use <literal>fetchFromGitHub</literal>).
+       </para>
+      </listitem>
+     </itemizedlist>
