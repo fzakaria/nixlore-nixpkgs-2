@@ -1,15 +1,17 @@
-From: "foolnotion" <foolnotion@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] steam: fix proton versions with pressure-vessel
-Date: Mon, 19 Apr 2021 18:29:30 +0000
-Message-ID: <114024.c822682693@nixpkgs.nixlore.dev>
+Date: Tue, 20 Apr 2021 21:57:39 +0000
+Message-ID: <114024.c823626389@nixpkgs.nixlore.dev>
 In-Reply-To: <114024@nixpkgs.nixlore.dev>
 References: <114024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024#issuecomment-822682693
-X-GitHub-Login: foolnotion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024#issuecomment-823626389
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, I am using i3 + lxqt (not gnome), and the system tray icon is broken for me too. It just happened after an update without any changes on my part.
+Might be related:
+I'm on i3 no DE and my steam tray icon is broken too when launching from rofi. If I launch from my terminal `steam` the icon shows up fine. It worked fine before
+Clicking on the steam icon is still unthemed x11 look but IDK if it was ever different, I've not done that too often so I dont remember.
