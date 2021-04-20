@@ -1,81 +1,93 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/19] python3.pkgs.fingerprints: init at 1.0.3
-Date: Tue, 20 Apr 2021 23:35:25 +0000
-Message-ID: <120009.patch.fceea030c9c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/19] python3.pkgs.spdx-tools: init at 0.6.1
+Date: Tue, 20 Apr 2021 23:35:26 +0000
+Message-ID: <120009.patch.3eda68a4762b@nixpkgs.nixlore.dev>
 In-Reply-To: <120009@nixpkgs.nixlore.dev>
 References: <120009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/fceea030c9c67743ca24f70547daca91eb68bc21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/3eda68a4762bf38f578683bf80717d28a20a0e24
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fingerprints/default.nix   | 42 +++++++++++++++++++
+ .../python-modules/spdx-tools/default.nix     | 54 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/fingerprints/default.nix
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/spdx-tools/default.nix
 
-diff --git a/pkgs/development/python-modules/fingerprints/default.nix b/pkgs/development/python-modules/fingerprints/default.nix
+diff --git a/pkgs/development/python-modules/spdx-tools/default.nix b/pkgs/development/python-modules/spdx-tools/default.nix
 new file mode 100644
-index 000000000000..ea68c6fa8d4a
+index 000000000000..53d6d51d2d28
 --- /dev/null
-+++ b/pkgs/development/python-modules/fingerprints/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/spdx-tools/default.nix
+@@ -0,0 +1,54 @@
 +{ lib
-+, fetchPypi
 +, buildPythonPackage
-+, normality
-+, mypy
-+, coverage
-+, nose
++, fetchPypi
++, fetchpatch
++, six
++, pyyaml
++, rdflib
++, ply
++, xmltodict
++, pytestCheckHook
++, pythonAtLeast
 +}:
 +buildPythonPackage rec {
-+  pname = "fingerprints";
-+  version = "1.0.3";
++  pname = "spdx-tools";
++  version = "0.6.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "cafd5f92b5b91e4ce34af2b954da9c05b448a4778947785abb19a14f363352d0";
++    sha256 = "9a1aaae051771e865705dd2fd374c3f73d0ad595c1056548466997551cbd7a81";
 +  };
 +
++  patches = lib.optionals (pythonAtLeast "3.9") [
++    # https://github.com/spdx/tools-python/pull/159
++    # fixes tests on Python 3.9
++    (fetchpatch {
++      name = "drop-encoding-argument.patch";
++      url = "https://github.com/spdx/tools-python/commit/6c8b9a852f8a787122c0e2492126ee8aa52acff0.patch";
++      sha256 = "RhvLhexsQRjqYqJg10SAM53RsOW+R93G+mns8C9g5E8=";
++    })
++  ];
++
 +  propagatedBuildInputs = [
-+    normality
++    six
++    pyyaml
++    rdflib
++    ply
++    xmltodict
 +  ];
 +
 +  checkInputs = [
-+    mypy
-+    coverage
-+    nose
++    pytestCheckHook
 +  ];
 +
-+  checkPhase = ''
-+    nosetests
-+  '';
-+
 +  pythonImportsCheck = [
-+    "fingerprints"
++    "spdx"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A library to generate entity fingerprints";
-+    homepage = "https://github.com/alephdata/fingerprints";
-+    license = licenses.mit;
++    description = "SPDX parser and tools";
++    homepage = "https://github.com/spdx/tools-python";
++    license = licenses.asl20;
 +    maintainers = teams.determinatesystems.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df4a87049cb7..f44d0035ce8b 100644
+index f44d0035ce8b..4d59c3618fac 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2409,6 +2409,8 @@ in {
+@@ -8054,6 +8054,8 @@ in {
  
-   finalfusion = callPackage ../development/python-modules/finalfusion { };
+   sparse = callPackage ../development/python-modules/sparse { };
  
-+  fingerprints = callPackage ../development/python-modules/fingerprints { };
++  spdx-tools = callPackage ../development/python-modules/spdx-tools { };
 +
-   fints = callPackage ../development/python-modules/fints { };
+   speaklater = callPackage ../development/python-modules/speaklater { };
  
-   fiona = callPackage ../development/python-modules/fiona { };
+   spectral-cube = callPackage ../development/python-modules/spectral-cube { };
