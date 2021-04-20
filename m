@@ -1,33 +1,56 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "lunik1" <ch.gpg@themaw.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro: add thepowdertoy core
-Date: Tue, 20 Apr 2021 01:33:47 +0000
-Message-ID: <119919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro: add thepowdertoy core
+Date: Tue, 20 Apr 2021 01:33:48 +0000
+Message-ID: <119919.patch.4954e63a1759@nixpkgs.nixlore.dev>
+In-Reply-To: <119919@nixpkgs.nixlore.dev>
+References: <119919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119919/commits/4954e63a17597f4dcd75695a58613eab4b2c072b
 X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds the The Powder Toy libretro port as a retroarch core.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119919
-base-commit: da6777798d1a497c5b43dec85d378d4dfdd203f2
+ pkgs/misc/emulators/retroarch/cores.nix | 14 ++++++++++++++
+ pkgs/top-level/all-packages.nix         |  1 +
+ 2 files changed, 15 insertions(+)
+
+diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
+index 7d0ba259dc51..887e79999ca1 100644
+--- a/pkgs/misc/emulators/retroarch/cores.nix
++++ b/pkgs/misc/emulators/retroarch/cores.nix
+@@ -1011,6 +1011,20 @@ in with lib.licenses;
+     makefile = "Makefile";
+   };
+ 
++  thepowdertoy = mkLibRetroCore rec {
++    core = "thepowdertoy";
++    src = fetchRetro {
++      repo = "ThePowderToy";
++      rev = "0ff547e89ae9d6475b0226db76832daf03eec937";
++      sha256 = "kDpmo/RPYRvROOX3AhsB5pIl0MfHbQmbyTMciLPDNew=";
++    };
++    description = "Port of The Powder Toy to libretro";
++    license = gpl3Only;
++    extraNativeBuildInputs = [ cmake ];
++    makefile = "Makefile";
++    postBuild = "cd src/";
++  };
++
+   tic80 = mkLibRetroCore {
+     core = "tic80";
+     src = fetchRetro {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e1406ca0b9e0..138399913a15 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26798,6 +26798,7 @@ in
+       ++ optional (cfg.enableStella or false) stella
+       ++ optional (cfg.enableStella2014 or false) stella2014
+       ++ optional (cfg.enableTGBDual or false) tgbdual
++      ++ optional (cfg.enableThePowderToy or false) the-powder-toy
+       ++ optional (cfg.enableTIC80 or false) tic80
+       ++ optional (cfg.enableVbaNext or false) vba-next
+       ++ optional (cfg.enableVbaM or false) vba-m
