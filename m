@@ -1,37 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-index fix parameter Security default value
-Date: Tue, 20 Apr 2021 20:57:47 +0000
-Message-ID: <119961.c823595943@nixpkgs.nixlore.dev>
-In-Reply-To: <119961@nixpkgs.nixlore.dev>
-References: <119961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] openssl: fix bin installation for static builds
+Date: Tue, 20 Apr 2021 21:00:27 +0000
+Message-ID: <119825.c823597490@nixpkgs.nixlore.dev>
+In-Reply-To: <119825@nixpkgs.nixlore.dev>
+References: <119825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119961#issuecomment-823595943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119825#issuecomment-823597490
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To get the input would be:
+> So, what about a simple fix without non-static rebuild to master for now? For example I now tested:
 
-```nix
-{ nixpkgs.overlays = [ ( self: super: {
-    nix-index = pkgs.callPackage ./extra-pkgs/nix-index/default.nix {
-      inherit (darwin.apple_sdk.frameworks) Security;
-    };
-  } ) ]; }
-```
-
-and the correct overlay syntax would be:
-
-```nix
-{ nixpkgs.overlays = [
-  ( self: super: {
-    rnix-hashes = super.rnix-hashes.overrideAttrs (
-      oldAttrs: rec {
-        buildType = "debug";
-      }
-    );
-  })
-]; }
-```
+Lets not fiddle a while to avoid the stdenv rebuild and just push it to staging.
