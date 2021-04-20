@@ -1,28 +1,52 @@
-From: "greizgh" <greizgh@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Tue, 20 Apr 2021 11:52:13 +0000
-Message-ID: <119719.rc616609835@nixpkgs.nixlore.dev>
-In-Reply-To: <119719.rc615793686@nixpkgs.nixlore.dev>
-References: <119719@nixpkgs.nixlore.dev> <119719.rc615793686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.editorconfig.editorconfig: init at 0.16.4
+Date: Tue, 20 Apr 2021 11:53:03 +0000
+Message-ID: <119939.c823211872@nixpkgs.nixlore.dev>
+In-Reply-To: <119939@nixpkgs.nixlore.dev>
+References: <119939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r616609835
-X-GitHub-Login: greizgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119939#issuecomment-823211872
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
-> @@ -0,0 +1,272 @@
-> [...]
-> +    ${cfg.seafileExtraConf}
-> +  '';
-> +
-> +  seahubSettings = pkgs.writeText "seahub_settings.py" ''
-> +    FILE_SERVER_ROOT = '${cfg.serviceUrl}/seafhttp'
-> +    DATABASES = {
-> +        'default': {
-> +            'ENGINE': 'django.db.backends.sqlite3',
+Result of `nixpkgs-review pr 119939` at 8baf3d3c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Seafile also supports mysql, but I don't plan to use it right now. There may be postgresql support at some point, which I'd be more interested in.
-I thought extra DB support could come as another PR?
+  1 package built successfully:
+
+- vscode-extensions.editorconfig.editorconfig
+
+  3 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+unzip is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/misc/vscode-extensions/vscode-utils.nix:25:5:
+```
+   |
+25 |     buildInputs = [ unzip ] ++ buildInputs;
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/misc/vscode-extensions/vscode-utils.nix:21:12:
+```
+   |
+21 |     inherit configurePhase buildPhase dontPatchELF dontStrip;
+   |            ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/misc/vscode-extensions/vscode-utils.nix:21:12:
+```
+   |
+21 |     inherit configurePhase buildPhase dontPatchELF dontStrip;
+   |            ^
+```
