@@ -1,46 +1,27 @@
-From: "David Birks" <david@birks.dev>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.editorconfig.editorconfig: init at 0.16.4
-Date: Tue, 20 Apr 2021 10:17:27 +0000
-Message-ID: <119939.patch.8baf3d3cbeeb@nixpkgs.nixlore.dev>
-In-Reply-To: <119939@nixpkgs.nixlore.dev>
-References: <119939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbsd: Generalize builder to any-bsd setup hook
+Date: Tue, 20 Apr 2021 10:18:14 +0000
+Message-ID: <119916.rc616548950@nixpkgs.nixlore.dev>
+In-Reply-To: <119916.patch.82c231d17e51@nixpkgs.nixlore.dev>
+References: <119916@nixpkgs.nixlore.dev> <119916.patch.82c231d17e51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119939/commits/8baf3d3cbeeb8b89b792d704b7178fad10ae5ceb
-X-GitHub-Login: dbirks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119916#discussion_r616548950
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+> diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
+> @@ -414,7 +453,16 @@ let
+> [...]
+>      sha256 = "128m77k16i7frvk8kifhmxzk7a37m7z1s0bbmja3ywga6sx6v6sq";
+> -    nativeBuildInputs = [ makeMinimal install mandoc groff nbperf rpcgen ];
+> +    nativeBuildInputs = [
+> +      bsdSetupHook netbsdSetupHook
+> +      makeMinimal
+> +      install mandoc groff nbperf rpcgen
+> +    ];
+> +    # Hack around coreutils from wrapper clobbering some things
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index c49c2b89dbd2..ee4f5df95d9e 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -279,6 +279,23 @@ let
-         };
-       };
- 
-+      editorconfig.editorconfig = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "EditorConfig";
-+          publisher = "EditorConfig";
-+          version = "0.16.4";
-+          sha256 = "0fa4h9hk1xq6j3zfxvf483sbb4bd17fjl5cdm3rll7z9kaigdqwg";
-+        };
-+        meta = with lib; {
-+          changelog = "https://marketplace.visualstudio.com/items/EditorConfig.EditorConfig/changelog";
-+          description = "EditorConfig Support for Visual Studio Code";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig";
-+          homepage = "https://github.com/editorconfig/editorconfig-vscode";
-+          license = licenses.mit;
-+          maintainers = with maintainers; [ dbirks ];
-+        };
-+      };
-+
-       edonet.vscode-command-runner = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "vscode-command-runner";
+Does this mean from stdenv.cc?
