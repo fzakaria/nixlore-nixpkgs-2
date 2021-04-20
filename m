@@ -1,32 +1,17 @@
-From: "lunik1" <ch.gpg@themaw.xyz>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] mpvScritps.convert: mark as broken
-Date: Tue, 20 Apr 2021 18:25:48 +0000
-Message-ID: <119968.patch.ab7032446922@nixpkgs.nixlore.dev>
-In-Reply-To: <119968@nixpkgs.nixlore.dev>
-References: <119968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] init: devshell for hands-on onboarding
+Date: Tue, 20 Apr 2021 18:26:14 +0000
+Message-ID: <119966.r640284047@nixpkgs.nixlore.dev>
+In-Reply-To: <119966@nixpkgs.nixlore.dev>
+References: <119966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119968/commits/ab7032446922199e05b07b6adb4c32b0e191be33
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119966#pullrequestreview-640284047
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: #113202
----
- pkgs/applications/video/mpv/scripts/convert.nix | 2 ++
- 1 file changed, 2 insertions(+)
+I think this is a very good idea in general. Providing contributor and maintainer tools right in the repo is great, and so is printing a helpful message to get going. We should consider making it optional though, such as by *only* providing a `menu` command, or keeping it really really short, with a reference to more detailed instructions. Just imagine regular developers seeing it every time they `cd nixpkgs`.
 
-diff --git a/pkgs/applications/video/mpv/scripts/convert.nix b/pkgs/applications/video/mpv/scripts/convert.nix
-index b7d6ea88fe16..2ff335b083a6 100644
---- a/pkgs/applications/video/mpv/scripts/convert.nix
-+++ b/pkgs/applications/video/mpv/scripts/convert.nix
-@@ -39,6 +39,8 @@ stdenvNoCC.mkDerivation {
-       and Alt+W again to mark the end of the clip. Then a settings window opens.
-     '';
-     license = licenses.unfree;
-+    # script crashes mpv. See https://github.com/NixOS/nixpkgs/issues/113202
-+    broken = true;
-   };
- }
- 
+My question is why you think this should be `devshell` and not a regular `shell.nix`. I understand the advertised difference is a cleaner environment, but for me that would not warrant introducing a (circular!) dependency on an unstable tool. To get going it should be enough to include the necessary tools in the shell and print a message in `shellHook`.
