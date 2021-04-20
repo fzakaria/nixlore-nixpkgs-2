@@ -1,50 +1,46 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/19] python3.pkgs.commoncode: init at 21.1.21
-Date: Tue, 20 Apr 2021 23:35:19 +0000
-Message-ID: <120009.patch.68f660dc197c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/19] python3.pkgs.plugincode: init at 21.1.21
+Date: Tue, 20 Apr 2021 23:35:20 +0000
+Message-ID: <120009.patch.f72f9ff62489@nixpkgs.nixlore.dev>
 In-Reply-To: <120009@nixpkgs.nixlore.dev>
 References: <120009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/68f660dc197c463681fc11b44a32370b30f5e0e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/f72f9ff62489c0438ee8196ec9a9ec7554cd271a
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/commoncode/default.nix     | 55 +++++++++++++++++++
+ .../python-modules/plugincode/default.nix     | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/commoncode/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/plugincode/default.nix
 
-diff --git a/pkgs/development/python-modules/commoncode/default.nix b/pkgs/development/python-modules/commoncode/default.nix
+diff --git a/pkgs/development/python-modules/plugincode/default.nix b/pkgs/development/python-modules/plugincode/default.nix
 new file mode 100644
-index 000000000000..dfb82cccea3a
+index 000000000000..7270685f41b1
 --- /dev/null
-+++ b/pkgs/development/python-modules/commoncode/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/plugincode/default.nix
+@@ -0,0 +1,47 @@
 +{ lib
 +, fetchPypi
 +, buildPythonPackage
 +, setuptools-scm
 +, click
-+, requests
-+, attrs
-+, intbitset
-+, saneyaml
-+, text-unidecode
-+, beautifulsoup4
++, commoncode
++, pluggy
 +, pytestCheckHook
 +, pytest-xdist
 +}:
 +buildPythonPackage rec {
-+  pname = "commoncode";
++  pname = "plugincode";
 +  version = "21.1.21";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "6e2daa34fac2d91307b23d9df5f01a6168fdffb12bf5d161bd6776bade29b479";
++    sha256 = "97b5a2c96f0365c80240be103ecd86411c68b11a16f137913cbea9129c54907a";
 +  };
 +
 +  dontConfigure = true;
@@ -55,12 +51,8 @@ index 000000000000..dfb82cccea3a
 +
 +  propagatedBuildInputs = [
 +    click
-+    requests
-+    attrs
-+    intbitset
-+    saneyaml
-+    text-unidecode
-+    beautifulsoup4
++    commoncode
++    pluggy
 +  ];
 +
 +  checkInputs = [
@@ -69,26 +61,26 @@ index 000000000000..dfb82cccea3a
 +  ];
 +
 +  pythonImportsCheck = [
-+    "commoncode"
++    "plugincode"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A set of common utilities, originally split from ScanCode";
-+    homepage = "https://github.com/nexB/commoncode";
++    description = "A library that provides plugin functionality for ScanCode toolkit";
++    homepage = "https://github.com/nexB/plugincode";
 +    license = licenses.asl20;
 +    maintainers = teams.determinatesystems.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index adf96c1cff1c..d243e5f3e2ab 100644
+index d243e5f3e2ab..7b7accd9b5be 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1513,6 +1513,8 @@ in {
+@@ -5329,6 +5329,8 @@ in {
  
-   commandparse = callPackage ../development/python-modules/commandparse { };
+   pluggy = callPackage ../development/python-modules/pluggy { };
  
-+  commoncode = callPackage ../development/python-modules/commoncode { };
++  plugincode = callPackage ../development/python-modules/plugincode { };
 +
-   CommonMark = callPackage ../development/python-modules/commonmark { };
+   pluginbase = callPackage ../development/python-modules/pluginbase { };
  
-   compiledb = callPackage ../development/python-modules/compiledb { };
+   plugnplay = callPackage ../development/python-modules/plugnplay { };
