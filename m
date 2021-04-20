@@ -1,19 +1,15 @@
 From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mononoki: 1.2 -> 1.3
-Date: Tue, 20 Apr 2021 02:52:59 +0000
-Message-ID: <117311.c822934481@nixpkgs.nixlore.dev>
+Date: Tue, 20 Apr 2021 02:53:10 +0000
+Message-ID: <117311.merged.1618887190@nixpkgs.nixlore.dev>
 In-Reply-To: <117311@nixpkgs.nixlore.dev>
 References: <117311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117311#issuecomment-822934481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117311
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 117311` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mononoki
+Merged into master as b081b8786ba09f9fb0c875e766f84657d5be0669.
