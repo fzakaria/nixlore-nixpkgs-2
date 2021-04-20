@@ -1,36 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.pypykatz: 0.4.7 -> 0.5.0
-Date: Tue, 20 Apr 2021 21:26:47 +0000
-Message-ID: <119982.patch.3346f493082a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.msldap: 0.3.28 -> 0.3.29
+Date: Tue, 20 Apr 2021 21:26:48 +0000
+Message-ID: <119982.patch.c8f64dcf260b@nixpkgs.nixlore.dev>
 In-Reply-To: <119982@nixpkgs.nixlore.dev>
 References: <119982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119982/commits/3346f493082a9622418c90520f8db9fe659863bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119982/commits/c8f64dcf260b5181d71a4682dd42781ebaaa68a7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pypykatz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/msldap/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pypykatz/default.nix b/pkgs/development/python-modules/pypykatz/default.nix
-index e98e2bc3dbc4..f4eafdcb4fc5 100644
---- a/pkgs/development/python-modules/pypykatz/default.nix
-+++ b/pkgs/development/python-modules/pypykatz/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/msldap/default.nix b/pkgs/development/python-modules/msldap/default.nix
+index e9790db9f5eb..26583ff1b82d 100644
+--- a/pkgs/development/python-modules/msldap/default.nix
++++ b/pkgs/development/python-modules/msldap/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , asn1crypto
+ , asysocks
+ , minikerberos
+@@ -12,11 +12,13 @@
  
  buildPythonPackage rec {
-   pname = "pypykatz";
--  version = "0.4.7";
-+  version = "0.5.0";
+   pname = "msldap";
+-  version = "0.3.28";
++  version = "0.3.29";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0il5sj47wyf9gn76alm8v1l63rqw2vsd27v6f7q1dpn0wq209syi";
-+    sha256 = "sha256-1p8v4Qi0MNqMUpcErWnxveYu4d4N5BUBCDBsw1xX96I=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-0sMi5PpwMWf/W+Hu0akQVF/1ZkbanfOzYDC3R6lZrSE=";
++  src = fetchFromGitHub {
++    owner = "skelsec";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-blC65xSGe2dD/g+u9+eYRwaNCv5icdUxApP3BUVOHKo=";
    };
  
    propagatedBuildInputs = [
