@@ -1,72 +1,74 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cyclonedx-python: init at 0.4.3
-Date: Tue, 20 Apr 2021 23:25:56 +0000
-Message-ID: <120002.c823664319@nixpkgs.nixlore.dev>
-In-Reply-To: <120002@nixpkgs.nixlore.dev>
-References: <120002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.woodblock: init at 0.1.7
+Date: Tue, 20 Apr 2021 23:29:00 +0000
+Message-ID: <120003.c823665294@nixpkgs.nixlore.dev>
+In-Reply-To: <120003@nixpkgs.nixlore.dev>
+References: <120003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120002#issuecomment-823664319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120003#issuecomment-823665294
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120002` at c0e3f61e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 120003` at d862230a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built successfully:
+  4 packages built successfully:
 
-- cyclonedx-python
-- python38Packages.requirements-parser
-- python39Packages.requirements-parser
+- python38Packages.multimethod
+- python38Packages.woodblock
+- python39Packages.multimethod
+- python39Packages.woodblock
 
   2 suggestions:
 
 - warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
 
 Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/tools/misc/cyclonedx-python/default.nix:36:0:
+Near pkgs/development/python-modules/multimethod/default.nix:22:0:
 ```
    |
-36 |     description = "Creates CycloneDX Software Bill of Materials (SBOM) from Python projects";
+22 |     description = "Multiple argument dispatching";
    | ^
 ```
 - warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
 
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.008s’
-Near pkgs/development/python-modules/requirements-parser/default.nix:20:0:
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/woodblock/default.nix:24:0:
 ```
    |
-20 |     description = "A Pip requirements file parser";
+24 |     description = "A framework to generate file carving test data";
    | ^
 ```
 --------
 
-Result of `nixpkgs-review pr 120002` at c0e3f61e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 120003` at d862230a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built successfully:
+  4 packages built successfully:
 
-- cyclonedx-python
-- python38Packages.requirements-parser
-- python39Packages.requirements-parser
+- python38Packages.multimethod
+- python38Packages.woodblock
+- python39Packages.multimethod
+- python39Packages.woodblock
 
   2 suggestions:
 
 - warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
 
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.006s’
-Near pkgs/development/python-modules/requirements-parser/default.nix:20:0:
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/multimethod/default.nix:22:0:
 ```
    |
-20 |     description = "A Pip requirements file parser";
+22 |     description = "Multiple argument dispatching";
    | ^
 ```
 - warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
 
 Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/tools/misc/cyclonedx-python/default.nix:36:0:
+Near pkgs/development/python-modules/woodblock/default.nix:24:0:
 ```
    |
-36 |     description = "Creates CycloneDX Software Bill of Materials (SBOM) from Python projects";
+24 |     description = "A framework to generate file carving test data";
    | ^
 ```
