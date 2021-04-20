@@ -1,30 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lychee: 0.5.0 -> 0.7.0
-Date: Tue, 20 Apr 2021 21:51:35 +0000
-Message-ID: <119902.rc617057602@nixpkgs.nixlore.dev>
-In-Reply-To: <119902.rc616868636@nixpkgs.nixlore.dev>
-References: <119902@nixpkgs.nixlore.dev> <119902.rc616868636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manix: 0.6.2 -> 0.6.3
+Date: Tue, 20 Apr 2021 21:51:52 +0000
+Message-ID: <119912.rc617057717@nixpkgs.nixlore.dev>
+In-Reply-To: <119912.patch.5bad8a14c75d@nixpkgs.nixlore.dev>
+References: <119912@nixpkgs.nixlore.dev> <119912.patch.5bad8a14c75d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119902#discussion_r617057602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119912#discussion_r617057717
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/lychee/default.nix b/pkgs/tools/networking/lychee/default.nix
-> @@ -7,16 +7,16 @@
+> diff --git a/pkgs/tools/nix/manix/default.nix b/pkgs/tools/nix/manix/default.nix
+> @@ -1,19 +1,19 @@
 > [...]
-> +  version = "0.7.0";
+>      repo  = pname;
+>      rev = "v${version}";
+> -    sha256 = "0fv3sgzwjsgq2h1177r8r1cl5zrfja4ll801sd0bzj3nzmkyww7p";
+> +    sha256 = "1b7xi8c2drbwzfz70czddc4j33s7g1alirv12dwl91hbqxifx8qs";
+>    };
 >  
->    src = fetchFromGitHub {
->      owner = "lycheeverse";
->      repo = pname;
-> -    rev = "v${version}";
-> -    sha256 = "03dsp0384mwr51dkqfl25xba0m17sppabiz7slhxcig89b0ksykm";
-> +    rev = "f7f9485be0dc9435cee302cc49bb7f8a705fdff8";
+> -  buildInputs = lib.optional stdenv.isDarwin [ darwin.Security ];
+> +  buildInputs = lib.optional stdenv.isDarwin [ Security ];
 
 ```suggestion
-    rev = version;
+  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
 ```
-its actually
