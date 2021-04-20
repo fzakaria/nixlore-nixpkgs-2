@@ -1,27 +1,22 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin-mpv-shim: 1.10.4 -> 2.0.1
-Date: Tue, 20 Apr 2021 17:12:57 +0000
-Message-ID: <119927.rc616884104@nixpkgs.nixlore.dev>
-In-Reply-To: <119927.rc616855599@nixpkgs.nixlore.dev>
-References: <119927@nixpkgs.nixlore.dev> <119927.rc616855599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosign: 0.2.0 -> 0.3.0
+Date: Tue, 20 Apr 2021 17:13:52 +0000
+Message-ID: <119928.rc616884742@nixpkgs.nixlore.dev>
+In-Reply-To: <119928.rc616854520@nixpkgs.nixlore.dev>
+References: <119928@nixpkgs.nixlore.dev> <119928.rc616854520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119927#discussion_r616884104
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119928#discussion_r616884742
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/jellyfin-mpv-shim/default.nix b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-> @@ -82,23 +54,20 @@ buildPythonApplication rec {
-> [...]
-> +    longDescription = ''
-> +      Jellyfin MPV Shim is a client for the Jellyfin media server which plays media in the
-> +      MPV media player. The application runs in the background and opens MPV only
-> +      when media is cast to the player. The player supports most file formats, allowing you
-> +      to prevent needless transcoding of your media files on the server. The player also has
-> +      advanced features, such as bulk subtitle updates and launching commands on events.
-> +    '';
->      license = licenses.gpl3;
+> diff --git a/pkgs/tools/security/cosign/default.nix b/pkgs/tools/security/cosign/default.nix
+> @@ -21,5 +27,6 @@ buildGoModule rec {
+>      description = "Container Signing CLI with support for ephemeral keys and Sigstore signing";
+>      license = licenses.asl20;
+>      maintainers = with maintainers; [ lesuisse ];
+> +    platforms = platforms.darwin ++ platforms.linux;
 
-Opened an issue to clarify that - https://github.com/jellyfin/jellyfin-mpv-shim/issues/210
+Thanks for the info :+1:
