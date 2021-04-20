@@ -1,31 +1,70 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3.pkgs.woodblock: init at 0.1.7
-Date: Tue, 20 Apr 2021 23:14:39 +0000
-Message-ID: <120003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.multimethod: init at 1.5
+Date: Tue, 20 Apr 2021 23:14:40 +0000
+Message-ID: <120003.patch.1e93e6097058@nixpkgs.nixlore.dev>
+In-Reply-To: <120003@nixpkgs.nixlore.dev>
+References: <120003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120003/commits/1e93e609705801b1e5c155929eb023d1c0015463
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120003
-base-commit: e22b1dbfef956787b218a90a65e7375bf43c3bfc
+ .../python-modules/multimethod/default.nix    | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/multimethod/default.nix
+
+diff --git a/pkgs/development/python-modules/multimethod/default.nix b/pkgs/development/python-modules/multimethod/default.nix
+new file mode 100644
+index 000000000000..ded279cd8606
+--- /dev/null
++++ b/pkgs/development/python-modules/multimethod/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++, pytest-cov
++}:
++buildPythonPackage rec {
++  pname = "multimethod";
++  version = "1.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "b9c6f85ecf187f14a3951fff319643e1fac3086d757dec64f2469e1fd136b65d";
++  };
++
++  checkInputs = [
++    pytestCheckHook
++    pytest-cov
++  ];
++
++  pythomImportsCheck = [
++    "multimethod"
++  ];
++
++  meta = with lib; {
++    description = "Multiple argument dispatching";
++    homepage = "https://github.com/coady/multimethod";
++    license = licenses.asl20;
++    maintainers = teams.determinatesystems.members;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 01219719acc6..980589c59457 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4499,6 +4499,8 @@ in {
+ 
+   multi_key_dict = callPackage ../development/python-modules/multi_key_dict { };
+ 
++  multimethod = callPackage ../development/python-modules/multimethod { };
++
+   multipledispatch = callPackage ../development/python-modules/multipledispatch { };
+ 
+   multiprocess = callPackage ../development/python-modules/multiprocess { };
