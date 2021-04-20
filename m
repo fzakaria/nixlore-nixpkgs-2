@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules.matrix-appservice-irc: allow connecting to unix sockets
-Date: Tue, 20 Apr 2021 22:54:06 +0000
-Message-ID: <119929.r640492735@nixpkgs.nixlore.dev>
-In-Reply-To: <119929@nixpkgs.nixlore.dev>
-References: <119929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] init: devshell for hands-on onboarding
+Date: Tue, 20 Apr 2021 22:54:08 +0000
+Message-ID: <119966.c823650697@nixpkgs.nixlore.dev>
+In-Reply-To: <119966@nixpkgs.nixlore.dev>
+References: <119966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119929#pullrequestreview-640492735
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119966#issuecomment-823650697
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@tomberek if you have suggestions for follow up PRs to organize / include tools, let me know. For example I'm outdated on the current tooling around nixpkgs-review / nixpkgs-update, etc.
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+nixpkgs-review does even implement commenting on PRs and stuff, but not sure if it's good enough for making a recommended workflow out of it in here.
