@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Tue, 20 Apr 2021 21:09:01 +0000
-Message-ID: <119719.rc617033111@nixpkgs.nixlore.dev>
-In-Reply-To: <119719.rc615518401@nixpkgs.nixlore.dev>
-References: <119719@nixpkgs.nixlore.dev> <119719.rc615518401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.mpv-playlistmanager: init at unstable-2021-03-09
+Date: Tue, 20 Apr 2021 21:10:47 +0000
+Message-ID: <119898.merged.1618953047@nixpkgs.nixlore.dev>
+In-Reply-To: <119898@nixpkgs.nixlore.dev>
+References: <119898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r617033111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119898
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
-> @@ -0,0 +1,272 @@
-> [...]
-> +
-> +    with open('${cfg.seahubSecretKeyFile}') as f:
-> +        SECRET_KEY = f.readline().rstrip()
-> +
-> +    ${cfg.seahubExtraConf}
-> +  '';
-> +
-> +  seafRoot = "/var/lib/seafile"; # hardcode it due to dynamicuser
-
-> did you have some specific permissions issues in mind?
-
-The files it places there could have permission issues.
+Merged into master as e03850eef2093a550922faf9e614a947cba87e59.
