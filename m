@@ -1,62 +1,51 @@
-From: "Hunter Jones" <hjones2199@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] websocat: 1.6.0 -> 1.8.0
-Date: Tue, 20 Apr 2021 19:27:42 +0000
-Message-ID: <119972.patch.78c1ab76d71c@nixpkgs.nixlore.dev>
-In-Reply-To: <119972@nixpkgs.nixlore.dev>
-References: <119972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add vim plugins vimade and rnvimr
+Date: Tue, 20 Apr 2021 19:29:02 +0000
+Message-ID: <119969.c823543860@nixpkgs.nixlore.dev>
+In-Reply-To: <119969@nixpkgs.nixlore.dev>
+References: <119969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119972/commits/78c1ab76d71c94656b66b970af6b4573ba6a423f
-X-GitHub-Login: hjones2199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119969#issuecomment-823543860
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/websocat/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 119969` at 753f0731 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/websocat/default.nix b/pkgs/tools/misc/websocat/default.nix
-index d5f09d9f9fa6..821c059a45f5 100644
---- a/pkgs/tools/misc/websocat/default.nix
-+++ b/pkgs/tools/misc/websocat/default.nix
-@@ -2,21 +2,24 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "websocat";
--  version = "1.6.0";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "vi";
--    repo = "websocat";
-+    repo = pname;
-     rev = "v${version}";
--    sha256 = "0iilq96bxcb2fsljvlgy47pg514w0jf72ckz39yy3k0gwc1yfcja";
-+    sha256 = "sha256-jwoWxK4phBqhIeo3+oRnpGsfvtn9gTR1ryd4N+0Lmbw=";
-   };
- 
-   cargoBuildFlags = [ "--features=ssl" ];
--  cargoSha256 = "1hsms8rlnds8npr8m0dm21h04ci5ljda09pqb598v7ny3j2dldiq";
-+  cargoSha256 = "sha256-+3SG1maarY4DJ4+QiYGwltGLksOoOhKtcqstRwgzi2k=";
- 
-   nativeBuildInputs = [ pkg-config makeWrapper ];
-   buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin Security;
- 
-+  # Needed to get openssl-sys to use pkg-config.
-+  OPENSSL_NO_VENDOR=1;
-+
-   # The wrapping is required so that the "sh-c" option of websocat works even
-   # if sh is not in the PATH (as can happen, for instance, when websocat is
-   # started as a systemd service).
-@@ -26,8 +29,9 @@ rustPlatform.buildRustPackage rec {
-   '';
- 
-   meta = with lib; {
--    description = "Command-line client for WebSockets (like netcat/socat)";
-     homepage = "https://github.com/vi/websocat";
-+    description = "Command-line client for WebSockets (like netcat/socat)";
-+    changelog = "https://github.com/vi/websocat/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ thoughtpolice Br1ght0ne ];
-   };
+  10 packages built successfully:
+
+- spacevim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.neogit
+- vimPlugins.nvim-toggleterm-lua
+- vimPlugins.nvim-tree-lua
+- vimPlugins.rnvimr
+- vimPlugins.vim-matchup
+- vimPlugins.vimade
+- vimPlugins.vimoutliner
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
