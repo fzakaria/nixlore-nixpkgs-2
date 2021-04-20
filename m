@@ -1,52 +1,46 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.editorconfig.editorconfig: init at 0.16.4
-Date: Tue, 20 Apr 2021 11:53:03 +0000
-Message-ID: <119939.c823211872@nixpkgs.nixlore.dev>
-In-Reply-To: <119939@nixpkgs.nixlore.dev>
-References: <119939@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] stdenv.mkDerivation: overlay style overridable recursive attributes
+Date: Tue, 20 Apr 2021 11:53:31 +0000
+Message-ID: <119942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119939#issuecomment-823211872
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119939` at 8baf3d3c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+###### Motivation for this change
 
-- vscode-extensions.editorconfig.editorconfig
+ - Allows to get rid of confusing `rec { }` in `mkDerivation` calls. Overriding an attribute in this style causes derived attributes to be overridden as expected.
 
-  3 suggestions:
+ - Allows `passthru` attributes to reference the outputs
 
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+ - Fixes #119407, the problem where if you use `overrideAttrs`, the tests in `passthru` still use the old package.
 
-unzip is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+ - Should allow cleanup of python and rust packaging functions by using "overlay" layers on a prototype derivation, rather than the current workarounds.
 
-Near pkgs/misc/vscode-extensions/vscode-utils.nix:25:5:
-```
-   |
-25 |     buildInputs = [ unzip ] ++ buildInputs;
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+See updated manual for usage explanation.
 
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+Update: this problem was also brought up in this discussion: https://github.com/NixOS/nixpkgs/pull/119731#pullrequestreview-638309038
 
-Near pkgs/misc/vscode-extensions/vscode-utils.nix:21:12:
-```
-   |
-21 |     inherit configurePhase buildPhase dontPatchELF dontStrip;
-   |            ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+Update: "overlay" part minus `public` was also discovered and implemented by lilyball https://github.com/NixOS/nixpkgs/pull/94198
 
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+###### Things done
 
-Near pkgs/misc/vscode-extensions/vscode-utils.nix:21:12:
-```
-   |
-21 |     inherit configurePhase buildPhase dontPatchELF dontStrip;
-   |            ^
-```
+- [ ] Tested using sandboxing **not applicable:** changes are evaluation-only ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119942
+base-commit: b27e64c703ab5e53498e43ee1e34c61212b01e50
