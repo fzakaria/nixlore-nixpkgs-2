@@ -1,54 +1,30 @@
 From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] kicad-unstable: set KICAD6 env vars
-Date: Tue, 20 Apr 2021 21:56:33 +0000
-Message-ID: <119986.patch.552a5a900cc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] kicad-unstable: link through new /share/metainfo
+Date: Tue, 20 Apr 2021 21:56:34 +0000
+Message-ID: <119986.patch.b54dfb232e09@nixpkgs.nixlore.dev>
 In-Reply-To: <119986@nixpkgs.nixlore.dev>
 References: <119986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119986/commits/552a5a900cc33279e47126dff35bdf1008b84fba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119986/commits/b54dfb232e09a0bfce0267434595e9be542fb30c
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/electronics/kicad/default.nix     | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ pkgs/applications/science/electronics/kicad/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
-index e0dccb22c430..cd79e8193532 100644
+index cd79e8193532..81c687c07ece 100644
 --- a/pkgs/applications/science/electronics/kicad/default.nix
 +++ b/pkgs/applications/science/electronics/kicad/default.nix
-@@ -195,14 +195,29 @@ stdenv.mkDerivation rec {
-     # wrapGAppsHook did these two as well, no idea if it matters...
-     "--prefix XDG_DATA_DIRS : ${cups}/share"
-     "--prefix GIO_EXTRA_MODULES : ${dconf}/lib/gio/modules"
--
-+  ]
-+  ++ optionals (stable)
-+  [
-     "--set-default KISYSMOD ${footprints}/share/kicad/modules"
-     "--set-default KICAD_SYMBOL_DIR ${symbols}/share/kicad/library"
-     "--set-default KICAD_TEMPLATE_DIR ${templates}/share/kicad/template"
-     "--prefix KICAD_TEMPLATE_DIR : ${symbols}/share/kicad/template"
-     "--prefix KICAD_TEMPLATE_DIR : ${footprints}/share/kicad/template"
-   ]
--  ++ optionals (with3d) [ "--set-default KISYS3DMOD ${packages3d}/share/kicad/modules/packages3d" ]
-+  ++ optionals (stable && with3d) [ "--set-default KISYS3DMOD ${packages3d}/share/kicad/modules/packages3d" ]
-+  ++ optionals (!stable)
-+  [
-+    "--set-default KICAD6_FOOTPRINT_DIR ${footprints}/share/kicad/modules"
-+    "--set-default KICAD6_SYMBOL_DIR ${symbols}/share/kicad/library"
-+    "--set-default KICAD6_TEMPLATE_DIR ${templates}/share/kicad/template"
-+    "--prefix KICAD6_TEMPLATE_DIR : ${symbols}/share/kicad/template"
-+    "--prefix KICAD6_TEMPLATE_DIR : ${footprints}/share/kicad/template"
-+  ]
-+  ++ optionals (!stable && with3d)
-+  [
-+    "--set-default KISYS3DMOD ${packages3d}/share/kicad/3dmodels"
-+    "--set-default KICAD6_3DMODEL_DIR ${packages3d}/share/kicad/3dmodels"
-+  ]
-   ++ optionals (withNgspice) [ "--prefix LD_LIBRARY_PATH : ${libngspice}/lib" ]
- 
-   # infinisil's workaround for #39493
+@@ -255,6 +255,7 @@ stdenv.mkDerivation rec {
+   postInstall = ''
+     mkdir -p $out/share
+     ln -s ${base}/share/applications $out/share/applications
++    ln -s ${base}/share/metainfo $out/share/metainfo
+     ln -s ${base}/share/icons $out/share/icons
+     ln -s ${base}/share/mime $out/share/mime
+   '';
