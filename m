@@ -1,27 +1,29 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Tue, 20 Apr 2021 20:41:27 +0000
-Message-ID: <119719.rc617017626@nixpkgs.nixlore.dev>
-In-Reply-To: <119719.rc615518401@nixpkgs.nixlore.dev>
-References: <119719@nixpkgs.nixlore.dev> <119719.rc615518401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.adafruit-platformdetect: 3.5.0 -> 3.6.0
+Date: Tue, 20 Apr 2021 20:45:22 +0000
+Message-ID: <119975.c823589221@nixpkgs.nixlore.dev>
+In-Reply-To: <119975@nixpkgs.nixlore.dev>
+References: <119975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r617017626
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119975#issuecomment-823589221
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
-> @@ -0,0 +1,272 @@
-> [...]
-> +
-> +    with open('${cfg.seahubSecretKeyFile}') as f:
-> +        SECRET_KEY = f.readline().rstrip()
-> +
-> +    ${cfg.seahubExtraConf}
-> +  '';
-> +
-> +  seafRoot = "/var/lib/seafile"; # hardcode it due to dynamicuser
+Result of `nixpkgs-review pr 119975` at b3e22b9c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh also something something something [JoinsNamespaceOf](https://www.freedesktop.org/software/systemd/man/systemd.unit.html#JoinsNamespaceOf=) something something... maybe :man_shrugging:
+  2 packages built successfully:
+
+- python38Packages.adafruit-platformdetect
+- python39Packages.adafruit-platformdetect
+
+--------
+
+Result of `nixpkgs-review pr 119975` at b3e22b9c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.adafruit-platformdetect
+- python39Packages.adafruit-platformdetect
