@@ -1,32 +1,31 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] dune_1: build with OCaml 4.10
-Date: Tue, 20 Apr 2021 04:17:05 +0000
-Message-ID: <119920.patch.1fdcf13d172b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] google-drive-ocamlfuse: build with OCaml 4.10
+Date: Tue, 20 Apr 2021 04:17:06 +0000
+Message-ID: <119920.patch.36cbf98f365d@nixpkgs.nixlore.dev>
 In-Reply-To: <119920@nixpkgs.nixlore.dev>
 References: <119920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119920/commits/1fdcf13d172b8075088b02d68318573c3d0d703d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119920/commits/36cbf98f365da81acd8ada4c18caa718458a49dc
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 05ec02277c53..5b8e3d98ffb6 100644
+index 5b8e3d98ffb6..6765218f689d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2335,7 +2335,8 @@ in
+@@ -22981,7 +22981,7 @@ in
  
-   duf = callPackage ../tools/misc/duf { };
+   gomuks = callPackage ../applications/networking/instant-messengers/gomuks { };
  
--  inherit (ocamlPackages) dune_1 dune_2 dune-release;
-+  inherit (ocaml-ng.ocamlPackages_4_10) dune_1;
-+  inherit (ocamlPackages) dune_2 dune-release;
+-  inherit (ocamlPackages) google-drive-ocamlfuse;
++  inherit (ocaml-ng.ocamlPackages_4_10) google-drive-ocamlfuse;
  
-   duperemove = callPackage ../tools/filesystems/duperemove { };
- 
+   googler = callPackage ../applications/misc/googler {
+     python = python3;
