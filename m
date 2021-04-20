@@ -1,32 +1,50 @@
-From: "enderger" <enderger@users.noreply.github.com>
+From: "Daniel Hutzley" <endergeryt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flake.nix: move the systems variable into lib.systems
-Date: Tue, 20 Apr 2021 00:27:52 +0000
-Message-ID: <119913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flake.nix: move the systems variable into lib.systems
+Date: Tue, 20 Apr 2021 00:27:53 +0000
+Message-ID: <119913.patch.1f8682c87497@nixpkgs.nixlore.dev>
+In-Reply-To: <119913@nixpkgs.nixlore.dev>
+References: <119913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119913/commits/1f8682c874975105a7f7157f72ca4fe2152a7bb5
 X-GitHub-Login: enderger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Currently, every project using Flakes has to manage a separate system attribute. However, there is a varible local to the Nixpkgs Flake which lists the systems that Flakes are compiled for. This PR places that attribute into `lib.systems.doubles` in order to allow for access to it (in a way similar to `mesaPlatforms`), providing a good default for flake-based system support.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- N/A Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- N/A Tested execution of all binary files (usually in `./result/bin/`)
-- N/A Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119913
-base-commit: 79a88108f6820642b0e562e84e6b5137c1c7b4c2
+ flake.nix               | 9 +--------
+ lib/systems/doubles.nix | 1 +
+ 2 files changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/flake.nix b/flake.nix
+index 537f91ee5e71..33a69e1b5c91 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -11,14 +11,7 @@
+ 
+       lib = import ./lib;
+ 
+-      systems = [
+-        "x86_64-linux"
+-        "i686-linux"
+-        "x86_64-darwin"
+-        "aarch64-linux"
+-        "armv6l-linux"
+-        "armv7l-linux"
+-      ];
++      systems = lib.systems.doubles.flakePlatforms;
+ 
+       forAllSystems = f: lib.genAttrs systems (system: f system);
+ 
+diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+index 8220bca249fb..4f0663a7ca11 100644
+--- a/lib/systems/doubles.nix
++++ b/lib/systems/doubles.nix
+@@ -86,5 +86,6 @@ in {
+ 
+   embedded      = filterDoubles predicates.isNone;
+ 
++  flakePlatforms = ["x86_64-linux" "i686-linux" "x86_64-darwin" "aarch64-linux" "armv6l-linux" "armv7l-linux"];
+   mesaPlatforms = ["i686-linux" "x86_64-linux" "x86_64-darwin" "armv5tel-linux" "armv6l-linux" "armv7l-linux" "armv7a-linux" "aarch64-linux" "powerpc64-linux" "powerpc64le-linux"];
+ }
