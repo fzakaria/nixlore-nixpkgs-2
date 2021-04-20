@@ -1,88 +1,85 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python2.pkgs.viv-utils: init at 0.3.17
-Date: Tue, 20 Apr 2021 23:10:19 +0000
-Message-ID: <120001.patch.ba3ddfb8f74b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] flare-floss: init at 1.7.0
+Date: Tue, 20 Apr 2021 23:10:20 +0000
+Message-ID: <120001.patch.5f45085a3f78@nixpkgs.nixlore.dev>
 In-Reply-To: <120001@nixpkgs.nixlore.dev>
 References: <120001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120001/commits/ba3ddfb8f74bdecfcc55dfd12927dc2a23057e0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120001/commits/5f45085a3f78142dbb576d57a541f5e441915916
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/viv-utils/default.nix      | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/viv-utils/default.nix
+ pkgs/tools/security/flare-floss/default.nix | 46 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/tools/security/flare-floss/default.nix
 
-diff --git a/pkgs/development/python-modules/viv-utils/default.nix b/pkgs/development/python-modules/viv-utils/default.nix
+diff --git a/pkgs/tools/security/flare-floss/default.nix b/pkgs/tools/security/flare-floss/default.nix
 new file mode 100644
-index 000000000000..e94c96f72b0b
+index 000000000000..954dd07d6ab8
 --- /dev/null
-+++ b/pkgs/development/python-modules/viv-utils/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/tools/security/flare-floss/default.nix
+@@ -0,0 +1,46 @@
 +{ lib
-+, buildPythonPackage
-+, isPy3k
++, python2
 +, fetchFromGitHub
-+, funcy
-+, pefile
-+, vivisect
-+, intervaltree
-+, setuptools
 +}:
-+buildPythonPackage rec {
-+  pname = "viv-utils";
-+  version = "0.3.17";
-+  disabled = isPy3k;
++python2.pkgs.buildPythonPackage rec {
++  pname = "flare-floss";
++  version = "1.7.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "williballenthin";
-+    repo = "viv-utils";
++    owner = "fireeye";
++    repo = "flare-floss";
 +    rev = "v${version}";
-+    sha256 = "wZWp6PMn1to/jP6lzlY/x0IhS/0w0Ys7AdklNQ+Vmyc=";
++    sha256 = "GMOA1+qM2A/Qw33kOTIINEvjsfqjWQWBXHNemh3IK8w=";
 +  };
 +
-+  # argparse is provided by Python itself
-+  preBuild = ''
-+    sed '/"argparse",/d' -i setup.py
-+  '';
-+
-+  propagatedBuildInputs = [
-+    funcy
-+    pefile
++  propagatedBuildInputs = with python2.pkgs; [
++    pyyaml
++    simplejson
++    tabulate
 +    vivisect
-+    intervaltree
-+    setuptools
++    plugnplay
++    viv-utils
++    enum34
 +  ];
 +
-+  # no tests
-+  doCheck = false;
++  checkInputs = [
++    python2.pkgs.pytestCheckHook
++  ];
++
++  disabledTests = [
++    # test data is in a submodule
++    "test_main"
++  ];
 +
 +  pythonImportsCheck = [
-+    "viv_utils"
++    "floss"
++    "floss.plugins"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Utilities for working with vivisect";
-+    homepage = "https://github.com/williballenthin/viv-utils";
++    description = "Automatically extract obfuscated strings from malware";
++    homepage = "https://github.com/fireeye/flare-floss";
 +    license = licenses.asl20;
 +    maintainers = teams.determinatesystems.members;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0b919ba4b7d9..3bccba1eadb8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8877,6 +8877,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 74aac662d8e1..90bd41ae0fef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -404,6 +404,8 @@ in
  
-   vivisect = callPackage ../development/python-modules/vivisect { };
+   find-cursor = callPackage ../tools/X11/find-cursor { };
  
-+  viv-utils = callPackage ../development/python-modules/viv-utils { };
++  flare-floss = callPackage ../tools/security/flare-floss { };
 +
-   vmprof = callPackage ../development/python-modules/vmprof { };
+   prefer-remote-fetch = import ../build-support/prefer-remote-fetch;
  
-   vncdo = callPackage ../development/python-modules/vncdo { };
+   global-platform-pro = callPackage ../development/tools/global-platform-pro/default.nix { };
