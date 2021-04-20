@@ -1,17 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [staging] openssl: fix bin installation for static builds
-Date: Tue, 20 Apr 2021 21:00:27 +0000
-Message-ID: <119825.c823597490@nixpkgs.nixlore.dev>
-In-Reply-To: <119825@nixpkgs.nixlore.dev>
-References: <119825@nixpkgs.nixlore.dev>
+Date: Tue, 20 Apr 2021 21:00:41 +0000
+Message-ID: <119825.rc617028770@nixpkgs.nixlore.dev>
+In-Reply-To: <119825.patch.3c4d5ae43d25@nixpkgs.nixlore.dev>
+References: <119825@nixpkgs.nixlore.dev> <119825.patch.3c4d5ae43d25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119825#issuecomment-823597490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119825#discussion_r617028770
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So, what about a simple fix without non-static rebuild to master for now? For example I now tested:
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -140,7 +138,8 @@ let
+>        substituteInPlace $out/bin/c_rehash --replace ${buildPackages.perl}/bin/perl "/usr/bin/env perl"
+>      '' +
+>      ''
 
-Lets not fiddle a while to avoid the stdenv rebuild and just push it to staging.
+```suggestion
+    '' + ''
+```
