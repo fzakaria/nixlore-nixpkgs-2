@@ -1,30 +1,15 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wemux: init at 2021-04-16
-Date: Tue, 20 Apr 2021 18:53:55 +0000
-Message-ID: <119964.c823522208@nixpkgs.nixlore.dev>
-In-Reply-To: <119964@nixpkgs.nixlore.dev>
-References: <119964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mysql-connector: 8.0.23 -> 8.0.24 and remove myself as maintainer
+Date: Tue, 20 Apr 2021 18:57:23 +0000
+Message-ID: <119937.c823524209@nixpkgs.nixlore.dev>
+In-Reply-To: <119937@nixpkgs.nixlore.dev>
+References: <119937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119964#issuecomment-823522208
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119937#issuecomment-823524209
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Tue, Apr 20, 2021 at 10:12:40AM -0700, Sandro wrote:
->@SuperSandro2000 commented on this pull request.
->```suggestion
->  version = "unstable-2021-04-16";
->```
-
-done
-
->```suggestion
->    substituteInPlace wemux \
->      --replace tmux ${tmux}/bin/tmux \
->      --replace "/usr/local/etc" "/etc"
->    substituteInPlace man/wemux.1 --replace "/usr/local/etc" "/etc"
->```
-
-good call. done, thx.
+@SuperSandro2000 btw I'd really prefer if you didn't squash such PRs. IMO updates and maintainer changes are independent and apart from that the commit message subject is too long when squashed (and the one extra sentence from the second commit got lost).
