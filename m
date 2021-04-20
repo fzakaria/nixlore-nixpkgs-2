@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] astc-encoder: init at 2.5
-Date: Tue, 20 Apr 2021 17:55:01 +0000
-Message-ID: <119018.c823483009@nixpkgs.nixlore.dev>
-In-Reply-To: <119018@nixpkgs.nixlore.dev>
-References: <119018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.matplotlib: 3.3.4 -> 3.4.1
+Date: Tue, 20 Apr 2021 19:00:36 +0000
+Message-ID: <119008.c823526297@nixpkgs.nixlore.dev>
+In-Reply-To: <119008@nixpkgs.nixlore.dev>
+References: <119008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119018#issuecomment-823483009
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119008#issuecomment-823526297
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah well done - I'm sure it's possible to get it working using clang but it's a bit beyond my darwin-fu.
+If there are no immediate concerns, let's merge. I don't mind if we revert the change that removes `assert`s.
