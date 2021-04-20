@@ -1,83 +1,89 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] python3.pkgs.pymaven-patch: init at 0.3.0
-Date: Tue, 20 Apr 2021 23:35:30 +0000
-Message-ID: <120009.patch.157f3eae602f@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] python3.pkgs.extractcode-7z: init at 21.4.4
+Date: Tue, 20 Apr 2021 23:35:31 +0000
+Message-ID: <120009.patch.edfa1203608d@nixpkgs.nixlore.dev>
 In-Reply-To: <120009@nixpkgs.nixlore.dev>
 References: <120009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/157f3eae602f91b497fb0b28e1889cf7729c8edf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/edfa1203608d820f79097b280855abbe70fa18fd
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pymaven-patch/default.nix  | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymaven-patch/default.nix
+ .../python-modules/extractcode/7z.nix         | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/extractcode/7z.nix
 
-diff --git a/pkgs/development/python-modules/pymaven-patch/default.nix b/pkgs/development/python-modules/pymaven-patch/default.nix
+diff --git a/pkgs/development/python-modules/extractcode/7z.nix b/pkgs/development/python-modules/extractcode/7z.nix
 new file mode 100644
-index 000000000000..e3a70ede0602
+index 000000000000..e3318b426ecc
 --- /dev/null
-+++ b/pkgs/development/python-modules/pymaven-patch/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/extractcode/7z.nix
+@@ -0,0 +1,48 @@
 +{ lib
-+, fetchPypi
++, fetchFromGitHub
 +, buildPythonPackage
-+, pbr
-+, requests
-+, six
-+, lxml
-+, pytestCheckHook
-+, pytest-cov
-+, mock
++, plugincode
++, p7zip
 +}:
 +buildPythonPackage rec {
-+  pname = "pymaven-patch";
-+  version = "0.3.0";
++  pname = "extractcode-7z";
++  version = "21.4.4";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "d55b29bd4aeef3510904a12885eb6856b5bd48f3e29925a123461429f9ad85c0";
++  src = fetchFromGitHub {
++    owner = "nexB";
++    repo = "scancode-plugins";
++    rev = "v${version}";
++    sha256 = "xnUGDMS34iMVMGo/nZwRarGzzbj3X4Rt+YHvvKpmy6A=";
 +  };
 +
++  sourceRoot = "source/builtins/extractcode_7z-linux";
++
 +  propagatedBuildInputs = [
-+    pbr
-+    requests
-+    six
-+    lxml
++    plugincode
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+    pytest-cov
-+    mock
-+  ];
++  preBuild = ''
++    pushd src/extractcode_7z/bin
++
++    rm 7z 7z.so
++    ln -s ${p7zip}/bin/7z 7z
++    ln -s ${p7zip}/lib/p7zip/7z.so 7z.so
++
++    popd
++  '';
++
++  # no tests
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "pymaven"
++    "extractcode_7z"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python access to maven";
-+    homepage = "https://github.com/nexB/pymaven";
-+    license = licenses.asl20;
++    description = "A ScanCode Toolkit plugin to provide pre-built binary libraries and utilities and their locations";
++    homepage = "https://github.com/nexB/scancode-plugins/tree/main/builtins/extractcode_7z-linux";
++    license = with licenses; [ asl20 lgpl21 ];
 +    maintainers = teams.determinatesystems.members;
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dbd33078456e..7dbd6893ef69 100644
+index 7dbd6893ef69..1c0b73a36b46 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6112,6 +6112,8 @@ in {
+@@ -2303,6 +2303,10 @@ in {
  
-   pymatgen-lammps = callPackage ../development/python-modules/pymatgen-lammps { };
+   extractcode = callPackage ../development/python-modules/extractcode { };
  
-+  pymaven-patch = callPackage ../development/python-modules/pymaven-patch { };
++  extractcode-7z = callPackage ../development/python-modules/extractcode/7z.nix {
++    inherit (pkgs) p7zip;
++  };
 +
-   pymavlink = callPackage ../development/python-modules/pymavlink { };
+   extras = callPackage ../development/python-modules/extras { };
  
-   pymazda = callPackage ../development/python-modules/pymazda { };
+   eyeD3 = callPackage ../development/python-modules/eyed3 { };
