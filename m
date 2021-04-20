@@ -1,38 +1,39 @@
 From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mtxclient: 0.4.1 -> 0.5.1
-Date: Tue, 20 Apr 2021 16:31:33 +0000
-Message-ID: <119962.patch.5c4b9be2e144@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lmdbxx: 0.9.21.0 -> 1.0.0 and maintainer change
+Date: Tue, 20 Apr 2021 16:31:34 +0000
+Message-ID: <119962.patch.7d797a730390@nixpkgs.nixlore.dev>
 In-Reply-To: <119962@nixpkgs.nixlore.dev>
 References: <119962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119962/commits/5c4b9be2e144a2c3814dd2dae5ea0a7697822eb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119962/commits/7d797a730390468cad6880b899f057e68cc6f45a
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mtxclient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/lmdbxx/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/mtxclient/default.nix b/pkgs/development/libraries/mtxclient/default.nix
-index 761026440f78..05950bc68654 100644
---- a/pkgs/development/libraries/mtxclient/default.nix
-+++ b/pkgs/development/libraries/mtxclient/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/development/libraries/lmdbxx/default.nix b/pkgs/development/libraries/lmdbxx/default.nix
+index 9b1d320678a0..2d037afbe213 100644
+--- a/pkgs/development/libraries/lmdbxx/default.nix
++++ b/pkgs/development/libraries/lmdbxx/default.nix
+@@ -4,13 +4,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "mtxclient";
--  version = "0.4.1";
-+  version = "0.5.1";
+   pname = "lmdbxx";
+-  version = "0.9.14.0";
++  version = "1.0.0";
  
    src = fetchFromGitHub {
-     owner = "Nheko-Reborn";
-     repo = "mtxclient";
-     rev = "v${version}";
--    sha256 = "1044zil3izhb3whhfjah7w0kg5mr3hys32cjffky681d3mb3wi5n";
-+    sha256 = "sha256-UKroV1p7jYuNzCAFMsuUsYC/C9AZ1D4rhwpwuER39vc=";
+-    owner = "drycpp";
++    owner = "hoytech";
+     repo = "lmdbxx";
+     rev = version;
+-    sha256 = "1jmb9wg2iqag6ps3z71bh72ymbcjrb6clwlkgrqf1sy80qwvlsn6";
++    sha256 = "sha256-7CxQZdgHVvmof6wVR9Mzic6tg89XJT3Z1ICGRs7PZYo=";
    };
  
-   cmakeFlags = [
+   buildInputs = [ lmdb ];
