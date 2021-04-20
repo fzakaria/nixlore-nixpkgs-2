@@ -1,81 +1,81 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/19] python3.pkgs.normality: init at 2.1.3
-Date: Tue, 20 Apr 2021 23:35:24 +0000
-Message-ID: <120009.patch.3eb8428c86b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/19] python3.pkgs.fingerprints: init at 1.0.3
+Date: Tue, 20 Apr 2021 23:35:25 +0000
+Message-ID: <120009.patch.fceea030c9c6@nixpkgs.nixlore.dev>
 In-Reply-To: <120009@nixpkgs.nixlore.dev>
 References: <120009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/3eb8428c86b00de2b7f51d7c048aea9c5a43a040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/fceea030c9c67743ca24f70547daca91eb68bc21
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/normality/default.nix      | 42 +++++++++++++++++++
+ .../python-modules/fingerprints/default.nix   | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/normality/default.nix
+ create mode 100644 pkgs/development/python-modules/fingerprints/default.nix
 
-diff --git a/pkgs/development/python-modules/normality/default.nix b/pkgs/development/python-modules/normality/default.nix
+diff --git a/pkgs/development/python-modules/fingerprints/default.nix b/pkgs/development/python-modules/fingerprints/default.nix
 new file mode 100644
-index 000000000000..ece47afad4e2
+index 000000000000..ea68c6fa8d4a
 --- /dev/null
-+++ b/pkgs/development/python-modules/normality/default.nix
++++ b/pkgs/development/python-modules/fingerprints/default.nix
 @@ -0,0 +1,42 @@
 +{ lib
-+, fetchFromGitHub
++, fetchPypi
 +, buildPythonPackage
-+, text-unidecode
-+, chardet
-+, banal
-+, PyICU
-+, pytestCheckHook
++, normality
++, mypy
++, coverage
++, nose
 +}:
 +buildPythonPackage rec {
-+  pname = "normality";
-+  version = "2.1.3";
++  pname = "fingerprints";
++  version = "1.0.3";
 +
-+  src = fetchFromGitHub {
-+    owner = "pudo";
-+    repo = "normality";
-+    rev = version;
-+    sha256 = "WvpMs02vBGnCSPkxo6r6g4Di2fKkUr2SsBflTBxlhkU=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "cafd5f92b5b91e4ce34af2b954da9c05b448a4778947785abb19a14f363352d0";
 +  };
 +
 +  propagatedBuildInputs = [
-+    text-unidecode
-+    chardet
-+    banal
-+    PyICU
++    normality
 +  ];
 +
 +  checkInputs = [
-+    pytestCheckHook
++    mypy
++    coverage
++    nose
 +  ];
 +
++  checkPhase = ''
++    nosetests
++  '';
++
 +  pythonImportsCheck = [
-+    "normality"
++    "fingerprints"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Micro-library to normalize text strings";
-+    homepage = "https://github.com/pudo/normality";
++    description = "A library to generate entity fingerprints";
++    homepage = "https://github.com/alephdata/fingerprints";
 +    license = licenses.mit;
 +    maintainers = teams.determinatesystems.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9eee5d5e35d8..df4a87049cb7 100644
+index df4a87049cb7..f44d0035ce8b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4749,6 +4749,8 @@ in {
+@@ -2409,6 +2409,8 @@ in {
  
-   noiseprotocol = callPackage ../development/python-modules/noiseprotocol { };
+   finalfusion = callPackage ../development/python-modules/finalfusion { };
  
-+  normality = callPackage ../development/python-modules/normality { };
++  fingerprints = callPackage ../development/python-modules/fingerprints { };
 +
-   nose2 = callPackage ../development/python-modules/nose2 { };
+   fints = callPackage ../development/python-modules/fints { };
  
-   nose = callPackage ../development/python-modules/nose { };
+   fiona = callPackage ../development/python-modules/fiona { };
