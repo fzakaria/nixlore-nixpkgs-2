@@ -1,107 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [20.09] Kernels 2021-04-15
-Date: Tue, 20 Apr 2021 15:55:16 +0000
-Message-ID: <119955.c823396984@nixpkgs.nixlore.dev>
-In-Reply-To: <119955@nixpkgs.nixlore.dev>
-References: <119955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube3d: 4.4.1 -> 4.4.2
+Date: Tue, 20 Apr 2021 15:57:45 +0000
+Message-ID: <119938.c823398827@nixpkgs.nixlore.dev>
+In-Reply-To: <119938@nixpkgs.nixlore.dev>
+References: <119938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119955#issuecomment-823396984
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119938#issuecomment-823398827
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119955` at 34a3a8c2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 119938` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  317 packages marked as broken and skipped:
+  1 package built:
 
-- linuxPackages-libre.amdgpu-pro
-- linuxPackages-libre.cryptodev
-- linuxPackages-libre.ixgbevf
-- linuxPackages-libre.lttng-modules
-- linuxPackages-libre.mxu11x0
-- linuxPackages-libre.ndiswrapper
-- linuxPackages-libre.nvidia_x11_legacy304
-- linuxPackages-libre.openafs
-- linuxPackages-libre.phc-intel
-- linuxPackages-libre.r8168
-- ...
-
-  1 package failed to build:
-
-- crosvm <https://gist.github.com/a7b0383dc8396f7c4ae7036e6ff7b247>
-
-  579 packages skipped due to time constraints:
-
-- bpftool
-- cargo-flamegraph
-- displaylink
-- freefall
-- gnome3.gnome-applets
-- gpio-utils
-- linux-libre (linuxPackages-libre.kernel)
-- linuxPackages-libre.acpi_call
-- linuxPackages-libre.anbox
-- linuxPackages-libre.asus-wmi-sensors
-- ...
-
-  54 packages built successfully:
-
-- bumblebee
-- geekbench
-- linux (linuxPackages.kernel ,linuxPackages_5_4.kernel ,linux_5_4)
-- linuxPackages.acpi_call (linuxPackages_5_4.acpi_call)
-- linuxPackages.anbox (linuxPackages_5_4.anbox)
-- linuxPackages.asus-wmi-sensors (linuxPackages_5_4.asus-wmi-sensors)
-- linuxPackages.batman_adv (linuxPackages_5_4.batman_adv)
-- linuxPackages.bbswitch (linuxPackages_5_4.bbswitch)
-- linuxPackages.bcc (linuxPackages_5_4.bcc)
-- linuxPackages.bpftrace (linuxPackages_5_4.bpftrace)
-- linuxPackages.broadcom_sta (linuxPackages_5_4.broadcom_sta)
-- linuxPackages.can-isotp (linuxPackages_5_4.can-isotp)
-- linuxPackages.chipsec (linuxPackages_5_4.chipsec)
-- linuxPackages.ddcci-driver (linuxPackages_5_4.ddcci-driver)
-- linuxPackages.digimend (linuxPackages_5_4.digimend)
-- linuxPackages.ena (linuxPackages_5_4.ena)
-- linuxPackages.evdi (linuxPackages_5_4.evdi)
-- linuxPackages.exfat-nofuse (linuxPackages_5_4.exfat-nofuse)
-- linuxPackages.facetimehd (linuxPackages_5_4.facetimehd)
-- linuxPackages.fwts-efi-runtime (linuxPackages_5_4.fwts-efi-runtime)
-- linuxPackages.it87 (linuxPackages_5_4.it87)
-- linuxPackages.jool (linuxPackages_5_4.jool)
-- linuxPackages.mba6x_bl (linuxPackages_5_4.mba6x_bl)
-- linuxPackages.mwprocapture (linuxPackages_5_4.mwprocapture)
-- linuxPackages.netatop (linuxPackages_5_4.netatop)
-- linuxPackages.nvidia_x11 (linuxPackages.nvidia_x11_beta ,linuxPackages_5_4.nvidia_x11 ,linuxPackages_5_4.nvidia_x11_beta)
-- linuxPackages.nvidia_x11_legacy340 (linuxPackages_5_4.nvidia_x11_legacy340)
-- linuxPackages.nvidia_x11_legacy390 (linuxPackages_5_4.nvidia_x11_legacy390)
-- linuxPackages.nvidiabl (linuxPackages_5_4.nvidiabl)
-- linuxPackages.oci-seccomp-bpf-hook (linuxPackages_5_4.oci-seccomp-bpf-hook)
-- linuxPackages.openafs_1_8 (linuxPackages_5_4.openafs_1_8)
-- linuxPackages.openrazer (linuxPackages_5_4.openrazer)
-- linuxPackages.r8125 (linuxPackages_5_4.r8125)
-- linuxPackages.rtl8192eu (linuxPackages_5_4.rtl8192eu)
-- linuxPackages.rtl8812au (linuxPackages_5_4.rtl8812au)
-- linuxPackages.rtl8821ce (linuxPackages_5_4.rtl8821ce)
-- linuxPackages.rtl8821cu (linuxPackages_5_4.rtl8821cu)
-- linuxPackages.rtl88x2bu (linuxPackages_5_4.rtl88x2bu)
-- linuxPackages.rtl88xxau-aircrack (linuxPackages_5_4.rtl88xxau-aircrack)
-- linuxPackages.system76 (linuxPackages_5_4.system76)
-- linuxPackages.system76-acpi (linuxPackages_5_4.system76-acpi)
-- linuxPackages.system76-io (linuxPackages_5_4.system76-io)
-- linuxPackages.systemtap (linuxPackages_5_4.systemtap)
-- linuxPackages.tp_smapi (linuxPackages_5_4.tp_smapi)
-- linuxPackages.tuxedo-keyboard (linuxPackages_5_4.tuxedo-keyboard)
-- linuxPackages.v4l2loopback (linuxPackages_5_4.v4l2loopback)
-- linuxPackages.v86d (linuxPackages_5_4.v86d)
-- linuxPackages.vhba (linuxPackages_5_4.vhba)
-- linuxPackages.virtualbox (linuxPackages_5_4.virtualbox)
-- linuxPackages.virtualboxGuestAdditions (linuxPackages_5_4.virtualboxGuestAdditions)
-- linuxPackages.wireguard (linuxPackages_5_4.wireguard)
-- linuxPackages.xpadneo (linuxPackages_5_4.xpadneo)
-- linuxPackages.zenpower (linuxPackages_5_4.zenpower)
-- linuxPackages.zfs (linuxPackages.zfsStable ,linuxPackages.zfsUnstable ,linuxPackages_5_4.zfs ,linuxPackages_5_4.zfsStable ,linuxPackages_5_4.zfsUnstable)
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+- kube3d
