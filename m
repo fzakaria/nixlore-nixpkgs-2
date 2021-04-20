@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] init: devshell for hands-on onboarding
-Date: Tue, 20 Apr 2021 21:53:13 +0000
-Message-ID: <119966.c823624174@nixpkgs.nixlore.dev>
-In-Reply-To: <119966@nixpkgs.nixlore.dev>
-References: <119966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mar1d: 0.2.0 -> 0.3.0
+Date: Tue, 20 Apr 2021 21:53:27 +0000
+Message-ID: <119979.rc617058434@nixpkgs.nixlore.dev>
+In-Reply-To: <119979.patch.f0975780a72c@nixpkgs.nixlore.dev>
+References: <119979@nixpkgs.nixlore.dev> <119979.patch.f0975780a72c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119966#issuecomment-823624174
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119979#discussion_r617058434
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/games/mar1d/default.nix b/pkgs/games/mar1d/default.nix
+> @@ -1,59 +1,36 @@
+> [...]
+> +    repo = "MAR1D";
+> +    owner = "Radvendii";
+>    };
+>  
+> +  nativeBuildInputs = [ meson ninja pkgconfig ];
+> +
+>    buildInputs =
+>      [
 
-https://discourse.nixos.org/t/into-the-nix-ecosystem-with-domen-kozar-the-changelog-437/12574/3
+```suggestion
+  buildInputs = [
+```
