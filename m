@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin-mpv-shim: 1.10.4 -> 2.0.1
-Date: Tue, 20 Apr 2021 16:36:37 +0000
-Message-ID: <119927.rc616855599@nixpkgs.nixlore.dev>
-In-Reply-To: <119927.patch.ae1064e7c36a@nixpkgs.nixlore.dev>
-References: <119927@nixpkgs.nixlore.dev> <119927.patch.ae1064e7c36a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cue: 0.3.0 -> 0.3.2
+Date: Tue, 20 Apr 2021 16:38:31 +0000
+Message-ID: <119926.rc616857023@nixpkgs.nixlore.dev>
+In-Reply-To: <119926.patch.7c1a61aca441@nixpkgs.nixlore.dev>
+References: <119926@nixpkgs.nixlore.dev> <119926.patch.7c1a61aca441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119927#discussion_r616855599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119926#discussion_r616857023
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/jellyfin-mpv-shim/default.nix b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-> @@ -82,23 +54,20 @@ buildPythonApplication rec {
+> diff --git a/pkgs/development/tools/cue/default.nix b/pkgs/development/tools/cue/default.nix
+> @@ -2,12 +2,12 @@
 > [...]
-> +    longDescription = ''
-> +      Jellyfin MPV Shim is a client for the Jellyfin media server which plays media in the
-> +      MPV media player. The application runs in the background and opens MPV only
-> +      when media is cast to the player. The player supports most file formats, allowing you
-> +      to prevent needless transcoding of your media files on the server. The player also has
-> +      advanced features, such as bulk subtitle updates and launching commands on events.
-> +    '';
->      license = licenses.gpl3;
+>    src = fetchgit {
+>      url = "https://cue.googlesource.com/cue";
+>      rev = "v${version}";
+> -    sha256 = "1h3809xgmn7dr57i3cnifr7r555i3zh3kfsv0gxa9nd7068w19xm";
+> +    sha256 = "0rfgpq4dyd3zm07vcjzn5vv0dhvvryrarxc50sd2pxagbq5cqc8l";
+>    };
+>  
+>    vendorSha256 = "10kvss23a8a6q26a7h1bqc3i0nskm2halsvc9wdv9zf9qsz7zjkp";
 
-gpl3Only or gpl3Plus?
+Please add ``-s -m`` to buildFlagsArray.
