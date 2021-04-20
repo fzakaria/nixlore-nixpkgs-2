@@ -1,31 +1,56 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.mysql-connector: 8.0.23 -> 8.0.24 and remove myself as maintainer
-Date: Tue, 20 Apr 2021 10:14:43 +0000
-Message-ID: <119937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.mysql-connector: 8.0.23 -> 8.0.24
+Date: Tue, 20 Apr 2021 10:14:44 +0000
+Message-ID: <119937.patch.f9caaede6daa@nixpkgs.nixlore.dev>
+In-Reply-To: <119937@nixpkgs.nixlore.dev>
+References: <119937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119937/commits/f9caaede6daaa58e7f9c72fc329fb8fce504f301
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119937
-base-commit: fecbe34a008323f6b842e8d3ac0246aecaff3f79
+ .../python-modules/mysql-connector/default.nix            | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mysql-connector/default.nix b/pkgs/development/python-modules/mysql-connector/default.nix
+index 692c021a64ff..44e28421455a 100644
+--- a/pkgs/development/python-modules/mysql-connector/default.nix
++++ b/pkgs/development/python-modules/mysql-connector/default.nix
+@@ -4,13 +4,13 @@ let
+   py = python;
+ in buildPythonPackage rec {
+   pname = "mysql-connector";
+-  version = "8.0.23";
++  version = "8.0.24";
+ 
+   src = fetchFromGitHub {
+     owner = "mysql";
+     repo = "mysql-connector-python";
+     rev = version;
+-    sha256 = "sha256-YVtcHbDsW1mTjbCY1YhqgtqWv4keKlLExn2AhlOzNEw=";
++    sha256 = "1zb5wf65rnpbk0lw31i4piy0bq09hqa62gx7bh241zc5310zccc7";
+   };
+ 
+   propagatedBuildInputs = with py.pkgs; [ protobuf dnspython ];
+@@ -20,6 +20,8 @@ in buildPythonPackage rec {
+   # But the library should be working as expected.
+   doCheck = false;
+ 
++  pythonImportsCheck = [ "mysql" ];
++
+   meta = {
+     description = "A MySQL driver";
+     longDescription = ''
+@@ -28,7 +30,7 @@ in buildPythonPackage rec {
+     '';
+     homepage = "https://github.com/mysql/mysql-connector-python";
+     changelog = "https://raw.githubusercontent.com/mysql/mysql-connector-python/${version}/CHANGES.txt";
+-    license = [ lib.licenses.gpl2 ];
++    license = [ lib.licenses.gpl2Only ];
+     maintainers = with lib.maintainers; [ primeos ];
+   };
+ }
