@@ -1,15 +1,32 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] oauth2_proxy: add patch for CVE-2021-21291
-Date: Tue, 20 Apr 2021 17:55:35 +0000
-Message-ID: <119899.merged.1618941335@nixpkgs.nixlore.dev>
-In-Reply-To: <119899@nixpkgs.nixlore.dev>
-References: <119899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] init: lib/flake
+Date: Tue, 20 Apr 2021 18:00:59 +0000
+Message-ID: <119967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119899
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119967
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as def6782d4e524fe67a36091c2d37f31d28b675d9.
+A subflake that can be indidividually accessed without also providing
+an interface to the whole of nixpkgs.
+
+Usage:
+```
+inputs.nixpkgs-lib.url = "github:NixOS/nixpkgs?dir=lib"
+```
+
+###### Motivation for this change
+https://discourse.nixos.org/t/cheaper-nixpkgs-lib-for-flake-users/12444?u=blaggacao
+
+> - Some projects choose to not depend on `nixpkgs` for a variety of reasons.
+> 
+> - Such projects often re-implement library function just to work around that restriction.
+
+This change gives such projects a conceptually clean way to depend on nixpkgs library functions without depending on nixpkgs itself.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119967
+base-commit: 56d46af5d0a7746cf85351536238c1cb0f32a844
