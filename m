@@ -1,61 +1,35 @@
 From: "Aksh Gupta" <akshgpt7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jql: init at 2.9.4
-Date: Tue, 20 Apr 2021 19:21:32 +0000
-Message-ID: <119970.patch.2512e59befbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add akshgpt7
+Date: Tue, 20 Apr 2021 19:21:33 +0000
+Message-ID: <119970.patch.9c560ca9c043@nixpkgs.nixlore.dev>
 In-Reply-To: <119970@nixpkgs.nixlore.dev>
 References: <119970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119970/commits/2512e59befbfffee184422d62cd9e6be1cc20b65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119970/commits/9c560ca9c043e647d90a9a65dd38b9303376c0ed
 X-GitHub-Login: akshgpt7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/jql/default.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/tools/jql/default.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/tools/jql/default.nix b/pkgs/development/tools/jql/default.nix
-new file mode 100644
-index 000000000000..381a53f0f1e5
---- /dev/null
-+++ b/pkgs/development/tools/jql/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, fetchFromGitHub, rustPlatform }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "jql";
-+  version = "2.9.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "yamafaktory";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1rwnmp2rnzwc7anmk7nr8l4ncza8s1f8sn0r2la4ai2sx1iqn06h";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a4d4b1461688..e8b9a7aa0734 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -374,6 +374,12 @@
+     githubId = 786394;
+     name = "Alexander Krupenkin ";
+   };
++  akshgpt7 = {
++    email = "akshgpt7@gmail.com";
++    github = "akshgpt7";
++    githubId = 20405311;
++    name = "Aksh Gupta";
 +  };
-+
-+  cargoSha256 = "1c83mmdxci7l3c6ja5fhk4cak1gcbg0r0nlpbpims5gi16nf99r3";
-+
-+  meta = with lib; {
-+    description = "A JSON Query Language CLI tool built with Rust";
-+    homepage = "https://github.com/yamafaktory/jql";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ akshgpt7 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ad05948227ed..f1e27041fab5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5743,6 +5743,8 @@ in
- 
-   jq = callPackage ../development/tools/jq { };
- 
-+  jql = callPackage ../development/tools/jql { };
-+
-   jo = callPackage ../development/tools/jo { };
- 
-   jrnl = python3Packages.callPackage ../applications/misc/jrnl { };
+   albakham = {
+     email = "dev@geber.ga";
+     github = "albakham";
