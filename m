@@ -1,25 +1,32 @@
-From: "greizgh" <greizgh@users.noreply.github.com>
+From: "akshgpt7" <akshgpt7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Tue, 20 Apr 2021 19:19:17 +0000
-Message-ID: <119719.c823538003@nixpkgs.nixlore.dev>
-In-Reply-To: <119719@nixpkgs.nixlore.dev>
-References: <119719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jql: init at 2.9.4
+Date: Tue, 20 Apr 2021 19:21:31 +0000
+Message-ID: <119970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#issuecomment-823538003
-X-GitHub-Login: greizgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119970
+X-GitHub-Login: akshgpt7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd also like to point out that, as you mention, upstream highly suggests **not** packaging this application and just running their docker image or whatever. Are you going to be able to properly maintain this in nixpkgs?
+###### Motivation for this change
+`jql` is a JSON Query Language CLI tool built with Rust.
 
-This is a very valid concern regarding quality and long-term support of packages in NixOS.
-Regarding the suggestion from upstream, I guess it's because they prefer to focus their effort on their bundle.
-Both docker image and bundled binaries are non starters for me: I'd rather not run an untrusted binary, especially when it is handling your data.
+###### Things done
 
-As for my ability to maintain the package: any answer would be an empty promise :smile: 
-My main motivation to properly package seafile on NixOS is to migrate and existing deployment (on Debian) to a new NixOS machine.
-It has been running for years and I'd like it to be that way on NixOS too, I guess that's a good enough incentive to keep the package updated.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Now, to be honest, I'm not a nix expert (learnt a lot thanks to your great feedback here already) and I hope this service can get enough community interest to get some help on the long-term.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119970
+base-commit: f86b57d708878c671bc19346db3d9f124b75c4da
