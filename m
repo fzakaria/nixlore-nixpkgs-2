@@ -1,43 +1,50 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/19] python3.pkgs.saneyaml: init at 0.5.2
-Date: Tue, 20 Apr 2021 23:35:18 +0000
-Message-ID: <120009.patch.1afb06b2da70@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/19] python3.pkgs.commoncode: init at 21.1.21
+Date: Tue, 20 Apr 2021 23:35:19 +0000
+Message-ID: <120009.patch.68f660dc197c@nixpkgs.nixlore.dev>
 In-Reply-To: <120009@nixpkgs.nixlore.dev>
 References: <120009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/1afb06b2da70cce6975a28554e46c3f439abe1f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/68f660dc197c463681fc11b44a32370b30f5e0e3
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/saneyaml/default.nix       | 41 +++++++++++++++++++
+ .../python-modules/commoncode/default.nix     | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/saneyaml/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/commoncode/default.nix
 
-diff --git a/pkgs/development/python-modules/saneyaml/default.nix b/pkgs/development/python-modules/saneyaml/default.nix
+diff --git a/pkgs/development/python-modules/commoncode/default.nix b/pkgs/development/python-modules/commoncode/default.nix
 new file mode 100644
-index 000000000000..e92e464a9c91
+index 000000000000..dfb82cccea3a
 --- /dev/null
-+++ b/pkgs/development/python-modules/saneyaml/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/commoncode/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
 +, fetchPypi
 +, buildPythonPackage
 +, setuptools-scm
-+, pyyaml
++, click
++, requests
++, attrs
++, intbitset
++, saneyaml
++, text-unidecode
++, beautifulsoup4
 +, pytestCheckHook
++, pytest-xdist
 +}:
 +buildPythonPackage rec {
-+  pname = "saneyaml";
-+  version = "0.5.2";
++  pname = "commoncode";
++  version = "21.1.21";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "d6074f1959041342ab41d74a6f904720ffbcf63c94467858e0e22e17e3c43d41";
++    sha256 = "6e2daa34fac2d91307b23d9df5f01a6168fdffb12bf5d161bd6776bade29b479";
 +  };
 +
 +  dontConfigure = true;
@@ -47,34 +54,41 @@ index 000000000000..e92e464a9c91
 +  ];
 +
 +  propagatedBuildInputs = [
-+    pyyaml
++    click
++    requests
++    attrs
++    intbitset
++    saneyaml
++    text-unidecode
++    beautifulsoup4
 +  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
++    pytest-xdist
 +  ];
 +
 +  pythonImportsCheck = [
-+    "saneyaml"
++    "commoncode"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A PyYaml wrapper with sane behaviour to read and write readable YAML safely";
-+    homepage = "https://github.com/nexB/saneyaml";
++    description = "A set of common utilities, originally split from ScanCode";
++    homepage = "https://github.com/nexB/commoncode";
 +    license = licenses.asl20;
 +    maintainers = teams.determinatesystems.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5afd7a841b47..adf96c1cff1c 100644
+index adf96c1cff1c..d243e5f3e2ab 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7616,6 +7616,8 @@ in {
-     inherit (pkgs) sane-backends;
-   };
+@@ -1513,6 +1513,8 @@ in {
  
-+  saneyaml = callPackage ../development/python-modules/saneyaml { };
+   commandparse = callPackage ../development/python-modules/commandparse { };
+ 
++  commoncode = callPackage ../development/python-modules/commoncode { };
 +
-   sampledata = callPackage ../development/python-modules/sampledata { };
+   CommonMark = callPackage ../development/python-modules/commonmark { };
  
-   samplerate = callPackage ../development/python-modules/samplerate { };
+   compiledb = callPackage ../development/python-modules/compiledb { };
