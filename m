@@ -1,42 +1,78 @@
 From: "David Arnold" <dar@xoe.solutions>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] devhsell: pin nixpkgs version
-Date: Tue, 20 Apr 2021 17:31:05 +0000
-Message-ID: <119966.patch.b9bd4496673b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] devshell: use good old nix
+Date: Tue, 20 Apr 2021 17:31:06 +0000
+Message-ID: <119966.patch.4c244841ff0d@nixpkgs.nixlore.dev>
 In-Reply-To: <119966@nixpkgs.nixlore.dev>
 References: <119966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119966/commits/b9bd4496673bdbf612ad632a7c2d2b56764703ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119966/commits/4c244841ff0d68bbb06b1a8c2c1dfbf882b99625
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it would be too costly for users to rebuild the devshell on every
-change in nixpkgs. Also, an unpinned nixpkgs version might suddenly
-become broken if nixpkgs changes in ways that devshell is not yet
-compatible with.
 ---
- shell.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ devshell.toml | 19 -------------------
+ shell.nix     | 25 ++++++++++++++++++++++++-
+ 2 files changed, 24 insertions(+), 20 deletions(-)
+ delete mode 100644 devshell.toml
 
+diff --git a/devshell.toml b/devshell.toml
+deleted file mode 100644
+index 998a3cad71c0..000000000000
+--- a/devshell.toml
++++ /dev/null
+@@ -1,19 +0,0 @@
+-[devshell]
+-name = "nixpkgs"
+-packages = [
+-  "fd",
+-  "nixpkgs-fmt",
+-]
+-
+-[[commands]]
+-name = "fmt"
+-help = "Check Nix formatting"
+-category = "linters"
+-command = "nixpkgs-fmt ${@} ."
+-
+-[[commands]]
+-name = "evalnix"
+-help = "Check Nix parsing"
+-category = "linters"
+-command = "fd --extension nix --exec nix-instantiate --parse --quiet {} >/dev/null"
+-
 diff --git a/shell.nix b/shell.nix
-index 219445ea6c18..ae581b677a18 100644
+index ae581b677a18..f4dab104bf80 100644
 --- a/shell.nix
 +++ b/shell.nix
-@@ -1,9 +1,14 @@
- { system ? builtins.currentSystem }:
- let
-   # nixpkgs / devshell is only used for development. Don't add it to the flake.lock.
-+  nixpkgsGitRev = "5268ee2ebacbc73875be42d71e60c2b5c1b5a1c7";
-   devshellGitRev = "709fe4d04a9101c9d224ad83f73416dce71baf21";
+@@ -19,4 +19,27 @@ let
+   devshell = import devshellSrc { inherit system pkgs; };
  
--  nixpkgsSrc = ./.;
-+  nixpkgsSrc = fetchTarball {
-+    url = "https://github.com/NixOS/nixpkgs/archive/${nixpkgsGitRev}.tar.gz";
-+    sha256 = "080fvmg0i6z01h6adddfrjp1bbbjhhqk32ks6ch9gv689645ccfq";
+ in
+-devshell.fromTOML ./devshell.toml
++devshell.mkShell {
++  devshell = {
++    name = "nixpkgs";
++    packages = with pkgs; [
++      fd
++      nixpkgs-fmt
++    ];
 +  };
 +
- 
-   devshellSrc = fetchTarball {
-     url = "https://github.com/numtide/devshell/archive/${devshellGitRev}.tar.gz";
++  commands = [
++    {
++      name = "fmt";
++      help = "Check Nix formatting";
++      category = "linters";
++      command = "nixpkgs-fmt $${@} .";
++    }
++    {
++      name = "evalnix";
++      help = "Check Nix parsing";
++      category = "linters";
++      command = "fd --extension nix --exec nix-instantiate --parse --quiet {} >/dev/null";
++    }
++  ];
++}
