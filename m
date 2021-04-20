@@ -1,46 +1,34 @@
-From: "Thelta" <Thelta@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Qtcreator's clang plugins does not exist in unstable channel.
-Date: Tue, 20 Apr 2021 14:44:29 +0000
-Message-ID: <119959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.openshift: init at 0.12.0
+Date: Tue, 20 Apr 2021 14:45:46 +0000
+Message-ID: <119960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119959
-X-GitHub-Login: Thelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119960
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-qtcreator from unstable channel doesn't come with clang plugins even though default value of withClangPlugins is true. This problem doesn't exist in 20.09 channel.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Download qtcreator from unstable channel. You can look which plugins are loaded from Help -> "About Plugins".
+###### Motivation for this change
 
-**Expected behavior**
-Clang plugins namely ClangCodeModel, ClangFormat and ClangTools should be loaded.
+I needed openshift for the official kubernetes ansible module.
 
+###### Things done
 
-**Notify maintainers**
-@akaWolf
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.23-1-MANJARO, Manjaro Linux, noversion`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(ati): `"nixgl, nixpkgs-21.05pre283529.8389dcb67d9, nixpkgs-2009-20.09.3866.9a1672105db, nixpkgs-unstable-21.05pre283529.8389dcb67d9"`
- - nixpkgs: `/home/ati/.nix-defexpr/channels/nixpkgs`
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: qtcreator
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/119959
+GitHub: https://github.com/NixOS/nixpkgs/pull/119960
+base-commit: c14b9e5f867c5c7c0a11d3184bfc7153cf180229
