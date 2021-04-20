@@ -1,42 +1,78 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos.vnstat: homedir -> statedir
-Date: Tue, 20 Apr 2021 00:32:41 +0000
-Message-ID: <119914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/vnstat: homedir -> statedir
+Date: Tue, 20 Apr 2021 00:32:42 +0000
+Message-ID: <119914.patch.7ff0ccc324a2@nixpkgs.nixlore.dev>
+In-Reply-To: <119914@nixpkgs.nixlore.dev>
+References: <119914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119914/commits/7ff0ccc324a25aad2a7b3bcce3b6ab08d2fb5672
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-vnstat stopped working after a nixos rebuild (unless the chmod in `preStart` was executed)
+before, a nixos update that didn't trigger the chmod would break vnstat
 
-###### Things done
-remove unnecessary declaration of the daemon home directory (created by StateDirectory)
-remove the now unnecessary chmod of the StateDirectory
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-
-i'd love to know how to write a regression test for this, my testing was:
-enable module in configuration.nix
-nixos rebuild
-`vnstat | grep "Error"`
-nixos rebuild
-`vnstat | grep "Error"`
-
+and use a vnstatd group
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119914
-base-commit: 9f3459a8abf057245de018a767e582b61d1aacdd
+ nixos/modules/services/monitoring/vnstat.nix | 28 +++++++++++---------
+ 1 file changed, 15 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/vnstat.nix b/nixos/modules/services/monitoring/vnstat.nix
+index e9bedb704a43..5e19c399568d 100644
+--- a/nixos/modules/services/monitoring/vnstat.nix
++++ b/nixos/modules/services/monitoring/vnstat.nix
+@@ -6,21 +6,21 @@ let
+   cfg = config.services.vnstat;
+ in {
+   options.services.vnstat = {
+-    enable = mkOption {
+-      type = types.bool;
+-      default = false;
+-      description = ''
+-        Whether to enable update of network usage statistics via vnstatd.
+-      '';
+-    };
++    enable = mkEnableOption "update of network usage statistics via vnstatd";
+   };
+ 
+   config = mkIf cfg.enable {
+-    users.users.vnstatd = {
+-      isSystemUser = true;
+-      description = "vnstat daemon user";
+-      home = "/var/lib/vnstat";
+-      createHome = true;
++
++    environment.systemPackages = [ pkgs.vnstat ];
++
++    users = {
++      groups.vnstatd = {};
++
++      users.vnstatd = {
++        isSystemUser = true;
++        group = "vnstatd";
++        description = "vnstat daemon user";
++      };
+     };
+ 
+     systemd.services.vnstat = {
+@@ -33,7 +33,6 @@ in {
+         "man:vnstat(1)"
+         "man:vnstat.conf(5)"
+       ];
+-      preStart = "chmod 755 /var/lib/vnstat";
+       serviceConfig = {
+         ExecStart = "${pkgs.vnstat}/bin/vnstatd -n";
+         ExecReload = "${pkgs.procps}/bin/kill -HUP $MAINPID";
+@@ -52,7 +51,10 @@ in {
+         RestrictNamespaces = true;
+ 
+         User = "vnstatd";
++        Group = "vnstatd";
+       };
+     };
+   };
++
++  meta.maintainers = [ maintainers.evils ];
+ }
