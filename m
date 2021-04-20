@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.adafruit-platformdetect: 3.5.0 -> 3.6.0
-Date: Tue, 20 Apr 2021 20:00:30 +0000
-Message-ID: <119975.c823562748@nixpkgs.nixlore.dev>
-In-Reply-To: <119975@nixpkgs.nixlore.dev>
-References: <119975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crun: 0.19 -> 0.19.1
+Date: Tue, 20 Apr 2021 20:04:53 +0000
+Message-ID: <119953.merged.1618949093@nixpkgs.nixlore.dev>
+In-Reply-To: <119953@nixpkgs.nixlore.dev>
+References: <119953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119975#issuecomment-823562748
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119953
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119975` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.adafruit-platformdetect
-- python39Packages.adafruit-platformdetect
+Merged into master as 84471cd0aa44c09aa8eca97402d3d1120e7d5169.
