@@ -1,43 +1,75 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] ocamlPackages.ocp-build: fix compilation with OCaml 4.12
-Date: Tue, 20 Apr 2021 04:17:03 +0000
-Message-ID: <119920.patch.b914ccd67243@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] haxe: build versions < 4.2 with OCaml 4.10
+Date: Tue, 20 Apr 2021 04:17:04 +0000
+Message-ID: <119920.patch.90192609f6eb@nixpkgs.nixlore.dev>
 In-Reply-To: <119920@nixpkgs.nixlore.dev>
 References: <119920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119920/commits/b914ccd67243df3020271e8a6e16a376c30b5a52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119920/commits/90192609f6eb401e7bcecf37c1d6c11c08d26d56
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/ocp-build/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/haxe/default.nix     | 17 ++++++++++++++---
+ pkgs/development/ocaml-modules/extlib/1.7.7.nix |  7 +++++--
+ 2 files changed, 19 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/ocp-build/default.nix b/pkgs/development/tools/ocaml/ocp-build/default.nix
-index 655f7b4d4c2f..a1d0b76eb1ff 100644
---- a/pkgs/development/tools/ocaml/ocp-build/default.nix
-+++ b/pkgs/development/tools/ocaml/ocp-build/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, ocaml, findlib, ncurses, cmdliner, re }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, ocaml, findlib, ncurses, cmdliner, re }:
- let
-   version = "1.99.21";
- in
-@@ -13,6 +13,14 @@ stdenv.mkDerivation {
-     sha256 = "1641xzik98c7xnjwxpacijd6d9jzx340fmdn6i372z8h554jjlg9";
-   };
+diff --git a/pkgs/development/compilers/haxe/default.nix b/pkgs/development/compilers/haxe/default.nix
+index c9e5a097de1f..d5277899892e 100644
+--- a/pkgs/development/compilers/haxe/default.nix
++++ b/pkgs/development/compilers/haxe/default.nix
+@@ -2,7 +2,7 @@
  
-+  patches = [
-+    # Fix compilation with OCaml 4.12
-+    (fetchpatch {
-+      url = "https://github.com/OCamlPro/ocp-build/commit/104e4656ca6dba9edb03b62539c9f1e10abcaae8.patch";
-+      sha256 = "0sbyi4acig9q8x1ky4hckfg5pm2nad6zasi51ravaf1spgl148c2";
-+    })
-+  ];
-+
-   buildInputs = [ ocaml findlib cmdliner re ];
-   propagatedBuildInputs = [ ncurses ];
-   preInstall = "mkdir -p $out/bin";
+ let
+   ocamlDependencies = version:
+-    if lib.versionAtLeast version "4.0"
++    if lib.versionAtLeast version "4.2"
+     then with ocaml-ng.ocamlPackages; [
+       ocaml
+       findlib
+@@ -13,8 +13,19 @@ let
+       sha
+       dune_2
+       luv
+-      (if lib.versionAtLeast version "4.2"
+-      then ocaml_extlib else ocaml_extlib-1-7-7)
++      ocaml_extlib
++    ] else if lib.versionAtLeast version "4.0"
++    then with ocaml-ng.ocamlPackages_4_10; [
++      ocaml
++      findlib
++      sedlex_2
++      xml-light
++      ptmap
++      camlp5
++      sha
++      dune_2
++      luv
++      ocaml_extlib-1-7-7
+     ] else with ocaml-ng.ocamlPackages_4_05; [
+       ocaml
+       camlp4
+diff --git a/pkgs/development/ocaml-modules/extlib/1.7.7.nix b/pkgs/development/ocaml-modules/extlib/1.7.7.nix
+index 3314ebcb9b5d..d27fe085569f 100644
+--- a/pkgs/development/ocaml-modules/extlib/1.7.7.nix
++++ b/pkgs/development/ocaml-modules/extlib/1.7.7.nix
+@@ -1,11 +1,14 @@
+ # Older version of extlib for Haxe 4.0 and 4.1.
+ # May be replaceable by the next extlib + extlib-base64 release.
+-{ fetchurl, ocaml_extlib }:
++{ lib, fetchurl, ocaml, ocaml_extlib }:
+ 
+-ocaml_extlib.overrideAttrs (_: rec {
++ocaml_extlib.overrideAttrs (x: rec {
+   version = "1.7.7";
+   src = fetchurl {
+     url = "https://github.com/ygrek/ocaml-extlib/releases/download/${version}/extlib-${version}.tar.gz";
+     sha256 = "1sxmzc1mx3kg62j8kbk0dxkx8mkf1rn70h542cjzrziflznap0s1";
+   };
++  meta = x.meta // {
++    broken = lib.versionAtLeast ocaml.version "4.12";
++  };
+ })
