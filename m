@@ -1,72 +1,86 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3.pkgs.requirements-parser: init at 0.2.0
-Date: Tue, 20 Apr 2021 23:12:22 +0000
-Message-ID: <120002.patch.e8203228e6e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cyclonedx-python: init at 0.4.3
+Date: Tue, 20 Apr 2021 23:12:23 +0000
+Message-ID: <120002.patch.3d79d05e5dd0@nixpkgs.nixlore.dev>
 In-Reply-To: <120002@nixpkgs.nixlore.dev>
 References: <120002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120002/commits/e8203228e6e1dcf0233f235b92dc8359f8a72753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120002/commits/3d79d05e5dd0d7032b7e26cbbd8a1e00c2576094
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../requirements-parser/default.nix           | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/requirements-parser/default.nix
+ pkgs/tools/misc/cyclonedx-python/default.nix | 47 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/tools/misc/cyclonedx-python/default.nix
 
-diff --git a/pkgs/development/python-modules/requirements-parser/default.nix b/pkgs/development/python-modules/requirements-parser/default.nix
+diff --git a/pkgs/tools/misc/cyclonedx-python/default.nix b/pkgs/tools/misc/cyclonedx-python/default.nix
 new file mode 100644
-index 000000000000..71cb33560e05
+index 000000000000..97dfd8310da5
 --- /dev/null
-+++ b/pkgs/development/python-modules/requirements-parser/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/tools/misc/cyclonedx-python/default.nix
+@@ -0,0 +1,47 @@
 +{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, nose
++, python3
++, fetchFromGitHub
 +}:
-+buildPythonPackage rec {
-+  pname = "requirements-parser";
-+  version = "0.2.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "cyclonedx-python";
++  version = "0.4.3";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "5963ee895c2d05ae9f58d3fc641082fb38021618979d6a152b6b1398bd7d4ed4";
++  src = fetchFromGitHub {
++    owner = "CycloneDX";
++    repo = "cyclonedx-python";
++    rev = "v${version}";
++    sha256 = "BvG4aWBMsllW2L4lLsiRFUCPjgoDpHxN49fsUFdg7tQ=";
 +  };
 +
-+  checkInputs = [
-+    nose
-+  ];
-+
-+  checkPhase = ''
-+    nosetests
++  # They pin versions for exact version numbers because "A bill-of-material such
++  # as CycloneDX expects exact version numbers" -- but that's unnecessary with
++  # Nix.
++  preBuild = ''
++    sed "s@==.*'@'@" -i setup.py
 +  '';
 +
++  propagatedBuildInputs = with python3.pkgs; [
++    packageurl-python
++    requests
++    xmlschema
++    setuptools
++    requirements-parser
++    packaging
++    chardet
++    jsonschema
++  ];
++
++  # the tests want access to the cyclonedx binary
++  doCheck = false;
++
 +  pythonImportsCheck = [
-+    "requirements"
++    "cyclonedx"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A Pip requirements file parser";
-+    homepage = "https://github.com/davidfischer/requirements-parser";
-+    license = licenses.bsd2;
++    description = "Creates CycloneDX Software Bill of Materials (SBOM) from Python projects";
++    homepage = "https://github.com/CycloneDX/cyclonedx-python";
++    license = licenses.asl20;
 +    maintainers = teams.determinatesystems.members;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 01219719acc6..8dd8fd89f5e4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7376,6 +7376,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 74aac662d8e1..5b453ca9e00b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1296,6 +1296,8 @@ in
  
-   requirements-detector = callPackage ../development/python-modules/requirements-detector { };
+   cyclone-scheme = callPackage ../development/interpreters/cyclone { };
  
-+  requirements-parser = callPackage ../development/python-modules/requirements-parser { };
++  cyclonedx-python = callPackage ../tools/misc/cyclonedx-python { };
 +
-   resampy = callPackage ../development/python-modules/resampy { };
+   deltachat-electron = callPackage
+     ../applications/networking/instant-messengers/deltachat-electron { };
  
-   responses = callPackage ../development/python-modules/responses { };
