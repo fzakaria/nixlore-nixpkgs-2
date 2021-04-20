@@ -1,92 +1,68 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/19] python3.pkgs.typecode: init at 21.2.24
-Date: Tue, 20 Apr 2021 23:35:21 +0000
-Message-ID: <120009.patch.44559894241d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] python3.pkgs.gemfileparser: init at 0.8.0
+Date: Tue, 20 Apr 2021 23:35:22 +0000
+Message-ID: <120009.patch.6079757a7a6e@nixpkgs.nixlore.dev>
 In-Reply-To: <120009@nixpkgs.nixlore.dev>
 References: <120009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/44559894241d88d6f9f696c27310def847a38c52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/6079757a7a6e03e7899ad845ebea2e35395d7566
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/typecode/default.nix       | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/typecode/default.nix
+ .../python-modules/gemfileparser/default.nix  | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gemfileparser/default.nix
 
-diff --git a/pkgs/development/python-modules/typecode/default.nix b/pkgs/development/python-modules/typecode/default.nix
+diff --git a/pkgs/development/python-modules/gemfileparser/default.nix b/pkgs/development/python-modules/gemfileparser/default.nix
 new file mode 100644
-index 000000000000..c1208193f017
+index 000000000000..8aa4b8192319
 --- /dev/null
-+++ b/pkgs/development/python-modules/typecode/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/gemfileparser/default.nix
+@@ -0,0 +1,29 @@
 +{ lib
 +, fetchPypi
 +, buildPythonPackage
-+, setuptools-scm
-+, attrs
-+, pdfminer
-+, commoncode
-+, plugincode
-+, binaryornot
-+, typecode-libmagic
 +, pytestCheckHook
-+, pytest-xdist
 +}:
 +buildPythonPackage rec {
-+  pname = "typecode";
-+  version = "21.2.24";
++  pname = "gemfileparser";
++  version = "0.8.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "eaac8aee0b9c6142ad44671252ba00748202d218347d1c0451ce6cd76561e01b";
++    sha256 = "839592e49ea3fd985cec003ef58f8e77009a69ed7644a0c0acc94cf6dd9b8d6e";
 +  };
-+
-+  dontConfigure = true;
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    attrs
-+    pdfminer
-+    commoncode
-+    plugincode
-+    binaryornot
-+    typecode-libmagic
-+  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
-+    pytest-xdist
 +  ];
 +
 +  pythonImportsCheck = [
-+    "typecode"
++    "gemfileparser"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Comprehensive filetype and mimetype detection using libmagic and Pygments";
-+    homepage = "https://github.com/nexB/typecode";
-+    license = licenses.asl20;
++    description = "A library to parse Ruby Gemfile, .gemspec and Cocoapod .podspec file using Python";
++    homepage = "https://github.com/gemfileparser/gemfileparser";
++    license = with licenses; [ gpl3Plus /* or */ mit ];
 +    maintainers = teams.determinatesystems.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7b7accd9b5be..607b62df10f3 100644
+index 607b62df10f3..15fe68b01a5f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8722,6 +8722,8 @@ in {
+@@ -2692,6 +2692,8 @@ in {
  
-   txtorcon = callPackage ../development/python-modules/txtorcon { };
+   geeknote = callPackage ../development/python-modules/geeknote { };
  
-+  typecode = callPackage ../development/python-modules/typecode { };
++  gemfileparser = callPackage ../development/python-modules/gemfileparser { };
 +
-   typed-ast = callPackage ../development/python-modules/typed-ast { };
+   genanki = callPackage ../development/python-modules/genanki { };
  
-   typeguard = callPackage ../development/python-modules/typeguard { };
+   genome-collector = callPackage ../development/python-modules/genome-collector { };
