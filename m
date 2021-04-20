@@ -1,17 +1,44 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "yisraeldov" <yisraeldov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_Add_a_warning_comment_on_commits_that_violate_h?= =?utf-8?q?ttps://github.com/NixO=E2=80=A6?=
-Date: Tue, 20 Apr 2021 09:25:47 +0000
-Message-ID: <119859.c823126492@nixpkgs.nixlore.dev>
-In-Reply-To: <119859@nixpkgs.nixlore.dev>
-References: <119859@nixpkgs.nixlore.dev>
+Subject: LBRY will not start because of permission error
+Date: Tue, 20 Apr 2021 09:42:55 +0000
+Message-ID: <119933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119859#issuecomment-823126492
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119933
+X-GitHub-Login: yisraeldov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Either way, we'll see what kind of commits are really needed.
+**Describe the bug**
+LBRY will not start because there is a permissions error
 
-With this approach, maybe start with a milder wording (like the one I proposed in the other copy of the discussion)? I guess as a message-only change it doesn't need any extra attention to doing correct/incorrect thing in the first place.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. start lbry
+2. will not start
+3. `chmod a+wrx  /home/yisraeldov/.local/share/lbry/lbryum/lbc_mainnet/headers`
+4. Now you can start
+
+**Expected behavior**
+LBRY should start without this
+
+
+**Notify maintainers**
+@enderger
+
+**Metadata**
+```
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.10.24, NixOS, 20.09.3866.9a1672105db (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"home-manager-20.09, nixos-20.09.3866.9a1672105db, nixos-unstable-21.05pre283367.0a5f5bab0e0"`
+ - channels(yisraeldov): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/119933
