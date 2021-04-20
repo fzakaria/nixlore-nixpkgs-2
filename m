@@ -1,33 +1,37 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.irmin*: 2.5.2 -> 2.5.3
-Date: Tue, 20 Apr 2021 11:11:09 +0000
-Message-ID: <119940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.irmin: 2.5.2 -> 2.5.3
+Date: Tue, 20 Apr 2021 11:11:10 +0000
+Message-ID: <119940.patch.45e370518c06@nixpkgs.nixlore.dev>
+In-Reply-To: <119940@nixpkgs.nixlore.dev>
+References: <119940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119940/commits/45e370518c06f322a944a04861ade586d2e57ee0
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/mirage/irmin/releases/tag/2.5.3
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119940
-base-commit: b0d0d6b2b34da3ac7fc257aa70e6bcd1a434ff52
+ pkgs/development/ocaml-modules/irmin/ppx.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/irmin/ppx.nix b/pkgs/development/ocaml-modules/irmin/ppx.nix
+index abb21fd7c536..7c59e1eaef34 100644
+--- a/pkgs/development/ocaml-modules/irmin/ppx.nix
++++ b/pkgs/development/ocaml-modules/irmin/ppx.nix
+@@ -2,11 +2,11 @@
+ 
+ buildDunePackage rec {
+   pname = "ppx_irmin";
+-  version = "2.5.2";
++  version = "2.5.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/mirage/irmin/releases/download/${version}/irmin-${version}.tbz";
+-    sha256 = "ac8d75144cafdaf4b5e106b540a27338245510b7e33a8c412d393c9d50cae490";
++    sha256 = "2c8ef24cc57379c3a138f121fea350ee7b6077abc22a4fdc6a47d0c81585f3f6";
+   };
+ 
+   minimumOCamlVersion = "4.08";
