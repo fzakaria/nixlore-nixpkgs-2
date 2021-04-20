@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] openssl: fix bin installation for static builds
-Date: Tue, 20 Apr 2021 15:39:58 +0000
-Message-ID: <119825.c823376228@nixpkgs.nixlore.dev>
-In-Reply-To: <119825@nixpkgs.nixlore.dev>
-References: <119825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-index fix parameter Security default value
+Date: Tue, 20 Apr 2021 15:40:08 +0000
+Message-ID: <119961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119825#issuecomment-823376228
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119961
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/rebase staging
+minifix. parameter Security is only provided on darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119961
+base-commit: d9448c95c5d557d0b2e8bfe13e8865e4b1e3943f
