@@ -1,72 +1,85 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python2.pkgs.cxxfilt: init at 0.2.2
-Date: Tue, 20 Apr 2021 23:10:16 +0000
-Message-ID: <120001.patch.4fe4272847c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python2.pkgs.vivisect: init at 0.1.0
+Date: Tue, 20 Apr 2021 23:10:17 +0000
+Message-ID: <120001.patch.8e013f3fa887@nixpkgs.nixlore.dev>
 In-Reply-To: <120001@nixpkgs.nixlore.dev>
 References: <120001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120001/commits/4fe4272847c3b2596c82d1dcd1af55e282b92c97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120001/commits/8e013f3fa887fb620659c3ce5564388ee605df19
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cxxfilt/default.nix        | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/cxxfilt/default.nix
+ .../python-modules/vivisect/default.nix       | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/vivisect/default.nix
 
-diff --git a/pkgs/development/python-modules/cxxfilt/default.nix b/pkgs/development/python-modules/cxxfilt/default.nix
+diff --git a/pkgs/development/python-modules/vivisect/default.nix b/pkgs/development/python-modules/vivisect/default.nix
 new file mode 100644
-index 000000000000..580d698d8dab
+index 000000000000..0d86f2ffbd99
 --- /dev/null
-+++ b/pkgs/development/python-modules/cxxfilt/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/vivisect/default.nix
+@@ -0,0 +1,46 @@
 +{ lib
 +, buildPythonPackage
++, isPy3k
 +, fetchPypi
-+, gcc-unwrapped
++, pyasn1
++, pyasn1-modules
++, cxxfilt
++, msgpack
++, pycparser
 +}:
 +buildPythonPackage rec {
-+  pname = "cxxfilt";
-+  version = "0.2.2";
++  pname = "vivisect";
++  version = "0.1.0";
++  disabled = isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "ef6810e76d16c95c11b96371e2d8eefd1d270ec03f9bcd07590e8dcc2c69e92b";
++    sha256 = "ed5e8c24684841d30dc7b41f2bee87c0198816a453417ae2e130b7845ccb2629";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace cxxfilt/__init__.py \
-+      --replace "find_any_library('stdc++', 'c++')" '"${lib.getLib gcc-unwrapped}/lib/libstdc++.so"'
++  propagatedBuildInputs = [
++    pyasn1
++    pyasn1-modules
++    cxxfilt
++    msgpack
++    pycparser
++  ];
++
++  preBuild = ''
++    sed "s@==.*'@'@" -i setup.py
 +  '';
 +
-+  # no tests
++  # requires another repo for test files
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "cxxfilt"
++    "vivisect"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Demangling C++ symbols in Python / interface to abi::__cxa_demangle ";
-+    homepage = "https://github.com/afq984/python-cxxfilt";
-+    license = licenses.bsd2;
++    description = "Pure python disassembler, debugger, emulator, and static analysis framework";
++    homepage = "https://github.com/vivisect/vivisect";
++    license = licenses.asl20;
 +    maintainers = teams.determinatesystems.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 01219719acc6..3cea2db7e944 100644
+index 3cea2db7e944..cf06b199979f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1668,6 +1668,8 @@ in {
+@@ -8873,6 +8873,8 @@ in {
  
-   cx_oracle = callPackage ../development/python-modules/cx_oracle { };
+   vispy = callPackage ../development/python-modules/vispy { };
  
-+  cxxfilt = callPackage ../development/python-modules/cxxfilt { };
++  vivisect = callPackage ../development/python-modules/vivisect { };
 +
-   cycler = callPackage ../development/python-modules/cycler { };
+   vmprof = callPackage ../development/python-modules/vmprof { };
  
-   cymem = callPackage ../development/python-modules/cymem { };
+   vncdo = callPackage ../development/python-modules/vncdo { };
