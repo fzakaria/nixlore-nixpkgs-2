@@ -1,42 +1,74 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nanopb: 0.4.4 -> 0.4.5
-Date: Tue, 20 Apr 2021 12:37:36 +0000
-Message-ID: <119951.patch.04c7b46a9562@nixpkgs.nixlore.dev>
-In-Reply-To: <119951@nixpkgs.nixlore.dev>
-References: <119951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libplacebo: 3.120.1 -> 3.120.2
+Date: Tue, 20 Apr 2021 12:38:11 +0000
+Message-ID: <119946.c823239044@nixpkgs.nixlore.dev>
+In-Reply-To: <119946@nixpkgs.nixlore.dev>
+References: <119946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119951/commits/04c7b46a9562ef8bb99bf4b13cc988e6c8d47315
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119946#issuecomment-823239044
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-21401.
+Result of `nixpkgs-review pr 119946` at 8c4bfc12 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog:
-https://github.com/nanopb/nanopb/blob/nanopb-0.4.5/CHANGELOG.txt
----
- pkgs/development/libraries/nanopb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  1 package skipped due to time constraints:
 
-diff --git a/pkgs/development/libraries/nanopb/default.nix b/pkgs/development/libraries/nanopb/default.nix
-index e71d1c6a54c9..ca078a3f9d2a 100644
---- a/pkgs/development/libraries/nanopb/default.nix
-+++ b/pkgs/development/libraries/nanopb/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nanopb";
--  version = "0.4.4";
-+  version = "0.4.5";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "0nqfi1b0szjmm1z8wd3ks64h10jblv9ip01kfggxgz6qjjfwgvq7";
-+    sha256 = "0cjfkwwzi018kc0b7lia7z2jdfgibqc99mf8rvj2xq2pfapp9kf1";
-   };
- 
-   nativeBuildInputs = [ cmake python3 python3.pkgs.wrapPython ];
+- plex-mpv-shim
+
+  18 packages built successfully:
+
+- anki
+- ankisyncd
+- celluloid
+- curseradio
+- hydrus
+- jellyfin-mpv-shim
+- jftui
+- libplacebo
+- minitube
+- mnemosyne
+- mpc-qt
+- mpv-unwrapped
+- mpvScripts.mpris
+- python38Packages.mpv
+- python39Packages.mpv
+- qimgv
+- somafm-cli
+- sublime-music
+
+--------
+
+Result of `nixpkgs-review pr 119946` at 8c4bfc12 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages skipped due to time constraints:
+
+- plex-media-player
+- plex-mpv-shim
+
+  22 packages built successfully:
+
+- anki
+- ankisyncd
+- celluloid
+- curseradio
+- haruna
+- hydrus
+- jellyfin-media-player
+- jellyfin-mpv-shim
+- jftui
+- libplacebo
+- minitube
+- mnemosyne
+- mpc-qt
+- mpv
+- mpv-unwrapped
+- mpvScripts.mpris
+- python38Packages.mpv
+- python39Packages.mpv
+- qimgv
+- somafm-cli
+- sublime-music
+- ytfzf
