@@ -1,29 +1,32 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] OCaml: default to version 4.12
-Date: Tue, 20 Apr 2021 04:17:08 +0000
-Message-ID: <119920.patch.703e03d62d65@nixpkgs.nixlore.dev>
-In-Reply-To: <119920@nixpkgs.nixlore.dev>
-References: <119920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310: fix build on darwin
+Date: Tue, 20 Apr 2021 05:07:48 +0000
+Message-ID: <119921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119920/commits/703e03d62d65c58ffed3b72e753107fd6a7878eb
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119921
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/ocaml-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/issues/119772
 
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 416211522f61..01ec26d76622 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1482,5 +1482,5 @@ in let inherit (pkgs) callPackage; in rec
- 
-   ocamlPackages_latest = ocamlPackages_4_12;
- 
--  ocamlPackages = ocamlPackages_4_10;
-+  ocamlPackages = ocamlPackages_4_12;
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119921
+base-commit: d8a76e3dc16ba60f1e0ac0250a860f7a41ce0588
