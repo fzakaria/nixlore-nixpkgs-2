@@ -1,34 +1,66 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.openshift: init at 0.12.0
-Date: Tue, 20 Apr 2021 14:45:46 +0000
-Message-ID: <119960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.python-string-utils: init at 1.0.0
+Date: Tue, 20 Apr 2021 14:45:47 +0000
+Message-ID: <119960.patch.b929d94a7521@nixpkgs.nixlore.dev>
+In-Reply-To: <119960@nixpkgs.nixlore.dev>
+References: <119960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119960/commits/b929d94a7521d490bd6092e5f9ec34fe4c22b997
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-I needed openshift for the official kubernetes ansible module.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119960
-base-commit: c14b9e5f867c5c7c0a11d3184bfc7153cf180229
+ .../python-string-utils/default.nix           | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-string-utils/default.nix
+
+diff --git a/pkgs/development/python-modules/python-string-utils/default.nix b/pkgs/development/python-modules/python-string-utils/default.nix
+new file mode 100644
+index 000000000000..d8d1b136fb3e
+--- /dev/null
++++ b/pkgs/development/python-modules/python-string-utils/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytest
++}:
++
++buildPythonPackage rec {
++  pname = "python-string-utils";
++  version = "1.0.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-3PkGCwPwdkfApgNAjciwP4B/O1SgXG4Z6xRGAlb6wMs=";
++  };
++
++  pythonImportsCheck = ["string_utils"];
++
++  # tests are not available in pypi tarball
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A handy Python library to validate, manipulate and generate strings.";
++    homepage = "https://github.com/daveoncode/python-string-utils";
++    license = licenses.mit;
++    maintainers = with maintainers; [ teto ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3e9626426f30..3e02d8460294 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6359,6 +6359,8 @@ in {
+ 
+   pytest-shutil = callPackage ../development/python-modules/pytest-shutil { };
+ 
++  python-string-utils = callPackage ../development/python-modules/python-string-utils { };
++
+   pytest-socket = callPackage ../development/python-modules/pytest-socket { };
+ 
+   pytest-subtesthack = callPackage ../development/python-modules/pytest-subtesthack { };
