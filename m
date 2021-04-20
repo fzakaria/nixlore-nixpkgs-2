@@ -1,15 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Stretchly is out of date
-Date: Tue, 20 Apr 2021 13:18:12 +0000
-Message-ID: <119283.c823266855@nixpkgs.nixlore.dev>
-In-Reply-To: <119283@nixpkgs.nixlore.dev>
-References: <119283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Kernels 2021-04-15
+Date: Tue, 20 Apr 2021 13:33:48 +0000
+Message-ID: <119543.merged.1618925628@nixpkgs.nixlore.dev>
+In-Reply-To: <119543@nixpkgs.nixlore.dev>
+References: <119543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119283#issuecomment-823266855
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119543
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happy to help!
+Merged into master as d9448c95c5d557d0b2e8bfe13e8865e4b1e3943f.
