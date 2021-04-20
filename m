@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca
-Date: Mon, 19 Apr 2021 16:13:47 +0000
-Message-ID: <97225.closed.1618848827@nixpkgs.nixlore.dev>
-In-Reply-To: <97225@nixpkgs.nixlore.dev>
-References: <97225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakeonlan service: use powerUpCommands
+Date: Tue, 20 Apr 2021 07:11:25 +0000
+Message-ID: <97362.c823033044@nixpkgs.nixlore.dev>
+In-Reply-To: <97362@nixpkgs.nixlore.dev>
+References: <97362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97225
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97362#issuecomment-823033044
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done: d6f95aa4b55
