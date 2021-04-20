@@ -1,96 +1,171 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.openshift: init at 0.12.0
-Date: Tue, 20 Apr 2021 15:10:26 +0000
-Message-ID: <119960.c823353754@nixpkgs.nixlore.dev>
-In-Reply-To: <119960@nixpkgs.nixlore.dev>
-References: <119960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.gina-vim: init at 2020-10-17
+Date: Tue, 20 Apr 2021 15:18:11 +0000
+Message-ID: <119958.c823359618@nixpkgs.nixlore.dev>
+In-Reply-To: <119958@nixpkgs.nixlore.dev>
+References: <119958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119960#issuecomment-823353754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119958#issuecomment-823359618
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119960` at 735d3144 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 119958` at 967c05b0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built successfully:
+  3 packages built successfully:
 
-- python38Packages.openshift
-- python38Packages.python-string-utils
-- python39Packages.openshift
-- python39Packages.python-string-utils
+- spacevim
+- vimPlugins.YouCompleteMe
+- vimPlugins.vim-clap
 
-  3 suggestions:
+  2 suggestions:
 
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
 
-Near pkgs/development/python-modules/openshift/default.nix:32:0:
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
 ```
    |
-32 |     description = "Python client for the OpenShift API";
-   | ^
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
 ```
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/python-string-utils/default.nix:17:0:
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
 ```
    |
-17 |     description = "A handy Python library to validate, manipulate and generate strings.";
-   | ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/openshift/default.nix:35:5:
-```
-   |
-35 |     maintainers = with maintainers; [ ];
-   |     ^
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
 ```
 --------
 
-Result of `nixpkgs-review pr 119960` at 735d3144 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 119958` at 967c05b0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built successfully:
+  98 packages built successfully:
 
-- python38Packages.openshift
-- python38Packages.python-string-utils
-- python39Packages.openshift
-- python39Packages.python-string-utils
+- spacevim
+- vimPlugins.YouCompleteMe
+- vimPlugins.ale
+- vimPlugins.auto-session
+- vimPlugins.bufexplorer
+- vimPlugins.caw-vim
+- vimPlugins.chadtree
+- vimPlugins.coc-lua
+- vimPlugins.coc-nvim
+- vimPlugins.compe-tabnine
+- vimPlugins.ctrlp-vim
+- vimPlugins.dashboard-nvim
+- vimPlugins.denite-nvim
+- vimPlugins.deoplete-fish
+- vimPlugins.deoplete-khard
+- vimPlugins.deoplete-nvim
+- vimPlugins.dracula-vim
+- vimPlugins.echodoc-vim
+- vimPlugins.emmet-vim
+- vimPlugins.falcon
+- vimPlugins.fern-vim
+- vimPlugins.fzf-vim
+- vimPlugins.gina-vim
+- vimPlugins.git-blame-nvim
+- vimPlugins.git-messenger-vim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.gruvbox-community
+- vimPlugins.hop-nvim
+- vimPlugins.julia-vim
+- vimPlugins.kotlin-vim
+- vimPlugins.lf-vim
+- vimPlugins.lightline-bufferline
+- vimPlugins.lispdocs-nvim
+- vimPlugins.lspsaga-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.minimap-vim
+- vimPlugins.ncm2-ultisnips
+- vimPlugins.neoformat
+- vimPlugins.neogit
+- vimPlugins.nerdcommenter
+- vimPlugins.nvim-autopairs
+- vimPlugins.nvim-bqf
+- vimPlugins.nvim-compe
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-hlslens
+- vimPlugins.nvim-jdtls
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-toggleterm-lua
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-context
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvim-ts-rainbow
+- vimPlugins.nvim-web-devicons
+- vimPlugins.nvim-whichkey-setup-lua
+- vimPlugins.packer-nvim
+- vimPlugins.playground
+- vimPlugins.plenary-nvim
+- vimPlugins.registers-nvim
+- vimPlugins.rust-tools-nvim
+- vimPlugins.sonokai
+- vimPlugins.sql-nvim
+- vimPlugins.srcery-vim
+- vimPlugins.tcomment_vim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.ultisnips
+- vimPlugins.unicode-vim
+- vimPlugins.vim-airline
+- vimPlugins.vim-airline-clock
+- vimPlugins.vim-airline-themes
+- vimPlugins.vim-autoformat
+- vimPlugins.vim-beancount
+- vimPlugins.vim-clap
+- vimPlugins.vim-codefmt
+- vimPlugins.vim-cpp-enhanced-highlight
+- vimPlugins.vim-dadbod
+- vimPlugins.vim-dispatch
+- vimPlugins.vim-elixir
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-gitgutter
+- vimPlugins.vim-go
+- vimPlugins.vim-illuminate
+- vimPlugins.vim-lsp
+- vimPlugins.vim-matchup
+- vimPlugins.vim-oscyank
+- vimPlugins.vim-pandoc
+- vimPlugins.vim-polyglot
+- vimPlugins.vim-rhubarb
+- vimPlugins.vim-snippets
+- vimPlugins.vim-tpipeline
+- vimPlugins.vim-vsnip
+- vimPlugins.vim-which-key
+- vimPlugins.vimspector
+- vimPlugins.vimtex
+- vimPlugins.zephyr-nvim
 
-  3 suggestions:
+  2 suggestions:
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Package does not have a maintainer. Consider adding yourself?
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
 
-Near pkgs/development/python-modules/openshift/default.nix:35:5:
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
 ```
    |
-35 |     maintainers = with maintainers; [ ];
-   |     ^
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
 ```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
 
-Near pkgs/development/python-modules/openshift/default.nix:32:0:
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
 ```
    |
-32 |     description = "Python client for the OpenShift API";
-   | ^
-```
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/python-string-utils/default.nix:17:0:
-```
-   |
-17 |     description = "A handy Python library to validate, manipulate and generate strings.";
-   | ^
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
 ```
