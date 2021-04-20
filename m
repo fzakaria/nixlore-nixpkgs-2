@@ -1,24 +1,21 @@
-From: "enderger" <enderger@users.noreply.github.com>
+From: "jeffutter" <jeffutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake.nix: move the systems variable into lib.systems
-Date: Tue, 20 Apr 2021 01:26:59 +0000
-Message-ID: <119913.c822902277@nixpkgs.nixlore.dev>
-In-Reply-To: <119913@nixpkgs.nixlore.dev>
-References: <119913@nixpkgs.nixlore.dev>
+Subject: Re: topgrade 6.8.0 fails to build on MacOs (darwin)
+Date: Tue, 20 Apr 2021 01:31:42 +0000
+Message-ID: <119866.c822904125@nixpkgs.nixlore.dev>
+In-Reply-To: <119866@nixpkgs.nixlore.dev>
+References: <119866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119913#issuecomment-822902277
-X-GitHub-Login: enderger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119866#issuecomment-822904125
+X-GitHub-Login: jeffutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I've been running into this for a while. I seem to have the same issue if I try to override it to use `6.7.0`.
 
+I did find these issues on `mac-notification-sys`:
+• https://github.com/h4llow3En/mac-notification-sys/issues/28
+• https://github.com/h4llow3En/mac-notification-sys/issues/27
 
-
-> I don't understand why we need this arbitrary list at all. But I suppose I don't understand many things about flakes.
-> 
-> Check out `pkgs/top-level/release-lib.nix` which is probably a better place to coordinate how this stuff should work.
-
-Almost every flake uses the list, a copy is in [flake-utils](https://github.com/numtide/flake-utils) and is used by the Nixpkgs Flake to build up the systems list. Since it is used by almost every Flake in existence, it makes sense to expose it in Nixpkgs.
-
-Also, unfortunately, to import pkgs in a Flake already requires having the system attribute set. In this case, it's a chicken-and-egg situation.
+That seems related, but the mentioned fix didn't seem to help in my situation.
