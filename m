@@ -1,15 +1,27 @@
-From: "eamsden" <eamsden@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.21.77 -> 1.23.71
-Date: Tue, 20 Apr 2021 14:33:12 +0000
-Message-ID: <119918.c823323984@nixpkgs.nixlore.dev>
-In-Reply-To: <119918@nixpkgs.nixlore.dev>
-References: <119918@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_Add_a_warning_comment_on_commits_that_violate_h?= =?utf-8?q?ttps://github.com/NixO=E2=80=A6?=
+Date: Tue, 20 Apr 2021 14:38:28 +0000
+Message-ID: <119859.rc616747938@nixpkgs.nixlore.dev>
+In-Reply-To: <119859.patch.436161a2b83c@nixpkgs.nixlore.dev>
+References: <119859@nixpkgs.nixlore.dev> <119859.patch.436161a2b83c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119918#issuecomment-823323984
-X-GitHub-Login: eamsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119859#discussion_r616747938
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/backports once this is merged can it be backported as well? It includes important security updates.
+> diff --git a/.github/workflows/direct-push.yml b/.github/workflows/direct-push.yml
+> @@ -0,0 +1,29 @@
+> [...]
+> +      uses: peter-evans/commit-comment@v1
+> +      with:
+> +        body: |
+> +          @${{ github.actor }}, you pushed a commit directly to master/release branch
+> +          instead of going through a Pull Request.
+> +
+> +          That's highly discouraged beyond the few exceptions listed
+> +          on https://github.com/NixOS/nixpkgs/issues/118661.
+
+The link is broken on GH on my side, as it counts the trailing `.` as part of the URL.
