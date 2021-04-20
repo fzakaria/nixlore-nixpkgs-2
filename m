@@ -1,35 +1,61 @@
 From: "Arijit Basu" <sayanarijit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add suryasr007
-Date: Tue, 20 Apr 2021 20:36:49 +0000
-Message-ID: <119976.patch.583c3e49ecd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] xplr: init at 0.5.4
+Date: Tue, 20 Apr 2021 20:36:50 +0000
+Message-ID: <119976.patch.314da8ce3d23@nixpkgs.nixlore.dev>
 In-Reply-To: <119976@nixpkgs.nixlore.dev>
 References: <119976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119976/commits/583c3e49ecd2ae870028d813d8567d3c25dab626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119976/commits/314da8ce3d23dbc9c58f859eef5d78c9aded81a7
 X-GitHub-Login: sayanarijit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/misc/xplr/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/applications/misc/xplr/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f718475bd0bd..19ec50804b1e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9457,6 +9457,12 @@
-     githubId = 187109;
-     name = "Bjarki Ágúst Guðmundsson";
-   };
-+  suryasr007 = {
-+    email = "94suryateja@gmail.com";
-+    github = "suryasr007";
-+    githubId = 10533926;
-+    name = "Surya Teja V";
+diff --git a/pkgs/applications/misc/xplr/default.nix b/pkgs/applications/misc/xplr/default.nix
+new file mode 100644
+index 000000000000..f41fe828938e
+--- /dev/null
++++ b/pkgs/applications/misc/xplr/default.nix
+@@ -0,0 +1,22 @@
++{ lib, rustPlatform, fetchFromGitHub }:
++
++rustPlatform.buildRustPackage rec {
++  name = "xplr";
++  version = "0.5.4";
++
++  src = fetchFromGitHub {
++    owner = "sayanarijit";
++    repo = name;
++    rev = "v${version}";
++    sha256 = "0m28jhkvz46psxbv8g34v34m1znvj51gqizaxlmxbgh9fj3vyfdb";
 +  };
-   suvash = {
-     email = "suvash+nixpkgs@gmail.com";
-     github = "suvash";
++
++  cargoSha256 = "0q2k8bs32vxqbnjdh674waagpzpb9rxlwi4nggqlbzcmbqsy8n6k";
++
++  meta = with lib; {
++    description = "A hackable, minimal, fast TUI file explorer";
++    homepage = "https://github.com/sayanarijit/xplr";
++    license = licenses.mit;
++    maintainers = with maintainers; [ sayanarijit suryasr007 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d1e38df0da57..07e9dc51a512 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9272,6 +9272,8 @@ in
+ 
+   xe = callPackage ../tools/system/xe { };
+ 
++  xplr = callPackage ../applications/misc/xplr {};
++
+   testdisk = libsForQt5.callPackage ../tools/system/testdisk { };
+ 
+   testdisk-qt = testdisk.override { enableQt = true; };
