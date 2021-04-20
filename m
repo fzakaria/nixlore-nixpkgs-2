@@ -1,35 +1,32 @@
-From: "Joe Hermaszewski" <git@monoid.al>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modules.matrix-appservice-irc: allow connecting to unix sockets
-Date: Tue, 20 Apr 2021 07:52:58 +0000
-Message-ID: <119929.patch.03ea3ba1ed55@nixpkgs.nixlore.dev>
-In-Reply-To: <119929@nixpkgs.nixlore.dev>
-References: <119929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/modules/config/iproute2: avoid using iproute alias
+Date: Tue, 20 Apr 2021 08:02:16 +0000
+Message-ID: <119930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119929/commits/03ea3ba1ed5583146a57a553b64deba59c570708
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119930
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In order to connect to postgres sockets.
+###### Motivation for this change
+Caught this while playing with `allowAliases = false`
 
-This took a while to track down :/
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/misc/matrix-appservice-irc.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/misc/matrix-appservice-irc.nix b/nixos/modules/services/misc/matrix-appservice-irc.nix
-index 63dc313ad10b..a0a5973d30f2 100644
---- a/nixos/modules/services/misc/matrix-appservice-irc.nix
-+++ b/nixos/modules/services/misc/matrix-appservice-irc.nix
-@@ -214,7 +214,8 @@ in {
-         PrivateMounts = true;
-         SystemCallFilter = "~@aio @clock @cpu-emulation @debug @keyring @memlock @module @mount @obsolete @raw-io @setuid @swap";
-         SystemCallArchitectures = "native";
--        RestrictAddressFamilies = "AF_INET AF_INET6";
-+        # AF_UNIX is required to connect to a postgres socket.
-+        RestrictAddressFamilies = "AF_UNIX AF_INET AF_INET6";
-       };
-     };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/119930
+base-commit: 865110942454456f0a627eef6f3d59c5c8e7b2eb
