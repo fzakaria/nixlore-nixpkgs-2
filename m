@@ -1,48 +1,82 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dropwatch. 1.5.1 -> 1.5.3
-Date: Tue, 20 Apr 2021 22:23:19 +0000
-Message-ID: <119989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dropwatch. 1.5.1 -> 1.5.3
+Date: Tue, 20 Apr 2021 22:23:20 +0000
+Message-ID: <119989.patch.7c6e71ea10f1@nixpkgs.nixlore.dev>
+In-Reply-To: <119989@nixpkgs.nixlore.dev>
+References: <119989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119989/commits/7c6e71ea10f1daf04a6b649a182b54d794fb8e28
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 https://github.com/nhorman/dropwatch/releases/tag/v1.5.2
+
 https://github.com/nhorman/dropwatch/releases/tag/v1.5.3
-```
-❯ sudo ./result/bin/dropwatch -l kas
-Initializing kallsyms db
-dropwatch> start
-Enabling monitoring...
-Kernel monitoring activated.
-Issue Ctrl-C to stop monitoring
-1 drops at igmp_rcv+29a (0xffffffffb073390a) [software]
-3 drops at unix_release_sock+1e6 (0xffffffffb076d9e6) [software]
-1 drops at icmpv6_rcv+1df (0xffffffffb07a632f) [software]
-^CGot a stop message
-dropwatch> Terminating dropwatch...
-Shutting down ...
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119989
-base-commit: 35057bfb293b183865fc0df88d4003b9c8d583a2
+ pkgs/os-specific/linux/dropwatch/default.nix | 37 ++++++++++++++------
+ 1 file changed, 27 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/dropwatch/default.nix b/pkgs/os-specific/linux/dropwatch/default.nix
+index 288dea85cc82..4992ca9dc021 100644
+--- a/pkgs/os-specific/linux/dropwatch/default.nix
++++ b/pkgs/os-specific/linux/dropwatch/default.nix
+@@ -1,22 +1,39 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config
+-, libnl, readline, libbfd, ncurses, zlib }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, pkg-config
++, libbfd
++, libnl
++, libpcap
++, ncurses
++, readline
++, zlib
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "dropwatch";
+-  version = "1.5.1";
++  version = "1.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "nhorman";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1qmax0l7z1qik42c949fnvjh5r6awk4gpgzdsny8iwnmwzjyp8b8";
++    sha256 = "0axx0zzrs7apqnl0r70jyvmgk7cs5wk185id479mapgngibwkyxy";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
+-  buildInputs = [ libbfd libnl ncurses readline zlib ];
+-
+-  # To avoid running into https://sourceware.org/bugzilla/show_bug.cgi?id=14243 we need to define:
+-  NIX_CFLAGS_COMPILE = "-DPACKAGE=${pname} -DPACKAGE_VERSION=${version}";
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
++  buildInputs = [
++    libbfd
++    libnl
++    libpcap
++    ncurses
++    readline
++    zlib
++  ];
+ 
+   enableParallelBuilding = true;
+ 
+@@ -25,6 +42,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/nhorman/dropwatch";
+     license = licenses.gpl2;
+     platforms = platforms.linux;
+-    maintainers = [ maintainers.c0bw3b ];
++    maintainers = with maintainers; [ c0bw3b ];
+   };
+ }
