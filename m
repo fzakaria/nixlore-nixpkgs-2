@@ -1,38 +1,33 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "mlvzk" <mlvzk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octopus: 0.7.1 -> 0.7.3
-Date: Tue, 20 Apr 2021 00:00:31 +0000
-Message-ID: <119911.patch.def7c82f88c6@nixpkgs.nixlore.dev>
-In-Reply-To: <119911@nixpkgs.nixlore.dev>
-References: <119911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] manix: 0.6.2 -> 0.6.3
+Date: Tue, 20 Apr 2021 00:04:36 +0000
+Message-ID: <119912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119911/commits/def7c82f88c609a7173e0de94331679c2c5e41c6
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119912
+X-GitHub-Login: mlvzk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/octopus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/biology/octopus/default.nix b/pkgs/applications/science/biology/octopus/default.nix
-index 0ef48ec6413b..b61a0764f2c2 100644
---- a/pkgs/applications/science/biology/octopus/default.nix
-+++ b/pkgs/applications/science/biology/octopus/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "octopus";
--  version = "0.7.1";
-+  version = "0.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "luntergroup";
-     repo = "octopus";
-     rev = "v${version}";
--    sha256 = "sha256-TZ57uKTZ87FWpLNGPY8kbML1EDM8fnEFbXR+Z3dmiao=";
-+    sha256 = "sha256-sPOBZ0YrEdjMNVye/xwqwA5IpsLy2jWN3sm/ce1fLg4=";
-   };
- 
-   patches = [
+Update manix to latest version 0.6.3.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119912
+base-commit: f86b57d708878c671bc19346db3d9f124b75c4da
