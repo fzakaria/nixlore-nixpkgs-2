@@ -1,29 +1,32 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-docs: when to prefer passthru.tests over installCheckPhase
-Date: Tue, 20 Apr 2021 13:35:11 +0000
-Message-ID: <119731.rc616688791@nixpkgs.nixlore.dev>
-In-Reply-To: <119731.rc615367755@nixpkgs.nixlore.dev>
-References: <119731@nixpkgs.nixlore.dev> <119731.rc615367755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [20.09] Kernels 2021-04-15
+Date: Tue, 20 Apr 2021 13:36:42 +0000
+Message-ID: <119955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119731#discussion_r616688791
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119955
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-> @@ -134,7 +134,29 @@ Attribute Set `lib.platforms` defines [various common lists](https://github.com/
-> [...]
-> +      version-check = runCommand "key-help" {} ''
-> +        ${key}/bin/KeY --help | grep -Fw ${version}
-> +        touch $out
-> +      '';
-> +    }
-> +  }
-> +};
-> +in key
+###### Motivation for this change
+Backport #119543
 
-> So I wouldn't be too optimistic and would assume that it never actually happens in practice for the documentation we write today
+###### Things done
 
-I agree in general - here it just seemed like a nice tie-breaker ;)
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119955
+base-commit: d6f95aa4b55c0a84eb55ad55b3964085d129d44c
