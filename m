@@ -1,115 +1,80 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] python3.pkgs.intbitset: init at 2.4.1
-Date: Tue, 20 Apr 2021 23:35:17 +0000
-Message-ID: <120009.patch.20d7a471d1f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] python3.pkgs.saneyaml: init at 0.5.2
+Date: Tue, 20 Apr 2021 23:35:18 +0000
+Message-ID: <120009.patch.1afb06b2da70@nixpkgs.nixlore.dev>
 In-Reply-To: <120009@nixpkgs.nixlore.dev>
 References: <120009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/20d7a471d1f05d502fac233bea2199ed36672ab0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/1afb06b2da70cce6975a28554e46c3f439abe1f7
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/intbitset/default.nix      | 44 +++++++++++++++++++
- .../intbitset/remove-impure-tuning.patch      | 24 ++++++++++
+ .../python-modules/saneyaml/default.nix       | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 70 insertions(+)
- create mode 100644 pkgs/development/python-modules/intbitset/default.nix
- create mode 100644 pkgs/development/python-modules/intbitset/remove-impure-tuning.patch
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/saneyaml/default.nix
 
-diff --git a/pkgs/development/python-modules/intbitset/default.nix b/pkgs/development/python-modules/intbitset/default.nix
+diff --git a/pkgs/development/python-modules/saneyaml/default.nix b/pkgs/development/python-modules/saneyaml/default.nix
 new file mode 100644
-index 000000000000..db98be8276c5
+index 000000000000..e92e464a9c91
 --- /dev/null
-+++ b/pkgs/development/python-modules/intbitset/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/saneyaml/default.nix
+@@ -0,0 +1,41 @@
 +{ lib
 +, fetchPypi
 +, buildPythonPackage
-+, six
-+, nose
++, setuptools-scm
++, pyyaml
++, pytestCheckHook
 +}:
 +buildPythonPackage rec {
-+  pname = "intbitset";
-+  version = "2.4.1";
++  pname = "saneyaml";
++  version = "0.5.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "44bca80b8cc702d5a56f0686f2bb5e028ab4d0c2c1761941589d46b7fa2c701c";
++    sha256 = "d6074f1959041342ab41d74a6f904720ffbcf63c94467858e0e22e17e3c43d41";
 +  };
 +
-+  patches = [
-+    # fixes compilation on aarch64 and determinism (uses -march=core2 and
-+    # -mtune=native)
-+    ./remove-impure-tuning.patch
++  dontConfigure = true;
++
++  nativeBuildInputs = [
++    setuptools-scm
 +  ];
 +
 +  propagatedBuildInputs = [
-+    six
++    pyyaml
 +  ];
 +
 +  checkInputs = [
-+    nose
++    pytestCheckHook
 +  ];
 +
-+  checkPhase = ''
-+    nosetests
-+  '';
-+
 +  pythonImportsCheck = [
-+    "intbitset"
++    "saneyaml"
 +  ];
 +
 +  meta = with lib; {
-+    description = "C-based extension implementing fast integer bit sets";
-+    homepage = "https://github.com/inveniosoftware/intbitset";
-+    license = licenses.lgpl3Only;
++    description = "A PyYaml wrapper with sane behaviour to read and write readable YAML safely";
++    homepage = "https://github.com/nexB/saneyaml";
++    license = licenses.asl20;
 +    maintainers = teams.determinatesystems.members;
 +  };
 +}
-diff --git a/pkgs/development/python-modules/intbitset/remove-impure-tuning.patch b/pkgs/development/python-modules/intbitset/remove-impure-tuning.patch
-new file mode 100644
-index 000000000000..4747b87b806c
---- /dev/null
-+++ b/pkgs/development/python-modules/intbitset/remove-impure-tuning.patch
-@@ -0,0 +1,24 @@
-+From 2ea60bdf4d7b0344fc6ff5c97c675842fedccfa8 Mon Sep 17 00:00:00 2001
-+From: Cole Helbling <cole.e.helbling@outlook.com>
-+Date: Fri, 23 Apr 2021 09:02:22 -0700
-+Subject: [PATCH] setup.py: remove impure tuning
-+
-+---
-+ setup.py | 1 -
-+ 1 file changed, 1 deletion(-)
-+
-+diff --git a/setup.py b/setup.py
-+index 7840022..3922aa5 100644
-+--- a/setup.py
-++++ b/setup.py
-+@@ -48,7 +48,6 @@ setup(
-+     ext_modules=[
-+         Extension("intbitset",
-+                   ["intbitset/intbitset.c", "intbitset/intbitset_impl.c"],
-+-                  extra_compile_args=['-O3', '-march=core2', '-mtune=native']
-+                   # For debug -> '-ftree-vectorizer-verbose=2'
-+                   )
-+     ],
-+-- 
-+2.30.1
-+
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7488dfd8fd36..5afd7a841b47 100644
+index 5afd7a841b47..adf96c1cff1c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3395,6 +3395,8 @@ in {
+@@ -7616,6 +7616,8 @@ in {
+     inherit (pkgs) sane-backends;
+   };
  
-   intake = callPackage ../development/python-modules/intake { };
- 
-+  intbitset = callPackage ../development/python-modules/intbitset { };
++  saneyaml = callPackage ../development/python-modules/saneyaml { };
 +
-   intelhex = callPackage ../development/python-modules/intelhex { };
+   sampledata = callPackage ../development/python-modules/sampledata { };
  
-   internetarchive = callPackage ../development/python-modules/internetarchive { };
+   samplerate = callPackage ../development/python-modules/samplerate { };
