@@ -1,15 +1,31 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "hjones2199" <hjones2199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] init: devshell for hands-on onboarding
-Date: Tue, 20 Apr 2021 19:24:22 +0000
-Message-ID: <119966.c823540990@nixpkgs.nixlore.dev>
-In-Reply-To: <119966@nixpkgs.nixlore.dev>
-References: <119966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] websocat: 1.6.0 -> 1.8.0
+Date: Tue, 20 Apr 2021 19:27:41 +0000
+Message-ID: <119972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119966#issuecomment-823540990
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119972
+X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: I prototyped a githooks implementation [here](https://github.com/xoe-labs/nixpkgs/pull/3/files). But that is not part of this PR. It just showcases how convenient and powerful the `devshell` module system can be.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119972
+base-commit: 17de5c3985b52005aa4512222df9b5768283d0ae
