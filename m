@@ -1,27 +1,17 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "enderger" <enderger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_Add_a_warning_comment_on_commits_that_violate_h?= =?utf-8?q?ttps://github.com/NixO=E2=80=A6?=
-Date: Tue, 20 Apr 2021 14:38:28 +0000
-Message-ID: <119859.rc616747938@nixpkgs.nixlore.dev>
-In-Reply-To: <119859.patch.436161a2b83c@nixpkgs.nixlore.dev>
-References: <119859@nixpkgs.nixlore.dev> <119859.patch.436161a2b83c@nixpkgs.nixlore.dev>
+Subject: Re: LBRY will not start because of permission error
+Date: Tue, 20 Apr 2021 14:43:13 +0000
+Message-ID: <119933.c823332248@nixpkgs.nixlore.dev>
+In-Reply-To: <119933@nixpkgs.nixlore.dev>
+References: <119933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119859#discussion_r616747938
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119933#issuecomment-823332248
+X-GitHub-Login: enderger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/direct-push.yml b/.github/workflows/direct-push.yml
-> @@ -0,0 +1,29 @@
-> [...]
-> +      uses: peter-evans/commit-comment@v1
-> +      with:
-> +        body: |
-> +          @${{ github.actor }}, you pushed a commit directly to master/release branch
-> +          instead of going through a Pull Request.
-> +
-> +          That's highly discouraged beyond the few exceptions listed
-> +          on https://github.com/NixOS/nixpkgs/issues/118661.
+Hmm, moving that file seems to actually cause that behavior. Unfortunately, since I am just wrapping the AppImage I don't know exactly if I can fix that. It seems like a state file used by Lbry's cryptocurrency, which cannot reside in the immutable Nix store. If anyone else has any ideas on how to fix this, I'd be more than happy to hear them, as I'm still pretty new to Nixpkgs.
 
-The link is broken on GH on my side, as it counts the trailing `.` as part of the URL.
+Also, sorry for the delayed response, I was still waking up and don't usually get onto my machines until I've been up for a hour or 2. I was working off of the fact that it worked in every instance when getting it into Nixpkgs.
