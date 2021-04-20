@@ -1,31 +1,40 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3.pkgs.qiling: init at 1.2.3
-Date: Tue, 20 Apr 2021 23:19:32 +0000
-Message-ID: <120006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3.pkgs.capstone: broken on aarch64
+Date: Tue, 20 Apr 2021 23:19:33 +0000
+Message-ID: <120006.patch.aa452d69a13c@nixpkgs.nixlore.dev>
+In-Reply-To: <120006@nixpkgs.nixlore.dev>
+References: <120006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120006/commits/aa452d69a13ce083cac69e392cbd07ee5f104bd4
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120006
-base-commit: cd0ffd3f5fad719586a9b2d06b1faa603da6ba8d
+ pkgs/development/python-modules/capstone/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/capstone/default.nix b/pkgs/development/python-modules/capstone/default.nix
+index af6b9031e66e..6ab2ed91fe52 100644
+--- a/pkgs/development/python-modules/capstone/default.nix
++++ b/pkgs/development/python-modules/capstone/default.nix
+@@ -1,7 +1,7 @@
+-{ stdenv
+-, lib
++{ lib
+ , buildPythonPackage
+ , capstone
++, stdenv
+ , fetchpatch
+ , fetchPypi
+ , setuptools
+@@ -33,5 +33,7 @@ buildPythonPackage rec {
+     license = licenses.bsdOriginal;
+     description = "Python bindings for Capstone disassembly engine";
+     maintainers = with maintainers; [ bennofs ris ];
++    # creates a manylinux2014-x86_64 wheel
++    broken = stdenv.isAarch64;
+   };
+ }
