@@ -1,33 +1,63 @@
-From: "mlvzk" <mlvzk@users.noreply.github.com>
+From: "mlvzk" <mlvzk@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] manix: 0.6.2 -> 0.6.3
-Date: Tue, 20 Apr 2021 00:04:36 +0000
-Message-ID: <119912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] manix: 0.6.2 -> 0.6.3
+Date: Tue, 20 Apr 2021 00:04:37 +0000
+Message-ID: <119912.patch.e1db02b6a769@nixpkgs.nixlore.dev>
+In-Reply-To: <119912@nixpkgs.nixlore.dev>
+References: <119912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119912/commits/e1db02b6a769ebab390c09d46948f7ea2c9875a4
 X-GitHub-Login: mlvzk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update manix to latest version 0.6.3.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/119912
-base-commit: f86b57d708878c671bc19346db3d9f124b75c4da
+ pkgs/tools/nix/manix/default.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix  |  4 +++-
+ 2 files changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/nix/manix/default.nix b/pkgs/tools/nix/manix/default.nix
+index 6c9f02f0e4fd..71ccebdf8c34 100644
+--- a/pkgs/tools/nix/manix/default.nix
++++ b/pkgs/tools/nix/manix/default.nix
+@@ -1,19 +1,19 @@
+-{ lib, stdenv, fetchFromGitHub, rustPlatform, darwin }:
++{ lib, stdenv, fetchFromGitHub, rustPlatform, darwin, Security }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "manix";
+-  version = "0.6.2";
++  version = "0.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "mlvzk";
+     repo  = pname;
+     rev = "v${version}";
+-    sha256 = "0fv3sgzwjsgq2h1177r8r1cl5zrfja4ll801sd0bzj3nzmkyww7p";
++    sha256 = "1b7xi8c2drbwzfz70czddc4j33s7g1alirv12dwl91hbqxifx8qs";
+   };
+ 
+-  buildInputs = lib.optional stdenv.isDarwin [ darwin.Security ];
++  buildInputs = lib.optional stdenv.isDarwin [ Security ];
+ 
+-  cargoSha256 = "0f2q3bj1cmpbma0fjhc2lc92j4al78fhrx3yc37kmbgzaza0yan5";
++  cargoSha256 = "1yivx9vzk2fvncvlkwq5v11hb9llr1zlcmy69y12q6xnd9rd8x1b";
+ 
+   meta = with lib; {
+     description = "A Fast Documentation Searcher for Nix";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 74aac662d8e1..09df78203419 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6491,7 +6491,9 @@ in
+ 
+   mandoc = callPackage ../tools/misc/mandoc { };
+ 
+-  manix = callPackage ../tools/nix/manix {};
++  manix = callPackage ../tools/nix/manix {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
+   marktext = callPackage ../applications/misc/marktext { };
+ 
