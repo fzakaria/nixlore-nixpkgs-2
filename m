@@ -1,35 +1,32 @@
-From: "nixinator" <33lockdown33@protonmail.com>
+From: "eamsden" <eamsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tk-8.6.6: demos/hello: exec: wish8.6: not found. fixes #31311
-Date: Tue, 20 Apr 2021 01:14:58 +0000
-Message-ID: <119917.patch.390b3b192d69@nixpkgs.nixlore.dev>
-In-Reply-To: <119917@nixpkgs.nixlore.dev>
-References: <119917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: 1.21.77 -> 1.23.71
+Date: Tue, 20 Apr 2021 01:26:46 +0000
+Message-ID: <119918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119917/commits/390b3b192d69a6760e8465fe781d04ef054ec438
-X-GitHub-Login: nixinator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119918
+X-GitHub-Login: eamsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tk/generic.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
+Recent security flaws in Chromium/V8 also affect brave, this updates Brave to the latest version based on fixed versions of Chromium
 
-diff --git a/pkgs/development/libraries/tk/generic.nix b/pkgs/development/libraries/tk/generic.nix
-index 57dc3dac2d09..ecb3840b2de3 100644
---- a/pkgs/development/libraries/tk/generic.nix
-+++ b/pkgs/development/libraries/tk/generic.nix
-@@ -16,6 +16,12 @@ stdenv.mkDerivation {
-     cd unix
-   '';
- 
-+  postPatch = ''
-+    for file in $(find library/demos/. -type f ! -name "*.*"); do
-+      substituteInPlace $file --replace "exec wish" "exec $out/bin/wish"
-+    done
-+  '';
-+
-   postInstall = ''
-     ln -s $out/bin/wish* $out/bin/wish
-     cp ../{unix,generic}/*.h $out/include
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/119918
+base-commit: e70b485cdbdfce5dac6aa9ebb0cee611945bfeaf
