@@ -1,46 +1,49 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/19] python3.pkgs.plugincode: init at 21.1.21
-Date: Tue, 20 Apr 2021 23:35:20 +0000
-Message-ID: <120009.patch.f72f9ff62489@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/19] python3.pkgs.typecode: init at 21.2.24
+Date: Tue, 20 Apr 2021 23:35:21 +0000
+Message-ID: <120009.patch.44559894241d@nixpkgs.nixlore.dev>
 In-Reply-To: <120009@nixpkgs.nixlore.dev>
 References: <120009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/f72f9ff62489c0438ee8196ec9a9ec7554cd271a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009/commits/44559894241d88d6f9f696c27310def847a38c52
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/plugincode/default.nix     | 47 +++++++++++++++++++
+ .../python-modules/typecode/default.nix       | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/plugincode/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/typecode/default.nix
 
-diff --git a/pkgs/development/python-modules/plugincode/default.nix b/pkgs/development/python-modules/plugincode/default.nix
+diff --git a/pkgs/development/python-modules/typecode/default.nix b/pkgs/development/python-modules/typecode/default.nix
 new file mode 100644
-index 000000000000..7270685f41b1
+index 000000000000..c1208193f017
 --- /dev/null
-+++ b/pkgs/development/python-modules/plugincode/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/typecode/default.nix
+@@ -0,0 +1,53 @@
 +{ lib
 +, fetchPypi
 +, buildPythonPackage
 +, setuptools-scm
-+, click
++, attrs
++, pdfminer
 +, commoncode
-+, pluggy
++, plugincode
++, binaryornot
++, typecode-libmagic
 +, pytestCheckHook
 +, pytest-xdist
 +}:
 +buildPythonPackage rec {
-+  pname = "plugincode";
-+  version = "21.1.21";
++  pname = "typecode";
++  version = "21.2.24";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "97b5a2c96f0365c80240be103ecd86411c68b11a16f137913cbea9129c54907a";
++    sha256 = "eaac8aee0b9c6142ad44671252ba00748202d218347d1c0451ce6cd76561e01b";
 +  };
 +
 +  dontConfigure = true;
@@ -50,9 +53,12 @@ index 000000000000..7270685f41b1
 +  ];
 +
 +  propagatedBuildInputs = [
-+    click
++    attrs
++    pdfminer
 +    commoncode
-+    pluggy
++    plugincode
++    binaryornot
++    typecode-libmagic
 +  ];
 +
 +  checkInputs = [
@@ -61,26 +67,26 @@ index 000000000000..7270685f41b1
 +  ];
 +
 +  pythonImportsCheck = [
-+    "plugincode"
++    "typecode"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A library that provides plugin functionality for ScanCode toolkit";
-+    homepage = "https://github.com/nexB/plugincode";
++    description = "Comprehensive filetype and mimetype detection using libmagic and Pygments";
++    homepage = "https://github.com/nexB/typecode";
 +    license = licenses.asl20;
 +    maintainers = teams.determinatesystems.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d243e5f3e2ab..7b7accd9b5be 100644
+index 7b7accd9b5be..607b62df10f3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5329,6 +5329,8 @@ in {
+@@ -8722,6 +8722,8 @@ in {
  
-   pluggy = callPackage ../development/python-modules/pluggy { };
+   txtorcon = callPackage ../development/python-modules/txtorcon { };
  
-+  plugincode = callPackage ../development/python-modules/plugincode { };
++  typecode = callPackage ../development/python-modules/typecode { };
 +
-   pluginbase = callPackage ../development/python-modules/pluginbase { };
+   typed-ast = callPackage ../development/python-modules/typed-ast { };
  
-   plugnplay = callPackage ../development/python-modules/plugnplay { };
+   typeguard = callPackage ../development/python-modules/typeguard { };
