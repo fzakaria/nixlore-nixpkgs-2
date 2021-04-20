@@ -1,21 +1,27 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/containers: make kernel assertion lenient
-Date: Tue, 20 Apr 2021 21:02:58 +0000
-Message-ID: <119595.c823598804@nixpkgs.nixlore.dev>
-In-Reply-To: <119595@nixpkgs.nixlore.dev>
-References: <119595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haxe_4_1,haxe_4_2: fix build on Darwin
+Date: Tue, 20 Apr 2021 21:04:31 +0000
+Message-ID: <119973.rc617030716@nixpkgs.nixlore.dev>
+In-Reply-To: <119973.rc616979008@nixpkgs.nixlore.dev>
+References: <119973@nixpkgs.nixlore.dev> <119973.rc616979008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119595#issuecomment-823598804
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119973#discussion_r617030716
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So your length check probably just saved me from some pain - I'd completely forgotten about this and accidentally made a name that was too long. I haven't applied the patch yet, only hardcoded my kernel version locally.
+> diff --git a/pkgs/development/compilers/haxe/default.nix b/pkgs/development/compilers/haxe/default.nix
+> @@ -31,7 +31,7 @@ let
+>        inherit version;
+>  
+>        buildInputs = [ zlib pcre neko ]
+> -        ++ lib.optional (lib.versionAtLeast version "4.1") [ mbedtls ]
+> +        ++ lib.optionals (lib.versionAtLeast version "4.1") ([ mbedtls ] ++ lib.optional stdenv.hostPlatform.isDarwin [ Security ])
 
-It may be good to make the assertion enabled by default when the kernel version is missing, with a separate override for disabling the check? 
+> Also: Are you sure this issue doesn't affect 4.0 or any previous version?
 
-I hadn't considered this case - where one would want the assertion to trigger but the kernel version is not set. (I suppose overriding a kernel version value could be an easier thing to do than detection with the impure env - but these are related.)
+Tested all packaged versions. 3.x and 4.0 compile fine, only 4.1 and 4.2 error out.
 
-Edit: also https://github.com/NixOS/nixpkgs/pull/97023/files if something like it ever gets merged.
+![Bildschirmfoto von 2021-04-20 22-11-11](https://user-images.githubusercontent.com/23431373/115457940-63fdd000-a225-11eb-9cff-ef877ca7f27f.png)
