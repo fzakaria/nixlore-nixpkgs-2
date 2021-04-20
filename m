@@ -1,66 +1,88 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python.pkgs.plugnplay: init at 0.5.4
-Date: Tue, 20 Apr 2021 23:10:18 +0000
-Message-ID: <120001.patch.088f388bd2a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python2.pkgs.viv-utils: init at 0.3.17
+Date: Tue, 20 Apr 2021 23:10:19 +0000
+Message-ID: <120001.patch.ba3ddfb8f74b@nixpkgs.nixlore.dev>
 In-Reply-To: <120001@nixpkgs.nixlore.dev>
 References: <120001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120001/commits/088f388bd2a6cbca5aad7e443e8cac9a6f0ca018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120001/commits/ba3ddfb8f74bdecfcc55dfd12927dc2a23057e0d
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/plugnplay/default.nix      | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/plugnplay/default.nix
+ .../python-modules/viv-utils/default.nix      | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/viv-utils/default.nix
 
-diff --git a/pkgs/development/python-modules/plugnplay/default.nix b/pkgs/development/python-modules/plugnplay/default.nix
+diff --git a/pkgs/development/python-modules/viv-utils/default.nix b/pkgs/development/python-modules/viv-utils/default.nix
 new file mode 100644
-index 000000000000..259fe96028a9
+index 000000000000..e94c96f72b0b
 --- /dev/null
-+++ b/pkgs/development/python-modules/plugnplay/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/viv-utils/default.nix
+@@ -0,0 +1,49 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, isPy3k
++, fetchFromGitHub
++, funcy
++, pefile
++, vivisect
++, intervaltree
++, setuptools
 +}:
 +buildPythonPackage rec {
-+  pname = "plugnplay";
-+  version = "0.5.4";
++  pname = "viv-utils";
++  version = "0.3.17";
++  disabled = isPy3k;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "877e2d2500a45aaf31e5175f9f46182088d3e2d64c1c6b9ff6c778ae0ee594c8";
++  src = fetchFromGitHub {
++    owner = "williballenthin";
++    repo = "viv-utils";
++    rev = "v${version}";
++    sha256 = "wZWp6PMn1to/jP6lzlY/x0IhS/0w0Ys7AdklNQ+Vmyc=";
 +  };
++
++  # argparse is provided by Python itself
++  preBuild = ''
++    sed '/"argparse",/d' -i setup.py
++  '';
++
++  propagatedBuildInputs = [
++    funcy
++    pefile
++    vivisect
++    intervaltree
++    setuptools
++  ];
 +
 +  # no tests
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "plugnplay"
++    "viv_utils"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A Generic plug-in system for python applications";
-+    homepage = "https://github.com/daltonmatos/plugnplay";
-+    license = licenses.gpl2Only;
++    description = "Utilities for working with vivisect";
++    homepage = "https://github.com/williballenthin/viv-utils";
++    license = licenses.asl20;
 +    maintainers = teams.determinatesystems.members;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cf06b199979f..0b919ba4b7d9 100644
+index 0b919ba4b7d9..3bccba1eadb8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5299,6 +5299,8 @@ in {
+@@ -8877,6 +8877,8 @@ in {
  
-   pluginbase = callPackage ../development/python-modules/pluginbase { };
+   vivisect = callPackage ../development/python-modules/vivisect { };
  
-+  plugnplay = callPackage ../development/python-modules/plugnplay { };
++  viv-utils = callPackage ../development/python-modules/viv-utils { };
 +
-   plugwise = callPackage ../development/python-modules/plugwise { };
+   vmprof = callPackage ../development/python-modules/vmprof { };
  
-   plum-py = callPackage ../development/python-modules/plum-py { };
+   vncdo = callPackage ../development/python-modules/vncdo { };
