@@ -1,27 +1,26 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Melkor333" <Melkor333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] funkin: init at unstable-2021-04-02
-Date: Mon, 19 Apr 2021 19:04:42 +0000
-Message-ID: <116800.rc616105664@nixpkgs.nixlore.dev>
-In-Reply-To: <116800.rc615983491@nixpkgs.nixlore.dev>
-References: <116800@nixpkgs.nixlore.dev> <116800.rc615983491@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 100: openssh-8.4p1: 1 advisory [7.1]
+Date: Tue, 20 Apr 2021 05:40:36 +0000
+Message-ID: <116904.c822988567@nixpkgs.nixlore.dev>
+In-Reply-To: <116904@nixpkgs.nixlore.dev>
+References: <116904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116800#discussion_r616105664
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116904#issuecomment-822988567
+X-GitHub-Login: Melkor333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/funkin/default.nix b/pkgs/games/funkin/default.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +
-> +    export HOME=$PWD
-> +    export HXCPP_COMPILE_THREADS=${if enableParallelBuilding then "$NIX_BUILD_CORES" else "1"}
+I see that openssh 8.5 is in the repos, so I assume this issue should be fixed by https://github.com/NixOS/nixpkgs/pull/116431?
 
-This should be pretty easy to do by adding a `setupHook` to the haxe* derivations.
+The packages `openssh_hpn`  and `openssh_gssapi` are still on version `8.4p1` but in the [default.nix](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/tools/networking/openssh/default.nix) file it is marked as:
+```
+    extraMeta.knownVulnerabilities = [
+      "CVE-2021-28041"
+    ];
+```
+
+Question is, can this Ticket be closed or is still some action necessary / desired?
+
+(cherrypick for 20.09 is also done: https://github.com/NixOS/nixpkgs/commit/8aabb847ab9350d94435454d21443a874fe289cd)
