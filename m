@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [staging-next] python3Packages:*, fixes
-Date: Tue, 20 Apr 2021 21:30:05 +0000
-Message-ID: <119819.c823612250@nixpkgs.nixlore.dev>
-In-Reply-To: <119819@nixpkgs.nixlore.dev>
-References: <119819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linode-cli: enable/add test; add bash auto-completion
+Date: Tue, 20 Apr 2021 21:32:28 +0000
+Message-ID: <119954.rc617046370@nixpkgs.nixlore.dev>
+In-Reply-To: <119954.rc617029802@nixpkgs.nixlore.dev>
+References: <119954@nixpkgs.nixlore.dev> <119954.rc617029802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119819#issuecomment-823612250
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119954#discussion_r617046370
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i got more changes coming
+> diff --git a/pkgs/tools/virtualization/linode-cli/default.nix b/pkgs/tools/virtualization/linode-cli/default.nix
+> @@ -48,14 +49,21 @@ buildPythonApplication rec {
+> [...]
+> +  doInstallCheck = true;
+> +  installCheckPhase = ''
+> +    $out/bin/linode-cli --skip-config --version | grep ${version} > /dev/null
+> +  '';
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
+> +  postInstall = ''
+> +    installShellCompletion --bash --name linode-cli.bash <($out/bin/linode-cli --skip-config completion bash)
+
+Done.
