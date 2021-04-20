@@ -1,15 +1,17 @@
 From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backport oauth2_proxy: 6.0.0 -> 7.0.1 [security]
-Date: Tue, 20 Apr 2021 09:54:44 +0000
-Message-ID: <119795.closed.1618912484@nixpkgs.nixlore.dev>
-In-Reply-To: <119795@nixpkgs.nixlore.dev>
-References: <119795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oauth2_proxy: rename to oauth2-proxy
+Date: Tue, 20 Apr 2021 09:55:55 +0000
+Message-ID: <119798.c823145796@nixpkgs.nixlore.dev>
+In-Reply-To: <119798@nixpkgs.nixlore.dev>
+References: <119798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119798#issuecomment-823145796
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Should we also rename the module?
+
+Probably, but I'd like that to be a separate PR.
