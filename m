@@ -1,27 +1,27 @@
-From: "mlvzk" <mlvzk@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] manix: 0.6.2 -> 0.6.3
-Date: Tue, 20 Apr 2021 20:38:06 +0000
-Message-ID: <119912.rc617015687@nixpkgs.nixlore.dev>
-In-Reply-To: <119912.rc616863081@nixpkgs.nixlore.dev>
-References: <119912@nixpkgs.nixlore.dev> <119912.rc616863081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/seafile: init service
+Date: Tue, 20 Apr 2021 20:38:10 +0000
+Message-ID: <119719.rc617015720@nixpkgs.nixlore.dev>
+In-Reply-To: <119719.rc615518401@nixpkgs.nixlore.dev>
+References: <119719@nixpkgs.nixlore.dev> <119719.rc615518401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119912#discussion_r617015687
-X-GitHub-Login: mlvzk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r617015720
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/manix/default.nix b/pkgs/tools/nix/manix/default.nix
-> @@ -2,18 +2,18 @@
+> diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
+> @@ -0,0 +1,272 @@
 > [...]
->      owner = "mlvzk";
->      repo  = pname;
->      rev = "v${version}";
-> -    sha256 = "0fv3sgzwjsgq2h1177r8r1cl5zrfja4ll801sd0bzj3nzmkyww7p";
-> +    sha256 = "1b7xi8c2drbwzfz70czddc4j33s7g1alirv12dwl91hbqxifx8qs";
->    };
->  
->    buildInputs = lib.optional stdenv.isDarwin [ darwin.Security ];
+> +
+> +    with open('${cfg.seahubSecretKeyFile}') as f:
+> +        SECRET_KEY = f.readline().rstrip()
+> +
+> +    ${cfg.seahubExtraConf}
+> +  '';
+> +
+> +  seafRoot = "/var/lib/seafile"; # hardcode it due to dynamicuser
 
-Done https://github.com/NixOS/nixpkgs/pull/119912/commits/e1db02b6a769ebab390c09d46948f7ea2c9875a4
+@SuperSandro2000 did you have some specific permissions issues in mind? I think I get what you're saying... but if `DynamicUser` works maybe we should ship with that.
