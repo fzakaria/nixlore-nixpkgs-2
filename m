@@ -1,78 +1,31 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.pyimpfuzzy: init at 0.5
-Date: Tue, 20 Apr 2021 23:16:28 +0000
-Message-ID: <120004.patch.42e6bf227edf@nixpkgs.nixlore.dev>
-In-Reply-To: <120004@nixpkgs.nixlore.dev>
-References: <120004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zoekt: init at unstable-2021-03-17
+Date: Tue, 20 Apr 2021 23:17:29 +0000
+Message-ID: <120005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120004/commits/42e6bf227edfa61ab3eb8c81d19af64d73252b2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120005
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyimpfuzzy/default.nix     | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyimpfuzzy/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pyimpfuzzy/default.nix b/pkgs/development/python-modules/pyimpfuzzy/default.nix
-new file mode 100644
-index 000000000000..43e1a1a2b82f
---- /dev/null
-+++ b/pkgs/development/python-modules/pyimpfuzzy/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, ssdeep
-+, pefile
-+}:
-+buildPythonPackage rec {
-+  pname = "pyimpfuzzy";
-+  version = "0.5";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "da9796df302db4b04a197128637f84988f1882f1e08fdd69bbf9fdc6cfbaf349";
-+  };
-+
-+  buildInputs = [
-+    ssdeep
-+  ];
-+
-+  propagatedBuildInputs = [
-+    pefile
-+  ];
-+
-+  # no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "pyimpfuzzy"
-+  ];
-+
-+  meta = with lib; {
-+    description = "A Python module which calculates and compares the impfuzzy (import fuzzy hashing)";
-+    homepage = "https://github.com/JPCERTCC/impfuzzy";
-+    license = licenses.gpl2Only;
-+    maintainers = teams.determinatesystems.members;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 01219719acc6..42321ed393c3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5936,6 +5936,10 @@ in {
- 
-   PyICU = callPackage ../development/python-modules/pyicu { };
- 
-+  pyimpfuzzy = callPackage ../development/python-modules/pyimpfuzzy {
-+    inherit (pkgs) ssdeep;
-+  };
-+
-   pyinotify = callPackage ../development/python-modules/pyinotify { };
- 
-   pyinputevent = callPackage ../development/python-modules/pyinputevent { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120005
+base-commit: 4f8cfd1c2e307576c7a88934e1ff42a8d46388f5
