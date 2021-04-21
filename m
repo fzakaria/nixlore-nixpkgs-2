@@ -1,38 +1,43 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] matrix-synapse: 1.32.1 -> 1.32.2
-Date: Wed, 21 Apr 2021 12:40:23 +0000
-Message-ID: <120052.patch.d0114b8750b5@nixpkgs.nixlore.dev>
-In-Reply-To: <120052@nixpkgs.nixlore.dev>
-References: <120052@nixpkgs.nixlore.dev>
+Subject: Outputs seem to be writable during installCheckPhase
+Date: Wed, 21 Apr 2021 12:44:39 +0000
+Message-ID: <120053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120052/commits/d0114b8750b5b6fac2f2394d1beea5204c469dec
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120053
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/matrix-org/synapse/releases/tag/v1.32.2
-(cherry picked from commit 554a42d92c7ac260c199c7dde21133e513686699)
----
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index bebec4ec4ae5..df2461b7db62 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -10,11 +10,11 @@ let
- in
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.32.1";
-+  version = "1.32.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-A9ZWoZq+ZeUeQkqb84q1PG7BEBL2sVyG3qwRq0AqsNk=";
-+    sha256 = "sha256-Biwj/zORBsU8XvpMMlSjR3Nqx0q1LqaSX/vX+UDeXI8=";
-   };
- 
-   patches = [
+Badly written packages can modify the outputs during `installCheckPhase`. Packages won't be writable after the derivation completes, so the install check is not representative
+
+**To Reproduce**
+Steps to reproduce the behavior:
+
+1. `nix-build --expr 'with import ./. {}; stdenv.mkDerivation { name = "x"; dontUnpack = true; doInstallCheck = true; installPhase = "mkdir $out"; installCheckPhase = "echo a >$out/a"; }'`
+2. observe that it succeeds
+3. `cat result/a`
+4. observe that the package has a file that _probably_ shouldn't exist
+
+**Expected behavior**
+
+The build fails because the program tried to write to an output.
+
+In `nixpkgs` this could be achieved with `chmod a-w`, except for stubborn packages that try really hard to write to their installation. A paranoid implementation could hash the files and check afterwards. Finally, Nix itself could provide a feature to make an output read-only when the builder requests it. This may not work on all platforms though.
+
+**Metadata**
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+ - stdenv
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/120053
