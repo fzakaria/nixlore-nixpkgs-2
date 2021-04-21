@@ -1,27 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nvme-cli: 1.13 -> 1.14 and remove myself as maintainer
-Date: Wed, 21 Apr 2021 22:05:50 +0000
-Message-ID: <120088.rc617919134@nixpkgs.nixlore.dev>
-In-Reply-To: <120088.patch.5cbd461845b6@nixpkgs.nixlore.dev>
-References: <120088@nixpkgs.nixlore.dev> <120088.patch.5cbd461845b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-review: 2.5.0 -> 2.6.0
+Date: Wed, 21 Apr 2021 22:07:25 +0000
+Message-ID: <120108.rc617920352@nixpkgs.nixlore.dev>
+In-Reply-To: <120108.patch.b07b0deed543@nixpkgs.nixlore.dev>
+References: <120108@nixpkgs.nixlore.dev> <120108.patch.b07b0deed543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120088#discussion_r617919134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120108#discussion_r617920352
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvme-cli/default.nix b/pkgs/os-specific/linux/nvme-cli/default.nix
-> @@ -35,6 +35,6 @@ stdenv.mkDerivation rec {
->      '';
->      license = licenses.gpl2Plus;
->      platforms = platforms.linux;
-> -    maintainers = with maintainers; [ primeos tavyc ];
-> +    maintainers = with maintainers; [ tavyc ];
+> diff --git a/pkgs/tools/package-management/nixpkgs-review/default.nix b/pkgs/tools/package-management/nixpkgs-review/default.nix
+> @@ -7,19 +7,21 @@
+> [...]
+> +    sha256 = "sha256-096oSvc9DidURGKE0FNEBOQz82+RGg6aJo8o9HhaSp0=";
+>    };
+>  
+>    makeWrapperArgs = [
+>      "--prefix" "PATH" ":" (lib.makeBinPath [ nixFlakes git ])
+>    ];
+>  
+> +  checkInputs = [ python3.pkgs.pytest nixFlakes git ];
 
-Not that I use the tool a lot, but I now some stuff about NVME:
-
-```suggestion
-    maintainers = with maintainers; [ mic92 ];
-```
+You cannot run tests inside nix sandbox actually anymore. This should just disable tests.
