@@ -1,32 +1,36 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diffutils: name -> pname
-Date: Wed, 21 Apr 2021 20:45:46 +0000
-Message-ID: <120107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diffutils: name -> pname
+Date: Wed, 21 Apr 2021 20:45:47 +0000
+Message-ID: <120107.patch.f28239c54a6a@nixpkgs.nixlore.dev>
+In-Reply-To: <120107@nixpkgs.nixlore.dev>
+References: <120107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120107/commits/f28239c54a6af9e7bcf971ad94892331e66866e3
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-According to the manual, this is preferred for packages in Nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120107
-base-commit: b28a233fef4fe30107fe46bcc790cd43486dfef1
+ pkgs/tools/text/diffutils/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/diffutils/default.nix b/pkgs/tools/text/diffutils/default.nix
+index bcb7fad58dad..d95e7ae399db 100644
+--- a/pkgs/tools/text/diffutils/default.nix
++++ b/pkgs/tools/text/diffutils/default.nix
+@@ -6,10 +6,11 @@
+ # files.
+ 
+ stdenv.mkDerivation rec {
+-  name = "diffutils-3.7";
++  pname = "diffutils";
++  version = "3.7";
+ 
+   src = fetchurl {
+-    url = "mirror://gnu/diffutils/${name}.tar.xz";
++    url = "mirror://gnu/diffutils/diffutils-${version}.tar.xz";
+     sha256 = "09isrg0isjinv8c535nxsi1s86wfdfzml80dbw41dj9x3hiad9xk";
+   };
+ 
