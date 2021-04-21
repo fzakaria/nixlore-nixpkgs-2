@@ -1,25 +1,31 @@
-From: "x80486" <x80486@users.noreply.github.com>
+From: "caugner" <caugner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?gimme-aws-creds_=E2=80=93_for_Linux_et_al.?=
-Date: Wed, 21 Apr 2021 13:32:16 +0000
-Message-ID: <120062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains.phpstorm: 2021.1 -> 2021.1.1
+Date: Wed, 21 Apr 2021 13:38:29 +0000
+Message-ID: <120063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120062
-X-GitHub-Login: x80486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120063
+X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project Description
+###### Motivation for this change
 
-`gimme-aws-creds` is a CLI that utilizes an [Okta](https://www.okta.com/) IdP via SAML to acquire temporary AWS credentials via AWS STS.
+###### Things done
 
-## Metadata
-
-* Homepage URL: https://github.com/Nike-Inc/gimme-aws-creds
-* Source URL: https://github.com/Nike-Inc/gimme-aws-creds
-* License: Apache License, Version 2.0
-* Platforms: Unix, Linux, Darwin
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/120062
+GitHub: https://github.com/NixOS/nixpkgs/pull/120063
+base-commit: 93184413f2180ce79d53df91df4d43c2e8f931aa
