@@ -1,17 +1,31 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unable to resume from suspend
-Date: Wed, 21 Apr 2021 23:49:56 +0000
-Message-ID: <119843.c824436789@nixpkgs.nixlore.dev>
-In-Reply-To: <119843@nixpkgs.nixlore.dev>
-References: <119843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add couple python dependencies
+Date: Wed, 21 Apr 2021 23:53:43 +0000
+Message-ID: <119573.rc617969140@nixpkgs.nixlore.dev>
+In-Reply-To: <119573.patch.ff795a714b54@nixpkgs.nixlore.dev>
+References: <119573@nixpkgs.nixlore.dev> <119573.patch.ff795a714b54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119843#issuecomment-824436789
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119573#discussion_r617969140
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have this issue on and off with an AMD RX 5700XT and I also believe this is caused by the amdgpu driver.
+> diff --git a/pkgs/development/python-modules/pysmart-smartx/default.nix b/pkgs/development/python-modules/pysmart-smartx/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  # tests require contextlib.nested
+> +  doCheck = !isPy3k;
+> +
+> +  checkInputs = [ pytest mock ];
+> +
+> +  checkPhase = ''
+> +    py.test $src/pySMART/test
 
-edit: hibernating/suspending few times is enough to trigger the bug. The number of times I can suspend/hibernate varies before my desktop session is unusable (Sway) and my USB devices stop working.
+```suggestion
+    py.test test
+```
+
+Does pytest not find the test directory automatically? Also this could use pytestCheckHook.
