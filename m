@@ -1,33 +1,57 @@
-From: "hdhog" <hdhog@users.noreply.github.com>
+From: "hdhog" <hdhog@hdhog.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-chglog: 0.9.1 -> 0.14.2
-Date: Wed, 21 Apr 2021 18:09:07 +0000
-Message-ID: <120097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git-chglog: 0.9.1 -> 0.14.2
+Date: Wed, 21 Apr 2021 18:09:08 +0000
+Message-ID: <120097.patch.486b0494027a@nixpkgs.nixlore.dev>
+In-Reply-To: <120097@nixpkgs.nixlore.dev>
+References: <120097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120097/commits/486b0494027a330f225e15931e308e9ba37a41bc
 X-GitHub-Login: hdhog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update git-chglog version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120097
-base-commit: b14062b75c4e8ef4dd4110282f7105be87f681d7
+ .../git-and-tools/git-chglog/default.nix      | 23 +++++++++++++------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-chglog/default.nix b/pkgs/applications/version-management/git-and-tools/git-chglog/default.nix
+index 05d5dfe96056..c4cf2395f689 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-chglog/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-chglog/default.nix
+@@ -1,18 +1,27 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
++{ lib, fetchFromGitHub, buildGoModule }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "git-chglog";
+-  version = "0.9.1";
+-
+-  goPackagePath = "github.com/git-chglog/git-chglog";
++  version = "0.14.2";
+ 
+   src = fetchFromGitHub {
+     owner = "git-chglog";
+     repo = "git-chglog";
+-    rev = version;
+-    sha256 = "08x7w1jlvxxvwnz6pvkjmfd3nqayd8n15r9jbqi2amrp31z0gq0p";
++    rev = "v${version}";
++    sha256 = "124bqywkj37gv61fswgrg528bf3rjqms1664x22lkn0sqh22zyv1";
+   };
+ 
++  vendorSha256 = "09zjypmcc3ra7sw81q1pbbrlpxxp4k00p1cfkrrih8wvb25z89h5";
++
++  buildPhase = ''
++    VERSION=${version} make build
++  '';
++
++  installPhase = ''
++    install -Dm0755 git-chglog $out/bin/git-chglog
++    ./git-chglog --version
++  '';
++
+   meta = with lib; {
+     description = "CHANGELOG generator implemented in Go (Golang)";
+     license = licenses.mit;
