@@ -1,22 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] zoom-us: 5.6.13632.0328 -> 5.6.16775.0418
-Date: Wed, 21 Apr 2021 09:41:47 +0000
-Message-ID: <120038.c823928178@nixpkgs.nixlore.dev>
-In-Reply-To: <120038@nixpkgs.nixlore.dev>
-References: <120038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] python3.pkgs.scancode-toolkit: init at 21.3.31
+Date: Wed, 21 Apr 2021 09:42:07 +0000
+Message-ID: <120009.rc617365634@nixpkgs.nixlore.dev>
+In-Reply-To: <120009.patch.4c77db5984d0@nixpkgs.nixlore.dev>
+References: <120009@nixpkgs.nixlore.dev> <120009.patch.4c77db5984d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120038#issuecomment-823928178
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009#discussion_r617365634
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120038` at d6c2346b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/extractcode/default.nix b/pkgs/development/python-modules/extractcode/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  ];
+> +
+> +  # * cli test tests the cli which we can't do until after install
+> +  # * test_uncompress_* wants to use a binary to extract instead of the provided library
+> +  checkPhase = ''
+> +    pytest --ignore=tests/test_extractcode_cli.py \
+> +      -k 'not test_uncompress_lz4_basic and not test_extract_tarlz4_basic'
+> +  '';
 
-  1 package failed to build:
-
-- zoom-us <https://gist.github.com/fc6fe9837655de97e10ebe303a4d9b63>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+```suggestion
+  disabledTestPaths = [
+    "tests/test_extractcode_cli.py"
+  ];
+  
+  disabledTests = [
+    "test_uncompress_lz4_basic"
+    "test_extract_tarlz4_basic"
+  ];
+```
