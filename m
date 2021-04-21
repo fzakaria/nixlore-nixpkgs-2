@@ -1,27 +1,31 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cagebreak: 1.6.0 -> 1.7.0
-Date: Wed, 21 Apr 2021 05:34:16 +0000
-Message-ID: <119963.rc617212043@nixpkgs.nixlore.dev>
-In-Reply-To: <119963.rc617160189@nixpkgs.nixlore.dev>
-References: <119963@nixpkgs.nixlore.dev> <119963.rc617160189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rubyPackages: update
+Date: Wed, 21 Apr 2021 05:36:17 +0000
+Message-ID: <120025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119963#discussion_r617212043
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120025
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/cagebreak/default.nix b/pkgs/applications/window-managers/cagebreak/default.nix
-> @@ -3,25 +3,29 @@
-> [...]
-> +  version = "1.7.0";
->  
->    src = fetchFromGitHub {
->      owner = "project-repo";
->      repo = "cagebreak";
->      rev = version;
-> -    hash = "sha256-F7fqDVbJS6pVgmj6C1/l9PAaz5yzcYpaq6oc6a6v/Qk=";
-> +    sha256 = "10ps59dbvxalkdy0rs67k4dgkhy16xspdwpxl551dcxrgcj2740y";
+###### Motivation for this change
 
-I didn't get the memo on that one, source?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120025
+base-commit: c15541a27c843da516baa058bc790240013c3bc0
