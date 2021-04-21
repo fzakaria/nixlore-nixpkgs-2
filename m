@@ -1,27 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.woodblock: init at 0.1.7
-Date: Wed, 21 Apr 2021 00:30:16 +0000
-Message-ID: <120003.rc617121696@nixpkgs.nixlore.dev>
-In-Reply-To: <120003.patch.f688feca4122@nixpkgs.nixlore.dev>
-References: <120003@nixpkgs.nixlore.dev> <120003.patch.f688feca4122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cyclonedx-python: init at 0.4.3
+Date: Wed, 21 Apr 2021 00:31:46 +0000
+Message-ID: <120002.rc617122144@nixpkgs.nixlore.dev>
+In-Reply-To: <120002.patch.e8203228e6e1@nixpkgs.nixlore.dev>
+References: <120002@nixpkgs.nixlore.dev> <120002.patch.e8203228e6e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120003#discussion_r617121696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120002#discussion_r617122144
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/woodblock/default.nix b/pkgs/development/python-modules/woodblock/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    click
-> +    multimethod
-> +    numpy
-> +  ];
-> +
+> diff --git a/pkgs/development/python-modules/requirements-parser/default.nix b/pkgs/development/python-modules/requirements-parser/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib
+> +, buildPythonPackage
+> +, fetchPypi
+> +, nose
+> +}:
+> +buildPythonPackage rec {
 
-Missing checkPhase and pythonImportsCheck.
+```suggestion
+}:
+
+buildPythonPackage rec {
+```
