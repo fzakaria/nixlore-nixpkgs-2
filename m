@@ -1,20 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dropwatch. 1.5.1 -> 1.5.3
-Date: Wed, 21 Apr 2021 01:00:21 +0000
-Message-ID: <119989.rc617130677@nixpkgs.nixlore.dev>
-In-Reply-To: <119989.patch.65c5d2c8b557@nixpkgs.nixlore.dev>
-References: <119989@nixpkgs.nixlore.dev> <119989.patch.65c5d2c8b557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kicad: 5.1.9 -> 5.1.10; plus bunch of cleanup
+Date: Wed, 21 Apr 2021 01:01:20 +0000
+Message-ID: <119986.rc617130935@nixpkgs.nixlore.dev>
+In-Reply-To: <119986.patch.e2661b00f7b8@nixpkgs.nixlore.dev>
+References: <119986@nixpkgs.nixlore.dev> <119986.patch.e2661b00f7b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119989#discussion_r617130677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119986#discussion_r617130935
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/dropwatch/default.nix b/pkgs/os-specific/linux/dropwatch/default.nix
-> @@ -25,6 +42,6 @@ stdenv.mkDerivation rec {
->      homepage = "https://github.com/nhorman/dropwatch";
->      license = licenses.gpl2;
+> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+> @@ -193,14 +194,31 @@ stdenv.mkDerivation rec {
+> [...]
+>      "--set-default KICAD_TEMPLATE_DIR ${templates}/share/kicad/template"
+>      "--prefix KICAD_TEMPLATE_DIR : ${symbols}/share/kicad/template"
+>      "--prefix KICAD_TEMPLATE_DIR : ${footprints}/share/kicad/template"
+>    ]
+> -  ++ optionals (with3d) [ "--set-default KISYS3DMOD ${packages3d}/share/kicad/modules/packages3d" ]
+> +  ++ optionals (stable && with3d) [ "--set-default KISYS3DMOD ${packages3d}/share/kicad/modules/packages3d" ]
+> +  ++ optionals (!stable)
+> +  [
 
-gpl2Only or gpl2Plus?
+```suggestion
+  ] ++ optionals (!stable) [
+```
