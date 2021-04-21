@@ -1,43 +1,32 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Outputs seem to be writable during installCheckPhase
-Date: Wed, 21 Apr 2021 12:44:39 +0000
-Message-ID: <120053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-docs: when to prefer passthru.tests over installCheckPhase
+Date: Wed, 21 Apr 2021 12:45:19 +0000
+Message-ID: <119731.rc617498725@nixpkgs.nixlore.dev>
+In-Reply-To: <119731.patch.d09e0be1c487@nixpkgs.nixlore.dev>
+References: <119731@nixpkgs.nixlore.dev> <119731.patch.d09e0be1c487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119731#discussion_r617498725
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+> @@ -134,7 +134,33 @@ Attribute Set `lib.platforms` defines [various common lists](https://github.com/
+> [...]
+> +
+> +Tests that are part of the source package are often executed in the `installCheckPhase`.
+> +
+> +Prefer `passthru.tests` for tests that are introduced in nixpkgs because:
+> +
+> +* `passthru.tests` tests the 'real' package, independently from the environment in which it was built
+> +* we can run `passthru.tests` independently
+> +* `installCheckPhase` adds overhead to each build
 
-Badly written packages can modify the outputs during `installCheckPhase`. Packages won't be writable after the derivation completes, so the install check is not representative
-
-**To Reproduce**
-Steps to reproduce the behavior:
-
-1. `nix-build --expr 'with import ./. {}; stdenv.mkDerivation { name = "x"; dontUnpack = true; doInstallCheck = true; installPhase = "mkdir $out"; installCheckPhase = "echo a >$out/a"; }'`
-2. observe that it succeeds
-3. `cat result/a`
-4. observe that the package has a file that _probably_ shouldn't exist
-
-**Expected behavior**
-
-The build fails because the program tried to write to an output.
-
-In `nixpkgs` this could be achieved with `chmod a-w`, except for stubborn packages that try really hard to write to their installation. A paranoid implementation could hash the files and check afterwards. Finally, Nix itself could provide a feature to make an output read-only when the builder requests it. This may not work on all platforms though.
-
-**Metadata**
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
- - stdenv
-# a list of nixos modules affected by the problem
-module:
+```suggestion
+* `installCheckPhase` adds overhead to each build
+* `installCheckPhase` can write to the package
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/120053
+https://github.com/NixOS/nixpkgs/issues/120053
