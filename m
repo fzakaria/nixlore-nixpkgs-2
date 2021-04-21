@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorex: init at 0.3.0
-Date: Wed, 21 Apr 2021 00:37:44 +0000
-Message-ID: <120000.c823693222@nixpkgs.nixlore.dev>
-In-Reply-To: <120000@nixpkgs.nixlore.dev>
-References: <120000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] honeytrap: init at unstable-2020-12-10
+Date: Wed, 21 Apr 2021 00:37:53 +0000
+Message-ID: <119999.rc617124089@nixpkgs.nixlore.dev>
+In-Reply-To: <119999.patch.444ea090dafb@nixpkgs.nixlore.dev>
+References: <119999@nixpkgs.nixlore.dev> <119999.patch.444ea090dafb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120000#issuecomment-823693222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119999#discussion_r617124089
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And PR number 120000. 🎉
+> diff --git a/pkgs/tools/security/honeytrap/default.nix b/pkgs/tools/security/honeytrap/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib
+> +, buildGoModule
+> +, fetchFromGitHub
+> +}:
+> +buildGoModule {
+
+```suggestion
+}:
+
+buildGoModule {
+```
