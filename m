@@ -1,31 +1,19 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/tools/networking/anevicon/default.nix
-Date: Wed, 21 Apr 2021 10:10:53 +0000
-Message-ID: <120043.patch.5de753630495@nixpkgs.nixlore.dev>
-In-Reply-To: <120043@nixpkgs.nixlore.dev>
-References: <120043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] controller-tools: init at 0.5.0
+Date: Wed, 21 Apr 2021 10:11:49 +0000
+Message-ID: <120042.c823946852@nixpkgs.nixlore.dev>
+In-Reply-To: <120042@nixpkgs.nixlore.dev>
+References: <120042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120043/commits/5de753630495c5ffe9124e61f8e08b292ba49ec4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120042#issuecomment-823946852
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/anevicon/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 120042` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/anevicon/default.nix b/pkgs/tools/networking/anevicon/default.nix
-index 189ba1d35e09..95a4bbe9fb88 100644
---- a/pkgs/tools/networking/anevicon/default.nix
-+++ b/pkgs/tools/networking/anevicon/default.nix
-@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "1g15v13ysx09fy0b8qddw5fwql2pvwzc2g2h1ndhzpxvfy7fzpr1";
- 
--  buildInputs = lib.optional stdenv.isDarwin Security;
-+  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
- 
-   cargoPatches = [
-     # Add Cargo.lock file, https://github.com/rozgo/anevicon/pull/1
+  1 package failed to build:
+
+- controller-tools
