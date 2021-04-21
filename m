@@ -1,36 +1,36 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoekt: init at unstable-2021-03-17
-Date: Wed, 21 Apr 2021 18:33:37 +0000
-Message-ID: <120005.rc617787329@nixpkgs.nixlore.dev>
-In-Reply-To: <120005.rc617120312@nixpkgs.nixlore.dev>
-References: <120005@nixpkgs.nixlore.dev> <120005.rc617120312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sasquatch: 4.3 -> 4.4
+Date: Wed, 21 Apr 2021 18:38:00 +0000
+Message-ID: <119996.rc617790072@nixpkgs.nixlore.dev>
+In-Reply-To: <119996.rc617125434@nixpkgs.nixlore.dev>
+References: <119996@nixpkgs.nixlore.dev> <119996.rc617125434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120005#discussion_r617787329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119996#discussion_r617790072
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/zoekt/default.nix b/pkgs/tools/text/zoekt/default.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/tools/filesystems/sasquatch/default.nix b/pkgs/tools/filesystems/sasquatch/default.nix
+> @@ -1,34 +1,45 @@
 > [...]
-> +    sha256 = "JdORh6bRdHsAYwsmdKY0OUavXfu3HsPQFkQjRBkcMBo=";
-> +  };
-> +
-> +  vendorSha256 = "d+Xvl6fleMO0frP9qr5tZgkzsnH5lPELwmEQEspD22M=";
-> +
-> +  checkInputs = [
-> +    git
-> +  ];
+> +      # NOTE: This uses my personal fork for now, until
+> +      # https://github.com/devttys0/sasquatch/pull/40 is merged.
+> +      # I, cole-h, will keep this fork available until that happens.
+> +      owner = "cole-h";
+> +      repo = "sasquatch";
+> +      rev = "6edc54705454c6410469a9cb5bc58e412779731a";
+> +      sha256 = "x+PuPYGD4Pd0fcJtlLWByGy/nggsmZkxwSXxJfPvUgo=";
+> +    } + "/patches/patch0.txt";
 
-Unfortunately, it's not:
+fetchpatch is just a wrapper around fetchurl, so it would be:
 
 ```
-=== RUN   TestFullAndShortRefNames
-    tree_test.go:434: createMultibranchRepo: execution error: exit status 127, output + mkdir repo
-        + cd repo
-        + git init
-        /bin/sh: git: not found
---- FAIL: TestFullAndShortRefNames (0.00s)
+fetchpatch {
+  url = "https://raw.githubusercontent.com/cole-h/sasquatch/6edc54705454c6410469a9cb5bc58e412779731a/patches/patch0.txt";
+  sha256 = "";
+}
 ```
+
+I like `fetchFromGitHub` better as well.
