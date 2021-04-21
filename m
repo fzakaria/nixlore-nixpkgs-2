@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xserver: set fs.inotify.max_user_instances too
-Date: Wed, 21 Apr 2021 11:52:10 +0000
-Message-ID: <120048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xserver: set fs.inotify.max_user_instances too
+Date: Wed, 21 Apr 2021 11:52:11 +0000
+Message-ID: <120048.patch.7ff18cdf3c3b@nixpkgs.nixlore.dev>
+In-Reply-To: <120048@nixpkgs.nixlore.dev>
+References: <120048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120048/commits/7ff18cdf3c3b286f57018e6f3aad23c7a2a088f0
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,24 +15,22 @@ Content-Transfer-Encoding: 8bit
 A too low number of inotify user instances causes similar problems as
 max_user_watches. Without this, my workstation keeps running into things
 like this:
-```shell
+
 $ sudo systemctl restart display-manager.service
 Failed to allocate directory watch: Too many open files
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120048
-base-commit: b3abdc9534a675da2aa7631d505a5f71ef30ecfa
+ nixos/modules/services/x11/xserver.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+index 35bd4dabb673..4dde4476d2c4 100644
+--- a/nixos/modules/services/x11/xserver.nix
++++ b/nixos/modules/services/x11/xserver.nix
+@@ -666,6 +666,7 @@ in
+     # The default max inotify watches is 8192.
+     # Nowadays most apps require a good number of inotify watches,
+     # the value below is used by default on several other distros.
++    boot.kernel.sysctl."fs.inotify.max_user_instances" = mkDefault 524288;
+     boot.kernel.sysctl."fs.inotify.max_user_watches" = mkDefault 524288;
+ 
+     systemd.defaultUnit = mkIf cfg.autorun "graphical.target";
