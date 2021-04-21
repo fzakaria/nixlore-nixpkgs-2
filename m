@@ -1,21 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "JordiPlayGames" <JordiPlayGames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] apt: init at 1.8.4
-Date: Wed, 21 Apr 2021 10:44:01 +0000
-Message-ID: <120044.c823964549@nixpkgs.nixlore.dev>
+Date: Wed, 21 Apr 2021 10:49:32 +0000
+Message-ID: <120044.c823967332@nixpkgs.nixlore.dev>
 In-Reply-To: <120044@nixpkgs.nixlore.dev>
 References: <120044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120044#issuecomment-823964549
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120044#issuecomment-823967332
+X-GitHub-Login: JordiPlayGames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thanks for fixing this! Could you squash the commits down into one and rename it `apt: init at 1.8.4` please?
-
-Result of `nixpkgs-review pr 120044` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- apt
+I cannot squash the commits, but i need to add apt to all-packages.nix.
