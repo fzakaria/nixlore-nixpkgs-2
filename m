@@ -1,17 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "greizgh" <greizgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] matrix-synapse: 1.30 -> 1.32.2
-Date: Wed, 21 Apr 2021 19:43:45 +0000
-Message-ID: <119981.c824310848@nixpkgs.nixlore.dev>
-In-Reply-To: <119981@nixpkgs.nixlore.dev>
-References: <119981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/seafile: init service
+Date: Wed, 21 Apr 2021 19:46:44 +0000
+Message-ID: <119719.rc617830751@nixpkgs.nixlore.dev>
+In-Reply-To: <119719.rc615787430@nixpkgs.nixlore.dev>
+References: <119719@nixpkgs.nixlore.dev> <119719.rc615787430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119981#issuecomment-824310848
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r617830751
+X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for noticing, apparently this was realized after my latest update here :) 
+> diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
+> @@ -0,0 +1,272 @@
+> [...]
+> +              done
+> +              rm ${seahubDir}/media/avatars
+> +              cp -rf ${pkgs.python3Packages.seahub}/media/avatars ${seahubDir}/media/
+> +              chmod -R 0755 ${seahubDir}/media/avatars
+> +              # init database
+> +              ${pkgs.python3Packages.seahub}/manage.py migrate
+> +              # create admin account
+> +              ${pkgs.expect}/bin/expect -c 'spawn ${pkgs.python3Packages.seahub}/manage.py createsuperuser --email=${cfg.adminEmail}; expect "Password: "; send "${cfg.initialAdminPassword}\r"; expect "Password (again): "; send "${cfg.initialAdminPassword}\r"; expect "Superuser created successfully."'
 
-Wondering if applying https://github.com/matrix-org/synapse/commit/d9bd62f9d1a6238b3f485caee07f9fd399b27134 would be sufficient here.
+Since this command expects the whole seafile environment to be set (seaf-server running, seafile conf dir env var, ccnet conf dir, etc) it seems more convenient to keep this here during init.
+
+edit: django 3 will provide a way to create a superuser in a non interactive way, unfortunately this is still django2 here.
