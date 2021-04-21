@@ -1,241 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: 2.6.7 -> 2.7.3
-Date: Wed, 21 Apr 2021 14:04:05 +0000
-Message-ID: <120058.c824088005@nixpkgs.nixlore.dev>
-In-Reply-To: <120058@nixpkgs.nixlore.dev>
-References: <120058@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_jenkins:_2.277.2_=E2=86=92_2.277.3?=
+Date: Wed, 21 Apr 2021 14:06:05 +0000
+Message-ID: <120067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120058#issuecomment-824088005
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120067
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120058` at 91718290 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update
 
-  473 packages marked as broken and skipped:
+###### Things done
 
-- agdaPackages.iowa-stdlib
-- aldor
-- aqemu
-- atom-beta
-- autotrace
-- bareos
-- bonfire
-- cassandra_2_1
-- cassandra_2_2
-- dockbarx
-- ...
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  5367 packages skipped due to time constraints:
-
-- AusweisApp2
-- DisnixWebService
-- Fabric (python38Packages.Fabric)
-- MIDIVisualizer
-- R
-- Sylk
-- _1password-gui
-- _3llo
-- abcl
-- abiword
-- ...
-
-  195 packages built successfully:
-
-- bcat
-- bundler
-- bundler-audit
-- colorls
-- drake
-- gist
-- git-fame
-- h
-- homesick
-- maphosts
-- matter-compiler
-- nix-top
-- nix-universal-prefetch
-- ocl-icd
-- one_gadget
-- overcommit
-- papertrail
-- puppet-lint
-- rake
-- reckon
-- redis-dump
-- ruby
-- ruby-zoom
-- rubyPackages.CFPropertyList
-- rubyPackages.RubyInline
-- rubyPackages.ZenTest
-- rubyPackages.actionmailbox
-- rubyPackages.actionmailer
-- rubyPackages.actionpack
-- rubyPackages.actiontext
-- rubyPackages.actionview
-- rubyPackages.activejob
-- rubyPackages.activemodel
-- rubyPackages.activerecord
-- rubyPackages.activestorage
-- rubyPackages.activesupport
-- rubyPackages.addressable
-- rubyPackages.ast
-- rubyPackages.atomos
-- rubyPackages.awesome_print
-- rubyPackages.bacon
-- rubyPackages.builder
-- rubyPackages.certified
-- rubyPackages.claide
-- rubyPackages.clamp
-- rubyPackages.cocoapods
-- rubyPackages.cocoapods-art
-- rubyPackages.cocoapods-clean
-- rubyPackages.cocoapods-clean_build_phases_scripts
-- rubyPackages.cocoapods-core
-- rubyPackages.cocoapods-coverage
-- rubyPackages.cocoapods-deintegrate
-- rubyPackages.cocoapods-disable-podfile-validations
-- rubyPackages.cocoapods-downloader
-- rubyPackages.cocoapods-expert-difficulty
-- rubyPackages.cocoapods-fix-react-native
-- rubyPackages.cocoapods-generate
-- rubyPackages.cocoapods-open
-- rubyPackages.cocoapods-plugins
-- rubyPackages.cocoapods-search
-- rubyPackages.cocoapods-stats
-- rubyPackages.cocoapods-testing
-- rubyPackages.cocoapods-trunk
-- rubyPackages.cocoapods-try
-- rubyPackages.cocoapods-wholemodule
-- rubyPackages.coderay
-- rubyPackages.colorator
-- rubyPackages.colored
-- rubyPackages.colored2
-- rubyPackages.concurrent-ruby
-- rubyPackages.crass
-- rubyPackages.daemons
-- rubyPackages.data_objects
-- rubyPackages.diff-lcs
-- rubyPackages.docile
-- rubyPackages.domain_name
-- rubyPackages.dotenv
-- rubyPackages.erubi
-- rubyPackages.escape
-- rubyPackages.excon
-- rubyPackages.faraday
-- rubyPackages.faraday-excon
-- rubyPackages.faraday-net_http
-- rubyPackages.faraday-net_http_persistent
-- rubyPackages.ffi
-- rubyPackages.ffi-compiler
-- rubyPackages.fog-core
-- rubyPackages.fog-json
-- rubyPackages.formatador
-- rubyPackages.forwardable-extended
-- rubyPackages.fourflusher
-- rubyPackages.fuzzy_match
-- rubyPackages.gitlab-markup
-- rubyPackages.globalid
-- rubyPackages.hashie
-- rubyPackages.highline
-- rubyPackages.hike
-- rubyPackages.hitimes
-- rubyPackages.http-accept
-- rubyPackages.http-cookie
-- rubyPackages.httpclient
-- rubyPackages.i18n
-- rubyPackages.jekyll-watch
-- rubyPackages.jmespath
-- rubyPackages.json
-- rubyPackages.json_pure
-- rubyPackages.jwt
-- rubyPackages.kramdown
-- rubyPackages.kramdown-parser-gfm
-- rubyPackages.kramdown-rfc2629
-- rubyPackages.liquid
-- rubyPackages.listen
-- rubyPackages.loofah
-- rubyPackages.mab
-- rubyPackages.magic
-- rubyPackages.mail
-- rubyPackages.marcel
-- rubyPackages.mercenary
-- rubyPackages.method_source
-- rubyPackages.mime-types
-- rubyPackages.mime-types-data
-- rubyPackages.mini_mime
-- rubyPackages.mini_portile2
-- rubyPackages.minitest
-- rubyPackages.molinillo
-- rubyPackages.multi_json
-- rubyPackages.multipart-post
-- rubyPackages.mustermann
-- rubyPackages.nanaimo
-- rubyPackages.nap
-- rubyPackages.native-package-installer
-- rubyPackages.net-scp
-- rubyPackages.net-ssh
-- rubyPackages.netrc
-- rubyPackages.nokogiri
-- rubyPackages.osx_keychain
-- rubyPackages.parallel
-- rubyPackages.parser
-- rubyPackages.pathutil
-- rubyPackages.pkg-config
-- rubyPackages.polyglot
-- rubyPackages.pry
-- rubyPackages.public_suffix
-- rubyPackages.racc
-- rubyPackages.rack
-- rubyPackages.rack-protection
-- rubyPackages.rack-test
-- rubyPackages.rails-dom-testing
-- rubyPackages.rails-html-sanitizer
-- rubyPackages.rainbow (rubyPackages_2_7.rainbow)
-- rubyPackages.rake
-- rubyPackages.rb-fsevent
-- rubyPackages.rb-inotify
-- rubyPackages.rb-readline
-- rubyPackages.red-colors
-- rubyPackages.redis
-- rubyPackages.regexp_parser
-- rubyPackages.rexml
-- rubyPackages.rouge
-- rubyPackages.rspec-core
-- rubyPackages.rspec-expectations
-- rubyPackages.rspec-mocks
-- rubyPackages.rspec-support
-- rubyPackages.rubocop-ast
-- rubyPackages.ruby-progressbar
-- rubyPackages.ruby2_keywords
-- rubyPackages.rubyzip
-- rubyPackages.safe_yaml
-- rubyPackages.simplecov
-- rubyPackages.simplecov-html
-- rubyPackages.simplecov_json_formatter
-- rubyPackages.sinatra
-- rubyPackages.slather
-- rubyPackages.slop
-- rubyPackages.sprockets
-- rubyPackages.sprockets-rails
-- rubyPackages.terminal-table
-- rubyPackages.thor
-- rubyPackages.tilt
-- rubyPackages.treetop
-- rubyPackages.tzinfo
-- rubyPackages.unf
-- rubyPackages.unf_ext
-- rubyPackages.unicode-display_width
-- rubyPackages.websocket-driver
-- rubyPackages.websocket-extensions
-- rubyPackages.xcodeproj
-- rubyPackages.xctasks
-- rubyPackages.yard
-- rubyPackages.zeitwerk
-- rubyPackages_2_6.rainbow
-- rufo
-- terraforming
-- tmuxPlugins.jump
-- wayback_machine_downloader
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120067
+base-commit: 93184413f2180ce79d53df91df4d43c2e8f931aa
