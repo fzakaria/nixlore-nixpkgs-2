@@ -1,21 +1,32 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hunter: init at 1.3.5
-Date: Wed, 21 Apr 2021 19:49:52 +0000
-Message-ID: <120084.c824314737@nixpkgs.nixlore.dev>
-In-Reply-To: <120084@nixpkgs.nixlore.dev>
-References: <120084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ipfs: fix typo in comment
+Date: Wed, 21 Apr 2021 19:53:32 +0000
+Message-ID: <120104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120084#issuecomment-824314737
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120104
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm? How did it compile for me?
+###### Motivation for this change
+This typo was introduced in 4044d81d5cea617e58ec9682f9cc447dde326850.
 
-> Result of `nixpkgs-review pr 120084` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-> 1 package built:
-> 
->     * hunter
-Despite there not being any changes in between 🤔
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120104
+base-commit: 52b2fec43ba8d39c003627fe5f7fa59195bd40f2
