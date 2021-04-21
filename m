@@ -1,17 +1,19 @@
-From: "earldouglas" <earldouglas@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_jenkins:_2.277.2_=E2=86=92_2.277.3?=
-Date: Wed, 21 Apr 2021 15:56:29 +0000
-Message-ID: <120067.r641267486@nixpkgs.nixlore.dev>
-In-Reply-To: <120067@nixpkgs.nixlore.dev>
-References: <120067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchis: 2021-02-28 -> 2021-04-20
+Date: Wed, 21 Apr 2021 15:59:26 +0000
+Message-ID: <120077.c824175540@nixpkgs.nixlore.dev>
+In-Reply-To: <120077@nixpkgs.nixlore.dev>
+References: <120077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120067#pullrequestreview-641267486
-X-GitHub-Login: earldouglas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120077#issuecomment-824175540
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 120077` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: earldouglas <earldouglas@users.noreply.github.com>
+  1 package built:
+
+- orchis
