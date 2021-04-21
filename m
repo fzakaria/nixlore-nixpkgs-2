@@ -1,35 +1,49 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vector: add afterservices option
-Date: Wed, 21 Apr 2021 05:30:29 +0000
-Message-ID: <120024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vector: add afterservices config option
+Date: Wed, 21 Apr 2021 05:30:30 +0000
+Message-ID: <120024.patch.02a7071c1474@nixpkgs.nixlore.dev>
+In-Reply-To: <120024@nixpkgs.nixlore.dev>
+References: <120024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120024/commits/02a7071c1474bace14b1e6dfe8190ca3faa40623
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The vector topology could depend on other services. If those services are not started vector will simply fail.
-My first reflex is to provide a configurable parameter for defining the services that vector will depend on.
-I had an error in production with loki.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120024
-base-commit: c15541a27c843da516baa058bc790240013c3bc0
+ nixos/modules/services/logging/vector.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/logging/vector.nix b/nixos/modules/services/logging/vector.nix
+index be36b2a41bba..a62c626aa941 100644
+--- a/nixos/modules/services/logging/vector.nix
++++ b/nixos/modules/services/logging/vector.nix
+@@ -16,6 +16,15 @@ in
+       '';
+     };
+ 
++    afterServices = mkOption {
++      type = types.listOf types.str;
++      default = [ ];
++      example = [ "loki.service" "systemd-journald.service" ];
++      description = ''
++        Your vector topology might depend on other services being started.
++      '';
++    };
++
+     settings = mkOption {
+       type = (pkgs.formats.json { }).type;
+       default = { };
+@@ -36,8 +45,8 @@ in
+     systemd.services.vector = {
+       description = "Vector event and log aggregator";
+       wantedBy = [ "multi-user.target" ];
+-      after = [ "network-online.target" ];
+-      requires = [ "network-online.target" ];
++      after = [ "network-online.target" ] ++ cfg.settings.afterServices;
++      requires = [ "network-online.target" ] ++ cfg.settings.afterServices;
+       serviceConfig =
+         let
+           format = pkgs.formats.toml { };
