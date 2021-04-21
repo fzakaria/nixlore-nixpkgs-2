@@ -1,32 +1,35 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "pborzenkov" <pborzenkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-docs: when to prefer passthru.tests over installCheckPhase
-Date: Wed, 21 Apr 2021 12:45:19 +0000
-Message-ID: <119731.rc617498725@nixpkgs.nixlore.dev>
-In-Reply-To: <119731.patch.d09e0be1c487@nixpkgs.nixlore.dev>
-References: <119731@nixpkgs.nixlore.dev> <119731.patch.d09e0be1c487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alertmanager-bot: pass version and revision variables
+Date: Wed, 21 Apr 2021 12:58:42 +0000
+Message-ID: <120054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119731#discussion_r617498725
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120054
+X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-> @@ -134,7 +134,33 @@ Attribute Set `lib.platforms` defines [various common lists](https://github.com/
-> [...]
-> +
-> +Tests that are part of the source package are often executed in the `installCheckPhase`.
-> +
-> +Prefer `passthru.tests` for tests that are introduced in nixpkgs because:
-> +
-> +* `passthru.tests` tests the 'real' package, independently from the environment in which it was built
-> +* we can run `passthru.tests` independently
-> +* `installCheckPhase` adds overhead to each build
+###### Motivation for this change
+The bot outputs its own version/revision in the log during startup and
+also in a response to the `/status` command.
 
-```suggestion
-* `installCheckPhase` adds overhead to each build
-* `installCheckPhase` can write to the package
-```
+So make sure both version and revision are set.
 
-https://github.com/NixOS/nixpkgs/issues/120053
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120054
+base-commit: 1bd1332398defdfcb819906f165d065e7cde2f5e
