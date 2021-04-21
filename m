@@ -1,34 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.yeelight: 0.6.0 -> 0.6.1
-Date: Wed, 21 Apr 2021 19:48:44 +0000
-Message-ID: <120103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.yeelight: 0.6.0 -> 0.6.1
+Date: Wed, 21 Apr 2021 19:48:45 +0000
+Message-ID: <120103.patch.842d0a821cbc@nixpkgs.nixlore.dev>
+In-Reply-To: <120103@nixpkgs.nixlore.dev>
+References: <120103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120103/commits/842d0a821cbc8ad0ae6ad092b405317713c41d90
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.6.1
-
-Change log: https://gitlab.com/stavros/python-yeelight/-/blob/master/CHANGELOG.md
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120103
-base-commit: 52b2fec43ba8d39c003627fe5f7fa59195bd40f2
+ pkgs/development/python-modules/yeelight/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/yeelight/default.nix b/pkgs/development/python-modules/yeelight/default.nix
+index 85b282566eef..9d435c1cce6b 100644
+--- a/pkgs/development/python-modules/yeelight/default.nix
++++ b/pkgs/development/python-modules/yeelight/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "yeelight";
+-  version = "0.6.0";
++  version = "0.6.1";
+   disabled = pythonOlder "3.4";
+ 
+   src = fetchFromGitLab {
+     owner = "stavros";
+     repo = "python-yeelight";
+     rev = "v${version}";
+-    sha256 = "0yycc2pdqaa9y46jycvm0p6braps7ljg2vvljngdqj2l1a2jmv7x";
++    sha256 = "sha256-LB7A8E22hyqhVBElrOwtC3IPNkyQkU7ZJ1ScqaXQ6zs=";
+   };
+ 
+   propagatedBuildInputs = [
