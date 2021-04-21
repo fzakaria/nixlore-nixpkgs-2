@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] python3.pkgs.scancode-toolkit: init at 21.3.31
-Date: Wed, 21 Apr 2021 00:14:08 +0000
-Message-ID: <120009.rc617114897@nixpkgs.nixlore.dev>
+Date: Wed, 21 Apr 2021 00:14:26 +0000
+Message-ID: <120009.rc617114965@nixpkgs.nixlore.dev>
 In-Reply-To: <120009.patch.3eb8428c86b0@nixpkgs.nixlore.dev>
 References: <120009@nixpkgs.nixlore.dev> <120009.patch.3eb8428c86b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009#discussion_r617114897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009#discussion_r617114965
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/normality/default.nix b/pkgs/development/python-modules/normality/default.nix
 > @@ -0,0 +1,32 @@
-> +{ lib
-> +, fetchPypi
-> +, buildPythonPackage
-> +, text-unidecode
-> +, chardet
-> +, banal
-> +}:
-> +buildPythonPackage rec {
+> [...]
+> +  propagatedBuildInputs = [
+> +    text-unidecode
+> +    chardet
+> +    banal
+> +  ];
+> +
+> +  # tests fail with "ModuleNotFoundError: No module named 'test.test'"
+> +  doCheck = false;
 
 ```suggestion
-}:
-
-buildPythonPackage rec {
+  doCheck = false;
+  
+  pythonImportsCheck = [ "normality" ];
 ```
