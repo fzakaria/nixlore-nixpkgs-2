@@ -1,32 +1,31 @@
-From: "netcrns" <netcrns@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] sozu: 0.11.56 -> 0.12.0, nixos/sozu: init
-Date: Wed, 21 Apr 2021 02:00:09 +0000
-Message-ID: <120010.rc617148822@nixpkgs.nixlore.dev>
-In-Reply-To: <120010.rc617128893@nixpkgs.nixlore.dev>
-References: <120010@nixpkgs.nixlore.dev> <120010.rc617128893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] laminar: use more specific license (gpl3 -> gpl3Plus)
+Date: Wed, 21 Apr 2021 02:20:53 +0000
+Message-ID: <120016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120010#discussion_r617148822
-X-GitHub-Login: netcrns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120016
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sozu/default.nix b/pkgs/servers/sozu/default.nix
-> @@ -2,16 +2,16 @@
-> [...]
-> +    sha256 = "0khacsmpr54d18vmkrkqbbp2idf137gwjv3gsilxp9s76k4cjsv1";
->    };
->  
-> -  cargoSha256 = "sha256-F5EjBWHBNaQipxCi9Kiz5UTPMU0DuRf15NIVVvhiRxY=";
-> +  cargoSha256 = "1y5xxldjccdxn31b2wzdy71jh5kdxl3jwslf1haf83jicfvzanba";
->  
->    buildInputs =
->      lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
+###### Motivation for this change
 
-that `[ Security ]` makes the build fail, complaining about the variable `Security` not being defined.
-importing it gives me this error:
-```
-error: anonymous function at /home/crns/code/repos/NixOS/nixpkgs/pkgs/servers/sozu/default.nix:1:1 called without required argument 'Security', at /home/crns/code/repos/NixOS/nixpkgs/lib/customisation.nix:69:16
-```
-what am I missing?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120016
+base-commit: 5bc2962319ca6ccbd0033c95d3e00c9fde1b67ff
