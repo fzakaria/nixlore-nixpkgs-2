@@ -1,34 +1,44 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "Taeer Bar-Yam" <taeer@bar-yam.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv/{native,nix}: add lib to cc-wrapper args
-Date: Wed, 21 Apr 2021 16:06:44 +0000
-Message-ID: <120080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv/{native,nix}: add lib to cc-wrapper args
+Date: Wed, 21 Apr 2021 16:06:45 +0000
+Message-ID: <120080.patch.0a8784d5dbe0@nixpkgs.nixlore.dev>
+In-Reply-To: <120080@nixpkgs.nixlore.dev>
+References: <120080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120080/commits/0a8784d5dbe051a6924d082b094e0b1d98209042
 X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It seems that in https://github.com/NixOS/nixpkgs/pull/110628 we forgot to make stdenv/native and stdenv/nix pass lib to cc-wrapper (this change *was* made in the other stdenvs). Someone was running into this problem on the IRC while trying to use nix on aarch64-darwin.
-
-I haven't tested this at all because I'm not actually sure when these versions of stdenv get used ("native" seems to be the cover-all for not explicitly supported systems?)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120080
-base-commit: 711dbe7dbad712aa671e25894bb5d38abe89c787
+ pkgs/stdenv/native/default.nix | 2 +-
+ pkgs/stdenv/nix/default.nix    | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/native/default.nix b/pkgs/stdenv/native/default.nix
+index b79b81253ad5..010b4141e876 100644
+--- a/pkgs/stdenv/native/default.nix
++++ b/pkgs/stdenv/native/default.nix
+@@ -129,7 +129,7 @@ in
+       name = "cc-native";
+       nativeTools = true;
+       nativeLibc = true;
+-      inherit nativePrefix;
++      inherit lib nativePrefix;
+       bintools = import ../../build-support/bintools-wrapper {
+         name = "bintools";
+         inherit stdenvNoCC nativePrefix;
+diff --git a/pkgs/stdenv/nix/default.nix b/pkgs/stdenv/nix/default.nix
+index a8311f49609a..2fb19992bc1e 100644
+--- a/pkgs/stdenv/nix/default.nix
++++ b/pkgs/stdenv/nix/default.nix
+@@ -24,6 +24,7 @@ bootStages ++ [
+       initialPath = (import ../common-path.nix) { pkgs = prevStage; };
+ 
+       cc = import ../../build-support/cc-wrapper {
++        inherit lib;
+         nativeTools = false;
+         nativePrefix = lib.optionalString hostPlatform.isSunOS "/usr";
+         nativeLibc = true;
