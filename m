@@ -1,37 +1,30 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spago: 0.20.0 -> 0.20.1
-Date: Wed, 21 Apr 2021 13:30:40 +0000
-Message-ID: <120061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.cborg: remove jailbreak
+Date: Wed, 21 Apr 2021 13:30:41 +0000
+Message-ID: <120061.patch.2d1d0dd3a7dc@nixpkgs.nixlore.dev>
+In-Reply-To: <120061@nixpkgs.nixlore.dev>
+References: <120061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120061/commits/2d1d0dd3a7dc32ffe3a491476276a6eefbd98caa
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There was a new version of `spago` released: https://github.com/purescript/spago/releases/tag/0.20.1
-
-There were a few small changes with documentation-related stuff: https://github.com/purescript/spago/pull/775
-
-cc @f-f
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120061
-base-commit: cb97f4a301e209d45bc8712d4a4fb45df7c7f510
+ pkgs/development/haskell-modules/configuration-common.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index ba6ffc56ac6f..c29e94653420 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -85,7 +85,6 @@ self: super: {
+   kademlia = dontCheck super.kademlia;
+ 
+   # Tests require older versions of tasty.
+-  cborg = (doJailbreak super.cborg).override { base16-bytestring = self.base16-bytestring_0_1_1_7; };
+   hzk = dontCheck super.hzk;
+   resolv = doJailbreak super.resolv;
+   tdigest = doJailbreak super.tdigest;
