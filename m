@@ -1,15 +1,17 @@
-From: "JordiPlayGames" <JordiPlayGames@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apt: init at 1.8.4
-Date: Wed, 21 Apr 2021 10:16:11 +0000
-Message-ID: <120044.c823949417@nixpkgs.nixlore.dev>
-In-Reply-To: <120044@nixpkgs.nixlore.dev>
-References: <120044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubygems: 3.1.3 -> 3.2.16
+Date: Wed, 21 Apr 2021 10:22:47 +0000
+Message-ID: <119932.r640902075@nixpkgs.nixlore.dev>
+In-Reply-To: <119932@nixpkgs.nixlore.dev>
+References: <119932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120044#issuecomment-823949417
-X-GitHub-Login: JordiPlayGames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119932#pullrequestreview-640902075
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#110346
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
