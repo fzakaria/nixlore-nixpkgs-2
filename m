@@ -1,32 +1,60 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.angr: don't override unicorn
-Date: Wed, 21 Apr 2021 21:07:53 +0000
-Message-ID: <120113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.angr: don't override unicorn
+Date: Wed, 21 Apr 2021 21:07:54 +0000
+Message-ID: <120113.patch.75c084447cf8@nixpkgs.nixlore.dev>
+In-Reply-To: <120113@nixpkgs.nixlore.dev>
+References: <120113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120113/commits/75c084447cf8434a420f414baefc1497472dd190
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 That's not allowed for pythonPackages.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120113
-base-commit: f37c7c7ba83418844624e9f40f0836b98dac684a
+ .../development/python-modules/angr/default.nix | 17 ++---------------
+ 1 file changed, 2 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index ba0b3b68be26..616f78b89b63 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -27,20 +27,6 @@
+ , unicorn
+ }:
+ 
+-let
+-  # Only the pinned release in setup.py works properly
+-  unicorn' = unicorn.overridePythonAttrs (old: rec {
+-      pname = "unicorn";
+-      version = "1.0.2-rc4";
+-      src =  fetchFromGitHub {
+-        owner = "unicorn-engine";
+-        repo = pname;
+-        rev = version;
+-        sha256 = "17nyccgk7hpc4hab24yn57f1xnmr7kq4px98zbp2bkwcrxny8gwy";
+-    };
+-  });
+-in
+-
+ buildPythonPackage rec {
+   pname = "angr";
+   version = "9.0.6281";
+@@ -76,7 +62,7 @@ buildPythonPackage rec {
+     sqlalchemy
+     rpyc
+     sortedcontainers
+-    unicorn'
++    unicorn
+   ];
+ 
+   # Tests have additional requirements, e.g., pypcode and angr binaries
+@@ -89,5 +75,6 @@ buildPythonPackage rec {
+     homepage = "https://angr.io/";
+     license = with licenses; [ bsd2 ];
+     maintainers = with maintainers; [ fab ];
++    broken = true; # https://github.com/angr/angr/issues/2541
+   };
+ }
