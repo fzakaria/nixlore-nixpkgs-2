@@ -1,15 +1,31 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nnn: don't make supported tools a requirement
-Date: Wed, 21 Apr 2021 15:40:26 +0000
-Message-ID: <119816.c824162162@nixpkgs.nixlore.dev>
-In-Reply-To: <119816@nixpkgs.nixlore.dev>
-References: <119816@nixpkgs.nixlore.dev>
+Date: Wed, 21 Apr 2021 15:43:01 +0000
+Message-ID: <119816.rc617667541@nixpkgs.nixlore.dev>
+In-Reply-To: <119816.patch.f36aca9e821a@nixpkgs.nixlore.dev>
+References: <119816@nixpkgs.nixlore.dev> <119816.patch.f36aca9e821a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119816#issuecomment-824162162
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119816#discussion_r617667541
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgot to update commit message and PR title.
+> diff --git a/pkgs/applications/misc/nnn/default.nix b/pkgs/applications/misc/nnn/default.nix
+> @@ -20,21 +35,19 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  makeFlags = [ "PREFIX=$(out)" ]
+> +  makeFlags = [ "PREFIX=${placeholder "out"}" ]
+>      ++ lib.optional withIcons [ "O_ICONS=1" ]
+>      ++ lib.optional withNerdIcons [ "O_NERD=1" ];
+>  
+> -  # shell completions
+>    postInstall = ''
+
+```suggestion
+  binPath = lib.makeBinPath [ file which ];
+
+  postInstall = ''
+```
