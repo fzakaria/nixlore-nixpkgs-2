@@ -1,36 +1,49 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protoc-gen-twirp_php: 0.6.0 -> 0.7.1
-Date: Wed, 21 Apr 2021 15:21:33 +0000
-Message-ID: <120074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protoc-gen-twirp_php: 0.6.0 -> 0.7.1
+Date: Wed, 21 Apr 2021 15:21:34 +0000
+Message-ID: <120074.patch.94514eec55a7@nixpkgs.nixlore.dev>
+In-Reply-To: <120074@nixpkgs.nixlore.dev>
+References: <120074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120074/commits/94514eec55a7b3569d71ed7f846b50978f67b516
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest release https://github.com/twirphp/twirp/releases/tag/v0.7.1 ([changes](https://github.com/twirphp/twirp/compare/v0.6.0...v0.7.1))
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```
-/nix/store/jk5qigl6136k07ml97y9ljwvrqsjrq7h-protoc-gen-twirp_php-0.6.0	   41535008
-/nix/store/1y5007hanc2c1kibd2bi4spa5ni6j412-protoc-gen-twirp_php-0.7.1	   43690712
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120074
-base-commit: 93184413f2180ce79d53df91df4d43c2e8f931aa
+ .../development/tools/protoc-gen-twirp_php/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/protoc-gen-twirp_php/default.nix b/pkgs/development/tools/protoc-gen-twirp_php/default.nix
+index 40df9e974e4d..08c8214c637e 100644
+--- a/pkgs/development/tools/protoc-gen-twirp_php/default.nix
++++ b/pkgs/development/tools/protoc-gen-twirp_php/default.nix
+@@ -2,23 +2,19 @@
+ 
+ buildGoModule rec {
+   pname = "protoc-gen-twirp_php";
+-  version = "0.6.0";
++  version = "0.7.1";
+ 
+   # fetchFromGitHub currently not possible, because go.mod and go.sum are export-ignored
+   src = fetchgit {
+     url = "https://github.com/twirphp/twirp.git";
+     rev = "v${version}";
+-    sha256 = "sha256-WnvCdAJIMA4A+f7H61qcVbKNn23bNVOC15vMCEKc+CI=";
++    sha256 = "sha256-94GN/Gq3RXXg83eUsmIcdF4VuK4syCgD0Zkc5eDiVYE=";
+   };
+ 
+-  vendorSha256 = "sha256-LIMxrWXlK7+JIRmtukdXPqfw8H991FCAOuyEf7ZLSTs=";
++  vendorSha256 = "sha256-gz4JELCffuh7dyFdBex8/SFZ1/PDXuC/93m3WNHwRss=";
+ 
+   subPackages = [ "protoc-gen-twirp_php" ];
+ 
+-  preBuild = ''
+-    go generate ./...
+-  '';
+-
+   meta = with lib; {
+     description = "PHP port of Twitch's Twirp RPC framework";
+     homepage = "https://github.com/twirphp/twirp";
