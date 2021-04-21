@@ -1,70 +1,46 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add vim plugin: ThePrimeagen/git-worktree.nvim
-Date: Wed, 21 Apr 2021 15:26:13 +0000
-Message-ID: <120073.c824151718@nixpkgs.nixlore.dev>
-In-Reply-To: <120073@nixpkgs.nixlore.dev>
-References: <120073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.composer: 2.0.11 -> 2.0.12
+Date: Wed, 21 Apr 2021 15:27:23 +0000
+Message-ID: <120075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120073#issuecomment-824151718
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120075
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120073` at ebed7846 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest release https://github.com/composer/composer/releases/tag/2.0.12 ([changes](https://github.com/composer/composer/compare/2.0.11...2.0.12)).
 
-  2 packages built successfully:
-
-- spacevim
-- vimPlugins.YouCompleteMe
-
---------
-
-Result of `nixpkgs-review pr 120073` at ebed7846 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  20 packages built successfully:
-
-- spacevim
-- vimPlugins.YouCompleteMe
-- vimPlugins.barbar-nvim
-- vimPlugins.chadtree
-- vimPlugins.compe-tabnine
-- vimPlugins.defx-nvim
-- vimPlugins.deoplete-fish
-- vimPlugins.deoplete-khard
-- vimPlugins.deoplete-nvim
-- vimPlugins.git-worktree-nvim
-- vimPlugins.gitsigns-nvim
-- vimPlugins.nvim-autopairs
-- vimPlugins.nvim-bufferline-lua
-- vimPlugins.nvim-tree-lua
-- vimPlugins.plenary-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.vim-elixir
-- vimPlugins.vim-matchup
-- vimPlugins.vim-vsnip
-- vimPlugins.vimspector
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+Fixes an issue i got today after switching to the new [GitHub Auth Token format](https://github.blog/changelog/2021-03-04-authentication-token-format-updates/):
 ```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
+  Your github oauth token for github.com contains invalid characters: "ghp_XXXX"
 ```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+###### Things done
 
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+```
+8 packages updated:
+adminer composer-bookstack php74Packages.composer (2.0.11 → 2.0.12) php80Packages.composer (2.0.11 → 2.0.12) php73Packages.composer (2.0.11 → 2.0.12) php-php-parallel-lint php-php-parallel-lint php-php-parallel-lint
+8 packages built:
+adminer bookstack php73Packages.composer php73Packages.php-parallel-lint php74Packages.composer php74Packages.php-parallel-lint php80Packages.composer php80Packages.php-parallel-lint
+```
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```
+/nix/store/ccb2qa8avzfddad71c03h5mr3q3hh03c-php-composer-2.0.11	  280441344
+/nix/store/b9v2rdwpchnwra1d5wlasnvyvfbd6kca-php-composer-2.0.12	  280444768
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120075
+base-commit: 93184413f2180ce79d53df91df4d43c2e8f931aa
