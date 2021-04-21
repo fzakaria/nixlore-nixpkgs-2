@@ -1,39 +1,37 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "Taeer Bar-Yam" <taeer@bar-yam.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libconfig: fix cross-compile to windows
-Date: Wed, 21 Apr 2021 02:29:31 +0000
-Message-ID: <120017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libconfig: fix cross-compile to windows
+Date: Wed, 21 Apr 2021 02:29:32 +0000
+Message-ID: <120017.patch.951704afafdc@nixpkgs.nixlore.dev>
+In-Reply-To: <120017@nixpkgs.nixlore.dev>
+References: <120017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120017/commits/951704afafdc2ccb1508718d02e2300ad7cf12ec
 X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I couldn't get libconfig to build with
-
-crossSystem = {
-  config = "x86_64-w64-mingw32";
-  libc = "msvcrt";
-};
-
-this fixes it, and the examples aren't important anyways when building a library.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120017
-base-commit: 5bc2962319ca6ccbd0033c95d3e00c9fde1b67ff
+ pkgs/development/libraries/libconfig/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libconfig/default.nix b/pkgs/development/libraries/libconfig/default.nix
+index ae5f11764633..7387e9edc5b5 100644
+--- a/pkgs/development/libraries/libconfig/default.nix
++++ b/pkgs/development/libraries/libconfig/default.nix
+@@ -11,11 +11,13 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
++  configureFlags = lib.optional stdenv.targetPlatform.isWindows "--disable-examples";
++
+   meta = with lib; {
+     homepage = "http://www.hyperrealm.com/libconfig";
+     description = "A simple library for processing structured configuration files";
+     license = licenses.lgpl3;
+     maintainers = [ maintainers.goibhniu ];
+-    platforms = platforms.linux ++ platforms.darwin;
++    platforms = with platforms; linux ++ darwin ++ windows;
+   };
+ }
