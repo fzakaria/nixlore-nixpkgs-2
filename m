@@ -1,16 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "renesat" <renesat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.9.0 -> 1.9.1
-Date: Wed, 21 Apr 2021 07:27:20 +0000
-Message-ID: <120031.c823842153@nixpkgs.nixlore.dev>
-In-Reply-To: <120031@nixpkgs.nixlore.dev>
-References: <120031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] taskwarrior-tui: 0.10.4 -> 0.13.12
+Date: Wed, 21 Apr 2021 07:28:57 +0000
+Message-ID: <119806.c823843150@nixpkgs.nixlore.dev>
+In-Reply-To: <119806@nixpkgs.nixlore.dev>
+References: <119806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120031#issuecomment-823842153
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119806#issuecomment-823843150
+X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EditorConfig failure: `GitHub Actions has encountered an internal error when running your job.`
-Can someone re-run it please
+What I mean is that taskwarrior-tui needs a taskwarrior to work.
