@@ -1,27 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3.pkgs.tern: init at 2.5.0
-Date: Wed, 21 Apr 2021 00:43:29 +0000
-Message-ID: <119995.rc617125704@nixpkgs.nixlore.dev>
-In-Reply-To: <119995.patch.7cc689a6b1ab@nixpkgs.nixlore.dev>
-References: <119995@nixpkgs.nixlore.dev> <119995.patch.7cc689a6b1ab@nixpkgs.nixlore.dev>
+Date: Wed, 21 Apr 2021 00:43:35 +0000
+Message-ID: <119995.rc617125739@nixpkgs.nixlore.dev>
+In-Reply-To: <119995.patch.6ff25094a0ba@nixpkgs.nixlore.dev>
+References: <119995@nixpkgs.nixlore.dev> <119995.patch.6ff25094a0ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119995#discussion_r617125704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119995#discussion_r617125739
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/debut/default.nix b/pkgs/development/python-modules/debut/default.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/development/python-modules/tern/default.nix b/pkgs/development/python-modules/tern/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +    rm configure
-> +  '';
-> +
-> +  propagatedBuildInputs = [
-> +    chardet
-> +    attrs
-> +  ];
-> +
+> +, pbr
+> +, debut
+> +, regex
+> +, GitPython
+> +, prettytable
+> +, idna
+> +}:
+> +buildPythonPackage rec {
 
-missing checkPhase and pythonImportsCheck.
+```suggestion
+}:
+
+buildPythonPackage rec {
+```
