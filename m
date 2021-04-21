@@ -1,34 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.faadelays: 0.0.6 -> 0.0.7
-Date: Wed, 21 Apr 2021 20:38:30 +0000
-Message-ID: <120106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.faadelays: 0.0.6 -> 0.0.7
+Date: Wed, 21 Apr 2021 20:38:31 +0000
+Message-ID: <120106.patch.21485c0d414d@nixpkgs.nixlore.dev>
+In-Reply-To: <120106@nixpkgs.nixlore.dev>
+References: <120106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120106/commits/21485c0d414d87d8b6620b4454bfd9f125586919
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.0.7
-
-Change log: https://github.com/ntilley905/faadelays/releases/tag/v0.0.7
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120106
-base-commit: fb8c527586523cdedc249ab4060809c7164711e3
+ pkgs/development/python-modules/faadelays/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/faadelays/default.nix b/pkgs/development/python-modules/faadelays/default.nix
+index 3175aabcae84..7cd0e291999c 100644
+--- a/pkgs/development/python-modules/faadelays/default.nix
++++ b/pkgs/development/python-modules/faadelays/default.nix
+@@ -7,12 +7,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "faadelays";
+-  version = "0.0.6";
++  version = "0.0.7";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "02z8p0n9d6n4l6v1m969009gxwmy5v14z108r4f3swd6yrk0h2xd";
++    sha256 = "sha256-osZqfSYlKPYZMelBR6YB331iRB4DTjCUlmX7pcrIiGk=";
+   };
+ 
+   propagatedBuildInputs = [ aiohttp ];
