@@ -1,41 +1,39 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "Taeer Bar-Yam" <taeer@bar-yam.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] SDL2: fix cross-compile to windows (mingw)
-Date: Wed, 21 Apr 2021 01:35:46 +0000
-Message-ID: <120013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] SDL2: fix cross-compile to windows (mingw)
+Date: Wed, 21 Apr 2021 01:35:47 +0000
+Message-ID: <120013.patch.f9f05c1e9273@nixpkgs.nixlore.dev>
+In-Reply-To: <120013@nixpkgs.nixlore.dev>
+References: <120013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120013/commits/f9f05c1e9273f223a6554731d06f6516d64da650
 X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I couldn't get SDL2 to build with
-```
-crossSystem = {
-  config = "x86_64-w64-mingw32";
-  libc = "msvcrt";
-};
-```
-this fixes it.
-Note: I'm not sure why `stdenv.isWindows` isn't a thing, but I had to use `stdenv.targetPlatform.isWindows` instead.
-Note: I'm also not sure what video-opengles is or how important it is. I didn't need it for the application I was compiling, but it might be important to fix that rather than just turn it off. I'm not sure.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120013
-base-commit: 5bc2962319ca6ccbd0033c95d3e00c9fde1b67ff
+ pkgs/development/libraries/SDL2/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
+index 92bd85b1e8c9..f70a46e2f8ed 100644
+--- a/pkgs/development/libraries/SDL2/default.nix
++++ b/pkgs/development/libraries/SDL2/default.nix
+@@ -2,7 +2,7 @@
+ , libGLSupported ? lib.elem stdenv.hostPlatform.system lib.platforms.mesaPlatforms
+ , openglSupport ? libGLSupported, libGL
+ , alsaSupport ? stdenv.isLinux && !stdenv.hostPlatform.isAndroid, alsaLib
+-, x11Support ? !stdenv.isCygwin && !stdenv.hostPlatform.isAndroid
++, x11Support ? !stdenv.targetPlatform.isWindows && !stdenv.hostPlatform.isAndroid
+ , libX11, xorgproto, libICE, libXi, libXScrnSaver, libXcursor
+ , libXinerama, libXext, libXxf86vm, libXrandr
+ , waylandSupport ? stdenv.isLinux && !stdenv.hostPlatform.isAndroid
+@@ -79,6 +79,7 @@ stdenv.mkDerivation rec {
+     "--disable-oss"
+   ] ++ optional (!x11Support) "--without-x"
+     ++ optional alsaSupport "--with-alsa-prefix=${alsaLib.out}/lib"
++    ++ optional stdenv.targetPlatform.isWindows "--disable-video-opengles"
+     ++ optional stdenv.isDarwin "--disable-sdltest";
+ 
+   # We remove libtool .la files when static libs are requested,
