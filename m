@@ -1,28 +1,44 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] iso-image: Fix GRUB graphical menu on AArch64
+Subject: [PATCH 6/9] initrd: Only load the minimum in modules-load.d
 Date: Wed, 21 Apr 2021 01:45:19 +0000
-Message-ID: <119974.rc617144352@nixpkgs.nixlore.dev>
-In-Reply-To: <119974.rc617134863@nixpkgs.nixlore.dev>
-References: <119974@nixpkgs.nixlore.dev> <119974.rc617134863@nixpkgs.nixlore.dev>
+Message-ID: <120015.patch.1404a51a0c80@nixpkgs.nixlore.dev>
+In-Reply-To: <120015@nixpkgs.nixlore.dev>
+References: <120015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119974#discussion_r617144352
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120015/commits/1404a51a0c80d8a6d3f68ea5a7540138f7a127df
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-> @@ -186,7 +188,10 @@ let
->  
->      # Fonts can be loaded?
->      # (This font is assumed to always be provided as a fallback by NixOS)
-> -    if loadfont (hd0)/EFI/boot/unicode.pf2; then
-> +    if loadfont /EFI/boot/unicode.pf2; then
-> +      set with_fonts=true
-> +    fi
-> +    if [ "\$textmode" != "true" -a "\$with_fonts" == "true" ]; then
+---
+ nixos/modules/system/boot/stage-1.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-A side-note that, first, this is not shell script, but grub's almost posix shell script look-alike. In case it would be confusing. It is confusing and can be confusing :).
-
-Yes, this is because of how it was implemented. This is in a bash heredoc (yes). Now is not the time to rewrite the whole iso-image derivation, but whew it sure gave me the envy to do so.
+diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+index 952364d1e55f..da84f52af0bb 100644
+--- a/nixos/modules/system/boot/stage-1.nix
++++ b/nixos/modules/system/boot/stage-1.nix
+@@ -454,7 +454,7 @@ in
+       {
+         symlink = "/etc/modules-load.d/nixos.conf";
+         object = pkgs.writeText "nixos.conf"
+-          (lib.concatStringsSep "\n" (config.boot.initrd.availableKernelModules ++ config.boot.initrd.kernelModules));
++          (lib.concatStringsSep "\n" config.boot.initrd.kernelModules);
+       }
+       {
+         object = "${initrdUdevRules}/lib/udev";
+@@ -469,6 +469,12 @@ in
+         symlink = "/bin";
+         executable = true;
+       }
++      # Put it at /sbin too so we don't have to set /proc/sys/kernel/modprobe
++      {
++        object = "${emergencyEnv}/bin/";
++        symlink = "/sbin";
++        executable = true;
++      }
+       {
+         symlink = "/etc/bashrc";
+         object = pkgs.writeShellScript "bashrc" ''
