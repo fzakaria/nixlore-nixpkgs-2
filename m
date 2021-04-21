@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steamPackages.steam: 1.0.0.69 -> 1.0.0.70
-Date: Wed, 21 Apr 2021 01:38:58 +0000
-Message-ID: <120014.rc617142646@nixpkgs.nixlore.dev>
-In-Reply-To: <120014.patch.46bd459341fe@nixpkgs.nixlore.dev>
-References: <120014@nixpkgs.nixlore.dev> <120014.patch.46bd459341fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openrussian-cli: init at 1.0.0
+Date: Wed, 21 Apr 2021 01:42:00 +0000
+Message-ID: <120012.rc617143516@nixpkgs.nixlore.dev>
+In-Reply-To: <120012.rc617141906@nixpkgs.nixlore.dev>
+References: <120012@nixpkgs.nixlore.dev> <120012.rc617141906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120014#discussion_r617142646
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120012#discussion_r617143516
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/steam/steam.nix b/pkgs/games/steam/steam.nix
-> @@ -2,15 +2,15 @@
+> diff --git a/pkgs/misc/openrussian-cli/default.nix b/pkgs/misc/openrussian-cli/default.nix
+> @@ -0,0 +1,63 @@
 > [...]
-> +  version = "1.0.0.70";
->  
->  in stdenv.mkDerivation {
->    pname = "steam-original";
->    inherit version;
->  
->    src = fetchurl {
->      url = "https://repo.steampowered.com/steam/pool/steam/s/steam/steam_${version}.tar.gz";
+> +    homepage    = "https://github.com/rhaberkorn/openrussian-cli";
+> +    description = "Offline Console Russian Dictionary (based on openrussian.org)";
+> +    license     = with licenses; [ gpl3 mit cc-by-sa-40 ];
+> +    maintainers = with maintainers; [ zane ];
+> +    platforms   = platforms.unix;
+> +  };
+> +}
+> +
 
-We could use urls and upload it to web.archive.org :P
+Fixed
