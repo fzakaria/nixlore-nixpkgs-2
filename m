@@ -1,15 +1,33 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 10.0.15 -> 10.0.16
-Date: Wed, 21 Apr 2021 19:38:31 +0000
-Message-ID: <120082.c824308013@nixpkgs.nixlore.dev>
-In-Reply-To: <120082@nixpkgs.nixlore.dev>
-References: <120082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.paramcoq: enable for Coq 8.13
+Date: Wed, 21 Apr 2021 19:39:46 +0000
+Message-ID: <120102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120082#issuecomment-824308013
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120102
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ported to stable as 5c0e6a8c319dfeff5365615266de8522386d7e5d.
+###### Motivation for this change
+
+Add support for latest version of Coq.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120102
+base-commit: 52b2fec43ba8d39c003627fe5f7fa59195bd40f2
