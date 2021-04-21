@@ -1,32 +1,20 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ipfs: fix typo in comment
-Date: Wed, 21 Apr 2021 19:53:33 +0000
-Message-ID: <120104.patch.5ff547e72963@nixpkgs.nixlore.dev>
-In-Reply-To: <120104@nixpkgs.nixlore.dev>
-References: <120104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hunter: init at 1.3.5
+Date: Wed, 21 Apr 2021 20:05:23 +0000
+Message-ID: <120084.c824323734@nixpkgs.nixlore.dev>
+In-Reply-To: <120084@nixpkgs.nixlore.dev>
+References: <120084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120104/commits/5ff547e729631db540ab7207471baba01ec09312
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120084#issuecomment-824323734
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This typo was introduced in 4044d81d5cea617e58ec9682f9cc447dde326850.
----
- nixos/modules/services/network-filesystems/ipfs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Compiles & launches on x86_64-darwin now.
 
-diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
-index 2082d513161e..88d355ff32c5 100644
---- a/nixos/modules/services/network-filesystems/ipfs.nix
-+++ b/nixos/modules/services/network-filesystems/ipfs.nix
-@@ -296,7 +296,7 @@ in {
- 
-     systemd.sockets.ipfs-api = {
-       wantedBy = [ "sockets.target" ];
--      # We also include "%t/ipfs.sock" because tere is no way to put the "%t"
-+      # We also include "%t/ipfs.sock" because there is no way to put the "%t"
-       # in the multiaddr.
-       socketConfig.ListenStream = let
-           fromCfg = multiaddrToListenStream cfg.apiAddress;
+`hunter`
+![Screenshot_macOS_2021-04-21_21:53:06](https://user-images.githubusercontent.com/23431373/115612896-0e402b00-a2ec-11eb-9db6-d833ca94ab4d.png)
+
+I think the `of length 0'` line in the bottom right that was overwritten with huge blank blocks is an error message? It basically just plays a loading animation (3 `.` in front of the text cursor's position).
