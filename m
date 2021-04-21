@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] kicad: 5.1.9 -> 5.1.10; plus bunch of cleanup
-Date: Wed, 21 Apr 2021 01:02:44 +0000
-Message-ID: <119986.rc617131315@nixpkgs.nixlore.dev>
+Date: Wed, 21 Apr 2021 01:03:05 +0000
+Message-ID: <119986.rc617131409@nixpkgs.nixlore.dev>
 In-Reply-To: <119986.patch.e2661b00f7b8@nixpkgs.nixlore.dev>
 References: <119986@nixpkgs.nixlore.dev> <119986.patch.e2661b00f7b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119986#discussion_r617131315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119986#discussion_r617131409
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
-> @@ -15,58 +15,77 @@
+> @@ -90,16 +109,42 @@ stdenv.mkDerivation rec {
 > [...]
-> -  # "-1" appended to indicate we're adding a patch
->    postPatch = ''
->      substituteInPlace CMakeModules/KiCadVersion.cmake \
-> -      --replace "unknown" "${builtins.substring 0 10 src.rev}-1" \
-> -      --replace "${version}" "${version}-1"
-> +      --replace "unknown" "${builtins.substring 0 10 src.rev}"
-> +  ''
-> +  + optionalString (withWayland) ''
+> +  nativeBuildInputs = [
+> +    cmake
+> +    doxygen
+> +    graphviz
+> +    pkg-config
+> +    lndir
+> +  ]
+> +  # wanted by configuration on linux, doesn't seem to affect performance
 
-```suggestion
-  '' + optionalString (withWayland) ''
-```
+But closure size and build time?
