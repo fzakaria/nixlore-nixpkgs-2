@@ -1,27 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openrussian-cli: init at 1.0.0
-Date: Wed, 21 Apr 2021 01:36:46 +0000
-Message-ID: <120012.rc617141906@nixpkgs.nixlore.dev>
-In-Reply-To: <120012.patch.21ab9be498cd@nixpkgs.nixlore.dev>
-References: <120012@nixpkgs.nixlore.dev> <120012.patch.21ab9be498cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steamPackages.steam: 1.0.0.69 -> 1.0.0.70
+Date: Wed, 21 Apr 2021 01:37:42 +0000
+Message-ID: <120014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120012#discussion_r617141906
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120014
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/openrussian-cli/default.nix b/pkgs/misc/openrussian-cli/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    homepage    = "https://github.com/rhaberkorn/openrussian-cli";
-> +    description = "Offline Console Russian Dictionary (based on openrussian.org)";
-> +    license     = with licenses; [ gpl3 mit cc-by-sa-40 ];
-> +    maintainers = with maintainers; [ zane ];
-> +    platforms   = platforms.unix;
-> +  };
-> +}
-> +
+###### Motivation for this change
 
-One final new line to much.
+The 1.0.0.69 build URL is dead, looks like it got recently removed in favor of 1.0.0.70.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120014
+base-commit: 5bc2962319ca6ccbd0033c95d3e00c9fde1b67ff
