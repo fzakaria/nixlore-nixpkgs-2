@@ -1,38 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] python3Packages.django_silk: add missing dep, setuptools-scm
-Date: Wed, 21 Apr 2021 18:01:28 +0000
-Message-ID: <120094.patch.4c055a4cdb56@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] python3Packages.diff_cover: add missing dep, chardet
+Date: Wed, 21 Apr 2021 18:01:29 +0000
+Message-ID: <120094.patch.64597c2e3d20@nixpkgs.nixlore.dev>
 In-Reply-To: <120094@nixpkgs.nixlore.dev>
 References: <120094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120094/commits/4c055a4cdb56796d2c984346062e84bf9d4a2092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120094/commits/64597c2e3d206af229daedfb4d6b7763ea7b4331
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django_silk/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/diff_cover/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/django_silk/default.nix b/pkgs/development/python-modules/django_silk/default.nix
-index 653bcdc55512..b1d4eaec5c9a 100644
---- a/pkgs/development/python-modules/django_silk/default.nix
-+++ b/pkgs/development/python-modules/django_silk/default.nix
-@@ -9,6 +9,7 @@
- , simplejson
- , dateutil
- , requests
-+, setuptools-scm
- , sqlparse
+diff --git a/pkgs/development/python-modules/diff_cover/default.nix b/pkgs/development/python-modules/diff_cover/default.nix
+index e9f6184c528d..5c340bf7ac8a 100644
+--- a/pkgs/development/python-modules/diff_cover/default.nix
++++ b/pkgs/development/python-modules/diff_cover/default.nix
+@@ -1,4 +1,5 @@
+ { lib, buildPythonPackage, fetchPypi
++, chardet
+ , inflect
  , jinja2
- , autopep8
-@@ -52,6 +53,7 @@ buildPythonPackage rec {
-       --replace 'use_scm_version=True' 'version="${version}"'
-   '';
+ , jinja2_pluralize
+@@ -27,7 +28,7 @@ buildPythonPackage rec {
+     sha256 = "e80f7a4979b7a9d373903776588279ed2898f17729e608255c4119462c822edb";
+   };
  
-+  nativeBuildInputs = [ setuptools-scm ];
-   buildInputs = [ mock ];
-   propagatedBuildInputs = [
-     django pygments simplejson dateutil requests
+-  propagatedBuildInputs = [ jinja2 jinja2_pluralize pygments six inflect ];
++  propagatedBuildInputs = [ chardet jinja2 jinja2_pluralize pygments six inflect ];
+ 
+   checkInputs = [ mock coverage pytest nose pylint pyflakes pycodestyle ];
+ 
