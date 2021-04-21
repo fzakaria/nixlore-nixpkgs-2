@@ -1,33 +1,38 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "Simon Bruder" <simon@sbruder.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vapoursynth: R52 -> R53
-Date: Wed, 21 Apr 2021 18:02:54 +0000
-Message-ID: <120095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vapoursynth: R52 -> R53
+Date: Wed, 21 Apr 2021 18:02:55 +0000
+Message-ID: <120095.patch.71ccdd243fc6@nixpkgs.nixlore.dev>
+In-Reply-To: <120095@nixpkgs.nixlore.dev>
+References: <120095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120095/commits/71ccdd243fc6b6e5df94452712e05be397ab411b
 X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Keeping packages up-to-date.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120095
-base-commit: b14062b75c4e8ef4dd4110282f7105be87f681d7
+ pkgs/development/libraries/vapoursynth/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/vapoursynth/default.nix b/pkgs/development/libraries/vapoursynth/default.nix
+index 8ef209fe8051..3b6362f7396c 100644
+--- a/pkgs/development/libraries/vapoursynth/default.nix
++++ b/pkgs/development/libraries/vapoursynth/default.nix
+@@ -10,13 +10,13 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "vapoursynth";
+-  version = "R52";
++  version = "R53";
+ 
+   src = fetchFromGitHub {
+     owner  = "vapoursynth";
+     repo   = "vapoursynth";
+     rev    = version;
+-    sha256 = "1krfdzc2x2vxv4nq9kiv1c09hgj525qn120ah91fw2ikq8ldvmx4";
++    sha256 = "0qcsfkpkry0cmvi60khjwvfz4fqhy23nqmn4pb9qrwll26sn9dcr";
+   };
+ 
+   patches = [
