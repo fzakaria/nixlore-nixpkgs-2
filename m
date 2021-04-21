@@ -1,26 +1,30 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "ptman" <ptman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: patch `bluez` to fix device disconnecting issues.
-Date: Wed, 21 Apr 2021 06:46:38 +0000
-Message-ID: <117663.c823820419@nixpkgs.nixlore.dev>
-In-Reply-To: <117663@nixpkgs.nixlore.dev>
-References: <117663@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: innernet (open-source, Rust, tailscale-alternative)
+Date: Wed, 21 Apr 2021 11:15:29 +0000
+Message-ID: <118005.c823981090@nixpkgs.nixlore.dev>
+In-Reply-To: <118005@nixpkgs.nixlore.dev>
+References: <118005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117663#issuecomment-823820419
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118005#issuecomment-823981090
+X-GitHub-Login: ptman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-JFYI: this is the new *unreleased* version of firmware with the fix for disconnects
+Based on https://github.com/tonarino/innernet/blob/main/server/innernet-server%40.service I managed to get the following working:
 
 ```nix
-    (firmwareLinuxNonfree.overrideAttrs (oldAttrs: rec {
-      outputHash = "sha256-97dh9N6KHmK1TfMU0EaNPfZ1Mx7zm/Y3lAfASUSxzXM=";
-      src = pkgs.fetchgit {
-        url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git";
-        rev = "73144e02dcff54529ab42d951de682740d204180";
-        sha256 = "sha256-6VYtF7MbsCcPFmmOJCapQs9kHZNPRQ9HFZBhTaE2ecE=";
-      };
-    }))
+  systemd.services.innernet-mynet = {
+    description = "innernet server for mynet";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network-online.target" "nss-lookup.target" ];
+    wants = [ "network-online.target" "nss-lookup.target" ];
+    path = with pkgs; [ iproute ];
+    environment = { RUST_LOG = "info"; };
+    serviceConfig = {
+      Restart = "always";
+      ExecStart = "${unstable.innernet}/bin/innernet-server serve mynet";
+    };
+  };
 ```
