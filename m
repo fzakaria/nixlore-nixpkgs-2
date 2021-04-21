@@ -1,33 +1,31 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binwalk: init from python3Packages.binwalk
-Date: Wed, 21 Apr 2021 18:13:42 +0000
-Message-ID: <120098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binwalk: init from python3Packages.binwalk
+Date: Wed, 21 Apr 2021 18:13:43 +0000
+Message-ID: <120098.patch.a24fb17c960c@nixpkgs.nixlore.dev>
+In-Reply-To: <120098@nixpkgs.nixlore.dev>
+References: <120098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120098/commits/a24fb17c960c670a42a263c7c708e31e9ce225fb
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Provide a more accessible entry point to binwalk.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120098
-base-commit: b14062b75c4e8ef4dd4110282f7105be87f681d7
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1ad15c084ab2..7ccffd6365b2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1744,6 +1744,8 @@ in
+ 
+   bindfs = callPackage ../tools/filesystems/bindfs { };
+ 
++  binwalk = with python3Packages; toPythonApplication binwalk;
++
+   birdtray = libsForQt5.callPackage ../applications/misc/birdtray { };
+ 
+   bitbucket-cli = python2Packages.bitbucket-cli;
