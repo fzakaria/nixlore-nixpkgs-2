@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [staging-next] python3Packages:*, fixes
-Date: Wed, 21 Apr 2021 07:52:29 +0000
-Message-ID: <119819.c823857665@nixpkgs.nixlore.dev>
-In-Reply-To: <119819@nixpkgs.nixlore.dev>
-References: <119819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorex: init at 0.3.0
+Date: Wed, 21 Apr 2021 07:54:08 +0000
+Message-ID: <120000.c823858697@nixpkgs.nixlore.dev>
+In-Reply-To: <120000@nixpkgs.nixlore.dev>
+References: <120000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119819#issuecomment-823857665
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120000#issuecomment-823858697
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh, build of `python3Packages.poetry` broke by merging this: https://hydra.nixos.org/build/141745307
+Result of `nixpkgs-review pr 120000` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- xorex
