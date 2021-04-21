@@ -1,18 +1,22 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kicad: 5.1.9 -> 5.1.10; plus bunch of cleanup
-Date: Wed, 21 Apr 2021 01:33:23 +0000
-Message-ID: <119986.c823710179@nixpkgs.nixlore.dev>
-In-Reply-To: <119986@nixpkgs.nixlore.dev>
-References: <119986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openrussian-cli: init at 1.0.0
+Date: Wed, 21 Apr 2021 01:35:43 +0000
+Message-ID: <120012.rc617141607@nixpkgs.nixlore.dev>
+In-Reply-To: <120012.patch.e322cff6ac4e@nixpkgs.nixlore.dev>
+References: <120012@nixpkgs.nixlore.dev> <120012.patch.e322cff6ac4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119986#issuecomment-823710179
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120012#discussion_r617141607
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 thanks for the many suggested changes
-i can't help think it'd have been less trouble on your part to just add a comment suggesting style points
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -11308,4 +11308,14 @@
+>      github = "zupo";
+>      githubId = 311580;
+>    };
+> +  zane = {
 
-i also think i would have received such a suggestion better...
+Please put this into a separate commit with the message ``maintainers: add NAME`` and sort it alphabetically.
