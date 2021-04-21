@@ -1,37 +1,37 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] linux: 4.4.266 -> 4.4.267
-Date: Wed, 21 Apr 2021 14:06:53 +0000
-Message-ID: <120068.patch.43aea023a730@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] linux: 4.9.266 -> 4.9.267
+Date: Wed, 21 Apr 2021 14:06:54 +0000
+Message-ID: <120068.patch.3b01bfeef1ff@nixpkgs.nixlore.dev>
 In-Reply-To: <120068@nixpkgs.nixlore.dev>
 References: <120068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120068/commits/43aea023a730c0240b3ea143847ef1bb2557b03a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120068/commits/3b01bfeef1ff6aa6d994f4f099c88b78345b7810
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
-index 8efd28f06c61..2cc14e6cf670 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+index 3d58bf31d081..eb6ef73dd192 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
 @@ -1,12 +1,12 @@
  { buildPackages, fetchurl, perl, buildLinux, nixosTests, ... } @ args:
  
  buildLinux (args // rec {
--  version = "4.4.266";
-+  version = "4.4.267";
-   extraMeta.branch = "4.4";
+-  version = "4.9.266";
++  version = "4.9.267";
+   extraMeta.branch = "4.9";
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "00x2dmjiiv9zpc0vih9xqmf78kynqzj9q9v1chc2q2hcjpqfj31c";
-+    sha256 = "1qk629fsl1glr0h1hxami3f4ivgl58iqsnw43slvn1yc91cb7ws4";
+-    sha256 = "0qzigcslfp714vaswwlw93xj0h2f8laikppw6krrhfnh5wwrp5dr";
++    sha256 = "0q0a49b3wsxk9mqyy8b55lr1gmiqxjpqh2nlhj4xwcfzd7z9lfwq";
    };
  
-   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_4_4 ];
+   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_4_9 ];
