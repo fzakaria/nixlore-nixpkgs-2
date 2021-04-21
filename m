@@ -1,27 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add instructions to remove a package
-Date: Wed, 21 Apr 2021 13:50:04 +0000
-Message-ID: <116475.rc617557107@nixpkgs.nixlore.dev>
-In-Reply-To: <116475.rc615517764@nixpkgs.nixlore.dev>
-References: <116475@nixpkgs.nixlore.dev> <116475.rc615517764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sage: 9.2 -> 9.3
+Date: Wed, 21 Apr 2021 16:47:15 +0000
+Message-ID: <116365.c824207278@nixpkgs.nixlore.dev>
+In-Reply-To: <116365@nixpkgs.nixlore.dev>
+References: <116365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116475#discussion_r617557107
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116365#issuecomment-824207278
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
-> @@ -82,6 +82,52 @@ If a security fix applies to both master and a stable release then, similar to r
-> [...]
-> +    jbidwatcher: remove
-> +
-> +    project was discontinued in march 2021. the program does not work anymore because ebay changed the login.
-> +
-> +    https://web.archive.org/web/20210315205723/http://www.jbidwatcher.com/
-> +    ```
-> +
-> +1. Push changes to your GitHub fork with `git push`
+@7c6f434c Many thanks for reviewing! :)
 
-Good point
+@omasanori I cribbed a patch from Red Hat to add aarch64 support to Singular, it's at https://github.com/collares/nixpkgs/commit/4d3d5ee607f8866dd8e19f496ee4fed212d108be (I only rebased the other commits, nothing changed in them). When you have some free time, I am curious to see if ofBorg likes this change :)
