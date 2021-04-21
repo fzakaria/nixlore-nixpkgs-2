@@ -1,59 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openrussian-cli: init at 1.0.0
-Date: Wed, 21 Apr 2021 02:28:49 +0000
-Message-ID: <120012.c823727701@nixpkgs.nixlore.dev>
-In-Reply-To: <120012@nixpkgs.nixlore.dev>
-References: <120012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libconfig: fix cross-compile to windows
+Date: Wed, 21 Apr 2021 02:29:31 +0000
+Message-ID: <120017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120012#issuecomment-823727701
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120017
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120012` at ca3681e1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+I couldn't get libconfig to build with
 
-  1 package built successfully:
+crossSystem = {
+  config = "x86_64-w64-mingw32";
+  libc = "msvcrt";
+};
 
-- openrussian-cli
+this fixes it, and the examples aren't important anyways when building a library.
 
-  3 suggestions:
+###### Things done
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`installPhase` should probably contain `runHook preInstall`.
-
-Near pkgs/misc/openrussian-cli/default.nix:38:3:
-```
-   |
-38 |   installPhase = ''
-   |   ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-makeWrapper is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/misc/openrussian-cli/default.nix:22:3:
-```
-   |
-22 |   buildInputs = [ makeWrapper ] ++ luaLibs;
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/misc/openrussian-cli/default.nix:58:5:
-```
-   |
-58 |     license     = with licenses; [ gpl3 mit cc-by-sa-40 ];
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 120012` at ca3681e1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- openrussian-cli
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120017
+base-commit: 5bc2962319ca6ccbd0033c95d3e00c9fde1b67ff
