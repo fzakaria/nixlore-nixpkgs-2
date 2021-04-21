@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sage: 9.2 -> 9.3
-Date: Wed, 21 Apr 2021 06:19:29 +0000
-Message-ID: <116365.c823808039@nixpkgs.nixlore.dev>
-In-Reply-To: <116365@nixpkgs.nixlore.dev>
-References: <116365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add instructions to remove a package
+Date: Wed, 21 Apr 2021 13:50:04 +0000
+Message-ID: <116475.rc617557107@nixpkgs.nixlore.dev>
+In-Reply-To: <116475.rc615517764@nixpkgs.nixlore.dev>
+References: <116475@nixpkgs.nixlore.dev> <116475.rc615517764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116365#issuecomment-823808039
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116475#discussion_r617557107
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff looks fine
+> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
+> @@ -82,6 +82,52 @@ If a security fix applies to both master and a stable release then, similar to r
+> [...]
+> +    jbidwatcher: remove
+> +
+> +    project was discontinued in march 2021. the program does not work anymore because ebay changed the login.
+> +
+> +    https://web.archive.org/web/20210315205723/http://www.jbidwatcher.com/
+> +    ```
+> +
+> +1. Push changes to your GitHub fork with `git push`
+
+Good point
