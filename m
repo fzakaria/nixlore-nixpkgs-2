@@ -1,72 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-chglog: 0.9.1 -> 0.14.2
-Date: Wed, 21 Apr 2021 18:56:48 +0000
-Message-ID: <120097.c824285600@nixpkgs.nixlore.dev>
-In-Reply-To: <120097@nixpkgs.nixlore.dev>
-References: <120097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.omnilogic: 0.4.3 -> 0.4.5
+Date: Wed, 21 Apr 2021 19:14:29 +0000
+Message-ID: <120100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120097#issuecomment-824285600
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120100
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120097` at 486b0494 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 0.4.5
 
-  1 package built successfully:
+Change log: https://github.com/djtimca/omnilogic-api/releases/tag/0.4.5
 
-- git-chglog
+###### Things done
 
-  2 suggestions:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/go-modules/generic/default.nix:220:5:
-```
-    |
-220 |     installPhase = args.installPhase or ''
-    |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild`.
-
-Near pkgs/development/go-modules/generic/default.nix:145:5:
-```
-    |
-145 |     buildPhase = args.buildPhase or ''
-    |     ^
-```
---------
-
-Result of `nixpkgs-review pr 120097` at 486b0494 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- git-chglog
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/go-modules/generic/default.nix:220:5:
-```
-    |
-220 |     installPhase = args.installPhase or ''
-    |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild`.
-
-Near pkgs/development/go-modules/generic/default.nix:145:5:
-```
-    |
-145 |     buildPhase = args.buildPhase or ''
-    |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120100
+base-commit: 63f8170ca4984b99985d0b5289ad7d456448786e
