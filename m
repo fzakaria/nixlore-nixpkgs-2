@@ -1,22 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] iso-image: Fix GRUB graphical menu on AArch64
-Date: Wed, 21 Apr 2021 01:14:10 +0000
-Message-ID: <119974.rc617134735@nixpkgs.nixlore.dev>
-In-Reply-To: <119974.patch.cb5c4fcd3c5d@nixpkgs.nixlore.dev>
-References: <119974@nixpkgs.nixlore.dev> <119974.patch.cb5c4fcd3c5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openrussian-cli: init at 1.0.0
+Date: Wed, 21 Apr 2021 01:14:19 +0000
+Message-ID: <120012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119974#discussion_r617134735
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120012
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-> @@ -162,12 +162,14 @@ let
->    isolinuxCfg = concatStringsSep "\n"
->      ([ baseIsolinuxCfg ] ++ optional config.boot.loader.grub.memtest86.enable isolinuxMemtest86Entry);
->  
-> +  refindBinary = if targetArch == "x64" || targetArch == "aa64" then "refind_${targetArch}.efi" else null;
+###### Motivation for this change
 
-Maybe we should just throw here in case targetArch is something else. null will surely not work, right?
+Adding the `openrussian-cli` package.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120012
+base-commit: 5bc2962319ca6ccbd0033c95d3e00c9fde1b67ff
