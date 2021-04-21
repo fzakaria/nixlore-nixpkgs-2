@@ -1,41 +1,31 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtw88: 2021-04-01 -> 2021-04-19
-Date: Wed, 21 Apr 2021 08:19:08 +0000
-Message-ID: <120036.c823875410@nixpkgs.nixlore.dev>
-In-Reply-To: <120036@nixpkgs.nixlore.dev>
-References: <120036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-docs: when to prefer passthru.tests over installCheckPhase
+Date: Wed, 21 Apr 2021 08:24:37 +0000
+Message-ID: <119731.rc617307879@nixpkgs.nixlore.dev>
+In-Reply-To: <119731.patch.d09e0be1c487@nixpkgs.nixlore.dev>
+References: <119731@nixpkgs.nixlore.dev> <119731.patch.d09e0be1c487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120036#issuecomment-823875410
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119731#discussion_r617307879
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120036` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+> @@ -134,7 +134,27 @@ Attribute Set `lib.platforms` defines [various common lists](https://github.com/
+> [...]
+>  :::
+>  
+> -An attribute set with as values tests. A test is a derivation, which builds successfully when the test passes, and fails to build otherwise. A derivation that is a test needs to have `meta.timeout` defined.
+> +An attribute set with tests as values. A test is a derivation that builds when the test passes and fails to build otherwise.
+> +
+> +#### Regular tests
+> +
+> +Tests that are part of the source package are often executed in the `installCheckPhase`. Prefer `passthru.tests` for tests that are introduced in nixpkgs because `installCheckPhase` adds overhead to each build and we can run `passthru.tests` independently.
 
-  4 packages marked as broken and skipped:
+Sorry for reacting a bit late, life is busy ;). I think it would be good to have two motivations here: (1) too much overhead, and (2) where one really wants to test the derivation as a dependency. The problem with `installCheckPhase` is that it runs within the environment of the derivation, so it may not catch missing dependencies, missing files, etc.
 
-- linuxPackages-libre.rtlwifi_new
-- linuxPackages_4_4.rtlwifi_new
-- linuxPackages_4_9.rtlwifi_new
-- linuxPackages_latest-libre.rtlwifi_new
+To give an example, suppose that a library A should have library B in its `propagatedBuildInputs` (because A includes B in its headers) , but it is in the `buildInputs`. You wouldn't detect this with `installCheckPhase`, since it gets the B's environment through `buildInputs`. However, a passthru test that builds against the A would catch the missing propagated build input, since it is not built in the original environment of the derivation.
 
-  16 packages built:
-
-- linuxPackages.rtlwifi_new
-- linuxPackages_4_14.rtlwifi_new
-- linuxPackages_4_19.rtlwifi_new
-- linuxPackages_5_11.rtlwifi_new
-- linuxPackages_5_4.rtlwifi_new
-- linuxPackages_hardened.rtlwifi_new
-- linuxPackages_latest_hardened.rtlwifi_new
-- linuxPackages_latest_xen_dom0.rtlwifi_new
-- linuxPackages_latest_xen_dom0_hardened.rtlwifi_new
-- linuxPackages_lqx.rtlwifi_new
-- linuxPackages_testing_bcachefs.rtlwifi_new
-- linuxPackages_xanmod.rtlwifi_new
-- linuxPackages_xen_dom0.rtlwifi_new
-- linuxPackages_xen_dom0_hardened.rtlwifi_new
-- linuxPackages_zen.rtlwifi_new
-- rtw88-firmware (rtlwifi_new-firmware)
+It is true that downstream users of A could also break due to such an error. However, downstream users break for all kinds of reasons, or the maintainer may have added B through `buildInputs` in addition to A, though it should actually have been propagated from A. (I have seen such bugs every now and then, because we currently do not check for them.)
