@@ -1,19 +1,27 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2_efi: fix cross-compilation
-Date: Wed, 21 Apr 2021 19:28:57 +0000
-Message-ID: <119711.r641450982@nixpkgs.nixlore.dev>
-In-Reply-To: <119711@nixpkgs.nixlore.dev>
-References: <119711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: 247.6 -> 248
+Date: Wed, 21 Apr 2021 19:34:37 +0000
+Message-ID: <119790.rc617823740@nixpkgs.nixlore.dev>
+In-Reply-To: <119790.rc617706721@nixpkgs.nixlore.dev>
+References: <119790@nixpkgs.nixlore.dev> <119790.rc617706721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119711#pullrequestreview-641450982
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119790#discussion_r617823740
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -215,6 +214,13 @@ stdenv.mkDerivation {
+> [...]
+>          { name = "libpcre2-8.so.0"; pkg = pcre2; }
+> +
+> +        # unclear
+> +        { name = "libfido2.so.1"; pkg = null; }
+> +        { name = "libfido2.so.1"; pkg = null; }
+> +        { name = "libtss2-esys.so.0"; pkg = null; }
+> +        { name = "libtss2-rc.so.0"; pkg = null; }
+> +        { name = "libtss2-mu.so.0"; pkg = null; }
 
-I have a WIP fix currently building, but this is just a bit incomplete. It's not building the font files. So building the iso image does not work yet.
-
-(There's also another fix needed for the iso image, which I'll send as a separate PR)
+I've been planning to. I think we should add it as it's one of the cooler features of 248.
