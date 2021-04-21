@@ -1,49 +1,27 @@
-From: "happysalada" <raphael@megzari.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vector: add afterservices config option
-Date: Wed, 21 Apr 2021 05:30:30 +0000
-Message-ID: <120024.patch.02a7071c1474@nixpkgs.nixlore.dev>
-In-Reply-To: <120024@nixpkgs.nixlore.dev>
-References: <120024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cagebreak: 1.6.0 -> 1.7.0
+Date: Wed, 21 Apr 2021 05:34:16 +0000
+Message-ID: <119963.rc617212043@nixpkgs.nixlore.dev>
+In-Reply-To: <119963.rc617160189@nixpkgs.nixlore.dev>
+References: <119963@nixpkgs.nixlore.dev> <119963.rc617160189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120024/commits/02a7071c1474bace14b1e6dfe8190ca3faa40623
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119963#discussion_r617212043
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/logging/vector.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/window-managers/cagebreak/default.nix b/pkgs/applications/window-managers/cagebreak/default.nix
+> @@ -3,25 +3,29 @@
+> [...]
+> +  version = "1.7.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "project-repo";
+>      repo = "cagebreak";
+>      rev = version;
+> -    hash = "sha256-F7fqDVbJS6pVgmj6C1/l9PAaz5yzcYpaq6oc6a6v/Qk=";
+> +    sha256 = "10ps59dbvxalkdy0rs67k4dgkhy16xspdwpxl551dcxrgcj2740y";
 
-diff --git a/nixos/modules/services/logging/vector.nix b/nixos/modules/services/logging/vector.nix
-index be36b2a41bba..a62c626aa941 100644
---- a/nixos/modules/services/logging/vector.nix
-+++ b/nixos/modules/services/logging/vector.nix
-@@ -16,6 +16,15 @@ in
-       '';
-     };
- 
-+    afterServices = mkOption {
-+      type = types.listOf types.str;
-+      default = [ ];
-+      example = [ "loki.service" "systemd-journald.service" ];
-+      description = ''
-+        Your vector topology might depend on other services being started.
-+      '';
-+    };
-+
-     settings = mkOption {
-       type = (pkgs.formats.json { }).type;
-       default = { };
-@@ -36,8 +45,8 @@ in
-     systemd.services.vector = {
-       description = "Vector event and log aggregator";
-       wantedBy = [ "multi-user.target" ];
--      after = [ "network-online.target" ];
--      requires = [ "network-online.target" ];
-+      after = [ "network-online.target" ] ++ cfg.settings.afterServices;
-+      requires = [ "network-online.target" ] ++ cfg.settings.afterServices;
-       serviceConfig =
-         let
-           format = pkgs.formats.toml { };
+I didn't get the memo on that one, source?
