@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-16_x: init at 16.0.0
-Date: Wed, 21 Apr 2021 04:08:15 +0000
-Message-ID: <120008.merged.1618978095@nixpkgs.nixlore.dev>
-In-Reply-To: <120008@nixpkgs.nixlore.dev>
-References: <120008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules.matrix-appservice-irc: allow connecting to unix sockets
+Date: Wed, 21 Apr 2021 04:09:25 +0000
+Message-ID: <119929.c823762417@nixpkgs.nixlore.dev>
+In-Reply-To: <119929@nixpkgs.nixlore.dev>
+References: <119929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119929#issuecomment-823762417
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 494b319e2111f4a8e273a62a575efa71c04177df.
+> Oops! Quickly force push to master before anyone notices!
+
+We won't do this as it probably disrupts the CI. In the end it is not super important and won't break anything after the PR.
