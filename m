@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Convert contributing + using section from Docbook to CommonMark
-Date: Wed, 21 Apr 2021 00:55:07 +0000
-Message-ID: <120011.c823698451@nixpkgs.nixlore.dev>
-In-Reply-To: <120011@nixpkgs.nixlore.dev>
-References: <120011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sozu: 0.11.56 -> 0.12.0, nixos/sozu: init
+Date: Wed, 21 Apr 2021 00:55:22 +0000
+Message-ID: <120010.rc617129129@nixpkgs.nixlore.dev>
+In-Reply-To: <120010.patch.6e5fe142fb5b@nixpkgs.nixlore.dev>
+References: <120010@nixpkgs.nixlore.dev> <120010.patch.6e5fe142fb5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120011#issuecomment-823698451
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120010#discussion_r617129129
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/networking/sozu.nix b/nixos/modules/services/networking/sozu.nix
+> @@ -0,0 +1,299 @@
+> [...]
+> +        ExecStart = "${pkgs.sozu}/bin/sozu start --config ${configFile}";
+> +        Restart = "on-failure";
+> +      };
+> +
+> +    };
+> +
+> +    users.users.sozu = {
+> +      description = "Sozu Daemon User";
 
-https://discourse.nixos.org/t/contributor-retention/12412/82
+isSystemUser or isNormalUser needs to be set now.
