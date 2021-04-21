@@ -1,15 +1,671 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.omnilogic: 0.4.3 -> 0.4.5
-Date: Wed, 21 Apr 2021 22:35:54 +0000
-Message-ID: <120100.c824406988@nixpkgs.nixlore.dev>
-In-Reply-To: <120100@nixpkgs.nixlore.dev>
-References: <120100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffutils: name -> pname
+Date: Wed, 21 Apr 2021 22:47:38 +0000
+Message-ID: <120107.c824413515@nixpkgs.nixlore.dev>
+In-Reply-To: <120107@nixpkgs.nixlore.dev>
+References: <120107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120100#issuecomment-824406988
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120107#issuecomment-824413515
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The source hash does not seem to have changed?
+Result of `nixpkgs-review pr 120107` at 0ee17bc0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1397 packages marked as broken and skipped:
+
+- Literate
+- OVMF-CSM
+- SDL_sixel
+- acl2
+- adoptopenjdk-hotspot-bin-13
+- adoptopenjdk-hotspot-bin-14
+- adoptopenjdk-jre-hotspot-bin-13
+- adoptopenjdk-jre-hotspot-bin-14
+- agdaPackages.iowa-stdlib
+- aldor
+- ...
+
+  29405 packages skipped due to time constraints:
+
+- AMB-plugins
+- AusweisApp2
+- CHOWTapeModel
+- CoinMP
+- DisnixWebService
+- EBTKS
+- EmptyEpsilon
+- FIL-plugins
+- Fabric (python38Packages.Fabric)
+- LAStools
+- ...
+
+  264 packages built successfully:
+
+- alsa-topology-conf
+- alsa-ucm-conf
+- asciidoc
+- autoconf (autoconf270)
+- autoconf-archive
+- autoconf213
+- autoconf269
+- automake (automake116x)
+- automake115x
+- bash-completion
+- bashmount
+- cacert
+- checkbashisms
+- chruby
+- clipp
+- copyright-update
+- cracklib
+- stdenv (gccStdenv)
+- diffutils
+- docbook_xsl (docbook-xsl-nons)
+- docbook-xsl-ns (docbook_xsl_ns)
+- docbook5
+- docbook_sgml_dtd_41
+- docbook_xml_dtd_412
+- docbook_xml_dtd_42
+- docbook_xml_dtd_43
+- docbook_xml_dtd_44
+- docbook_xml_dtd_45
+- docutils (python38Packages.docutils)
+- dynamic-colors
+- emv
+- expat
+- file
+- fribidi
+- gdbm
+- getconf (unixtools.getconf)
+- getent (unixtools.getent)
+- getopt
+- gettext
+- git-stree
+- gnu-config
+- gnu-efi
+- gnucap
+- m4 (gnum4)
+- python3 (gnuradioPackages.python ,python38 ,python38Packages.python ,sourcehut.python)
+- gocd-agent
+- gperf
+- help2man
+- hicolor-icon-theme
+- hostname (unixtools.hostname)
+- hr
+- hunspellDicts.fr-classique
+- hunspellDicts.fr-moderne
+- hunspellDicts.sv-fi (hunspellDicts.sv_FI)
+- intltool
+- itstool
+- jpegexiforient
+- jpylyzer (python38Packages.jpylyzer)
+- kexectools
+- keyutils
+- kmod
+- kubetail
+- ladspaH
+- ledger-udev-rules
+- libaio
+- libassuan
+- libdatrie
+- libdeflate
+- libelf
+- libev
+- libffi
+- libgpgerror
+- libmnl
+- libnetfilter_conntrack
+- libnfnetlink
+- libomxil-bellagio
+- libpaper
+- libseccomp
+- libssh2
+- libsysprof-capture
+- libthai
+- libtool (libtool_2)
+- libuninameslist
+- libvdpau
+- linuxHeaders
+- locale (unixtools.locale)
+- lsb-release
+- lz4
+- lzip
+- lzo
+- meson
+- mockobjects
+- mpvScripts.sponsorblock
+- mysql2pgsql
+- nat-traverse
+- ncurses (ncurses6)
+- nettools
+- ninja
+- npth
+- nv-codec-headers
+- opencl-headers
+- openresolv
+- openssl (openssl_1_1)
+- pandoc-lua-filters
+- pantheon.elementary-redacted-script
+- parse-cli-bin
+- pciutils
+- perl (perl532 ,perl532Packages.perl)
+- perl532Packages.CGI
+- perl532Packages.CGIFast
+- perl532Packages.CPANMetaCheck
+- perl532Packages.CaptureTiny
+- perl532Packages.ClassDataInheritable
+- perl532Packages.ClassInspector
+- perl532Packages.EncodeLocale
+- perl532Packages.ExtUtilsConfig
+- perl532Packages.ExtUtilsHelpers
+- perl532Packages.ExtUtilsInstallPaths
+- perl532Packages.FCGI
+- perl532Packages.FCGIProcManager
+- perl532Packages.FileListing
+- perl532Packages.FontTTF
+- perl532Packages.HTMLParser
+- perl532Packages.HTMLTagset
+- perl532Packages.HTTPCookies
+- perl532Packages.HTTPDaemon
+- perl532Packages.HTTPDate
+- perl532Packages.HTTPMessage
+- perl532Packages.HTTPNegotiate
+- perl532Packages.IOHTML
+- perl532Packages.IOString
+- perl532Packages.LWP (perl532Packages.LWPUserAgent)
+- perl532Packages.LWPMediaTypes
+- perl532Packages.LocaleGettext
+- perl532Packages.MROCompat
+- perl532Packages.NetHTTP
+- perl532Packages.PathTiny
+- perl532Packages.SubUplevel
+- perl532Packages.TermReadKey
+- perl532Packages.TestDeep
+- perl532Packages.TestException
+- perl532Packages.TestFatal
+- perl532Packages.TestNeeds
+- perl532Packages.TestNoWarnings
+- perl532Packages.TestRequiresInternet
+- perl532Packages.TestWarn
+- perl532Packages.TimeDate
+- perl532Packages.TryTiny
+- perl532Packages.URI
+- perl532Packages.WWWRobotRules
+- perl532Packages.XMLNamespaceSupport
+- perl532Packages.XMLParser
+- perl532Packages.XMLSAX
+- perl532Packages.XMLSAXBase
+- pkg-config
+- pkg-config-unwrapped
+- polytopes_db
+- popt
+- python38Packages.appdirs
+- python38Packages.async-timeout
+- python38Packages.atomicwrites
+- python38Packages.attrs
+- python38Packages.certifi
+- python38Packages.colorama
+- python38Packages.coverage
+- python38Packages.dateutil (python38Packages.python-dateutil)
+- python38Packages.filelock
+- python38Packages.idna
+- python38Packages.imagesize
+- python38Packages.importlib-metadata
+- python38Packages.iniconfig
+- python38Packages.libxml2
+- python38Packages.libxslt
+- python38Packages.linecache2
+- python38Packages.markupsafe
+- python38Packages.mock
+- python38Packages.more-itertools
+- python38Packages.nose
+- python38Packages.packaging
+- python38Packages.pbr
+- python38Packages.pexpect
+- python38Packages.pip
+- python38Packages.pluggy
+- python38Packages.pretend
+- python38Packages.psutil
+- python38Packages.ptyprocess
+- python38Packages.py
+- python38Packages.pycodestyle
+- python38Packages.pycparser
+- python38Packages.pyflakes
+- python38Packages.pyparsing
+- python38Packages.pysocks
+- python38Packages.pytz
+- python38Packages.semantic-version
+- python38Packages.setuptools
+- python38Packages.setuptools-rust
+- python38Packages.setuptools-scm (python38Packages.setuptools_scm)
+- python38Packages.six
+- python38Packages.smartypants
+- python38Packages.sortedcontainers
+- python38Packages.sphinxcontrib-applehelp
+- python38Packages.sphinxcontrib-devhelp
+- python38Packages.sphinxcontrib-htmlhelp
+- python38Packages.sphinxcontrib-jsmath
+- python38Packages.sphinxcontrib-qthelp
+- python38Packages.sphinxcontrib-serializinghtml
+- python38Packages.sphinxcontrib-websupport
+- python38Packages.testpath
+- python38Packages.toml
+- python38Packages.traceback2
+- python38Packages.unittest2
+- python38Packages.wcwidth
+- python38Packages.wheel
+- python38Packages.zipp
+- re2c
+- readline (readline6 ,readline63)
+- readline70
+- readline80
+- rfkill_udev
+- rhash
+- rtw88-firmware
+- speedread
+- sqlite
+- ssh-agents
+- stdenvNoCC
+- su-exec
+- system-sendmail
+- tes3cmd
+- tests.install-shell-files.install-completion
+- tests.install-shell-files.install-completion-inference
+- texinfo (texinfo6)
+- tnt
+- trezor-udev-rules
+- tridactyl-native
+- tzdata
+- unicode-character-database
+- unzip
+- uthash
+- vimv
+- which
+- xhtml1
+- xkeyboard_config (xorg.xkeyboardconfig)
+- xmlformat
+- xorg.libICE
+- xorg.libX11
+- xorg.libXau
+- xorg.libXdamage
+- xorg.libXdmcp
+- xorg.libXext
+- xorg.libXfixes
+- xorg.libXrandr
+- xorg.libXrender
+- xorg.libXv
+- xorg.libXvMC
+- xorg.libXxf86vm
+- xorg.libpciaccess
+- xorg.libpthreadstubs
+- xorg.libxcb
+- xorg.libxshmfence
+- xorg.utilmacros
+- xorg.xcbproto
+- xorg.xcbutil
+- xorg.xorgproto
+- xorg.xtrans
+
+--------
+
+Result of `nixpkgs-review pr 120107` at 0ee17bc0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1378 packages marked as broken and skipped:
+
+- SDL_sixel
+- adobe-reader
+- adoptopenjdk-hotspot-bin-13
+- adoptopenjdk-hotspot-bin-14
+- adoptopenjdk-jre-hotspot-bin-13
+- adoptopenjdk-jre-hotspot-bin-14
+- adoptopenjdk-jre-openj9-bin-13
+- adoptopenjdk-jre-openj9-bin-14
+- adoptopenjdk-openj9-bin-13
+- adoptopenjdk-openj9-bin-14
+- ...
+
+  34558 packages skipped due to time constraints:
+
+- AMB-plugins
+- AusweisApp2
+- CHOWTapeModel
+- CoinMP
+- DisnixWebService
+- EBTKS
+- EmptyEpsilon
+- FIL-plugins
+- Fabric (python38Packages.Fabric)
+- LAStools
+- ...
+
+  326 packages built successfully:
+
+- addOpenGLRunpath
+- alegreya-sans
+- alsa-topology-conf
+- alsa-ucm-conf
+- asciidoc
+- autoPatchelfHook
+- autoconf (autoconf270)
+- autoconf-archive
+- autoconf213
+- autoconf269
+- automake (automake116x)
+- automake115x
+- autoreconfHook
+- autoreconfHook269
+- bash-completion
+- cacert
+- copyDesktopItems
+- cracklib
+- stdenv (gccStdenv)
+- dieHook
+- diffutils
+- dns-root-data
+- docbook_xsl (docbook-xsl-nons)
+- docbook-xsl-ns (docbook_xsl_ns)
+- docbook5
+- docbook_sgml_dtd_41
+- docbook_xml_dtd_412
+- docbook_xml_dtd_42
+- docbook_xml_dtd_43
+- docbook_xml_dtd_44
+- docbook_xml_dtd_45
+- docbook_xml_ebnf_dtd
+- docutils (python38Packages.docutils)
+- dynamic-colors
+- ensureNewerSourcesForZipFilesHook
+- essentia-extractor
+- expat
+- felix
+- file
+- findXMLCatalogs
+- fixDarwinDylibNames
+- fribidi
+- stdenvNoLibs (gccStdenvNoLibs)
+- gdbm
+- getconf (unixtools.getconf)
+- getent (unixtools.getent)
+- getopt
+- gettext
+- glibc_multi
+- gnu-config
+- gnu-efi
+- m4 (gnum4)
+- python3 (gnuradioPackages.python ,python38 ,python38Packages.python ,sourcehut.python)
+- gperf
+- graylogPlugins.internal-logs
+- graylogPlugins.jabber
+- graylogPlugins.spaceweather
+- hackertyper
+- help2man
+- hicolor-icon-theme
+- hostname (unixtools.hostname)
+- hunspellDicts.en-ca (hunspellDicts.en_CA)
+- hunspellDicts.en-gb-ise (hunspellDicts.en_GB-ise)
+- hunspellDicts.en-us (hunspellDicts.en_US)
+- hunspellDicts.fr-moderne
+- hunspellDicts.it-it (hunspellDicts.it_IT)
+- hunspellDicts.sv-fi (hunspellDicts.sv_FI)
+- hunspellDicts.sv-se (hunspellDicts.sv_SE)
+- installShellFiles
+- intltool
+- itstool
+- jpylyzer (python38Packages.jpylyzer)
+- kakounePlugins.kakoune-easymotion
+- kakounePlugins.replace-mode-kak
+- keepBuildTree
+- kexectools
+- keyutils
+- kmod
+- ladspaH
+- ld-is-cc-hook
+- libaio
+- libassuan
+- libdatrie
+- libdeflate
+- libelf
+- libev
+- libffi
+- libgpgerror
+- libiconv
+- libmnl
+- libnetfilter_conntrack
+- libnfnetlink
+- libomxil-bellagio
+- libpaper
+- libpfm
+- libseccomp
+- libssh2
+- libsysprof-capture
+- libthai
+- libtool (libtool_2)
+- libuninameslist
+- libvdpau
+- libyaml
+- linuxHeaders
+- locale (unixtools.locale)
+- lsb-release
+- lz4
+- lzip
+- lzo
+- makeWrapper
+- meson
+- monoDLLFixer
+- mssql_jdbc
+- mysql2pgsql
+- ncurses (ncurses6)
+- neofetch
+- netsurf.buildsystem
+- nettools
+- ninja
+- npth
+- nukeReferences
+- nv-codec-headers
+- octavePackages.writeRequiredOctavePackagesHook
+- opencl-headers
+- openresolv
+- openssl (openssl_1_1)
+- parse-cli-bin
+- pciutils
+- perl (perl532 ,perl532Packages.perl)
+- perl532Packages.CGI
+- perl532Packages.CGIFast
+- perl532Packages.CPANMetaCheck
+- perl532Packages.CaptureTiny
+- perl532Packages.ClassInspector
+- perl532Packages.EncodeLocale
+- perl532Packages.ExtUtilsConfig
+- perl532Packages.ExtUtilsHelpers
+- perl532Packages.ExtUtilsInstallPaths
+- perl532Packages.FCGI
+- perl532Packages.FCGIProcManager
+- perl532Packages.FileListing
+- perl532Packages.FontTTF
+- perl532Packages.HTMLParser
+- perl532Packages.HTMLTagset
+- perl532Packages.HTTPCookies
+- perl532Packages.HTTPDaemon
+- perl532Packages.HTTPDate
+- perl532Packages.HTTPMessage
+- perl532Packages.HTTPNegotiate
+- perl532Packages.IOHTML
+- perl532Packages.IOString
+- perl532Packages.LWP (perl532Packages.LWPUserAgent)
+- perl532Packages.LWPMediaTypes
+- perl532Packages.LocaleGettext
+- perl532Packages.NetHTTP
+- perl532Packages.PathTiny
+- perl532Packages.SubUplevel
+- perl532Packages.TermReadKey
+- perl532Packages.TestDeep
+- perl532Packages.TestException
+- perl532Packages.TestFatal
+- perl532Packages.TestNeeds
+- perl532Packages.TestNoWarnings
+- perl532Packages.TestRequiresInternet
+- perl532Packages.TestWarn
+- perl532Packages.TimeDate
+- perl532Packages.TryTiny
+- perl532Packages.URI
+- perl532Packages.WWWRobotRules
+- perl532Packages.XMLNamespaceSupport
+- perl532Packages.XMLParser
+- perl532Packages.XMLSAX
+- perl532Packages.XMLSAXBase
+- pkg-config
+- pkg-config-unwrapped
+- popt
+- pruneLibtoolFiles
+- python38Packages.appdirs
+- python38Packages.async-timeout
+- python38Packages.atomicwrites
+- python38Packages.attrs
+- python38Packages.bootstrapped-pip
+- python38Packages.certifi
+- python38Packages.colorama
+- python38Packages.coverage
+- python38Packages.dateutil (python38Packages.python-dateutil)
+- python38Packages.distlib
+- python38Packages.eggBuildHook (python39Packages.eggBuildHook)
+- python38Packages.filelock
+- python38Packages.idna
+- python38Packages.imagesize
+- python38Packages.importlib-metadata
+- python38Packages.iniconfig
+- python38Packages.libxml2
+- python38Packages.libxslt
+- python38Packages.linecache2
+- python38Packages.markupsafe
+- python38Packages.mock
+- python38Packages.more-itertools
+- python38Packages.nose
+- python38Packages.olefile
+- python38Packages.packaging
+- python38Packages.pbr
+- python38Packages.pexpect
+- python38Packages.pip
+- python38Packages.pipBuildHook
+- python38Packages.pipInstallHook
+- python38Packages.pluggy
+- python38Packages.pretend
+- python38Packages.ptyprocess
+- python38Packages.py
+- python38Packages.pycodestyle
+- python38Packages.pycparser
+- python38Packages.pyflakes
+- python38Packages.pyparsing
+- python38Packages.pysocks
+- python38Packages.pythonCatchConflictsHook
+- python38Packages.pythonImportsCheckHook
+- python38Packages.pythonNamespacesHook
+- python38Packages.pythonRemoveBinBytecodeHook (python39Packages.pythonRemoveBinBytecodeHook)
+- python38Packages.pythonRemoveTestsDirHook
+- python38Packages.pytz
+- python38Packages.recursivePthLoader
+- python38Packages.semantic-version
+- python38Packages.setuptools
+- python38Packages.setuptools-rust
+- python38Packages.setuptools-scm (python38Packages.setuptools_scm)
+- python38Packages.setuptoolsBuildHook
+- python38Packages.setuptoolsCheckHook
+- python38Packages.six
+- python38Packages.smartypants
+- python38Packages.sortedcontainers
+- python38Packages.sphinxcontrib-applehelp
+- python38Packages.sphinxcontrib-devhelp
+- python38Packages.sphinxcontrib-htmlhelp
+- python38Packages.sphinxcontrib-jsmath
+- python38Packages.sphinxcontrib-qthelp
+- python38Packages.sphinxcontrib-serializinghtml
+- python38Packages.sphinxcontrib-websupport
+- python38Packages.testpath
+- python38Packages.toml
+- python38Packages.traceback2
+- python38Packages.tzlocal
+- python38Packages.ukpostcodeparser
+- python38Packages.unittest2
+- python38Packages.wcwidth
+- python38Packages.wheel
+- python38Packages.wheelUnpackHook
+- python38Packages.wrapPython
+- python38Packages.zipp
+- python39Packages.pythonNamespacesHook
+- python39Packages.pythonRemoveTestsDirHook
+- quake3hires
+- re2c
+- readline (readline6 ,readline63)
+- readline70
+- readline80
+- removeReferencesTo
+- rhash
+- setJavaClassPath
+- setupDebugInfoDirs
+- sipvicious
+- sqlite
+- ssh-tools
+- stdenvNoCC
+- system-sendmail
+- tes3cmd
+- texinfo (texinfo6)
+- tmuxPlugins.gruvbox
+- tmuxPlugins.nord
+- tmuxPlugins.yank
+- trezor-udev-rules
+- tt-rss-plugin-tumblr-gdpr
+- tt-rss-theme-feedly
+- tzdata
+- unicode-character-database
+- unixtools.arp
+- unixtools.ifconfig
+- unixtools.netstat
+- unixtools.nettools
+- unixtools.route
+- unzip
+- updateAutotoolsGnuConfigScriptsHook
+- uthash
+- validatePkgConfig
+- vscode-extensions.antfu.icons-carbon
+- vscode-extensions.coenraads.bracket-pair-colorizer-2
+- vscode-extensions.github.vscode-pull-request-github
+- vscode-extensions.justusadam.language-haskell
+- vscode-extensions.mskelton.one-dark-theme
+- vscode-extensions.yzhang.markdown-all-in-one
+- waf
+- wafHook
+- weechatScripts.weechat-autosort
+- which
+- xfce.automakeAddFlags
+- xhtml1
+- xkeyboard_config (xorg.xkeyboardconfig)
+- xorg.libICE
+- xorg.libX11
+- xorg.libXau
+- xorg.libXdamage
+- xorg.libXdmcp
+- xorg.libXext
+- xorg.libXfixes
+- xorg.libXinerama
+- xorg.libXrandr
+- xorg.libXrender
+- xorg.libXv
+- xorg.libXvMC
+- xorg.libXxf86vm
+- xorg.libpciaccess
+- xorg.libpthreadstubs
+- xorg.libxcb
+- xorg.libxshmfence
+- xorg.utilmacros
+- xorg.xcbproto
+- xorg.xcbutil
+- xorg.xorgproto
+- xorg.xtrans
+- xrq
+- xxHash
+- zfsnap
+- zsa-udev-rules
+- zsh-autopair
+- zsh-you-should-use
