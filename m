@@ -1,21 +1,32 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hunter: init at 1.3.5
-Date: Wed, 21 Apr 2021 18:01:01 +0000
-Message-ID: <120084.c824251755@nixpkgs.nixlore.dev>
-In-Reply-To: <120084@nixpkgs.nixlore.dev>
-References: <120084@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] [staging-next] python and other fixes
+Date: Wed, 21 Apr 2021 18:01:25 +0000
+Message-ID: <120094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120084#issuecomment-824251755
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120094
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon What I can gather from your output, specifically this
-```
-(signal: 7, SIGBUS: access to undefined memory)
-```
-is that the command has some kind of problem with memory. Though I'm not sure what specifically. People with more experience in Rust may be able to help us. Or it may be like you said, a problem with your build machine. Try building on another computer if you can.
+###### Motivation for this change
+Additional fixes for staging-next #119398
 
-@r-rmcgibbo It looks like ofborg also failed to build on `aarch64-linux`. It will be resolved upstream (hopefully).
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120094
+base-commit: acf90e478d970767da3b42652e99598f6dc414bb
