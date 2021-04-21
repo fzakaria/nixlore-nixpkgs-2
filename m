@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] zoom-us: 5.6.13632.0328 -> 5.6.16775.0418
-Date: Wed, 21 Apr 2021 20:36:51 +0000
-Message-ID: <120038.merged.1619037411@nixpkgs.nixlore.dev>
-In-Reply-To: <120038@nixpkgs.nixlore.dev>
-References: <120038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] isgx: fix support for 5.11
+Date: Wed, 21 Apr 2021 20:39:31 +0000
+Message-ID: <120041.c824342766@nixpkgs.nixlore.dev>
+In-Reply-To: <120041@nixpkgs.nixlore.dev>
+References: <120041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120038
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120041#issuecomment-824342766
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 126039799cf34cce6b503f5da059bb602a2b4bf4.
+This module should be disabled on aarch64 for sure!
