@@ -1,35 +1,30 @@
-From: "magthe" <magthe@users.noreply.github.com>
+From: "Magnus Therning" <magnus@therning.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Unbreak servant-docs
-Date: Wed, 21 Apr 2021 06:43:39 +0000
-Message-ID: <120026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Unbreak servant-docs
+Date: Wed, 21 Apr 2021 06:43:40 +0000
+Message-ID: <120026.patch.566661348edd@nixpkgs.nixlore.dev>
+In-Reply-To: <120026@nixpkgs.nixlore.dev>
+References: <120026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120026/commits/566661348edd048f62f91ae20161257f51268843
 X-GitHub-Login: magthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It's a useful package and it builds as is without any overrides.
-
-###### Things done
-
-Built locally using `nix-build -A haskellPackages.servant-docs --arg config '{ allowBroken = true; }'` without issues.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120026
-base-commit: cfa526667b5d9e2b3f0742450cb9c99494fd66c7
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index bceb79233afa..9485cc0cc3d3 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -10001,7 +10001,6 @@ broken-packages:
+   - servant-db
+   - servant-db-postgresql
+   - servant-dhall
+-  - servant-docs
+   - servant-docs-simple
+   - servant-ede
+   - servant-ekg
