@@ -1,19 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [20.09] firefox: 87.0 -> 88.0; firefox-esr: 78.9.0esr -> 78.10.0esr
-Date: Wed, 21 Apr 2021 14:46:55 +0000
-Message-ID: <119910.r641186736@nixpkgs.nixlore.dev>
-In-Reply-To: <119910@nixpkgs.nixlore.dev>
-References: <119910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nnn: don't make supported tools a requirement
+Date: Wed, 21 Apr 2021 14:55:42 +0000
+Message-ID: <119816.c824127679@nixpkgs.nixlore.dev>
+In-Reply-To: <119816@nixpkgs.nixlore.dev>
+References: <119816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119910#pullrequestreview-641186736
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119816#issuecomment-824127679
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Haven't tested aarch64, but x86_64 seems to work fine.
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+@midchildan Nix doesn't support "optional" dependencies, so in nixpkgs we usually provide packages as complete as possible. Policy discussion aside, this PR assumes that the end users will bother to learn to override `nnn` with this new `withExtraTools` option instead of just adding those packages on per-needed basis. I don't believe this will actually happen in practice. We might as well just drop support for building `withExtraTools = true` altogether.
