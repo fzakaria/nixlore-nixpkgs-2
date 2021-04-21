@@ -1,17 +1,18 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] [20.09] perlPackages.Mojolicious: 8.58 -> 9.17
-Date: Wed, 21 Apr 2021 07:36:46 +0000
-Message-ID: <119417.c823847912@nixpkgs.nixlore.dev>
-In-Reply-To: <119417@nixpkgs.nixlore.dev>
-References: <119417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fishPlugins.done: init at 1.16.0
+Date: Wed, 21 Apr 2021 08:11:31 +0000
+Message-ID: <119280.c823870460@nixpkgs.nixlore.dev>
+In-Reply-To: <119280@nixpkgs.nixlore.dev>
+References: <119280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119417#issuecomment-823847912
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119280#issuecomment-823870460
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stigtsp here's my attempt to backport, though I think its rather big... :thinking: 
+Did you get this plugin to work?
+I couldn't get any notification from it, but it might be an incompatibility with something else in my setup.
 
-Might be _too_ big even, since it does introduce some new (backported) packages as a result of dependency bumps...
+Also, note that a higher version has been tagged and released: https://github.com/franciscolourenco/done/tree/1.16.1
