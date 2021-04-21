@@ -1,21 +1,19 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fishPlugins.done: init at 1.16.0
-Date: Wed, 21 Apr 2021 17:08:35 +0000
-Message-ID: <119280.c824220638@nixpkgs.nixlore.dev>
-In-Reply-To: <119280@nixpkgs.nixlore.dev>
-References: <119280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] [20.09] perlPackages.Mojolicious: 8.58 -> 9.17
+Date: Wed, 21 Apr 2021 17:24:43 +0000
+Message-ID: <119417.c824230346@nixpkgs.nixlore.dev>
+In-Reply-To: <119417@nixpkgs.nixlore.dev>
+References: <119417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119280#issuecomment-824220638
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119417#issuecomment-824230346
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you get this plugin to work?
+8.x appears to not be affected.
 
-Yeah I've been using it for a while now on macOS with Kitty. I also just tested it in the Terminal app and it works there as well. It's been a while since I used my NixOS machine, but as far as I recall it worked on there as well.
-
-> Also, note that a higher version has been tagged and released: https://github.com/franciscolourenco/done/tree/1.16.1
-
-Cool, I've updated the PR to the latest version.
+```
+18:08:17     Grinnz | stigo: also important note: it's only a vulnerability introduced by 9.0, so there's no reason to patch it into systems currently using 8.x
+```
