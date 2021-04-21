@@ -1,63 +1,33 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Update pkgs/applications/misc/hunter/default.nix
-Date: Wed, 21 Apr 2021 16:29:47 +0000
-Message-ID: <120084.patch.c14752e34573@nixpkgs.nixlore.dev>
-In-Reply-To: <120084@nixpkgs.nixlore.dev>
-References: <120084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] unify: init at 0.5
+Date: Wed, 21 Apr 2021 16:30:47 +0000
+Message-ID: <120085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120084/commits/c14752e34573e4dd0d25e24ec470572bf7ab912e
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120085
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hunter/default.nix | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/hunter/default.nix b/pkgs/applications/misc/hunter/default.nix
-index 348456723d95..6c0c9b2955ab 100644
---- a/pkgs/applications/misc/hunter/default.nix
-+++ b/pkgs/applications/misc/hunter/default.nix
-@@ -15,20 +15,17 @@ rustPlatform.buildRustPackage rec {
-   patches = [
-     (fetchpatch {
-       name = "remove-dependencies-on-rust-nightly";
--      url =
--        "https://github.com/06kellyjac/hunter/commit/a5943578e1ee679c8bc51b0e686c6dddcf74da2a.diff";
-+      url = "https://github.com/06kellyjac/hunter/commit/a5943578e1ee679c8bc51b0e686c6dddcf74da2a.diff";
-       sha256 = "sha256-eOwBFfW5m8tPnu+whWY/53X9CaqiVj2WRr25G+Yy7qE=";
-     })
-     (fetchpatch {
-       name = "fix-accessing-core-when-moved-with-another-clone";
--      url =
--        "https://github.com/06kellyjac/hunter/commit/2e95cc567c751263f8c318399f3c5bb01d36962a.diff";
-+      url = "https://github.com/06kellyjac/hunter/commit/2e95cc567c751263f8c318399f3c5bb01d36962a.diff";
-       sha256 = "sha256-yTzIXUw5qEaR2QZHwydg0abyZVXfK6fhJLVHBI7EAro=";
-     })
-     (fetchpatch {
-       name = "fix-resolve-breaking-changes-from-package-updates";
--      url =
--        "https://github.com/06kellyjac/hunter/commit/2484f0db580bed1972fd5000e1e949a4082d2f01.diff";
-+      url = "https://github.com/06kellyjac/hunter/commit/2484f0db580bed1972fd5000e1e949a4082d2f01.diff";
-       sha256 = "sha256-K+WUxEr1eE68XejStj/JwQpMHlhkiOw6PmiSr1GO0kc=";
-     })
-   ];
-@@ -36,14 +33,12 @@ rustPlatform.buildRustPackage rec {
-   cargoPatches = [
-     (fetchpatch {
-       name = "chore-cargo-update";
--      url =
--        "https://github.com/06kellyjac/hunter/commit/b0be49a82191a4420b6900737901a71140433efd.diff";
-+      url = "https://github.com/06kellyjac/hunter/commit/b0be49a82191a4420b6900737901a71140433efd.diff";
-       sha256 = "sha256-ctxoDwyIJgEhMbMUfrjCTy2SeMUQqMi971szrqEOJeg=";
-     })
-     (fetchpatch {
-       name = "chore-cargo-upgrade-+-cargo-update";
--      url =
--        "https://github.com/06kellyjac/hunter/commit/1b8de9248312878358afaf1dac569ebbccc4321a.diff";
-+      url = "https://github.com/06kellyjac/hunter/commit/1b8de9248312878358afaf1dac569ebbccc4321a.diff";
-       sha256 = "sha256-+4DZ8SaKwKNmr2SEgJJ7KZBIctnYFMQFKgG+yCkbUv0=";
-     })
-   ];
+unify was missing from nixpkgs, but widely used.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120085
+base-commit: b14062b75c4e8ef4dd4110282f7105be87f681d7
