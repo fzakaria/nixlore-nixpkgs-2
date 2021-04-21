@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fishPlugins.done: init at 1.16.0
-Date: Wed, 21 Apr 2021 03:39:37 +0000
-Message-ID: <119280.r640601485@nixpkgs.nixlore.dev>
-In-Reply-To: <119280@nixpkgs.nixlore.dev>
-References: <119280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mautrix-signal: init at 0.1.1
+Date: Wed, 21 Apr 2021 04:17:35 +0000
+Message-ID: <119285.c823764555@nixpkgs.nixlore.dev>
+In-Reply-To: <119285@nixpkgs.nixlore.dev>
+References: <119285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119280#pullrequestreview-640601485
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119285#issuecomment-823764555
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Possible to merge this, not sure what to do about the bintray thing.
