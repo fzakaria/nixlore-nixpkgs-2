@@ -1,24 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python3.pkgs.scancode-toolkit: init at 21.3.31
-Date: Wed, 21 Apr 2021 00:16:04 +0000
-Message-ID: <120009.r640523214@nixpkgs.nixlore.dev>
-In-Reply-To: <120009@nixpkgs.nixlore.dev>
-References: <120009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules.matrix-appservice-irc: allow connecting to unix sockets
+Date: Wed, 21 Apr 2021 00:17:38 +0000
+Message-ID: <119929.c823683826@nixpkgs.nixlore.dev>
+In-Reply-To: <119929@nixpkgs.nixlore.dev>
+References: <119929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009#pullrequestreview-640523214
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119929#issuecomment-823683826
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry about the amount of changes.
+Oops!
 
-collected:
+Quickly force push to master before anyone notices!
 
-- setuptools-scm goes into nativeBuildInputs
-- https should be used for GitHub
-- pythonImportsCheck are really nice to have even when checkPhase is run
-- pytest should be executed explicitly through pytestCheckHook to avoid silent failures in the future
-- if nose is used please executed that directly instead of through setuptools check or pytest
-- the new line after ``}:`` is just stylistic
+On Wed, 21 Apr 2021, 06:56 Martin Weinelt, ***@***.***> wrote:
+
+> Oh well, the commit message is off. It should've been
+>
+> nixos/matrix-appservice-irc: allow connecting to unix sockets
+>
+> Something to remember for next time. If you are unsure you can git log
+> the file you are editing.
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/119929#issuecomment-823651321>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAGRJXEC5NLEPGTZ6OJI2ILTJYA75ANCNFSM43HTL53Q>
+> .
+>
