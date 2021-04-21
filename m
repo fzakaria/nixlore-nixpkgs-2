@@ -1,54 +1,33 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] python3Packages.b2sdk: 1.4.0 -> 1.6.0, fix build
-Date: Wed, 21 Apr 2021 18:01:37 +0000
-Message-ID: <120094.patch.9845595c4759@nixpkgs.nixlore.dev>
-In-Reply-To: <120094@nixpkgs.nixlore.dev>
-References: <120094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vapoursynth: R52 -> R53
+Date: Wed, 21 Apr 2021 18:02:54 +0000
+Message-ID: <120095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120094/commits/9845595c47590dec269072e612288103ece9eefb
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120095
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/b2sdk/default.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/b2sdk/default.nix b/pkgs/development/python-modules/b2sdk/default.nix
-index fcbbddb61445..b4a3e7acaec0 100644
---- a/pkgs/development/python-modules/b2sdk/default.nix
-+++ b/pkgs/development/python-modules/b2sdk/default.nix
-@@ -1,20 +1,27 @@
--{ lib, buildPythonPackage, fetchPypi, setuptools_scm, isPy27, pytestCheckHook
-+{ lib, buildPythonPackage, fetchPypi, setuptools-scm, isPy27, pytestCheckHook
- , requests, arrow, logfury, tqdm }:
- 
- buildPythonPackage rec {
-   pname = "b2sdk";
--  version = "1.4.0";
-+  version = "1.6.0";
- 
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "fb82cbaef5dd7499b62622010fc8e328944ca8cbdd00b485530ab6600de1129d";
-+    sha256 = "sha256-6fjreuMUC056ljddfAidfBbJkvEDndB/dIkx1bF7efs=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace 'setuptools_scm<6.0' 'setuptools_scm'
-+    substituteInPlace requirements.txt \
-+      --replace 'arrow>=0.8.0,<1.0.0' 'arrow'
-+  '';
-+
-   pythonImportsCheck = [ "b2sdk" ];
- 
--  nativebuildInputs = [ setuptools_scm ];
-+  nativeBuildInputs = [ setuptools-scm ];
-   propagatedBuildInputs = [ requests arrow logfury tqdm ];
- 
-   # requires unpackaged dependencies like liccheck
+Keeping packages up-to-date.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120095
+base-commit: b14062b75c4e8ef4dd4110282f7105be87f681d7
