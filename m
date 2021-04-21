@@ -1,40 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysonos: 0.0.40 -> 0.0.43
-Date: Wed, 21 Apr 2021 20:53:15 +0000
-Message-ID: <120111.patch.d0b4feab81c7@nixpkgs.nixlore.dev>
-In-Reply-To: <120111@nixpkgs.nixlore.dev>
-References: <120111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cryptomator: 1.5.14 -> 1.5.15
+Date: Wed, 21 Apr 2021 20:58:59 +0000
+Message-ID: <120112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120111/commits/d0b4feab81c73dfb150ecf6f9b3c60e442f46f72
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120112
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysonos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pysonos/default.nix b/pkgs/development/python-modules/pysonos/default.nix
-index 704f3c44c4ed..308dd4e7f25b 100644
---- a/pkgs/development/python-modules/pysonos/default.nix
-+++ b/pkgs/development/python-modules/pysonos/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "pysonos";
--  version = "0.0.40";
-+  version = "0.0.43";
- 
-   disabled = !isPy3k;
- 
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "amelchio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0a0c7jwv39nbvpdcx32sd8kjmj4nyrd7k0yxhpmxdnx4zr4vvzqg";
-+    sha256 = "sha256-OobKlAymXXvQH6m77Uqn2eoTlWgs8EBxYIDFJ5wwMKA=";
-   };
- 
-   propagatedBuildInputs = [ ifaddr requests xmltodict ];
+https://github.com/cryptomator/cryptomator/releases/tag/1.5.15
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120112
+base-commit: 2fe3c76bcfd166ee406a2023adf13205f1400880
