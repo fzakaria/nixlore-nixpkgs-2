@@ -1,27 +1,27 @@
 From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nnn: don't make supported tools a requirement
-Date: Wed, 21 Apr 2021 15:51:34 +0000
-Message-ID: <119816.rc617674895@nixpkgs.nixlore.dev>
-In-Reply-To: <119816.rc617667779@nixpkgs.nixlore.dev>
-References: <119816@nixpkgs.nixlore.dev> <119816.rc617667779@nixpkgs.nixlore.dev>
+Date: Wed, 21 Apr 2021 15:54:51 +0000
+Message-ID: <119816.rc617677658@nixpkgs.nixlore.dev>
+In-Reply-To: <119816.rc615429731@nixpkgs.nixlore.dev>
+References: <119816@nixpkgs.nixlore.dev> <119816.rc615429731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119816#discussion_r617674895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119816#discussion_r617677658
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/misc/nnn/default.nix b/pkgs/applications/misc/nnn/default.nix
-> @@ -20,21 +35,19 @@ stdenv.mkDerivation rec {
+> @@ -1,48 +1,100 @@
 > [...]
-> -    install -Dm555 misc/auto-completion/fish/nnn.fish -t $out/share/fish/vendor_completions.d
-> +    installShellCompletion --bash --name nnn.bash misc/auto-completion/bash/nnn-completion.bash
-> +    installShellCompletion --fish misc/auto-completion/fish/nnn.fish
-> +    installShellCompletion --zsh misc/auto-completion/zsh/_nnn
->  
-> -    wrapProgram $out/bin/nnn \
-> -      --prefix PATH : ${lib.makeBinPath [ archivemount atool fzf libarchive rclone sshfs unzip vlock ]}
-> +    wrapProgram $out/bin/nnn --prefix PATH : ${binPath}
+> -  src = fetchFromGitHub {
+> -    owner = "jarun";
+> -    repo = pname;
+> -    rev = "v${version}";
+> -    sha256 = "0cbxgss9j0bvsp3czjx1kpm9id7c5xxmjfnvjyk3pfd69ygif2kl";
+> -  };
+> +  extraBinPath = lib.makeBinPath ([
+> +    archivemount
 
-Applied.
+No longer relevant.
