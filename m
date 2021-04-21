@@ -1,29 +1,19 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-docs: when to prefer passthru.tests over installCheckPhase
-Date: Wed, 21 Apr 2021 07:25:54 +0000
-Message-ID: <119731.rc617267019@nixpkgs.nixlore.dev>
-In-Reply-To: <119731.rc616938507@nixpkgs.nixlore.dev>
-References: <119731@nixpkgs.nixlore.dev> <119731.rc616938507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.9.0 -> 1.9.1
+Date: Wed, 21 Apr 2021 07:26:17 +0000
+Message-ID: <120031.c823841612@nixpkgs.nixlore.dev>
+In-Reply-To: <120031@nixpkgs.nixlore.dev>
+References: <120031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119731#discussion_r617267019
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120031#issuecomment-823841612
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-> @@ -134,7 +134,27 @@ Attribute Set `lib.platforms` defines [various common lists](https://github.com/
-> [...]
-> +    version-check = runCommand "key-help" {} ''
-> +      ${key}/bin/KeY --help | grep -Fw ${version}
-> +      touch $out
-> +    '';
-> +  };
-> +}
-> +```
-> +
+Result of `nixpkgs-review pr 120031` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> but I don't see it as a blocker and realize you might not know the answer.
+  1 package built:
 
-Correct, I don't know if we have enough experience/consensus to be able to put into words authoritative advice on this yet, so I left it out for now.
+- deno
