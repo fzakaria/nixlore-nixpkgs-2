@@ -1,15 +1,29 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] init: devshell for hands-on onboarding
-Date: Wed, 21 Apr 2021 00:20:17 +0000
-Message-ID: <119966.c823684726@nixpkgs.nixlore.dev>
-In-Reply-To: <119966@nixpkgs.nixlore.dev>
-References: <119966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dcs: init at unstable-2021-04-07
+Date: Wed, 21 Apr 2021 00:23:10 +0000
+Message-ID: <120007.rc617119397@nixpkgs.nixlore.dev>
+In-Reply-To: <120007.patch.981f2ec938db@nixpkgs.nixlore.dev>
+References: <120007@nixpkgs.nixlore.dev> <120007.patch.981f2ec938db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119966#issuecomment-823684726
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120007#discussion_r617119397
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another Update: I prototyped a gihub section to help [make freshmen workflows more efficient](https://github.com/xoe-labs/nixpkgs/pull/4)
+> diff --git a/pkgs/tools/text/dcs/default.nix b/pkgs/tools/text/dcs/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  # Depends on dcs binaries
+> +  doCheck = false;
+> +
+> +  nativeBuildInputs = [
+> +    python3.pkgs.slimit
+> +    perl
+> +    perl.pkgs.CSSMinifier
+
+```suggestion
+    perl.withPackages (p: [ p.CSSMinifier ])
+```
