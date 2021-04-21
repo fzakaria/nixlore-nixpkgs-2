@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.irmin*: 2.5.2 -> 2.5.3
-Date: Wed, 21 Apr 2021 20:32:06 +0000
-Message-ID: <119940.merged.1619037126@nixpkgs.nixlore.dev>
-In-Reply-To: <119940@nixpkgs.nixlore.dev>
-References: <119940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] zoom-us: 5.6.13632.0328 -> 5.6.16775.0418
+Date: Wed, 21 Apr 2021 20:36:51 +0000
+Message-ID: <120038.merged.1619037411@nixpkgs.nixlore.dev>
+In-Reply-To: <120038@nixpkgs.nixlore.dev>
+References: <120038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119940
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120038
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb8c527586523cdedc249ab4060809c7164711e3.
+Merged into release-20.09 as 126039799cf34cce6b503f5da059bb602a2b4bf4.
