@@ -1,31 +1,23 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nvme-cli: add mic92 as maintainer
-Date: Wed, 21 Apr 2021 16:56:49 +0000
-Message-ID: <120088.patch.5cbd461845b6@nixpkgs.nixlore.dev>
-In-Reply-To: <120088@nixpkgs.nixlore.dev>
-References: <120088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging-next] python3Packages.poetry*: fixes
+Date: Wed, 21 Apr 2021 16:57:07 +0000
+Message-ID: <120086.r641325539@nixpkgs.nixlore.dev>
+In-Reply-To: <120086@nixpkgs.nixlore.dev>
+References: <120086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120088/commits/5cbd461845b64e88800e0bc461f0584d29f158de
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120086#pullrequestreview-641325539
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jörg Thalheim <Mic92@users.noreply.github.com>
----
- pkgs/os-specific/linux/nvme-cli/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/nvme-cli/default.nix b/pkgs/os-specific/linux/nvme-cli/default.nix
-index be14a5aebef2..3a3065084881 100644
---- a/pkgs/os-specific/linux/nvme-cli/default.nix
-+++ b/pkgs/os-specific/linux/nvme-cli/default.nix
-@@ -35,6 +35,6 @@ stdenv.mkDerivation rec {
-     '';
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ tavyc ];
-+    maintainers = with maintainers; [ mic92 ];
-   };
- }
+```
+/nix/store/i87c24m0qfc74sn129kvi1vp10v8q721-python3.8-poetry-1.1.5
+/nix/store/6jc3mkajfjc50s7s05fwa22jlsjkbfzs-python3.8-poetry-1.1.6
+/nix/store/1p9yz3lhbgf2c20l8yw3sr1cmg5a6li6-python3.8-poetry-core-1.0.3
+```
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
