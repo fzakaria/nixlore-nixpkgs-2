@@ -1,78 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libupnp: 1.14.4 -> 1.14.6
-Date: Wed, 21 Apr 2021 16:20:57 +0000
-Message-ID: <120060.c824190625@nixpkgs.nixlore.dev>
-In-Reply-To: <120060@nixpkgs.nixlore.dev>
-References: <120060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] hunter: init at 1.3.5
+Date: Wed, 21 Apr 2021 16:29:43 +0000
+Message-ID: <120084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120060#issuecomment-824190625
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120084
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120060` at fbe05336 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  6 packages marked as broken and skipped:
+Add the hunter file manager. Builds on the work done in [99898](https://github.com/NixOS/nixpkgs/pull/99898), since @magnetophon isn't interested in maintaining this package anymore.
 
-- amuleDaemon
-- libsForQt512.elisa
-- libsForQt514.elisa
-- retroshare
-- ring-daemon
-- tribler
+The maintainer of the project has disappeared, but there may be folks who decide to fork and continue its development. For this exact reason I have picked a fork as the repo, since it includes some fixes and allows building the package without Rust Nightly.
 
-  1 package failed to build:
+###### Things done
 
-- obs-ndi <https://gist.github.com/0a899636223cfe40dbef70a8b23529d4>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  3 packages skipped due to time constraints:
-
-- reaper
-- strawberry
-- vlc (vlc_qt5)
-
-  26 packages built successfully:
-
-- amule
-- amuleGui
-- gerbera
-- gmrender-resurrect
-- liblinphone
-- libsForQt5.elisa (libsForQt515.elisa ,plasma5Packages.elisa)
-- libsForQt5.phonon-backend-vlc (libsForQt515.phonon-backend-vlc ,plasma5Packages.phonon-backend-vlc)
-- libsForQt512.phonon-backend-vlc
-- libsForQt514.phonon-backend-vlc
-- libupnp
-- libvlc
-- linphone
-- mediastreamer
-- mediastreamer-openh264
-- megaglest
-- minitube
-- msilbc
-- obs-gstreamer
-- obs-move-transition
-- obs-multi-rtmp
-- obs-studio
-- obs-v4l2sink
-- obs-wlrobs
-- pympress
-- python38Packages.python-vlc
-- python39Packages.python-vlc
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/libraries/pupnp/default.nix:32:3:
-```
-   |
-32 |   meta = {
-   |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120084
+base-commit: 377bda4b7527cb941648ad8b5735c91704e82493
