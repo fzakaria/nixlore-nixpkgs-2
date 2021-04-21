@@ -1,33 +1,40 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texmacs: 1.99.18 -> 1.99.19
-Date: Wed, 21 Apr 2021 21:36:00 +0000
-Message-ID: <120117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texmacs: 1.99.18 -> 1.99.19
+Date: Wed, 21 Apr 2021 21:36:01 +0000
+Message-ID: <120117.patch.e967fbf6f7cd@nixpkgs.nixlore.dev>
+In-Reply-To: <120117@nixpkgs.nixlore.dev>
+References: <120117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120117/commits/e967fbf6f7cd0d8de4e4ca933e39919c9551f5c9
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update TeXmacs to the latest version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120117
-base-commit: f37c7c7ba83418844624e9f40f0836b98dac684a
+ pkgs/applications/editors/texmacs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/texmacs/default.nix b/pkgs/applications/editors/texmacs/default.nix
+index dd5e5e61b29c..d628eeadab6e 100644
+--- a/pkgs/applications/editors/texmacs/default.nix
++++ b/pkgs/applications/editors/texmacs/default.nix
+@@ -16,7 +16,7 @@
+ 
+ let
+   pname = "TeXmacs";
+-  version = "1.99.18";
++  version = "1.99.19";
+   common = callPackage ./common.nix {
+     inherit tex extraFonts chineseFonts japaneseFonts koreanFonts;
+   };
+@@ -26,7 +26,7 @@ mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://www.texmacs.org/Download/ftp/tmftp/source/TeXmacs-${version}-src.tar.gz";
+-    sha256 = "0il3fwgw20421aj90wg8kyhkwk6lbgb3bb2g5qamh5lk90yj725i";
++    sha256 = "1izwqb0z4gqiglv57mjswk6sjivny73kd2sxrf3nmj7wr12pn5m8";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
