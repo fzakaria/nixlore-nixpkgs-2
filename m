@@ -1,27 +1,31 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mar1d: 0.2.0 -> 0.3.0
-Date: Wed, 21 Apr 2021 03:38:19 +0000
-Message-ID: <119979.rc617177951@nixpkgs.nixlore.dev>
-In-Reply-To: <119979.rc617058579@nixpkgs.nixlore.dev>
-References: <119979@nixpkgs.nixlore.dev> <119979.rc617058579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] configuration template: improve docs on nano
+Date: Wed, 21 Apr 2021 03:44:36 +0000
+Message-ID: <120023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119979#discussion_r617177951
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120023
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/mar1d/default.nix b/pkgs/games/mar1d/default.nix
-> @@ -62,9 +39,9 @@ stdenv.mkDerivation rec {
-> [...]
->        You must view the world as mario does, as a one dimensional line.
->      '';
-> -    homepage = "https://github.com/olynch/fp_mario";
-> +    homepage = "https://mar1d.com";
->      license = licenses.agpl3;
->      maintainers = with maintainers; [ taeer ];
-> -    platforms = platforms.linux;
-> +    platforms = platforms.linux ++ platforms.unix;
+###### Motivation for this change
 
-so "unix" essentially just means `linux ++ darwin` right now? I'm fine with it being either `unix` or `linux ++ darwin`, i just don't want to misrepresent things.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120023
+base-commit: 04bb7dc19bc7b382f76b186e9674397a4f371f4a
