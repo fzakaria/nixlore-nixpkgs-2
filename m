@@ -1,33 +1,27 @@
-From: "netcrns" <jason.wing@gmx.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] sozu: use correct cargo hash
-Date: Wed, 21 Apr 2021 00:33:50 +0000
-Message-ID: <120010.patch.1144d39a5bdf@nixpkgs.nixlore.dev>
-In-Reply-To: <120010@nixpkgs.nixlore.dev>
-References: <120010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] flare-floss: init at 1.7.0
+Date: Wed, 21 Apr 2021 00:34:18 +0000
+Message-ID: <120001.rc617122848@nixpkgs.nixlore.dev>
+In-Reply-To: <120001.patch.4fe4272847c3@nixpkgs.nixlore.dev>
+References: <120001@nixpkgs.nixlore.dev> <120001.patch.4fe4272847c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120010/commits/1144d39a5bdff0f7580e57e53bb3c46adda63405
-X-GitHub-Login: netcrns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120001#discussion_r617122848
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure why this changed in the first place, but there was a conflict
-with `master`.
----
- pkgs/servers/sozu/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/cxxfilt/default.nix b/pkgs/development/python-modules/cxxfilt/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  pname = "cxxfilt";
+> +  version = "0.2.2";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "ef6810e76d16c95c11b96371e2d8eefd1d270ec03f9bcd07590e8dcc2c69e92b";
+> +  };
+> +
 
-diff --git a/pkgs/servers/sozu/default.nix b/pkgs/servers/sozu/default.nix
-index 2522487bd6b7..2521439eb6ca 100644
---- a/pkgs/servers/sozu/default.nix
-+++ b/pkgs/servers/sozu/default.nix
-@@ -11,7 +11,7 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "sha256-oZ078U+Ly5CKk+XjjJ9TDAiYN+2CHng2kWgRThNo2XE=";
-   };
- 
--  cargoSha256 = "sha256-xnps3/i6BpzdwUAQmb8aoOPc39L2P52y/ZDAeLoEIU8=";
-+  cargoSha256 = "sha256-6UYD0VNvmver5/gkYUCyjbX4ZcxgbMFcqZ/WjypnylM=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
- 
+missing checkPhase and pythonImportsCheck.
