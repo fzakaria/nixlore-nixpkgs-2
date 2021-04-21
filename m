@@ -1,22 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hunter: init at 1.3.5
-Date: Wed, 21 Apr 2021 17:46:37 +0000
-Message-ID: <120084.c824243192@nixpkgs.nixlore.dev>
-In-Reply-To: <120084@nixpkgs.nixlore.dev>
-References: <120084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] unify: init at 0.5
+Date: Wed, 21 Apr 2021 17:51:35 +0000
+Message-ID: <120085.rc617760759@nixpkgs.nixlore.dev>
+In-Reply-To: <120085.rc617712723@nixpkgs.nixlore.dev>
+References: <120085@nixpkgs.nixlore.dev> <120085.rc617712723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120084#issuecomment-824243192
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120085#discussion_r617760759
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120084` at 0924d47a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/unify/default.nix b/pkgs/development/python-modules/unify/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "myint";
+> +    repo = "unify";
+> +    rev = "v${version}";
+> +    sha256 = "1l6xxygaigacsxf0g5f7w5gpqha1ava6mcns81kqqy6vw91pyrbi";
+> +  };
+> +
+> +  propagatedBuildInputs = [ untokenize ];
 
-  1 package failed to build:
-
-- hunter <https://gist.github.com/07b9bc4d57b573e2347a10ada8f7554f>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+Thanks, I was just looking this up, as I was struggling to understand how `setuptools` was able to find the testsuite without it being specified. I guess `setuptoolsCheckHoock` should then be updated soon as well.
