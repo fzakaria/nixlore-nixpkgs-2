@@ -1,78 +1,80 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.sphinx-material: init at 0.0.32
-Date: Wed, 21 Apr 2021 13:56:01 +0000
-Message-ID: <120057.c824081633@nixpkgs.nixlore.dev>
-In-Reply-To: <120057@nixpkgs.nixlore.dev>
-References: <120057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.phpstorm: 2021.1 -> 2021.1.1
+Date: Wed, 21 Apr 2021 13:57:11 +0000
+Message-ID: <120063.c824082570@nixpkgs.nixlore.dev>
+In-Reply-To: <120063@nixpkgs.nixlore.dev>
+References: <120063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120057#issuecomment-824081633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120063#issuecomment-824082570
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120057` at 81508237 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 120063` at 4b949f94 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built successfully:
+  1 package failed to build:
 
-- python38Packages.css-html-js-minify
-- python38Packages.sphinx-material
-- python39Packages.css-html-js-minify
-- python39Packages.sphinx-material
+- jetbrains.phpstorm <https://gist.github.com/4ad44ec0dff14138c2b3eafdbf7759c6>
 
-  2 suggestions:
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/css-html-js-minify/default.nix:19:5:
-```
-   |
-19 |     license = with licenses; [ gpl3 lgpl3 ];
-   |     ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/css-html-js-minify/default.nix:19:5:
-```
-   |
-19 |     license = with licenses; [ gpl3 lgpl3 ];
-   |     ^
-```
 --------
 
-Result of `nixpkgs-review pr 120057` at 81508237 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 120063` at 4b949f94 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built successfully:
+  1 package built successfully:
 
-- python38Packages.css-html-js-minify
-- python38Packages.sphinx-material
-- python39Packages.css-html-js-minify
-- python39Packages.sphinx-material
+- jetbrains.phpstorm
 
-  2 suggestions:
+  5 suggestions:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
 
-`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+`patchPhase` should not be overridden, use `postPatch` instead.
 
-Near pkgs/development/python-modules/css-html-js-minify/default.nix:19:5:
+Near pkgs/applications/editors/jetbrains/common.nix:39:3:
 ```
    |
-19 |     license = with licenses; [ gpl3 lgpl3 ];
-   |     ^
+39 |   patchPhase = lib.optionalString (!stdenv.isDarwin) ''
+   |   ^
 ```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- warning: unused-argument
 
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+Unused argument: `libxml2`.
+Near pkgs/applications/editors/jetbrains/default.nix:2:15:
+```
+  |
+2 | , jdk, cmake, libxml2, zlib, python3, ncurses5
+  |               ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Near pkgs/development/python-modules/css-html-js-minify/default.nix:19:5:
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/editors/jetbrains/common.nix:64:3:
 ```
    |
-19 |     license = with licenses; [ gpl3 lgpl3 ];
-   |     ^
+64 |   installPhase = ''
+   |   ^
+```
+- warning: unused-argument
+
+Unused argument: `glib`.
+Near pkgs/applications/editors/jetbrains/default.nix:5:3:
+```
+  |
+5 | , glib
+  |   ^
+```
+- warning: unused-argument
+
+Unused argument: `ncurses5`.
+Near pkgs/applications/editors/jetbrains/default.nix:2:39:
+```
+  |
+2 | , jdk, cmake, libxml2, zlib, python3, ncurses5
+  |                                       ^
 ```
