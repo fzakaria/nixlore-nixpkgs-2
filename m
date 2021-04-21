@@ -1,34 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.omnilogic: 0.4.3 -> 0.4.5
-Date: Wed, 21 Apr 2021 19:14:29 +0000
-Message-ID: <120100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.omnilogic: 0.4.3 -> 0.4.5
+Date: Wed, 21 Apr 2021 19:14:30 +0000
+Message-ID: <120100.patch.6c77b7fc43f9@nixpkgs.nixlore.dev>
+In-Reply-To: <120100@nixpkgs.nixlore.dev>
+References: <120100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120100/commits/6c77b7fc43f99278c269dcabffeb2e66748f06c0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.4.5
-
-Change log: https://github.com/djtimca/omnilogic-api/releases/tag/0.4.5
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120100
-base-commit: 63f8170ca4984b99985d0b5289ad7d456448786e
+ pkgs/development/python-modules/omnilogic/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/omnilogic/default.nix b/pkgs/development/python-modules/omnilogic/default.nix
+index 6e12e5737067..96d0d7e19c6f 100644
+--- a/pkgs/development/python-modules/omnilogic/default.nix
++++ b/pkgs/development/python-modules/omnilogic/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "omnilogic";
+-  version = "0.4.3";
++  version = "0.4.5";
+ 
+   src = fetchFromGitHub {
+     owner = "djtimca";
+     repo = "omnilogic-api";
+-    rev = "v${version}";
+-    sha256 = "19pmbykq0mckk23aj33xbhg3gjx557xy9a481mp6pkmihf2lsc8z";
++    rev = version;
++    sha256 = "081awb0fl40b5ighc9yxfq1xkgxz7l5dvz5544hx965q2r20wvsg";
+   };
+ 
+   propagatedBuildInputs = [
