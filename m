@@ -1,36 +1,32 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sagemaker: 2.35.0 -> 2.37.0
-Date: Wed, 21 Apr 2021 13:50:14 +0000
-Message-ID: <120065.patch.389395b0af8c@nixpkgs.nixlore.dev>
-In-Reply-To: <120065@nixpkgs.nixlore.dev>
-References: <120065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] awscli: 1.19.52 -> 1.19.55
+Date: Wed, 21 Apr 2021 13:50:39 +0000
+Message-ID: <120066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120065/commits/389395b0af8c4ee8debe2aaa5b7ece90c9ba28b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120066
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sagemaker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Updates
 
-diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
-index f0e7b6233dd3..d227b7f8c656 100644
---- a/pkgs/development/python-modules/sagemaker/default.nix
-+++ b/pkgs/development/python-modules/sagemaker/default.nix
-@@ -15,11 +15,11 @@
- 
- buildPythonPackage rec {
-   pname = "sagemaker";
--  version = "2.35.0";
-+  version = "2.37.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-12YYUZbctM6oRaC7Sr/hOghAM+s/Cdm5XWHaVU5Gg6Q=";
-+    sha256 = "sha256-96RDi32NHfhFvPeVRhG32EDQJTiwOXEwtSmFZGVBVk0=";
-   };
- 
-   pythonImportsCheck = [
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120066
+base-commit: 8d9e2c31f98e99e9cfcdd3aa638c8f4e313c5ca0
