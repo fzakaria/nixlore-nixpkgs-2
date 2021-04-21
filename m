@@ -1,32 +1,32 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ipfs: fix typo in comment
-Date: Wed, 21 Apr 2021 19:53:32 +0000
-Message-ID: <120104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ipfs: fix typo in comment
+Date: Wed, 21 Apr 2021 19:53:33 +0000
+Message-ID: <120104.patch.5ff547e72963@nixpkgs.nixlore.dev>
+In-Reply-To: <120104@nixpkgs.nixlore.dev>
+References: <120104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120104/commits/5ff547e729631db540ab7207471baba01ec09312
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 This typo was introduced in 4044d81d5cea617e58ec9682f9cc447dde326850.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120104
-base-commit: 52b2fec43ba8d39c003627fe5f7fa59195bd40f2
+ nixos/modules/services/network-filesystems/ipfs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+index 2082d513161e..88d355ff32c5 100644
+--- a/nixos/modules/services/network-filesystems/ipfs.nix
++++ b/nixos/modules/services/network-filesystems/ipfs.nix
+@@ -296,7 +296,7 @@ in {
+ 
+     systemd.sockets.ipfs-api = {
+       wantedBy = [ "sockets.target" ];
+-      # We also include "%t/ipfs.sock" because tere is no way to put the "%t"
++      # We also include "%t/ipfs.sock" because there is no way to put the "%t"
+       # in the multiaddr.
+       socketConfig.ListenStream = let
+           fromCfg = multiaddrToListenStream cfg.apiAddress;
