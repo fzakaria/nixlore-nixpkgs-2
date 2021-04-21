@@ -1,24 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.liblzfse: init at 0.4.1
-Date: Wed, 21 Apr 2021 00:51:27 +0000
-Message-ID: <119990.rc617128065@nixpkgs.nixlore.dev>
-In-Reply-To: <119990.patch.e2efd87f5ec6@nixpkgs.nixlore.dev>
-References: <119990@nixpkgs.nixlore.dev> <119990.patch.e2efd87f5ec6@nixpkgs.nixlore.dev>
+Subject: Re: Convert contributing + using section from Docbook to CommonMark
+Date: Wed, 21 Apr 2021 00:52:42 +0000
+Message-ID: <120011.c823697703@nixpkgs.nixlore.dev>
+In-Reply-To: <120011@nixpkgs.nixlore.dev>
+References: <120011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119990#discussion_r617128065
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120011#issuecomment-823697703
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/liblzfse/default.nix b/pkgs/development/python-modules/liblzfse/default.nix
-> @@ -0,0 +1,26 @@
-> +{ lib
-> +, buildPythonPackage
-> +, fetchPypi
-> +, pkgs
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-, lzfse
-```
+https://discourse.nixos.org/t/happy-docsgiving/10214/26
