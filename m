@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remake: 4.1 -> 4.3
-Date: Wed, 21 Apr 2021 01:18:35 +0000
-Message-ID: <119737.merged.1618967915@nixpkgs.nixlore.dev>
-In-Reply-To: <119737@nixpkgs.nixlore.dev>
-References: <119737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kicad: 5.1.9 -> 5.1.10; plus bunch of cleanup
+Date: Wed, 21 Apr 2021 01:23:20 +0000
+Message-ID: <119986.rc617137590@nixpkgs.nixlore.dev>
+In-Reply-To: <119986.rc617131409@nixpkgs.nixlore.dev>
+References: <119986@nixpkgs.nixlore.dev> <119986.rc617131409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119737
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119986#discussion_r617137590
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bc2962319ca6ccbd0033c95d3e00c9fde1b67ff.
+> diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
+> @@ -90,16 +109,42 @@ stdenv.mkDerivation rec {
+> [...]
+> +  nativeBuildInputs = [
+> +    cmake
+> +    doxygen
+> +    graphviz
+> +    pkg-config
+> +    lndir
+> +  ]
+> +  # wanted by configuration on linux, doesn't seem to affect performance
+
+i'll check that out
