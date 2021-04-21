@@ -1,29 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.pyimpfuzzy: init at 0.5
-Date: Wed, 21 Apr 2021 06:19:54 +0000
-Message-ID: <120004.rc617230923@nixpkgs.nixlore.dev>
-In-Reply-To: <120004.rc617120626@nixpkgs.nixlore.dev>
-References: <120004@nixpkgs.nixlore.dev> <120004.rc617120626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc/manual: refine extraLayouts, add warnings an test commands
+Date: Wed, 21 Apr 2021 06:22:21 +0000
+Message-ID: <119952.rc617231985@nixpkgs.nixlore.dev>
+In-Reply-To: <119952.patch.603707a13707@nixpkgs.nixlore.dev>
+References: <119952@nixpkgs.nixlore.dev> <119952.patch.603707a13707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120004#discussion_r617230923
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119952#discussion_r617231985
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyimpfuzzy/default.nix b/pkgs/development/python-modules/pyimpfuzzy/default.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/nixos/doc/manual/configuration/x-windows.xml b/nixos/doc/manual/configuration/x-windows.xml
+> @@ -230,27 +230,55 @@ xkb_symbols &quot;us-greek&quot;
 > [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "da9796df302db4b04a197128637f84988f1882f1e08fdd69bbf9fdc6cfbaf349";
-> +  };
-> +
-> +  buildInputs = [
-> +    pkgs.ssdeep
+> -   <literal>xkb_symbols</literal> block.
+> +   The name <literal>us-greek</literal> must match the one given to
+> +   the <literal>xkb_symbols</literal> block.
+> +  </para>
+> +  </note>
+> +  <note>
+> +  <para>
+> +   Make sure that your XKB file compiles and works fine!
 
-Though if there's a better way to do this, I'm all ears.
-
-I don't know if `ssdeep` as an input and then `callPackage ..../pyimfuzzy { inherit (pkgs) ssdeep; };` is any better, though.
+I would put this note *after* the instruction for testing the layout.
