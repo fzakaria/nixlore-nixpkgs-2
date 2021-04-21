@@ -1,50 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-review: 2.5.0 -> 2.6.0
-Date: Wed, 21 Apr 2021 22:05:48 +0000
-Message-ID: <120108.c824388553@nixpkgs.nixlore.dev>
-In-Reply-To: <120108@nixpkgs.nixlore.dev>
-References: <120108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nvme-cli: 1.13 -> 1.14 and remove myself as maintainer
+Date: Wed, 21 Apr 2021 22:05:50 +0000
+Message-ID: <120088.rc617919134@nixpkgs.nixlore.dev>
+In-Reply-To: <120088.patch.5cbd461845b6@nixpkgs.nixlore.dev>
+References: <120088@nixpkgs.nixlore.dev> <120088.patch.5cbd461845b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120108#issuecomment-824388553
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120088#discussion_r617919134
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120108` at ecb137af run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/nvme-cli/default.nix b/pkgs/os-specific/linux/nvme-cli/default.nix
+> @@ -35,6 +35,6 @@ stdenv.mkDerivation rec {
+>      '';
+>      license = licenses.gpl2Plus;
+>      platforms = platforms.linux;
+> -    maintainers = with maintainers; [ primeos tavyc ];
+> +    maintainers = with maintainers; [ tavyc ];
 
-  1 package built successfully:
+Not that I use the tool a lot, but I now some stuff about NVME:
 
-- nixpkgs-review
-
-  1 suggestion:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/tools/package-management/nixpkgs-review/default.nix:26:0:
-```
-   |
-26 |     description = "Review pull-requests on https://github.com/NixOS/nixpkgs";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 120108` at ecb137af run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- nixpkgs-review
-
-  1 suggestion:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/tools/package-management/nixpkgs-review/default.nix:26:0:
-```
-   |
-26 |     description = "Review pull-requests on https://github.com/NixOS/nixpkgs";
-   | ^
+```suggestion
+    maintainers = with maintainers; [ mic92 ];
 ```
