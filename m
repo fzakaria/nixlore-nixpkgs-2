@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fishPlugins.done: init at 1.16.0
-Date: Tue, 20 Apr 2021 22:53:26 +0000
-Message-ID: <119280.c823650446@nixpkgs.nixlore.dev>
-In-Reply-To: <119280@nixpkgs.nixlore.dev>
-References: <119280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/libvirtd: extraConfig goes first
+Date: Wed, 21 Apr 2021 03:05:12 +0000
+Message-ID: <119353.c823743505@nixpkgs.nixlore.dev>
+In-Reply-To: <119353@nixpkgs.nixlore.dev>
+References: <119353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119280#issuecomment-823650446
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119353#issuecomment-823743505
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/367
+Cool. Let me know what you want to do. Feel free to copy/paste the code I posted if you like.
