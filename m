@@ -1,40 +1,21 @@
-From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metals: 0.10.1 -> 0.10.2
-Date: Wed, 21 Apr 2021 17:57:22 +0000
-Message-ID: <120093.patch.fb580e732fe1@nixpkgs.nixlore.dev>
-In-Reply-To: <120093@nixpkgs.nixlore.dev>
-References: <120093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hunter: init at 1.3.5
+Date: Wed, 21 Apr 2021 18:01:01 +0000
+Message-ID: <120084.c824251755@nixpkgs.nixlore.dev>
+In-Reply-To: <120084@nixpkgs.nixlore.dev>
+References: <120084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120093/commits/fb580e732fe1d5afae3f0b8474eeae65aaf5f4df
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120084#issuecomment-824251755
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/metals/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@magnetophon What I can gather from your output, specifically this
+```
+(signal: 7, SIGBUS: access to undefined memory)
+```
+is that the command has some kind of problem with memory. Though I'm not sure what specifically. People with more experience in Rust may be able to help us. Or it may be like you said, a problem with your build machine. Try building on another computer if you can.
 
-diff --git a/pkgs/development/tools/metals/default.nix b/pkgs/development/tools/metals/default.nix
-index 78c99d94c8d5..d686067e633c 100644
---- a/pkgs/development/tools/metals/default.nix
-+++ b/pkgs/development/tools/metals/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "metals";
--  version = "0.10.1";
-+  version = "0.10.2";
- 
-   deps = stdenv.mkDerivation {
-     name = "${pname}-deps-${version}";
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     '';
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash     = "0z4ddnwx510hnx6w72fxmksmnwxg8p2nqxg7i7xix24gykgmgj5a";
-+    outputHash     = "1yck935pcj9cg3qxzrmvgd16afsckz8wgmzf2rlmii2c1glrbq9c";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+@r-rmcgibbo It looks like ofborg also failed to build on `aarch64-linux`. It will be resolved upstream (hopefully).
