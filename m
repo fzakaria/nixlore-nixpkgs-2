@@ -1,27 +1,15 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kicad: 5.1.9 -> 5.1.10; plus bunch of cleanup
-Date: Wed, 21 Apr 2021 01:23:20 +0000
-Message-ID: <119986.rc617137590@nixpkgs.nixlore.dev>
-In-Reply-To: <119986.rc617131409@nixpkgs.nixlore.dev>
-References: <119986@nixpkgs.nixlore.dev> <119986.rc617131409@nixpkgs.nixlore.dev>
+Subject: Re: Yubikeys not detected by default in KeePassXC 2.6.3
+Date: Wed, 21 Apr 2021 01:28:43 +0000
+Message-ID: <119984.c823708752@nixpkgs.nixlore.dev>
+In-Reply-To: <119984@nixpkgs.nixlore.dev>
+References: <119984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119986#discussion_r617137590
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119984#issuecomment-823708752
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
-> @@ -90,16 +109,42 @@ stdenv.mkDerivation rec {
-> [...]
-> +  nativeBuildInputs = [
-> +    cmake
-> +    doxygen
-> +    graphviz
-> +    pkg-config
-> +    lndir
-> +  ]
-> +  # wanted by configuration on linux, doesn't seem to affect performance
-
-i'll check that out
+Adding the yubikey udev rules within the keeypass package is not possible. KeePass is a Nix package, which means like all packages, it does not depend on NixOS, but rather only depends on Nixpkgs. On the other hand, `services.udev` is a NixOS module. NixOS modules can utilize Nix packages, but Nix packages cannot utilize NixOS modules. This is a significant difference between NixOS and other Linux distros, and it often trips people up.
