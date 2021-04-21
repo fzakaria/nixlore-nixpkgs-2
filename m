@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kiloreux" <kiloreux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Convert contributing + using section from Docbook to CommonMark
-Date: Wed, 21 Apr 2021 00:52:42 +0000
-Message-ID: <120011.c823697703@nixpkgs.nixlore.dev>
-In-Reply-To: <120011@nixpkgs.nixlore.dev>
-References: <120011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-16_x: init at 16.0.0
+Date: Wed, 21 Apr 2021 00:54:00 +0000
+Message-ID: <120008.r640543454@nixpkgs.nixlore.dev>
+In-Reply-To: <120008@nixpkgs.nixlore.dev>
+References: <120008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120011#issuecomment-823697703
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120008#pullrequestreview-640543454
+X-GitHub-Login: kiloreux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/happy-docsgiving/10214/26
+Reviewed-by: kiloreux <kiloreux@users.noreply.github.com>
