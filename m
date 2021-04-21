@@ -1,27 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.telfhash: init at unstable-2021-01-29
-Date: Wed, 21 Apr 2021 00:50:31 +0000
-Message-ID: <119991.rc617127825@nixpkgs.nixlore.dev>
-In-Reply-To: <119991.patch.46a3c90f0203@nixpkgs.nixlore.dev>
-References: <119991@nixpkgs.nixlore.dev> <119991.patch.46a3c90f0203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.liblzfse: init at 0.4.1
+Date: Wed, 21 Apr 2021 00:50:58 +0000
+Message-ID: <119990.rc617127956@nixpkgs.nixlore.dev>
+In-Reply-To: <119990.patch.e2efd87f5ec6@nixpkgs.nixlore.dev>
+References: <119990@nixpkgs.nixlore.dev> <119990.patch.e2efd87f5ec6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119991#discussion_r617127825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119990#discussion_r617127956
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/telfhash/default.nix b/pkgs/development/python-modules/telfhash/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [
-> +    capstone
-> +    nose
-> +    pyelftools
-> +    tlsh
-> +  ];
-> +
+> diff --git a/pkgs/development/python-modules/liblzfse/default.nix b/pkgs/development/python-modules/liblzfse/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib
+> +, buildPythonPackage
+> +, fetchPypi
+> +, pkgs
+> +}:
+> +buildPythonPackage rec {
 
-missing checkPhase and pythonImportsCheck.
+```suggestion
+}:
+
+buildPythonPackage rec {
+```
