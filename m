@@ -1,27 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] unify: init at 0.5
-Date: Wed, 21 Apr 2021 16:45:16 +0000
-Message-ID: <120085.rc617715481@nixpkgs.nixlore.dev>
-In-Reply-To: <120085.patch.ff06494b48f2@nixpkgs.nixlore.dev>
-References: <120085@nixpkgs.nixlore.dev> <120085.patch.ff06494b48f2@nixpkgs.nixlore.dev>
+Date: Wed, 21 Apr 2021 16:45:19 +0000
+Message-ID: <120085.c824206019@nixpkgs.nixlore.dev>
+In-Reply-To: <120085@nixpkgs.nixlore.dev>
+References: <120085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120085#discussion_r617715481
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120085#issuecomment-824206019
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/untokenize/default.nix b/pkgs/development/python-modules/untokenize/default.nix
-> @@ -0,0 +1,16 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "untokenize";
-> +  version = "0.1.1";
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "3865dbbbb8efb4bb5eaa72f1be7f3e0be00ea8b7f125c69cbd1f5fda926f37a2";
-> +  };
-> +
+Result of `nixpkgs-review pr 120085` at c9f41f57 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Add an explicit `checkPhase` as above.
+  4 packages built successfully:
+
+- python38Packages.unify
+- python38Packages.untokenize
+- python39Packages.unify
+- python39Packages.untokenize
+
+--------
+
+Result of `nixpkgs-review pr 120085` at c9f41f57 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- python38Packages.unify
+- python38Packages.untokenize
+- python39Packages.unify
+- python39Packages.untokenize
