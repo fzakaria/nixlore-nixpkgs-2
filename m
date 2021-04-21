@@ -1,21 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: IntelliJ IDEA Ultimate 2021.1 crashes on startup
-Date: Wed, 21 Apr 2021 03:48:22 +0000
-Message-ID: <119618.c823756173@nixpkgs.nixlore.dev>
-In-Reply-To: <119618@nixpkgs.nixlore.dev>
-References: <119618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tflint: 0.26.0 -> 0.27.0
+Date: Wed, 21 Apr 2021 03:58:12 +0000
+Message-ID: <120022.merged.1618977492@nixpkgs.nixlore.dev>
+In-Reply-To: <120022@nixpkgs.nixlore.dev>
+References: <120022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119618#issuecomment-823756173
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120022
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Tchekda
-
-Try if it crashes in a pure environment:
-
-```console
-$ nix-shell --pure -p jetbrains.rider
-```
+Merged into master as 02a567192e752374c754302be82f9ea8d9b036a2.
