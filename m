@@ -1,31 +1,34 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] networkmanager: add maxeaubrey to maintainers
-Date: Wed, 21 Apr 2021 11:35:57 +0000
-Message-ID: <120046.patch.6e3b8543bc06@nixpkgs.nixlore.dev>
-In-Reply-To: <120046@nixpkgs.nixlore.dev>
-References: <120046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] networkmanager: 1.26.6 -> 1.26.8
+Date: Wed, 21 Apr 2021 11:40:24 +0000
+Message-ID: <120047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120046/commits/6e3b8543bc068185cb604fd6f10e0f3c2d729cdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120047
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/networkmanager/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/blob/1.26.8/NEWS
 
-diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
-index 63d79ba8678c..0b9a18bedea2 100644
---- a/pkgs/tools/networking/networkmanager/default.nix
-+++ b/pkgs/tools/networking/networkmanager/default.nix
-@@ -106,7 +106,7 @@ in stdenv.mkDerivation rec {
-     homepage = "https://wiki.gnome.org/Projects/NetworkManager";
-     description = "Network configuration and management tool";
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ phreedom domenkozar obadz worldofpeace ];
-+    maintainers = with maintainers; [ phreedom domenkozar obadz worldofpeace maxeaubrey ];
-     platforms = platforms.linux;
-   };
- }
+Contains a CVE fix but IMO low priority.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120047
+base-commit: 44aae62bf3f7f334561603a8a6e5e496f44f9d14
