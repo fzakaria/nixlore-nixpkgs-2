@@ -1,17 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add instructions to remove a package
-Date: Tue, 20 Apr 2021 20:33:07 +0000
-Message-ID: <116475.c823581893@nixpkgs.nixlore.dev>
-In-Reply-To: <116475@nixpkgs.nixlore.dev>
-References: <116475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sage: 9.2 -> 9.3
+Date: Wed, 21 Apr 2021 06:19:29 +0000
+Message-ID: <116365.c823808039@nixpkgs.nixlore.dev>
+In-Reply-To: <116365@nixpkgs.nixlore.dev>
+References: <116365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116475#issuecomment-823581893
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116365#issuecomment-823808039
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siraben thanks. i accepted the suggestions except one. take a look if you agree that this makes sense
-
-i also squashed, so it could get merged now
+Diff looks fine
