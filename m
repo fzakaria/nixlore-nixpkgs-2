@@ -1,41 +1,29 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: 1.9.0 -> 1.9.1
-Date: Wed, 21 Apr 2021 07:24:16 +0000
-Message-ID: <120031.patch.59522944d075@nixpkgs.nixlore.dev>
-In-Reply-To: <120031@nixpkgs.nixlore.dev>
-References: <120031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-docs: when to prefer passthru.tests over installCheckPhase
+Date: Wed, 21 Apr 2021 07:25:54 +0000
+Message-ID: <119731.rc617267019@nixpkgs.nixlore.dev>
+In-Reply-To: <119731.rc616938507@nixpkgs.nixlore.dev>
+References: <119731@nixpkgs.nixlore.dev> <119731.rc616938507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120031/commits/59522944d075f176b2c8c2136a228b3ab537a200
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119731#discussion_r617267019
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/deno/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+> @@ -134,7 +134,27 @@ Attribute Set `lib.platforms` defines [various common lists](https://github.com/
+> [...]
+> +    version-check = runCommand "key-help" {} ''
+> +      ${key}/bin/KeY --help | grep -Fw ${version}
+> +      touch $out
+> +    '';
+> +  };
+> +}
+> +```
+> +
 
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index 6faba30bf77f..a2e286d8bc56 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -15,15 +15,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-LrJGwsP+P8zXYwboF5791YuWGVdhcQJLOoBv+VzrYzs=";
-+    sha256 = "sha256-h8dXGSu7DebzwZdc92A2d9xlYy6wD34phBUj5v5KuIc=";
-   };
--  cargoSha256 = "sha256-JDapls3nRNETri6nZPRjZFlAFVN1Owhp965zf0Rn3ug=";
-+  cargoSha256 = "sha256-htxpaALOXFQpQ68YE4b0T0jhcCIONgUZwpMPCcSdcgs=";
- 
-   # Install completions post-install
-   nativeBuildInputs = [ installShellFiles ];
+> but I don't see it as a blocker and realize you might not know the answer.
+
+Correct, I don't know if we have enough experience/consensus to be able to put into words authoritative advice on this yet, so I left it out for now.
