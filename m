@@ -1,27 +1,27 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python3.pkgs.scancode-toolkit: init at 21.3.31
-Date: Wed, 21 Apr 2021 17:07:05 +0000
-Message-ID: <120009.rc617730096@nixpkgs.nixlore.dev>
-In-Reply-To: <120009.rc617714254@nixpkgs.nixlore.dev>
-References: <120009@nixpkgs.nixlore.dev> <120009.rc617714254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dcs: init at unstable-2021-04-07
+Date: Wed, 21 Apr 2021 17:15:06 +0000
+Message-ID: <120007.rc617735433@nixpkgs.nixlore.dev>
+In-Reply-To: <120007.rc617119620@nixpkgs.nixlore.dev>
+References: <120007@nixpkgs.nixlore.dev> <120007.rc617119620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009#discussion_r617730096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120007#discussion_r617735433
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scancode-toolkit/default.nix b/pkgs/development/python-modules/scancode-toolkit/default.nix
-> @@ -0,0 +1,124 @@
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -4481,6 +4481,19 @@ let
 > [...]
-> +    sha256 = "7e0301031a302dedbb4304a91249534f3d036f84a119170b8a9fe70bd57cff95";
-> +  };
-> +
-> +  dontConfigure = true;
-> +
-> +  # * dparse2 is a "Temp fork for Python 2 support", but pdfminer requires
-> +  # Python 3, so it's "fine" to leave dparse2 unpackaged and use the "normal"
-> +  # version
+> +    version = "0.01";
+> +    src = fetchurl {
+> +      url = "mirror://cpan/authors/id/P/PM/PMICHAUX/CSS-Minifier-0.01.tar.gz";
+> +      sha256 = "0Kk0m46LfoOrcM+IVM+7Qv8pwfbHyCmPIlfdIaoMf+8=";
+> +    };
+> +    meta = {
+> +      description = "Perl extension for minifying CSS";
+> +      license = lib.licenses.artistic1;
 
-Done in https://github.com/nexB/scancode-toolkit/issues/2501.
+It looks like some / most packages in here don't have maintainers, so I figured that was the norm -- happy to add us if that's not the case, however.
