@@ -1,31 +1,37 @@
-From: "caugner" <caugner@users.noreply.github.com>
+From: "Claas Augner" <nixos@caugner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains.phpstorm: 2021.1 -> 2021.1.1
-Date: Wed, 21 Apr 2021 13:38:29 +0000
-Message-ID: <120063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains.phpstorm: 2021.1 -> 2021.1.1
+Date: Wed, 21 Apr 2021 13:38:30 +0000
+Message-ID: <120063.patch.4b949f94b079@nixpkgs.nixlore.dev>
+In-Reply-To: <120063@nixpkgs.nixlore.dev>
+References: <120063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120063/commits/4b949f94b079e69abb38af378ddeb9eec1400fb2
 X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120063
-base-commit: 93184413f2180ce79d53df91df4d43c2e8f931aa
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 1da4a24b3eae..62bdc1f9b4c4 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -321,12 +321,12 @@ in
+ 
+   phpstorm = buildPhpStorm rec {
+     name = "phpstorm-${version}";
+-    version = "2021.1"; /* updated by script */
++    version = "2021.1.1"; /* updated by script */
+     description = "Professional IDE for Web and PHP developers";
+     license = lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/webide/PhpStorm-${version}.tar.gz";
+-      sha256 = "052m7mqa1s548my0gda9y2mysi2ijq27c9b3bskrwqsf1pm5ry63"; /* updated by script */
++      sha256 = "1dl5151a15g4mwyrbnxds42zk577hyyl12x5qgcxkhp01iwjq0ic"; /* updated by script */
+     };
+     wmClass = "jetbrains-phpstorm";
+     update-channel = "PhpStorm RELEASE";
