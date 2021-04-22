@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotestsum: 1.6.3 -> 1.6.4
-Date: Thu, 22 Apr 2021 10:37:17 +0000
-Message-ID: <120191.patch.e48513954125@nixpkgs.nixlore.dev>
-In-Reply-To: <120191@nixpkgs.nixlore.dev>
-References: <120191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netbsd.ld_elf_so: fix build
+Date: Thu, 22 Apr 2021 10:38:52 +0000
+Message-ID: <120192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120191/commits/e4851395412561a7251bd61ca25572b84aa33256
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120192
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gotestsum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tested building pkgsCross.x86_64-netbsd.netbsd.ld_elf_so from
+x86_64-linux.
 
-diff --git a/pkgs/development/tools/gotestsum/default.nix b/pkgs/development/tools/gotestsum/default.nix
-index 6c6d6343d437..e9bc48b0dcf2 100644
---- a/pkgs/development/tools/gotestsum/default.nix
-+++ b/pkgs/development/tools/gotestsum/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "gotestsum";
--  version = "1.6.3";
-+  version = "1.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "gotestyourself";
-     repo = "gotestsum";
-     rev = "v${version}";
--    sha256 = "sha256-xUDhJLTO3JZ7rlUUzcypUev60qmRK9zOlO2VYeXqT4o=";
-+    sha256 = "sha256-5iSUk/J73enbc/N3bn7M4oj2A0yoF1jTWpnXD380hFI=";
-   };
- 
-   vendorSha256 = "sha256-sHi8iW+ZV/coeAwDUYnSH039UNtUO9HK0Bhz9Gmtv8k=";
+This is one of those Nixpkgs NetBSD packages where I don't understand how it ever worked (maybe it just never did), because NetBSD has been installing a symlink in /usr/libexec since 2001.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120192
+base-commit: dde5369c503d21d35e30d0bced55022ef93a368e
