@@ -1,27 +1,33 @@
-From: "hjones2199" <hjones2199@users.noreply.github.com>
+From: "i077" <i077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost: add version 1.76
-Date: Thu, 22 Apr 2021 03:51:53 +0000
-Message-ID: <120132.rc618061244@nixpkgs.nixlore.dev>
-In-Reply-To: <120132.rc618056922@nixpkgs.nixlore.dev>
-References: <120132@nixpkgs.nixlore.dev> <120132.rc618056922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tree-sitter: Update grammars
+Date: Thu, 22 Apr 2021 03:57:31 +0000
+Message-ID: <120135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120132#discussion_r618061244
-X-GitHub-Login: hjones2199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120135
+X-GitHub-Login: i077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/boost/1.76.nix b/pkgs/development/libraries/boost/1.76.nix
-> @@ -0,0 +1,14 @@
-> [...]
-> +  version = "1.76.0";
-> +
-> +  src = fetchurl {
-> +    urls = [
-> +      "mirror://sourceforge/boost/boost_1_76_0.tar.bz2"
-> +      "https://dl.bintray.com/boostorg/release/1.76.0/source/boost_1_76_0.tar.bz2"
-> +    ];
-> +    # SHA256 from http://www.boost.org/users/history/version_1_76_0.html
+###### Motivation for this change
 
-Perhaps it would be better to start fetching from https://github.com/boostorg/boost/releases instead of their sourceforge mirrors? Also i'm not sure why nixpkgs "default boost" is still 1.6. I can try to bump it, but this PR will need to go to staging or staging-next for that since it will be the mother of all mass rebuilds.
+Mostly just to update `tree-sitter-nix` so it's compatible with the latest tree-sitter. All packages still build.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120135
+base-commit: 391c5fcb5af55c05d7b65b67758175ad7b9900e5
