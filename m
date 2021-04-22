@@ -1,15 +1,35 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] agdaPackages.standard-library: 1.5 -> 1.6
-Date: Thu, 22 Apr 2021 16:07:45 +0000
-Message-ID: <120180.c824976345@nixpkgs.nixlore.dev>
-In-Reply-To: <120180@nixpkgs.nixlore.dev>
-References: <120180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: Convert builders/images/* to markdown
+Date: Thu, 22 Apr 2021 16:09:27 +0000
+Message-ID: <120231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120180#issuecomment-824976345
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120231
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only straggler is `agda-categories` I believe: https://github.com/agda/agda-categories/pull/266
+###### Motivation for this change
+
+Closes #105758 and closes #105761
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Converted xml to md and updated images.xml to reference it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120231
+base-commit: cd3f083645d7a074ae9905e81449ba8e1ca330f0
