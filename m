@@ -1,27 +1,15 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esbuild: init at v0.11.12
-Date: Thu, 22 Apr 2021 00:16:35 +0000
-Message-ID: <120121.rc617976804@nixpkgs.nixlore.dev>
-In-Reply-To: <120121.rc617971887@nixpkgs.nixlore.dev>
-References: <120121@nixpkgs.nixlore.dev> <120121.rc617971887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.faadelays: 0.0.6 -> 0.0.7
+Date: Thu, 22 Apr 2021 00:17:03 +0000
+Message-ID: <120106.merged.1619050623@nixpkgs.nixlore.dev>
+In-Reply-To: <120106@nixpkgs.nixlore.dev>
+References: <120106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120121#discussion_r617976804
-X-GitHub-Login: schnusch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120106
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/esbuild/default.nix b/pkgs/development/web/esbuild/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    repo = "${pname}";
-> +    rev = "v${version}";
-> +    sha256 = "1mxj4mrq1zbvv25alnc3s36bhnnhghivgwp45a7m3cp1389ffcd1";
-> +  };
-> +
-> +  vendorSha256 = "1n5538yik72x94vzfq31qaqrkpxds5xys1wlibw2gn2am0z5c06q";
-> +
-> +  doCheck = false;
-
-This is just a leftover because I based this on [minify](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/web/minify/default.nix), tests work fine.
+Merged into master as f1ae5aaf9ce3f67c2e02593fcbe506e0363447e0.
