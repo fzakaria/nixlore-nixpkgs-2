@@ -1,35 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pixelnuke: init 2019-05-19
-Date: Thu, 22 Apr 2021 08:52:20 +0000
-Message-ID: <119709.rc618209946@nixpkgs.nixlore.dev>
-In-Reply-To: <119709.patch.881f3f44429e@nixpkgs.nixlore.dev>
-References: <119709@nixpkgs.nixlore.dev> <119709.patch.881f3f44429e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polybar: 3.5.2 -> 3.5.5
+Date: Thu, 22 Apr 2021 08:57:36 +0000
+Message-ID: <120021.rc618213972@nixpkgs.nixlore.dev>
+In-Reply-To: <120021.patch.b9e04c759e07@nixpkgs.nixlore.dev>
+References: <120021@nixpkgs.nixlore.dev> <120021.patch.b9e04c759e07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119709#discussion_r618209946
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120021#discussion_r618213972
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/pixelnuke/default.nix b/pkgs/applications/graphics/pixelnuke/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/applications/misc/polybar/default.nix b/pkgs/applications/misc/polybar/default.nix
+> @@ -18,41 +19,48 @@
 > [...]
-> +    owner = "defnull";
-> +    repo = "pixelflut";
-> +    rev = "3458157a242ba1789de7ce308480f4e1cbacc916";
-> +    sha256 = "03dp0p00chy00njl4w02ahxqiwqpjsrvwg8j4yi4dgckkc3gbh40";
-> +  };
+>  
+> +    nativeBuildInputs = [
+> +      cmake
+> +      pkg-config
+> +      python3Packages.sphinx
+> +      removeReferencesTo
 > +
-> +  buildInputs = [ libevent glew glfw ];
-> +  sourceRoot = "source/pixelnuke";
+> +      (if i3Support || i3GapsSupport then makeWrapper else null)
 
-You could put another newline between these two.
-
-```suggestion
-  sourceRoot = "source/pixelnuke";
-
-  buildInputs = [ libevent glew glfw ];
-```
-
-But it's not really important to me.
+Why not use lib.optional here instead?
