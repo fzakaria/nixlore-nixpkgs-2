@@ -1,76 +1,88 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pycocotools: init at 2.0.2
-Date: Thu, 22 Apr 2021 23:01:34 +0000
-Message-ID: <120276.patch.c4727f753fe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.seqeval: init at 1.2.2
+Date: Thu, 22 Apr 2021 23:01:35 +0000
+Message-ID: <120276.patch.2cbebb37425d@nixpkgs.nixlore.dev>
 In-Reply-To: <120276@nixpkgs.nixlore.dev>
 References: <120276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120276/commits/c4727f753fe8be3459f11546919c900c05774c14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120276/commits/2cbebb37425d06396c70a08f5df2e65b03801d1e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycocotools/default.nix    | 37 +++++++++++++++++++
+ .../python-modules/seqeval/default.nix        | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/pycocotools/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/seqeval/default.nix
 
-diff --git a/pkgs/development/python-modules/pycocotools/default.nix b/pkgs/development/python-modules/pycocotools/default.nix
+diff --git a/pkgs/development/python-modules/seqeval/default.nix b/pkgs/development/python-modules/seqeval/default.nix
 new file mode 100644
-index 000000000000..a6cdf877a07b
+index 000000000000..15322632ad7d
 --- /dev/null
-+++ b/pkgs/development/python-modules/pycocotools/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/seqeval/default.nix
+@@ -0,0 +1,49 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, cython
-+, matplotlib
++, fetchFromGitHub
++, numpy
++, scikitlearn
++, perl
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pycocotools";
-+  version = "2.0.2";
++  pname = "seqeval";
++  version = "1.2.2";
 +  format = "setuptools";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "06hz0iz4kqxhqby4j7bah8l41kg68bb118jawp172i4vg497lw94";
++  src = fetchFromGitHub {
++    owner = "chakki-works";
++    repo = "seqeval";
++    rev = "v${version}";
++    sha256 = "0qv05gn54kc4wpmwnflmfqw4gwwb8lxqhkiihl0pvl7s2i7qzx2j";
 +  };
 +
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "use_scm_version=True," "version='${version}'," \
++      --replace "setup_requires=['setuptools_scm']," "setup_requires=[],"
++  '';
++
 +  propagatedBuildInputs = [
-+    cython
-+    matplotlib
++    numpy
++    scikitlearn
 +  ];
 +
-+  pythonImportsCheck = [
-+    "pycocotools.coco"
-+    "pycocotools.cocoeval"
++  checkInputs = [
++    pytestCheckHook
 +  ];
 +
-+  # has no tests
-+  doCheck = false;
++  disabledTests = [
++    # tests call perl script and get stuck in there
++    "test_statistical_tests"
++    "test_by_ground_truth"
++  ];
 +
 +  meta = with lib; {
-+    description = "Official APIs for the MS-COCO dataset";
-+    homepage = "https://github.com/cocodataset/cocoapi/tree/master/PythonAPI";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ hexa piegames ];
++    description = "A Python framework for sequence labeling evaluation";
++    homepage = "https://github.com/chakki-works/seqeval";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c877b355873b..2e3e3cb6f736 100644
+index 2e3e3cb6f736..65ca752fa14a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5682,6 +5682,8 @@ in {
+@@ -7745,6 +7745,8 @@ in {
  
-   pycmarkgfm = callPackage ../development/python-modules/pycmarkgfm { };
+   seqdiag = callPackage ../development/python-modules/seqdiag { };
  
-+  pycocotools = callPackage ../development/python-modules/pycocotools { };
++  seqeval = callPackage ../development/python-modules/seqeval { };
 +
-   pycodestyle = callPackage ../development/python-modules/pycodestyle { };
- 
-   pycognito = callPackage ../development/python-modules/pycognito { };
+   sequoia = disabledIf (isPyPy || !isPy3k) (toPythonModule (pkgs.sequoia.override {
+     pythonPackages = self;
+     pythonSupport = true;
