@@ -1,23 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] configuration template: add hint to install editor
-Date: Wed, 21 Apr 2021 03:45:11 +0000
-Message-ID: <105771.rc617179762@nixpkgs.nixlore.dev>
-In-Reply-To: <105771.rc617005818@nixpkgs.nixlore.dev>
-References: <105771@nixpkgs.nixlore.dev> <105771.rc617005818@nixpkgs.nixlore.dev>
+Subject: Re: Convert appimagetools from Docbook to CommonMark
+Date: Thu, 22 Apr 2021 16:10:57 +0000
+Message-ID: <105758.c824978948@nixpkgs.nixlore.dev>
+In-Reply-To: <105758@nixpkgs.nixlore.dev>
+References: <105758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105771#discussion_r617179762
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105758#issuecomment-824978948
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-> @@ -170,7 +170,8 @@ in
->          # List packages installed in system profile. To search, run:
->          # \$ nix search wget
->          # environment.systemPackages = with pkgs; [
-> -        #   wget vim
-> +        #   nano vim # don't forget to add an editor to edit configuration.nix!
+I opened a PR here: #120231
 
-follow up PR: https://github.com/NixOS/nixpkgs/pull/120023
+Thanks in advance for reviewing :-)
