@@ -1,38 +1,79 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] phpPackages.composer2: 2.0.0 -> 2.0.12
-Date: Thu, 22 Apr 2021 06:58:01 +0000
-Message-ID: <120158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vault: 1.6.3 -> 1.6.4
+Date: Thu, 22 Apr 2021 06:58:02 +0000
+Message-ID: <120157.patch.8c8017a36740@nixpkgs.nixlore.dev>
+In-Reply-To: <120157@nixpkgs.nixlore.dev>
+References: <120157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120158
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120157/commits/8c8017a36740af25049641191085625ab94086e5
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport of https://github.com/NixOS/nixpkgs/pull/120075#issuecomment-824337444
+Fixes CVE-2021-27668 and CVE-2021-27400.
 
-Wasn't able to cleanly cherry-pick from the original PR since `composer2` on 20.09 is in `pkgs/top-level/php-packages.nix` and `composer2 alias composer` is in  `pkgs/development/php-packages/composer/default.nix` on master.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-```
-/nix/store/1rpd06al04ivgvqycwa2y4ifk0sb5blw-php-composer-2.0.0	  302251536
-/nix/store/ifnfvsgkw5fwfg9xczam2qpx63fylb7k-php-composer-2.0.12	  302287088
-```
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Changelog:
+https://github.com/hashicorp/vault/blob/b41bb14cf6d6d2e0c6acc89c32deada52f744cd2/CHANGELOG.md#164
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120158
-base-commit: 50c40f0c6f4bbb762f9549fa69fb2c471f9b7b9c
+ pkgs/tools/security/vault/default.nix   |  4 ++--
+ pkgs/tools/security/vault/vault-bin.nix | 10 +++++-----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
+index acbcca89d91f..a79d993619ae 100644
+--- a/pkgs/tools/security/vault/default.nix
++++ b/pkgs/tools/security/vault/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoPackage rec {
+   pname = "vault";
+-  version = "1.6.3";
++  version = "1.6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+     repo = "vault";
+     rev = "v${version}";
+-    sha256 = "0ffynqk16bnc4nqnffbid4v72mxafzi0fy4cbrzfs9qfi56vcbm9";
++    sha256 = "1vpwjn900l55cbljvscp8nb81d23ff6hlbd7h3bbsni6zvh05avg";
+   };
+ 
+   goPackagePath = "github.com/hashicorp/vault";
+diff --git a/pkgs/tools/security/vault/vault-bin.nix b/pkgs/tools/security/vault/vault-bin.nix
+index 29a9726fce86..2cf6586a1acc 100644
+--- a/pkgs/tools/security/vault/vault-bin.nix
++++ b/pkgs/tools/security/vault/vault-bin.nix
+@@ -1,26 +1,26 @@
+ { stdenv, fetchurl, unzip }:
+ 
+ let
+-  version = "1.6.3";
++  version = "1.6.4";
+ 
+   sources = let
+     base = "https://releases.hashicorp.com/vault/${version}";
+   in {
+     x86_64-linux = fetchurl {
+       url = "${base}/vault_${version}_linux_amd64.zip";
+-      sha256 = "0ijc80r9rbbbblmf5s3j5b2kk6zsriyxwhsijhgy86rr6bvdljl4";
++      sha256 = "0zywsnhip22lxsqz56xkvbprbhdd9ffmxd21m23j27q02i37kf7c";
+     };
+     i686-linux = fetchurl {
+       url = "${base}/vault_${version}_linux_386.zip";
+-      sha256 = "1blma0ywkmv8ykqc4sgcbk1g9jb9rjxqk2b6kmp5z31lilg4a7my";
++      sha256 = "1dxzaxgp1hdrhsqk02cvlh1np4qxznr94rmdr8np8f0r92hy5n20";
+     };
+     x86_64-darwin = fetchurl {
+       url = "${base}/vault_${version}_darwin_amd64.zip";
+-      sha256 = "1mzkj7ixpzfhn9i4092qw8g38dx4lh3kzp6g4fr5x84sbs6anl3j";
++      sha256 = "13wjrv3xb55ap0yn0pkayryfbm5a49q46hb15ywz1l8f1qdqmns0";
+     };
+     aarch64-linux = fetchurl {
+       url = "${base}/vault_${version}_linux_arm64.zip";
+-      sha256 = "14l8ic5hgsbq4q1b6832ss1wyrgqwyvgkrvcxbw5nqy5la95fl8i";
++      sha256 = "079lwfgv60in5p5l5s4r942jbszlcbfv2y2yn5jsgfj7v0wh0hfr";
+     };
+   };
+ 
