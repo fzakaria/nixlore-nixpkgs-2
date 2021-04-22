@@ -1,17 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.gcsfs: init at 2021.04.0
-Date: Thu, 22 Apr 2021 08:56:45 +0000
-Message-ID: <120173.r641945880@nixpkgs.nixlore.dev>
-In-Reply-To: <120173@nixpkgs.nixlore.dev>
-References: <120173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeimage: fix for darwin
+Date: Thu, 22 Apr 2021 08:57:18 +0000
+Message-ID: <120124.rc618213753@nixpkgs.nixlore.dev>
+In-Reply-To: <120124.rc618212597@nixpkgs.nixlore.dev>
+References: <120124@nixpkgs.nixlore.dev> <120124.rc618212597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120173#pullrequestreview-641945880
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120124#discussion_r618213753
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/freeimage/default.nix b/pkgs/development/libraries/freeimage/default.nix
+> @@ -29,6 +29,10 @@ stdenv.mkDerivation {
+>  
+>    preInstall = ''
+>      mkdir -p $INCDIR $INSTALLDIR
+> +  ''
+> +  # Workaround for Makefiles.osx not using ?=
+> +  + ''
+> +    makeFlagsArray=( "INCDIR=$INCDIR" "INSTALLDIR=$INSTALLDIR" )
 
-Please include the version number in the init commit.
+Or you could remove the `+` since it's unconditional.
