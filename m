@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gomobile: init at 2020-06-22
-Date: Thu, 22 Apr 2021 01:32:10 +0000
-Message-ID: <116747.rc618003374@nixpkgs.nixlore.dev>
-In-Reply-To: <116747.patch.dd2a8245a151@nixpkgs.nixlore.dev>
-References: <116747@nixpkgs.nixlore.dev> <116747.patch.dd2a8245a151@nixpkgs.nixlore.dev>
+Date: Thu, 22 Apr 2021 07:51:12 +0000
+Message-ID: <116747.rc618164837@nixpkgs.nixlore.dev>
+In-Reply-To: <116747.rc618003374@nixpkgs.nixlore.dev>
+References: <116747@nixpkgs.nixlore.dev> <116747.rc618003374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116747#discussion_r618003374
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116747#discussion_r618164837
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ makeWrapper ]
 > +    ++ lib.optional stdenv.isDarwin xcodeWrapper;
 
-```suggestion
-    ++ lib.optionals stdenv.isDarwin [ xcodeWrapper ];
-```
+Ah, indeed!
