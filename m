@@ -1,38 +1,78 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.zwave-js-server-python: init at 0.23.1
-Date: Thu, 22 Apr 2021 16:37:56 +0000
-Message-ID: <120238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.zwave-js-server-python: init at 0.23.1
+Date: Thu, 22 Apr 2021 16:37:57 +0000
+Message-ID: <120238.patch.90102455fc75@nixpkgs.nixlore.dev>
+In-Reply-To: <120238@nixpkgs.nixlore.dev>
+References: <120238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120238/commits/90102455fc75cead96bd5f841f5db432e094a408
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python wrapper for zwave-js-server
-
-https://github.com/home-assistant-libs/zwave-js-server-python
-
-This is a Home Assistant dependency.
-
-This is not the latest release. We can update to 0.24.0 with the update of Home Assistant to 2021.5.x.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120238
-base-commit: cd0ffd3f5fad719586a9b2d06b1faa603da6ba8d
+ .../zwave-js-server-python/default.nix        | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zwave-js-server-python/default.nix
+
+diff --git a/pkgs/development/python-modules/zwave-js-server-python/default.nix b/pkgs/development/python-modules/zwave-js-server-python/default.nix
+new file mode 100644
+index 000000000000..61dba04a79e1
+--- /dev/null
++++ b/pkgs/development/python-modules/zwave-js-server-python/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, aiohttp
++, buildPythonPackage
++, fetchFromGitHub
++, pytest-aiohttp
++, pytestCheckHook
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "zwave-js-server-python";
++  version = "0.23.1";
++  disabled = pythonOlder "3.8";
++
++
++  src = fetchFromGitHub {
++    owner = "home-assistant-libs";
++    repo = pname;
++    rev = version;
++    sha256 = "0kmmhn357k22ana0ysd8jlz1fyfaqlc8k74ryaik0rrw7nmn1n11";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  checkInputs = [
++    pytest-aiohttp
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "zwave_js_server" ];
++
++  meta = with lib; {
++    description = "Python wrapper for zwave-js-server";
++    homepage = "https://github.com/home-assistant-libs/zwave-js-server-python";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f22df1c35d93..2ffa7824594d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9380,5 +9380,7 @@ in {
+ 
+   zulip = callPackage ../development/python-modules/zulip { };
+ 
++  zwave-js-server-python = callPackage ../development/python-modules/zwave-js-server-python { };
++
+   zxcvbn = callPackage ../development/python-modules/zxcvbn { };
+ }
