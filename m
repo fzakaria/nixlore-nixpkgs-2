@@ -1,15 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: Update grammars
-Date: Thu, 22 Apr 2021 09:53:24 +0000
-Message-ID: <120135.c824703035@nixpkgs.nixlore.dev>
-In-Reply-To: <120135@nixpkgs.nixlore.dev>
-References: <120135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.omnilogic: 0.4.3 -> 0.4.5
+Date: Thu, 22 Apr 2021 09:54:09 +0000
+Message-ID: <120100.c824703492@nixpkgs.nixlore.dev>
+In-Reply-To: <120100@nixpkgs.nixlore.dev>
+References: <120100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120135#issuecomment-824703035
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120100#issuecomment-824703492
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> Is there an upstream issue/PR about config?
+
+No, there is not.
