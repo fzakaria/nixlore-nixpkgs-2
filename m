@@ -1,36 +1,77 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.ondilo: init at 0.2.0
-Date: Thu, 22 Apr 2021 19:46:04 +0000
-Message-ID: <120258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.ondilo: init at 0.2.0
+Date: Thu, 22 Apr 2021 19:46:05 +0000
+Message-ID: <120258.patch.f081c10fe8f2@nixpkgs.nixlore.dev>
+In-Reply-To: <120258@nixpkgs.nixlore.dev>
+References: <120258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120258/commits/f081c10fe8f22e471c9ec158bd27b4320d51e149
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python package to access Ondilo ICO APIs
-
-https://github.com/JeromeHXP/ondilo
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120258
-base-commit: d18e9c5466510f83d064691b6111e38a92fbff5d
+ .../python-modules/ondilo/default.nix         | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ondilo/default.nix
+
+diff --git a/pkgs/development/python-modules/ondilo/default.nix b/pkgs/development/python-modules/ondilo/default.nix
+new file mode 100644
+index 000000000000..7010bd473aba
+--- /dev/null
++++ b/pkgs/development/python-modules/ondilo/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, oauthlib
++, pythonOlder
++, requests
++, requests_oauthlib
++}:
++
++buildPythonPackage rec {
++  pname = "ondilo";
++  version = "0.2.0";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "JeromeHXP";
++    repo = pname;
++    rev = version;
++    sha256 = "0k7c9nacf7pxvfik3hkv9vvvda2sx5jrf6zwq7r077x7fw5l8d2b";
++  };
++
++  propagatedBuildInputs = [
++    oauthlib
++    requests
++    requests_oauthlib
++  ];
++
++  # Project has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "ondilo" ];
++
++  meta = with lib; {
++    description = "Python package to access Ondilo ICO APIs";
++    homepage = "https://github.com/JeromeHXP/ondilo";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f22df1c35d93..67e89c209d78 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4857,6 +4857,8 @@ in {
+ 
+   omnilogic = callPackage ../development/python-modules/omnilogic { };
+ 
++  ondilo = callPackage ../development/python-modules/ondilo { };
++
+   onkyo-eiscp = callPackage ../development/python-modules/onkyo-eiscp { };
+ 
+   onnx = callPackage ../development/python-modules/onnx { };
