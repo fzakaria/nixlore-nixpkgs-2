@@ -1,16 +1,16 @@
-From: "considerate" <considerate@users.noreply.github.com>
+From: "Viktor Kronvall" <viktor.kronvall@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] services.buildkite-agents: support multi-tags
-Date: Thu, 22 Apr 2021 12:30:36 +0000
-Message-ID: <120209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] services.buildkite-agents: support multi-tags
+Date: Thu, 22 Apr 2021 12:30:37 +0000
+Message-ID: <120209.patch.c01046b02232@nixpkgs.nixlore.dev>
+In-Reply-To: <120209@nixpkgs.nixlore.dev>
+References: <120209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120209/commits/c01046b022329000c28e0b48b773e0d1b18d68fc
 X-GitHub-Login: considerate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 The buildkite agent supports multiple tags with the same key. This
 functionality is used to have a [single agent listen on multiple
@@ -23,28 +23,49 @@ is expanded into multiple tags with the same key.
 
 Example:
 ```
-{tags = {queue = ["default" "testing"];};}
+{tags = {queue = ["default", "testing"];};}
 ```
 generates
 ```
 tags="queue=default,queue=testing"
 ```
 in the buildkite agent configuration.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120209
-base-commit: 407e4481148bb482fb2eb75ce058c981e99549b3
+ .../continuous-integration/buildkite-agents.nix        | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/continuous-integration/buildkite-agents.nix b/nixos/modules/services/continuous-integration/buildkite-agents.nix
+index b0045409ae60..3dd1c40aaa4b 100644
+--- a/nixos/modules/services/continuous-integration/buildkite-agents.nix
++++ b/nixos/modules/services/continuous-integration/buildkite-agents.nix
+@@ -76,7 +76,7 @@ let
+       };
+ 
+       tags = mkOption {
+-        type = types.attrsOf types.str;
++        type = types.attrsOf (types.either types.str (types.listOf types.str));
+         default = {};
+         example = { queue = "default"; docker = "true"; ruby2 ="true"; };
+         description = ''
+@@ -230,7 +230,11 @@ in
+         ##     don't end up in the Nix store.
+         preStart = let
+           sshDir = "${cfg.dataDir}/.ssh";
+-          tagStr = lib.concatStringsSep "," (lib.mapAttrsToList (name: value: "${name}=${value}") cfg.tags);
++          tagStr = name: value:
++            if lib.isList value
++            then lib.concatStringsSep "," (builtins.map (v: "${name}=${v}") value)
++            else "${name}=${value}";
++          tagsStr = lib.concatStringsSep "," (lib.mapAttrsToList tagStr cfg.tags);
+         in
+           optionalString (cfg.privateSshKeyPath != null) ''
+             mkdir -m 0700 -p "${sshDir}"
+@@ -241,7 +245,7 @@ in
+             token="$(cat ${toString cfg.tokenPath})"
+             name="${cfg.name}"
+             shell="${cfg.shell}"
+-            tags="${tagStr}"
++            tags="${tagsStr}"
+             build-path="${cfg.dataDir}/builds"
+             hooks-path="${cfg.hooksPath}"
+             ${cfg.extraConfig}
