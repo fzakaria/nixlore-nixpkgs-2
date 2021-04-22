@@ -1,32 +1,51 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mympd: 6.10.0 -> 7.0.2
-Date: Thu, 22 Apr 2021 22:00:01 +0000
-Message-ID: <120273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mympd: 6.10.0 -> 7.0.2
+Date: Thu, 22 Apr 2021 22:00:02 +0000
+Message-ID: <120273.patch.379a37ffeac7@nixpkgs.nixlore.dev>
+In-Reply-To: <120273@nixpkgs.nixlore.dev>
+References: <120273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120273/commits/379a37ffeac76969ae285d3fc3f9944e49897769
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump to latest version at the time of making this RP.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120273
-base-commit: 8ae267b4318be1433ae93a2bf7e24d0046bce51d
+ pkgs/applications/audio/mympd/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/mympd/default.nix b/pkgs/applications/audio/mympd/default.nix
+index bd00a692b7f0..ba9e537f5ceb 100644
+--- a/pkgs/applications/audio/mympd/default.nix
++++ b/pkgs/applications/audio/mympd/default.nix
+@@ -9,17 +9,18 @@
+ , libid3tag
+ , flac
+ , mongoose
++, pcre
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mympd";
+-  version = "6.10.0";
++  version = "7.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "jcorporation";
+     repo = "myMPD";
+     rev = "v${version}";
+-    sha256 = "sha256-QGJti1tKKJlumLgABPmROplF0UVGMWMnyRXLb2cEieQ=";
++    sha256 = "sha256-2V3LbgnJfTIO71quZ+hfLnw/lNLYxXt19jw2Od6BVvM=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config cmake ];
+@@ -29,6 +30,7 @@ stdenv.mkDerivation rec {
+     lua5_3
+     libid3tag
+     flac
++    pcre
+   ];
+ 
+   cmakeFlags = [
