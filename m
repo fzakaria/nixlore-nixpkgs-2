@@ -1,42 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grype: 0.9.0 -> 0.10.2
-Date: Thu, 22 Apr 2021 10:55:45 +0000
-Message-ID: <120197.patch.b846287ad908@nixpkgs.nixlore.dev>
-In-Reply-To: <120197@nixpkgs.nixlore.dev>
-References: <120197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] llvm_12: add back `--gcc-toolchain` logic
+Date: Thu, 22 Apr 2021 11:00:33 +0000
+Message-ID: <120198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120197/commits/b846287ad908119fa5d3d094d2ae3e4a36e5a99e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120198
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/grype/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+In master commit 071030840252273acf05c9902458d4db5bdd71ab this was
+removed from all LLVM versions, but we don't this commit on 20.09,
+so when LLVM 12 was backported, there was no `--gcc-toolchain` in
+`llvmPackages_12.stdenv`.
 
-diff --git a/pkgs/tools/security/grype/default.nix b/pkgs/tools/security/grype/default.nix
-index 13bbdbb99d47..5db1f1d20e76 100644
---- a/pkgs/tools/security/grype/default.nix
-+++ b/pkgs/tools/security/grype/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "grype";
--  version = "0.9.0";
-+  version = "0.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "anchore";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-X67TEHKmKKuTFGo55ZVkYVNw4f/d8aU2b/FQsq1OIJg=";
-+    sha256 = "sha256-kKzrV2TTO8NmB3x27ZStMZpSIRGwm5Ev+cPGwT50FEU=";
-   };
- 
--  vendorSha256 = "sha256-SGO8RKSOK0PHqSIJfTdcuAmqMtFuo9MBdiEylDUpOFo=";
-+  vendorSha256 = "sha256-PC2n6+gPDxpG8RTAmCfK4P40yfxqlleYI6Ex4FtPjk4=";
- 
-   propagatedBuildInputs = [ docker ];
- 
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120198
+base-commit: b74346bcaa6f87d47c890ce85595f2ae94a28bfc
