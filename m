@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.snapcast: 2.1.2 -> 2.1.3
-Date: Thu, 22 Apr 2021 13:40:07 +0000
-Message-ID: <120213.c824851120@nixpkgs.nixlore.dev>
-In-Reply-To: <120213@nixpkgs.nixlore.dev>
-References: <120213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeimage: fix for darwin
+Date: Thu, 22 Apr 2021 13:42:35 +0000
+Message-ID: <120124.r642217141@nixpkgs.nixlore.dev>
+In-Reply-To: <120124@nixpkgs.nixlore.dev>
+References: <120124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120213#issuecomment-824851120
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120124#pullrequestreview-642217141
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120213` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Works fine.
 
-- python38Packages.snapcast
-- python39Packages.snapcast
+Reviewed-by: L-as <L-as@users.noreply.github.com>
