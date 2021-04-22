@@ -1,29 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lief: build from source and enable python bindings
-Date: Thu, 22 Apr 2021 21:06:24 +0000
-Message-ID: <119997.rc618738562@nixpkgs.nixlore.dev>
-In-Reply-To: <119997.rc618677709@nixpkgs.nixlore.dev>
-References: <119997@nixpkgs.nixlore.dev> <119997.rc618677709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] python3.pkgs.scancode-toolkit: init at 21.3.31
+Date: Thu, 22 Apr 2021 21:12:00 +0000
+Message-ID: <120009.rc618741635@nixpkgs.nixlore.dev>
+In-Reply-To: <120009.patch.cdc750d79733@nixpkgs.nixlore.dev>
+References: <120009@nixpkgs.nixlore.dev> <120009.patch.cdc750d79733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119997#discussion_r618738562
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009#discussion_r618741635
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/lief/default.nix b/pkgs/development/libraries/lief/default.nix
-> @@ -1,8 +1,62 @@
+> diff --git a/pkgs/development/python-modules/scancode-toolkit/default.nix b/pkgs/development/python-modules/scancode-toolkit/default.nix
+> @@ -0,0 +1,120 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "lief-project";
-> +    repo = "LIEF";
-> +    rev = version;
-> +    sha256 = "DgsTrJ2+zdXJK6CdDOan7roakaaxQiwrVeiQnzJnk0A=";
-> +  };
+> +  ];
 > +
-> +  outputs = [ "out" "py" ];
+> +  checkInputs = [
+> +    pytestCheckHook
+> +  ];
+> +
+> +  # Tests need a writable home, and preCheck doesn't happen before
+> +  # pytestCheckPhase runs
 
-I don't want to split these up because we disable the cmakeConfigure stuff, so the generated pkgconfig won't pick up the prefix (I had to patch this in manually).
-
-I also don't want to delete the static file because I don't know if it's used by anything.
+That's not true. Importing scancode needs a writeable home (and so do the tests) and `preCheck` happens in between `pythonImportsCheckPhase` and `pytestCheckPhase`.
