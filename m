@@ -1,36 +1,56 @@
-From: "lbpdt" <lbpdt@users.noreply.github.com>
+From: "Louis Blin" <45168934+lbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] argo: 3.0.0 -> 3.0.2
-Date: Thu, 22 Apr 2021 09:38:51 +0000
-Message-ID: <120183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] argo: 3.0.0 -> 3.0.2
+Date: Thu, 22 Apr 2021 09:38:52 +0000
+Message-ID: <120183.patch.b3b984e7d46f@nixpkgs.nixlore.dev>
+In-Reply-To: <120183@nixpkgs.nixlore.dev>
+References: <120183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120183/commits/b3b984e7d46f4141474f9b0c1217da05a431f1da
 X-GitHub-Login: lbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Also update build info injection, due to paths renaming in 3.0.2:
 https://github.com/argoproj/argo-workflows/pull/5059
-
-Supersedes #120145, that bumps the package without updating the build flags.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120183
-base-commit: c3870f2bb5d1f631d7f6b31d744f25272c9a4dd7
+ .../networking/cluster/argo/default.nix             | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/argo/default.nix b/pkgs/applications/networking/cluster/argo/default.nix
+index 3b9d7784b7ed..959b0a9877f3 100644
+--- a/pkgs/applications/networking/cluster/argo/default.nix
++++ b/pkgs/applications/networking/cluster/argo/default.nix
+@@ -19,13 +19,13 @@ let
+ in
+ buildGoModule rec {
+   pname = "argo";
+-  version = "3.0.0";
++  version = "3.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "argoproj";
+     repo = "argo";
+     rev = "v${version}";
+-    sha256 = "sha256-TbNqwTVND09WzUH8ZH7YFRwcHV8eX1G0FXtZJi67Sk4=";
++    sha256 = "sha256-+LuBz58hTzi/hGwqX/0VMNYn/+SRYgnNefn3B3i7eEs=";
+   };
+ 
+   vendorSha256 = "sha256-YjVAoMyGKMHLGEPeOOkCKCzeWFiUsXfJIKcw5GYoljg=";
+@@ -46,10 +46,11 @@ buildGoModule rec {
+   buildFlagsArray = ''
+     -ldflags=
+       -s -w
+-      -X github.com/argoproj/argo.version=${version}
+-      -X github.com/argoproj/argo.gitCommit=${src.rev}
+-      -X github.com/argoproj/argo.gitTreeState=clean
+-      -X github.com/argoproj/argo.gitTag=${version}
++      -X github.com/argoproj/argo-workflows/v3.buildDate=unknown
++      -X github.com/argoproj/argo-workflows/v3.gitCommit=${src.rev}
++      -X github.com/argoproj/argo-workflows/v3.gitTag=${src.rev}
++      -X github.com/argoproj/argo-workflows/v3.gitTreeState=clean
++      -X github.com/argoproj/argo-workflows/v3.version=${version}
+   '';
+ 
+   postInstall = ''
