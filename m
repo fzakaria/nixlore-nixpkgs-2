@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netbsd: Make boostrapping more orthodox and don't rely on splicing
-Date: Thu, 22 Apr 2021 23:23:59 +0000
-Message-ID: <119922.rc618814396@nixpkgs.nixlore.dev>
+Date: Thu, 22 Apr 2021 23:24:09 +0000
+Message-ID: <119922.rc618814447@nixpkgs.nixlore.dev>
 In-Reply-To: <119922.rc618764841@nixpkgs.nixlore.dev>
 References: <119922@nixpkgs.nixlore.dev> <119922.rc618764841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119922#discussion_r618814396
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119922#discussion_r618814447
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      else if stdenv.targetPlatform.libc == "nblibc" then (targetPackages.netbsdCross.override (old: {
 > +          stdenv = old.stdenv.override { cc = null; extraAttrs.noCC = true; };
 
-targetPackages.netbsd.headers works too
+Because `targetPackages.netbsdCross.headers.stdenv.cc == null`. I see now. Thanks :).
