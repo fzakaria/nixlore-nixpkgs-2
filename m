@@ -1,30 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: enable ondilo_ico tests
-Date: Thu, 22 Apr 2021 19:46:07 +0000
-Message-ID: <120258.patch.a41256901d1f@nixpkgs.nixlore.dev>
-In-Reply-To: <120258@nixpkgs.nixlore.dev>
-References: <120258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.connectedcars: init at 0.1.5
+Date: Thu, 22 Apr 2021 19:46:22 +0000
+Message-ID: <120252.c825137574@nixpkgs.nixlore.dev>
+In-Reply-To: <120252@nixpkgs.nixlore.dev>
+References: <120252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120258/commits/a41256901d1ff1c356fe799649d8a0389bc08455
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120252#issuecomment-825137574
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 120252` at 0d6609d1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index ea9a7f5d150c..cecba2f66280 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -309,6 +309,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "notion"
-     "number"
-     "omnilogic"
-+    "ondilo_ico"
-     "ozw"
-     "panel_custom"
-     "panel_iframe"
+  2 packages built successfully:
+
+- python38Packages.connectedcars
+- python39Packages.connectedcars
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `pytestCheckHook`.
+Near pkgs/development/python-modules/connectedcars/default.nix:7:3:
+```
+  |
+7 | , pytestCheckHook
+  |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 120252` at 0d6609d1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.connectedcars
+- python39Packages.connectedcars
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `pytestCheckHook`.
+Near pkgs/development/python-modules/connectedcars/default.nix:7:3:
+```
+  |
+7 | , pytestCheckHook
+  |   ^
+```
