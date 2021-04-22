@@ -1,26 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xinit: don't unset DBUS_SESSION_BUS_ADDRESS in startx
-Date: Thu, 22 Apr 2021 10:46:35 +0000
-Message-ID: <120064.rc618290827@nixpkgs.nixlore.dev>
-In-Reply-To: <120064.patch.fc0a5b577e0f@nixpkgs.nixlore.dev>
-References: <120064@nixpkgs.nixlore.dev> <120064.patch.fc0a5b577e0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] llvmPackages_12: 12.0.0-rc5 -> 12.0.0
+Date: Thu, 22 Apr 2021 10:53:13 +0000
+Message-ID: <120196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120064#discussion_r618290827
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120196
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-> @@ -773,6 +773,12 @@ self: super:
->        "--with-launchdaemons-dir=\${out}/LaunchDaemons"
->        "--with-launchagents-dir=\${out}/LaunchAgents"
->      ];
-> +    patches = [
-> +      (fetchpatch {
+Release notes: https://releases.llvm.org/12.0.0/docs/ReleaseNotes.html
 
-```suggestion
-      # don't unset DBUS_SESSION_BUS_ADDRESS in startx
-      (fetchpatch {
-```
+(cherry picked from commit 2c2e8662b91d3ffaa802350cfaa05fc756b6afa7)
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120196
+base-commit: b74346bcaa6f87d47c890ce85595f2ae94a28bfc
