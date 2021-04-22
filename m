@@ -1,38 +1,40 @@
 From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] agdaPackages.standard-library: 1.5 -> 1.6
-Date: Thu, 22 Apr 2021 09:12:20 +0000
-Message-ID: <120180.patch.e8022533d000@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] agdaPackages.functional-linear-algebra: 0.2 -> 0.3
+Date: Thu, 22 Apr 2021 09:12:21 +0000
+Message-ID: <120180.patch.4d5bcc866227@nixpkgs.nixlore.dev>
 In-Reply-To: <120180@nixpkgs.nixlore.dev>
 References: <120180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120180/commits/e8022533d000e674bd3f39dd0792cdf90f4e0cbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120180/commits/4d5bcc8662271cd37daadc21822bd6a8c3f34e3e
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/agda/standard-library/default.nix | 4 ++--
+ .../libraries/agda/functional-linear-algebra/default.nix      | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/agda/standard-library/default.nix b/pkgs/development/libraries/agda/standard-library/default.nix
-index fd20a0d9a97c..b77c9044834f 100644
---- a/pkgs/development/libraries/agda/standard-library/default.nix
-+++ b/pkgs/development/libraries/agda/standard-library/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/agda/functional-linear-algebra/default.nix b/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
+index 15603f293b4f..1e5c0ae28d3a 100644
+--- a/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
++++ b/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
+@@ -1,7 +1,7 @@
+ { fetchFromGitHub, lib, mkDerivation, standard-library }:
  
  mkDerivation rec {
-   pname = "standard-library";
--  version = "1.5";
-+  version = "1.6";
+-  version = "0.2";
++  version = "0.3";
+   pname = "functional-linear-algebra";
  
-   src = fetchFromGitHub {
-     repo = "agda-stdlib";
-     owner = "agda";
+   buildInputs = [ standard-library ];
+@@ -10,7 +10,7 @@ mkDerivation rec {
+     repo = "functional-linear-algebra";
+     owner = "ryanorendorff";
      rev = "v${version}";
--    sha256 = "16fcb7ssj6kj687a042afaa2gq48rc8abihpm14k684ncihb2k4w";
-+    sha256 = "1smvnid7r1mc4lp34pfrbzgzrcl0gmw0dlkga8z0r3g2zhj98lz1";
+-    sha256 = "1dz7kh92df23scl1pkhn70n1f2v3d0x84liphn9kpsd6wlsxccxc";
++    sha256 = "032gl35x1qzaigc3hbg9dc40zr0nyjld175cb9m8b15rlz9xzjn2";
    };
  
-   nativeBuildInputs = [ (ghcWithPackages (self : [ self.filemanip ])) ];
+   preConfigure = ''
