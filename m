@@ -1,15 +1,25 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.gcsfs: init at 2021.04.0
-Date: Thu, 22 Apr 2021 08:51:56 +0000
-Message-ID: <120173.c824663637@nixpkgs.nixlore.dev>
-In-Reply-To: <120173@nixpkgs.nixlore.dev>
-References: <120173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeimage: fix for darwin
+Date: Thu, 22 Apr 2021 08:55:51 +0000
+Message-ID: <120124.rc618212597@nixpkgs.nixlore.dev>
+In-Reply-To: <120124.patch.a157fc89a052@nixpkgs.nixlore.dev>
+References: <120124@nixpkgs.nixlore.dev> <120124.patch.a157fc89a052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120173#issuecomment-824663637
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120124#discussion_r618212597
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make another commit for adding the maintainer `maintainers: add nbren12`
+> diff --git a/pkgs/development/libraries/freeimage/default.nix b/pkgs/development/libraries/freeimage/default.nix
+> @@ -29,6 +29,10 @@ stdenv.mkDerivation {
+>  
+>    preInstall = ''
+>      mkdir -p $INCDIR $INSTALLDIR
+> +  ''
+> +  # Workaround for Makefiles.osx not using ?=
+> +  + ''
+> +    makeFlagsArray=( "INCDIR=$INCDIR" "INSTALLDIR=$INSTALLDIR" )
+
+Shouldn't this only be added if we're building for Darwin?
