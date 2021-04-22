@@ -1,30 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: enable jewish_calendar tests
-Date: Thu, 22 Apr 2021 18:26:14 +0000
-Message-ID: <120250.patch.724c39fdc75d@nixpkgs.nixlore.dev>
-In-Reply-To: <120250@nixpkgs.nixlore.dev>
-References: <120250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.hdate: init 0.10.2
+Date: Thu, 22 Apr 2021 18:28:03 +0000
+Message-ID: <120250.rc618643317@nixpkgs.nixlore.dev>
+In-Reply-To: <120250.patch.540f69e705aa@nixpkgs.nixlore.dev>
+References: <120250@nixpkgs.nixlore.dev> <120250.patch.540f69e705aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120250/commits/724c39fdc75d24573963e7c7497dad8f3984344f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120250#discussion_r618643317
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/python-modules/hdate/default.nix b/pkgs/development/python-modules/hdate/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  ];
+> +
+> +  checkInputs = [
+> +    pytestCheckHook
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml --replace "^2020.5" "^2021"
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 4df380e2b5a0..4ca42120e582 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -272,6 +272,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "intent"
-     "intent_script"
-     "ipp"
-+    "jewish_calendar"
-     "kmtronic"
-     "knx"
-     "kodi"
+This substitution lacks a bit of context.
+
+```
+pytz = "^2020.5"
+```
