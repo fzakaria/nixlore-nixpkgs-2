@@ -1,10 +1,12 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netbsd.libterminfo: fix build
-Date: Thu, 22 Apr 2021 15:49:52 +0000
-Message-ID: <120227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbsd.libterminfo: fix build
+Date: Thu, 22 Apr 2021 15:49:53 +0000
+Message-ID: <120227.patch.caf1814a6f1e@nixpkgs.nixlore.dev>
+In-Reply-To: <120227@nixpkgs.nixlore.dev>
+References: <120227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120227/commits/caf1814a6f1e3fd8476e89b2c59818ed1d21156c
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Tested building netbsd.libterminfo and
 pkgsCross.x86_64-netbsd.netbsd.libterminfo from x86_64-linux.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120227
-base-commit: 162eace854f4302a381062b6667e7c92b57a65c4
+ pkgs/os-specific/bsd/netbsd/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
+index d461a3e62f31..b3af26008758 100644
+--- a/pkgs/os-specific/bsd/netbsd/default.nix
++++ b/pkgs/os-specific/bsd/netbsd/default.nix
+@@ -510,12 +510,19 @@ let
+     path = "lib/libterminfo";
+     version = "8.0";
+     sha256 = "14gp0d6fh6zjnbac2yjhyq5m6rca7gm6q1s9gilhzpdgl9m7vb9r";
++    nativeBuildInputs = [
++      makeMinimal install tsort lorder mandoc statHook nbperf tic
++    ];
+     buildInputs = [ compat ];
++    SHLIBINSTALLDIR = "$(out)/lib";
+     postPatch = ''
+       substituteInPlace term.c --replace /usr/share $out/share
+       substituteInPlace setupterm.c \
+         --replace '#include <curses.h>' 'void use_env(bool);'
+     '';
++    postBuild = ''
++      make -C $NETBSDSRCDIR/share/terminfo BINDIR=$out/share
++    '';
+     postInstall = ''
+       make -C $NETBSDSRCDIR/share/terminfo BINDIR=$out/share install
+     '';
