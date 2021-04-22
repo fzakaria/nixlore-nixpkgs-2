@@ -1,15 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unable to resume from suspend
-Date: Thu, 22 Apr 2021 00:27:11 +0000
-Message-ID: <119843.c824450229@nixpkgs.nixlore.dev>
-In-Reply-To: <119843@nixpkgs.nixlore.dev>
-References: <119843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] python3.pkgs.scancode-toolkit: init at 21.3.31
+Date: Thu, 22 Apr 2021 01:03:09 +0000
+Message-ID: <120009.c824461545@nixpkgs.nixlore.dev>
+In-Reply-To: <120009@nixpkgs.nixlore.dev>
+References: <120009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119843#issuecomment-824450229
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009#issuecomment-824461545
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@berbiche thanks. can you try if you can reproduce it reliably with the _steps to reproduce_?
+aarch64 should be fixed by https://github.com/NixOS/nixpkgs/commit/bdbdfe928fc367d4272ebede1aaaf8e9e95bb8ec.
+
+I also fixed python39.pkgs in whatever packages it was broken for (by disabling the tests that don't work on python 3.9).
