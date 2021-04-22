@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntlmrecon: init at 0.4
-Date: Thu, 22 Apr 2021 21:00:55 +0000
-Message-ID: <120221.merged.1619125255@nixpkgs.nixlore.dev>
-In-Reply-To: <120221@nixpkgs.nixlore.dev>
-References: <120221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: kill private dbus instance on exit
+Date: Thu, 22 Apr 2021 21:02:00 +0000
+Message-ID: <120222.c825183205@nixpkgs.nixlore.dev>
+In-Reply-To: <120222@nixpkgs.nixlore.dev>
+References: <120222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120222#issuecomment-825183205
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68aecedb416e53a29254814935a5c68564b25e25.
+> should we remove that to make the check happy, or just leave it?
+
+Please remove it to make the check happy.
