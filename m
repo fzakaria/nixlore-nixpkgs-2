@@ -1,42 +1,51 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] influxdb: 1.8.4 -> 1.8.5
-Date: Thu, 22 Apr 2021 11:43:42 +0000
-Message-ID: <120207.patch.a8365763abf2@nixpkgs.nixlore.dev>
-In-Reply-To: <120207@nixpkgs.nixlore.dev>
-References: <120207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zellij: init at 0.5.1
+Date: Thu, 22 Apr 2021 11:55:45 +0000
+Message-ID: <120101.c824774873@nixpkgs.nixlore.dev>
+In-Reply-To: <120101@nixpkgs.nixlore.dev>
+References: <120101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120207/commits/a8365763abf2657f98d4537efbfa4b5bea017ed9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120101#issuecomment-824774873
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/influxdb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I think you can write this expression as
+```nix
+{ lib, fetchFromGitHub, rustPlatform, stdenv, installShellFiles, libiconv }:
 
-diff --git a/pkgs/servers/nosql/influxdb/default.nix b/pkgs/servers/nosql/influxdb/default.nix
-index a178d43d231e..98bd45516e27 100644
---- a/pkgs/servers/nosql/influxdb/default.nix
-+++ b/pkgs/servers/nosql/influxdb/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "influxdb";
--  version = "1.8.4";
-+  version = "1.8.5";
- 
-   src = fetchFromGitHub {
-     owner = "influxdata";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-cL+QaUGMElYd6P+xXkQgRnL8BKo2C95bhCwy59kRnwo=";
-+    sha256 = "sha256-qKkCTsSUejqJhMzAgFJYMGalAUepUaP/caocRwnKflg=";
-   };
- 
--  vendorSha256 = "sha256-v4CEkhQiETeU6i186XIE/8z4T71gdKL+6W7sQ7/2RuI=";
-+  vendorSha256 = "sha256-t7uwrsrF4LYdRjOhwdsCouDJXvD9364Ma5gvKezvi5o=";
- 
-   doCheck = false;
- 
+rustPlatform.buildRustPackage rec {
+  pname = "zellij";
+  version = "0.5.0-beta";
+
+  src = fetchFromGitHub {
+    owner = "zellij-org";
+    repo = pname;
+    rev = "v${version}";
+    sha256 = "0mhxq0pr87lz36wfn3g9yvgx5k6xwf69yvvjvrm3vf1l6hwm9nf6";
+  };
+
+  cargoSha256 = "19465z1yv480hsx153nb7qz4hw1zp9wzqfm90sqsvp06zlpxps8g";
+
+  nativeBuildInputs = [ installShellFiles ];
+
+  buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+
+  preCheck = ''
+    HOME=$TMPDIR
+  '';
+
+  postInstall = ''
+    installShellCompletion assets/completions/zellij.{bash,fish} --zsh assets/completions/_zellij
+  '';
+
+  meta = with lib; {
+    description = "A terminal workspace with batteries included";
+    homepage = "https://zellij.dev/";
+    license = with licenses; [ mit ];
+    maintainers = with maintainers; [ therealansh ];
+  };
+}
+```
