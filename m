@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] lxqt: 0.16.0 -> 0.17.0
-Date: Thu, 22 Apr 2021 09:37:39 +0000
-Message-ID: <119577.merged.1619084259@nixpkgs.nixlore.dev>
-In-Reply-To: <119577@nixpkgs.nixlore.dev>
-References: <119577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbsd: Generalize builder to any-bsd setup hook
+Date: Thu, 22 Apr 2021 09:53:35 +0000
+Message-ID: <119916.c824703162@nixpkgs.nixlore.dev>
+In-Reply-To: <119916@nixpkgs.nixlore.dev>
+References: <119916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119577
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119916#issuecomment-824703162
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e39242130ff0b7f6822cfca6b3bae75a5ae27893.
+Actually, I'm realising I don't understand how the builder works.  Does bmake look at environment variables by default or something?  How do all these things we export become Make variables?
