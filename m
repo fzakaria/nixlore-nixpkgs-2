@@ -1,43 +1,37 @@
-From: "Kevin Cox" <kevincox@kevincox.ca>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulseeffects: 5.0.2 -> 5.0.3
-Date: Thu, 22 Apr 2021 16:25:44 +0000
-Message-ID: <120236.patch.96c6bde310f7@nixpkgs.nixlore.dev>
-In-Reply-To: <120236@nixpkgs.nixlore.dev>
-References: <120236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wstunnel: deduplicate by using haskellPackages
+Date: Thu, 22 Apr 2021 16:26:32 +0000
+Message-ID: <120237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120236/commits/96c6bde310f712d2515128ced4b1b04497f81102
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120237
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mostly bug fixes.
+###### Motivation for this change
 
-Warning: This issue exhibits crashing with Priority Type: Real Time. Luckily due to bugfixes this usually isn't necessary anymore. Please disable that option if you are having issues.
+wstunnel is packaged twice in nixpkgs, once standalone and once in haskellPackages. The standalone version is outdated while the version in haskellPackages is updated automatically from Hackage, so we are removing the standalone one.
+
+The Haskell package was marked as broken, but I can build it successfully, so I unmarked it.
+
+Should this PR go against master or haskell-updates?
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/audio/pulseeffects/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/audio/pulseeffects/default.nix b/pkgs/applications/audio/pulseeffects/default.nix
-index 33b15e977e7a..7a7c7175a45d 100644
---- a/pkgs/applications/audio/pulseeffects/default.nix
-+++ b/pkgs/applications/audio/pulseeffects/default.nix
-@@ -46,15 +46,13 @@ let
-   ];
- in stdenv.mkDerivation rec {
-   pname = "pulseeffects";
--  # 5.0.3 crashes. Test carefully before updating.
--  # https://github.com/wwmm/pulseeffects/issues/927
--  version = "5.0.2";
-+  version = "5.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "wwmm";
-     repo = "pulseeffects";
-     rev = "v${version}";
--    sha256 = "14ir25q6bws26im6qmj3k6hkfdh5pc6mbvln7wkdwy5dv0vix3cm";
-+    sha256 = "1dicvq17vajk3vr4g1y80599ahkw0dp5ynlany1cfljfjz40s8sx";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/120237
+base-commit: cb97f4a301e209d45bc8712d4a4fb45df7c7f510
