@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbsd.libterminfo: fix build
-Date: Thu, 22 Apr 2021 15:58:38 +0000
-Message-ID: <120227.merged.1619107118@nixpkgs.nixlore.dev>
-In-Reply-To: <120227@nixpkgs.nixlore.dev>
-References: <120227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] agdaPackages.standard-library: 1.5 -> 1.6
+Date: Thu, 22 Apr 2021 16:04:32 +0000
+Message-ID: <120180.c824973683@nixpkgs.nixlore.dev>
+In-Reply-To: <120180@nixpkgs.nixlore.dev>
+References: <120180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120227
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120180#issuecomment-824973683
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a2d88c63c6100b9edbe5ea084f0a8caef9793234.
+In https://github.com/NixOS/nixpkgs/pull/98214 I'm running the test whether reverse dependencies are broken. (Spoiler: Yes they are)
