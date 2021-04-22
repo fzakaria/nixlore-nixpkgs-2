@@ -1,34 +1,39 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deno: add libiconv as a darwin dependency
-Date: Thu, 22 Apr 2021 08:42:11 +0000
-Message-ID: <120175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deno: add libiconv as a darwin dependency
+Date: Thu, 22 Apr 2021 08:42:12 +0000
+Message-ID: <120175.patch.1d86d9e37c3c@nixpkgs.nixlore.dev>
+In-Reply-To: <120175@nixpkgs.nixlore.dev>
+References: <120175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120175/commits/1d86d9e37c3c5f4c4bfad374e959d8d9ad885a19
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR aims to fix #120122
-It needs to be tested on macOS before merging
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120175
-base-commit: 87b91877c6f33d55b0e2102efc6307ae022594ca
+ pkgs/development/web/deno/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
+index a2e286d8bc56..4586477293b5 100644
+--- a/pkgs/development/web/deno/default.nix
++++ b/pkgs/development/web/deno/default.nix
+@@ -5,6 +5,7 @@
+ , rust
+ , rustPlatform
+ , installShellFiles
++, libiconv
+ , libobjc
+ , Security
+ , CoreServices
+@@ -28,7 +29,7 @@ rustPlatform.buildRustPackage rec {
+   # Install completions post-install
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  buildInputs = lib.optionals stdenv.isDarwin [ libobjc Security CoreServices Metal Foundation ];
++  buildInputs = lib.optionals stdenv.isDarwin [ libiconv libobjc Security CoreServices Metal Foundation ];
+ 
+   # The rusty_v8 package will try to download a `librusty_v8.a` release at build time to our read-only filesystem
+   # To avoid this we pre-download the file and place it in the locations it will require it in advance
