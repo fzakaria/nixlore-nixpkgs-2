@@ -1,34 +1,69 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zoom-us: Use tarball again
-Date: Thu, 22 Apr 2021 16:51:56 +0000
-Message-ID: <120243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zoom-us: Use tarball again
+Date: Thu, 22 Apr 2021 16:51:57 +0000
+Message-ID: <120243.patch.479c35d9563f@nixpkgs.nixlore.dev>
+In-Reply-To: <120243@nixpkgs.nixlore.dev>
+References: <120243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120243/commits/479c35d9563fecb73253bf63cf73c3875482807e
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This partially reverts commit 50a7cb2cfbcce473bdda321c0c4fbc6cef0a4946.
+This partially reverts commit 50a7cb2cfbcce473bdda321c0c4fbc6cef0a4946,
 Not related to #120226.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120243
-base-commit: cd0ffd3f5fad719586a9b2d06b1faa603da6ba8d
+ .../instant-messengers/zoom-us/default.nix      | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+index 67127a04978d..fd15e77c8bea 100644
+--- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+@@ -7,7 +7,6 @@
+ , atk
+ , cairo
+ , dbus
+-, dpkg
+ , libGL
+ , fontconfig
+ , freetype
+@@ -33,8 +32,8 @@ let
+   version = "5.6.16775.0418";
+   srcs = {
+     x86_64-linux = fetchurl {
+-      url = "https://zoom.us/client/${version}/zoom_amd64.deb";
+-      sha256 = "1fmzwxq8jv5k1b2kvg1ij9g6cdp1hladd8vm3cxzd8fywdjcndim";
++      url = "https://zoom.us/client/${version}/zoom_x86_64.pkg.tar.xz";
++      sha256 = "twtxzniojgyLTx6Kda8Ej96uyw2JQB/jIhLdTgTqpCo=";
+     };
+   };
+ 
+@@ -71,21 +70,17 @@ in stdenv.mkDerivation rec {
+   inherit version;
+   src = srcs.${stdenv.hostPlatform.system};
+ 
++  dontUnpack = true;
++
+   nativeBuildInputs = [
+-    dpkg
+     makeWrapper
+   ];
+ 
+-  unpackCmd = ''
+-    mkdir out
+-    dpkg -x $curSrc out
+-  '';
+-
+   installPhase = ''
+     runHook preInstall
+     mkdir $out
+-    mv usr/* $out/
+-    mv opt $out/
++    tar -C $out -xf ${src}
++    mv $out/usr/* $out/
+     runHook postInstall
+   '';
+ 
