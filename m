@@ -1,17 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lbpdt" <lbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.whois: 0.9.7 -> 0.9.13
-Date: Thu, 22 Apr 2021 20:27:36 +0000
-Message-ID: <120215.c825162474@nixpkgs.nixlore.dev>
-In-Reply-To: <120215@nixpkgs.nixlore.dev>
-References: <120215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argo: 3.0.0 -> 3.0.2
+Date: Thu, 22 Apr 2021 20:27:43 +0000
+Message-ID: <120183.c825162552@nixpkgs.nixlore.dev>
+In-Reply-To: <120183@nixpkgs.nixlore.dev>
+References: <120183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120215#issuecomment-825162474
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120183#issuecomment-825162552
+X-GitHub-Login: lbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also can we update to 0.9.13?
+> > > please squash when merging
+> > 
+> > 
+> > I already have a single commit so this should be good to merge.
+> 
+> but the message is not correct.
 
-Yes, we can. Upstream retagged the source. Now the version number is aligned with the tag.
+Indeed, I wasn't sure how important this was. Just fixed.
