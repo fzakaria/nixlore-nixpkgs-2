@@ -1,27 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "gfrascadorio" <gfrascadorio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python3.pkgs.scancode-toolkit: init at 21.3.31
-Date: Thu, 22 Apr 2021 21:12:00 +0000
-Message-ID: <120009.rc618741635@nixpkgs.nixlore.dev>
-In-Reply-To: <120009.patch.cdc750d79733@nixpkgs.nixlore.dev>
-References: <120009@nixpkgs.nixlore.dev> <120009.patch.cdc750d79733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docker: fix systemd unit files
+Date: Thu, 22 Apr 2021 21:14:04 +0000
+Message-ID: <120019.c825189871@nixpkgs.nixlore.dev>
+In-Reply-To: <120019@nixpkgs.nixlore.dev>
+References: <120019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009#discussion_r618741635
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120019#issuecomment-825189871
+X-GitHub-Login: gfrascadorio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scancode-toolkit/default.nix b/pkgs/development/python-modules/scancode-toolkit/default.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytestCheckHook
-> +  ];
-> +
-> +  # Tests need a writable home, and preCheck doesn't happen before
-> +  # pytestCheckPhase runs
-
-That's not true. Importing scancode needs a writeable home (and so do the tests) and `preCheck` happens in between `pythonImportsCheckPhase` and `pytestCheckPhase`.
+I see that one of the checks failed "This PR does not cleanly list package outputs after merging."
+Can someone help me understand what that means and how to fix it?
