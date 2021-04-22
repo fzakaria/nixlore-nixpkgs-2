@@ -1,32 +1,62 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.snapcast: 2.1.2 -> 2.1.3
-Date: Thu, 22 Apr 2021 13:17:29 +0000
-Message-ID: <120213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.snapcast: 2.1.2 -> 2.1.3
+Date: Thu, 22 Apr 2021 13:17:30 +0000
+Message-ID: <120213.patch.2bfeb38f6bf8@nixpkgs.nixlore.dev>
+In-Reply-To: <120213@nixpkgs.nixlore.dev>
+References: <120213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120213/commits/2bfeb38f6bf87797d1d9a8254c8cb66841fa5169
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.1.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120213
-base-commit: f8e3ad15afcafa18fdeb44d651eabb85566a7448
+ .../python-modules/snapcast/default.nix       | 23 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/snapcast/default.nix b/pkgs/development/python-modules/snapcast/default.nix
+index 702b0e3e365e..95d162b7f320 100644
+--- a/pkgs/development/python-modules/snapcast/default.nix
++++ b/pkgs/development/python-modules/snapcast/default.nix
+@@ -1,24 +1,31 @@
+ { lib
+ , buildPythonPackage
+ , construct
+-, fetchPypi
++, fetchFromGitHub
+ , isPy3k
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "snapcast";
+-  version = "2.1.2";
++  version = "2.1.3";
+   disabled = !isPy3k;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-ILBleqxEO7wTxAw/fvDW+4O4H4XWV5m5WWtaNeRBr4g=";
++  src = fetchFromGitHub {
++    owner = "happyleavesaoc";
++    repo = "python-snapcast";
++    rev = version;
++    sha256 = "1jigdccdd7bffszim942mxcwxyznfjx7y3r5yklz3psl7zgbzd6c";
+   };
+ 
+-  propagatedBuildInputs = [ construct ];
++  propagatedBuildInputs = [
++    construct
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-  # no checks from Pypi - https://github.com/happyleavesaoc/python-snapcast/issues/23
+-  doCheck = false;
+   pythonImportsCheck = [ "snapcast" ];
+ 
+   meta = with lib; {
