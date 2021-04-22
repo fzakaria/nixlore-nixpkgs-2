@@ -1,79 +1,37 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vault: 1.6.3 -> 1.6.4
+Subject: [PATCH 1/1] phpPackages.composer2: 2.0.0 -> 2.0.12
 Date: Thu, 22 Apr 2021 06:58:02 +0000
-Message-ID: <120157.patch.8c8017a36740@nixpkgs.nixlore.dev>
-In-Reply-To: <120157@nixpkgs.nixlore.dev>
-References: <120157@nixpkgs.nixlore.dev>
+Message-ID: <120158.patch.576784656b26@nixpkgs.nixlore.dev>
+In-Reply-To: <120158@nixpkgs.nixlore.dev>
+References: <120158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120157/commits/8c8017a36740af25049641191085625ab94086e5
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120158/commits/576784656b266e026d32de2528f5e6f52249539b
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-27668 and CVE-2021-27400.
-
-Changelog:
-https://github.com/hashicorp/vault/blob/b41bb14cf6d6d2e0c6acc89c32deada52f744cd2/CHANGELOG.md#164
 ---
- pkgs/tools/security/vault/default.nix   |  4 ++--
- pkgs/tools/security/vault/vault-bin.nix | 10 +++++-----
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/top-level/php-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-index acbcca89d91f..a79d993619ae 100644
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "vault";
--  version = "1.6.3";
-+  version = "1.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "vault";
-     rev = "v${version}";
--    sha256 = "0ffynqk16bnc4nqnffbid4v72mxafzi0fy4cbrzfs9qfi56vcbm9";
-+    sha256 = "1vpwjn900l55cbljvscp8nb81d23ff6hlbd7h3bbsni6zvh05avg";
-   };
- 
-   goPackagePath = "github.com/hashicorp/vault";
-diff --git a/pkgs/tools/security/vault/vault-bin.nix b/pkgs/tools/security/vault/vault-bin.nix
-index 29a9726fce86..2cf6586a1acc 100644
---- a/pkgs/tools/security/vault/vault-bin.nix
-+++ b/pkgs/tools/security/vault/vault-bin.nix
-@@ -1,26 +1,26 @@
- { stdenv, fetchurl, unzip }:
- 
- let
--  version = "1.6.3";
-+  version = "1.6.4";
- 
-   sources = let
-     base = "https://releases.hashicorp.com/vault/${version}";
-   in {
-     x86_64-linux = fetchurl {
-       url = "${base}/vault_${version}_linux_amd64.zip";
--      sha256 = "0ijc80r9rbbbblmf5s3j5b2kk6zsriyxwhsijhgy86rr6bvdljl4";
-+      sha256 = "0zywsnhip22lxsqz56xkvbprbhdd9ffmxd21m23j27q02i37kf7c";
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 0e52edb58115..c0aa73497135 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -86,12 +86,12 @@ in
      };
-     i686-linux = fetchurl {
-       url = "${base}/vault_${version}_linux_386.zip";
--      sha256 = "1blma0ywkmv8ykqc4sgcbk1g9jb9rjxqk2b6kmp5z31lilg4a7my";
-+      sha256 = "1dxzaxgp1hdrhsqk02cvlh1np4qxznr94rmdr8np8f0r92hy5n20";
-     };
-     x86_64-darwin = fetchurl {
-       url = "${base}/vault_${version}_darwin_amd64.zip";
--      sha256 = "1mzkj7ixpzfhn9i4092qw8g38dx4lh3kzp6g4fr5x84sbs6anl3j";
-+      sha256 = "13wjrv3xb55ap0yn0pkayryfbm5a49q46hb15ywz1l8f1qdqmns0";
-     };
-     aarch64-linux = fetchurl {
-       url = "${base}/vault_${version}_linux_arm64.zip";
--      sha256 = "14l8ic5hgsbq4q1b6832ss1wyrgqwyvgkrvcxbw5nqy5la95fl8i";
-+      sha256 = "079lwfgv60in5p5l5s4r942jbszlcbfv2y2yn5jsgfj7v0wh0hfr";
-     };
-   };
  
+     composer2 = mkDerivation rec {
+-      version = "2.0.0";
++      version = "2.0.12";
+       pname = "composer";
+ 
+       src = pkgs.fetchurl {
+         url = "https://getcomposer.org/download/${version}/composer.phar";
+-        sha256 = "11fjplbrscnw0fs5hmw4bmszg5a87ig189175407i1ip5fm5g5hk";
++        sha256 = "0cd661bn63lj9lvhfz13wzydm7grrmy4q07narzfpb6g6waqrsl2";
+       };
+ 
+       dontUnpack = true;
