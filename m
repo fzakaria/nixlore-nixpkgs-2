@@ -1,22 +1,45 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixFlakes: enable flakes
-Date: Thu, 22 Apr 2021 09:06:16 +0000
-Message-ID: <120141.c824672912@nixpkgs.nixlore.dev>
-In-Reply-To: <120141@nixpkgs.nixlore.dev>
-References: <120141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bettercap: 2.30.2 -> 2.31.0
+Date: Thu, 22 Apr 2021 09:07:26 +0000
+Message-ID: <120150.r641957684@nixpkgs.nixlore.dev>
+In-Reply-To: <120150@nixpkgs.nixlore.dev>
+References: <120150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120141#issuecomment-824672912
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120150#pullrequestreview-641957684
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we should remove the `nixFlakes` attribute since it's no longer needed. Originally it was added because `nixFlakes` was a separate branch, but that's no longer the case.
+Approved.
 
-The nixFlakes attribute is already mentioned in a lot of blog posts etc. For people who want to try flakes, removing the nixFlakes attribute would downgrade the UX even more.
-We could just keep the nixFlakes attribute in there and in the future make it an alias for nix stable when flakes becomes stable.
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/120150#issuecomment-824669522)
+- [ ] all depending packages build
+- [x] tested on x86_64
 
-> Maybe a case could be made for having a nix-experimental attribute that enables all the experimental features by default.
+```bash
+...ew/pr-120150]$ sudo ./results/bettercap/bin/bettercap 
+bettercap v2.31.0 (built for linux amd64 with go1.16.3) [type 'help' for a list of commands]
 
-Whatever name we give this attribute, I would love to see a nix + flakes version that just works. Currently nix + flakes throws us back to the `works on my machine` situation where users have to care about configuring stuff manually.
+192.168.1.0/24 > 192.168.1.197  » [11:03:46] [sys.log] [inf] gateway monitor started ...
+192.168.1.0/24 > 192.168.1.197  » caplets.update
+[11:05:09] [sys.log] [inf] caplets creating caplets install path /usr/local/share/bettercap/ ...
+[11:05:09] [sys.log] [inf] caplets downloading caplets from https://github.com/bettercap/caplets/archive/master.zip ...
+[11:05:10] [sys.log] [inf] caplets installing caplets to /usr/local/share/bettercap/caplets ...
+192.168.1.0/24 > 192.168.1.197  » net.show
+
+┌───────────────┬───────────────────┬─────────┬─────────────────────────────────┬────────┬────────┬──────────┐
+│     IP ▴      │        MAC        │  Name   │             Vendor              │  Sent  │ Recvd  │   Seen   │
+├───────────────┼───────────────────┼─────────┼─────────────────────────────────┼────────┼────────┼──────────┤
+│ 192.168.1. 2  │ 52:54:54:54:54:54 │ enp1s0  │ Realtek (UpTech? also reported) │ 0 B    │ 0 B    │ 11:03:46 │
+│ 192.168.1.1   │ cd:cd:cd:cd:cd:cd │ gateway │ Belkin International Inc.       │ 4.6 kB │ 2.0 kB │ 11:03:46 │
+│               │                   │         │                                 │        │        │          │
+└───────────────┴───────────────────┴─────────┴─────────────────────────────────┴────────┴────────┴──────────┘
+
+↑ 0 B / ↓ 87 kB / 451 pkts                            
+```
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
