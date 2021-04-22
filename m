@@ -1,42 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bettercap: 2.30.2 -> 2.31.0
-Date: Thu, 22 Apr 2021 06:23:52 +0000
-Message-ID: <120150.patch.6d918cad3943@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bettercap: specify license
+Date: Thu, 22 Apr 2021 06:23:53 +0000
+Message-ID: <120150.patch.c3a8a76c9b3b@nixpkgs.nixlore.dev>
 In-Reply-To: <120150@nixpkgs.nixlore.dev>
 References: <120150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120150/commits/6d918cad3943b25f1dcccc668cc1e03a70e52faa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120150/commits/c3a8a76c9b3be581b67995bb0fd50f64ad82063d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/bettercap/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/bettercap/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/security/bettercap/default.nix b/pkgs/tools/security/bettercap/default.nix
-index 1383de79feb5..dbea73a54b1a 100644
+index dbea73a54b1a..e50de9fcfcda 100644
 --- a/pkgs/tools/security/bettercap/default.nix
 +++ b/pkgs/tools/security/bettercap/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "bettercap";
--  version = "2.30.2";
-+  version = "2.31.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-5CAWMW0u/8BUn/8JJBApyHGH+/Tz8hzAmSChoT2gFr8=";
-+    sha256 = "sha256-PmS4ox1ZaHrBGJAdNByott61rEvfmR1ZJ12ut0MGtrc=";
+@@ -30,10 +30,12 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "A man in the middle tool";
+     longDescription = ''
+-      BetterCAP is a powerful, flexible and portable tool created to perform various types of MITM attacks against a network, manipulate HTTP, HTTPS and TCP traffic in realtime, sniff for credentials and much more.
++      BetterCAP is a powerful, flexible and portable tool created to perform various
++      types of MITM attacks against a network, manipulate HTTP, HTTPS and TCP traffic
++      in realtime, sniff for credentials and much more.
+     '';
+     homepage = "https://www.bettercap.org/";
+-    license = with licenses; gpl3;
++    license = with licenses; [ gpl3Only ];
+     maintainers = with maintainers; [ y0no ];
    };
- 
--  vendorSha256 = "sha256-fApxHxdzEEc+M+U5f0271VgrkXTGkUD75BpDXpVYd5k=";
-+  vendorSha256 = "sha256-3j64Z4BQhAbUtoHJ6IT1SCsKxSeYZRxSO3K2Nx9Vv4w=";
- 
-   doCheck = false;
- 
+ }
