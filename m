@@ -1,19 +1,25 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin: 10.7.1 -> 10.7.2
-Date: Thu, 22 Apr 2021 16:56:47 +0000
-Message-ID: <120188.c825018892@nixpkgs.nixlore.dev>
-In-Reply-To: <120188@nixpkgs.nixlore.dev>
-References: <120188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wstunnel: deduplicate by using haskellPackages
+Date: Thu, 22 Apr 2021 16:57:43 +0000
+Message-ID: <120237.c825020973@nixpkgs.nixlore.dev>
+In-Reply-To: <120237@nixpkgs.nixlore.dev>
+References: <120237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120188#issuecomment-825018892
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120237#issuecomment-825020973
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120188` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I'm not near a computer ATM, so I can't test this but I think it should be fine. I don't think wstunnel was on hackage when I packaged it originally.
 
-  1 package built:
+Can you make please make it `wstunnel = haskellPackages.wstunnel` instead of an error, though?
 
-- jellyfin
+Henri Menke ***@***.***> schreef op 22 april 2021 18:27:31 CEST:
+***@***.***
+>
+>-- 
+>You are receiving this because you were mentioned.
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/120237#issuecomment-824992752
