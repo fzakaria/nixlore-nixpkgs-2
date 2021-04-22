@@ -1,54 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.whois: 0.9.7 -> 0.9.13
-Date: Thu, 22 Apr 2021 14:11:37 +0000
-Message-ID: <120215.c824877145@nixpkgs.nixlore.dev>
-In-Reply-To: <120215@nixpkgs.nixlore.dev>
-References: <120215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-lsp: 2021.02.14-19.46.47 -> 2021.04.13-12.47.33
+Date: Thu, 22 Apr 2021 14:13:01 +0000
+Message-ID: <120092.c824878366@nixpkgs.nixlore.dev>
+In-Reply-To: <120092@nixpkgs.nixlore.dev>
+References: <120092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120215#issuecomment-824877145
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120092#issuecomment-824878366
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120215` at 45a02c0c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 120092` [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built successfully:
+  1 package built:
 
-- dnstwist
-- python38Packages.whois
-- python39Packages.whois
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `pytestCheckHook`.
-Near pkgs/development/python-modules/whois/default.nix:4:3:
-```
-  |
-4 | , pytestCheckHook
-  |   ^
-```
---------
-
-Result of `nixpkgs-review pr 120215` at 45a02c0c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- dnstwist
-- python38Packages.whois
-- python39Packages.whois
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `pytestCheckHook`.
-Near pkgs/development/python-modules/whois/default.nix:4:3:
-```
-  |
-4 | , pytestCheckHook
-  |   ^
-```
+- clojure-lsp
