@@ -1,31 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pynx584: init at 0.6
-Date: Thu, 22 Apr 2021 22:34:46 +0000
-Message-ID: <120272.c825225765@nixpkgs.nixlore.dev>
-In-Reply-To: <120272@nixpkgs.nixlore.dev>
-References: <120272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport: 5.2.1 -> 6.1.2
+Date: Thu, 22 Apr 2021 22:37:24 +0000
+Message-ID: <120224.rc618786468@nixpkgs.nixlore.dev>
+In-Reply-To: <120224.patch.8e2d3f941e28@nixpkgs.nixlore.dev>
+References: <120224@nixpkgs.nixlore.dev> <120224.patch.8e2d3f941e28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120272#issuecomment-825225765
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120224#discussion_r618786468
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120272` at ca73a19d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
+> @@ -46,6 +45,10 @@ buildGoPackage rec {
+>  
+>    buildTargets = [ "full" ];
+>  
+> +  preCheck = ''
+> +    export HOME=$(mktemp -d)
 
-  3 packages built successfully:
-
-- home-assistant
-- python38Packages.pynx584
-- python39Packages.pynx584
-
---------
-
-Result of `nixpkgs-review pr 120272` at ca73a19d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- home-assistant
-- python38Packages.pynx584
-- python39Packages.pynx584
+Unit tests actually started running (?) after switching to `buildGoModule` and they seem to expect a proper `$HOME` to be set.
