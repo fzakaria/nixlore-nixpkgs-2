@@ -1,34 +1,32 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] linux/hardened/patches/5.4: 5.4.144-hardened1 -> 5.4.146-hardened1
-Date: Thu, 22 Apr 2021 19:50:42 +0000
-Message-ID: <120259.patch.00c500e9fc97@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] rstudio: use libsForQt5 instead of libsForQt514
+Date: Thu, 22 Apr 2021 19:50:43 +0000
+Message-ID: <120259.patch.406654d5bcd8@nixpkgs.nixlore.dev>
 In-Reply-To: <120259@nixpkgs.nixlore.dev>
 References: <120259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120259/commits/00c500e9fc975957b4357ce46d5f10e8bf2cd1ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120259/commits/406654d5bcd8ed48cbb6e0d4132e3e91122f1dbf
 X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fixes invisible text
 ---
- pkgs/os-specific/linux/kernel/hardened/patches.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index eeea87d50711..f0757fa2b4c4 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -31,8 +31,8 @@
-     },
-     "5.4": {
-         "extra": "-hardened1",
--        "name": "linux-hardened-5.4.144-hardened1.patch",
--        "sha256": "1vm19d5cwxw3l2s4h7sbzrhk60m24nhbjdlpqd1bkbm8x8zcp9f3",
--        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.144-hardened1/linux-hardened-5.4.144-hardened1.patch"
-+        "name": "linux-hardened-5.4.146-hardened1.patch",
-+        "sha256": "1bckgkd1cn5qjdq3finz3jfdn9gb18ypvibg3il4aj0a7jay5zra",
-+        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.146-hardened1/linux-hardened-5.4.146-hardened1.patch"
-     }
- }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5d05d615a76f..3e727f32fd9a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27403,7 +27403,7 @@ with pkgs;
+ 
+   rsclock = callPackage ../applications/misc/rsclock { };
+ 
+-  rstudio = libsForQt514.callPackage ../applications/editors/rstudio {
++  rstudio = libsForQt5.callPackage ../applications/editors/rstudio {
+     boost = boost166;
+     llvmPackages = llvmPackages_7;
+     jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
