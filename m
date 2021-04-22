@@ -1,56 +1,52 @@
-From: "chuahou" <chuahou@users.noreply.github.com>
+From: "Chua Hou" <human+github@chuahou.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stork: 1.1.0 -> 1.2.0
-Date: Thu, 22 Apr 2021 03:28:28 +0000
-Message-ID: <120133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stork: 1.1.0 -> 1.2.0
+Date: Thu, 22 Apr 2021 03:28:29 +0000
+Message-ID: <120133.patch.e334f125677e@nixpkgs.nixlore.dev>
+In-Reply-To: <120133@nixpkgs.nixlore.dev>
+References: <120133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120133/commits/e334f125677e615bb720fb39b2418fcfc372a978
 X-GitHub-Login: chuahou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Stork has a new release, [v1.2.0](https://github.com/jameslittle230/stork/releases/tag/v1.2.0).
-
-Run results
-```
-$ ../nixpkgs/result/bin/stork build --input stork/config.toml --output stork/index.st
-Index built, 189,779 bytes written to stork/index.st.
-
-$ ../nixpkgs/result/bin/stork search --index stork/index.st --query beta
-{
-  "results": [
-    {
-      "entry": {
-        "url": "https://chuahou.dev/miso/uni/lc/notes/reductions.html",
-        "title": "LC, Reductions",
-        "fields": {}
-      },
-      "excerpts": [
-        {
-[...]
-
-$ ../nixpkgs/result/bin/stork test --input stork/config.toml
-Open <http://127.0.0.1:1612> in your web browser to visit the test page.
-Press ctrl-C to stop the server.
-^C%
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120133
-base-commit: 391c5fcb5af55c05d7b65b67758175ad7b9900e5
+ pkgs/applications/misc/stork/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/stork/default.nix b/pkgs/applications/misc/stork/default.nix
+index 16d56eeaa95f..9d93c8ae435c 100644
+--- a/pkgs/applications/misc/stork/default.nix
++++ b/pkgs/applications/misc/stork/default.nix
+@@ -1,20 +1,26 @@
+ { lib
+ , rustPlatform
+ , fetchFromGitHub
++, openssl
++, pkg-config
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "stork";
+-  version = "1.1.0";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jameslittle230";
+     repo = "stork";
+     rev = "v${version}";
+-    sha256 = "sha256-pBJ9n1pQafXagQt9bnj4N1jriczr47QLtKiv+UjWgTg=";
++    sha256 = "sha256-gPrXeS7XT38Dil/EBwmeKIJrmPlEK+hmiyHi4p28tl0=";
+   };
+ 
+-  cargoSha256 = "sha256-u8L4ZeST4ExYB2y8E+I49HCy41dOfhR1fgPpcVMVDuk=";
++  cargoSha256 = "sha256-9YKCtryb9mTPz9iWE7Iuk2SKgV0knWRbaouF+1DCjv8=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ];
+ 
+   meta = with lib; {
+     description = "Impossibly fast web search, made for static sites";
