@@ -1,17 +1,30 @@
-From: "deifactor" <deifactor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TLP defaults to `powersave` scheduler, which results in terrible performance on recent kernels
-Date: Thu, 22 Apr 2021 01:36:33 +0000
-Message-ID: <119746.c824472106@nixpkgs.nixlore.dev>
-In-Reply-To: <119746@nixpkgs.nixlore.dev>
-References: <119746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alertmanager-bot: pass version and revision variables
+Date: Thu, 22 Apr 2021 01:45:36 +0000
+Message-ID: <120054.rc618012657@nixpkgs.nixlore.dev>
+In-Reply-To: <120054.patch.ea1a726b9c1c@nixpkgs.nixlore.dev>
+References: <120054@nixpkgs.nixlore.dev> <120054.patch.ea1a726b9c1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119746#issuecomment-824472106
-X-GitHub-Login: deifactor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120054#discussion_r618012657
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm. I wonder if it's reasonable to somehow detect if the CPU is too old and warn the user "hey, this is going to cause *very* bad performance issues, this is probably not what you want". I don't know how actual Nix maintainers feel, but IMO enabling the default should Just Work, even if that means not doing what upstream does.
+> diff --git a/pkgs/servers/monitoring/alertmanager-bot/default.nix b/pkgs/servers/monitoring/alertmanager-bot/default.nix
+> @@ -17,6 +17,8 @@ buildGoModule rec {
+>      sed "s;/templates/default.tmpl;$out/share&;" -i cmd/alertmanager-bot/main.go
+>    '';
+>  
+> +  buildFlagsArray = "-ldflags=-X main.Version=v${version} -X main.Revision=${src.rev}";
+> +
 
-@andersk Yeah, I had to make that change in my hardware config too. I don't remember what it was set to on machine init, but I remember I changed it to powersave at some point.
+```suggestion
+  preBuild = ''
+    export buildFlagsArray=(
+      "-ldflags=-s -w -X main.Version=v${version} -X main.Revision=${src.rev}"
+    )
+  '';
+
+```
