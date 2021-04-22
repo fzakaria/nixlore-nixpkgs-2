@@ -1,304 +1,299 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nixos/matrix-synapse: migrate to generators.toYAML and other cleanup
-Date: Thu, 22 Apr 2021 19:56:17 +0000
-Message-ID: <120260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixos/matrix-synapse: migrate to generators.toYAML
+Date: Thu, 22 Apr 2021 19:56:18 +0000
+Message-ID: <120260.patch.4cbd02741cb5@nixpkgs.nixlore.dev>
+In-Reply-To: <120260@nixpkgs.nixlore.dev>
+References: <120260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120260/commits/4cbd02741cb5a78b23674c29be0df4102cc3ce41
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-* The current method of generating the synapse config involves manually creating the YAML. This PR converts it to use the `generators.toYAML` function which is more maintainable.
-* This PR adds the ability to use a Nix attrset to add additional settings to Synapse.
-* This PR adds a `toFloat` library function to assist in converting strings to floats (this is modeled after `toInt`).
-* This PR changes moves the rate limiting configurations to submodules, and converts them to the correct types.
-* This PR converts the `verbose` and `bcrypt_rounds` options to `int`s
-* This PR removes the `user_creation_max_duration` option (not found in synapse codebase at all)
-* This PR removes the `uploads_path` option (Removed here: matrix-org/synapse#9462)
-* This PR removes the `tls_dh_params_path` option (matrix-org/synapse#4229)
-* This PR removes the `expire_access_token` option (matrix-org/synapse#5782)
-
-I am doing all of these deprecations at once to try and avoid `mkChangedOptionModule` chains.
-
-##### Note to Reviewers
-
-* I recommend going through each commit one-by-one.
-
-##### Manual testing performed
-
-###### Test 1
-
-I tested using the following config:
-
-Test 1 Nix config
-```nix
-services.matrix-synapse = {
-  enable = true;
-  enable_metrics = true;
-  enable_registration = false;
-  database_type = "sqlite3";
-  server_name = "localhost";
-  max_upload_size = "250M";
-  listeners = [
-    {
-      port = 8008;
-      bind_address = "::1";
-      type = "http";
-      tls = false;
-      x_forwarded = true;
-      resources = [
-        {
-          names = [ "client" "federation" ];
-          compress = false;
-        }
-      ];
-    }
-  ];
-};
-```
-* I ensured that Synapse runs without error.
-* I inspected the systemd service config to ensure that everything looked right. This is the `ExecStart` line:
-    ```
-    ExecStart=/nix/store/8gbwdy0m7hda76mjycs7pifyry172kci-matrix-synapse-1.34.0/bin/homeserver \
-      --config-path /nix/store/pihg9l7jgy2ii9hs8w4h8kn97n73xv60-homeserver.yaml --config-path /nix/store/47xi81pm06p6cpm211wl68cxac4zl0z8-extra-homeserver.yaml \
-      --keys-directory /var/lib/matrix-synapse
-    ```
-* I looked at the generated homeserver.yaml file to ensure that everything looked correct. Here is the generated config (piped through `jq` for clarity):
-
-Generated config (piped through `jq`)
-```
-{
-  "account_threepid_delegates": {},
-  "allow_guest_access": false,
-  "app_service_config_files": [],
-  "bcrypt_rounds": 12,
-  "database": {
-    "args": {
-      "database": "/var/lib/matrix-synapse/homeserver.db"
-    },
-    "name": "sqlite3"
-  },
-  "dynamic_thumbnails": false,
-  "enable_metrics": true,
-  "enable_registration": false,
-  "enable_registration_captcha": false,
-  "event_cache_size": "10K",
-  "key_refresh_interval": "1d",
-  "listeners": [
-    {
-      "bind_address": "::1",
-      "port": 8008,
-      "resources": [
-        {
-          "compress": false,
-          "names": [
-            "client",
-            "federation"
-          ]
-        }
-      ],
-      "tls": false,
-      "type": "http",
-      "x_forwarded": true
-    }
-  ],
-  "log_config": "/nix/store/2x89r9ji20wy2sggd017jfhlmn9ygsj3-log_config.yaml",
-  "max_image_pixels": "32M",
-  "max_upload_size": "250M",
-  "media_store_path": "/var/lib/matrix-synapse/media",
-  "no_tls": false,
-  "perspectives": {
-    "servers": {
-      "matrix.org": {
-        "verify_keys": {
-          "ed25519:auto": {
-            "key": "Noi6WqcDj0QmPxCNQqgezwTlBKrfqehY1u2FyWP9uYw"
-          }
-        }
-      }
-    }
-  },
-  "pid_file": "/run/matrix-synapse.pid",
-  "rc_federation": {
-    "concurrent": 3,
-    "reject_limit": 50,
-    "sleep_delay": 500,
-    "sleep_limit": 10,
-    "window_size": 1000
-  },
-  "rc_message": {
-    "burst_count": 10,
-    "per_second": 0.2
-  },
-  "recaptcha_private_key": "",
-  "recaptcha_public_key": "",
-  "recaptcha_siteverify_api": "https://www.google.com/recaptcha/api/siteverify",
-  "redaction_retention_period": 7,
-  "report_stats": false,
-  "room_prejoin_state": {
-    "additional_event_types": [],
-    "disable_default_event_types": false
-  },
-  "server_name": "localhost",
-  "signing_key_path": "/var/lib/matrix-synapse/homeserver.signing.key",
-  "turn_shared_secret": "",
-  "turn_uris": [],
-  "turn_user_lifetime": "1h",
-  "verbose": 0
-}
-```
-###### Test 2 (deprecated conversions)
-
-I tested using the following config:
-
-Test 2 Nix config
-```nix
-  services.matrix-synapse = {
-    enable = true;
-    enable_metrics = true;
-    enable_registration = false;
-
-    rc_messages_per_second = "1.2";
-    rc_message_burst_count = "11.0";
-    federation_rc_window_size = "1024";
-    federation_rc_sleep_limit = "42";
-    federation_rc_sleep_delay = "404";
-    federation_rc_reject_limit = "80";
-    federation_rc_concurrent = "4";
-
-    database_type = "sqlite3";
-    server_name = "localhost";
-    max_upload_size = "250M";
-    listeners = [
-      {
-        port = 8008;
-        bind_address = "::1";
-        type = "http";
-        tls = false;
-        x_forwarded = true;
-        resources = [
-          {
-            names = [ "client" "federation" ];
-            compress = false;
-          }
-        ];
-      }
-    ];
-  };
-```
-* The following warnings were shown:
-    ```
-    trace: warning: The option `services.matrix-synapse.federation_rc_concurrent' defined in `/etc/nixos/host-configurations/coruscant.nix' has been changed to `services.matrix-synapse.rc_federation.concurrent' that has a different type. Please read `services.matrix-synapse.rc_federation.concurrent' documentation and update your configuration accordingly.
-    trace: warning: The option `services.matrix-synapse.federation_rc_reject_limit' defined in `/etc/nixos/host-configurations/coruscant.nix' has been changed to `services.matrix-synapse.rc_federation.reject_limit' that has a different type. Please read `services.matrix-synapse.rc_federation.reject_limit' documentation and update your configuration accordingly.
-    trace: warning: The option `services.matrix-synapse.federation_rc_sleep_delay' defined in `/etc/nixos/host-configurations/coruscant.nix' has been changed to `services.matrix-synapse.rc_federation.sleep_delay' that has a different type. Please read `services.matrix-synapse.rc_federation.sleep_delay' documentation and update your configuration accordingly.
-    trace: warning: The option `services.matrix-synapse.federation_rc_sleep_limit' defined in `/etc/nixos/host-configurations/coruscant.nix' has been changed to `services.matrix-synapse.rc_federation.sleep_limit' that has a different type. Please read `services.matrix-synapse.rc_federation.sleep_limit' documentation and update your configuration accordingly.
-    trace: warning: The option `services.matrix-synapse.federation_rc_window_size' defined in `/etc/nixos/host-configurations/coruscant.nix' has been changed to `services.matrix-synapse.rc_federation.window_size' that has a different type. Please read `services.matrix-synapse.rc_federation.window_size' documentation and update your configuration accordingly.
-    trace: warning: The option `services.matrix-synapse.rc_message_burst_count' defined in `/etc/nixos/host-configurations/coruscant.nix' has been changed to `services.matrix-synapse.rc_message.burst_count' that has a different type. Please read `services.matrix-synapse.rc_message.burst_count' documentation and update your configuration accordingly.
-    trace: warning: The option `services.matrix-synapse.rc_messages_per_second' defined in `/etc/nixos/host-configurations/coruscant.nix' has been changed to `services.matrix-synapse.rc_message.per_second' that has a different type. Please read `services.matrix-synapse.rc_message.per_second' documentation and update your configuration accordingly.
-    ```
-* I ensured that Synapse runs without error.
-* I looked at the generated homeserver.yaml file to ensure that everything looked correct. Here is the generated config (piped through `jq` for clarity):
-
-Generated config (piped through `jq`)
-```
-{
-  "account_threepid_delegates": {},
-  "allow_guest_access": false,
-  "app_service_config_files": [],
-  "bcrypt_rounds": 13,
-  "database": {
-    "args": {
-      "database": "/var/lib/matrix-synapse/homeserver.db"
-    },
-    "name": "sqlite3"
-  },
-  "dynamic_thumbnails": false,
-  "enable_metrics": true,
-  "enable_registration": false,
-  "enable_registration_captcha": false,
-  "event_cache_size": "10K",
-  "key_refresh_interval": "1d",
-  "listeners": [
-    {
-      "bind_address": "::1",
-      "port": 8008,
-      "resources": [
-        {
-          "compress": false,
-          "names": [
-            "client",
-            "federation"
-          ]
-        }
-      ],
-      "tls": false,
-      "type": "http",
-      "x_forwarded": true
-    }
-  ],
-  "log_config": "/nix/store/2x89r9ji20wy2sggd017jfhlmn9ygsj3-log_config.yaml",
-  "max_image_pixels": "32M",
-  "max_upload_size": "250M",
-  "media_store_path": "/var/lib/matrix-synapse/media",
-  "no_tls": false,
-  "perspectives": {
-    "servers": {
-      "matrix.org": {
-        "verify_keys": {
-          "ed25519:auto": {
-            "key": "Noi6WqcDj0QmPxCNQqgezwTlBKrfqehY1u2FyWP9uYw"
-          }
-        }
-      }
-    }
-  },
-  "pid_file": "/run/matrix-synapse.pid",
-  "rc_federation": {
-    "concurrent": 4,
-    "reject_limit": 80,
-    "sleep_delay": 404,
-    "sleep_limit": 42,
-    "window_size": 1024
-  },
-  "rc_message": {
-    "burst_count": 11,
-    "per_second": 1.2
-  },
-  "recaptcha_private_key": "",
-  "recaptcha_public_key": "",
-  "recaptcha_siteverify_api": "https://www.google.com/recaptcha/api/siteverify",
-  "redaction_retention_period": 7,
-  "report_stats": false,
-  "room_prejoin_state": {
-    "additional_event_types": [],
-    "disable_default_event_types": false
-  },
-  "server_name": "localhost",
-  "signing_key_path": "/var/lib/matrix-synapse/homeserver.signing.key",
-  "turn_shared_secret": "",
-  "turn_uris": [],
-  "turn_user_lifetime": "1h",
-  "verbose": 10
-}
-```
-##### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120260
-base-commit: f78c3be0cdd43c92f60d4819645340c51cd9f850
+ .../modules/services/misc/matrix-synapse.nix  | 235 ++++++++++--------
+ 1 file changed, 127 insertions(+), 108 deletions(-)
+
+diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
+index dff587453042..ead21b897154 100644
+--- a/nixos/modules/services/misc/matrix-synapse.nix
++++ b/nixos/modules/services/misc/matrix-synapse.nix
+@@ -7,118 +7,122 @@ let
+   pg = config.services.postgresql;
+   usePostgresql = cfg.database_type == "psycopg2";
+   logConfigFile = pkgs.writeText "log_config.yaml" cfg.logConfig;
+-  mkResource = r: ''{names: ${builtins.toJSON r.names}, compress: ${boolToString r.compress}}'';
+-  mkListener = l: ''{port: ${toString l.port}, bind_address: "${l.bind_address}", type: ${l.type}, tls: ${boolToString l.tls}, x_forwarded: ${boolToString l.x_forwarded}, resources: [${concatStringsSep "," (map mkResource l.resources)}]}'';
+   pluginsEnv = cfg.package.python.buildEnv.override {
+     extraLibs = cfg.plugins;
+   };
+-  configFile = pkgs.writeText "homeserver.yaml" ''
+-${optionalString (cfg.tls_certificate_path != null) ''
+-tls_certificate_path: "${cfg.tls_certificate_path}"
+-''}
+-${optionalString (cfg.tls_private_key_path != null) ''
+-tls_private_key_path: "${cfg.tls_private_key_path}"
+-''}
+-${optionalString (cfg.tls_dh_params_path != null) ''
+-tls_dh_params_path: "${cfg.tls_dh_params_path}"
+-''}
+-no_tls: ${boolToString cfg.no_tls}
+-${optionalString (cfg.bind_port != null) ''
+-bind_port: ${toString cfg.bind_port}
+-''}
+-${optionalString (cfg.unsecure_port != null) ''
+-unsecure_port: ${toString cfg.unsecure_port}
+-''}
+-${optionalString (cfg.bind_host != null) ''
+-bind_host: "${cfg.bind_host}"
+-''}
+-server_name: "${cfg.server_name}"
+-pid_file: "/run/matrix-synapse.pid"
+-${optionalString (cfg.public_baseurl != null) ''
+-public_baseurl: "${cfg.public_baseurl}"
+-''}
+-listeners: [${concatStringsSep "," (map mkListener cfg.listeners)}]
+-database: {
+-  name: "${cfg.database_type}",
+-  args: {
+-    ${concatStringsSep ",\n    " (
+-      mapAttrsToList (n: v: "\"${n}\": ${builtins.toJSON v}") cfg.database_args
+-    )}
+-  }
+-}
+-event_cache_size: "${cfg.event_cache_size}"
+-verbose: ${cfg.verbose}
+-log_config: "${logConfigFile}"
+-rc_messages_per_second: ${cfg.rc_messages_per_second}
+-rc_message_burst_count: ${cfg.rc_message_burst_count}
+-federation_rc_window_size: ${cfg.federation_rc_window_size}
+-federation_rc_sleep_limit: ${cfg.federation_rc_sleep_limit}
+-federation_rc_sleep_delay: ${cfg.federation_rc_sleep_delay}
+-federation_rc_reject_limit: ${cfg.federation_rc_reject_limit}
+-federation_rc_concurrent: ${cfg.federation_rc_concurrent}
+-media_store_path: "${cfg.dataDir}/media"
+-uploads_path: "${cfg.dataDir}/uploads"
+-max_upload_size: "${cfg.max_upload_size}"
+-max_image_pixels: "${cfg.max_image_pixels}"
+-dynamic_thumbnails: ${boolToString cfg.dynamic_thumbnails}
+-url_preview_enabled: ${boolToString cfg.url_preview_enabled}
+-${optionalString (cfg.url_preview_enabled == true) ''
+-url_preview_ip_range_blacklist: ${builtins.toJSON cfg.url_preview_ip_range_blacklist}
+-url_preview_ip_range_whitelist: ${builtins.toJSON cfg.url_preview_ip_range_whitelist}
+-url_preview_url_blacklist: ${builtins.toJSON cfg.url_preview_url_blacklist}
+-''}
+-recaptcha_private_key: "${cfg.recaptcha_private_key}"
+-recaptcha_public_key: "${cfg.recaptcha_public_key}"
+-enable_registration_captcha: ${boolToString cfg.enable_registration_captcha}
+-turn_uris: ${builtins.toJSON cfg.turn_uris}
+-turn_shared_secret: "${cfg.turn_shared_secret}"
+-enable_registration: ${boolToString cfg.enable_registration}
+-${optionalString (cfg.registration_shared_secret != null) ''
+-registration_shared_secret: "${cfg.registration_shared_secret}"
+-''}
+-recaptcha_siteverify_api: "https://www.google.com/recaptcha/api/siteverify"
+-turn_user_lifetime: "${cfg.turn_user_lifetime}"
+-user_creation_max_duration: ${cfg.user_creation_max_duration}
+-bcrypt_rounds: ${cfg.bcrypt_rounds}
+-allow_guest_access: ${boolToString cfg.allow_guest_access}
+-
+-account_threepid_delegates:
+-  ${optionalString (cfg.account_threepid_delegates.email != null) "email: ${cfg.account_threepid_delegates.email}"}
+-  ${optionalString (cfg.account_threepid_delegates.msisdn != null) "msisdn: ${cfg.account_threepid_delegates.msisdn}"}
+-
+-room_prejoin_state:
+-  disable_default_event_types: ${boolToString cfg.room_prejoin_state.disable_default_event_types}
+-  additional_event_types: ${builtins.toJSON cfg.room_prejoin_state.additional_event_types}
+-${optionalString (cfg.macaroon_secret_key != null) ''
+-  macaroon_secret_key: "${cfg.macaroon_secret_key}"
+-''}
+-expire_access_token: ${boolToString cfg.expire_access_token}
+-enable_metrics: ${boolToString cfg.enable_metrics}
+-report_stats: ${boolToString cfg.report_stats}
+-signing_key_path: "${cfg.dataDir}/homeserver.signing.key"
+-key_refresh_interval: "${cfg.key_refresh_interval}"
+-perspectives:
+-  servers: {
+-    ${concatStringsSep "},\n" (mapAttrsToList (n: v: ''
+-    "${n}": {
+-      "verify_keys": {
+-        ${concatStringsSep "},\n" (mapAttrsToList (n: v: ''
+-        "${n}": {
+-          "key": "${v}"
+-        }'') v)}
+-      }
+-    '') cfg.servers)}
+-    }
+-  }
+-redaction_retention_period: ${toString cfg.redaction_retention_period}
+-app_service_config_files: ${builtins.toJSON cfg.app_service_config_files}
+ 
+-${cfg.extraConfig}
+-'';
++  # This is organized to match the sections in
++  # https://github.com/matrix-org/synapse/blob/develop/docs/sample_config.yaml
++  # Not everything in the config is configurable directly via Nix, so
++  # use extraConfig or settings to extend.
++  yamlConfig = {
++    # Server
++    inherit (cfg) server_name public_baseurl listeners;
++    inherit (cfg) bind_port unsecure_port bind_host; # deprecated, but keeping for backwards compatibility
++    pid_file = "/run/matrix-synapse.pid";
++
++    # Homeserver blocking
++    inherit (cfg) redaction_retention_period;
++
++    # TLS
++    inherit (cfg) tls_certificate_path tls_private_key_path no_tls;
++    inherit (cfg) tls_dh_params_path; # deprecated, but keeping for backwards compatibility
++
++    # Federation
++
++    # Caching
++    inherit (cfg) event_cache_size;
++
++    # Database
++    database = {
++      name = cfg.database_type;
++      args = cfg.database_args;
++    };
++
++    # Logging
++    inherit (cfg) verbose;
++    log_config = logConfigFile;
++
++    # Ratelimiting
++    rc_message = with cfg; {
++      per_second = rc_messages_per_second;
++      burst_count = rc_message_burst_count;
++    };
++    rc_federation = with cfg; {
++      window_size = federation_rc_window_size;
++      sleep_limit = federation_rc_sleep_limit;
++      sleep_delay = federation_rc_sleep_delay;
++      reject_limit = federation_rc_reject_limit;
++      concurrent = federation_rc_concurrent;
++    };
++
++    # Media Store
++    inherit (cfg) max_upload_size max_image_pixels dynamic_thumbnails;
++    media_store_path = "${cfg.dataDir}/media";
++    uploads_path = "${cfg.dataDir}/uploads"; # https://github.com/matrix-org/synapse/pull/9462
++  } // optionalAttrs cfg.url_preview_enabled {
++    url_preview_enabled = true;
++    url_preview_ip_range_blacklist = cfg.url_preview_ip_range_blacklist;
++    url_preview_ip_range_whitelist = cfg.url_preview_ip_range_whitelist;
++    url_preview_url_blacklist = cfg.url_preview_url_blacklist;
++  } // {
++
++    # Captcha
++    inherit (cfg) recaptcha_private_key recaptcha_public_key enable_registration_captcha;
++    recaptcha_siteverify_api = "https://www.google.com/recaptcha/api/siteverify";
++
++    # TURN
++    inherit (cfg) turn_uris turn_shared_secret turn_user_lifetime;
++
++    # Registration
++    inherit (cfg) enable_registration registration_shared_secret bcrypt_rounds allow_guest_access;
++    inherit (cfg) user_creation_max_duration; # deprecated, but keeping for backwards compatibility
++
++    account_threepid_delegates = filterAttrs (_: v: v != null) {
++      inherit (cfg.account_threepid_delegates) email msisdn;
++    };
++
++    # Account Validity
++
++    # Metrics
++    inherit (cfg) enable_metrics report_stats;
++
++    # API Configuration
++    inherit (cfg) macaroon_secret_key app_service_config_files room_prejoin_state;
++    inherit (cfg) expire_access_token; # deprecated by https://github.com/matrix-org/synapse/pull/5782
++
++    # Signing Keys
++    inherit (cfg) key_refresh_interval;
++    signing_key_path = "${cfg.dataDir}/homeserver.signing.key";
++
++    perspectives = {
++      servers = mapAttrs
++        (name: value: {
++          verify_keys = mapAttrs (name: value: { key = value; }) value;
++        })
++        cfg.servers;
++    };
++
++    # Single sign-on integration
++    # Push
++    # Rooms
++    # Opentracing
++    # Workers
++  };
++
++  configFile = pkgs.writeText "homeserver.yaml" (
++    generators.toYAML { } (filterAttrs (_: v: v != null)
++      (fold recursiveUpdate { } [ yamlConfig cfg.settings ])));
++
++  extraConfigFile = pkgs.writeText "extra-homeserver.yaml" cfg.extraConfig;
+ 
+   hasLocalPostgresDB = let args = cfg.database_args; in
+     usePostgresql && (!(args ? host) || (elem args.host [ "localhost" "127.0.0.1" "::1" ]));
+-in {
++
++  configFiles = [ configFile extraConfigFile ] ++ cfg.extraConfigFiles;
++  configFilesArgString = concatMapStringsSep " " (x: "--config-path ${x}") configFiles;
++in
++{
+   options = {
+     services.matrix-synapse = {
+       enable = mkEnableOption "matrix.org synapse";
+@@ -645,7 +649,8 @@ in {
+         type = types.lines;
+         default = "";
+         description = ''
+-          Extra config options for matrix-synapse.
++          Extra config options for matrix-synapse. The options are included via
++          an extra configuration file with the `--config-path` argument.
+         '';
+       };
+       extraConfigFiles = mkOption {
+@@ -660,6 +665,20 @@ in {
+           NixOPS is in use.
+         '';
+       };
++      settings = mkOption {
++        type = (pkgs.formats.yaml { }).type;
++        default = { };
++        description = ''
++          Extra Synapse settings. Refer to
++          <link xlink:href="https://github.com/matrix-org/synapse/blob/develop/docs/sample_config.yaml"/>
++          for details on supported values.
++        '';
++        example = literalExample ''
++          {
++            metrics_flags.known_servers = true;
++          }
++        '';
++      };
+       logConfig = mkOption {
+         type = types.lines;
+         default = readFile ./matrix-synapse-log_config.yaml;
+@@ -716,7 +735,7 @@ in {
+       wantedBy = [ "multi-user.target" ];
+       preStart = ''
+         ${cfg.package}/bin/homeserver \
+-          --config-path ${configFile} \
++          ${configFilesArgString} \
+           --keys-directory ${cfg.dataDir} \
+           --generate-keys
+       '';
+@@ -732,7 +751,7 @@ in {
+         '')) ];
+         ExecStart = ''
+           ${cfg.package}/bin/homeserver \
+-            ${ concatMapStringsSep "\n  " (x: "--config-path ${x} \\") ([ configFile ] ++ cfg.extraConfigFiles) }
++            ${configFilesArgString} \
+             --keys-directory ${cfg.dataDir}
+         '';
+         ExecReload = "${pkgs.util-linux}/bin/kill -HUP $MAINPID";
