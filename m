@@ -1,59 +1,64 @@
 From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos/matrix-synapse: remove tls_dh_params_path
-Date: Thu, 22 Apr 2021 19:56:23 +0000
-Message-ID: <120260.patch.27d988a41ec3@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/matrix-synapse: remove expire_access_token
+Date: Thu, 22 Apr 2021 19:56:24 +0000
+Message-ID: <120260.patch.aeb092a94eab@nixpkgs.nixlore.dev>
 In-Reply-To: <120260@nixpkgs.nixlore.dev>
 References: <120260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120260/commits/27d988a41ec3546966a28614739fcfbee6f1c7e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120260/commits/aeb092a94eabd7da029ccd25e3805b0048e5f57b
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Synapse's cipher string has been updated to require ECDH key exchange.
-Configuring and generating dh_params is no longer required, and they will be ignored.
-https://github.com/matrix-org/synapse/issues/4229
-https://github.com/matrix-org/synapse/blob/develop/CHANGES.md#features-48
+https://github.com/matrix-org/synapse/pull/5782
+https://github.com/matrix-org/synapse/blob/develop/CHANGES.md#deprecations-and-removals-20
 ---
  nixos/modules/services/misc/matrix-synapse.nix | 13 ++++---------
  1 file changed, 4 insertions(+), 9 deletions(-)
 
 diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
-index dbf3f9f38abd..ae1fa8f63595 100644
+index ae1fa8f63595..7b04bf278a83 100644
 --- a/nixos/modules/services/misc/matrix-synapse.nix
 +++ b/nixos/modules/services/misc/matrix-synapse.nix
-@@ -26,7 +26,6 @@ let
+@@ -64,7 +64,6 @@ let
  
-     # TLS
-     inherit (cfg) tls_certificate_path tls_private_key_path no_tls;
--    inherit (cfg) tls_dh_params_path; # deprecated, but keeping for backwards compatibility
+     # Registration
+     inherit (cfg) enable_registration registration_shared_secret bcrypt_rounds allow_guest_access;
+-    inherit (cfg) user_creation_max_duration; # deprecated, but keeping for backwards compatibility
  
-     # Federation
+     account_threepid_delegates = filterAttrs (_: v: v != null) {
+       inherit (cfg.account_threepid_delegates) email msisdn;
+@@ -77,7 +76,6 @@ let
  
-@@ -193,14 +192,6 @@ in
-           speaking TLS directly.
+     # API Configuration
+     inherit (cfg) macaroon_secret_key app_service_config_files room_prejoin_state;
+-    inherit (cfg) expire_access_token; # deprecated by https://github.com/matrix-org/synapse/pull/5782
+ 
+     # Signing Keys
+     inherit (cfg) key_refresh_interval;
+@@ -605,13 +603,6 @@ in
+           Secret key for authentication tokens
          '';
        };
--      tls_dh_params_path = mkOption {
--        type = types.nullOr types.str;
--        default = null;
--        example = "${cfg.dataDir}/homeserver.tls.dh";
+-      expire_access_token = mkOption {
+-        type = types.bool;
+-        default = false;
 -        description = ''
--          PEM dh parameters for ephemeral keys
+-          Whether to enable access token expiration.
 -        '';
 -      };
-       server_name = mkOption {
+       key_refresh_interval = mkOption {
          type = types.str;
-         example = "example.com";
-@@ -790,6 +781,10 @@ in
-     (mkRemovedOptionModule (optionPath "user_creation_max_duration") ''
-       The `user_creation_max_duration` option has been removed.
+         default = "1d";
+@@ -785,6 +776,10 @@ in
+       The `tls_dh_params_path` option was been removed in `matrix-synapse` v0.99.0
+       since configuring and generating dh_params is no longer required.
      '')
-+    (mkRemovedOptionModule (optionPath "tls_dh_params_path") ''
-+      The `tls_dh_params_path` option was been removed in `matrix-synapse` v0.99.0
-+      since configuring and generating dh_params is no longer required.
++    (mkRemovedOptionModule (optionPath "expire_access_token") ''
++      The `expire_access_token` option was been removed in `matrix-synapse` v1.3.0
++      since it was non-functional.
 +    '')
      (mkRemovedOptionModule (optionPath "trusted_third_party_id_servers") ''
        The `trusted_third_party_id_servers` option as been removed in `matrix-synapse` v1.4.0
