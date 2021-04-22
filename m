@@ -1,33 +1,36 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "Ivar Scholten" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minecraft-launcher: 2.2.1441 -> 2.2.741
-Date: Thu, 22 Apr 2021 16:11:20 +0000
-Message-ID: <120232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minecraft-launcher: 2.2.1441 -> 2.2.741
+Date: Thu, 22 Apr 2021 16:11:21 +0000
+Message-ID: <120232.patch.dabfce650aa2@nixpkgs.nixlore.dev>
+In-Reply-To: <120232@nixpkgs.nixlore.dev>
+References: <120232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120232/commits/dabfce650aa297748a5737d663b5ccf9be41495c
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Launcher showed me a warning about it being outdated when launched, this fixed that.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120232
-base-commit: cd0ffd3f5fad719586a9b2d06b1faa603da6ba8d
+ pkgs/games/minecraft/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/minecraft/default.nix b/pkgs/games/minecraft/default.nix
+index 3d0b53035edd..d98a7dd25e2c 100644
+--- a/pkgs/games/minecraft/default.nix
++++ b/pkgs/games/minecraft/default.nix
+@@ -88,11 +88,11 @@ in
+ stdenv.mkDerivation rec {
+   pname = "minecraft-launcher";
+ 
+-  version = "2.2.1441";
++  version = "2.2.741";
+ 
+   src = fetchurl {
+     url = "https://launcher.mojang.com/download/linux/x86_64/minecraft-launcher_${version}.tar.gz";
+-    sha256 = "03q579hvxnsh7d00j6lmfh53rixdpf33xb5zlz7659pvb9j5w0cm";
++    sha256 = "0bm78ybn91ihibxgmlpk7dl2zxy4a57k86qmb08cif3ifbflzkvw";
+   };
+ 
+   icon = fetchurl {
