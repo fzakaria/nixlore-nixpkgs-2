@@ -1,23 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pycocotools: init at 2.0.2; python3Packages.seqeval: init at 1.2.2
-Date: Thu, 22 Apr 2021 23:08:29 +0000
-Message-ID: <120276.rc618807421@nixpkgs.nixlore.dev>
-In-Reply-To: <120276.patch.2cbebb37425d@nixpkgs.nixlore.dev>
-References: <120276@nixpkgs.nixlore.dev> <120276.patch.2cbebb37425d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitsi-meet-electron: 2.7.0 -> 2.8.5
+Date: Thu, 22 Apr 2021 23:09:01 +0000
+Message-ID: <120275.r642761981@nixpkgs.nixlore.dev>
+In-Reply-To: <120275@nixpkgs.nixlore.dev>
+References: <120275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120276#discussion_r618807421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120275#pullrequestreview-642761981
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/seqeval/default.nix b/pkgs/development/python-modules/seqeval/default.nix
-> @@ -0,0 +1,52 @@
-> +{ lib
-> +, buildPythonPackage
-> +, fetchFromGitHub
-> +, setuptools_scm
+Approved.
 
-```suggestion
-```
+diff LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
