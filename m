@@ -1,17 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsStatic.llvmPackages.libcxxStdenv does not produce static c++ binaries
-Date: Tue, 20 Apr 2021 16:03:00 +0000
-Message-ID: <111010.c823402679@nixpkgs.nixlore.dev>
-In-Reply-To: <111010@nixpkgs.nixlore.dev>
-References: <111010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oksh: add shellPath for use as user shells
+Date: Thu, 22 Apr 2021 00:15:18 +0000
+Message-ID: <110858.r641653197@nixpkgs.nixlore.dev>
+In-Reply-To: <110858@nixpkgs.nixlore.dev>
+References: <110858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111010#issuecomment-823402679
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110858#pullrequestreview-641653197
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgsStatic.libcxxStdenv` (as opposed to `pkgsStatic.llvmPackages.libcxxStdenv` should work). Unfortunately the static adapters don't get applied to all llvm stdenvs atm.
+Approved.
 
-#118313 should fix this for the most obvious cases (can you check your reproducer against that PR?).
+LGTM. Thanks!
+
+Reviewed-by: siraben <siraben@users.noreply.github.com>
