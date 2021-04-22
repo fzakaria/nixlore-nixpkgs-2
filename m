@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems.doubles.all: reorganize
-Date: Thu, 22 Apr 2021 10:58:57 +0000
-Message-ID: <119833.c824741401@nixpkgs.nixlore.dev>
-In-Reply-To: <119833@nixpkgs.nixlore.dev>
-References: <119833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubygems: 3.1.3 -> 3.2.16
+Date: Thu, 22 Apr 2021 12:01:52 +0000
+Message-ID: <119932.merged.1619092912@nixpkgs.nixlore.dev>
+In-Reply-To: <119932@nixpkgs.nixlore.dev>
+References: <119932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119833#issuecomment-824741401
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119932
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm fine with rearranging the big lists, but I think all lists below should be calculated not handwritten. This is important to ensure that the predicates and the platforms list stay in sync.
-
-I don't understand what you mean by this.  Can you rephrase?
+Merged into staging as 0502d52b5b13ea85e26fe926acb81ac53d113ebd.
