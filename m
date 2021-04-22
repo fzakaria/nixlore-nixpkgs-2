@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-launcher: 2.2.1441 -> 2.2.741
-Date: Thu, 22 Apr 2021 21:03:57 +0000
-Message-ID: <120232.merged.1619125437@nixpkgs.nixlore.dev>
-In-Reply-To: <120232@nixpkgs.nixlore.dev>
-References: <120232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport: 5.2.1 -> 6.1.2
+Date: Thu, 22 Apr 2021 21:04:08 +0000
+Message-ID: <120224.r642665774@nixpkgs.nixlore.dev>
+In-Reply-To: <120224@nixpkgs.nixlore.dev>
+References: <120224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120232
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120224#pullrequestreview-642665774
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb35277c1b39459fb22b239c2bf720a98534181e.
+Changes requested.
+
+Please update the homepage and switch to buildGoModule.
