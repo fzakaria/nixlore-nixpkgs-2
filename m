@@ -1,20 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] python3Packages.httplib2: allow local networking on darwin
-Date: Thu, 22 Apr 2021 11:25:29 +0000
-Message-ID: <120201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.httplib2: allow local networking on darwin
+Date: Thu, 22 Apr 2021 11:25:30 +0000
+Message-ID: <120201.patch.f185a7b84337@nixpkgs.nixlore.dev>
+In-Reply-To: <120201@nixpkgs.nixlore.dev>
+References: <120201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120201/commits/f185a7b84337dec22ce218e9917540572d30df25
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://hydra.nixos.org/build/141751890
+There is just one test failure on darwin, and it can probably be worked
+around by allowing local networking.
 
 This should hopefully fix the following testsuite error:
+
 ```
 ___________________________ test_timeout_subsequent ____________________________
 tests/test_other.py:137: in test_timeout_subsequent
@@ -43,24 +45,45 @@ Traceback (most recent call last):
     chunk = self._sock.recv(8 << 10)
 ConnectionResetError: [Errno 54] Connection reset by peer
 ```
-Needs to be build on x86-64-darwin.
-
-#119398
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120201
-base-commit: 26dbd044cddba71db0913c6e35d5fb405224dc33
+ .../python-modules/httplib2/default.nix           | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/httplib2/default.nix b/pkgs/development/python-modules/httplib2/default.nix
+index 39bfdbfe7b23..40cd705f0901 100644
+--- a/pkgs/development/python-modules/httplib2/default.nix
++++ b/pkgs/development/python-modules/httplib2/default.nix
+@@ -1,5 +1,4 @@
+-{ stdenv
+-, lib
++{ lib
+ , buildPythonPackage
+ , fetchFromGitHub
+ , isPy27
+@@ -30,6 +29,11 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ pyparsing ];
+ 
++  pythonImportsCheck = [ "httplib2" ];
++
++  # Don't run tests for Python 2.7
++  doCheck = !isPy27;
++
+   checkInputs = [
+     mock
+     pytest-forked
+@@ -40,12 +44,9 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  # Don't run tests for Python 2.7 or Darwin
+-  # Nearly 50% of the test suite requires local network access
+-  # which isn't allowed on sandboxed Darwin builds
+-  doCheck = !(isPy27 || stdenv.isDarwin);
+   pytestFlagsArray = [ "--ignore python2" ];
+-  pythonImportsCheck = [ "httplib2" ];
++
++  __darwinAllowLocalNetworking = true;
+ 
+   meta = with lib; {
+     description = "A comprehensive HTTP client library";
