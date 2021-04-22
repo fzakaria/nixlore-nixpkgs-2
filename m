@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] matrix-synapse: 1.30 -> 1.32.2
-Date: Thu, 22 Apr 2021 10:46:44 +0000
-Message-ID: <119981.c824734636@nixpkgs.nixlore.dev>
-In-Reply-To: <119981@nixpkgs.nixlore.dev>
-References: <119981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems.doubles.all: reorganize
+Date: Thu, 22 Apr 2021 10:58:57 +0000
+Message-ID: <119833.c824741401@nixpkgs.nixlore.dev>
+In-Reply-To: <119833@nixpkgs.nixlore.dev>
+References: <119833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119981#issuecomment-824734636
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119833#issuecomment-824741401
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.32.2 is out. Seems to fix the problem. Just deployed it to my instance and it seems fine.
+> I'm fine with rearranging the big lists, but I think all lists below should be calculated not handwritten. This is important to ensure that the predicates and the platforms list stay in sync.
+
+I don't understand what you mean by this.  Can you rephrase?
