@@ -1,21 +1,32 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg/mime: add config for associations between mimetypes and applications
-Date: Thu, 22 Apr 2021 22:08:33 +0000
-Message-ID: <120087.r642724034@nixpkgs.nixlore.dev>
-In-Reply-To: <120087@nixpkgs.nixlore.dev>
-References: <120087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jitsi-meet-electron: 2.7.0 -> 2.8.5
+Date: Thu, 22 Apr 2021 22:09:07 +0000
+Message-ID: <120275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120087#pullrequestreview-642724034
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120275
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+Bump to latest version at the time of making this PR.
 
-See https://github.com/nix-community/home-manager/blob/7e5fee4268f53be8758598b7634dff8b3ad8a22b/modules/misc/xdg-mime-apps.nix for the home-manager equivalent module.
+###### Things done
 
-One key difference I see is that they use `type = types.attrsOf strListOrSingleton;` instead of a simple string attrset. Please do this as well.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-All other differences that I could find are bike shedding/consistency related. (How much do we want to keep the same or a similar interface to home manager?)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120275
+base-commit: 8ae267b4318be1433ae93a2bf7e24d0046bce51d
