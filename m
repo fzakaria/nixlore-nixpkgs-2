@@ -1,36 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python3.pkgs.scancode-toolkit: init at 21.3.31
-Date: Thu, 22 Apr 2021 19:07:18 +0000
-Message-ID: <120009.rc618668580@nixpkgs.nixlore.dev>
-In-Reply-To: <120009.rc618636541@nixpkgs.nixlore.dev>
-References: <120009@nixpkgs.nixlore.dev> <120009.rc618636541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.sedlex_2: 2.2 -> 2.3
+Date: Thu, 22 Apr 2021 19:13:28 +0000
+Message-ID: <119622.rc618672304@nixpkgs.nixlore.dev>
+In-Reply-To: <119622.patch.d61b96cadb3c@nixpkgs.nixlore.dev>
+References: <119622@nixpkgs.nixlore.dev> <119622.patch.d61b96cadb3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009#discussion_r618668580
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119622#discussion_r618672304
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/plugincode/default.nix b/pkgs/development/python-modules/plugincode/default.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/development/ocaml-modules/sedlex/2.nix b/pkgs/development/ocaml-modules/sedlex/2.nix
+> @@ -4,12 +4,11 @@
 > [...]
-> +  propagatedBuildInputs = [
-> +    click
-> +    commoncode
-> +    pluggy
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytest
+> -, ppx_tools_versioned
+> -, ocaml-migrate-parsetree
+> +, ppxlib
+>  , uchar
+>  }:
+>  
+> -if lib.versionOlder ocaml.version "4.02.3"
+> +if lib.versionOlder ocaml.version "4.04"
 
-Missed this one, thanks.
-
-Also added `dontStrip`, because you're right. Closure size didn't change:
-
-```shell
-$ nix path-info -Sh ./result # dontStrip = false;
-/nix/store/pdw522f5ali0dkn57c423sljc3gxv7ha-python3.8-scancode-toolkit-21.3.31   486.3M
-$ nix path-info -Sh ./result # dontStrip = true;
-/nix/store/abc2kslllbpl69kqgs6rby6qx96zma41-python3.8-scancode-toolkit-21.3.31   486.3M
-```
+Requiring OCaml version at least 4.08 seems more appropriate.
