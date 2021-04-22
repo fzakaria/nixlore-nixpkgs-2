@@ -1,15 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] init: devshell for hands-on onboarding
-Date: Thu, 22 Apr 2021 14:02:45 +0000
-Message-ID: <119966.c824869897@nixpkgs.nixlore.dev>
-In-Reply-To: <119966@nixpkgs.nixlore.dev>
-References: <119966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems.doubles.all: reorganize
+Date: Thu, 22 Apr 2021 14:07:39 +0000
+Message-ID: <119833.c824873966@nixpkgs.nixlore.dev>
+In-Reply-To: <119833@nixpkgs.nixlore.dev>
+References: <119833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119966#issuecomment-824869897
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119833#issuecomment-824873966
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't give up! Gathering consensus can be difficult sometimes but it doesn't mean that it's not useful.
+I mean when we do e.g.
+```
+darwin = filterDoubles predicates.isDarwin;
+```
+and then in https://github.com/NixOS/nixpkgs/blob/master/lib/tests/systems.nix do
+```
+testdarwin = mseteq darwin [ "x86_64-darwin" "i686-darwin" "aarch64-darwin" "armv7a-darwin" ];
+```
+we are testing `isDarwin` does what we expect, but if we write
+```
+darwin = [ "x86_64-darwin" "i686-darwin" "aarch64-darwin" "armv7a-darwin" ];
+```
+here we are no longer testing `isDarwin`.
