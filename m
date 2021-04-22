@@ -1,33 +1,33 @@
-From: "JesusMtnez" <jesusmartinez93@gmail.com>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slack: fix update script
-Date: Thu, 22 Apr 2021 04:14:44 +0000
-Message-ID: <120136.patch.6b2d6a52bae6@nixpkgs.nixlore.dev>
-In-Reply-To: <120136@nixpkgs.nixlore.dev>
-References: <120136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscx/scalameta-metals: 1.9.13 -> 1.10.3
+Date: Thu, 22 Apr 2021 04:20:17 +0000
+Message-ID: <120137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120136/commits/6b2d6a52bae6f810135da42da257b56519408fce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120137
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/slack/update.sh             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/slack/update.sh b/pkgs/applications/networking/instant-messengers/slack/update.sh
-index adef44411091..0bb0d784167c 100755
---- a/pkgs/applications/networking/instant-messengers/slack/update.sh
-+++ b/pkgs/applications/networking/instant-messengers/slack/update.sh
-@@ -3,8 +3,8 @@
- 
- set -eou pipefail
- 
--latest_linux_version=$(curl --silent https://slack.com/downloads/linux | sed -n 's/.*Version \([0-9\.]\+\).*/\1/p')
--latest_mac_version=$(curl --silent https://slack.com/downloads/mac | sed -n 's/.*Version \([0-9\.]\+\).*/\1/p')
-+latest_linux_version=$(curl -L --silent https://slack.com/downloads/linux | sed -n 's/.*Version \([0-9\.]\+\).*/\1/p')
-+latest_mac_version=$(curl -L --silent https://slack.com/downloads/mac | sed -n 's/.*Version \([0-9\.]\+\).*/\1/p')
- 
- # Double check that the latest mac and linux versions are in sync.
- if [[ "$latest_linux_version" != "$latest_mac_version" ]]; then
+Update `scalameta.metals` VSCode/VSCodium extension to the latest version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120137
+base-commit: 391c5fcb5af55c05d7b65b67758175ad7b9900e5
