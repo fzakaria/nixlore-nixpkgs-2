@@ -1,25 +1,17 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeimage: fix for darwin
-Date: Thu, 22 Apr 2021 08:57:18 +0000
-Message-ID: <120124.rc618213753@nixpkgs.nixlore.dev>
-In-Reply-To: <120124.rc618212597@nixpkgs.nixlore.dev>
-References: <120124@nixpkgs.nixlore.dev> <120124.rc618212597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agi: 1.1.0-dev-20210413 -> 1.1.0-dev-20210421
+Date: Thu, 22 Apr 2021 08:57:43 +0000
+Message-ID: <120140.r641947799@nixpkgs.nixlore.dev>
+In-Reply-To: <120140@nixpkgs.nixlore.dev>
+References: <120140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120124#discussion_r618213753
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120140#pullrequestreview-641947799
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/freeimage/default.nix b/pkgs/development/libraries/freeimage/default.nix
-> @@ -29,6 +29,10 @@ stdenv.mkDerivation {
->  
->    preInstall = ''
->      mkdir -p $INCDIR $INSTALLDIR
-> +  ''
-> +  # Workaround for Makefiles.osx not using ?=
-> +  + ''
-> +    makeFlagsArray=( "INCDIR=$INCDIR" "INSTALLDIR=$INSTALLDIR" )
+Approved.
 
-Or you could remove the `+` since it's unconditional.
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
