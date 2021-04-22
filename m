@@ -1,27 +1,29 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] funkin: init at unstable-2021-04-02
-Date: Wed, 21 Apr 2021 09:19:10 +0000
-Message-ID: <116800.rc617348721@nixpkgs.nixlore.dev>
-In-Reply-To: <116800.rc615983491@nixpkgs.nixlore.dev>
-References: <116800@nixpkgs.nixlore.dev> <116800.rc615983491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomobile: init at 2020-06-22
+Date: Thu, 22 Apr 2021 01:32:10 +0000
+Message-ID: <116747.rc618003374@nixpkgs.nixlore.dev>
+In-Reply-To: <116747.patch.dd2a8245a151@nixpkgs.nixlore.dev>
+References: <116747@nixpkgs.nixlore.dev> <116747.patch.dd2a8245a151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116800#discussion_r617348721
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116747#discussion_r618003374
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/funkin/default.nix b/pkgs/games/funkin/default.nix
-> @@ -0,0 +1,105 @@
+> diff --git a/pkgs/development/mobile/gomobile/default.nix b/pkgs/development/mobile/gomobile/default.nix
+> @@ -0,0 +1,61 @@
 > [...]
 > +
-> +  enableParallelBuilding = true;
+> +  # Fails with: go: cannot find GOROOT directory
+> +  doCheck = false;
 > +
-> +  buildPhase = ''
-> +    runHook preBuild
+> +  patches = [ ./resolve-nix-android-sdk.patch ];
 > +
-> +    export HOME=$PWD
-> +    export HXCPP_COMPILE_THREADS=${if enableParallelBuilding then "$NIX_BUILD_CORES" else "1"}
+> +  nativeBuildInputs = [ makeWrapper ]
+> +    ++ lib.optional stdenv.isDarwin xcodeWrapper;
 
-Err, hxcpp of course
+```suggestion
+    ++ lib.optionals stdenv.isDarwin [ xcodeWrapper ];
+```
