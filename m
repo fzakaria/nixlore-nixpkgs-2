@@ -1,29 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polybar: use lib.optional
-Date: Thu, 22 Apr 2021 09:37:50 +0000
-Message-ID: <120179.c824693012@nixpkgs.nixlore.dev>
-In-Reply-To: <120179@nixpkgs.nixlore.dev>
-References: <120179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: 1.7.0 -> 1.7.1
+Date: Thu, 22 Apr 2021 09:38:03 +0000
+Message-ID: <120155.c824693163@nixpkgs.nixlore.dev>
+In-Reply-To: <120155@nixpkgs.nixlore.dev>
+References: <120155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120179#issuecomment-824693012
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120155#issuecomment-824693163
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120179` at d556d670 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Please fix the commit message, otherwise LGTM.
 
-  2 packages built successfully:
-
-- polybar
-- polybarFull
-
---------
-
-Result of `nixpkgs-review pr 120179` at d556d670 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- polybar
-- polybarFull
+EDIT: To be clear, I mean the `0.7.0 -> 0.7.1` part, it's 1.7.x :)
