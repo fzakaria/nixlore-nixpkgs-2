@@ -1,33 +1,30 @@
-From: "SEbbaDK" <SEbbaDK@users.noreply.github.com>
+From: "SEbbaDK" <sebbadk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kakounePlugins: add kakboard
-Date: Thu, 22 Apr 2021 20:27:57 +0000
-Message-ID: <120264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kakounePlugins: add kakboard
+Date: Thu, 22 Apr 2021 20:27:58 +0000
+Message-ID: <120264.patch.d6bb933c145a@nixpkgs.nixlore.dev>
+In-Reply-To: <120264@nixpkgs.nixlore.dev>
+References: <120264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120264/commits/d6bb933c145a4529d5f1333695b0a1c90403f562
 X-GitHub-Login: SEbbaDK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add missing plugin
-
-###### Things done
-Tested on X11 via `xsel` and works as expected.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120264
-base-commit: c3870f2bb5d1f631d7f6b31d744f25272c9a4dd7
+ pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names b/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names
+index 7b6f48593049..6cf7d30f2749 100644
+--- a/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names
++++ b/pkgs/applications/editors/kakoune/plugins/kakoune-plugin-names
+@@ -12,6 +12,7 @@ greenfork/active-window.kak
+ kakoune-editor/kakoune-extra-filetypes
+ kakounedotcom/connect.kak
+ kakounedotcom/prelude.kak
++lePerdu/kakboard
+ listentolist/kakoune-rainbow
+ mayjs/openscad.kak
+ occivink/kakoune-buffer-switcher
