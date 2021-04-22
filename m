@@ -1,15 +1,35 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wstunnel: deduplicate by using haskellPackages
-Date: Thu, 22 Apr 2021 19:02:56 +0000
-Message-ID: <120237.c825109250@nixpkgs.nixlore.dev>
-In-Reply-To: <120237@nixpkgs.nixlore.dev>
-References: <120237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beluga: build with default version of OCaml
+Date: Thu, 22 Apr 2021 19:12:05 +0000
+Message-ID: <120253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120237#issuecomment-825109250
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120253
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've refrained from adding myself as maintainer, because I don't really know Haskell and I know even less about Haskell packaging in Nix, so if anything would break, I would be of no use.
+###### Motivation for this change
+
+Current version of beluga builds fine with recent versions of OCaml.
+
+cc maintainer @bcdarwin 
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120253
+base-commit: f8e3ad15afcafa18fdeb44d651eabb85566a7448
