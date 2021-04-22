@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.karton-dashboard: init at 1.1.0
-Date: Thu, 22 Apr 2021 09:47:47 +0000
-Message-ID: <119214.merged.1619084867@nixpkgs.nixlore.dev>
-In-Reply-To: <119214@nixpkgs.nixlore.dev>
-References: <119214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [20.09] chromium: 89.0.4389.128 -> 90.0.4430.85
+Date: Thu, 22 Apr 2021 10:21:09 +0000
+Message-ID: <119551.c824720577@nixpkgs.nixlore.dev>
+In-Reply-To: <119551@nixpkgs.nixlore.dev>
+References: <119551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119214
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119551#issuecomment-824720577
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0393164e4423c47fc142865e02057e8db03453ee.
+Found a fix (for this error at least):
+
+https://github.com/NixOS/nixpkgs/pull/120198
