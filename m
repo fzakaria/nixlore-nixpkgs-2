@@ -1,13 +1,13 @@
-From: "netcrns" <netcrns@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] sozu: 0.11.56 -> 0.12.0, nixos/sozu: init
-Date: Thu, 22 Apr 2021 17:17:59 +0000
-Message-ID: <120010.rc618597850@nixpkgs.nixlore.dev>
+Date: Thu, 22 Apr 2021 17:21:37 +0000
+Message-ID: <120010.rc618599969@nixpkgs.nixlore.dev>
 In-Reply-To: <120010.rc617130200@nixpkgs.nixlore.dev>
 References: <120010@nixpkgs.nixlore.dev> <120010.rc617130200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120010#discussion_r618597850
-X-GitHub-Login: netcrns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120010#discussion_r618599969
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            default = "/run/sozu/state.json";
 > +            type = types.str;
 
-Is this still a concern I am missing the point of, or can I resolve this?
+I'll be addressing this point later anyways, so you can ignore for now.
