@@ -1,29 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.stevedore: add maintainer
-Date: Thu, 22 Apr 2021 22:07:31 +0000
-Message-ID: <120274.patch.a6c65d3e59eb@nixpkgs.nixlore.dev>
-In-Reply-To: <120274@nixpkgs.nixlore.dev>
-References: <120274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aiopvpc: init at 2.0.2
+Date: Thu, 22 Apr 2021 22:08:23 +0000
+Message-ID: <120266.c825215475@nixpkgs.nixlore.dev>
+In-Reply-To: <120266@nixpkgs.nixlore.dev>
+References: <120266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120274/commits/a6c65d3e59ebee0e807149b7841b11163dff1d56
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120266#issuecomment-825215475
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/stevedore/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 120266` at a0a064af run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/stevedore/default.nix b/pkgs/development/python-modules/stevedore/default.nix
-index 4a0cb6dcea43..becd79f9838b 100644
---- a/pkgs/development/python-modules/stevedore/default.nix
-+++ b/pkgs/development/python-modules/stevedore/default.nix
-@@ -33,5 +33,6 @@ buildPythonPackage rec {
-     description = "Manage dynamic plugins for Python applications";
-     homepage = "https://docs.openstack.org/stevedore/";
-     license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-   };
- }
+  3 packages built successfully:
+
+- home-assistant
+- python38Packages.aiopvpc
+- python39Packages.aiopvpc
