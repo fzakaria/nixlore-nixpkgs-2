@@ -1,22 +1,16 @@
-From: "nbren12" <nbren12@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python37Packages.tensorflow-bin_2: fix tensorflow-bin_2 on mac
-Date: Thu, 22 Apr 2021 03:34:26 +0000
-Message-ID: <116496.rc618056210@nixpkgs.nixlore.dev>
-In-Reply-To: <116496.rc609154512@nixpkgs.nixlore.dev>
-References: <116496@nixpkgs.nixlore.dev> <116496.rc609154512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sage: 9.2 -> 9.3
+Date: Thu, 22 Apr 2021 08:13:32 +0000
+Message-ID: <116365.c824638039@nixpkgs.nixlore.dev>
+In-Reply-To: <116365@nixpkgs.nixlore.dev>
+References: <116365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116496#discussion_r618056210
-X-GitHub-Login: nbren12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116365#issuecomment-824638039
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/google-auth/default.nix b/pkgs/development/python-modules/google-auth/default.nix
-> @@ -41,6 +42,14 @@ buildPythonPackage rec {
->      "google.oauth2"
->    ];
->  
-> +  disabledTests = lib.optionals stdenv.isDarwin [
-
-`__darwinAllowLocalNetworking = true;` works so I removed the manually disabled commits.
+Thanks to @collares' dedicated effort, finally it passes all tests before the ZHF period for 21.05! We can still wait for the 9.3 GA for ~1.5 weeks, though.
+Any opinions @timokau?
