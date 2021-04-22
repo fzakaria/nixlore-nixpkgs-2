@@ -1,25 +1,22 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeimage: fix for darwin
-Date: Thu, 22 Apr 2021 08:55:51 +0000
-Message-ID: <120124.rc618212597@nixpkgs.nixlore.dev>
-In-Reply-To: <120124.patch.a157fc89a052@nixpkgs.nixlore.dev>
-References: <120124@nixpkgs.nixlore.dev> <120124.patch.a157fc89a052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gcsfs: init at 2021.04.0
+Date: Thu, 22 Apr 2021 08:55:54 +0000
+Message-ID: <120173.rc618212634@nixpkgs.nixlore.dev>
+In-Reply-To: <120173.patch.ae4c83763673@nixpkgs.nixlore.dev>
+References: <120173@nixpkgs.nixlore.dev> <120173.patch.ae4c83763673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120124#discussion_r618212597
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120173#discussion_r618212634
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/freeimage/default.nix b/pkgs/development/libraries/freeimage/default.nix
-> @@ -29,6 +29,10 @@ stdenv.mkDerivation {
->  
->    preInstall = ''
->      mkdir -p $INCDIR $INSTALLDIR
-> +  ''
-> +  # Workaround for Makefiles.osx not using ?=
-> +  + ''
-> +    makeFlagsArray=( "INCDIR=$INCDIR" "INSTALLDIR=$INSTALLDIR" )
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -6977,6 +6977,12 @@
+>      githubId = 818502;
+>      name = "Nathan Yong";
+>    };
+> +  nbren12 = {
 
-Shouldn't this only be added if we're building for Darwin?
+Please put this into a separate commit with the message ``maintainers: add NAME`` and sort it alphabetically.
