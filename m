@@ -1,15 +1,15 @@
 From: "hjones2199" <hjones2199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] Merge pull request #137947 from r-ryantm/auto-update/tilt
-Date: Thu, 22 Apr 2021 19:50:00 +0000
-Message-ID: <120259.patch.18cc1bd5409d@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] Merge pull request #138122 from r-ryantm/auto-update/htmlq
+Date: Thu, 22 Apr 2021 19:50:01 +0000
+Message-ID: <120259.patch.a8c358d55db3@nixpkgs.nixlore.dev>
 In-Reply-To: <120259@nixpkgs.nixlore.dev>
 References: <120259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120259/commits/18cc1bd5409d209979544bc1413e2c5236e66f30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120259/commits/a8c358d55db37746410e94b98bb7af1ca6c00f44
 X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 18cc1bd5409d209979544bc1413e2c5236e66f30 is a merge and has no patch of its own.]
+[nixlore: commit a8c358d55db37746410e94b98bb7af1ca6c00f44 is a merge and has no patch of its own.]
