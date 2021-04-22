@@ -1,32 +1,51 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Sebastian Neubauer" <sebastian.neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rgp: 1.9 -> 1.10
-Date: Thu, 22 Apr 2021 16:58:50 +0000
-Message-ID: <120244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rgp: 1.9 -> 1.10
+Date: Thu, 22 Apr 2021 16:58:51 +0000
+Message-ID: <120244.patch.2819d5ea231b@nixpkgs.nixlore.dev>
+In-Reply-To: <120244@nixpkgs.nixlore.dev>
+References: <120244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120244/commits/2819d5ea231b80b7010518984ff3577bd7847f28
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-RGP 1.10 was released: https://github.com/GPUOpen-Tools/radeon_gpu_profiler/releases/tag/v1.10
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120244
-base-commit: ee04d772e494e66c3748de3ba4620a35176172e7
+ pkgs/development/tools/rgp/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rgp/default.nix b/pkgs/development/tools/rgp/default.nix
+index 3cfd608e2258..7b49a83b1ccf 100644
+--- a/pkgs/development/tools/rgp/default.nix
++++ b/pkgs/development/tools/rgp/default.nix
+@@ -19,15 +19,15 @@
+ }:
+ 
+ let
+-  buildNum = "2020-11-19-376";
++  buildNum = "2021-03-31-696";
+ in
+ stdenv.mkDerivation rec {
+   pname = "rgp";
+-  version = "1.9";
++  version = "1.10";
+ 
+   src = fetchurl {
+     url = "https://gpuopen.com/download/radeon-developer-tool-suite/RadeonDeveloperToolSuite-${buildNum}.tgz";
+-    sha256 = "f71ibuMerd0SmXKSDjaTj7xtyy1dWzkZ5s0PlGtQ1+k=";
++    sha256 = "1GUV75KpYbeq7KkE86QqTfGnf/t3VEgviaAsbg/LWJI=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
+@@ -59,6 +59,9 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/opt/rgp $out/bin
+     cp -r . $out/opt/rgp/
+ 
++    chmod +x $out/opt/rgp/scripts/*
++    patchShebangs $out/opt/rgp/scripts
++
+     for prog in RadeonDeveloperPanel RadeonDeveloperService RadeonDeveloperServiceCLI RadeonGPUAnalyzer RadeonGPUProfiler rga rtda; do
+       # makeWrapper is needed so that executables are started from the opt
+       # directory, where qt.conf and other tools are
