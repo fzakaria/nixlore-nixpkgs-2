@@ -1,70 +1,34 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zoom-us: Installation fails with "variable $src or $srcs should point to the source"
-Date: Thu, 22 Apr 2021 15:45:06 +0000
-Message-ID: <120226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netbsd.libterminfo: fix build
+Date: Thu, 22 Apr 2021 15:49:52 +0000
+Message-ID: <120227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120226
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120227
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Tested building netbsd.libterminfo and
+pkgsCross.x86_64-netbsd.netbsd.libterminfo from x86_64-linux.
 
-On my NixOS 20.09, i decided to install `zoom-us` from `nixpkgs-unstable`, then I removed it, and tried to reinstall from `nixos-20.09`. However, now i cannot install it from either channel, I get:
-```console
-$ nix-env -iA nixos.zoom-us                                                                                                                                                       ~/
-installing 'zoom-5.6.16775.0418'
-these derivations will be built:
-  /nix/store/3ryxkdkw12nsdh5wlph9lzqfmj2xyny2-zoom-5.6.16775.0418.drv
-building '/nix/store/3ryxkdkw12nsdh5wlph9lzqfmj2xyny2-zoom-5.6.16775.0418.drv'...
-unpacking sources
-variable $src or $srcs should point to the source
-builder for '/nix/store/3ryxkdkw12nsdh5wlph9lzqfmj2xyny2-zoom-5.6.16775.0418.drv' failed with exit code 1
-error: build of '/nix/store/3ryxkdkw12nsdh5wlph9lzqfmj2xyny2-zoom-5.6.16775.0418.drv' failed
-```
-I tried collecting garbage, rebooting, and I also did
-```console
-$ sudo nix-store --verify --check-contents --repair
-```
-but nothing helps.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. For me, this fails:
-   ```console
-   $ nix-env -iA nixos.zoom-us                                                                                                                                                       ~/
-   ```
-**Expected behavior**
-Should install Zoom.
+###### Things done
 
-**Additional context**
-Latest Zoom from stable channel was working until I first installed the version from  `nixpkgs-unstable` and then removed it.
-
-**Notify maintainers**
-@danbst @tadfisher @doronbehar
-
-**Metadata**
-```console
-$ nix-shell -p nix-info --run "nix-info -m"                                                                                                                                       ~/
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.111-hardened1, NixOS, 20.09.3888.4263ba5e133 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(alexey): `"unstable-21.05pre282987.294d1925af6"`
- - channels(root): `"nixos-20.09.3888.4263ba5e133"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  zoom-us
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/120226
+GitHub: https://github.com/NixOS/nixpkgs/pull/120227
+base-commit: 162eace854f4302a381062b6667e7c92b57a65c4
