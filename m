@@ -1,37 +1,31 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.composer2: 2.0.0 -> 2.0.12
-Date: Thu, 22 Apr 2021 06:58:02 +0000
-Message-ID: <120158.patch.576784656b26@nixpkgs.nixlore.dev>
-In-Reply-To: <120158@nixpkgs.nixlore.dev>
-References: <120158@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.vault: increase memorySize to 512
+Date: Thu, 22 Apr 2021 06:58:03 +0000
+Message-ID: <120157.patch.84098bc4105a@nixpkgs.nixlore.dev>
+In-Reply-To: <120157@nixpkgs.nixlore.dev>
+References: <120157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120158/commits/576784656b266e026d32de2528f5e6f52249539b
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120157/commits/84098bc4105a6339bb61cd3a8085408f448d4e37
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 1eabc4cff1bc5e3d7ce536e266ddd6223352965d)
 ---
- pkgs/top-level/php-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/vault.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 0e52edb58115..c0aa73497135 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -86,12 +86,12 @@ in
-     };
+diff --git a/nixos/tests/vault.nix b/nixos/tests/vault.nix
+index ac8cf0703da5..20cc8f4c6922 100644
+--- a/nixos/tests/vault.nix
++++ b/nixos/tests/vault.nix
+@@ -8,6 +8,7 @@ import ./make-test-python.nix ({ pkgs, ... }:
+     environment.systemPackages = [ pkgs.vault ];
+     environment.variables.VAULT_ADDR = "http://127.0.0.1:8200";
+     services.vault.enable = true;
++    virtualisation.memorySize = 512;
+   };
  
-     composer2 = mkDerivation rec {
--      version = "2.0.0";
-+      version = "2.0.12";
-       pname = "composer";
- 
-       src = pkgs.fetchurl {
-         url = "https://getcomposer.org/download/${version}/composer.phar";
--        sha256 = "11fjplbrscnw0fs5hmw4bmszg5a87ig189175407i1ip5fm5g5hk";
-+        sha256 = "0cd661bn63lj9lvhfz13wzydm7grrmy4q07narzfpb6g6waqrsl2";
-       };
- 
-       dontUnpack = true;
+   testScript =
