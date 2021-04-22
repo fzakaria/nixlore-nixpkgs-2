@@ -1,50 +1,23 @@
-From: "Myaats" <Myaats@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mullvad 2021.1 cannot connect to server
-Date: Thu, 22 Apr 2021 17:56:29 +0000
-Message-ID: <113589.c825064379@nixpkgs.nixlore.dev>
-In-Reply-To: <113589@nixpkgs.nixlore.dev>
-References: <113589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] steam: fix proton versions with pressure-vessel
+Date: Thu, 22 Apr 2021 21:50:34 +0000
+Message-ID: <114024.c825207704@nixpkgs.nixlore.dev>
+In-Reply-To: <114024@nixpkgs.nixlore.dev>
+References: <114024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113589#issuecomment-825064379
-X-GitHub-Login: Myaats
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024#issuecomment-825207704
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I peeked at mullvad's code and it seems like it uses nftables which I assume causes issues in some way with iptables. Replacing iptables with just nftables as a workaround seems to have fixed wireguard with the newest beta for me.
+> Might be related:
+> I'm on i3 no DE and my steam tray icon is broken too when launching from rofi. If I launch from my terminal `steam` the icon shows up fine. It worked fine before
+> Clicking on the steam icon is still unthemed x11 look but IDK if it was ever different, I've not done that too often so I dont remember.
 
-For reference here is the config I wrote to test with nftables (Still lacks most of the config needed for being a drop-in replacement for iptables):
-```nix
-{
-    networking.firewall.enable = false;
-    networking.nftables = {
-      enable = true;
-      ruleset = ''
-        table inet firewall {
-          chain inbound {
-            type filter hook input priority 0;
-            policy drop;
+I do not think its related, steam icon is broken for a long time (check https://github.com/NixOS/nixpkgs/issues/87774).
 
-            iifname lo accept;
+I also use rofi here but with awesomewm, no icon launched by rofi or terminal.
 
-            tcp dport { ${builtins.concatStringsSep ", " ((map (port: toString port) config.networking.firewall.allowedTCPPorts) ++ (map (range: "${toString range.from}-${toString range.to}") config.networking.firewall.allowedTCPPortRanges)) } } accept
-            udp dport { ${builtins.concatStringsSep ", " ((map (port: toString port) config.networking.firewall.allowedUDPPorts) ++ (map (range: "${toString range.from}-${toString range.to}") config.networking.firewall.allowedUDPPortRanges)) } } accept
-
-            ct state {established, related} accept;
-          }
-
-          chain forward {
-            type filter hook forward priority 0; policy drop;
-          }
-
-          chain outbound {
-            type filter hook output priority 0; policy accept;
-          }
-        }
-      '';
-    };
-}
-```
-
-No idea what the best way to fix this is, or if it even is possible without disabling iptables and moving to nftables which is a bit out of scope for this issue.
+Not sure about other launchers like Rockstar one, but like @hpfr said, its better to create a issue and map it from there.
