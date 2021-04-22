@@ -1,31 +1,43 @@
-From: "Antoine Eiche" <lewo@abesis.fr>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydrogen: fix the license
+Subject: [PATCH 0/1] vault: 1.7.0 -> 1.7.1
 Date: Thu, 22 Apr 2021 06:51:18 +0000
-Message-ID: <120154.patch.a783aa812677@nixpkgs.nixlore.dev>
-In-Reply-To: <120154@nixpkgs.nixlore.dev>
-References: <120154@nixpkgs.nixlore.dev>
+Message-ID: <120155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120154/commits/a783aa812677c849dec8bf86a60532e2465783f0
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120155
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/hydrogen/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/hydrogen/default.nix b/pkgs/applications/audio/hydrogen/default.nix
-index fc0d0840fbd1..490591ec9e62 100644
---- a/pkgs/applications/audio/hydrogen/default.nix
-+++ b/pkgs/applications/audio/hydrogen/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Advanced drum machine";
-     homepage = "http://www.hydrogen-music.org";
--    license = licenses.gpl2Only;
-+    license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ goibhniu orivej ];
-   };
+Fixes CVE-2021-27668 and CVE-2021-27400.
+
+Changelog:
+https://github.com/hashicorp/vault/blob/b41bb14cf6d6d2e0c6acc89c32deada52f744cd2/CHANGELOG.md
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- vault
+- vault-bin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120155
+base-commit: d0a6d3b834e227046ea8a230e85984571a841e74
