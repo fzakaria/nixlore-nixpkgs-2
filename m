@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.zwave-js-server-python: init at 0.23.1
-Date: Thu, 22 Apr 2021 16:40:33 +0000
-Message-ID: <120238.c825002831@nixpkgs.nixlore.dev>
-In-Reply-To: <120238@nixpkgs.nixlore.dev>
-References: <120238@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop from nixos-unstable can't open links
+Date: Thu, 22 Apr 2021 16:41:28 +0000
+Message-ID: <120228.c825004487@nixpkgs.nixlore.dev>
+In-Reply-To: <120228@nixpkgs.nixlore.dev>
+References: <120228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120238#issuecomment-825002831
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120228#issuecomment-825004487
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120238` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant
-- python38Packages.zwave-js-server-python
-- python39Packages.zwave-js-server-python
+Can you try literally `gio open "$1"`? Maybe that's the problem although it would be weird.
