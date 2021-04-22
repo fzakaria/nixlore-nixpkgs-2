@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] configuration template: improve docs on nano
-Date: Thu, 22 Apr 2021 06:14:02 +0000
-Message-ID: <120023.merged.1619072042@nixpkgs.nixlore.dev>
-In-Reply-To: <120023@nixpkgs.nixlore.dev>
-References: <120023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin-mpv-shim: 1.10.4 -> 2.0.1
+Date: Thu, 22 Apr 2021 07:05:49 +0000
+Message-ID: <119927.c824595910@nixpkgs.nixlore.dev>
+In-Reply-To: <119927@nixpkgs.nixlore.dev>
+References: <119927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120023
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119927#issuecomment-824595910
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63f8170ca4984b99985d0b5289ad7d456448786e.
+Update to latest release https://github.com/jellyfin/jellyfin-mpv-shim/releases/tag/v2.0.1 ([changes](https://github.com/jellyfin/jellyfin-mpv-shim/compare/v2.0.0...v2.0.1))
