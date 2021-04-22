@@ -1,15 +1,15 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Riscv gcc refuses to evaluate for riscv64-embedded
-Date: Thu, 22 Apr 2021 17:54:03 +0000
-Message-ID: <120240.c825062741@nixpkgs.nixlore.dev>
-In-Reply-To: <120240@nixpkgs.nixlore.dev>
-References: <120240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: kill private dbus instance on exit
+Date: Thu, 22 Apr 2021 17:56:38 +0000
+Message-ID: <120222.c825064470@nixpkgs.nixlore.dev>
+In-Reply-To: <120222@nixpkgs.nixlore.dev>
+References: <120222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120240#issuecomment-825062741
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120222#issuecomment-825064470
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relatedly, `riscv-pk` seems to be broken. I can't build it, because it's not cross compiling to a riscv64 target.
+thinking about it, might be nice to simply exec libreoffice if we don't launch a private dbus too. no reason to keep the shell around if it's already clear that there's no cleanup to be done
