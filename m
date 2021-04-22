@@ -1,22 +1,17 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wstunnel: deduplicate by using haskellPackages
-Date: Thu, 22 Apr 2021 18:49:02 +0000
-Message-ID: <120237.rc618656988@nixpkgs.nixlore.dev>
-In-Reply-To: <120237.rc618650637@nixpkgs.nixlore.dev>
-References: <120237@nixpkgs.nixlore.dev> <120237.rc618650637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.hdate: init 0.10.2
+Date: Thu, 22 Apr 2021 18:52:05 +0000
+Message-ID: <120250.c825101426@nixpkgs.nixlore.dev>
+In-Reply-To: <120250@nixpkgs.nixlore.dev>
+References: <120250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120237#discussion_r618656988
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120250#issuecomment-825101426
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -284615,7 +284615,6 @@ self: {
->         description = "Tunneling program over websocket protocol";
->         license = lib.licenses.bsd3;
->         hydraPlatforms = lib.platforms.none;
-> -       broken = true;
+>   ERROR: Could not find a version that satisfies the requirement astral<3.0,>=2.2; python_version >= "3.6" and python_version < "4.0" (from hdate)
 
-Targeting haskell-updates now.
+That is odd, given that we have astral 2.2.
