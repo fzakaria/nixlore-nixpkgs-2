@@ -1,49 +1,46 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] nss: Add updateScript
-Date: Thu, 22 Apr 2021 19:50:29 +0000
-Message-ID: <120259.patch.b558d1552b99@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] zabbix50: 5.0.12 -> 5.0.15
+Date: Thu, 22 Apr 2021 19:50:30 +0000
+Message-ID: <120259.patch.94683a072a6f@nixpkgs.nixlore.dev>
 In-Reply-To: <120259@nixpkgs.nixlore.dev>
 References: <120259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120259/commits/b558d1552b99869ffafab59f958b9cfcf0bcf822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120259/commits/94683a072a6f7fc488e76f5cbf835bf80af1f117
 X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/nss/default.nix |  2 ++
- pkgs/development/libraries/nss/update.sh   | 10 ++++++++++
- 2 files changed, 12 insertions(+)
- create mode 100755 pkgs/development/libraries/nss/update.sh
+ pkgs/servers/monitoring/zabbix/agent2.nix   | 2 +-
+ pkgs/servers/monitoring/zabbix/versions.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-index fc17bb8e8c55..f8bd34a164de 100644
---- a/pkgs/development/libraries/nss/default.nix
-+++ b/pkgs/development/libraries/nss/default.nix
-@@ -187,6 +187,8 @@ stdenv.mkDerivation rec {
-       runHook postInstall
-     '';
+diff --git a/pkgs/servers/monitoring/zabbix/agent2.nix b/pkgs/servers/monitoring/zabbix/agent2.nix
+index 98fafa4265d6..97179fa26680 100644
+--- a/pkgs/servers/monitoring/zabbix/agent2.nix
++++ b/pkgs/servers/monitoring/zabbix/agent2.nix
+@@ -12,7 +12,7 @@ import ./versions.nix ({ version, sha256 }:
  
-+  passthru.updateScript = ./update.sh;
-+
-   meta = with lib; {
-     homepage = "https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS";
-     description = "A set of libraries for development of security-enabled client and server applications";
-diff --git a/pkgs/development/libraries/nss/update.sh b/pkgs/development/libraries/nss/update.sh
-new file mode 100755
-index 000000000000..600dbdff004c
---- /dev/null
-+++ b/pkgs/development/libraries/nss/update.sh
-@@ -0,0 +1,10 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl gnugrep gnused coreutils common-updater-scripts
-+
-+set -x
-+
-+base_url="https://ftp.mozilla.org/pub/security/nss/releases/"
-+
-+version="$(curl -sSL ${base_url}  | grep 'RTM' | grep -v WITH_CKBI | sed 's|.*>\(NSS_[0-9]*_[0-9]*_*[0-9]*_*[0-9]*_RTM\)/.*|\1|g' | sed 's|NSS_||g' | sed 's|_RTM||g' | sed 's|_|.|g' | sort -V | tail -1)"
-+hash="$(nix-hash --type sha256 --base32 ${base_url}/NSS_${version/\./_}_RTM/src/nss-${version}.tar.gz)"
-+update-source-version nss "${version}" "${hash}"
+     modRoot = "src/go";
+ 
+-    vendorSha256 = "07caz0jfy0r1vb1h9mhb169wyn949z9xj0pmvyamr2d8y3k3hbyd";
++    vendorSha256 = "1iyi7lnknr42gbv25illqnnjc7mshv73ih9anc6rxbf87n9s46ac";
+ 
+     nativeBuildInputs = [ autoreconfHook pkg-config ];
+     buildInputs = [ libiconv openssl pcre zlib ];
+diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
+index 3cde16bdea5e..749b68bdcc80 100644
+--- a/pkgs/servers/monitoring/zabbix/versions.nix
++++ b/pkgs/servers/monitoring/zabbix/versions.nix
+@@ -1,7 +1,7 @@
+ generic: {
+   v50 = generic {
+-    version = "5.0.12";
+-    sha256 = "1gxlsmvz3m3dm4qqgx5qg5zjs680salah17mdzm3m27w8srg13i5";
++    version = "5.0.15";
++    sha256 = "1q9xwixzdj3w9qmarpp8xbkjphsz4m185br8g6i9f96676hrw5ww";
+   };
+ 
+   v40 = generic {
