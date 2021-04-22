@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ckb-next: 0.4.2 -> 0.4.4
-Date: Thu, 22 Apr 2021 23:20:04 +0000
-Message-ID: <120277.merged.1619133604@nixpkgs.nixlore.dev>
-In-Reply-To: <120277@nixpkgs.nixlore.dev>
-References: <120277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python3Packages.keyring: disable keychain tests on darwin
+Date: Thu, 22 Apr 2021 23:20:07 +0000
+Message-ID: <120206.c825262577@nixpkgs.nixlore.dev>
+In-Reply-To: <120206@nixpkgs.nixlore.dev>
+References: <120206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120277
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120206#issuecomment-825262577
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9e74016a7441d1667d876c1463fe2a8f77033d6.
+Unfortunately it's still failing on Hydra: https://hydra.nixos.org/build/141759604
