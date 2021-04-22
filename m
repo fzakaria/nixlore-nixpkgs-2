@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stgit: 0.23 -> 1.0
-Date: Mon, 12 Apr 2021 13:31:48 +0000
-Message-ID: <112533.closed.1618234308@nixpkgs.nixlore.dev>
-In-Reply-To: <112533@nixpkgs.nixlore.dev>
-References: <112533@nixpkgs.nixlore.dev>
+Subject: Re: moodle: Add way to add plugins
+Date: Thu, 22 Apr 2021 08:36:32 +0000
+Message-ID: <112488.c824653569@nixpkgs.nixlore.dev>
+In-Reply-To: <112488@nixpkgs.nixlore.dev>
+References: <112488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112533
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112488#issuecomment-824653569
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think you have the extend the nixpkgs function for that. Did not see the list as I did the pr.
