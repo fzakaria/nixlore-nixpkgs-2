@@ -1,19 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SEbbaDK" <SEbbaDK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argo: 3.0.0 -> 3.0.2
-Date: Thu, 22 Apr 2021 19:35:47 +0000
-Message-ID: <120183.c825130978@nixpkgs.nixlore.dev>
-In-Reply-To: <120183@nixpkgs.nixlore.dev>
-References: <120183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3wsr: 1.3.1 -> 2.0.0
+Date: Thu, 22 Apr 2021 19:37:57 +0000
+Message-ID: <120204.r642599379@nixpkgs.nixlore.dev>
+In-Reply-To: <120204@nixpkgs.nixlore.dev>
+References: <120204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120183#issuecomment-825130978
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120204#pullrequestreview-642599379
+X-GitHub-Login: SEbbaDK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > please squash when merging
-> 
-> I already have a single commit so this should be good to merge.
+Approved.
 
-but the message is not correct.
+Works well for me.
+Tested on NixOS.
+
+Reviewed-by: SEbbaDK <SEbbaDK@users.noreply.github.com>
