@@ -1,36 +1,87 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.pynx584: init at 0.6
-Date: Thu, 22 Apr 2021 21:38:59 +0000
-Message-ID: <120272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pynx584: init at 0.6
+Date: Thu, 22 Apr 2021 21:39:00 +0000
+Message-ID: <120272.patch.bc1cd4f3b3d2@nixpkgs.nixlore.dev>
+In-Reply-To: <120272@nixpkgs.nixlore.dev>
+References: <120272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120272/commits/bc1cd4f3b3d2039e78977f8e2a3c292b15336d6a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python package for communicating to NX584/NX8E interfaces
-
-https://github.com/kk7ds/pynx584
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120272
-base-commit: 9788d31a0e856dd794ef7bccb7eebc9bae75cf21
+ .../python-modules/pynx584/default.nix        | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pynx584/default.nix
+
+diff --git a/pkgs/development/python-modules/pynx584/default.nix b/pkgs/development/python-modules/pynx584/default.nix
+new file mode 100644
+index 000000000000..0f2fc2e7c0b2
+--- /dev/null
++++ b/pkgs/development/python-modules/pynx584/default.nix
+@@ -0,0 +1,48 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, flask
++, mock
++, prettytable
++, pyserial
++, pytestCheckHook
++, pythonOlder
++, requests
++, stevedore
++}:
++
++buildPythonPackage rec {
++  pname = "pynx584";
++  version = "0.6";
++  disabled = pythonOlder "3.6";
++
++
++  src = fetchFromGitHub {
++    owner = "kk7ds";
++    repo = pname;
++    rev = version;
++    sha256 = "0if1jq8qiqp4w4zhf2xzzcb8y70hr5pxqzh96i008p6izjha89y6";
++  };
++
++  propagatedBuildInputs = [
++    flask
++    prettytable
++    pyserial
++    requests
++    stevedore
++  ];
++
++  checkInputs = [
++    mock
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "nx584" ];
++
++  meta = with lib; {
++    description = "Python package for communicating to NX584/NX8E interfaces";
++    homepage = "https://github.com/kk7ds/pynx584";
++    license = with licenses; [ gpl3Only ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f22df1c35d93..bf4ac5a9f53d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5263,6 +5263,8 @@ in {
+ 
+   pynws = callPackage ../development/python-modules/pynws { };
+ 
++  pynx584 = callPackage ../development/python-modules/pynx584 { };
++
+   pysbd = callPackage ../development/python-modules/pysbd { };
+ 
+   pyshark = callPackage ../development/python-modules/pyshark { };
