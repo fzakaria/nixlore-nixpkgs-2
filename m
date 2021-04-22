@@ -1,27 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.sedlex_2: 2.2 -> 2.3
-Date: Thu, 22 Apr 2021 19:13:28 +0000
-Message-ID: <119622.rc618672304@nixpkgs.nixlore.dev>
-In-Reply-To: <119622.patch.d61b96cadb3c@nixpkgs.nixlore.dev>
-References: <119622@nixpkgs.nixlore.dev> <119622.patch.d61b96cadb3c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.sphinx-serve: init at 1.0.1
+Date: Thu, 22 Apr 2021 19:21:18 +0000
+Message-ID: <120045.c825121750@nixpkgs.nixlore.dev>
+In-Reply-To: <120045@nixpkgs.nixlore.dev>
+References: <120045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119622#discussion_r618672304
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120045#issuecomment-825121750
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/sedlex/2.nix b/pkgs/development/ocaml-modules/sedlex/2.nix
-> @@ -4,12 +4,11 @@
-> [...]
-> -, ppx_tools_versioned
-> -, ocaml-migrate-parsetree
-> +, ppxlib
->  , uchar
->  }:
->  
-> -if lib.versionOlder ocaml.version "4.02.3"
-> +if lib.versionOlder ocaml.version "4.04"
+> Does this package contain a binary which could use a top level entry?
 
-Requiring OCaml version at least 4.08 seems more appropriate.
+@SuperSandro2000 Indeed it does, but I refrained from exposing it, because sphinx itself also has no top level entry. But I can change that too, to be consistent.
