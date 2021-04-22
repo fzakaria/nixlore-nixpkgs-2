@@ -1,23 +1,29 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nvme-cli: 1.13 -> 1.14 and remove myself as maintainer
-Date: Thu, 22 Apr 2021 09:37:49 +0000
-Message-ID: <120088.rc618243940@nixpkgs.nixlore.dev>
-In-Reply-To: <120088.rc617919134@nixpkgs.nixlore.dev>
-References: <120088@nixpkgs.nixlore.dev> <120088.rc617919134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polybar: use lib.optional
+Date: Thu, 22 Apr 2021 09:37:50 +0000
+Message-ID: <120179.c824693012@nixpkgs.nixlore.dev>
+In-Reply-To: <120179@nixpkgs.nixlore.dev>
+References: <120179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120088#discussion_r618243940
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120179#issuecomment-824693012
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvme-cli/default.nix b/pkgs/os-specific/linux/nvme-cli/default.nix
-> @@ -35,6 +35,6 @@ stdenv.mkDerivation rec {
->      '';
->      license = licenses.gpl2Plus;
->      platforms = platforms.linux;
-> -    maintainers = with maintainers; [ primeos tavyc ];
-> +    maintainers = with maintainers; [ tavyc ];
+Result of `nixpkgs-review pr 120179` at d556d670 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thank you @Mic92! :)
+  2 packages built successfully:
+
+- polybar
+- polybarFull
+
+--------
+
+Result of `nixpkgs-review pr 120179` at d556d670 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- polybar
+- polybarFull
