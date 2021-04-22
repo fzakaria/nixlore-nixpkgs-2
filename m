@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zoekt: init at unstable-2021-03-17
-Date: Thu, 22 Apr 2021 10:02:57 +0000
-Message-ID: <120005.rc618262236@nixpkgs.nixlore.dev>
-In-Reply-To: <120005.rc617120312@nixpkgs.nixlore.dev>
-References: <120005@nixpkgs.nixlore.dev> <120005.rc617120312@nixpkgs.nixlore.dev>
+Date: Thu, 22 Apr 2021 10:03:13 +0000
+Message-ID: <120005.merged.1619085793@nixpkgs.nixlore.dev>
+In-Reply-To: <120005@nixpkgs.nixlore.dev>
+References: <120005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120005#discussion_r618262236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120005
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/zoekt/default.nix b/pkgs/tools/text/zoekt/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    sha256 = "JdORh6bRdHsAYwsmdKY0OUavXfu3HsPQFkQjRBkcMBo=";
-> +  };
-> +
-> +  vendorSha256 = "d+Xvl6fleMO0frP9qr5tZgkzsnH5lPELwmEQEspD22M=";
-> +
-> +  checkInputs = [
-> +    git
-> +  ];
-
-Maybe its only for the buildPhase.
+Merged into master as d4828dbb4c604a85f868b209451d46bf8c8f24ad.
