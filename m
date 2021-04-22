@@ -1,13 +1,13 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mkPythonDerivation: validate propagatedBuildInputs and buildInputs use a matching python
-Date: Thu, 22 Apr 2021 16:19:00 +0000
-Message-ID: <120220.rc618550001@nixpkgs.nixlore.dev>
-In-Reply-To: <120220.patch.d44390ab1862@nixpkgs.nixlore.dev>
-References: <120220@nixpkgs.nixlore.dev> <120220.patch.d44390ab1862@nixpkgs.nixlore.dev>
+Date: Thu, 22 Apr 2021 16:22:09 +0000
+Message-ID: <120220.rc618553051@nixpkgs.nixlore.dev>
+In-Reply-To: <120220.rc618550001@nixpkgs.nixlore.dev>
+References: <120220@nixpkgs.nixlore.dev> <120220.rc618550001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120220#discussion_r618550001
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120220#discussion_r618553051
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +      built from the same version of Python${optionalLocation}.
 > +    ''
 
-Another good suggestion would be:
+Maybe have a list of possible solutions?
 
 ```
-move the package from ${attrName} to nativeBuildInputs
-```
+Possible solutions:
+  * change ${name}'s ${attrName} to use a '${drvName drv}'
+    built from the same version of Python${optionalLocation}.
 
-in the case of, example, using python3's black on an python2 project.
+  * move ${drvName drv} from ${attrName} to nativeBuildInputs.
+```
