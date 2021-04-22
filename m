@@ -1,44 +1,78 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "futile" <futile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbsd.libterminfo: fix build
-Date: Thu, 22 Apr 2021 15:49:53 +0000
-Message-ID: <120227.patch.caf1814a6f1e@nixpkgs.nixlore.dev>
-In-Reply-To: <120227@nixpkgs.nixlore.dev>
-References: <120227@nixpkgs.nixlore.dev>
+Subject: element-desktop from nixos-unstable can't open links
+Date: Thu, 22 Apr 2021 15:52:00 +0000
+Message-ID: <120228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120227/commits/caf1814a6f1e3fd8476e89b2c59818ed1d21156c
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120228
+X-GitHub-Login: futile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested building netbsd.libterminfo and
-pkgsCross.x86_64-netbsd.netbsd.libterminfo from x86_64-linux.
----
- pkgs/os-specific/bsd/netbsd/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+**Describe the bug**
+When I click any link in, e.g., a chat message in the current `element-desktop` from `nixos-unstable`, the link won't open.
+Doing the same in the version from `nixos-20.09` works, and opens the browser as expected.
 
-diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index d461a3e62f31..b3af26008758 100644
---- a/pkgs/os-specific/bsd/netbsd/default.nix
-+++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -510,12 +510,19 @@ let
-     path = "lib/libterminfo";
-     version = "8.0";
-     sha256 = "14gp0d6fh6zjnbac2yjhyq5m6rca7gm6q1s9gilhzpdgl9m7vb9r";
-+    nativeBuildInputs = [
-+      makeMinimal install tsort lorder mandoc statHook nbperf tic
-+    ];
-     buildInputs = [ compat ];
-+    SHLIBINSTALLDIR = "$(out)/lib";
-     postPatch = ''
-       substituteInPlace term.c --replace /usr/share $out/share
-       substituteInPlace setupterm.c \
-         --replace '#include <curses.h>' 'void use_env(bool);'
-     '';
-+    postBuild = ''
-+      make -C $NETBSDSRCDIR/share/terminfo BINDIR=$out/share
-+    '';
-     postInstall = ''
-       make -C $NETBSDSRCDIR/share/terminfo BINDIR=$out/share install
-     '';
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Run `nix run nixpkgs/nixos-unstable#element-desktop`
+2. Click any link
+3. Nothing happens, i.e., no browser is opened.
+
+**Expected behavior**
+The clicked link should open in my webbrowser.
+
+**Screenshots**
+Not applicable.
+
+**Additional context**
+Running from terminal outputs a crash in `gio` for me:
+```console
+/run/current-system/sw/bin/xdg-open: line 651: 30683 Segmentation fault      (core dumped) gio open "$1"
+```
+Debugging this a bit, "$1" seems to just be the url, and `gio open <url>` works fine, so no idea what's going wrong.
+
+**Notify maintainers**
+@Ma27 @pacien @fadenb @mguentner @Ekleog @Ralith
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+$ nix run nixpkgs/nixos-unstable#nix-info -- -m
+warning: warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixos' does not exist, ignoring
+error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I)
+
+       at «string»:1:9:
+
+            1| (import <nixpkgs> {}).system
+             |         ^
+ - system: `0`
+ - host os: `Linux 5.4.109, NixOS, 20.09.20210421.5c0e6a8 (Nightingale)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210326_dd77f71`
+ - channels(root): `""`
+ - channels(felix): `""`
+warning: warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixos' does not exist, ignoring
+error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I)
+
+       at «string»:1:1:
+
+            1| <nixpkgs>
+             | ^
+ - nixpkgs: `0`
+
+$ nix-channel --list
+nixpkgs https://nixos.org/channels/nixos-20.09
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: element-desktop
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/120228
