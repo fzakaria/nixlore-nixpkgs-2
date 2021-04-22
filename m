@@ -1,17 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.ondilo: init at 0.2.0
-Date: Thu, 22 Apr 2021 19:56:56 +0000
-Message-ID: <120258.c825143817@nixpkgs.nixlore.dev>
-In-Reply-To: <120258@nixpkgs.nixlore.dev>
-References: <120258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapper: 0.8.15 -> 0.9.0
+Date: Thu, 22 Apr 2021 20:07:06 +0000
+Message-ID: <120210.merged.1619122026@nixpkgs.nixlore.dev>
+In-Reply-To: <120210@nixpkgs.nixlore.dev>
+References: <120210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120258#issuecomment-825143817
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120210
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Has it tests we can activate in home-assistant?
-
--> https://github.com/NixOS/nixpkgs/pull/120258/commits/d3e8f283846959899676ff28a500aa10b3c64413
+Merged into master as 08a65f1b08c9ffa05bc3cce9f6429fd7b6d7ddc2.
