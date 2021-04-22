@@ -1,21 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polybar: 3.5.2 -> 3.5.5
-Date: Thu, 22 Apr 2021 08:57:54 +0000
-Message-ID: <120021.rc618214248@nixpkgs.nixlore.dev>
-In-Reply-To: <120021.patch.b9e04c759e07@nixpkgs.nixlore.dev>
-References: <120021@nixpkgs.nixlore.dev> <120021.patch.b9e04c759e07@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixelnuke: init 2019-05-19
+Date: Thu, 22 Apr 2021 08:57:58 +0000
+Message-ID: <119709.r641942319@nixpkgs.nixlore.dev>
+In-Reply-To: <119709@nixpkgs.nixlore.dev>
+References: <119709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120021#discussion_r618214248
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119709#pullrequestreview-641942319
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/polybar/default.nix b/pkgs/applications/misc/polybar/default.nix
-> @@ -79,8 +87,6 @@ stdenv.mkDerivation rec {
->        (if i3Support || i3GapsSupport then jsoncpp else null)
->        (if i3Support then i3 else null)
->        (if i3GapsSupport then i3-gaps else null)
+Approved.
 
-Please replace this if then null with lib.optional(s).
+Result of `nixpkgs-review pr 119709` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pixelnuke
+
+---
+
+Result of `nixpkgs-review pr 119709` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pixelnuke
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
