@@ -1,33 +1,33 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "JesusMtnez" <jesusmartinez93@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscx/scala-lang-scala: 0.5.1 -> 0.5.3
-Date: Thu, 22 Apr 2021 04:22:46 +0000
-Message-ID: <120138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscx/scala-lang-scala: 0.5.1 -> 0.5.3
+Date: Thu, 22 Apr 2021 04:22:47 +0000
+Message-ID: <120138.patch.256740f52826@nixpkgs.nixlore.dev>
+In-Reply-To: <120138@nixpkgs.nixlore.dev>
+References: <120138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120138/commits/256740f52826508bccd7e486534501c208a21308
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `scala-lang.scala` VSCode/VSCodium extension.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120138
-base-commit: 391c5fcb5af55c05d7b65b67758175ad7b9900e5
+ pkgs/misc/vscode-extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 708041897c4b..86342e45fc28 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -827,8 +827,8 @@ let
+         mktplcRef = {
+           name = "scala";
+           publisher = "scala-lang";
+-          version = "0.5.1";
+-          sha256 = "0p9nhds2xn08xz8x822q15jdrdlqkg2wa1y7mk9k89n8n2kfh91g";
++          version = "0.5.3";
++          sha256 = "0isw8jh845hj2fw7my1i19b710v3m5qsjy2faydb529ssdqv463p";
+         };
+         meta = {
+           license = lib.licenses.mit;
