@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka: 0.3.1 -> 0.3.5
-Date: Thu, 22 Apr 2021 20:13:33 +0000
-Message-ID: <120216.merged.1619122413@nixpkgs.nixlore.dev>
-In-Reply-To: <120216@nixpkgs.nixlore.dev>
-References: <120216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: 2021.02.13 -> 2021.03.31
+Date: Thu, 22 Apr 2021 20:15:12 +0000
+Message-ID: <120218.merged.1619122512@nixpkgs.nixlore.dev>
+In-Reply-To: <120218@nixpkgs.nixlore.dev>
+References: <120218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120218
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99d385f2113277842047737d6f3ad1f7e578ce4b.
+Merged into master as 0eaf99e357ea5885933ac269d3605f6ce27bc64e.
