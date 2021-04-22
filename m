@@ -1,32 +1,36 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] virt-manager: 3.1.0 -> 3.2.0
-Date: Thu, 22 Apr 2021 20:43:15 +0000
-Message-ID: <120265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] virt-manager: 3.1.0 -> 3.2.0
+Date: Thu, 22 Apr 2021 20:43:16 +0000
+Message-ID: <120265.patch.70d6e01febc4@nixpkgs.nixlore.dev>
+In-Reply-To: <120265@nixpkgs.nixlore.dev>
+References: <120265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120265/commits/70d6e01febc4af5a16a092983ae41e099cac662b
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump to latest version at the time of making this PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120265
-base-commit: f15be18d4773774508241a822da84638dec84fd5
+ pkgs/applications/virtualization/virt-manager/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
+index 11ddaff8d3be..5a45b1c20aaf 100644
+--- a/pkgs/applications/virtualization/virt-manager/default.nix
++++ b/pkgs/applications/virtualization/virt-manager/default.nix
+@@ -11,11 +11,11 @@ with lib;
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "virt-manager";
+-  version = "3.1.0";
++  version = "3.2.0";
+ 
+   src = fetchurl {
+     url = "http://virt-manager.org/download/sources/virt-manager/${pname}-${version}.tar.gz";
+-    sha256 = "0al34lxlywqnj98hdm72a38zk8ns91wkqgrc3h1mhv1kikd8pjfc";
++    sha256 = "11kvpzcmyir91qz0dsnk7748jbb4wr8mrc744w117qc91pcy6vrb";
+   };
+ 
+   nativeBuildInputs = [
