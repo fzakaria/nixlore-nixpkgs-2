@@ -1,27 +1,22 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kicad: 5.1.9 -> 5.1.10; plus bunch of cleanup
-Date: Thu, 22 Apr 2021 01:53:42 +0000
-Message-ID: <119986.rc618020198@nixpkgs.nixlore.dev>
-In-Reply-To: <119986.rc617131409@nixpkgs.nixlore.dev>
-References: <119986@nixpkgs.nixlore.dev> <119986.rc617131409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb-connector-c: 3.1.8 -> 3.1.12
+Date: Thu, 22 Apr 2021 01:54:12 +0000
+Message-ID: <120040.r641714622@nixpkgs.nixlore.dev>
+In-Reply-To: <120040@nixpkgs.nixlore.dev>
+References: <120040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119986#discussion_r618020198
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120040#pullrequestreview-641714622
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
-> @@ -90,16 +109,42 @@ stdenv.mkDerivation rec {
-> [...]
-> +  nativeBuildInputs = [
-> +    cmake
-> +    doxygen
-> +    graphviz
-> +    pkg-config
-> +    lndir
-> +  ]
-> +  # wanted by configuration on linux, doesn't seem to affect performance
+Approved.
 
-and still ~15m build time
+https://mariadb.com/kb/en/mariadb-connector-c-3112-release-notes/
+https://mariadb.com/kb/en/mariadb-connector-c-3111-release-notes/
+https://mariadb.com/kb/en/mariadb-connector-c-3110-release-notes/
+https://mariadb.com/kb/en/mariadb-connector-c-319-release-notes/
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
