@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] displaylink: 5.3.1 -> 5.4.0 (+evdi)
-Date: Thu, 22 Apr 2021 13:36:31 +0000
-Message-ID: <119664.merged.1619098591@nixpkgs.nixlore.dev>
-In-Reply-To: <119664@nixpkgs.nixlore.dev>
-References: <119664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_*.llvm: fix building on older CPUs
+Date: Thu, 22 Apr 2021 13:49:43 +0000
+Message-ID: <119676.c824858839@nixpkgs.nixlore.dev>
+In-Reply-To: <119676@nixpkgs.nixlore.dev>
+References: <119676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119664
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119676#issuecomment-824858839
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c86bd27503c9adc769cbeb3f7b1f2dd0f0f2457a.
+Since this hasn't merged yet, I'm going to abandon it in favour of including the upstream patch.
