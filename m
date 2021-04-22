@@ -1,21 +1,19 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "nshalman" <nshalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] init: devshell for hands-on onboarding
-Date: Thu, 22 Apr 2021 13:24:10 +0000
-Message-ID: <119966.c824838527@nixpkgs.nixlore.dev>
-In-Reply-To: <119966@nixpkgs.nixlore.dev>
-References: <119966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] displaylink: 5.3.1 -> 5.4.0 (+evdi)
+Date: Thu, 22 Apr 2021 13:26:32 +0000
+Message-ID: <119664.r642197947@nixpkgs.nixlore.dev>
+In-Reply-To: <119664@nixpkgs.nixlore.dev>
+References: <119664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119966#issuecomment-824838527
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119664#pullrequestreview-642197947
+X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So as I mentioned in NixOS/nix#4610 (comment), I think we should first figure out what (if anything) we want to make available to a devshell. I think this PR is a good thing because it got the conversation started, but I don't agree with the specific approach taken.
+Approved.
 
-All right then, I guess we don't have / or will have consensus on this PR.
+Thanks for keeping this up to date!
 
-I'll yield completely.
-
-Please anyone feel encouraged to take over this initiative and bring it home. :+1:
+Reviewed-by: nshalman <nshalman@users.noreply.github.com>
