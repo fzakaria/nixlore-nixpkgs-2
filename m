@@ -1,39 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "futile" <futile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkPythonDerivation: validate propagatedBuildInputs and buildInputs use a matching python
-Date: Thu, 22 Apr 2021 16:49:56 +0000
-Message-ID: <120220.rc618578099@nixpkgs.nixlore.dev>
-In-Reply-To: <120220.patch.d44390ab1862@nixpkgs.nixlore.dev>
-References: <120220@nixpkgs.nixlore.dev> <120220.patch.d44390ab1862@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop from nixos-unstable can't open links
+Date: Thu, 22 Apr 2021 16:51:17 +0000
+Message-ID: <120228.c825012628@nixpkgs.nixlore.dev>
+In-Reply-To: <120228@nixpkgs.nixlore.dev>
+References: <120228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120220#discussion_r618578099
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120228#issuecomment-825012628
+X-GitHub-Login: futile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -104,6 +104,49 @@ else
-> [...]
-> +
-> +    leftPadName = name: against: let
-> +        len = lib.max (lib.stringLength name) (lib.stringLength against);
-> +      in lib.strings.fixedWidthString len " " name;
-> +
-> +    drvName = drv: drv.pname or drv.name;
-> +    warnMismatch = drv: lib.warn ''
-> +      Warning: Python version mismatch in '${name}':
+> Can you try literally `gio open "$1"`? Maybe that's the problem although it would be weird.
 
-`Warning:` seems unnecessary; `lib.warn` automatically prepends `warning:` (and `trace:`, but...).
-
-```suggestion
-      Python version mismatch in '${name}' detected:
-```
-
-EDIT:
-
-```
-nix-repl> lib.warn "Warning: Python version mismatch" null
-trace: warning: Warning: Python version mismatch
-null
-```
+I tried `gio open "$1"` and `gio open "\$1"`, both work (i.e., don't crash). This also seems to be the same `gio` that is called through `element-desktop` -> `xdg-open` -> `gio` (`/nix/store/kds86w7lff84iqc73376x7w4v1sbprna-glib-2.64.6-bin/bin/gio`).
