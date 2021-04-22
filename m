@@ -1,42 +1,75 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildkite-agent: 3.28.1 -> 3.29.0
-Date: Thu, 22 Apr 2021 06:47:34 +0000
-Message-ID: <120153.patch.30f7281d99fc@nixpkgs.nixlore.dev>
-In-Reply-To: <120153@nixpkgs.nixlore.dev>
-References: <120153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-c-common: 0.5.4 -> 0.5.5
+Date: Thu, 22 Apr 2021 06:47:59 +0000
+Message-ID: <120147.c824586018@nixpkgs.nixlore.dev>
+In-Reply-To: <120147@nixpkgs.nixlore.dev>
+References: <120147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120153/commits/30f7281d99fcb6bb91d79ab178d507ed325fc0f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120147#issuecomment-824586018
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../continuous-integration/buildkite-agent/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 120147` at 3b7b70f4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix b/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
-index 4a402111b086..db1f2aeabc74 100644
---- a/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
-+++ b/pkgs/development/tools/continuous-integration/buildkite-agent/default.nix
-@@ -2,16 +2,16 @@
-   makeWrapper, coreutils, git, openssh, bash, gnused, gnugrep }:
- buildGoModule rec {
-   name = "buildkite-agent-${version}";
--  version = "3.28.1";
-+  version = "3.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "buildkite";
-     repo = "agent";
-     rev = "v${version}";
--    sha256 = "sha256-5YOXYOAh/0fOagcqdK2IEwm5XDCxyfTeTzwBGtsQRCs=";
-+    sha256 = "sha256-76yyqZi+ktcwRXo0ZIcdFJ9YCuHm9Te4AI+4meuhMNA=";
-   };
- 
--  vendorSha256 = "sha256-3UXZxeiL0WO4X/3/hW8ubL1TormGbn9X/k0PX+/cLuM=";
-+  vendorSha256 = "sha256-6cejbCbr0Rn4jWFJ0fxG4v0L0xUM8k16cbACmcQ6m4o=";
- 
-   postPatch = ''
-     substituteInPlace bootstrap/shell/shell.go --replace /bin/bash ${bash}/bin/bash
+  1 package marked as broken and skipped:
+
+- nix-exec
+
+  58 packages skipped due to time constraints:
+
+- aws-sdk-cpp
+- bundix
+- cabal2nix
+- cachix
+- common-updater-scripts
+- crate2nix
+- crystal2nix
+- dep2nix
+- disnix
+- disnixos
+- ...
+
+  5 packages built successfully:
+
+- aws-c-cal
+- aws-c-common
+- aws-c-event-stream
+- aws-c-io
+- aws-checksums
+
+--------
+
+Result of `nixpkgs-review pr 120147` at 3b7b70f4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- nix-exec
+- nixui
+
+  5 packages failed to build:
+
+- aws-c-cal <https://gist.github.com/2957d678408e1303d9df524d65e34b2b>
+- aws-c-common <https://gist.github.com/cf5a08b8a35b35822f206de2cf94cdc7>
+- aws-c-event-stream <https://gist.github.com/26f71764cf7c6c2c4b9309bbd1e80f6b>
+- aws-c-io <https://gist.github.com/eca2768cf552a6fc7e3d3dde0db699ab>
+- aws-checksums <https://gist.github.com/8f4cb372dcc7cb6655b19abfcffe213a>
+
+  51 packages skipped due to time constraints:
+
+- aws-sdk-cpp
+- bundix
+- cabal2nix
+- cachix
+- crate2nix
+- dep2nix
+- disnix
+- disnixos
+- dydisnix
+- fusionInventory
+- ...
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
