@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/{native,nix}: add lib to cc-wrapper args
-Date: Thu, 22 Apr 2021 05:05:22 +0000
-Message-ID: <120080.merged.1619067922@nixpkgs.nixlore.dev>
-In-Reply-To: <120080@nixpkgs.nixlore.dev>
-References: <120080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixFlakes: enable flakes
+Date: Thu, 22 Apr 2021 05:36:28 +0000
+Message-ID: <120141.c824552476@nixpkgs.nixlore.dev>
+In-Reply-To: <120141@nixpkgs.nixlore.dev>
+References: <120141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120080
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120141#issuecomment-824552476
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fce51c84574b3a17f0cc53792189aeff4abc5663.
+Thanks. I wanted to prevent a rebuild, but that obviously makes no sense.
+I now included a patch for nix that just changes the defaults of the experimental-features option in globals.hh
