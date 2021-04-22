@@ -1,23 +1,15 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport: 5.2.1 -> 6.1.2
-Date: Thu, 22 Apr 2021 22:37:24 +0000
-Message-ID: <120224.rc618786468@nixpkgs.nixlore.dev>
-In-Reply-To: <120224.patch.8e2d3f941e28@nixpkgs.nixlore.dev>
-References: <120224@nixpkgs.nixlore.dev> <120224.patch.8e2d3f941e28@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.dask-glm: add missing build dependency
+Date: Thu, 22 Apr 2021 22:48:06 +0000
+Message-ID: <120233.c825230655@nixpkgs.nixlore.dev>
+In-Reply-To: <120233@nixpkgs.nixlore.dev>
+References: <120233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120224#discussion_r618786468
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120233#issuecomment-825230655
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
-> @@ -46,6 +45,10 @@ buildGoPackage rec {
->  
->    buildTargets = [ "full" ];
->  
-> +  preCheck = ''
-> +    export HOME=$(mktemp -d)
-
-Unit tests actually started running (?) after switching to `buildGoModule` and they seem to expect a proper `$HOME` to be set.
+Can you also add setuptools-scm to dask-ml?
