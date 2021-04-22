@@ -1,19 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pynx584: init at 0.6
-Date: Thu, 22 Apr 2021 23:05:29 +0000
-Message-ID: <120272.r642760346@nixpkgs.nixlore.dev>
-In-Reply-To: <120272@nixpkgs.nixlore.dev>
-References: <120272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3packages.pyotgw: unstable-2021-03-25
+Date: Thu, 22 Apr 2021 23:07:37 +0000
+Message-ID: <120278.c825238000@nixpkgs.nixlore.dev>
+In-Reply-To: <120278@nixpkgs.nixlore.dev>
+References: <120278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120272#pullrequestreview-642760346
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120278#issuecomment-825238000
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 120278` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff LGTM
+  2 packages built:
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+- python38Packages.pyotgw
+- python39Packages.pyotgw
