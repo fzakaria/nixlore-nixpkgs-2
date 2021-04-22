@@ -1,15 +1,35 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polybar: 3.5.2 -> 3.5.5
-Date: Thu, 22 Apr 2021 08:25:38 +0000
-Message-ID: <120021.merged.1619079938@nixpkgs.nixlore.dev>
-In-Reply-To: <120021@nixpkgs.nixlore.dev>
-References: <120021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixelnuke: init 2019-05-19
+Date: Thu, 22 Apr 2021 08:52:20 +0000
+Message-ID: <119709.rc618209946@nixpkgs.nixlore.dev>
+In-Reply-To: <119709.patch.881f3f44429e@nixpkgs.nixlore.dev>
+References: <119709@nixpkgs.nixlore.dev> <119709.patch.881f3f44429e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120021
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119709#discussion_r618209946
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f9cbff13e7236b225cb4df8994e4b1a62aa7e32.
+> diff --git a/pkgs/applications/graphics/pixelnuke/default.nix b/pkgs/applications/graphics/pixelnuke/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    owner = "defnull";
+> +    repo = "pixelflut";
+> +    rev = "3458157a242ba1789de7ce308480f4e1cbacc916";
+> +    sha256 = "03dp0p00chy00njl4w02ahxqiwqpjsrvwg8j4yi4dgckkc3gbh40";
+> +  };
+> +
+> +  buildInputs = [ libevent glew glfw ];
+> +  sourceRoot = "source/pixelnuke";
+
+You could put another newline between these two.
+
+```suggestion
+  sourceRoot = "source/pixelnuke";
+
+  buildInputs = [ libevent glew glfw ];
+```
+
+But it's not really important to me.
