@@ -1,24 +1,15 @@
-From: "Tchekda" <Tchekda@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: IntelliJ IDEA Ultimate 2021.1 crashes on startup
-Date: Thu, 22 Apr 2021 15:26:16 +0000
-Message-ID: <119618.c824941013@nixpkgs.nixlore.dev>
-In-Reply-To: <119618@nixpkgs.nixlore.dev>
-References: <119618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.pkgs.qiling: init at 1.2.3
+Date: Thu, 22 Apr 2021 15:34:53 +0000
+Message-ID: <120006.c824947964@nixpkgs.nixlore.dev>
+In-Reply-To: <120006@nixpkgs.nixlore.dev>
+References: <120006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119618#issuecomment-824941013
-X-GitHub-Login: Tchekda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120006#issuecomment-824947964
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Tchekda
-> 
-> Try if it crashes in a pure environment:
-> 
-> ```
-> $ nix-shell --pure -p jetbrains.rider
-> ```
-@Mic92 
-Hi, thank you for your proposition but sadly it doesn't work.... Here are the rider logs [Pastebin](https://pastebin.com/0HSLwpe0)
-And here is the command I used `nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/9abe4174c776625539ffa4c21477e7cf090bb587.tar.gz --pure -p jetbrains.rider` (I just took the latest commit as this time, so this specific commit isn't related to Jetbrains at all)
+Sure can!
