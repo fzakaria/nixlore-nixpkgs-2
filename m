@@ -1,17 +1,16 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "nivadis" <nivadis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Amarok: no sound when trying to play files
-Date: Wed, 21 Apr 2021 13:59:41 +0000
-Message-ID: <103543.c824084589@nixpkgs.nixlore.dev>
-In-Reply-To: <103543@nixpkgs.nixlore.dev>
-References: <103543@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud: feature request for extraConfig option
+Date: Thu, 22 Apr 2021 15:38:33 +0000
+Message-ID: <103320.c824950857@nixpkgs.nixlore.dev>
+In-Reply-To: <103320@nixpkgs.nixlore.dev>
+References: <103320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103543#issuecomment-824084589
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103320#issuecomment-824950857
+X-GitHub-Login: nivadis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce this on 20.09 but not on unstable (presumably as of #116413). In 2.9.71 the "Configure Phonon" configuration is gone but it just works.
-
-If you're not on kde you'll need to manually install `libsForQt5.phonon-backend-gstreamer` or `libsForQt5.phonon-backend-vlc`. It seems that vlc may require pulseaudio to be enabled but I prefer gstreamer so I didn't test it out.
+as mentioned by @aanderse in https://github.com/NixOS/nixpkgs/pull/103323#discussion_r521304325_
+a ```settings``` option would be nice
