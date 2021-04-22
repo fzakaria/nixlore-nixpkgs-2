@@ -1,27 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dmarcoux" <dmarcoux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Convert builders/images/* to markdown
-Date: Thu, 22 Apr 2021 21:16:44 +0000
-Message-ID: <120231.rc618744066@nixpkgs.nixlore.dev>
-In-Reply-To: <120231.patch.228276fbd017@nixpkgs.nixlore.dev>
-References: <120231@nixpkgs.nixlore.dev> <120231.patch.228276fbd017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add vim plugins wstrip.vim and vim strip trailing whitespace
+Date: Thu, 22 Apr 2021 21:16:58 +0000
+Message-ID: <120271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120231#discussion_r618744066
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120271
+X-GitHub-Login: dmarcoux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/images/appimagetools.section.md b/doc/builders/images/appimagetools.section.md
-> @@ -0,0 +1,72 @@
-> [...]
-> +
-> +Note how the type 1 AppImage is described as an `ISO 9660 CD-ROM filesystem`, and the type 2 AppImage is not.
-> +
-> +## Wrapping {#ssec-pkgs-appimageTools-wrapping}
-> +
-> +Depending on the type of AppImage you're wrapping, you'll have to use `wrapType1` or `wrapType2`.
-> +
-> +```{=docbook}
+###### Motivation for this change
 
-Can you convert this, too?
+I want to use one of these 2 plugins, so adding them both to be able to try them out.
+
+###### Things done
+
+I've generated the commits with `pkgs/misc/vim-plugins/update.py`.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120271
+base-commit: a961ceae54f0966e082d3425a38652d6ee1bdb05
