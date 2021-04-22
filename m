@@ -1,36 +1,31 @@
-From: "Ivar Scholten" <ivar.scholten@protonmail.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minecraft-launcher: 2.2.1441 -> 2.2.741
-Date: Thu, 22 Apr 2021 16:11:21 +0000
-Message-ID: <120232.patch.dabfce650aa2@nixpkgs.nixlore.dev>
-In-Reply-To: <120232@nixpkgs.nixlore.dev>
-References: <120232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkPythonDerivation: validate propagatedBuildInputs and buildInputs use a matching python
+Date: Thu, 22 Apr 2021 16:12:07 +0000
+Message-ID: <120220.rc618542925@nixpkgs.nixlore.dev>
+In-Reply-To: <120220.patch.d44390ab1862@nixpkgs.nixlore.dev>
+References: <120220@nixpkgs.nixlore.dev> <120220.patch.d44390ab1862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120232/commits/dabfce650aa297748a5737d663b5ccf9be41495c
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120220#discussion_r618542925
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/minecraft/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -104,6 +104,45 @@ else
+> [...]
+> +
+> +    drvName = drv: drv.pname or drv.name;
+> +    warnMismatch = drv: lib.warn ''
+> +      Warning: Python version mismatch in '${name}':
+> +
+> +      The Python derivation '${name}' depends on a Python derivation
+> +      named '${drvName drv}', but the two derivations use different versions
+> +      of python:
 
-diff --git a/pkgs/games/minecraft/default.nix b/pkgs/games/minecraft/default.nix
-index 3d0b53035edd..d98a7dd25e2c 100644
---- a/pkgs/games/minecraft/default.nix
-+++ b/pkgs/games/minecraft/default.nix
-@@ -88,11 +88,11 @@ in
- stdenv.mkDerivation rec {
-   pname = "minecraft-launcher";
- 
--  version = "2.2.1441";
-+  version = "2.2.741";
- 
-   src = fetchurl {
-     url = "https://launcher.mojang.com/download/linux/x86_64/minecraft-launcher_${version}.tar.gz";
--    sha256 = "03q579hvxnsh7d00j6lmfh53rixdpf33xb5zlz7659pvb9j5w0cm";
-+    sha256 = "0bm78ybn91ihibxgmlpk7dl2zxy4a57k86qmb08cif3ifbflzkvw";
-   };
- 
-   icon = fetchurl {
+Nit:
+
+```suggestion
+      of Python:
+```
