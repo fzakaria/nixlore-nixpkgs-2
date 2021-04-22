@@ -1,27 +1,17 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mautrix-signal: init at 0.1.1
-Date: Thu, 22 Apr 2021 11:07:32 +0000
-Message-ID: <119285.rc618303647@nixpkgs.nixlore.dev>
-In-Reply-To: <119285.rc618247835@nixpkgs.nixlore.dev>
-References: <119285@nixpkgs.nixlore.dev> <119285.rc618247835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [20.09] chromium: 89.0.4389.128 -> 90.0.4430.85
+Date: Thu, 22 Apr 2021 12:03:13 +0000
+Message-ID: <119551.c824779202@nixpkgs.nixlore.dev>
+In-Reply-To: <119551@nixpkgs.nixlore.dev>
+References: <119551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119285#discussion_r618303647
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119551#issuecomment-824779202
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/signald/default.nix b/pkgs/applications/networking/instant-messengers/signald/default.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +    gradle --offline --no-daemon distTar
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out
-> +    tar xvf ./build/distributions/signald.tar --strip-components=1 --directory $out/
-> +    wrapProgram $out/bin/signald \
-> +      --prefix PATH : ${makeBinPath [ coreutils ]} \
+@petabyteboy huge thanks for handling this! Feel free to merge #120196 and #120198 (LLVM 12 was specifically backported for Chromium so no additional testing is required) or if you want me to review/merge them I can also do so after running `@GrahamcOfBorg build llvmPackages_12`.
 
-done
+Also a quick note that #120056 is not yet in this PR (I can already add it if you want) but if this version builds that update shouldn't cause any issues. Anyway, just let me know if I should review/merge/cherry-pick anything and feel free to make any Chromium / LLVM 12 changes you want.
