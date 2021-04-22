@@ -1,38 +1,49 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] mark: 6.2 -> 6.3
-Date: Thu, 22 Apr 2021 19:50:28 +0000
-Message-ID: <120259.patch.538d84a80cf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] nss: Add updateScript
+Date: Thu, 22 Apr 2021 19:50:29 +0000
+Message-ID: <120259.patch.b558d1552b99@nixpkgs.nixlore.dev>
 In-Reply-To: <120259@nixpkgs.nixlore.dev>
 References: <120259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120259/commits/538d84a80cf7bce68c6cd246a0ea72a7a457c0ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120259/commits/b558d1552b99869ffafab59f958b9cfcf0bcf822
 X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/mark/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/nss/default.nix |  2 ++
+ pkgs/development/libraries/nss/update.sh   | 10 ++++++++++
+ 2 files changed, 12 insertions(+)
+ create mode 100755 pkgs/development/libraries/nss/update.sh
 
-diff --git a/pkgs/tools/text/mark/default.nix b/pkgs/tools/text/mark/default.nix
-index 653af8b79692..b7a4537addaf 100644
---- a/pkgs/tools/text/mark/default.nix
-+++ b/pkgs/tools/text/mark/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index fc17bb8e8c55..f8bd34a164de 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -187,6 +187,8 @@ stdenv.mkDerivation rec {
+       runHook postInstall
+     '';
  
- buildGoModule rec {
-   pname = "mark";
--  version = "6.2";
-+  version = "6.3";
- 
-   src = fetchFromGitHub {
-     owner  = "kovetskiy";
-     repo   = "mark";
-     rev    = version;
--    sha256 = "sha256-Nk7DbZdz8BbsZO/Sx36ALNXRtSUju3X6S8M0yFs+Yz0=";
-+    sha256 = "sha256-HKP8ZYhYDJizZ91q4MRwS00YIMvgB6EJ3au5rMg02hg=";
-   };
- 
-   vendorSha256 = "sha256-y3Q8UebNbLy1jmxUC37mv+2l8dCU3b/Fk8XHn5u57p0=";
++  passthru.updateScript = ./update.sh;
++
+   meta = with lib; {
+     homepage = "https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS";
+     description = "A set of libraries for development of security-enabled client and server applications";
+diff --git a/pkgs/development/libraries/nss/update.sh b/pkgs/development/libraries/nss/update.sh
+new file mode 100755
+index 000000000000..600dbdff004c
+--- /dev/null
++++ b/pkgs/development/libraries/nss/update.sh
+@@ -0,0 +1,10 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl gnugrep gnused coreutils common-updater-scripts
++
++set -x
++
++base_url="https://ftp.mozilla.org/pub/security/nss/releases/"
++
++version="$(curl -sSL ${base_url}  | grep 'RTM' | grep -v WITH_CKBI | sed 's|.*>\(NSS_[0-9]*_[0-9]*_*[0-9]*_*[0-9]*_RTM\)/.*|\1|g' | sed 's|NSS_||g' | sed 's|_RTM||g' | sed 's|_|.|g' | sort -V | tail -1)"
++hash="$(nix-hash --type sha256 --base32 ${base_url}/NSS_${version/\./_}_RTM/src/nss-${version}.tar.gz)"
++update-source-version nss "${version}" "${hash}"
