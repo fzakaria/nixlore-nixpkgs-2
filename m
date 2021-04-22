@@ -1,15 +1,15 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpg123: fix cross-compile to windows
-Date: Thu, 22 Apr 2021 01:57:44 +0000
-Message-ID: <120076.c824480857@nixpkgs.nixlore.dev>
-In-Reply-To: <120076@nixpkgs.nixlore.dev>
-References: <120076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad-unstable: 2020-12-23 -> 2021-04-03
+Date: Thu, 22 Apr 2021 02:07:58 +0000
+Message-ID: <120129.c824484309@nixpkgs.nixlore.dev>
+In-Reply-To: <120129@nixpkgs.nixlore.dev>
+References: <120129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120076#issuecomment-824480857
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120129#issuecomment-824484309
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay done. Should I squash all the commits? I can't remember if they all show up, or just one merge commit
+the 3D models' path changed, i don't think a fresh install of the state offered by this PR would be fully functional
