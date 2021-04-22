@@ -1,27 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RonanMacF" <RonanMacF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pg8000: 1.19.0 -> 1.19.2
-Date: Thu, 22 Apr 2021 10:01:15 +0000
-Message-ID: <120152.rc618261148@nixpkgs.nixlore.dev>
-In-Reply-To: <120152.rc618218071@nixpkgs.nixlore.dev>
-References: <120152@nixpkgs.nixlore.dev> <120152.rc618218071@nixpkgs.nixlore.dev>
+Subject: Re: Infinite Recursion limit installing neovim
+Date: Thu, 22 Apr 2021 10:02:37 +0000
+Message-ID: <120096.c824708927@nixpkgs.nixlore.dev>
+In-Reply-To: <120096@nixpkgs.nixlore.dev>
+References: <120096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120152#discussion_r618261148
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120096#issuecomment-824708927
+X-GitHub-Login: RonanMacF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pg8000/default.nix b/pkgs/development/python-modules/pg8000/default.nix
-> @@ -8,12 +8,12 @@
-> [...]
->  
->    src = fetchPypi {
->      inherit pname version;
-> -    sha256 = "sha256-EexwwLIOpECAfiyGmUDxSE7qk9cbQ1gHtjhW3YK3RN0=";
-> +    sha256 = "sha256-RMu008kS8toWfKAr+YoAQPfpMmDk7xFMKNXWFSAS6gc=";
->    };
->  
->    propagatedBuildInputs = [passlib scramp ];
+> You should file an issue on the neovim nightly overlay. Where are you adding the overlay? I recently changed it to wrap the neovim flake in contrib which may be causing issues for some (it works fine on my system fwiw)
 
-Hmm, I thought that I fixed the `substituteInPlace` in 4327dfa. Apparently not, thanks for checking.
+Ah I was using the an earlier version of your repo which was set up as follows in overlays/
+```
+import (builtins.fetchTarball {
+  url = https://github.com/mjlbach/neovim-nightly-overlay/archive/master.tar.gz;
+ })
+```
+Using the recommended code in `home.nix` makes it build. Thanks
