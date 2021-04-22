@@ -1,15 +1,41 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.angr: don't override unicorn
-Date: Thu, 22 Apr 2021 17:33:35 +0000
-Message-ID: <120113.c825049526@nixpkgs.nixlore.dev>
-In-Reply-To: <120113@nixpkgs.nixlore.dev>
-References: <120113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: 15.2.10 -> 16.2.1
+Date: Thu, 22 Apr 2021 17:40:49 +0000
+Message-ID: <120071.c825054077@nixpkgs.nixlore.dev>
+In-Reply-To: <120071@nixpkgs.nixlore.dev>
+References: <120071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120113#issuecomment-825049526
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120071#issuecomment-825054077
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-but @dotlambda is correct, the issue is that if angr and another package are used in the same environment, one of them will be broken. So we should only ever use a single version of a dependency. `buildPythonApplication` gives you some more flexibility, but then you're limited to just using the commands from the package; which is still useful if that's the intended purposes (e.g. glances)
+> > Should we add the pyOpenSSL dep so restful works? Otherwise, things seem to work.
+> 
+> My expectation would have been that this was fixed with #118724 .
+
+Yeah, I think something weird has happened:
+
+> `[lukegb@blade-janeway:~]$ cat $(which ceph)`
+```shell
+#! /nix/store/jdi2v7ir1sr6vp7pc5x0nhb6lpcmg6xg-bash-4.4-p23/bin/bash -e
+export PATH='/nix/store/d44wd6n98f93hjr6q1d1phhh1hw7a17d-python3-3.8.8/bin:/nix/store/zvkp1n4nbznqq1r3aw6wrvka4rx195a1-ceph-16.2.1/bin:/nix/store/znfxmr3ijbsfgjd3766wh517n5hlr7nl-python3-3.8.8-env/bin'${PATH:+':'}$PATH
+export PYTHONNOUSERSITE='true'
+exec -a "$0" "/nix/store/zvkp1n4nbznqq1r3aw6wrvka4rx195a1-ceph-16.2.1/bin/.ceph-wrapped"  "$@"
+```
+
+> `[lukegb@blade-janeway:~]$ head "/nix/store/zvkp1n4nbznqq1r3aw6wrvka4rx195a1-ceph-16.2.1/bin/.ceph-wrapped"`
+
+```shell
+#!/nix/store/d44wd6n98f93hjr6q1d1phhh1hw7a17d-python3-3.8.8/bin/python3.8
+# -*- mode:python -*-
+# vim: ts=4 sw=4 smarttab expandtab
+#
+# Processed in Makefile to add python #! line and version variable
+#
+#
+```
+
+It seems to me like we're maybe using the wrong Python, sometimes?
