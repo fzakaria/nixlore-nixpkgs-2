@@ -1,33 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beluga: build with default version of OCaml
-Date: Thu, 22 Apr 2021 19:12:06 +0000
-Message-ID: <120253.patch.1ae99e891e3d@nixpkgs.nixlore.dev>
-In-Reply-To: <120253@nixpkgs.nixlore.dev>
-References: <120253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkPythonDerivation: validate propagatedBuildInputs and buildInputs use a matching python
+Date: Thu, 22 Apr 2021 19:14:14 +0000
+Message-ID: <120220.c825116998@nixpkgs.nixlore.dev>
+In-Reply-To: <120220@nixpkgs.nixlore.dev>
+References: <120220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120253/commits/1ae99e891e3da1486edd7c9715cecbf14829656a
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120220#issuecomment-825116998
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6915f6bcf846..353427d33acb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29050,9 +29050,7 @@ in
- 
-   aspino = callPackage ../applications/science/logic/aspino {};
- 
--  beluga = callPackage ../applications/science/logic/beluga {
--    ocamlPackages = ocaml-ng.ocamlPackages_4_07;
--  };
-+  beluga = callPackage ../applications/science/logic/beluga {};
- 
-   boogie = dotnetPackages.Boogie;
- 
+I noticed the same when working on error messages on `mk-python-derivation.nix` in https://github.com/NixOS/nixpkgs/pull/102613  (e.g. https://github.com/NixOS/nixpkgs/commit/2a1f172184741709f645905c21d66cb32e466e8d) and chose to just use the `pname`. To me that seems "good enough". Yes, it will be confusing at times, but in my opinion better than nothing. Otherwise replace the "flake8" there with "\<your package>".
