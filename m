@@ -1,38 +1,37 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixFlakes: enable flakes
-Date: Thu, 22 Apr 2021 04:34:12 +0000
-Message-ID: <120141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixFlakes: enable flakes
+Date: Thu, 22 Apr 2021 04:34:13 +0000
+Message-ID: <120141.patch.118ef67e0743@nixpkgs.nixlore.dev>
+In-Reply-To: <120141@nixpkgs.nixlore.dev>
+References: <120141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120141/commits/118ef67e0743b3b61baab8737e152f31d48b3ddc
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I assume everyone who installs `nixFlakes` wants to use the flakes feature.
-It is an unnecessary complication to have to edit the nix.conf or set config options via environment variables.
-This makes it harder to instruct other people on how to install nix with flakes.
-It also makes it harder to ship nix + flakes in a shell environment.
-
-If someone really wants to have an unstable nix without flakes enabled, they can still refer to `nixUnstable`.
-
-###### Things done
-wrap nixFlakes to set `NIX_CONFIG="experimental-features = nix-command flakes"`
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120141
-base-commit: 93c5837be5952bf17d21636a6d0684f094e0e6a8
+ pkgs/tools/package-management/nix/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index ac61a64180dc..46f11322484a 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -227,6 +227,13 @@ in rec {
+     inherit storeDir stateDir confDir boehmgc;
+   });
+ 
+-  nixFlakes = nixUnstable;
++  nixFlakes = callPackage ({ makeWrapper, runCommand, ... }:
++    runCommand "nix-flakes" { buildInputs = [ makeWrapper ]; } ''
++      mkdir -p $out/bin
++        for bin in ${nixUnstable}/bin/*; do
++          makeWrapper $bin $out/bin/$(basename $bin) \
++            --suffix NIX_CONFIG "\n" "experimental-features = nix-command flakes"
++        done;
++    '') {};
+ 
+ }
