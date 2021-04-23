@@ -1,35 +1,31 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elixir_ls: fix_build
-Date: Fri, 23 Apr 2021 03:40:47 +0000
-Message-ID: <120296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elixir_ls: fix_build
+Date: Fri, 23 Apr 2021 03:40:48 +0000
+Message-ID: <120296.patch.c8fb25297067@nixpkgs.nixlore.dev>
+In-Reply-To: <120296@nixpkgs.nixlore.dev>
+References: <120296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120296/commits/c8fb25297067cad64585d5afd58f7417cbfe12cb
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-elixir_ls build is broken.
-
-I have to say I'm a little puzzled, this is a syntax fix, I don't know how this could have slipped through the cracks.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120296
-base-commit: cc9e099e6310a380850324a038d9f4f3185b89a9
+ pkgs/development/beam-modules/elixir_ls.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/beam-modules/elixir_ls.nix b/pkgs/development/beam-modules/elixir_ls.nix
+index 916a150c1f9d..b61db92584d1 100644
+--- a/pkgs/development/beam-modules/elixir_ls.nix
++++ b/pkgs/development/beam-modules/elixir_ls.nix
+@@ -9,7 +9,7 @@ mixRelease rec {
+   src = fetchFromGitHub {
+     owner = "elixir-lsp";
+     repo = "elixir-ls";
+-    rev = "v{version}";
++    rev = "v${version}";
+     sha256 = "0d0hqc35hfjkpm88vz21mnm2a9rxiqfrdi83whhhh6d2ba216b7s";
+     fetchSubmodules = true;
+   };
