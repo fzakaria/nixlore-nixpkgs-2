@@ -1,27 +1,17 @@
-From: "eonpatapon" <eonpatapon@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cue: 0.3.0 -> 0.3.2
-Date: Fri, 23 Apr 2021 15:08:18 +0000
-Message-ID: <119926.rc619295688@nixpkgs.nixlore.dev>
-In-Reply-To: <119926.rc616857023@nixpkgs.nixlore.dev>
-References: <119926@nixpkgs.nixlore.dev> <119926.rc616857023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Update Haskell package set to Stackage Nightly 2021-04-15 (plus other fixes)
+Date: Fri, 23 Apr 2021 15:16:07 +0000
+Message-ID: <119652.c825728714@nixpkgs.nixlore.dev>
+In-Reply-To: <119652@nixpkgs.nixlore.dev>
+References: <119652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119926#discussion_r619295688
-X-GitHub-Login: eonpatapon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119652#issuecomment-825728714
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/cue/default.nix b/pkgs/development/tools/cue/default.nix
-> @@ -2,12 +2,12 @@
-> [...]
->    src = fetchgit {
->      url = "https://cue.googlesource.com/cue";
->      rev = "v${version}";
-> -    sha256 = "1h3809xgmn7dr57i3cnifr7r555i3zh3kfsv0gxa9nd7068w19xm";
-> +    sha256 = "0rfgpq4dyd3zm07vcjzn5vv0dhvvryrarxc50sd2pxagbq5cqc8l";
->    };
->  
->    vendorSha256 = "10kvss23a8a6q26a7h1bqc3i0nskm2halsvc9wdv9zf9qsz7zjkp";
+> @peti Just fyi, after it slipped through last week I have fixed the build failure of reflex-dom on master expecting that you would merge master into haskell-updates some time this week.
 
-What are theses options for ?
+I did merge the current `master` branch into this PR just now. Thanks a lot for the heads-up!
