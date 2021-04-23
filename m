@@ -1,23 +1,120 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixFlakes: enable flakes
-Date: Fri, 23 Apr 2021 03:09:04 +0000
-Message-ID: <120141.c825354446@nixpkgs.nixlore.dev>
-In-Reply-To: <120141@nixpkgs.nixlore.dev>
-References: <120141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.notify-py: fix build on Darwin
+Date: Fri, 23 Apr 2021 03:09:12 +0000
+Message-ID: <120289.c825354485@nixpkgs.nixlore.dev>
+In-Reply-To: <120289@nixpkgs.nixlore.dev>
+References: <120289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120141#issuecomment-825354446
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120289#issuecomment-825354485
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The nixFlakes attribute is already mentioned in a lot of blog posts etc. For people who want to try flakes, removing the nixFlakes attribute would downgrade the UX even more.
+Result of `nixpkgs-review pr 120289` at d7ce1b1e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It would be an alias to nixUnstable which would work for almost anyone.
+  3 packages built successfully:
 
-> Maybe a case could be made for having a nix-experimental attribute that enables all the experimental features by default.
+- mpdevil
+- python38Packages.notify-py
+- python38Packages.toggl-cli
 
-That would break at least nix search for people who avoid flakes because they are still using channels or niv.
+  3 suggestions:
 
-I am required to use nixUnstable because of https://github.com/NixOS/nix/issues/4664 but using flakes for doing development is a pain and using yet another lock file is also not great.
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'loguru==0.4.1' doesn't match anything in file 'setup.py'
+Near pkgs/development/python-modules/notify-py/default.nix:36:0:
+```
+   |
+36 |     description = "Python Module for sending cross-platform desktop notifications on Windows, macOS, and Linux.";
+   | ^
+```
+- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
+
+Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
+
+Detected duplicates:
+
+- which-2.21
+- alsa-utils-1.2.4
+- libnotify-0.7.9
+
+Near pkgs/development/python-modules/notify-py/default.nix:23:3:
+```
+   |
+23 |   checkInputs = [ pytest which ]
+   |   ^
+```
+Near pkgs/development/python-modules/notify-py/default.nix:20:3:
+```
+   |
+20 |   propagatedBuildInputs = [ loguru which ]
+   |   ^
+```
+- warning: python-explicit-check-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-explicit-check-phase.md>
+
+Consider using `pytestCheckHook` in `checkInputs` rather than `checkPhase = "pytest";`.
+
+Near pkgs/development/python-modules/notify-py/default.nix:26:3:
+```
+   |
+26 |   checkPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 120289` at d7ce1b1e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- mpdevil
+- python38Packages.notify-py
+- python38Packages.toggl-cli
+
+  3 suggestions:
+
+- warning: python-explicit-check-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-explicit-check-phase.md>
+
+Consider using `pytestCheckHook` in `checkInputs` rather than `checkPhase = "pytest";`.
+
+Near pkgs/development/python-modules/notify-py/default.nix:26:3:
+```
+   |
+26 |   checkPhase = ''
+   |   ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'loguru==0.4.1' doesn't match anything in file 'setup.py'
+Near pkgs/development/python-modules/notify-py/default.nix:36:0:
+```
+   |
+36 |     description = "Python Module for sending cross-platform desktop notifications on Windows, macOS, and Linux.";
+   | ^
+```
+- warning: duplicate-check-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/duplicate-check-inputs.md>
+
+Dependencies listed in `propagatedBuildInputs` should not be repeated in `checkInputs`.
+
+Detected duplicates:
+
+- which-2.21
+- alsa-utils-1.2.4
+- libnotify-0.7.9
+
+Near pkgs/development/python-modules/notify-py/default.nix:23:3:
+```
+   |
+23 |   checkInputs = [ pytest which ]
+   |   ^
+```
+Near pkgs/development/python-modules/notify-py/default.nix:20:3:
+```
+   |
+20 |   propagatedBuildInputs = [ loguru which ]
+   |   ^
+```
