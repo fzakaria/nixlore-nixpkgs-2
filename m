@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "zeratax" <zeratax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
-Date: Fri, 23 Apr 2021 18:14:19 +0000
-Message-ID: <105153.c825834087@nixpkgs.nixlore.dev>
-In-Reply-To: <105153@nixpkgs.nixlore.dev>
-References: <105153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srb2: init at 2.2.8
+Date: Fri, 23 Apr 2021 18:29:40 +0000
+Message-ID: <105087.c825842864@nixpkgs.nixlore.dev>
+In-Reply-To: <105087@nixpkgs.nixlore.dev>
+References: <105087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-825834087
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105087#issuecomment-825842864
+X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An automatic merge [failed](https://github.com/NixOS/nixpkgs/actions/runs/778605876).
+@SuperSandro2000 right sorry I did that but it doesn't work
