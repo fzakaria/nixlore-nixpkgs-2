@@ -1,13 +1,13 @@
-From: "hexchen" <hexchen@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] blackmagic decklink: init pkg and module at 12.2
-Date: Fri, 23 Apr 2021 17:24:28 +0000
-Message-ID: <102512.rc619384184@nixpkgs.nixlore.dev>
+Date: Fri, 23 Apr 2021 17:34:30 +0000
+Message-ID: <102512.rc619390016@nixpkgs.nixlore.dev>
 In-Reply-To: <102512.rc516183977@nixpkgs.nixlore.dev>
 References: <102512@nixpkgs.nixlore.dev> <102512.rc516183977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102512#discussion_r619384184
-X-GitHub-Login: hexchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102512#discussion_r619390016
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # supporting service
 > +    systemd.services."DecklinkVideoHelper" = {
 
-Correction, it actually is. I had it running from a previous test when writing that message. It also has to run as root.
+Really? What capabilities does it need? What files/devices does it access? I don't think a NixOS module should run some random proprietary binary as root service unless it absolutely has to.
