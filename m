@@ -1,33 +1,48 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netbsd.libterminfo: fix build (again)
-Date: Fri, 23 Apr 2021 12:48:24 +0000
-Message-ID: <120335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] netbsd.libterminfo: add missing bsdSetupHook dep
+Date: Fri, 23 Apr 2021 12:48:25 +0000
+Message-ID: <120335.patch.a97ebe4e2a7d@nixpkgs.nixlore.dev>
+In-Reply-To: <120335@nixpkgs.nixlore.dev>
+References: <120335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120335/commits/a97ebe4e2a7dd0f009bec8e90ea52a8a7193af9f
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+82c231d17e5 ("netbsd: Generalize builder to any-bsd setup hook")
+missed libterminfo when it added bsdSetupHook to every other
+package.  (I checked it didn't miss anything else.)
 
-See commit messages.
+It also didn't change a NETBSDSRCDIR to BSDSRCDIR, but in fairness
+that line was added about half an hour before the setupHook change was
+merged in a16384e1186.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes: 82c231d17e5 ("netbsd: Generalize builder to any-bsd setup hook")
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120335
-base-commit: d239bc36439f4f1457c5c70ad59f8a737989d79a
+ pkgs/os-specific/bsd/netbsd/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
+index 5492ba9087ed..64cf3214d5ec 100644
+--- a/pkgs/os-specific/bsd/netbsd/default.nix
++++ b/pkgs/os-specific/bsd/netbsd/default.nix
+@@ -591,6 +591,7 @@ in lib.makeScopeWithSplicing
+     version = "8.0";
+     sha256 = "14gp0d6fh6zjnbac2yjhyq5m6rca7gm6q1s9gilhzpdgl9m7vb9r";
+     nativeBuildInputs = with buildPackages.netbsd; [
++      bsdSetupHook
+       makeMinimal install tsort lorder mandoc statHook nbperf tic
+     ];
+     buildInputs = with self; compatIfNeeded;
+@@ -601,7 +602,7 @@ in lib.makeScopeWithSplicing
+         --replace '#include <curses.h>' 'void use_env(bool);'
+     '';
+     postBuild = ''
+-      make -C $NETBSDSRCDIR/share/terminfo BINDIR=$out/share
++      make -C $BSDSRCDIR/share/terminfo BINDIR=$out/share
+     '';
+     postInstall = ''
+       make -C $BSDSRCDIR/share/terminfo BINDIR=$out/share install
