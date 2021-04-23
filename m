@@ -1,24 +1,22 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "hjones2199" <hjones2199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netbsd: Remove some env vars that are probably not needed.
-Date: Fri, 23 Apr 2021 22:11:12 +0000
-Message-ID: <120283.rc619519893@nixpkgs.nixlore.dev>
-In-Reply-To: <120283.patch.b867117b86d5@nixpkgs.nixlore.dev>
-References: <120283@nixpkgs.nixlore.dev> <120283.patch.b867117b86d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] indlib: 1.8.9 -> 1.9.0
+Date: Fri, 23 Apr 2021 22:23:38 +0000
+Message-ID: <120459.c825959445@nixpkgs.nixlore.dev>
+In-Reply-To: <120459@nixpkgs.nixlore.dev>
+References: <120459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120283#discussion_r619519893
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120459#issuecomment-825959445
+X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-> @@ -94,6 +86,9 @@ in lib.makeScopeWithSplicing
->        platforms = platforms.unix;
->        license = licenses.bsd2;
->      };
-> +  } // lib.optionalAttrs stdenv'.hasCC {
-> +    # TODO should CC wrapper set this?
-> +    CPP = "${stdenv'.cc.targetPrefix}cpp";
+Result of `nixpkgs-review pr 120459` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm worried that if we commit this we'll just forget about it and the TODO will be there forever.  How hard would it be to answer this question?
+  4 packages built:
+
+- indi-full
+- indilib
+- kstars
+- phd2
