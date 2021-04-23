@@ -1,31 +1,29 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/22] git-annex: update sha256 hash for the new version
-Date: Fri, 23 Apr 2021 19:18:28 +0000
-Message-ID: <120446.patch.37656dc20816@nixpkgs.nixlore.dev>
-In-Reply-To: <120446@nixpkgs.nixlore.dev>
-References: <120446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.onnx: 1.8.1 -> 1.9.0
+Date: Fri, 23 Apr 2021 19:19:49 +0000
+Message-ID: <120444.c825868369@nixpkgs.nixlore.dev>
+In-Reply-To: <120444@nixpkgs.nixlore.dev>
+References: <120444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120446/commits/37656dc20816c27df282605ee8d2adff2563d0f0
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120444#issuecomment-825868369
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 120444` at 9e7a3a8e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index d22e7caf3d42..3965d4cfce80 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -64,7 +64,7 @@ self: super: {
-       name = "git-annex-${super.git-annex.version}-src";
-       url = "git://git-annex.branchable.com/";
-       rev = "refs/tags/" + super.git-annex.version;
--      sha256 = "13n62v3cdkx23fywdccczcr8vsf0vmjbimmgin766bf428jlhh6h";
-+      sha256 = "1wig8nw2rxgq86y88m1f1qf93z5yckidf1cs33ribmhqa1hs300p";
-     };
-   }).override {
-     dbus = if pkgs.stdenv.isLinux then self.dbus else null;
+  2 packages built successfully:
+
+- python38Packages.onnx
+- python39Packages.onnx
+
+--------
+
+Result of `nixpkgs-review pr 120444` at 9e7a3a8e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.onnx
+- python39Packages.onnx
