@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sendgrid: 6.6.0 -> 6.7.0
-Date: Fri, 23 Apr 2021 12:17:05 +0000
-Message-ID: <120333.c825617968@nixpkgs.nixlore.dev>
-In-Reply-To: <120333@nixpkgs.nixlore.dev>
-References: <120333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixFlakes: enable flakes
+Date: Fri, 23 Apr 2021 12:17:21 +0000
+Message-ID: <120141.c825618096@nixpkgs.nixlore.dev>
+In-Reply-To: <120141@nixpkgs.nixlore.dev>
+References: <120141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120333#issuecomment-825617968
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120141#issuecomment-825618096
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120333` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> That would break at least nix search for people who avoid flakes because they are still using channels or niv.
 
-  2 packages built:
-
-- python38Packages.sendgrid
-- python39Packages.sendgrid
+I don't follow - why would enabling experimental features break anything?
