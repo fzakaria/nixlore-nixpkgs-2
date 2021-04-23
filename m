@@ -1,27 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "JOOpdenhoevel" <JOOpdenhoevel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.gcsfs: init at 2021.04.0
-Date: Fri, 23 Apr 2021 07:43:12 +0000
-Message-ID: <120173.rc619009360@nixpkgs.nixlore.dev>
-In-Reply-To: <120173.rc618969844@nixpkgs.nixlore.dev>
-References: <120173@nixpkgs.nixlore.dev> <120173.rc618969844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/home-assistant: change systemd network target
+Date: Fri, 23 Apr 2021 07:43:44 +0000
+Message-ID: <120309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120173#discussion_r619009360
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120309
+X-GitHub-Login: JOOpdenhoevel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gcsfs/default.nix b/pkgs/development/python-modules/gcsfs/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  version = "2021.04.0";
-> +
-> +  # github sources needed for test data
-> +  src = fetchFromGitHub {
-> +    owner = "dask";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "sha256-qwLi4+rNSAneQbbq2ljf58jDluVo6b/2SUwUNpFb1/Y=";
+###### Motivation for this change
 
-You should ask them. If they did, that would be reason enough for me not to allow this package into nixpkgs.
+Many Home Assistant integrations pull in information from websites at early stages and therefore need a fully set-up network when they start. If Home Assistant is starts directly after `network.target`, a connection to the internet might not be established, but it (probably) is after `network-online.target`. More info: https://www.freedesktop.org/wiki/Software/systemd/NetworkTarget/
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120309
+base-commit: 32a537cb73a58dd8fd86c78c30110ccc05056c41
