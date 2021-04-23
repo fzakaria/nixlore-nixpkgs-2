@@ -1,38 +1,15 @@
-From: "Justin Humm" <justin.humm@posteo.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick6: 6.9.12-3 -> 6.9.12-8
-Date: Fri, 23 Apr 2021 20:29:22 +0000
-Message-ID: <120455.patch.31f0207ac1f0@nixpkgs.nixlore.dev>
-In-Reply-To: <120455@nixpkgs.nixlore.dev>
-References: <120455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radicale: use pytestCheckHook
+Date: Fri, 23 Apr 2021 20:30:39 +0000
+Message-ID: <120336.merged.1619209839@nixpkgs.nixlore.dev>
+In-Reply-To: <120336@nixpkgs.nixlore.dev>
+References: <120336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120455/commits/31f0207ac1f0165c1b4c088f08aa8f51e4480a3b
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120336
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ImageMagick/6.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/ImageMagick/6.x.nix b/pkgs/applications/graphics/ImageMagick/6.x.nix
-index de96650167f0..c77e60950c96 100644
---- a/pkgs/applications/graphics/ImageMagick/6.x.nix
-+++ b/pkgs/applications/graphics/ImageMagick/6.x.nix
-@@ -16,13 +16,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "6.9.12-3";
-+  version = "6.9.12-8";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick6";
-     rev = version;
--    sha256 = "sha256-h9c0N9AcFVpNYpKl+95q1RVJWuacN4N4kbAJIKJp8Jc=";
-+    sha256 = "sha256-ZFCmoZOdZ3jbM5S90zBNiMGJKFylMLO0r3DB25wu3MM=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+Merged into master as de2d41e1331250166e1e8a7df30e57f63e481a00.
