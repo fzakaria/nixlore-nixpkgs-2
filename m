@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] python3.pkgs.scancode-toolkit: init at 21.3.31
-Date: Fri, 23 Apr 2021 07:18:28 +0000
-Message-ID: <120009.rc618994629@nixpkgs.nixlore.dev>
+Date: Fri, 23 Apr 2021 07:20:07 +0000
+Message-ID: <120009.rc618995608@nixpkgs.nixlore.dev>
 In-Reply-To: <120009.rc618963225@nixpkgs.nixlore.dev>
 References: <120009@nixpkgs.nixlore.dev> <120009.rc618963225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009#discussion_r618994629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009#discussion_r618995608
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    sed '/extra_compile_args/d' -i setup.py
 
-Oh I see. Then it's fine.
+However, I see that this will not work after the next update. Maybe using `patches` is better?
