@@ -1,32 +1,21 @@
-From: "Andrey Kuznetsov" <fear@loathing.in>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tabnine: install all binaries
-Date: Fri, 23 Apr 2021 11:42:41 +0000
-Message-ID: <120329.patch.5324ef34a681@nixpkgs.nixlore.dev>
-In-Reply-To: <120329@nixpkgs.nixlore.dev>
-References: <120329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prs: 0.2.7 -> 0.2.8
+Date: Fri, 23 Apr 2021 11:50:13 +0000
+Message-ID: <120311.r643212735@nixpkgs.nixlore.dev>
+In-Reply-To: <120311@nixpkgs.nixlore.dev>
+References: <120311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120329/commits/5324ef34a681f234360b18596618429022bf780f
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120311#pullrequestreview-643212735
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/tabnine/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/tools/tabnine/default.nix b/pkgs/development/tools/tabnine/default.nix
-index 656a99cf94cb..0f596a0327d6 100644
---- a/pkgs/development/tools/tabnine/default.nix
-+++ b/pkgs/development/tools/tabnine/default.nix
-@@ -32,6 +32,9 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     install -Dm755 TabNine $out/bin/TabNine
-+    install -Dm755 TabNine-deep-cloud $out/bin/TabNine-deep-cloud
-+    install -Dm755 TabNine-deep-local $out/bin/TabNine-deep-local
-+    install -Dm755 WD-TabNine $out/bin/WD-TabNine
-   '';
- 
-   meta = with lib; {
+completion appears to work
+
+![Capture d’écran de 2021-04-23 13-46-33](https://user-images.githubusercontent.com/15657735/115866959-b8c66400-a43a-11eb-8e5a-efcfd8446cc9.png)
+
+Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
