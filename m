@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 101: postgresql-9.5.25: 1 advisory [4.3]
-Date: Fri, 23 Apr 2021 17:08:36 +0000
-Message-ID: <120408@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 101: postgresql-9.6.21: 1 advisory [4.3]
+Date: Fri, 23 Apr 2021 17:08:37 +0000
+Message-ID: <120409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120409
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Cc @ocharles
 Cc @thoughtpolice
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/120408
+GitHub: https://github.com/NixOS/nixpkgs/issues/120409
