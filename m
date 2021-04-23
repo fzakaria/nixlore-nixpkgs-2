@@ -1,15 +1,17 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: substitute /bin/grep
-Date: Fri, 23 Apr 2021 21:31:11 +0000
-Message-ID: <120442.merged.1619213471@nixpkgs.nixlore.dev>
-In-Reply-To: <120442@nixpkgs.nixlore.dev>
-References: <120442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xknx: 0.18.0 -> 0.18.1
+Date: Fri, 23 Apr 2021 21:32:19 +0000
+Message-ID: <120460.r643677242@nixpkgs.nixlore.dev>
+In-Reply-To: <120460@nixpkgs.nixlore.dev>
+References: <120460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120442
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120460#pullrequestreview-643677242
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bab9ae0ac1b406fd2e878e597b80b659495dbb6.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
