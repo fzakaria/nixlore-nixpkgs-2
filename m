@@ -1,56 +1,55 @@
 From: "zoedsoupe" <zoey.spessanha@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] fix: remove maintainer deadname
-Date: Fri, 23 Apr 2021 03:00:41 +0000
-Message-ID: <120292.patch.75ea064b29f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] fix: pr issues
+Date: Fri, 23 Apr 2021 03:00:42 +0000
+Message-ID: <120292.patch.a64c0831b3a6@nixpkgs.nixlore.dev>
 In-Reply-To: <120292@nixpkgs.nixlore.dev>
 References: <120292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120292/commits/75ea064b29f22e25b36d83b165f26a382aaed94b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120292/commits/a64c0831b3a6405dba3b94f55ecd72de6f0d76c1
 X-GitHub-Login: zoedsoupe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ pkgs/development/web/bloomrpc/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ff347b5f99a8..5fa4ec6fd81b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7523,16 +7523,6 @@
-     githubId = 29855073;
-     name = "Michael Colicchia";
-   };
--  matdsoupe = {
--    github = "matdsoupe";
--    githubId = 44469426;
--    name = "Matheus de Souza Pessanha";
--    email = "matheus_pessanha2001@outlook.com";
--    keys = [{
--      longkeyid = "rsa4096/0x2671964AB1E06A08";
--      fingerprint = "2F32 CFEF E11A D73B A740  FA47 2671 964A B1E0 6A08";
--    }];
--  };
-   matejc = {
-     email = "cotman.matej@gmail.com";
-     github = "matejc";
-@@ -13754,6 +13744,16 @@
-     github = "zeri42";
-     githubId = 68825133;
-   };
-+  zoedsoupe = {
-+    github = "zoedsoupe";
-+    githubId = 44469426;
-+    name = "Zoey de Souza Pessanha";
-+    email = "zoey.spessanha@outlook.com";
-+    keys = [{
-+      longkeyid = "rsa4096/0x1E1E889CDBD6A315";
-+      fingerprint = "EAA1 51DB 472B 0122 109A  CB17 1E1E 889C DBD6 A315";
-+    }];
-+  };
-   zombiezen = {
-     name = "Ross Light";
-     email = "ross@zombiezen.com";
+diff --git a/pkgs/development/web/bloomrpc/default.nix b/pkgs/development/web/bloomrpc/default.nix
+index 25a62a44d8a6..c3805fe2a266 100644
+--- a/pkgs/development/web/bloomrpc/default.nix
++++ b/pkgs/development/web/bloomrpc/default.nix
+@@ -1,9 +1,8 @@
+-{ lib, fetchurl, appimageTools, pkgs }:
++{ lib, fetchurl, appimageTools }:
+ 
+ let
+   pname = "bloomrpc";
+   version = "1.5.3";
+-  name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/uw-labs/${pname}/releases/download/${version}/BloomRPC-${version}.AppImage";
+@@ -21,7 +20,7 @@ in appimageTools.wrapType2 {
+   extraPkgs = pkgs: appimageTools.defaultFhsEnvArgs.multiPkgs pkgs ++ [ pkgs.bash ];
+ 
+   extraInstallCommands = ''
+-    ln -s $out/bin/${name} $out/bin/${pname}
++    ln -s $out/bin/${pname}-${version} $out/bin/${pname}
+     install -m 444 -D ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
+     install -m 444 -D ${appimageContents}/${pname}.png \
+       $out/share/icons/hicolor/512x512/apps/${pname}.png
+@@ -30,8 +29,10 @@ in appimageTools.wrapType2 {
+   '';
+ 
+   meta = with lib; {
+-    longDescription = "Inspired by Postman and GraphQL Playground
+-BloomRPC aims to provide the simplest and most efficient developer experience for exploring and querying your GRPC services.";
++    description = "GUI Client for GRPC Services";
++    longDescription = ''
++    Inspired by Postman and GraphQL Playground BloomRPC aims to provide the simplest and most efficient developer experience for exploring and querying your GRPC services.
++    '';
+     homepage = "https://github.com/uw-labs/bloomrpc";
+     license = licenses.lgpl3Plus;
+     maintainers = with maintainers; [ zoedsoupe ];
