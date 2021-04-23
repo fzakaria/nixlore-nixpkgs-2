@@ -1,33 +1,41 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deno: 1.9.1 -> 1.9.2
-Date: Fri, 23 Apr 2021 18:03:55 +0000
-Message-ID: <120436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deno: 1.9.1 -> 1.9.2
+Date: Fri, 23 Apr 2021 18:03:56 +0000
+Message-ID: <120436.patch.aad770e2a05c@nixpkgs.nixlore.dev>
+In-Reply-To: <120436@nixpkgs.nixlore.dev>
+References: <120436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120436/commits/aad770e2a05cd1eaa8658e8314f1bb8a32236b21
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump deno to `1.9.2`
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120436
-base-commit: 8d0340aee5caac3807c58ad7fa4ebdbbdd9134d6
+ pkgs/development/web/deno/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
+index 4586477293b5..9b645fb55e34 100644
+--- a/pkgs/development/web/deno/default.nix
++++ b/pkgs/development/web/deno/default.nix
+@@ -16,15 +16,15 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "deno";
+-  version = "1.9.1";
++  version = "1.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "denoland";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-h8dXGSu7DebzwZdc92A2d9xlYy6wD34phBUj5v5KuIc=";
++    sha256 = "sha256-FKhSFqFZhqzrXrJcBc0YBNHoUq0/1+ULZ9sE+LyNQTI=";
+   };
+-  cargoSha256 = "sha256-htxpaALOXFQpQ68YE4b0T0jhcCIONgUZwpMPCcSdcgs=";
++  cargoSha256 = "sha256-Pp322D7YtdpeNnKWcE78tvLh5nFNcrh9oGYX2eCiPzI=";
+ 
+   # Install completions post-install
+   nativeBuildInputs = [ installShellFiles ];
