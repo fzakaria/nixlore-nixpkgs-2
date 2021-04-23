@@ -1,40 +1,33 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbsd.libutil: fix build
-Date: Fri, 23 Apr 2021 15:53:55 +0000
-Message-ID: <120355.patch.01ea39962505@nixpkgs.nixlore.dev>
-In-Reply-To: <120355@nixpkgs.nixlore.dev>
-References: <120355@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_fdk-aac-encoder:_1.0.1_=E2=86=92_1.0.2?=
+Date: Fri, 23 Apr 2021 15:54:02 +0000
+Message-ID: <120356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120355/commits/01ea399625058f55e5bac354a4edc8411851f0f7
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120356
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested by building pkgsCross.x86_64-netbsd.netbsd.libutil on
-x86_64-linux.
----
- pkgs/os-specific/bsd/netbsd/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index 13ae4fa37497..1a3d11611291 100644
---- a/pkgs/os-specific/bsd/netbsd/default.nix
-+++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -564,7 +564,14 @@ in lib.makeScopeWithSplicing
-     path = "lib/libutil";
-     version = "8.0";
-     sha256 = "077syyxd303m4x7avs5nxzk4c9n13d5lyk5aicsacqjvx79qrk3i";
--    extraPaths = with self; [ common.src ];
-+    extraPaths = with self; [ common.src libc.src sys.src ];
-+    nativeBuildInputs = with buildPackages.netbsd; [
-+      bsdSetupHook
-+      makeMinimal
-+      byacc install tsort lorder mandoc statHook
-+    ];
-+    buildInputs = with self; [ headers ];
-+    SHLIBINSTALLDIR = "$(out)/lib";
-   };
- 
-   libedit = mkDerivation {
+Upgrades fdk-aac-encoder from 1.0.1 to 1.0.2 and fixes a spelling mistake in the package's description
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120356
+base-commit: 5259a2e5da65608e246af51492e00bc02ca9855c
