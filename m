@@ -1,50 +1,35 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Thomas Bereknyei" <tomberek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] mailcap: 2.1.48 -> 2.1.52
-Date: Fri, 23 Apr 2021 21:03:06 +0000
-Message-ID: <120463.patch.f40b3249f121@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] ruby: reproducible
+Date: Fri, 23 Apr 2021 21:03:07 +0000
+Message-ID: <120463.patch.a10183d3ecdb@nixpkgs.nixlore.dev>
 In-Reply-To: <120463@nixpkgs.nixlore.dev>
 References: <120463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120463/commits/f40b3249f1219e782875a74ab81cf482dc5e4a80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120463/commits/a10183d3ecdb391a867c8b8da21ca07ae3d6e5cf
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Generated Makefile's were nested deeper than the existing rm would be
+able to remove.
 ---
- pkgs/data/misc/mailcap/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/ruby-modules/gem/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/misc/mailcap/default.nix b/pkgs/data/misc/mailcap/default.nix
-index 725d4ded0eba..56d10e5b350e 100644
---- a/pkgs/data/misc/mailcap/default.nix
-+++ b/pkgs/data/misc/mailcap/default.nix
-@@ -1,23 +1,23 @@
- { lib, fetchzip }:
+diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
+index 20667988548c..c8dba5142082 100644
+--- a/pkgs/development/ruby-modules/gem/default.nix
++++ b/pkgs/development/ruby-modules/gem/default.nix
+@@ -217,8 +217,8 @@ stdenv.mkDerivation ((builtins.removeAttrs attrs ["source"]) // {
  
- let
--  version = "2.1.48";
-+  version = "2.1.52";
+     # looks like useless files which break build repeatability and consume space
+     pushd $out/${ruby.gemPath}
+-    rm -fv doc/*/*/created.rid || true
+-    rm -fv {gems/*/ext/*,extensions/*/*/*}/{Makefile,mkmf.log,gem_make.out} || true
++    find doc/ -iname created.rid -delete -print
++    find gems/*/ext/ extensions/ \( -iname Makefile -o -iname mkmf.log -o -iname gem_make.out \) -delete -print
+     ${if keepGemCache then "" else "rm -fvr cache"}
+     popd
  
- in fetchzip {
-   name = "mailcap-${version}";
- 
-   url = "https://releases.pagure.org/mailcap/mailcap-${version}.tar.xz";
--  sha256 = "08d0avz8971hkggd60dk9yyd14izz24yag3prpfafbvm670jlmqg";
-+  sha256 = "sha256-2GRNg3zoMPMaOk2zoAx5sVIzjbQhnYJuaO8nrzWujVc=";
- 
-   postFetch = ''
-     tar -xavf $downloadedFile --strip-components=1
-     substituteInPlace mailcap --replace "/usr/bin/" ""
--    gzip mailcap.4
-+    gzip mailcap.5
-     sh generate-nginx-mimetypes.sh < mime.types > nginx-mime.types
- 
-     install -D -m0644 nginx-mime.types $out/etc/nginx/mime.types
-     install -D -m0644 -t $out/etc mailcap mime.types
--    install -D -m0644 -t $out/share/man/man4 mailcap.4.gz
-+    install -D -m0644 -t $out/share/man/man5 mailcap.5.gz
-   '';
- 
-   meta = with lib; {
