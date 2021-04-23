@@ -1,15 +1,15 @@
-From: "bnjmnt4n" <bnjmnt4n@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dbeaver: hash mismatch
-Date: Fri, 23 Apr 2021 08:29:44 +0000
-Message-ID: <113224.c825493413@nixpkgs.nixlore.dev>
-In-Reply-To: <113224@nixpkgs.nixlore.dev>
-References: <113224@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 99: minio-2020-08-08T04-50-06Z: 1 advisory [7.7]
+Date: Fri, 23 Apr 2021 18:23:31 +0000
+Message-ID: <113468.c825839445@nixpkgs.nixlore.dev>
+In-Reply-To: <113468@nixpkgs.nixlore.dev>
+References: <113468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113224#issuecomment-825493413
-X-GitHub-Login: bnjmnt4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113468#issuecomment-825839445
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like you used homebrew for installation of dbeaver, so this issue shouldn't be opened in the nixpkgs repository.
+This is resolved. nixos-20.09 containes a newer version than the vulnerable one: 2021-02-14T04-01-33Z > 2021-01-30T00-20-58Z
