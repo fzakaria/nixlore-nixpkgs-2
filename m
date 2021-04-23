@@ -1,75 +1,15 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] pythonPackages.pytest-randomly: 3.5.0 -> 3.6.0
-Date: Fri, 23 Apr 2021 21:03:17 +0000
-Message-ID: <120463.patch.563366d673d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] Merge branch 'staging-next' into staging
+Date: Fri, 23 Apr 2021 21:03:18 +0000
+Message-ID: <120463.patch.b47bf79d2afe@nixpkgs.nixlore.dev>
 In-Reply-To: <120463@nixpkgs.nixlore.dev>
 References: <120463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120463/commits/563366d673d2537396de708e003d407383997141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120463/commits/b47bf79d2afe1fae9b818c8edff4effac2b427f4
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* clean up some erroneously propagated dependencies
-
-* use pytestCheckHook, clarify specific test settings
----
- .../pytest-randomly/default.nix               | 37 ++++++++++++-------
- 1 file changed, 23 insertions(+), 14 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pytest-randomly/default.nix b/pkgs/development/python-modules/pytest-randomly/default.nix
-index be8d675fc1ea..f8e240ca57e4 100644
---- a/pkgs/development/python-modules/pytest-randomly/default.nix
-+++ b/pkgs/development/python-modules/pytest-randomly/default.nix
-@@ -1,26 +1,35 @@
--{ lib, buildPythonPackage, fetchPypi, isPy27
--, factory_boy, faker, numpy
--, pytest, pytest_xdist
-+{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder
-+, factory_boy, faker, numpy, backports-entry-points-selectable
-+, pytestCheckHook, pytest_xdist
- }:
- 
- buildPythonPackage rec {
-   pname = "pytest-randomly";
--  version = "3.5.0";
-+  version = "3.6.0";
- 
--  disabled = isPy27;
-+  disabled = pythonOlder "3.6";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "440cec143fd9b0adeb072006c71e0294402a2bc2ccd08079c2341087ba4cf2d1";
-+  # fetch from GitHub as pypi tarball doesn't include tests
-+  src = fetchFromGitHub {
-+    repo = pname;
-+    owner = "pytest-dev";
-+    rev = version;
-+    sha256 = "17s7gx8b7sl7mp77f5dxzwbb32qliz9awrp6xz58bhjqp7pcsa5h";
-   };
- 
--  propagatedBuildInputs = [ numpy factory_boy faker ];
-+  propagatedBuildInputs = [
-+    backports-entry-points-selectable
-+  ];
- 
--  checkInputs = [ pytest pytest_xdist ];
--
--  # test warnings are fixed on an unreleased version:
--  # https://github.com/pytest-dev/pytest-randomly/pull/281
--  checkPhase = "pytest -p no:randomly";
-+  checkInputs = [
-+    pytestCheckHook
-+    pytest_xdist
-+    numpy
-+    factory_boy
-+    faker
-+  ];
-+  # needs special invocation, copied from tox.ini
-+  pytestFlagsArray = [ "-p" "no:randomly" ];
- 
-   meta = with lib; {
-     description = "Pytest plugin to randomly order tests and control random.seed";
+[nixlore: commit b47bf79d2afe1fae9b818c8edff4effac2b427f4 is a merge and has no patch of its own.]
