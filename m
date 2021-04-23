@@ -1,63 +1,290 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.systems.doubles.netbsd: expand
-Date: Fri, 23 Apr 2021 22:27:10 +0000
-Message-ID: <120470.patch.532493b50893@nixpkgs.nixlore.dev>
-In-Reply-To: <120470@nixpkgs.nixlore.dev>
-References: <120470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.0.11-6 -> 7.0.11-8
+Date: Fri, 23 Apr 2021 22:30:39 +0000
+Message-ID: <120456.c825971912@nixpkgs.nixlore.dev>
+In-Reply-To: <120456@nixpkgs.nixlore.dev>
+References: <120456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120470/commits/532493b50893e463e8bb3c76641cb4d31c7c3835
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120456#issuecomment-825971912
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are all the architectures supported by Nixpkgs on other
-platforms, that are also supported by NetBSD.  (So I haven't added
-any architectures that are new to Nixpkgs here, even though NetBSD
-supports some that we don't have.)
----
- lib/systems/doubles.nix | 4 +++-
- lib/tests/systems.nix   | 6 +++---
- 2 files changed, 6 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 120456` at 4a965004 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
-index 7ad40c8c62c2..6f638be585b1 100644
---- a/lib/systems/doubles.nix
-+++ b/lib/systems/doubles.nix
-@@ -33,7 +33,9 @@ let
-     "mmix-mmixware"
- 
-     # NetBSD
--    "i686-netbsd" "x86_64-netbsd"
-+    "aarch64-netbsd" "armv6l-netbsd" "armv7a-netbsd" "armv7l-netbsd"
-+    "i686-netbsd" "mipsel-netbsd" "powerpc-netbsd" "riscv32-netbsd"
-+    "riscv64-netbsd" "x86_64-netbsd"
- 
-     # none
-     "aarch64-none" "arm-none" "armv6l-none" "avr-none" "i686-none" "msp430-none"
-diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
-index c0800df25ed7..36f82b783b41 100644
---- a/lib/tests/systems.nix
-+++ b/lib/tests/systems.nix
-@@ -15,9 +15,9 @@ in
- with lib.systems.doubles; lib.runTests {
-   testall = mseteq all (linux ++ darwin ++ freebsd ++ openbsd ++ netbsd ++ illumos ++ wasi ++ windows ++ embedded ++ mmix ++ js ++ genode ++ redox);
- 
--  testarm = mseteq arm [ "armv5tel-linux" "armv6l-linux" "armv6l-none" "armv7a-linux" "armv7l-linux" "arm-none" "armv7a-darwin" ];
-+  testarm = mseteq arm [ "armv5tel-linux" "armv6l-linux" "armv6l-netbsd" "armv6l-none" "armv7a-linux" "armv7a-netbsd" "armv7l-linux" "armv7l-netbsd" "arm-none" "armv7a-darwin" ];
-   testi686 = mseteq i686 [ "i686-linux" "i686-freebsd" "i686-genode" "i686-netbsd" "i686-openbsd" "i686-cygwin" "i686-windows" "i686-none" "i686-darwin" ];
--  testmips = mseteq mips [ "mipsel-linux" ];
-+  testmips = mseteq mips [ "mipsel-linux" "mipsel-netbsd" ];
-   testmmix = mseteq mmix [ "mmix-mmixware" ];
-   testx86_64 = mseteq x86_64 [ "x86_64-linux" "x86_64-darwin" "x86_64-freebsd" "x86_64-genode" "x86_64-redox" "x86_64-openbsd" "x86_64-netbsd" "x86_64-cygwin" "x86_64-solaris" "x86_64-windows" "x86_64-none" ];
- 
-@@ -29,7 +29,7 @@ with lib.systems.doubles; lib.runTests {
-   testgnu = mseteq gnu (linux /* ++ kfreebsd ++ ... */);
-   testillumos = mseteq illumos [ "x86_64-solaris" ];
-   testlinux = mseteq linux [ "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux" "armv7l-linux" "i686-linux" "mipsel-linux" "riscv32-linux" "riscv64-linux" "x86_64-linux" "powerpc64-linux" "powerpc64le-linux" ];
--  testnetbsd = mseteq netbsd [ "i686-netbsd" "x86_64-netbsd" ];
-+  testnetbsd = mseteq netbsd [ "aarch64-netbsd" "armv6l-netbsd" "armv7a-netbsd" "armv7l-netbsd" "i686-netbsd" "mipsel-netbsd" "powerpc-netbsd" "riscv32-netbsd" "riscv64-netbsd" "x86_64-netbsd" ];
-   testopenbsd = mseteq openbsd [ "i686-openbsd" "x86_64-openbsd" ];
-   testwindows = mseteq windows [ "i686-cygwin" "x86_64-cygwin" "i686-windows" "x86_64-windows" ];
-   testunix = mseteq unix (linux ++ darwin ++ freebsd ++ openbsd ++ netbsd ++ illumos ++ cygwin ++ redox);
+  14 packages marked as broken and skipped:
+
+- autotrace
+- gimpPlugins.exposureBlend
+- gimpPlugins.texturize
+- glimpsePlugins.exposureBlend
+- glimpsePlugins.texturize
+- gnome3.gnome-documents
+- hhvm
+- invoice2data
+- scribus
+- spring
+- ...
+
+  1 package failed to build:
+
+- haskellPackages.gi-vips <https://gist.github.com/71343d1b8d270d62f93423fbc50825af>
+
+  126 packages skipped due to time constraints:
+
+- abiword
+- adapta-gtk-theme
+- arc-theme
+- arx-libertatis
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asymptote
+- awesome (awesome-4-0)
+- beets
+- beetsExternalPlugins.alternatives
+- ...
+
+  109 packages built successfully:
+
+- almanah
+- asc-key-to-qr-code-gif
+- betterlockscreen
+- blockhash
+- brasero
+- brasero-original
+- cd-hit
+- chafa
+- crypto-org-wallet
+- cuneiform
+- devede
+- dmtx-utils
+- docbook2odf
+- dvd-slideshow
+- dvdauthor
+- dvdbackup
+- evolution
+- evolution-ews
+- evolutionWithPlugins
+- fbida
+- fgallery
+- fontpreview
+- foxtrotgps
+- fped
+- freedroid
+- frescobaldi
+- gnome3.gdm
+- gnome3.gnome-initial-setup
+- goattracker
+- goattracker-stereo
+- gopro
+- hello-wayland
+- i3lock-fancy
+- i3lock-pixeled
+- imagemagick
+- imagemagickBig
+- imagemagick_light
+- ledger-live-desktop
+- libpst
+- libwmf
+- lilypond
+- mastodon
+- mate.caja-extensions
+- mate.caja-with-extensions
+- mediainfo-gui
+- megapixels
+- multilockscreen
+- natron
+- netbeans
+- nixos-icons
+- noteshrink
+- optar
+- paperless
+- paperwork
+- pdf-redact-tools
+- pdf2odt
+- pdfsandwich
+- perl530Packages.Gtk3ImageView
+- perl530Packages.PerlMagick
+- perl532Packages.Gtk3ImageView
+- perl532Packages.PerlMagick
+- php73Extensions.imagick
+- php74Extensions.imagick
+- php80Extensions.imagick
+- playonlinux
+- portmod
+- pqiv
+- protonvpn-gui
+- python38Packages.Wand
+- python38Packages.paperwork-backend
+- python38Packages.paperwork-shell
+- python38Packages.pyocr
+- python38Packages.pyvips
+- pywal (python38Packages.pywal)
+- python39Packages.Wand
+- python39Packages.paperwork-backend
+- python39Packages.paperwork-shell
+- python39Packages.pyocr
+- python39Packages.pyvips
+- python39Packages.pywal
+- recoverjpeg
+- ripcord
+- rubyPackages.rmagick (rubyPackages_2_6.rmagick)
+- rubyPackages.ruby-vips (rubyPackages_2_6.ruby-vips)
+- rubyPackages_2_7.rmagick
+- rubyPackages_2_7.ruby-vips
+- rubyPackages_3_0.rmagick
+- rubyPackages_3_0.ruby-vips
+- shutter
+- solfege
+- soulseekqt
+- sound-juicer
+- split2flac
+- stm32cubemx
+- swaylock-fancy
+- tango-icon-theme
+- timelapse-deflicker
+- tiv
+- ttygif
+- urn-timer
+- vapoursynth
+- variety
+- vcs
+- vips
+- wpgtk
+- wv
+- xfce.xfce4icontheme (xfce.xfce4-icon-theme)
+- xscast
+- zbar
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 120456` at 4a965004 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  15 packages marked as broken and skipped:
+
+- asymptote
+- autotrace
+- devede
+- gnome3.gnome-documents
+- gopro
+- invoice2data
+- photoflow
+- scribus
+- split2flac
+- spring
+- ...
+
+  1 package failed to build:
+
+- natron <https://gist.github.com/5b99c16d53e9dd6099aa97f0f1c24dfe>
+
+  93 packages skipped due to time constraints:
+
+- abiword
+- adapta-gtk-theme
+- arc-theme
+- arx-libertatis
+- asciidoc-full
+- asciidoc-full-with-plugins
+- awesome (awesome-4-0)
+- beets
+- bibata-cursors
+- bibata-cursors-translucent
+- ...
+
+  86 packages built successfully:
+
+- almanah
+- asc-key-to-qr-code-gif
+- beetsExternalPlugins.alternatives
+- beetsExternalPlugins.copyartifacts
+- beetsExternalPlugins.extrafiles
+- betterlockscreen
+- blockhash
+- brasero
+- brasero-original
+- cd-hit
+- chafa
+- cuneiform
+- dmtx-utils
+- docbook2odf
+- dvd-slideshow
+- dvdauthor
+- dvdbackup
+- evolution
+- fbida
+- fgallery
+- fontpreview
+- foxtrotgps
+- fped
+- freedroid
+- frescobaldi
+- gnome3.gdm
+- gnome3.gnome-initial-setup
+- gnome3.gnome-panel
+- goattracker
+- goattracker-stereo
+- hello-wayland
+- i3lock-fancy
+- i3lock-pixeled
+- imagemagick
+- imagemagickBig
+- imagemagick_light
+- libpst
+- libwmf
+- lilypond
+- mediainfo-gui
+- megapixels
+- multilockscreen
+- netbeans
+- noteshrink
+- optar
+- paperwork
+- pdf-redact-tools
+- pdf2odt
+- pdfsandwich
+- perl530Packages.Gtk3ImageView
+- perl530Packages.PerlMagick
+- perl532Packages.Gtk3ImageView
+- perl532Packages.PerlMagick
+- portmod
+- pqiv
+- protonvpn-gui
+- pstoedit
+- python38Packages.SQLAlchemy-ImageAttach
+- python38Packages.Wand
+- python38Packages.paperwork-backend
+- python38Packages.paperwork-shell
+- python38Packages.pyocr
+- python38Packages.pyvips
+- pywal (python38Packages.pywal)
+- python39Packages.SQLAlchemy-ImageAttach
+- python39Packages.Wand
+- python39Packages.paperwork-backend
+- python39Packages.paperwork-shell
+- python39Packages.pyocr
+- python39Packages.pyvips
+- python39Packages.pywal
+- recoverjpeg
+- shutter
+- solfege
+- sound-juicer
+- stm32cubemx
+- swaylock-fancy
+- tango-icon-theme
+- timelapse-deflicker
+- ttygif
+- variety
+- vips
+- wpgtk
+- wv
+- xfce.xfce4icontheme (xfce.xfce4-icon-theme)
+- zbar
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
