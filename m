@@ -1,27 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Convert contributing/* to markdown
-Date: Fri, 23 Apr 2021 05:07:35 +0000
-Message-ID: <120298.rc618940511@nixpkgs.nixlore.dev>
-In-Reply-To: <120298.patch.0fd55565d320@nixpkgs.nixlore.dev>
-References: <120298@nixpkgs.nixlore.dev> <120298.patch.0fd55565d320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esbuild: 0.11.12 -> 0.11.13
+Date: Fri, 23 Apr 2021 05:07:47 +0000
+Message-ID: <120299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120298#discussion_r618940511
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120299
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/quick-start.chapter.md b/doc/contributing/quick-start.chapter.md
-> @@ -0,0 +1,77 @@
-> [...]
-> +1. Checkout the Nixpkgs source tree:
-> +
-> +   ```ShellSession
-> +   $ git clone https://github.com/NixOS/nixpkgs
-> +   $ cd nixpkgs
-> +   ```
-> +
-> +2. Find a good place in the Nixpkgs tree to add the Nix expression for your package. For instance, a library package typically goes into `pkgs/development/libraries/pkgname`, while a web browser goes into `pkgs/applications/networking/browsers/pkgname`. See <xref linkend="sec-organisation" /> for some hints on the tree organisation. Create a directory for your package, e.g.
+###### Motivation for this change
 
-Is this xref supposed to be here?
+Update in upstream.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120299
+base-commit: b2c2551614aa76446ce247500d61c81a49d8d111
