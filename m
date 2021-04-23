@@ -1,29 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sendgrid: 6.6.0 -> 6.7.0
-Date: Fri, 23 Apr 2021 12:28:40 +0000
-Message-ID: <120333.c825623989@nixpkgs.nixlore.dev>
-In-Reply-To: <120333@nixpkgs.nixlore.dev>
-References: <120333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xdg/mime: add config for associations between mimetypes and applications
+Date: Fri, 23 Apr 2021 12:29:14 +0000
+Message-ID: <120087.c825624343@nixpkgs.nixlore.dev>
+In-Reply-To: <120087@nixpkgs.nixlore.dev>
+References: <120087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120333#issuecomment-825623989
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120087#issuecomment-825624343
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120333` at b47e9b7a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.sendgrid
-- python39Packages.sendgrid
-
---------
-
-Result of `nixpkgs-review pr 120333` at b47e9b7a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.sendgrid
-- python39Packages.sendgrid
+If we have a `xdg.mimeApps` module, would `xdg.mimeApps.enable` also imply `xdg.mime.enable`?
