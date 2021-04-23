@@ -1,17 +1,35 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "acairncross" <acairncross@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-lfs: configure repository and install git-lfs purely
-Date: Fri, 23 Apr 2021 18:33:54 +0000
-Message-ID: <120270.c825845242@nixpkgs.nixlore.dev>
-In-Reply-To: <120270@nixpkgs.nixlore.dev>
-References: <120270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] or-tools: fix build
+Date: Fri, 23 Apr 2021 18:36:24 +0000
+Message-ID: <120441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120270#issuecomment-825845242
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120441
+X-GitHub-Login: acairncross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> there's a home-manager module which install this correctly for you in your ~/.gitconfig. Not sure if we should be augmenting the base application in this fashion.
+###### Motivation for this change
 
-In this context, we use git-lfs at work and the repository set up git-lfs within a shell hook. In some situations, some developers find themselves dealing with errors loading the shell and then git refuses to even change a branch, let alone pull from origin. I could install git-lfs globally, but it's difficult to get those updated without manual intervention.
+or-tools only builds for Python 3.
+
+cc @andersk
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120441
+base-commit: 8d0340aee5caac3807c58ad7fa4ebdbbdd9134d6
