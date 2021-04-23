@@ -1,17 +1,50 @@
-From: "nbren12" <nbren12@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dask: fix sandboxed builds
-Date: Fri, 23 Apr 2021 19:11:38 +0000
-Message-ID: <120310.c825864269@nixpkgs.nixlore.dev>
-In-Reply-To: <120310@nixpkgs.nixlore.dev>
-References: <120310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotdl: 3.5.1 -> 3.5.2
+Date: Fri, 23 Apr 2021 19:14:33 +0000
+Message-ID: <120443.c825865729@nixpkgs.nixlore.dev>
+In-Reply-To: <120443@nixpkgs.nixlore.dev>
+References: <120443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120310#issuecomment-825864269
-X-GitHub-Login: nbren12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120443#issuecomment-825865729
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened a PR upstream: https://github.com/dask/dask/pull/7601.
+Result of `nixpkgs-review pr 120443` at f715ea7e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Will I need to wait for this to be merged before using it here?
+  1 package built successfully:
+
+- spotdl
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/tools/audio/spotdl/default.nix:4:3:
+```
+  |
+4 | , fetchpatch
+  |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 120443` at f715ea7e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- spotdl
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/tools/audio/spotdl/default.nix:4:3:
+```
+  |
+4 | , fetchpatch
+  |   ^
+```
