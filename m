@@ -1,44 +1,37 @@
 From: "regnat" <rg@regnat.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Allow easily marking a derivation as content-addressed
-Date: Fri, 23 Apr 2021 09:15:39 +0000
-Message-ID: <120316.patch.2f4562567398@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Make it easy to build everything as content-addressed
+Date: Fri, 23 Apr 2021 09:15:40 +0000
+Message-ID: <120316.patch.cc5b30c6ac03@nixpkgs.nixlore.dev>
 In-Reply-To: <120316@nixpkgs.nixlore.dev>
 References: <120316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120316/commits/2f4562567398e145083e8df79e839f9f2728e4e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120316/commits/cc5b30c6ac03273cfd76975ba83744a210f1704d
 X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add a config field `contentAddressedByDefault` and an associated
+environment variable `NIXPKGS_CA_BY_DEFAULT` to make every nixpkgs
+derivation content-addressed by default
 ---
- pkgs/stdenv/generic/make-derivation.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/stdenv/generic/make-derivation.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 74609412782c..5b446b118269 100644
+index 5b446b118269..2bceb9e4333e 100644
 --- a/pkgs/stdenv/generic/make-derivation.nix
 +++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -89,6 +89,8 @@ in rec {
+@@ -89,7 +89,10 @@ in rec {
  
      , patches ? []
  
-+    , __contentAddressed ? false
-+
+-    , __contentAddressed ? false
++    , __contentAddressed ?
++      (! attrs ? outputHash) # Fixed-output drvs can't be content addressed too
++      && (config.contentAddressedByDefault or false
++          || builtins.getEnv "NIXPKGS_CA_BY_DEFAULT" == "1")
+ 
      , ... } @ attrs:
  
-     let
-@@ -253,6 +255,12 @@ in rec {
-           inherit doCheck doInstallCheck;
- 
-           inherit outputs;
-+        } // lib.optionalAttrs (__contentAddressed) {
-+          inherit __contentAddressed;
-+          # Provide default values for outputHashMode and outputHashAlgo because
-+          # most people won't care about these anyways
-+          outputHashAlgo = attrs.outputHashAlgo or "sha256";
-+          outputHashMode = attrs.outputHashMode or "recursive";
-         } // lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform) {
-           cmakeFlags =
-             (/**/ if lib.isString cmakeFlags then [cmakeFlags]
