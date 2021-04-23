@@ -1,15 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python3.pkgs.scancode-toolkit: init at 21.3.31
-Date: Fri, 23 Apr 2021 16:41:48 +0000
-Message-ID: <120009.merged.1619196108@nixpkgs.nixlore.dev>
-In-Reply-To: <120009@nixpkgs.nixlore.dev>
-References: <120009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] Added mime info path for mimemagic
+Date: Fri, 23 Apr 2021 19:02:05 +0000
+Message-ID: <119757.c825859510@nixpkgs.nixlore.dev>
+In-Reply-To: <119757@nixpkgs.nixlore.dev>
+References: <119757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119757#issuecomment-825859510
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d0340aee5caac3807c58ad7fa4ebdbbdd9134d6.
+This is needed to resolve #120413, so this indirectly becomes a "security" tag.
+
+ping @SuperSandro2000 please :heart:
