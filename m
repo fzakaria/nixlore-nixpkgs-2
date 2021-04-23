@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/unifi-video module and supporting packages
-Date: Fri, 23 Apr 2021 04:58:15 +0000
-Message-ID: <120297.rc618937896@nixpkgs.nixlore.dev>
-In-Reply-To: <120297.patch.e1438cae5395@nixpkgs.nixlore.dev>
-References: <120297@nixpkgs.nixlore.dev> <120297.patch.e1438cae5395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.notify-py: fix build on Darwin
+Date: Fri, 23 Apr 2021 04:58:36 +0000
+Message-ID: <120289.rc618938010@nixpkgs.nixlore.dev>
+In-Reply-To: <120289.rc618927128@nixpkgs.nixlore.dev>
+References: <120289@nixpkgs.nixlore.dev> <120289.rc618927128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120297#discussion_r618937896
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120289#discussion_r618938010
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/jsvc/default.nix b/pkgs/tools/system/jsvc/default.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/development/python-modules/notify-py/default.nix b/pkgs/development/python-modules/notify-py/default.nix
+> @@ -12,22 +13,27 @@ buildPythonPackage rec {
 > [...]
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/bin
-> +    cp jsvc $out/bin/jsvc
-> +    chmod +x $out/bin/jsvc
-> +    wrapProgram $out/bin/jsvc --set JAVA_HOME "${pkgs.jre}"
+>  
+> -  propagatedBuildInputs = [ alsaUtils libnotify loguru which ];
+> +  propagatedBuildInputs = [ loguru which ]
+> +    ++ lib.optionals stdenv.isLinux [ alsaUtils libnotify ];
+>  
+> -  checkInputs = [ alsaUtils libnotify pytest which ];
+> +  checkInputs = [ pytest which ]
+> +    ++ lib.optionals stdenv.isLinux [ alsaUtils libnotify ];
 
-```suggestion
-    wrapProgram $out/bin/jsvc --set JAVA_HOME "${jre}"
-```
+I do have `aplay` available on `PATH`, maybe it's succeeding because of that?
