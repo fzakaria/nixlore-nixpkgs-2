@@ -1,42 +1,17 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yarGen: install strings.xml
-Date: Fri, 23 Apr 2021 06:40:30 +0000
-Message-ID: <120304.patch.50ae69d07e28@nixpkgs.nixlore.dev>
-In-Reply-To: <120304@nixpkgs.nixlore.dev>
-References: <120304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonImportsCheckPhase: run {pre,post}PythonImportsCheck
+Date: Fri, 23 Apr 2021 06:42:33 +0000
+Message-ID: <120300.c825429021@nixpkgs.nixlore.dev>
+In-Reply-To: <120300@nixpkgs.nixlore.dev>
+References: <120300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120304/commits/50ae69d07e28cabef26489d8ce92f1e027d31e9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120300#issuecomment-825429021
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rather than requiring the tool to be run inside the yarGen repo (or somewhere
-else with a strings.xml), add the strings.xml to the store and use it from
-there.
----
- pkgs/tools/security/yarGen/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Is there a reason why `pythonImportsCheckPhase` runs before `preCheck`? I'd think it should be the other way around, since it's "just another check".
 
-diff --git a/pkgs/tools/security/yarGen/default.nix b/pkgs/tools/security/yarGen/default.nix
-index 630718aedcb7..8a2d51b8e197 100644
---- a/pkgs/tools/security/yarGen/default.nix
-+++ b/pkgs/tools/security/yarGen/default.nix
-@@ -30,10 +30,16 @@ python3.pkgs.buildPythonApplication rec {
-     })
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace yarGen.py \
-+      --replace "./3rdparty/strings.xml" "$out/share/yarGen/3rdparty/strings.xml"
-+  '';
-+
-   installPhase = ''
-     runHook preInstall
- 
-     install -Dt "$out/bin" yarGen.py
-+    install -Dt "$out/share/yarGen/3rdparty" 3rdparty/strings.xml
- 
-     runHook postInstall
-   '';
+IMHO, a better patch would be to fix that ordering issue, rather than possible running `preCheck` multiple times, or adding yet another pre* phase.
