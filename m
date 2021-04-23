@@ -1,36 +1,29 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbsd.librpcsvc: fix build
-Date: Fri, 23 Apr 2021 15:01:59 +0000
-Message-ID: <120348.patch.152179f71dc1@nixpkgs.nixlore.dev>
-In-Reply-To: <120348@nixpkgs.nixlore.dev>
-References: <120348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidjson: make compatible with C++20
+Date: Fri, 23 Apr 2021 15:02:42 +0000
+Message-ID: <120235.rc619291492@nixpkgs.nixlore.dev>
+In-Reply-To: <120235.rc619282000@nixpkgs.nixlore.dev>
+References: <120235@nixpkgs.nixlore.dev> <120235.rc619282000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120348/commits/152179f71dc14ae999a1ff52c9ee9f8232e60c72
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120235#discussion_r619291492
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested by building pkgsCross.x86_64-netbsd.netbsd.librpcsvc on
-x86_64-linux.
----
- pkgs/os-specific/bsd/netbsd/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/development/libraries/rapidjson/default.nix b/pkgs/development/libraries/rapidjson/default.nix
+> @@ -11,6 +11,13 @@ stdenv.mkDerivation rec {
+>      sha256 = "1jixgb8w97l9gdh3inihz7avz7i770gy2j2irvvlyrq3wi41f5ab";
+>    };
+>  
+> +  patches = [
+> +    (builtins.fetchurl {
 
-diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index 5492ba9087ed..3b303eb50649 100644
---- a/pkgs/os-specific/bsd/netbsd/default.nix
-+++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -658,6 +658,11 @@ in lib.makeScopeWithSplicing
-     sha256 = "14ri9w6gdhsm4id5ck133syyvbmkbknfa8w0xkklm726nskhfkj7";
-     makeFlags = [ "INCSDIR=$(out)/include/rpcsvc" ];
-     meta.platforms = lib.platforms.netbsd;
-+    nativeBuildInputs = with buildPackages.netbsd; [
-+      bsdSetupHook
-+      makeMinimal
-+      install tsort lorder rpcgen statHook
-+    ];
-   };
- 
-   librt = mkDerivation {
+> re: fetchpatch: was not aware it exists, will do, thanks!
+
+:+1: 
+
+> re: comment: what about "make compatible with C++20" is unclear?
+
+That sound totally clear to me, it would just be nice to have a comment in-code explaining this as well.
