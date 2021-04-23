@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamPackages.hex: 0.21.1 -> 0.21.2
-Date: Fri, 23 Apr 2021 05:14:33 +0000
-Message-ID: <120178.merged.1619154873@nixpkgs.nixlore.dev>
-In-Reply-To: <120178@nixpkgs.nixlore.dev>
-References: <120178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.notify-py: fix build on Darwin
+Date: Fri, 23 Apr 2021 05:20:40 +0000
+Message-ID: <120289.rc618944289@nixpkgs.nixlore.dev>
+In-Reply-To: <120289.rc618901955@nixpkgs.nixlore.dev>
+References: <120289@nixpkgs.nixlore.dev> <120289.rc618901955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120178
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120289#discussion_r618944289
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2640d0492d34c8830d5e9c8d88f42862e290dc30.
+> diff --git a/pkgs/development/python-modules/notify-py/default.nix b/pkgs/development/python-modules/notify-py/default.nix
+> @@ -12,22 +13,27 @@ buildPythonPackage rec {
+> [...]
+> +    ++ lib.optionals stdenv.isLinux [ alsaUtils libnotify ];
+>  
+>    checkPhase = ''
+>      pytest
+>    '';
+>  
+> +  # Tests search for "afplay" binary which is built in to MacOS and not available in nixpkgs
+> +  doCheck = stdenv.isLinux;
+
+You could also try to mock it out by adding a stub script that does nothing.
