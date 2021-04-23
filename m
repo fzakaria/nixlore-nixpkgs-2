@@ -1,33 +1,34 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: use a variety of different Tesseract settings for OCR
-Date: Fri, 23 Apr 2021 15:52:33 +0000
-Message-ID: <120349.c825751870@nixpkgs.nixlore.dev>
-In-Reply-To: <120349@nixpkgs.nixlore.dev>
-References: <120349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netbsd.libutil: fix build
+Date: Fri, 23 Apr 2021 15:53:54 +0000
+Message-ID: <120355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120349#issuecomment-825751870
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120355
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What you want to achieve makes sense. Are you open to a little sw-engineering/design refactoring consideration?
-> 
-> Looking at this code and have it grow more complex, i think the whole screenshot/OCR stuff might look differently.
-> 
-> * we have two nearly identical code paths that take screenshots (only real difference is output type)
-> * while taking a screenshot is something very machine specific, transforming a screenshot into a list of strings has nothing to do with VMs, so it could be a static function of Machine or even better a free function.
-> 
-> What do you think about:
-> 
-> * creating a function roughly like `get_screenshot_text(image_path, oem_model_id=0) -> List[str]`
-> * `get_screen_text_variants` becomes a rough two-liner concatenation of `screenshot` and a list mapping over `get_screenshot_text`
-> 
-> Then we might be able to delete some duped code and have domain knowledge separated a bit more.
+###### Motivation for this change
 
-I think that's interesting. Part of the tension here is that I'm trying to not land too large a refactoring because I also want to cherrypick this into release-20.09 (which is currently broken because the Chromium test can't find some text) - to do that without possibly breaking downstream users requires that I don't remove the existing function that exists for grabbing the text off the screen, I think.
+Tested by building pkgsCross.x86_64-netbsd.netbsd.libutil on
+x86_64-linux.
 
-One of the other things is that the ImageMagick command for applying filters and normalizing the screenshot for use with Tesseract is *slow*, so we really only want to do that once for getting all the variants - so as a slight amendment, I think _get_screenshot_text would take a list of model IDs, so it can normalise the image and then run tesseract multiple times.
+###### Things done
 
-Then both `get_screen_text` and `get_screen_text_variants` can call screenshot() on self, and run the appropriate version of `_get_screenshot_text`?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120355
+base-commit: 53a2aee7d750a2bba3f8530b84844cca5f0d7268
