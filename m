@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.sphinx-serve: init at 1.0.1
-Date: Fri, 23 Apr 2021 03:22:52 +0000
-Message-ID: <120045.c825358783@nixpkgs.nixlore.dev>
-In-Reply-To: <120045@nixpkgs.nixlore.dev>
-References: <120045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kicad: 5.1.9 -> 5.1.10; plus bunch of cleanup
+Date: Fri, 23 Apr 2021 03:25:23 +0000
+Message-ID: <119986.c825359554@nixpkgs.nixlore.dev>
+In-Reply-To: <119986@nixpkgs.nixlore.dev>
+References: <119986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120045#issuecomment-825358783
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119986#issuecomment-825359554
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Indeed it does, but I refrained from exposing it, because sphinx itself also has no top level entry. But I can change that too, to be consistent.
+> can you cleanup the history a bit?
 
-Then we should probably add one for both to make it easier to find those binaries/scripts.
+i could maybe squash `kicad: rearrange / sort inputs` in somewhere, but it's not really part of another change, hence its own commit, same with the rest of them...
