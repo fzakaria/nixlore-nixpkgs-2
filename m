@@ -1,23 +1,23 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manual: document how to install over a serial port
-Date: Fri, 23 Apr 2021 17:37:37 +0000
-Message-ID: <118993.rc619391781@nixpkgs.nixlore.dev>
-In-Reply-To: <118993.patch.81e04717e8f3@nixpkgs.nixlore.dev>
-References: <118993@nixpkgs.nixlore.dev> <118993.patch.81e04717e8f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq: init at 1.7.0
+Date: Fri, 23 Apr 2021 23:03:24 +0000
+Message-ID: <119038.c825984542@nixpkgs.nixlore.dev>
+In-Reply-To: <119038@nixpkgs.nixlore.dev>
+References: <119038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118993#discussion_r619391781
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119038#issuecomment-825984542
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-> @@ -46,6 +46,12 @@
->     to increase the font size.
->    </para>
-> 
-> +  <para>
-> +    To install over a <link xlink:href="https://en.wikipedia.org/wiki/Serial_port">serial port</link>
+I noticed an insane amount of resident memory usage (5.6 GB) I mentioned this on twitter and the bisq folks suggested:
 
-Do we need the wikipedia link?
+https://twitter.com/bisq_network/status/1385729925563355138
+
+`JAVA_TOOL_OPTIONS="-XX:MaxRAM=4g" bisq-desktop`
+
+which brought the memory usage down to 1.7GB
+
+maybe something to consider adding to the launch script?
