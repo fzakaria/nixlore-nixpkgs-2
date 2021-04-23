@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 100: glib-2.66.4: 2 advisories [7.5]
-Date: Fri, 23 Apr 2021 17:40:52 +0000
-Message-ID: <116873.c825814255@nixpkgs.nixlore.dev>
-In-Reply-To: <116873@nixpkgs.nixlore.dev>
-References: <116873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] go_1_16: backport to release-20.09
+Date: Fri, 23 Apr 2021 20:33:02 +0000
+Message-ID: <116665.c825910408@nixpkgs.nixlore.dev>
+In-Reply-To: <116665@nixpkgs.nixlore.dev>
+References: <116665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116873#issuecomment-825814255
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116665#issuecomment-825910408
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd prefer patching glib in older releases if this approach is feasible. Marking glib as vulnerable would break a ton of package in the default configuration.
+I need this to fix the minio vulnerabilities in 20.09 https://github.com/NixOS/nixpkgs/issues/120398 https://github.com/NixOS/nixpkgs/issues/116893.
