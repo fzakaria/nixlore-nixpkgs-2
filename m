@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 101: umoci-0.4.6: 1 advisory [5.5]
-Date: Fri, 23 Apr 2021 17:53:08 +0000
-Message-ID: <120427.closed.1619200388@nixpkgs.nixlore.dev>
-In-Reply-To: <120427@nixpkgs.nixlore.dev>
-References: <120427@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 101: salt-3001.7: 1 advisory [7.8]
+Date: Fri, 23 Apr 2021 17:54:08 +0000
+Message-ID: <120414.c825822007@nixpkgs.nixlore.dev>
+In-Reply-To: <120414@nixpkgs.nixlore.dev>
+References: <120414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120414#issuecomment-825822007
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+CC @Flakebi
