@@ -1,15 +1,25 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stm32cubemx: 6.0.1 -> 6.2.1
-Date: Fri, 23 Apr 2021 14:47:58 +0000
-Message-ID: <120341.c825710121@nixpkgs.nixlore.dev>
-In-Reply-To: <120341@nixpkgs.nixlore.dev>
-References: <120341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidjson: make compatible with C++20
+Date: Fri, 23 Apr 2021 14:50:26 +0000
+Message-ID: <120235.rc619282000@nixpkgs.nixlore.dev>
+In-Reply-To: <120235.patch.b71a8621a2a6@nixpkgs.nixlore.dev>
+References: <120235@nixpkgs.nixlore.dev> <120235.patch.b71a8621a2a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120341#issuecomment-825710121
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120235#discussion_r619282000
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also strongly oppose using the bundled JRE. I got to admit that I'm kind of surprised that it broke on the newest JRE at all, I didn't have the impression that cubemx does anything wild. Using an LTS version is probably a "good enough" solution.
+> diff --git a/pkgs/development/libraries/rapidjson/default.nix b/pkgs/development/libraries/rapidjson/default.nix
+> @@ -11,6 +11,13 @@ stdenv.mkDerivation rec {
+>      sha256 = "1jixgb8w97l9gdh3inihz7avz7i770gy2j2irvvlyrq3wi41f5ab";
+>    };
+>  
+> +  patches = [
+> +    (builtins.fetchurl {
+
+Please use `fetchpatch`, this will fix the CI failing.
+
+A comment explaining as to why this patch is useful would also be nice.
