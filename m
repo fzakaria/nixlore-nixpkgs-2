@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Fresheyeball" <Fresheyeball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.bitarray: mark broken on aarch64
-Date: Fri, 23 Apr 2021 19:57:55 +0000
-Message-ID: <120358.closed.1619207875@nixpkgs.nixlore.dev>
-In-Reply-To: <120358@nixpkgs.nixlore.dev>
-References: <120358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add build target support
+Date: Fri, 23 Apr 2021 19:58:13 +0000
+Message-ID: <120249.c825887098@nixpkgs.nixlore.dev>
+In-Reply-To: <120249@nixpkgs.nixlore.dev>
+References: <120249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120358
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120249#issuecomment-825887098
+X-GitHub-Login: Fresheyeball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@cdepillabout @sternenseemann I completely re-did the code. Now has comments and the requested tests as well. I also made a change to prevent so much of the ecosystem from needing recompilation.
