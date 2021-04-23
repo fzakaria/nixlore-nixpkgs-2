@@ -1,33 +1,49 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netbsd: Remove some env vars that are probably not needed.
-Date: Fri, 23 Apr 2021 00:12:29 +0000
-Message-ID: <120283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenvNoCC: Fix `hasCC` attr during cross, remove `noCC`
+Date: Fri, 23 Apr 2021 00:12:30 +0000
+Message-ID: <120283.patch.f684c917a6c3@nixpkgs.nixlore.dev>
+In-Reply-To: <120283@nixpkgs.nixlore.dev>
+References: <120283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120283/commits/f684c917a6c3919e8dff6b79f317da8ad148e44b
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+`hasCC` was getting overridden in the cross bootstrapping (for GHCJS),
+which preventing the default logic from re-triggering for `stdenvNoCC`.
 
-Tool setup hooks will set most.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also remove `stdenv.noCC` which is obseleted by `stdenv.hasCC`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120283
-base-commit: a78ed5cbdd5427c30ca02a47ce6cccc9b7d17de4
+ pkgs/stdenv/generic/make-derivation.nix | 2 +-
+ pkgs/top-level/all-packages.nix         | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 74609412782c..4fc58238e5e3 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -104,7 +104,7 @@ in rec {
+                                       ++ depsHostHost ++ depsHostHostPropagated
+                                       ++ buildInputs ++ propagatedBuildInputs
+                                       ++ depsTargetTarget ++ depsTargetTargetPropagated) == 0;
+-      dontAddHostSuffix = attrs ? outputHash && !noNonNativeDeps || (stdenv.noCC or false);
++      dontAddHostSuffix = attrs ? outputHash && !noNonNativeDeps || !stdenv.hasCC;
+       supportedHardeningFlags = [ "fortify" "stackprotector" "pie" "pic" "strictoverflow" "format" "relro" "bindnow" ];
+                               # Musl-based platforms will keep "pie", other platforms will not.
+       defaultHardeningFlags = if stdenv.hostPlatform.isMusl &&
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7ef9f066a99d..5740ce520952 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30,7 +30,7 @@ in
+   # just the plain stdenv.
+   stdenv_32bit = lowPrio (if stdenv.hostPlatform.is32bit then stdenv else multiStdenv);
+ 
+-  stdenvNoCC = stdenv.override { cc = null; extraAttrs.noCC = true; };
++  stdenvNoCC = stdenv.override { cc = null; hasCC = false; };
+ 
+   mkStdenvNoLibs = stdenv: let
+     bintools = stdenv.cc.bintools.override {
