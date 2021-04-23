@@ -1,34 +1,36 @@
 From: "koluacik" <koluacik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: StarUML: Update to 4.0.1
+Subject: StarUML: Update to 4.0.1 (duplicate)
 Date: Fri, 23 Apr 2021 17:30:53 +0000
-Message-ID: <120432@nixpkgs.nixlore.dev>
+Message-ID: <120433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120433
 X-GitHub-Login: koluacik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+**The issue #120432 somehow got duplicated. I am closing this one.**
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+~###### Checklist~
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+~- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)~
 
-###### Project name
-`nix search` name: staruml
+~- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)~
 
-current version: 2.8.1
-desired version: 4.0.1
+~###### Project name~
+~`nix search` name: staruml~
 
-###### Notify maintainers
+~current version: 2.8.1~
+~desired version: 4.0.1~
 
-maintainers: @siraben (last person to commit on this file)
+~###### Notify maintainers~
 
-###### Note for maintainers
+~maintainers: @siraben (last person to commit on this file)~
 
-StarUML in nixpkgs is outdated. There is a stale issue (#58123) from back in 2019 asking it to be updated to version 3. Since then, V4 was released. I am willing to work on updating the package to StarUML 4.
+~###### Note for maintainers~
+
+~StarUML in nixpkgs is outdated. There is a stale issue (#58123) from back in 2019 asking it to be updated to version 3. Since then, V4 was released. I am willing to work on updating the package to StarUML 4.~
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/120432
+GitHub: https://github.com/NixOS/nixpkgs/issues/120433
