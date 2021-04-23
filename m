@@ -1,27 +1,15 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python3.pkgs.scancode-toolkit: init at 21.3.31
-Date: Fri, 23 Apr 2021 07:01:55 +0000
-Message-ID: <120009.rc618985472@nixpkgs.nixlore.dev>
-In-Reply-To: <120009.rc617714254@nixpkgs.nixlore.dev>
-References: <120009@nixpkgs.nixlore.dev> <120009.rc617714254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sasquatch: 4.3 -> 4.4
+Date: Fri, 23 Apr 2021 07:08:49 +0000
+Message-ID: <119996.c825443399@nixpkgs.nixlore.dev>
+In-Reply-To: <119996@nixpkgs.nixlore.dev>
+References: <119996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009#discussion_r618985472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119996#issuecomment-825443399
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scancode-toolkit/default.nix b/pkgs/development/python-modules/scancode-toolkit/default.nix
-> @@ -0,0 +1,124 @@
-> [...]
-> +    sha256 = "7e0301031a302dedbb4304a91249534f3d036f84a119170b8a9fe70bd57cff95";
-> +  };
-> +
-> +  dontConfigure = true;
-> +
-> +  # * dparse2 is a "Temp fork for Python 2 support", but pdfminer requires
-> +  # Python 3, so it's "fine" to leave dparse2 unpackaged and use the "normal"
-> +  # version
-
-Done.
+@Pamplemousse Do you perchance have any test cases for this? I want to make sure that I didn't break unsquashing LZMA / etc when I went the easy route of just incrementing the `#define`s (https://github.com/devttys0/sasquatch/issues/33#issuecomment-821858800).
