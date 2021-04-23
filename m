@@ -1,33 +1,42 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dockle: 0.3.11 -> 0.3.13
-Date: Fri, 23 Apr 2021 11:05:24 +0000
-Message-ID: <120327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dockle: 0.3.11 -> 0.3.13
+Date: Fri, 23 Apr 2021 11:05:25 +0000
+Message-ID: <120327.patch.a4597c441706@nixpkgs.nixlore.dev>
+In-Reply-To: <120327@nixpkgs.nixlore.dev>
+References: <120327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120327/commits/a4597c441706e258a5fdb3827501202fac4fa088
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump dockle to `0.3.13`
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120327
-base-commit: 92c77733acdb7acb71c9201fe4d445afb2949b1a
+ pkgs/development/tools/dockle/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/dockle/default.nix b/pkgs/development/tools/dockle/default.nix
+index 5ecaddc6f1bc..f0d8a5ac6e07 100644
+--- a/pkgs/development/tools/dockle/default.nix
++++ b/pkgs/development/tools/dockle/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "dockle";
+-  version = "0.3.11";
++  version = "0.3.13";
+ 
+   src = fetchFromGitHub {
+     owner = "goodwithtech";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-TAV+bdHURclrwM0ByfbM2S4GdAnHrwclStyUlGraOpw=";
++    sha256 = "sha256-U0nIGuQ4QjBaCck0Kg1RTS2IQwfivN3VI5vxh8lxAYE=";
+   };
+ 
+-  vendorSha256 = "sha256-npbUE3ch8TamW0aikdKuFElE4YDRKwNVUscuvmlQxl4=";
++  vendorSha256 = "sha256-uHHm4AgnjTdPgpu3OpXXIRzrGhkpOoRY8qynfl7DO6w=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ btrfs-progs lvm2 ];
