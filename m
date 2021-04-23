@@ -1,27 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] blackmagic decklink: init pkg and module at 12.2
-Date: Fri, 23 Apr 2021 17:34:30 +0000
-Message-ID: <102512.rc619390016@nixpkgs.nixlore.dev>
-In-Reply-To: <102512.rc516183977@nixpkgs.nixlore.dev>
-References: <102512@nixpkgs.nixlore.dev> <102512.rc516183977@nixpkgs.nixlore.dev>
+Date: Fri, 23 Apr 2021 17:38:01 +0000
+Message-ID: <102512.r643524520@nixpkgs.nixlore.dev>
+In-Reply-To: <102512@nixpkgs.nixlore.dev>
+References: <102512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102512#discussion_r619390016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102512#pullrequestreview-643524520
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/decklink.nix b/nixos/modules/hardware/decklink.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  options.hardware.decklink.enable = mkEnableOption "Enable hardware support for the Blackmagic Design Decklink audio/video interfaces.";
-> +
-> +  config = mkIf cfg.enable {
-> +    boot.kernelModules = [ "blackmagic" "blackmagic-io" "snd_blackmagic-io" ];
-> +    boot.extraModulePackages = [ kernelPackages.decklink ];
-> +
-> +    # supporting service
-> +    systemd.services."DecklinkVideoHelper" = {
-
-Really? What capabilities does it need? What files/devices does it access? I don't think a NixOS module should run some random proprietary binary as root service unless it absolutely has to.
+Other than my new comment on running the helper service as root, this looks good to me.
