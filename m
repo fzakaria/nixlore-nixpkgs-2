@@ -1,34 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.xknx: 0.18.0 -> 0.18.1
-Date: Fri, 23 Apr 2021 21:00:22 +0000
-Message-ID: <120460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.xknx: 0.18.0 -> 0.18.1
+Date: Fri, 23 Apr 2021 21:00:23 +0000
+Message-ID: <120460.patch.3161796aaa9f@nixpkgs.nixlore.dev>
+In-Reply-To: <120460@nixpkgs.nixlore.dev>
+References: <120460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120460/commits/3161796aaa9f75f39c7079468434076eb251ff3b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.18.1
-
-Also, Home Assistant tests are enabled.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120460
-base-commit: d9a0f79acf17d9259aabf2cb148bc83f76c54841
+ pkgs/development/python-modules/xknx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
+index a181a6741887..aefe3ed2b95c 100644
+--- a/pkgs/development/python-modules/xknx/default.nix
++++ b/pkgs/development/python-modules/xknx/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "xknx";
+-  version = "0.18.0";
++  version = "0.18.1";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "XKNX";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-8g8DrFvhecdPsfiw+uKnfJOrLQeuFUziK2Jl3xKmrf4=";
++    sha256 = "sha256-Zf7Od3v54LxMofm67XHeRM4Yeg1+KQLRhFl1BihAxGc=";
+   };
+ 
+   propagatedBuildInputs = [
