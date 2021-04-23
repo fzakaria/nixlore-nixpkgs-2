@@ -1,113 +1,36 @@
-From: "piegames" <git@piegames.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.omrdatasettools: init at 1.3.1
-Date: Fri, 23 Apr 2021 22:42:05 +0000
-Message-ID: <120472.patch.bc87805d5587@nixpkgs.nixlore.dev>
-In-Reply-To: <120472@nixpkgs.nixlore.dev>
-References: <120472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.{muscima, mung, omrdatasettools}: init
+Date: Fri, 23 Apr 2021 22:44:00 +0000
+Message-ID: <120472.rc619529391@nixpkgs.nixlore.dev>
+In-Reply-To: <120472.patch.ed68fa60fba4@nixpkgs.nixlore.dev>
+References: <120472@nixpkgs.nixlore.dev> <120472.patch.ed68fa60fba4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120472/commits/bc87805d558718feca01013063a73d19998b9e3d
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120472#discussion_r619529391
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../omrdatasettools/default.nix               | 74 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 76 insertions(+)
- create mode 100644 pkgs/development/python-modules/omrdatasettools/default.nix
+> diff --git a/pkgs/development/python-modules/mung/default.nix b/pkgs/development/python-modules/mung/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  pname = "mung";
+> +  version = "unstable-2021-04-23";
+> +
+> +  src = fetchgit {
+> +    url = "https://github.com/OMR-Research/mung.git";
+> +    rev = "8fc816177e15889bd397eb20725441dbe21b8620";
+> +    sha256 = "1sann02126aas61f67kn4038raaj9arwq302nmi6vihsawy40sm5";
+> +  };
 
-diff --git a/pkgs/development/python-modules/omrdatasettools/default.nix b/pkgs/development/python-modules/omrdatasettools/default.nix
-new file mode 100644
-index 000000000000..cf2e91382de4
---- /dev/null
-+++ b/pkgs/development/python-modules/omrdatasettools/default.nix
-@@ -0,0 +1,74 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, h5py
-+, ipython
-+, lxml
-+, mung
-+, muscima
-+, numpy
-+, pillow
-+, pytestCheckHook
-+, scikitimage
-+, sphinx-rtd-theme
-+, sympy
-+, pandas
-+, pyhamcrest
-+, tqdm
-+, twine
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "omrdatasettools";
-+  version = "1.3.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0cdq02jp8vh78yjq9bncjjl0pb554idrcxkd62rzwk4l6ss2fkw5";
-+  };
-+
-+  propagatedBuildInputs = [
-+    pillow
-+    scikitimage
-+    h5py
-+    pyhamcrest
-+    muscima
-+    mung
-+    numpy
-+    lxml
-+    tqdm
-+    twine
-+    sympy
-+    sphinx-rtd-theme
-+    pandas
-+    ipython
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    # The download tests require internet access
-+    "omrdatasettools/tests/test_downloader.py"
-+  ];
-+
-+  disabledTests = [
-+    # The download tests require internet access
-+    "test_download_extract_and_crop_bitmaps"
-+    "test_download_extract_and_render_all_symbols"
-+    "test_download_extract_and_draw_bitmaps"
-+    # Other failures
-+    "test_render_node_masks_instance_segmentation_of_staff_blobs"
-+    "test_render_node_masks_instance_segmentation_of_staff_lines"
-+    "test_render_node_masks_semantic_segmentation_of_nodes"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Collection of datasets used for Optical Music Recognition";
-+    homepage = "https://github.com/apacha/OMR-Datasets";
-+    changelog = "https://github.com/apacha/OMR-Datasets/blob/${version}/CHANGES.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ piegames ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5f4d75cef659..748a0e078158 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6931,6 +6931,8 @@ self: super: with self; {
- 
-   omnilogic = callPackage ../development/python-modules/omnilogic { };
- 
-+  omrdatasettools = callPackage ../development/python-modules/omrdatasettools { };
-+
-   ondilo = callPackage ../development/python-modules/ondilo { };
- 
-   onetimepass = callPackage ../development/python-modules/onetimepass { };
+```suggestion
+  src = fetchFromGitHub {
+    owner = "OMR-Research";
+    repo = "mung"
+    rev = "8fc816177e15889bd397eb20725441dbe21b8620";
+    sha256 = "1sann02126aas61f67kn4038raaj9arwq302nmi6vihsawy40sm5";
+  };
+```
+
+Is there a tag for this revision?
