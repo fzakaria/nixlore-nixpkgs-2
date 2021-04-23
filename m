@@ -1,39 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] radicale: add passthru.tests
-Date: Fri, 23 Apr 2021 12:49:10 +0000
-Message-ID: <120336.patch.f2ab38587429@nixpkgs.nixlore.dev>
-In-Reply-To: <120336@nixpkgs.nixlore.dev>
-References: <120336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scheme-manpages: 2021-01-17 -> 2021-03-11
+Date: Fri, 23 Apr 2021 12:51:16 +0000
+Message-ID: <120337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120336/commits/f2ab38587429211d065979139f10160ee537e333
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120337
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/radicale/3.x.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/radicale/3.x.nix b/pkgs/servers/radicale/3.x.nix
-index 594cd1712ead..25f4d4b69c01 100644
---- a/pkgs/servers/radicale/3.x.nix
-+++ b/pkgs/servers/radicale/3.x.nix
-@@ -1,4 +1,4 @@
--{ lib, python3, fetchFromGitHub }:
-+{ lib, python3, fetchFromGitHub, nixosTests }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "radicale";
-@@ -28,6 +28,10 @@ python3.pkgs.buildPythonApplication rec {
-     waitress
-   ];
- 
-+  passthru.tests = {
-+    inherit (nixosTests) radicale;
-+  };
-+
-   meta = with lib; {
-     homepage = "https://www.radicale.org/3.0.html";
-     description = "CalDAV and CardDAV server";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120337
+base-commit: 112a3b08e9bcffa58e0f79af0072fc8273933b87
