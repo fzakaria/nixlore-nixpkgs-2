@@ -1,48 +1,36 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsmasq: 2.84 -> 2.85
-Date: Fri, 23 Apr 2021 11:56:45 +0000
-Message-ID: <120330.patch.380bb617c06c@nixpkgs.nixlore.dev>
-In-Reply-To: <120330@nixpkgs.nixlore.dev>
-References: <120330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nclib: init at 1.0.0
+Date: Fri, 23 Apr 2021 11:57:31 +0000
+Message-ID: <120331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120330/commits/380bb617c06c862234e18bd5ca881e0fd2b6536d
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120331
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-3448.
-https://lists.thekelleys.org.uk/pipermail/dnsmasq-discuss/2021q1/014835.html
----
- pkgs/tools/networking/dnsmasq/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Python module that provides netcat features
 
-diff --git a/pkgs/tools/networking/dnsmasq/default.nix b/pkgs/tools/networking/dnsmasq/default.nix
-index a9e4b1390a15..131a645d838c 100644
---- a/pkgs/tools/networking/dnsmasq/default.nix
-+++ b/pkgs/tools/networking/dnsmasq/default.nix
-@@ -13,11 +13,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "dnsmasq";
--  version = "2.84";
-+  version = "2.85";
- 
-   src = fetchurl {
--    url = "http://www.thekelleys.org.uk/dnsmasq/${pname}-${version}.tar.xz";
--    sha256 = "sha256-YDGVxktzE3YJsH4QJK4LN/ZSsvX+Rn3OZphbPRhQBQw=";
-+    url = "https://www.thekelleys.org.uk/dnsmasq/${pname}-${version}.tar.xz";
-+    sha256 = "sha256-rZjTgD32h+W5OAgPPSXGKP5ByHh1LQP7xhmXh/7jEvo=";
-   };
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-@@ -73,7 +73,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "An integrated DNS, DHCP and TFTP server for small networks";
--    homepage = "http://www.thekelleys.org.uk/dnsmasq/doc.html";
-+    homepage = "https://www.thekelleys.org.uk/dnsmasq/doc.html";
-     license = licenses.gpl2;
-     platforms = with platforms; linux ++ darwin;
-     maintainers = with maintainers; [ eelco fpletz globin ];
+https://nclib.readthedocs.io/
+
+Related to #81418
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120331
+base-commit: 92c77733acdb7acb71c9201fe4d445afb2949b1a
