@@ -1,24 +1,63 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.gcsfs: init at 2021.04.0
-Date: Fri, 23 Apr 2021 03:13:56 +0000
-Message-ID: <120173.rc618910018@nixpkgs.nixlore.dev>
-In-Reply-To: <120173@nixpkgs.nixlore.dev>
-References: <120173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libupnp: 1.14.4 -> 1.14.6
+Date: Fri, 23 Apr 2021 03:15:58 +0000
+Message-ID: <120060.c825356556@nixpkgs.nixlore.dev>
+In-Reply-To: <120060@nixpkgs.nixlore.dev>
+References: <120060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120173#discussion_r618910018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120060#issuecomment-825356556
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-> @@ -163,7 +163,7 @@ in
->          # List packages installed in system profile. To search, run:
->          # \$ nix search wget
->          # environment.systemPackages = with pkgs; [
-> -        #   nano vim # don't forget to add an editor to edit configuration.nix!
-> +        #   vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
->          #   wget
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-I think you included this commit by accident. Please drop it.
+Result of `nixpkgs-review pr 120060` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+6 packages marked as broken and skipped:
+
+- amuleDaemon
+- libsForQt512.elisa
+- libsForQt514.elisa
+- retroshare
+- ring-daemon
+- tribler
+
+  1 package failed to build and are new build failure:
+
+- obs-ndi: log was empty
+
+29 packages built:
+
+- amule
+- amuleGui
+- gerbera
+- gmrender-resurrect
+- liblinphone
+- libsForQt5.elisa (libsForQt515.elisa ,plasma5Packages.elisa)
+- libsForQt5.phonon-backend-vlc (libsForQt515.phonon-backend-vlc ,plasma5Packages.phonon-backend-vlc)
+- libsForQt512.phonon-backend-vlc
+- libsForQt514.phonon-backend-vlc
+- libupnp
+- libvlc
+- linphone
+- mediastreamer
+- mediastreamer-openh264
+- megaglest
+- minitube
+- msilbc
+- obs-gstreamer
+- obs-move-transition
+- obs-multi-rtmp
+- obs-studio
+- obs-v4l2sink
+- obs-wlrobs
+- pympress
+- python38Packages.python-vlc
+- python39Packages.python-vlc
+- reaper
+- strawberry
+- vlc (vlc_qt5)
