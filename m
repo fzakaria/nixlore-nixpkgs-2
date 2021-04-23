@@ -1,20 +1,17 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "pschyska" <pschyska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] methane: init at 2.0.1
-Date: Fri, 23 Apr 2021 11:06:24 +0000
-Message-ID: <118377.c825582586@nixpkgs.nixlore.dev>
-In-Reply-To: <118377@nixpkgs.nixlore.dev>
-References: <118377@nixpkgs.nixlore.dev>
+Subject: Re: `services.nsd.keys` is broken
+Date: Fri, 23 Apr 2021 15:45:47 +0000
+Message-ID: <118140.c825747592@nixpkgs.nixlore.dev>
+In-Reply-To: <118140@nixpkgs.nixlore.dev>
+References: <118140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118377#issuecomment-825582586
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118140#issuecomment-825747592
+X-GitHub-Login: pschyska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 118377` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I also hit this bug. An extra complication is that when using nixops' `deployment.keys` to prevent the secrets from entering the nix store, the file source `/run/keys/...` can never be readable by the builder (i.e. my workstation), as it would only exist on the deployment target.
 
-  2 packages built:
-
-- clanlib
-- methane
+I think the configtest should be skipable or phony keys generated to make it work during build-time (there is a slight advantage of being notified about errors before the deploy, but in my use-case it's not too important)
