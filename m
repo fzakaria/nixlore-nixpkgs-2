@@ -1,30 +1,21 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] pcsxr: add missing libXxf86vm dependency
-Date: Fri, 23 Apr 2021 21:04:08 +0000
-Message-ID: <120463.patch.7b0b03a0adfe@nixpkgs.nixlore.dev>
-In-Reply-To: <120463@nixpkgs.nixlore.dev>
-References: <120463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xknx: 0.18.0 -> 0.18.1
+Date: Fri, 23 Apr 2021 21:04:09 +0000
+Message-ID: <120460.c825924544@nixpkgs.nixlore.dev>
+In-Reply-To: <120460@nixpkgs.nixlore.dev>
+References: <120460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120463/commits/7b0b03a0adfe92ef7687f8ddb924300997111c24
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120460#issuecomment-825924544
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/pcsxr/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 120460` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/misc/emulators/pcsxr/default.nix b/pkgs/misc/emulators/pcsxr/default.nix
-index e6f0ec477440..099795c63fd1 100644
---- a/pkgs/misc/emulators/pcsxr/default.nix
-+++ b/pkgs/misc/emulators/pcsxr/default.nix
-@@ -52,6 +52,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoreconfHook intltool pkg-config wrapGAppsHook ];
-   buildInputs = [
-     gtk3 SDL2 xorg.libXv xorg.libXtst libcdio nasm ffmpeg file
-+    xorg.libXxf86vm
-   ];
- 
-   dynarecTarget =
+  3 packages built:
+
+- home-assistant
+- python38Packages.xknx
+- python39Packages.xknx
