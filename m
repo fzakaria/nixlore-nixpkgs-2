@@ -1,33 +1,36 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cargo-make: fix darwin build
-Date: Fri, 23 Apr 2021 08:15:28 +0000
-Message-ID: <120312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cargo-make: format with nixpkgs-fmt
+Date: Fri, 23 Apr 2021 08:15:29 +0000
+Message-ID: <120312.patch.c9b3065ee8cc@nixpkgs.nixlore.dev>
+In-Reply-To: <120312@nixpkgs.nixlore.dev>
+References: <120312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120312/commits/c9b3065ee8cc0daec73624d83e49037f70169c0a
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-in the name of the PR
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120312
-base-commit: 8def3d6c05e8e12ed897e9df193b69b81fe94ea0
+ pkgs/development/tools/rust/cargo-make/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-make/default.nix b/pkgs/development/tools/rust/cargo-make/default.nix
+index f57cf489f2de..65866e201ae5 100644
+--- a/pkgs/development/tools/rust/cargo-make/default.nix
++++ b/pkgs/development/tools/rust/cargo-make/default.nix
+@@ -1,4 +1,12 @@
+-{ lib, stdenv, fetchurl, runCommand, fetchCrate, rustPlatform, Security, openssl, pkg-config
++{ lib
++, stdenv
++, fetchurl
++, runCommand
++, fetchCrate
++, rustPlatform
++, Security
++, openssl
++, pkg-config
+ , SystemConfiguration
+ }:
+ 
