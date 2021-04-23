@@ -1,45 +1,23 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.bitarray: 1.8.1 -> 2.0.1
-Date: Fri, 23 Apr 2021 10:23:52 +0000
-Message-ID: <120323.patch.63a43ed80e23@nixpkgs.nixlore.dev>
-In-Reply-To: <120323@nixpkgs.nixlore.dev>
-References: <120323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.angr: don't override unicorn
+Date: Fri, 23 Apr 2021 10:24:58 +0000
+Message-ID: <120113.c825561676@nixpkgs.nixlore.dev>
+In-Reply-To: <120113@nixpkgs.nixlore.dev>
+References: <120113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120323/commits/63a43ed80e2303c3d7b7f92a0551ec1aa01dd480
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120113#issuecomment-825561676
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bitarray/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+We all agree that overriding is a last resort. Nobody wants it and everybody tries to avoid it but it helps to keep things functional. In a perfect world no pinning would be needed.
 
-diff --git a/pkgs/development/python-modules/bitarray/default.nix b/pkgs/development/python-modules/bitarray/default.nix
-index dc09aa2c6bcb..c3965b10a2ab 100644
---- a/pkgs/development/python-modules/bitarray/default.nix
-+++ b/pkgs/development/python-modules/bitarray/default.nix
-@@ -1,14 +1,19 @@
--{ lib, buildPythonPackage, fetchPypi }:
-+{ lib, buildPythonPackage, fetchPypi, python }:
- 
- buildPythonPackage rec {
-   pname = "bitarray";
--  version = "1.8.1";
-+  version = "2.0.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e02f79fba7a470d438eb39017d503498faaf760b17b6b46af1a9de12fd58d311";
-+    sha256 = "sha256-7DpPbXEaee0jrqlUFjjTNT3D8IPyk6ExgLFLSC4+Ge8=";
-   };
- 
-+  checkPhase = ''
-+    cd $out
-+    ${python.interpreter} -c 'import bitarray; bitarray.test()'
-+  '';
-+
-   pythonImportsCheck = [ "bitarray" ];
- 
-   meta = with lib; {
+The requirement was relaxed but it was not enough. Thus, the overriding was introduced. The overriding of `unicorn` allows `angr` to work properly ( `1.0.2-rc4` is a release that is confirmed to work at the moment). I'm wondering how the ["Overriding Python packages"](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#overriding-python-packages) section fits in but from my point of view is the use case here a match.
+
+I guess that `nix-shell` will detect a possible collisions if another `unicorn` release is pulled-in. Sure, there are other ways to get two different releases of a Python package into your environment like you could do in a classical `venv`.
+
+> So is there any objection to merging this?
+
+Removing the override breaks `angr` in a non-transparent way. This should be merged when the [fix](https://github.com/angr/angr/pull/2552) arrives.
