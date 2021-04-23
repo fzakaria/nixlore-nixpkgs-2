@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-picnic-api: init at 1.1.0
-Date: Fri, 23 Apr 2021 23:01:22 +0000
-Message-ID: <120469.merged.1619218882@nixpkgs.nixlore.dev>
-In-Reply-To: <120469@nixpkgs.nixlore.dev>
-References: <120469@nixpkgs.nixlore.dev>
+Subject: Re: fail2ban cannot find ipset binary
+Date: Fri, 23 Apr 2021 23:01:27 +0000
+Message-ID: <120338.c825983992@nixpkgs.nixlore.dev>
+In-Reply-To: <120338@nixpkgs.nixlore.dev>
+References: <120338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120469
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120338#issuecomment-825983992
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 198783352ce432d36565e727bd844ee9ca04f8e9.
+what would be a good way to solve this for the next person? there's two things we could think of:
+
+ 1. add ipset to path when using iptables as the firewall backend (like sshguard does)
+ 2. extend firewallPackage to firewallPackages and let people who want ipset add it there
+
+second one sounds cleaner, not least because using nftables already requires changing firewallPackage. that would require deprecating firewallPackage though, and i don't feel qualified to do that
