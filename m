@@ -1,43 +1,32 @@
 From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] neovim: accepts an extraName to distinguish between wrappers
-Date: Fri, 23 Apr 2021 19:15:06 +0000
-Message-ID: <120445.patch.a793aacf9df5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vimUtils: dont use the alias to vim-pathogen
+Date: Fri, 23 Apr 2021 19:15:07 +0000
+Message-ID: <120445.patch.abb1e5cd4cc4@nixpkgs.nixlore.dev>
 In-Reply-To: <120445@nixpkgs.nixlore.dev>
 References: <120445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120445/commits/a793aacf9df56493cd444af27f307d5c96c2a81a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120445/commits/abb1e5cd4cc416841c8eaa1f171a3e57198d657c
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-especially useful to distinguish between the different neovim generated during the tests
+it breaks vim builds when disallowing aliases
 ---
- pkgs/applications/editors/neovim/wrapper.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/misc/vim-plugins/vim-utils.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
-index db30832d2398..1feb21387ea7 100644
---- a/pkgs/applications/editors/neovim/wrapper.nix
-+++ b/pkgs/applications/editors/neovim/wrapper.nix
-@@ -11,8 +11,9 @@ neovim:
+diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
+index c55e8aa0a011..210e2aee5e3b 100644
+--- a/pkgs/misc/vim-plugins/vim-utils.nix
++++ b/pkgs/misc/vim-plugins/vim-utils.nix
+@@ -244,7 +244,7 @@ let
+         };
+       in
+       ''
+-        let &rtp.=(empty(&rtp)?"":',')."${vimPlugins.pathogen.rtp}"
++        let &rtp.=(empty(&rtp)?"":',')."${vimPlugins.vim-pathogen.rtp}"
+         execute pathogen#infect('${pluginsEnv}/{}')
  
- let
-   wrapper = {
-+      extraName ? ""
-       # should contain all args but the binary
--      wrapperArgs ? ""
-+    , wrapperArgs ? ""
-     , manifestRc ? null
-     , withPython2 ? false
-     , withPython3 ? true,  python3Env ? null
-@@ -37,7 +38,7 @@ let
-   assert withPython2 -> throw "Python2 support has been removed from the neovim wrapper, please remove withPython2 and python2Env.";
- 
-   symlinkJoin {
--      name = "neovim-${lib.getVersion neovim}";
-+      name = "neovim-${lib.getVersion neovim}${extraName}";
-       # Remove the symlinks created by symlinkJoin which we need to perform
-       # extra actions upon
-       postBuild = lib.optionalString stdenv.isLinux ''
+         filetype indent plugin on | syn on
