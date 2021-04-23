@@ -1,36 +1,53 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] handlr: 0.5.0 -> 0.6.1
-Date: Fri, 23 Apr 2021 23:19:51 +0000
-Message-ID: <120474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] handlr: 0.5.0 -> 0.6.1
+Date: Fri, 23 Apr 2021 23:19:52 +0000
+Message-ID: <120474.patch.49155acb742d@nixpkgs.nixlore.dev>
+In-Reply-To: <120474@nixpkgs.nixlore.dev>
+References: <120474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120474/commits/49155acb742d6fcffd7acc971053dfed92b12547
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/chmln/handlr/releases/tag/v0.6.0
-https://github.com/chmln/handlr/releases/tag/v0.6.1
-
 Adds the missing shared-mime-info dependency and fixes tests.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120474
-base-commit: 2fd62d80f8b6cae54ec6d04a14e8f9341e03d88f
+ pkgs/tools/misc/handlr/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/handlr/default.nix b/pkgs/tools/misc/handlr/default.nix
+index 1d825c866c47..978168d36764 100644
+--- a/pkgs/tools/misc/handlr/default.nix
++++ b/pkgs/tools/misc/handlr/default.nix
+@@ -1,20 +1,23 @@
+-{ lib, rustPlatform, fetchFromGitHub }:
++{ lib, rustPlatform, fetchFromGitHub, shared-mime-info }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "handlr";
+-  version = "0.5.0";
++  version = "0.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "chmln";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1f4gmlqzgw1r8n0w9dr9lpsn94f2hlnak9bbq5xgf6jwgc9mwqzg";
++    sha256 = "0mxkirsicagvfyihcb06g2bsz5h0zp7xc87vldp4amgddzaxhpbg";
+   };
+ 
+-  cargoSha256 = "16d4dywwkgvvxw6ninrx87rqhx0whdq3yy01m27qjy4gz6z6ad8p";
++  cargoSha256 = "11glh6f0cjrq76212h80na2rgwpzjmk0j78y3i98nv203rkrczid";
+ 
+-  # Most tests fail (at least some due to directory permissions)
+-  doCheck = false;
++  nativeBuildInputs = [ shared-mime-info ];
++
++  preCheck = ''
++    export HOME=$TEMPDIR
++  '';
+ 
+   meta = with lib; {
+     description = "Alternative to xdg-open to manage default applications with ease";
