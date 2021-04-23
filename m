@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Update Haskell package set to Stackage Nightly 2021-04-15 (plus other fixes)
-Date: Fri, 23 Apr 2021 08:21:15 +0000
-Message-ID: <119652.c825487892@nixpkgs.nixlore.dev>
-In-Reply-To: <119652@nixpkgs.nixlore.dev>
-References: <119652@nixpkgs.nixlore.dev>
+Subject: Re: Convert contributing + using section from Docbook to CommonMark
+Date: Fri, 23 Apr 2021 08:52:16 +0000
+Message-ID: <120011.c825508343@nixpkgs.nixlore.dev>
+In-Reply-To: <120011@nixpkgs.nixlore.dev>
+References: <120011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119652#issuecomment-825487892
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120011#issuecomment-825508343
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti Just fyi, after it slipped through last week I have fixed the build failure of reflex-dom on master expecting that you would merge master into haskell-updates some time this week. I don‘t  dare cherry-picking the commit to haskell-updates now, because I fear the merge conflicts. I thought I‘d mention it, so you know and don‘t mark that package broken.
+I'll do the `using` section.
