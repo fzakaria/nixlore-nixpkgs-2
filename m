@@ -1,27 +1,39 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/radicale: add settings option
-Date: Fri, 23 Apr 2021 18:37:17 +0000
-Message-ID: <120440.rc619424922@nixpkgs.nixlore.dev>
-In-Reply-To: <120440.patch.762be5c86d51@nixpkgs.nixlore.dev>
-References: <120440@nixpkgs.nixlore.dev> <120440.patch.762be5c86d51@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ceph: substitute /bin/grep
+Date: Fri, 23 Apr 2021 18:38:20 +0000
+Message-ID: <120442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120440#discussion_r619424922
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120442
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/radicale.nix b/nixos/modules/services/networking/radicale.nix
-> @@ -84,9 +150,25 @@ in
-> [...]
-> +        ProtectControlGroups = true;
-> +        NoNewPrivileges = true;
-> +        ReadWritePaths = if
-> +          hasAttrByPath [ "storage" "filesystem_folder" ] cfg.settings
-> +        then
-> +          [ cfg.settings.storage.filesystem_folder ]
-> +        else
-> +          [ "/var/lib/radicale/collections" ];
+###### Motivation for this change
+Without this, I get this error when mounting rbd images:
+```sh
+$ sudo rbd device map rbd/some_image
+sh: /bin/grep: No such file or directory
+/dev/rbd0
+```
 
-If we don't add an option to add a path to this list, we should use `mkDefault` so people can still set `systemd.services.radicale.serviceConfig.ReadWritePaths` themselves.
+The file that is affected by this change is this:
+https://github.com/ceph/ceph/blob/v15.2.10/src/common/module.c#L65
+
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120442
+base-commit: 8d0340aee5caac3807c58ad7fa4ebdbbdd9134d6
