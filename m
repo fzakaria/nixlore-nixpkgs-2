@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] beekeeper-studio: init at 1.10.2
-Date: Fri, 23 Apr 2021 04:24:20 +0000
-Message-ID: <120291.rc618928793@nixpkgs.nixlore.dev>
+Date: Fri, 23 Apr 2021 04:24:29 +0000
+Message-ID: <120291.rc618928822@nixpkgs.nixlore.dev>
 In-Reply-To: <120291.patch.9b6850eeb5ac@nixpkgs.nixlore.dev>
 References: <120291@nixpkgs.nixlore.dev> <120291.patch.9b6850eeb5ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120291#discussion_r618928793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120291#discussion_r618928822
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/database/beekeeper-studio/default.nix b/pkgs/development/tools/database/beekeeper-studio/default.nix
 > @@ -0,0 +1,92 @@
 > [...]
-> +    homepage = "https://www.beekeeperstudio.io/";
-> +    description = "Open Source SQL Editor and Database Manager";
-> +    license = licenses.mit;
-> +    platforms = [ "x86_64-linux" ];
-> +    maintainers = with maintainers; [ Mdsp9070 ];
-> +  };
+> +    mkdir -p $out/share/beekeeper-studio $out/lib $out/bin
 > +
-> +}
+> +    mv usr/share/* $out/share/
+> +    mv opt/Beekeeper\ Studio/* $out/share/beekeeper-studio/
+> +    mv $out/share/beekeeper-studio/*.so $out/lib/
+> +
+> +    ln -s $out/share/beekeeper-studio/beekeeper-studio-bin $out/bin/beekeeper-studio
+> +    sed -i 's|\/opt\/Beekeeper Studio|'$out'/bin|g' $out/share/applications/beekeeper-studio.desktop
 
-```suggestion
-  };
-}
-```
+Please use substituteInPlace.
