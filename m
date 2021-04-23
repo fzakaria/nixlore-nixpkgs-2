@@ -1,24 +1,21 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidjson: make compatible with C++20
-Date: Fri, 23 Apr 2021 14:57:30 +0000
-Message-ID: <120235.rc619287632@nixpkgs.nixlore.dev>
-In-Reply-To: <120235.rc619282000@nixpkgs.nixlore.dev>
-References: <120235@nixpkgs.nixlore.dev> <120235.rc619282000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-gmmlib: 21.1.1 -> 21.1.2
+Date: Fri, 23 Apr 2021 15:00:48 +0000
+Message-ID: <120339.c825718753@nixpkgs.nixlore.dev>
+In-Reply-To: <120339@nixpkgs.nixlore.dev>
+References: <120339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120235#discussion_r619287632
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120339#issuecomment-825718753
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rapidjson/default.nix b/pkgs/development/libraries/rapidjson/default.nix
-> @@ -11,6 +11,13 @@ stdenv.mkDerivation rec {
->      sha256 = "1jixgb8w97l9gdh3inihz7avz7i770gy2j2irvvlyrq3wi41f5ab";
->    };
->  
-> +  patches = [
-> +    (builtins.fetchurl {
+Result of `nixpkgs-review pr 120339` at 8d212bee run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-re: fetchpatch: was not aware it exists, will do, thanks!
-re: comment: what about "make compatible with C++20" is unclear?
+  3 packages built successfully:
+
+- intel-compute-runtime
+- intel-gmmlib
+- intel-media-driver
