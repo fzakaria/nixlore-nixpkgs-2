@@ -1,33 +1,47 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] broot: 1.2.0 -> 1.2.9
-Date: Fri, 23 Apr 2021 07:01:15 +0000
-Message-ID: <120306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] broot: 1.2.0 -> 1.2.9
+Date: Fri, 23 Apr 2021 07:01:16 +0000
+Message-ID: <120306.patch.06bd046e4bdb@nixpkgs.nixlore.dev>
+In-Reply-To: <120306@nixpkgs.nixlore.dev>
+References: <120306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120306/commits/06bd046e4bdbf2a6b8139fbb75170f03adf30b29
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-dependency update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120306
-base-commit: c21475e7e8aeaa38b13af380c64da59690056086
+ pkgs/tools/misc/broot/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
+index a3299b42744f..90039d178027 100644
+--- a/pkgs/tools/misc/broot/default.nix
++++ b/pkgs/tools/misc/broot/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , rustPlatform
+ , fetchCrate
+ , installShellFiles
+@@ -11,14 +12,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "broot";
+-  version = "1.2.0";
++  version = "1.2.9";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "1mqaynrqaas82f5957lx31x80v74zwmwmjxxlbywajb61vh00d38";
++    sha256 = "sha256-5tM8ywLBPPjCKEfXIfUZ5aF4t9YpYA3tzERxC1NEsso=";
+   };
+ 
+-  cargoHash = "sha256-ffFS1myFjoQ6768D4zUytN6F9paWeJJFPFugCrfh4iU=";
++  cargoHash = "sha256-P5ukwtRUpIJIqJjwTXIB2xRnpyLkzMeBMHmUz4Ery3s=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
