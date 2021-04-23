@@ -1,41 +1,31 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: fix lxd support with ubuntu patches
-Date: Fri, 23 Apr 2021 13:37:01 +0000
-Message-ID: <120342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: disable systemd-udev-trigger.service in containers
+Date: Fri, 23 Apr 2021 13:37:02 +0000
+Message-ID: <120342.patch.a467af23fdfb@nixpkgs.nixlore.dev>
+In-Reply-To: <120342@nixpkgs.nixlore.dev>
+References: <120342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120342/commits/a467af23fdfb4c1cabef515fb25681578bc9da5d
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently things are like this:
-
-systemd: if /sys is writeable we can use namespaces
-ubuntu: no, not on lxd.
-so systemd fails to start things properly based on wrong assumptions.
-
-currently there's no upstream patch for it, so ubuntu has one that makes it work. it makes sense to add it here so we're compatible with lxd.
-
-So that's the patch and some others to fix startup errors in lxd
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120342
-base-commit: 655989d7b32f8311bd77e0e0dab5d6cdd04ed07d
+ nixos/modules/system/boot/systemd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index d4ae4c93468f..803a50de4ba1 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -40,7 +40,7 @@ let
+       "systemd-udevd-kernel.socket"
+       "systemd-udevd.service"
+       "systemd-udev-settle.service"
+-      "systemd-udev-trigger.service"
++      ] ++ (optional (!config.boot.isContainer) "systemd-udev-trigger.service") ++ [
+       # hwdb.bin is managed by NixOS
+       # "systemd-hwdb-update.service"
+ 
