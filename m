@@ -1,29 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add build target support
-Date: Fri, 23 Apr 2021 04:15:21 +0000
-Message-ID: <120249.rc618926326@nixpkgs.nixlore.dev>
-In-Reply-To: <120249.patch.d725ac794286@nixpkgs.nixlore.dev>
-References: <120249@nixpkgs.nixlore.dev> <120249.patch.d725ac794286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.notify-py: fix build on Darwin
+Date: Fri, 23 Apr 2021 04:17:24 +0000
+Message-ID: <120289.rc618926943@nixpkgs.nixlore.dev>
+In-Reply-To: <120289.rc618901955@nixpkgs.nixlore.dev>
+References: <120289@nixpkgs.nixlore.dev> <120289.rc618901955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120249#discussion_r618926326
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120289#discussion_r618926943
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -464,7 +464,7 @@ stdenv.mkDerivation ({
->    installPhase = ''
->      runHook preInstall
+> diff --git a/pkgs/development/python-modules/notify-py/default.nix b/pkgs/development/python-modules/notify-py/default.nix
+> @@ -12,22 +13,27 @@ buildPythonPackage rec {
+> [...]
+> +    ++ lib.optionals stdenv.isLinux [ alsaUtils libnotify ];
 >  
-> -    ${if !isLibrary then "${setupCommand} install" else ''
-> +    ${if !isLibrary then "${setupCommand} copy ${buildTarget}" else ''
+>    checkPhase = ''
+>      pytest
+>    '';
+>  
+> +  # Tests search for "afplay" binary which is built in to MacOS and not available in nixpkgs
+> +  doCheck = stdenv.isLinux;
 
-Do `install` and `copy` do the exact same thing here?  Is there no difference in the output derivation?
-
-Would you be able to provide some proof that this doesn't actually break anything?
-
-I'm imagining taking a bunch of popular Haskell packages (where `isLibrary` is set to false), compiling them both with this PR and without, and showing that the output derivations are identical.
-
-I'm somewhat surprised that this would cause so many rebuilds, especially since it should only affect non-library Haskell executables.  I thought we just didn't have too many of those in nixpkgs.
+You could disable the one specific test that requires this binary.
