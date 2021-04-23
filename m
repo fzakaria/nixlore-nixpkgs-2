@@ -1,15 +1,27 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.sphinx-serve: init at 1.0.1
-Date: Fri, 23 Apr 2021 10:03:48 +0000
-Message-ID: <120045.c825549818@nixpkgs.nixlore.dev>
-In-Reply-To: <120045@nixpkgs.nixlore.dev>
-References: <120045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/seafile: init service
+Date: Fri, 23 Apr 2021 12:05:05 +0000
+Message-ID: <119719.rc619166249@nixpkgs.nixlore.dev>
+In-Reply-To: <119719.rc615798873@nixpkgs.nixlore.dev>
+References: <119719@nixpkgs.nixlore.dev> <119719.rc615798873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120045#issuecomment-825549818
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r619166249
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Ok, done. Added each in a separate commit. Thanks again for your support getting this merged.
+> diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
+> @@ -0,0 +1,272 @@
+> [...]
+> +          if [ ! -d "${seahubDir}" ]; then
+> +              mkdir ${seahubDir}
+> +              ln -sf ${seahubSettings} ${centralConfigDir}/seahub_settings.py
+> +              # link media into local seahubDir, for avatars
+> +              mkdir -p ${seahubDir}/media
+> +              for m in ${pkgs.python3Packages.seahub}/media/*/ ; do
+> +                ln -s $m ${seahubDir}/media/
+> +              done
+
+Understood :+1:
