@@ -1,17 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: fix lxd support with ubuntu patches
-Date: Fri, 23 Apr 2021 18:08:03 +0000
-Message-ID: <120342.r643549230@nixpkgs.nixlore.dev>
-In-Reply-To: <120342@nixpkgs.nixlore.dev>
-References: <120342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.9.1 -> 1.9.2
+Date: Fri, 23 Apr 2021 18:08:38 +0000
+Message-ID: <120436.c825830594@nixpkgs.nixlore.dev>
+In-Reply-To: <120436@nixpkgs.nixlore.dev>
+References: <120436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120342#pullrequestreview-643549230
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120436#issuecomment-825830594
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Running a Catalina build
 
-There should be an upstream tracking issue for this, so we don't end up shipping this indefinitely.
+Edit: Success
