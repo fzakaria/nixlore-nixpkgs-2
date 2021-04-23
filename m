@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.deezer-python: init at 2.2.2
-Date: Fri, 23 Apr 2021 02:20:23 +0000
-Message-ID: <119892.merged.1619144423@nixpkgs.nixlore.dev>
-In-Reply-To: <119892@nixpkgs.nixlore.dev>
-References: <119892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] init: devshell for hands-on onboarding
+Date: Fri, 23 Apr 2021 02:36:06 +0000
+Message-ID: <119966.c825344057@nixpkgs.nixlore.dev>
+In-Reply-To: <119966@nixpkgs.nixlore.dev>
+References: <119966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119892
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119966#issuecomment-825344057
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 179c735631f19a9593b9798ce316bdb48aff1b2a.
+Folks, wait a sec!
+
+> the community has also lost (for now) a solution to that problem and forgoes (for the time being) any benefits it undoubtetly would have yielded.
+
+It hasn't! Nor did it loose a motivated person to bring this issue home.
+
+I've got an idea .... Dumdidumdidum.
+
+---
+
+Thanks to @zimbatm @fricklerhandwerk & @tomberek for their enablement and those really great, positive, self-enhancing and _kind_ social feedback loops.
+
+:nix_parrot:
