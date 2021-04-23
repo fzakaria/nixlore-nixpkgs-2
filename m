@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netbsd.libterminfo: fix build (again)
-Date: Fri, 23 Apr 2021 13:53:32 +0000
-Message-ID: <120335.c825674679@nixpkgs.nixlore.dev>
-In-Reply-To: <120335@nixpkgs.nixlore.dev>
-References: <120335@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud: dont set headers in static web-app nix file or make them replaceable
+Date: Fri, 23 Apr 2021 13:59:44 +0000
+Message-ID: <120223.c825679185@nixpkgs.nixlore.dev>
+In-Reply-To: <120223@nixpkgs.nixlore.dev>
+References: <120223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120335#issuecomment-825674679
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120223#issuecomment-825679185
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build netbsd.libterminfo pkgsCross.x86_64-netbsd.netbsd.libterminfo
+What about `extraConfig = lib.mkForce ''# entirely replace extraConfig with this'';`?
