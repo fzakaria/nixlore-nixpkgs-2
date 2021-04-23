@@ -1,19 +1,29 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.buildkite-agents: support multi-tags
-Date: Fri, 23 Apr 2021 13:03:38 +0000
-Message-ID: <120209.r643273130@nixpkgs.nixlore.dev>
-In-Reply-To: <120209@nixpkgs.nixlore.dev>
-References: <120209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radicale: use pytestCheckHook
+Date: Fri, 23 Apr 2021 13:04:11 +0000
+Message-ID: <120336.c825644165@nixpkgs.nixlore.dev>
+In-Reply-To: <120336@nixpkgs.nixlore.dev>
+References: <120336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120209#pullrequestreview-643273130
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120336#issuecomment-825644165
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 120336` at 8a3c8eed run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for the change!
+  2 packages built successfully:
 
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+- etesync-dav
+- radicale (radicale3)
+
+--------
+
+Result of `nixpkgs-review pr 120336` at f2ab3858 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- etesync-dav
+- radicale (radicale3)
