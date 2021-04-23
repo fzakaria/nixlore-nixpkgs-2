@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eigen: refactor
-Date: Fri, 23 Apr 2021 03:54:10 +0000
-Message-ID: <120290.merged.1619150050@nixpkgs.nixlore.dev>
-In-Reply-To: <120290@nixpkgs.nixlore.dev>
-References: <120290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-lfs: configure repository and install git-lfs purely
+Date: Fri, 23 Apr 2021 03:54:30 +0000
+Message-ID: <120270.c825367335@nixpkgs.nixlore.dev>
+In-Reply-To: <120270@nixpkgs.nixlore.dev>
+References: <120270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120290
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120270#issuecomment-825367335
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b987009bbfcb7443f9166ef87b1042e60459c954.
+> but I don't really want to patch this in
+
+Can you elaborate on this?
