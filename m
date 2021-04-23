@@ -1,30 +1,27 @@
-From: "Aiken Cairncross" <acairncross@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] or-tools: Fix evaluation error
-Date: Fri, 23 Apr 2021 18:36:25 +0000
-Message-ID: <120441.patch.226b6479983e@nixpkgs.nixlore.dev>
-In-Reply-To: <120441@nixpkgs.nixlore.dev>
-References: <120441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/radicale: add settings option
+Date: Fri, 23 Apr 2021 18:37:00 +0000
+Message-ID: <120440.rc619424745@nixpkgs.nixlore.dev>
+In-Reply-To: <120440.patch.762be5c86d51@nixpkgs.nixlore.dev>
+References: <120440@nixpkgs.nixlore.dev> <120440.patch.762be5c86d51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120441/commits/226b6479983ed4dfc1df20508a6e405213464031
-X-GitHub-Login: acairncross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120440#discussion_r619424745
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/services/networking/radicale.nix b/nixos/modules/services/networking/radicale.nix
+> @@ -84,9 +150,25 @@ in
+> [...]
+> +        PrivateTmp = true;
+> +        ProtectSystem = "strict";
+> +        ProtectHome = true;
+> +        PrivateDevices = true;
+> +        ProtectKernelTunables = true;
+> +        ProtectKernelModules = true;
+> +        ProtectControlGroups = true;
+> +        NoNewPrivileges = true;
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 75dc83b72562..3025faa96ede 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28951,6 +28951,7 @@ in
-   osi = callPackage ../development/libraries/science/math/osi { };
- 
-   or-tools = callPackage ../development/libraries/science/math/or-tools {
-+    python = python3;
-     abseil-cpp = abseil-cpp.override { static = true; };
-   };
- 
+These options are taken from https://radicale.org/3.0.html#tutorials/running-as-a-service/linux-with-systemd-system-wide.
