@@ -1,27 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lychee: 0.5.0 -> 0.7.0
-Date: Fri, 23 Apr 2021 03:26:23 +0000
-Message-ID: <119902.rc618913700@nixpkgs.nixlore.dev>
-In-Reply-To: <119902.rc616868760@nixpkgs.nixlore.dev>
-References: <119902@nixpkgs.nixlore.dev> <119902.rc616868760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docker: fix systemd unit files
+Date: Fri, 23 Apr 2021 03:31:59 +0000
+Message-ID: <120019.c825361455@nixpkgs.nixlore.dev>
+In-Reply-To: <120019@nixpkgs.nixlore.dev>
+References: <120019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119902#discussion_r618913700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120019#issuecomment-825361455
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/lychee/default.nix b/pkgs/tools/networking/lychee/default.nix
-> @@ -7,16 +7,16 @@
-> [...]
-> +    rev = "f7f9485be0dc9435cee302cc49bb7f8a705fdff8";
-> +    sha256 = "0kpwpbv0dqb0p4bxjlcjas6x1n91rdsvy2psrc1nyr1sh6gb1q5j";
->    };
->  
-> -  cargoSha256 = "08y2wpm2qgm2jsy257b2p2anxy4q3bj2kfdr5cnb6wnaz9g4ypq2";
-> +  cargoSha256 = "1b915zkg41n3azk4hhg6fgc83n7iq8p7drvdyil2m2a4qdjvp9r3";
->  
->    nativeBuildInputs = [ pkg-config ];
+Open the Details link next to it.
 
-You can try to contact upstream and figure out why the tests fail.
+I think what is happening is that on non linux Docker can't be evaluated because buildGoPackage is empty and does not goPackagePath.
