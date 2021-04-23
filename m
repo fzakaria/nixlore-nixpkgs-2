@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rsynnest" <rsynnest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.notify-py: fix build on Darwin
-Date: Fri, 23 Apr 2021 04:35:12 +0000
-Message-ID: <120289.rc618931553@nixpkgs.nixlore.dev>
-In-Reply-To: <120289.rc618927128@nixpkgs.nixlore.dev>
-References: <120289@nixpkgs.nixlore.dev> <120289.rc618927128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/unifi-video module and supporting packages
+Date: Fri, 23 Apr 2021 04:37:35 +0000
+Message-ID: <120297.c825379580@nixpkgs.nixlore.dev>
+In-Reply-To: <120297@nixpkgs.nixlore.dev>
+References: <120297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120289#discussion_r618931553
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120297#issuecomment-825379580
+X-GitHub-Login: rsynnest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/notify-py/default.nix b/pkgs/development/python-modules/notify-py/default.nix
-> @@ -12,22 +13,27 @@ buildPythonPackage rec {
-> [...]
->  
-> -  propagatedBuildInputs = [ alsaUtils libnotify loguru which ];
-> +  propagatedBuildInputs = [ loguru which ]
-> +    ++ lib.optionals stdenv.isLinux [ alsaUtils libnotify ];
->  
-> -  checkInputs = [ alsaUtils libnotify pytest which ];
-> +  checkInputs = [ pytest which ]
-> +    ++ lib.optionals stdenv.isLinux [ alsaUtils libnotify ];
+Hm.. rebased my fork to split the package and module into separate commits, but that made me "commiter" on every commit since then. Will try to untangle this locally.
 
-Then the final package should also not work correct and miss notify-send. Maybe we need to patch the path to the binary?
+Edit: fixed!
