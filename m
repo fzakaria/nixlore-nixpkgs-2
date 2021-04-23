@@ -1,27 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: substitute /bin/grep
-Date: Fri, 23 Apr 2021 23:06:11 +0000
-Message-ID: <120442.rc619535047@nixpkgs.nixlore.dev>
-In-Reply-To: <120442.patch.7748904754a1@nixpkgs.nixlore.dev>
-References: <120442@nixpkgs.nixlore.dev> <120442.patch.7748904754a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netbsd: Remove some env vars that are probably not needed.
+Date: Fri, 23 Apr 2021 23:07:01 +0000
+Message-ID: <120283.c825985597@nixpkgs.nixlore.dev>
+In-Reply-To: <120283@nixpkgs.nixlore.dev>
+References: <120283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120442#discussion_r619535047
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120283#issuecomment-825985597
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-> @@ -161,6 +161,7 @@ in rec {
->      preConfigure =''
->        substituteInPlace src/common/module.c --replace "/sbin/modinfo"  "modinfo"
->        substituteInPlace src/common/module.c --replace "/sbin/modprobe" "modprobe"
-> +      substituteInPlace src/common/module.c --replace "/bin/grep" "grep"
-
-```suggestion
-      substituteInPlace src/common/module.c \
-        --replace "/sbin/modinfo"  "modinfo" \
-        --replace "/sbin/modprobe" "modprobe" \
-        --replace "/bin/grep" "grep"
-```
+NetBSD changes are good.
+Don't think I'm really qualified to say anything about the stdenv changes other than that they seem to make sense from a stdenv user's PoV.
