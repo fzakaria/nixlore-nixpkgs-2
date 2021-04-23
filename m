@@ -1,20 +1,17 @@
-From: "acairncross" <acairncross@users.noreply.github.com>
+From: "nbren12" <nbren12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.onnx: 1.8.1 -> 1.9.0
-Date: Fri, 23 Apr 2021 19:04:01 +0000
-Message-ID: <120444.c825860496@nixpkgs.nixlore.dev>
-In-Reply-To: <120444@nixpkgs.nixlore.dev>
-References: <120444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dask: fix sandboxed builds
+Date: Fri, 23 Apr 2021 19:11:38 +0000
+Message-ID: <120310.c825864269@nixpkgs.nixlore.dev>
+In-Reply-To: <120310@nixpkgs.nixlore.dev>
+References: <120310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120444#issuecomment-825860496
-X-GitHub-Login: acairncross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120310#issuecomment-825864269
+X-GitHub-Login: nbren12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120444` [1](https://github.com/Mic92/nixpkgs-review)
+I opened a PR upstream: https://github.com/dask/dask/pull/7601.
 
-  2 packages built:
-
-- python38Packages.onnx
-- python39Packages.onnx
+Will I need to wait for this to be merged before using it here?
