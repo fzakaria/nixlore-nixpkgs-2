@@ -1,31 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Vulnerability fixups: libnbd: 1.7.5 -> 1.7.7; jasper: 2.0.28 -> 2.0.32
-Date: Fri, 23 Apr 2021 21:54:05 +0000
-Message-ID: <120466.c825944276@nixpkgs.nixlore.dev>
-In-Reply-To: <120466@nixpkgs.nixlore.dev>
-References: <120466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-picnic-api: init at 1.1.0
+Date: Fri, 23 Apr 2021 21:56:29 +0000
+Message-ID: <120469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120466#issuecomment-825944276
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120469
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120466` at e20ed325 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Python wrapper for the Picnic API
 
-  3 packages built successfully:
+https://github.com/MikeBrink/python-picnic-api
 
-- jasper
-- libnbd
-- poke
+This will become a Home Assistant dependency with the next release.
 
---------
+###### Things done
 
-Result of `nixpkgs-review pr 120466` at e20ed325 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  3 packages built successfully:
-
-- jasper
-- libnbd
-- poke
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120469
+base-commit: 66c672f3e91c695c9133e8bcf51034545ed220cd
