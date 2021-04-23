@@ -1,15 +1,24 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 101: privoxy-3.0.28: 9 advisories [7.5]
-Date: Fri, 23 Apr 2021 17:08:40 +0000
-Message-ID: <120410.c825795880@nixpkgs.nixlore.dev>
-In-Reply-To: <120410@nixpkgs.nixlore.dev>
-References: <120410@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 101: qemu-5.1.0: 3 advisories [6.0]
+Date: Fri, 23 Apr 2021 17:08:41 +0000
+Message-ID: <120411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120410#issuecomment-825795880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120411
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #116916, #90972
+[search](https://search.nix.gsc.io/?q=qemu&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=qemu+in%3Apath&type=Code)
+
+* [ ] [CVE-2021-3416](https://nvd.nist.gov/vuln/detail/CVE-2021-3416) CVSSv3=6.0 (nixos-20.09)
+* [ ] [CVE-2021-3409](https://nvd.nist.gov/vuln/detail/CVE-2021-3409) CVSSv3=5.7 (nixos-20.09)
+* [ ] [CVE-2021-3392](https://nvd.nist.gov/vuln/detail/CVE-2021-3392) CVSSv3=3.2 (nixos-20.09)
+
+Scanned versions: nixos-20.09: c7e905b6a97.
+
+Cc @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/120411
