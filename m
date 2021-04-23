@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.httplib2: disable test_timeout_subsequent on darwin
-Date: Fri, 23 Apr 2021 14:40:29 +0000
-Message-ID: <120343.c825705447@nixpkgs.nixlore.dev>
-In-Reply-To: <120343@nixpkgs.nixlore.dev>
-References: <120343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wallgen: init at unstable-2021-02-21
+Date: Fri, 23 Apr 2021 14:40:53 +0000
+Message-ID: <120340.rc619274737@nixpkgs.nixlore.dev>
+In-Reply-To: <120340.patch.64f937fa2af1@nixpkgs.nixlore.dev>
+References: <120340@nixpkgs.nixlore.dev> <120340.patch.64f937fa2af1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120343#issuecomment-825705447
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120340#discussion_r619274737
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good.  I don't know if there's a good way to test except by merging.
+> diff --git a/pkgs/applications/misc/wallgen/default.nix b/pkgs/applications/misc/wallgen/default.nix
+> @@ -0,0 +1,34 @@
+> +with import <nixpkgs> { };
+> +with pkgs.python3Packages;
+
+```suggestion
+{ lib, buildPythonPackage, fetchFromGitHub, pillow, click, cython, scipy, flask, gevent, numpy, scikitimage, loguru }:
+```
