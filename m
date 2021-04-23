@@ -1,15 +1,19 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] go_1_16: backport to release-20.09
-Date: Fri, 23 Apr 2021 20:55:04 +0000
-Message-ID: <116665.merged.1619211304@nixpkgs.nixlore.dev>
-In-Reply-To: <116665@nixpkgs.nixlore.dev>
-References: <116665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handlr: init at 0.5.0
+Date: Fri, 23 Apr 2021 23:21:42 +0000
+Message-ID: <116790.c825989530@nixpkgs.nixlore.dev>
+In-Reply-To: <116790@nixpkgs.nixlore.dev>
+References: <116790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116665
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116790#issuecomment-825989530
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 668ffa0e081d0f335b8521ddb8377a33d658ed37.
+Please, please, always investigate the reason why tests do not work. Handlr relies on `shared-mime-info` and a permissions problem during check phase is an indicator for improper HOME env var.
+
+Fixed in #120474 
+
+It also always makes sense to talk to the upstream developer. https://github.com/chmln/handlr/issues/35
