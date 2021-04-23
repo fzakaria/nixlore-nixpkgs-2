@@ -1,38 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.twitterapi: 2.7.1 -> 2.7.2
-Date: Fri, 23 Apr 2021 12:05:25 +0000
-Message-ID: <120332.patch.8001007e3147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twitterapi: 2.7.1 -> 2.7.2
+Date: Fri, 23 Apr 2021 12:13:29 +0000
+Message-ID: <120332.c825616054@nixpkgs.nixlore.dev>
 In-Reply-To: <120332@nixpkgs.nixlore.dev>
 References: <120332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120332/commits/8001007e3147cad33f02d9a8e724c95763ff1205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120332#issuecomment-825616054
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/twitterapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 120332` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/twitterapi/default.nix b/pkgs/development/python-modules/twitterapi/default.nix
-index 11f596e01d07..316709c20413 100644
---- a/pkgs/development/python-modules/twitterapi/default.nix
-+++ b/pkgs/development/python-modules/twitterapi/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "twitterapi";
--  version = "2.7.1";
-+  version = "2.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "geduldig";
-     repo = "TwitterAPI";
-     rev = "v${version}";
--    sha256 = "sha256-fLexFlnoh58b9q4mo9atGQmMttKytTfAYmaPj6xmPj8=";
-+    sha256 = "sha256-kSL+zAWn/6itBu4T1OcIbg4k5Asatgz/dqzbnlcsqkg=";
-   };
- 
-   propagatedBuildInputs = [
+  2 packages built:
+
+- python38Packages.twitterapi
+- python39Packages.twitterapi
