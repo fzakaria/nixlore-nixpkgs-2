@@ -1,30 +1,29 @@
-From: "zoedsoupe" <zoey.spessanha@outlook.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] update earthly maintainer alias
-Date: Fri, 23 Apr 2021 03:00:44 +0000
-Message-ID: <120292.patch.fa367e76bdf7@nixpkgs.nixlore.dev>
-In-Reply-To: <120292@nixpkgs.nixlore.dev>
-References: <120292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hunter: init at 1.3.5
+Date: Fri, 23 Apr 2021 03:01:02 +0000
+Message-ID: <120084.rc618906366@nixpkgs.nixlore.dev>
+In-Reply-To: <120084.patch.c14752e34573@nixpkgs.nixlore.dev>
+References: <120084@nixpkgs.nixlore.dev> <120084.patch.c14752e34573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120292/commits/fa367e76bdf7333a8663b1520dcf25886347588a
-X-GitHub-Login: zoedsoupe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120084#discussion_r618906366
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/earthly/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/hunter/default.nix b/pkgs/applications/misc/hunter/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "hunter";
+> +  version = "1.3.5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "06kellyjac";
 
-diff --git a/pkgs/development/tools/earthly/default.nix b/pkgs/development/tools/earthly/default.nix
-index a18b3b67fdc1..2d3a7b61929a 100644
---- a/pkgs/development/tools/earthly/default.nix
-+++ b/pkgs/development/tools/earthly/default.nix
-@@ -37,6 +37,6 @@ buildGoModule rec {
-     homepage = "https://earthly.dev/";
-     changelog = "https://github.com/earthly/earthly/releases/tag/v${version}";
-     license = licenses.bsl11;
--    maintainers = with maintainers; [ matdsoupe ];
-+    maintainers = with maintainers; [ zoedsoupe ];
-   };
- }
+```suggestion
+    owner = "rabite0";
+```
