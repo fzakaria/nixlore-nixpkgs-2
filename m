@@ -1,34 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.slack-sdk: 3.4.2 -> 3.5.0
-Date: Fri, 23 Apr 2021 07:33:22 +0000
-Message-ID: <120308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.slack-sdk: 3.4.2 -> 3.5.0
+Date: Fri, 23 Apr 2021 07:33:23 +0000
+Message-ID: <120308.patch.4be19f893be9@nixpkgs.nixlore.dev>
+In-Reply-To: <120308@nixpkgs.nixlore.dev>
+References: <120308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120308/commits/4be19f893be9a2981597c0c73daee85e877627f8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.5.0
-
-Change log: https://github.com/slackapi/python-slack-sdk/releases/tag/v3.5.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120308
-base-commit: 32a537cb73a58dd8fd86c78c30110ccc05056c41
+ pkgs/development/python-modules/slack-sdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/slack-sdk/default.nix b/pkgs/development/python-modules/slack-sdk/default.nix
+index 195bd720615c..9044ce19b5d8 100644
+--- a/pkgs/development/python-modules/slack-sdk/default.nix
++++ b/pkgs/development/python-modules/slack-sdk/default.nix
+@@ -21,14 +21,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "slack-sdk";
+-  version = "3.4.2";
++  version = "3.5.0";
+   disabled = !isPy3k;
+ 
+   src = fetchFromGitHub {
+     owner = "slackapi";
+     repo = "python-slack-sdk";
+     rev = "v${version}";
+-    sha256 = "sha256-AbQqe6hCy6Ke5lwKHFWLJlXv7HdDApYYK++SPNQ2Nxg=";
++    sha256 = "sha256-5ZBaF/6p/eOWjAmo+IlF9zCb9xBr2bP6suPZblRogUg=";
+   };
+ 
+   propagatedBuildInputs = [
