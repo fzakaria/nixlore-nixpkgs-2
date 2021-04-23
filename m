@@ -1,27 +1,15 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gomobile: init at 2020-06-22
-Date: Fri, 23 Apr 2021 09:21:41 +0000
-Message-ID: <116747.rc619073436@nixpkgs.nixlore.dev>
-In-Reply-To: <116747.rc618906966@nixpkgs.nixlore.dev>
-References: <116747@nixpkgs.nixlore.dev> <116747.rc618906966@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 100: openssh-8.4p1: 1 advisory [7.1]
+Date: Fri, 23 Apr 2021 17:38:38 +0000
+Message-ID: <116904.c825812946@nixpkgs.nixlore.dev>
+In-Reply-To: <116904@nixpkgs.nixlore.dev>
+References: <116904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116747#discussion_r619073436
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116904#issuecomment-825812946
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/gomobile/default.nix b/pkgs/development/mobile/gomobile/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +, androidPkgs ? androidenv.composeAndroidPackages {
-> +    includeNDK = true;
-> +    ndkVersion = "21.3.6528147"; # WARNING: 22.0.7026061 is broken.
-> +  } }:
-> +
-> +buildGoModule {
-> +  pname = "gomobile";
-> +  version = "2020-06-22";
-
-Done. Thanks!
+I think we can close this issue.
