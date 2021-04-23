@@ -1,39 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.slack-sdk: 3.4.2 -> 3.5.0
-Date: Fri, 23 Apr 2021 07:33:23 +0000
-Message-ID: <120308.patch.4be19f893be9@nixpkgs.nixlore.dev>
-In-Reply-To: <120308@nixpkgs.nixlore.dev>
-References: <120308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.rokuecp: init at 0.8.1
+Date: Fri, 23 Apr 2021 07:33:54 +0000
+Message-ID: <120284.c825457777@nixpkgs.nixlore.dev>
+In-Reply-To: <120284@nixpkgs.nixlore.dev>
+References: <120284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120308/commits/4be19f893be9a2981597c0c73daee85e877627f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120284#issuecomment-825457777
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/slack-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 120284` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/slack-sdk/default.nix b/pkgs/development/python-modules/slack-sdk/default.nix
-index 195bd720615c..9044ce19b5d8 100644
---- a/pkgs/development/python-modules/slack-sdk/default.nix
-+++ b/pkgs/development/python-modules/slack-sdk/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "slack-sdk";
--  version = "3.4.2";
-+  version = "3.5.0";
-   disabled = !isPy3k;
- 
-   src = fetchFromGitHub {
-     owner = "slackapi";
-     repo = "python-slack-sdk";
-     rev = "v${version}";
--    sha256 = "sha256-AbQqe6hCy6Ke5lwKHFWLJlXv7HdDApYYK++SPNQ2Nxg=";
-+    sha256 = "sha256-5ZBaF/6p/eOWjAmo+IlF9zCb9xBr2bP6suPZblRogUg=";
-   };
- 
-   propagatedBuildInputs = [
+  3 packages built:
+
+- home-assistant
+- python38Packages.rokuecp
+- python39Packages.rokuecp
