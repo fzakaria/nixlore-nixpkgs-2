@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Update Haskell package set to Stackage Nightly 2021-04-15 (plus other fixes)
-Date: Fri, 23 Apr 2021 15:16:07 +0000
-Message-ID: <119652.c825728714@nixpkgs.nixlore.dev>
-In-Reply-To: <119652@nixpkgs.nixlore.dev>
-References: <119652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 21.0.3 -> 21.1.1
+Date: Fri, 23 Apr 2021 15:20:02 +0000
+Message-ID: <119558.c825731285@nixpkgs.nixlore.dev>
+In-Reply-To: <119558@nixpkgs.nixlore.dev>
+References: <119558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119652#issuecomment-825728714
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119558#issuecomment-825731285
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @peti Just fyi, after it slipped through last week I have fixed the build failure of reflex-dom on master expecting that you would merge master into haskell-updates some time this week.
-
-I did merge the current `master` branch into this PR just now. Thanks a lot for the heads-up!
+`@@j_dri.so`: that looks like some bad substitution during patching.
