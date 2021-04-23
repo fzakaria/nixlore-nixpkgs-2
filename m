@@ -1,38 +1,33 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbsd.libkern: remove
-Date: Fri, 23 Apr 2021 17:24:34 +0000
-Message-ID: <120430.patch.554874700af4@nixpkgs.nixlore.dev>
-In-Reply-To: <120430@nixpkgs.nixlore.dev>
-References: <120430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terragrunt: 0.28.24 -> 0.29.0
+Date: Fri, 23 Apr 2021 17:28:29 +0000
+Message-ID: <120431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120430/commits/554874700af46b5b89697798acb78f733f825326
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120431
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libkern is only used as part of building the kernel.  There's no
-reason for us to have a seperate package for it.
----
- pkgs/os-specific/bsd/netbsd/default.nix | 7 -------
- 1 file changed, 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index d7ee21821090..6d01bff3b3e3 100644
---- a/pkgs/os-specific/bsd/netbsd/default.nix
-+++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -484,13 +484,6 @@ let
-     '';
-   };
- 
--  libkern = mkDerivation {
--    path = "lib/libkern";
--    version = "8.0";
--    sha256 = "1wirqr9bms69n4b5sr32g1b1k41hcamm7c9n7i8c440m73r92yv4";
--    meta.platforms = lib.platforms.netbsd;
--  };
--
-   column = mkDerivation {
-     path = "usr.bin/column";
-     version = "8.0";
+Bump terragrunt to `0.29.0`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120431
+base-commit: 8d0340aee5caac3807c58ad7fa4ebdbbdd9134d6
