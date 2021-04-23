@@ -1,15 +1,23 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "pborzenkov" <pborzenkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages_8_13.QuickChick: init at 1.5.0
-Date: Fri, 23 Apr 2021 06:57:37 +0000
-Message-ID: <119700.c825437049@nixpkgs.nixlore.dev>
-In-Reply-To: <119700@nixpkgs.nixlore.dev>
-References: <119700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alertmanager-bot: pass version and revision variables
+Date: Fri, 23 Apr 2021 06:57:51 +0000
+Message-ID: <120054.rc618983487@nixpkgs.nixlore.dev>
+In-Reply-To: <120054.rc618012657@nixpkgs.nixlore.dev>
+References: <120054@nixpkgs.nixlore.dev> <120054.rc618012657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119700#issuecomment-825437049
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120054#discussion_r618983487
+X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build coqPackages_8_13.QuickChick
+> diff --git a/pkgs/servers/monitoring/alertmanager-bot/default.nix b/pkgs/servers/monitoring/alertmanager-bot/default.nix
+> @@ -17,6 +17,8 @@ buildGoModule rec {
+>      sed "s;/templates/default.tmpl;$out/share&;" -i cmd/alertmanager-bot/main.go
+>    '';
+>  
+> +  buildFlagsArray = "-ldflags=-X main.Version=v${version} -X main.Revision=${src.rev}";
+> +
+
+Thanks!
