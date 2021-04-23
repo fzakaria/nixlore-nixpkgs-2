@@ -1,15 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sasquatch: 4.3 -> 4.4
-Date: Fri, 23 Apr 2021 07:08:49 +0000
-Message-ID: <119996.c825443399@nixpkgs.nixlore.dev>
-In-Reply-To: <119996@nixpkgs.nixlore.dev>
-References: <119996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] python3.pkgs.scancode-toolkit: init at 21.3.31
+Date: Fri, 23 Apr 2021 07:18:28 +0000
+Message-ID: <120009.rc618994629@nixpkgs.nixlore.dev>
+In-Reply-To: <120009.rc618963225@nixpkgs.nixlore.dev>
+References: <120009@nixpkgs.nixlore.dev> <120009.rc618963225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119996#issuecomment-825443399
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120009#discussion_r618994629
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Pamplemousse Do you perchance have any test cases for this? I want to make sure that I didn't break unsquashing LZMA / etc when I went the easy route of just incrementing the `#define`s (https://github.com/devttys0/sasquatch/issues/33#issuecomment-821858800).
+> diff --git a/pkgs/development/python-modules/intbitset/default.nix b/pkgs/development/python-modules/intbitset/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "44bca80b8cc702d5a56f0686f2bb5e028ab4d0c2c1761941589d46b7fa2c701c";
+> +  };
+> +
+> +  # fixes compilation on aarch64 and determinism (uses -march=core2 and
+> +  # -mtune=native)
+> +  postPatch = ''
+> +    sed '/extra_compile_args/d' -i setup.py
+
+Oh I see. Then it's fine.
