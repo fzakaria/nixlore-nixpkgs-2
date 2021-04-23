@@ -1,15 +1,27 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pymavlink: 2.4.14 -> 2.4.15
-Date: Fri, 23 Apr 2021 04:29:27 +0000
-Message-ID: <120139.c825377126@nixpkgs.nixlore.dev>
-In-Reply-To: <120139@nixpkgs.nixlore.dev>
-References: <120139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.notify-py: fix build on Darwin
+Date: Fri, 23 Apr 2021 04:35:12 +0000
+Message-ID: <120289.rc618931553@nixpkgs.nixlore.dev>
+In-Reply-To: <120289.rc618927128@nixpkgs.nixlore.dev>
+References: <120289@nixpkgs.nixlore.dev> <120289.rc618927128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120139#issuecomment-825377126
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120289#discussion_r618931553
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, done.
+> diff --git a/pkgs/development/python-modules/notify-py/default.nix b/pkgs/development/python-modules/notify-py/default.nix
+> @@ -12,22 +13,27 @@ buildPythonPackage rec {
+> [...]
+>  
+> -  propagatedBuildInputs = [ alsaUtils libnotify loguru which ];
+> +  propagatedBuildInputs = [ loguru which ]
+> +    ++ lib.optionals stdenv.isLinux [ alsaUtils libnotify ];
+>  
+> -  checkInputs = [ alsaUtils libnotify pytest which ];
+> +  checkInputs = [ pytest which ]
+> +    ++ lib.optionals stdenv.isLinux [ alsaUtils libnotify ];
+
+Then the final package should also not work correct and miss notify-send. Maybe we need to patch the path to the binary?
