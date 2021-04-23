@@ -1,57 +1,31 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fail2ban cannot find ipset binary
-Date: Fri, 23 Apr 2021 13:09:35 +0000
-Message-ID: <120338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] intel-gmmlib: 21.1.1 -> 21.1.2
+Date: Fri, 23 Apr 2021 13:20:46 +0000
+Message-ID: <120339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120338
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120339
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-when configured to use ipset actions fail2ban fails to ban because the action script cannot find the ipset binary.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-configure fail2ban to use `iptables-ipset-proto6` actions, then cause a ban (eg invalid ssh logins)
+###### Things done
 
-**Expected behavior**
-iptables rules and ipsets for the ban are created.
-
-**Screenshots**
-```
-Apr 23 14:52:48 .fail2ban-serve[483822]: fail2ban.actions [483822]: NOTICE [sshd] Restore Ban 135.181.198.14
-Apr 23 14:52:48 .fail2ban-serve[483822]: fail2ban.utils [483822]: ERROR 7fe267a803b0 -- exec: ipset create f2b-sshd hash:ip timeout 600
-                                         iptables -w -I INPUT -p tcp -m multiport --dports ssh -m set --match-set f2b-sshd src -j REJECT --reject-with icmp-port-unreachable
-Apr 23 14:52:48 .fail2ban-serve[483822]: fail2ban.utils [483822]: ERROR 7fe267a803b0 -- stderr: '/nix/store/jdi2v7ir1sr6vp7pc5x0nhb6lpcmg6xg-bash-4.4-p23/bin/sh: ipset: command not found'
-Apr 23 14:52:48 .fail2ban-serve[483822]: fail2ban.utils [483822]: ERROR 7fe267a803b0 -- stderr: "iptables v1.8.7 (legacy): Set f2b-sshd doesn't exist."
-Apr 23 14:52:48 .fail2ban-serve[483822]: fail2ban.utils [483822]: ERROR 7fe267a803b0 -- stderr: ''
-Apr 23 14:52:48 .fail2ban-serve[483822]: fail2ban.utils [483822]: ERROR 7fe267a803b0 -- stderr: "Try `iptables -h' or 'iptables --help' for more information."
-Apr 23 14:52:48 .fail2ban-serve[483822]: fail2ban.utils [483822]: ERROR 7fe267a803b0 -- returned 2
-Apr 23 14:52:48 .fail2ban-serve[483822]: fail2ban.actions [483822]: ERROR Failed to execute ban jail 'sshd' action 'iptables-ipset-proto6' info 'ActionInfo({'ip': '135.181.198.14', 'family': 'inet4', 'fid': <function Actions.ActionInfo.<lambda> at 0x7fe26761dee0>, 'raw-ticket': <function Actions.ActionInfo.<lambda> at 0x7fe26760c5e0>})': Error starting action Jail('sshd')/iptables-ipset-proto6: 'Script error'
-```
-**Additional context**
-
-**Notify maintainers**
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.29, NixOS, 21.05pre282878.652749c4ca7 (Okapi)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-21.05pre282878.652749c4ca7"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/120338
+GitHub: https://github.com/NixOS/nixpkgs/pull/120339
+base-commit: 112a3b08e9bcffa58e0f79af0072fc8273933b87
