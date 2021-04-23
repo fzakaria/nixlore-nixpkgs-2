@@ -1,31 +1,71 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zls: init at 0.1.0
-Date: Fri, 23 Apr 2021 19:39:18 +0000
-Message-ID: <120450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zls: init at 0.1.0
+Date: Fri, 23 Apr 2021 19:39:19 +0000
+Message-ID: <120450.patch.c0cca46ef08e@nixpkgs.nixlore.dev>
+In-Reply-To: <120450@nixpkgs.nixlore.dev>
+References: <120450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120450/commits/c0cca46ef08eb8af2d50a5b9087fafa0c43ba640
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120450
-base-commit: cbc9a5a0de110f634665ed5309697093d8bd6894
+ pkgs/development/tools/zls/default.nix | 32 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/tools/zls/default.nix
+
+diff --git a/pkgs/development/tools/zls/default.nix b/pkgs/development/tools/zls/default.nix
+new file mode 100644
+index 000000000000..6adf3a2ae9b7
+--- /dev/null
++++ b/pkgs/development/tools/zls/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, lib, fetchFromGitHub, zig }:
++
++stdenv.mkDerivation rec {
++  pname = "zls";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "zigtools";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-A4aOdmlIxBUeKyczzLxH4y1Rl9TgE1EeiKGbWY4p/00=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [ zig ];
++
++  preBuild = ''
++    export HOME=$TMPDIR
++  '';
++
++  installPhase = ''
++    zig build -Drelease-safe --prefix $out install
++  '';
++
++  meta = with lib; {
++    description = "Zig LSP implementation + Zig Language Server";
++    changelog = "https://github.com/zigtools/zls/releases/tag/${version}";
++    homepage = "https://github.com/zigtools/zls";
++    license = [ licenses.mit ];
++    maintainers = with maintainers; [ fortuneteller2k ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 75dc83b72562..6bde5236e719 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13693,6 +13693,8 @@ in
+ 
+   ytt = callPackage ../development/tools/ytt {};
+ 
++  zls = callPackage ../development/tools/zls { };
++
+   zydis = callPackage ../development/libraries/zydis { };
+ 
+   winpdb = callPackage ../development/tools/winpdb { };
