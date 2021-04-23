@@ -1,17 +1,33 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonImportsCheckPhase: run {pre,post}PythonImportsCheck
-Date: Fri, 23 Apr 2021 06:42:33 +0000
-Message-ID: <120300.c825429021@nixpkgs.nixlore.dev>
-In-Reply-To: <120300@nixpkgs.nixlore.dev>
-References: <120300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trilium: 0.46.7 -> 0.46.9
+Date: Fri, 23 Apr 2021 06:48:03 +0000
+Message-ID: <120305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120300#issuecomment-825429021
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120305
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a reason why `pythonImportsCheckPhase` runs before `preCheck`? I'd think it should be the other way around, since it's "just another check".
+###### Motivation for this change
 
-IMHO, a better patch would be to fix that ordering issue, rather than possible running `preCheck` multiple times, or adding yet another pre* phase.
+https://github.com/zadam/trilium/releases/tag/v0.46.9
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution (and most functionality) of all binary files
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120305
+base-commit: c21475e7e8aeaa38b13af380c64da59690056086
