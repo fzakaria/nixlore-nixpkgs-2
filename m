@@ -1,17 +1,32 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] agdaPackages.standard-library: 1.5 -> 1.6
-Date: Fri, 23 Apr 2021 15:35:31 +0000
-Message-ID: <120180.c825741184@nixpkgs.nixlore.dev>
-In-Reply-To: <120180@nixpkgs.nixlore.dev>
-References: <120180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openvpn3: init at 13_beta
+Date: Fri, 23 Apr 2021 15:38:23 +0000
+Message-ID: <120352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120180#issuecomment-825741184
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120352
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also confirm that everything works. Thank you @turion for your work!
+###### Motivation for this change
+Closes https://github.com/NixOS/nixpkgs/issues/120116
 
-I really liked how we approached this release: Already with the advent of the rc1 of the new stdlib, we opened issues/pull requests at the libraries we are providing, so that when the release happened, the libraries were already ready and we could simply bump the version numbers.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120352
+base-commit: 5f62445e1ea0618543cbd5a0fa390c30de81f90b
