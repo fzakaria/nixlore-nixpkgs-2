@@ -1,39 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.dask: remove superfluous disabledTests
-Date: Fri, 23 Apr 2021 09:31:37 +0000
-Message-ID: <120318.patch.acffa671a949@nixpkgs.nixlore.dev>
-In-Reply-To: <120318@nixpkgs.nixlore.dev>
-References: <120318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Convert contributing/* to markdown
+Date: Fri, 23 Apr 2021 09:44:43 +0000
+Message-ID: <120298.c825538981@nixpkgs.nixlore.dev>
+In-Reply-To: <120298@nixpkgs.nixlore.dev>
+References: <120298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120318/commits/acffa671a949ae68296b48785112272ec8a772cc
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120298#issuecomment-825538981
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dask/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index 1c6d37681a68..55ba3ad6ba7f 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , bokeh
- , buildPythonPackage
- , fetchpatch
-@@ -77,9 +78,7 @@ buildPythonPackage rec {
-     "-m 'not network'"
-   ];
- 
--  disabledTests = [
--    "test_annotation_pack_unpack"
--    "test_annotations_blockwise_unpack"
-+  disabledTests = lib.optionals stdenv.isDarwin [
-     # this test requires features of python3Packages.psutil that are
-     # blocked in sandboxed-builds
-     "test_auto_blocksize_csv"
+I didn't want to add persistent checks to the build, just make sure the new result is close enough to the old one. I'm afraid I'd break something unwittingly and wouldn't even notice, because it's tons of text to go through. But if looking over it is good enough for you, it's sure good enough for me.
