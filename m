@@ -1,42 +1,27 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "nbren12" <nbren12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trilium: 0.46.7 -> 0.46.9
-Date: Fri, 23 Apr 2021 06:48:04 +0000
-Message-ID: <120305.patch.f0d62515f16f@nixpkgs.nixlore.dev>
-In-Reply-To: <120305@nixpkgs.nixlore.dev>
-References: <120305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gcsfs: init at 2021.04.0
+Date: Fri, 23 Apr 2021 06:50:14 +0000
+Message-ID: <120173.rc618979580@nixpkgs.nixlore.dev>
+In-Reply-To: <120173.rc618969844@nixpkgs.nixlore.dev>
+References: <120173@nixpkgs.nixlore.dev> <120173.rc618969844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120305/commits/f0d62515f16fc0f9d3956a7ddbd73be1eef34e74
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120173#discussion_r618979580
+X-GitHub-Login: nbren12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/trilium/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/gcsfs/default.nix b/pkgs/development/python-modules/gcsfs/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  version = "2021.04.0";
+> +
+> +  # github sources needed for test data
+> +  src = fetchFromGitHub {
+> +    owner = "dask";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "sha256-qwLi4+rNSAneQbbq2ljf58jDluVo6b/2SUwUNpFb1/Y=";
 
-diff --git a/pkgs/applications/office/trilium/default.nix b/pkgs/applications/office/trilium/default.nix
-index 32c9dc79d671..dab4367b3ae4 100644
---- a/pkgs/applications/office/trilium/default.nix
-+++ b/pkgs/applications/office/trilium/default.nix
-@@ -19,16 +19,16 @@ let
-     maintainers = with maintainers; [ fliegendewurst ];
-   };
- 
--  version = "0.46.7";
-+  version = "0.46.9";
- 
-   desktopSource = {
-     url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.tar.xz";
--    sha256 = "0saqj32jcb9ga418bpdxy93hf1z8nmwzf76rfgnnac7286ciyinr";
-+    sha256 = "1qpk5z8w4wbkxs1lpnz3g8w30zygj4wxxlwj6gp1pip09xgiksm9";
-   };
- 
-   serverSource = {
-     url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-server-${version}.tar.xz";
--    sha256 = "0b9bbm1iyaa5wf758085m6kfbq4li1iimj11ryf9xv9fzrbc4gvs";
-+    sha256 = "1n8g7l6hiw9bhzylvzlfcn2pk4i8pqkqp9lj3lcxwwqb8va52phg";
-   };
- 
- in {
+Weird. I wonder if upstream moved the tag to another commit. I've updated it.
