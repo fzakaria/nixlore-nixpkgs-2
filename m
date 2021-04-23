@@ -1,15 +1,33 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "90-008" <90-008@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: use a variety of different Tesseract settings for OCR
-Date: Fri, 23 Apr 2021 20:04:02 +0000
-Message-ID: <120349.merged.1619208242@nixpkgs.nixlore.dev>
-In-Reply-To: <120349@nixpkgs.nixlore.dev>
-References: <120349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.hydrus: 434 -> 436
+Date: Fri, 23 Apr 2021 20:06:39 +0000
+Message-ID: <120451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120349
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120451
+X-GitHub-Login: 90-008
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e4f8b06f5e396df212474f497ba77d5157a6ef2.
+###### Motivation for this change
+
+Update hydrus to v436
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120451
+base-commit: 68e02d17576d420b10eb5a92c53b02054bc6712e
