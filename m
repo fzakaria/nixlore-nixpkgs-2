@@ -1,35 +1,31 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] netbsd.libterminfo: add missing $makeFlags
-Date: Fri, 23 Apr 2021 12:48:26 +0000
-Message-ID: <120335.patch.00d92f204110@nixpkgs.nixlore.dev>
-In-Reply-To: <120335@nixpkgs.nixlore.dev>
-References: <120335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] radicale: use pytestCheckHook
+Date: Fri, 23 Apr 2021 12:49:08 +0000
+Message-ID: <120336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120335/commits/00d92f2041106d38da18f6dcd9d49c64cf0d3fb8
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120336
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/bsd/netbsd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index 64cf3214d5ec..13ae4fa37497 100644
---- a/pkgs/os-specific/bsd/netbsd/default.nix
-+++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -602,10 +602,10 @@ in lib.makeScopeWithSplicing
-         --replace '#include <curses.h>' 'void use_env(bool);'
-     '';
-     postBuild = ''
--      make -C $BSDSRCDIR/share/terminfo BINDIR=$out/share
-+      make -C $BSDSRCDIR/share/terminfo $makeFlags BINDIR=$out/share
-     '';
-     postInstall = ''
--      make -C $BSDSRCDIR/share/terminfo BINDIR=$out/share install
-+      make -C $BSDSRCDIR/share/terminfo $makeFlags BINDIR=$out/share install
-     '';
-     extraPaths = with self; [
-       (fetchNetBSD "share/terminfo" "8.0" "18db0fk1dw691vk6lsm6dksm4cf08g8kdm0gc4052ysdagg2m6sm")
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120336
+base-commit: 112a3b08e9bcffa58e0f79af0072fc8273933b87
