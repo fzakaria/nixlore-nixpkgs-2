@@ -1,23 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.angr: don't override unicorn
-Date: Fri, 23 Apr 2021 10:24:58 +0000
-Message-ID: <120113.c825561676@nixpkgs.nixlore.dev>
-In-Reply-To: <120113@nixpkgs.nixlore.dev>
-References: <120113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/sshguard: restart sshguard when services/backend changes
+Date: Fri, 23 Apr 2021 10:26:40 +0000
+Message-ID: <120324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120113#issuecomment-825561676
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120324
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We all agree that overriding is a last resort. Nobody wants it and everybody tries to avoid it but it helps to keep things functional. In a perfect world no pinning would be needed.
+backends changing shouldn't be very likely, but services may well change. we
+should restart sshguard from nixos-rebuild instead of merely plopping down a new
+config file and waiting for the user to restart sshguard.
 
-The requirement was relaxed but it was not enough. Thus, the overriding was introduced. The overriding of `unicorn` allows `angr` to work properly ( `1.0.2-rc4` is a release that is confirmed to work at the moment). I'm wondering how the ["Overriding Python packages"](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#overriding-python-packages) section fits in but from my point of view is the use case here a match.
+###### Motivation for this change
 
-I guess that `nix-shell` will detect a possible collisions if another `unicorn` release is pulled-in. Sure, there are other ways to get two different releases of a Python package into your environment like you could do in a classical `venv`.
+fix #120282
 
-> So is there any objection to merging this?
+###### Things done
 
-Removing the override breaks `angr` in a non-transparent way. This should be merged when the [fix](https://github.com/angr/angr/pull/2552) arrives.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120324
+base-commit: 638936f65785aaebfb96990604b984d0eb0bfedd
