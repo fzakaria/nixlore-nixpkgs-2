@@ -1,45 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binwalk: 2.2.0 -> 2.3.1
-Date: Sat, 24 Apr 2021 12:20:20 +0000
-Message-ID: <120519.c826084663@nixpkgs.nixlore.dev>
-In-Reply-To: <120519@nixpkgs.nixlore.dev>
-References: <120519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] treefmt: init at 0.1.1
+Date: Sat, 24 Apr 2021 12:27:33 +0000
+Message-ID: <120521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120519#issuecomment-826084663
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120521
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120519` at 8e3a5744 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  4 packages built successfully:
+In the long term, format all of nixpkgs.
 
-- binwalk (python38Packages.binwalk)
-- python38Packages.binwalk-full
-- python39Packages.binwalk
-- python39Packages.binwalk-full
+###### Things done
 
-  1 suggestion:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license.
-
-Near pkgs/development/python-modules/binwalk/default.nix:52:3:
-```
-   |
-52 |   meta = with lib; {
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 120519` at 7d924d6d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built successfully:
-
-- binwalk (python38Packages.binwalk)
-- python38Packages.binwalk-full
-- python39Packages.binwalk
-- python39Packages.binwalk-full
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120521
+base-commit: abd57b544e59b54a24f930899329508aa3ec3b17
