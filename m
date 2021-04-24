@@ -1,20 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buck: use jdk8
-Date: Sat, 24 Apr 2021 19:46:51 +0000
-Message-ID: <120559.c826144159@nixpkgs.nixlore.dev>
-In-Reply-To: <120559@nixpkgs.nixlore.dev>
-References: <120559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.angr: extend pythonImportsCheck
+Date: Sat, 24 Apr 2021 20:02:51 +0000
+Message-ID: <120561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120559#issuecomment-826144159
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120561
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wonder if this PR is still needed for the most recent version: [facebook/buck#2037](https://github.com/facebook/buck/issues/2037)
+###### Motivation for this change
 
-last stable release was from January,  those changes are from feburary.
+###### Things done
 
-https://github.com/NixOS/nixpkgs/issues/120557#issuecomment-826135485
-> Until they make a stable release with those changes included, we will just use jdk8
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120561
+base-commit: 7b2982e22eb3ca5016161abc0946f88bb43b1e09
