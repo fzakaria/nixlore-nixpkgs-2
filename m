@@ -1,19 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zookeeper: 3.6.2 -> 3.6.3
-Date: Sat, 24 Apr 2021 11:40:54 +0000
-Message-ID: <120511.r644025345@nixpkgs.nixlore.dev>
-In-Reply-To: <120511@nixpkgs.nixlore.dev>
-References: <120511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] libutp: init at unstable-2018-05-15
+Date: Sat, 24 Apr 2021 11:42:15 +0000
+Message-ID: <120512.rc619648496@nixpkgs.nixlore.dev>
+In-Reply-To: <120512.patch.a5ff7eed5477@nixpkgs.nixlore.dev>
+References: <120512@nixpkgs.nixlore.dev> <120512.patch.a5ff7eed5477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120511#pullrequestreview-644025345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120512#discussion_r619648496
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libutp/default.nix b/pkgs/development/libraries/libutp/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "libutp";
+> +  version = "0.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "transmission";
+> +    repo = "${pname}";
 
-diff LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+    repo = pname;
+```
