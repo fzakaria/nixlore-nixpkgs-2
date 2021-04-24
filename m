@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tqdm: 4.58.0 -> 4.60.0
-Date: Sat, 24 Apr 2021 00:20:44 +0000
-Message-ID: <119623.merged.1619223644@nixpkgs.nixlore.dev>
-In-Reply-To: <119623@nixpkgs.nixlore.dev>
-References: <119623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cue: 0.3.0 -> 0.3.2
+Date: Sat, 24 Apr 2021 00:52:59 +0000
+Message-ID: <119926.rc619556488@nixpkgs.nixlore.dev>
+In-Reply-To: <119926.rc616857023@nixpkgs.nixlore.dev>
+References: <119926@nixpkgs.nixlore.dev> <119926.rc616857023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119623
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119926#discussion_r619556488
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8019e661aba616fba19a7ea21eae4fd832f3941d.
+> diff --git a/pkgs/development/tools/cue/default.nix b/pkgs/development/tools/cue/default.nix
+> @@ -2,12 +2,12 @@
+> [...]
+>    src = fetchgit {
+>      url = "https://cue.googlesource.com/cue";
+>      rev = "v${version}";
+> -    sha256 = "1h3809xgmn7dr57i3cnifr7r555i3zh3kfsv0gxa9nd7068w19xm";
+> +    sha256 = "0rfgpq4dyd3zm07vcjzn5vv0dhvvryrarxc50sd2pxagbq5cqc8l";
+>    };
+>  
+>    vendorSha256 = "10kvss23a8a6q26a7h1bqc3i0nskm2halsvc9wdv9zf9qsz7zjkp";
+
+They strip debugging symbols.
