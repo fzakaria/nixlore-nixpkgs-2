@@ -1,17 +1,19 @@
-From: "Melkor333" <Melkor333@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 101: upx-3.96: 1 advisory [6.6]
-Date: Sat, 24 Apr 2021 10:10:29 +0000
-Message-ID: <120428.c826069478@nixpkgs.nixlore.dev>
-In-Reply-To: <120428@nixpkgs.nixlore.dev>
-References: <120428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns-recursor: 4.4.2 -> 4.4.3
+Date: Sat, 24 Apr 2021 10:13:52 +0000
+Message-ID: <120509.r644019541@nixpkgs.nixlore.dev>
+In-Reply-To: <120509@nixpkgs.nixlore.dev>
+References: <120509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120428#issuecomment-826069478
-X-GitHub-Login: Melkor333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120509#pullrequestreview-644019541
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixing commit: https://github.com/upx/upx/commit/3781df9da23840e596d5e9e8493f22666802fe6c
+Approved.
 
-The fix isn't in a new release yet. I wouldn't consider this bug as critical as it can "only" cause a Denial of Service. IMO wait for upstream is the way to go.
+diff LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
