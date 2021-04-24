@@ -1,36 +1,44 @@
-From: "midchildan" <git@midchildan.org>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cryfs: disable tests on Darwin
-Date: Sat, 24 Apr 2021 07:57:08 +0000
-Message-ID: <120496.patch.755633ea5489@nixpkgs.nixlore.dev>
-In-Reply-To: <120496@nixpkgs.nixlore.dev>
-References: <120496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.survey: 3.4.2 -> 3.4.3
+Date: Sat, 24 Apr 2021 07:57:42 +0000
+Message-ID: <120497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120496/commits/755633ea54894e8f50a038c1e619e509d51bb93f
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120497
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests [require macFUSE to be installed][1] on Darwin. This change
-disable the tests because Hydra doesn't have it installed.
+###### Motivation for this change
 
-[1]: https://github.com/NixOS/nixpkgs/blob/master/doc/builders/packages/fuse.section.md
+Bugfix release.
+Also add version constraint as listed on PyPi.
+
+###### Things done
+
+```
+$ nixpkgs-review wip
+[...]
+6 packages updated:
+maestral maestral-qt python3.8-maestral python38Packages.survey (3.4.2 → 3.4.3) python3.9-maestral python39Packages.survey (3.4.2 → 3.4.3)
+[...]
+5 packages built:
+maestral maestral-gui python38Packages.survey python39Packages.maestral python39Packages.survey
+```
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/filesystems/cryfs/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/filesystems/cryfs/default.nix b/pkgs/tools/filesystems/cryfs/default.nix
-index a0dc3124159e..0da6c4c20994 100644
---- a/pkgs/tools/filesystems/cryfs/default.nix
-+++ b/pkgs/tools/filesystems/cryfs/default.nix
-@@ -62,7 +62,8 @@ stdenv.mkDerivation rec {
-     "-DBUILD_TESTING:BOOL=${if doCheck then "TRUE" else "FALSE"}"
-   ] ++ lib.optional doCheck "-DCMAKE_PREFIX_PATH=${gtest.dev}/lib/cmake";
- 
--  doCheck = true;
-+  # macFUSE needs to be installed for the test to succeed on Darwin
-+  doCheck = !stdenv.isDarwin;
- 
-   checkPhase = ''
-     # Skip CMakeFiles directory and tests depending on fuse (does not work well with sandboxing)
+GitHub: https://github.com/NixOS/nixpkgs/pull/120497
+base-commit: 31014c4a2888cd4f782b0cba246f3b8036d63b30
