@@ -1,38 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdu: disable tests
-Date: Sat, 24 Apr 2021 05:27:37 +0000
-Message-ID: <120491.patch.b22752a77084@nixpkgs.nixlore.dev>
-In-Reply-To: <120491@nixpkgs.nixlore.dev>
-References: <120491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/radicale: add settings option
+Date: Sat, 24 Apr 2021 05:34:16 +0000
+Message-ID: <120440.rc619592598@nixpkgs.nixlore.dev>
+In-Reply-To: <120440.rc619424922@nixpkgs.nixlore.dev>
+References: <120440@nixpkgs.nixlore.dev> <120440.rc619424922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120491/commits/b22752a770847cd8bb6f3396992b7cb373fa45f8
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120440#discussion_r619592598
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/gdu/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/networking/radicale.nix b/nixos/modules/services/networking/radicale.nix
+> @@ -84,9 +150,25 @@ in
+> [...]
+> +        ProtectControlGroups = true;
+> +        NoNewPrivileges = true;
+> +        ReadWritePaths = if
+> +          hasAttrByPath [ "storage" "filesystem_folder" ] cfg.settings
+> +        then
+> +          [ cfg.settings.storage.filesystem_folder ]
+> +        else
+> +          [ "/var/lib/radicale/collections" ];
 
-diff --git a/pkgs/tools/system/gdu/default.nix b/pkgs/tools/system/gdu/default.nix
-index 348d635584fc..787702efff69 100644
---- a/pkgs/tools/system/gdu/default.nix
-+++ b/pkgs/tools/system/gdu/default.nix
-@@ -35,7 +35,14 @@ buildGoModule rec {
-     installManPage gdu.1
-   '';
- 
--  doCheck = !(stdenv.isAarch64 || stdenv.isDarwin);
-+  # tests fail with:
-+  #  dir_test.go:76:
-+  #              Error Trace:    dir_test.go:76
-+  #              Error:          Not equal:
-+  #                              expected: 0
-+  #                              actual  : 512
-+  #              Test:           TestFlags
-+  doCheck = false;
- 
-   meta = with lib; {
-     description = "Disk usage analyzer with console interface";
+Oh, true.
