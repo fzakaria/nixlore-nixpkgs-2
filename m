@@ -1,38 +1,28 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkvtoolnix: 55.0.0 -> 56.0.0
-Date: Sat, 24 Apr 2021 12:34:52 +0000
-Message-ID: <120522.patch.60b30e4ef6be@nixpkgs.nixlore.dev>
-In-Reply-To: <120522@nixpkgs.nixlore.dev>
-References: <120522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hunter: init at 1.3.5
+Date: Sat, 24 Apr 2021 12:35:26 +0000
+Message-ID: <120084.rc619653809@nixpkgs.nixlore.dev>
+In-Reply-To: <120084.rc618906236@nixpkgs.nixlore.dev>
+References: <120084@nixpkgs.nixlore.dev> <120084.rc618906236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120522/commits/60b30e4ef6beb178af07f36776da878fff7ed596
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120084#discussion_r619653809
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mkvtoolnix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/hunter/default.nix b/pkgs/applications/misc/hunter/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "hunter";
+> +  version = "1.3.5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "06kellyjac";
+> +    repo = "hunter";
+> +    rev = "2484f0db580bed1972fd5000e1e949a4082d2f01";
 
-diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
-index d26acfd7c0b5..23bad049d6f8 100644
---- a/pkgs/applications/video/mkvtoolnix/default.nix
-+++ b/pkgs/applications/video/mkvtoolnix/default.nix
-@@ -13,13 +13,13 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "mkvtoolnix";
--  version = "55.0.0";
-+  version = "56.0.0";
- 
-   src = fetchFromGitLab {
-     owner  = "mbunkus";
-     repo   = "mkvtoolnix";
-     rev    = "release-${version}";
--    sha256 = "129azp4cpdd05f6072gkxdjj811aqs29nbw6v6qm8vv47gfvjcf7";
-+    sha256 = "0nhpp1zkggxqjj7lhj6as5mcjcz5yk3l1d1xcgs7i9153blam1yj";
-   };
- 
-   nativeBuildInputs = [
+I found something interesing: even if `owner = "rabite0"`, specifying the latest commit from 06kellyjac's fork results in fetching that version of the repo and it builds just fine.
+@SuperSandro2000 should I still have the extra commits as patches or is it fine to let the `rev` be the latest commit from that fork?
