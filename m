@@ -1,23 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lefthook: 0.7.2 -> 0.7.3
-Date: Sat, 24 Apr 2021 01:13:01 +0000
-Message-ID: <120346.rc619559231@nixpkgs.nixlore.dev>
-In-Reply-To: <120346.patch.53796929e315@nixpkgs.nixlore.dev>
-References: <120346@nixpkgs.nixlore.dev> <120346.patch.53796929e315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.notify-py: fix build on Darwin
+Date: Sat, 24 Apr 2021 01:14:34 +0000
+Message-ID: <120289.rc619559389@nixpkgs.nixlore.dev>
+In-Reply-To: <120289.patch.b552e4ada4f7@nixpkgs.nixlore.dev>
+References: <120289@nixpkgs.nixlore.dev> <120289.patch.b552e4ada4f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120346#discussion_r619559231
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120289#discussion_r619559389
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5950,9 +5950,6 @@ in
->    lbreakout2 = callPackage ../games/lbreakout2 { };
+> diff --git a/pkgs/development/python-modules/notify-py/default.nix b/pkgs/development/python-modules/notify-py/default.nix
+> @@ -1,33 +1,38 @@
+> [...]
 >  
->    lefthook = callPackage ../applications/version-management/git-and-tools/lefthook {
+> -  checkPhase = ''
+> -    pytest
+> +  # Tests search for "afplay" binary which is built in to MacOS and not available in nixpkgs
+> +  preCheck = ''
+> +    mkdir $TMP/bin
+> +    cp /usr/bin/afplay $TMP/bin
+> +    export PATH="$TMP/bin:$PATH"
 
-```suggestion
-  lefthook = callPackage ../applications/version-management/git-and-tools/lefthook { };
-```
+I don't know whether this is clever, awful, or both but this makes the tests pass on macOS, I even hear the ding sound play.
