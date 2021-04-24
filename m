@@ -1,38 +1,73 @@
-From: "James Landrein" <github@j4m3s.eu>
+From: "kfajdsl" <kfajdsl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubeconform: 0.4.6 -> 0.4.7
-Date: Sat, 24 Apr 2021 15:44:57 +0000
-Message-ID: <120538.patch.5577ad584974@nixpkgs.nixlore.dev>
-In-Reply-To: <120538@nixpkgs.nixlore.dev>
-References: <120538@nixpkgs.nixlore.dev>
+Subject: steam-1.0.0.69 404 error when installing
+Date: Sat, 24 Apr 2021 15:49:25 +0000
+Message-ID: <120539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120538/commits/5577ad58497481f9736d7dc593884fc821484f14
-X-GitHub-Login: j4m3s-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120539
+X-GitHub-Login: kfajdsl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubeconform/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+The `steam` package fails to install, giving a 404 error. I'm using nixos-unstable.
 
-diff --git a/pkgs/applications/networking/cluster/kubeconform/default.nix b/pkgs/applications/networking/cluster/kubeconform/default.nix
-index ca5e30154da4..c62cbb2a67a7 100644
---- a/pkgs/applications/networking/cluster/kubeconform/default.nix
-+++ b/pkgs/applications/networking/cluster/kubeconform/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "kubeconform";
--  version = "0.4.6";
-+  version = "0.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "yannh";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-lduHYYskEPUimEX54ymOyo5jY7GGBB42YTefDMNS4qo=";
-+    sha256 = "sha256-ahVdKMx3u2KnJ30wi9rV8JCVg9wPmbgdrtG8IpWWlCs=";
-   };
- 
-   vendorSha256 = null;
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-env -iA nixos.steam`
+
+**Expected behavior**
+Steam successfully installs.
+
+**Actual behavior**
+The following output is given:
+```
+...
+building '/nix/store/12l3lkzsihr61066v6z9m71ghapj4b4f-steam_1.0.0.69.tar.gz.drv'...
+building '/nix/store/0wbm7i851ywca3xk3xh0kdrza26cvkmm-steam-runtime-0.20201203.1.drv'...
+building '/nix/store/i13s2dq882k0c02ibxlys2l2wch1ibj3-steam-runtime-0.20201203.1.drv'...
+
+trying https://repo.steampowered.com/steam/pool/steam/s/steam/steam_1.0.0.69.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404
+error: cannot download steam_1.0.0.69.tar.gz from any mirror
+builder for '/nix/store/12l3lkzsihr61066v6z9m71ghapj4b4f-steam_1.0.0.69.tar.gz.drv' failed with exit code 1
+cannot build derivation '/nix/store/8md8808rprpj5zylhc47zlwqn4bs1zj9-steam-original-1.0.0.69.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/a24ngp4grqmlgmds6wcdk6vvznc8qg1f-steam.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/a24ngp4grqmlgmds6wcdk6vvznc8qg1f-steam.drv' failed
+```
+**Additional context**
+https://repo.steampowered.com/steam/pool/steam/s/steam/ seems to only have `steam_1.0.0.61.tar.gz` and `steam_1.0.0.70.tar.gz`.
+
+Maybe switch to https://repo.steampowered.com/steam/archive/stable/steam_1.0.0.69.tar.gz? This is taken from https://repo.steampowered.com/steam/:
+
+> The apt package pool in pool/ only contains the newest stable release and the newest beta. Use the version-numbered releases in archive/stable/ or archive/beta/ if you need a stable URL (in Arch PKGBUILDs, Gentoo ebuilds, etc.) or if you need to scan a directory listing to watch for new releases (in debian/watch etc.).
+
+**Notify maintainers**
+
+@jagajaga
+@jonringer
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.11.14, NixOS, 21.05pre283883.d235056d6d6 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(sahan): `"home-manager, nixos-unstable-21.05pre283883.d235056d6d6"`
+ - channels(root): `"nixos-21.05pre283883.d235056d6d6"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+attribute:
+steam
+module:
+programs.steam
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/120539
