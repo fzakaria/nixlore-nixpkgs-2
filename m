@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 101: clamav-0.102.4: 1 advisory [5.5]
-Date: Sat, 24 Apr 2021 12:36:11 +0000
-Message-ID: <120365.closed.1619267771@nixpkgs.nixlore.dev>
-In-Reply-To: <120365@nixpkgs.nixlore.dev>
-References: <120365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treefmt: init at 0.1.1
+Date: Sat, 24 Apr 2021 12:36:16 +0000
+Message-ID: <120521.c826086527@nixpkgs.nixlore.dev>
+In-Reply-To: <120521@nixpkgs.nixlore.dev>
+References: <120521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120365
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120521#issuecomment-826086527
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 120521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- treefmt
