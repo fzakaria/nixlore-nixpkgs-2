@@ -1,41 +1,32 @@
-From: "HolgerPeters" <HolgerPeters@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Buck built with wrong JDK version
-Date: Sat, 24 Apr 2021 18:08:45 +0000
-Message-ID: <120557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solr: 8.6.3 -> 8.9.0
+Date: Sat, 24 Apr 2021 18:19:48 +0000
+Message-ID: <120556.c826133468@nixpkgs.nixlore.dev>
+In-Reply-To: <120556@nixpkgs.nixlore.dev>
+References: <120556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120557
-X-GitHub-Login: HolgerPeters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120556#issuecomment-826133468
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Buck build system is packaged with the wrong JDK it seems
+Result of `nixpkgs-review pr 120556` at 5a8899a5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- solr
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/search/solr/default.nix:14:3:
 ```
-% buck
-Error: A JNI error has occurred, please check your installation and try again
-Exception in thread "main" java.lang.Error: java.lang.NullPointerException
-	at java.base/java.nio.file.FileSystems$DefaultFileSystemHolder.getDefaultProvider(FileSystems.java:133)
-	< snip >
-	... 34 more
-You're using Java 11, but Buck requires Java 8.
+   |
+14 |   installPhase = ''
+   |   ^
 ```
-# Additional context
-
-PR #119247 introduced a bump in JDK version, see (https://github.com/NixOS/nixpkgs/pull/119247#pullrequestreview-642420243).
-
-@jonringer @marsam @jgertm
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/120557
