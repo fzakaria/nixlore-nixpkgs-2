@@ -1,17 +1,15 @@
-From: "yaymukund" <yaymukund@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: PipeWire status tracking issue
-Date: Sat, 24 Apr 2021 09:56:49 +0000
-Message-ID: <102547.c826067587@nixpkgs.nixlore.dev>
+Date: Sat, 24 Apr 2021 11:28:19 +0000
+Message-ID: <102547.c826078738@nixpkgs.nixlore.dev>
 In-Reply-To: <102547@nixpkgs.nixlore.dev>
 References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-826067587
-X-GitHub-Login: yaymukund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-826078738
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> if there are helpful configuration snippets a good place to put that is on [the wiki](https://nixos.wiki)
-
-Ok, I made https://nixos.wiki/wiki/Pipewire
+I have moved the page to the proper name PipeWire, and added a low latency configuration example and a bit of walkthrough. I may add further sections like tweaking rtprio and other stuff.
