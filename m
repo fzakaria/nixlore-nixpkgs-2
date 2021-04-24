@@ -1,29 +1,43 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/19] akonadi: fix path to kio_version.h
-Date: Sat, 24 Apr 2021 11:01:44 +0000
-Message-ID: <120514.patch.13cb2b00e8ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/19] kmailtransport: add qtkeychain to buildInputs
+Date: Sat, 24 Apr 2021 11:01:45 +0000
+Message-ID: <120514.patch.c96ac6d9a88b@nixpkgs.nixlore.dev>
 In-Reply-To: <120514@nixpkgs.nixlore.dev>
 References: <120514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120514/commits/13cb2b00e8ef8cb86612ed265eb3ffa6d154005c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120514/commits/c96ac6d9a88b5bc476e2238eabd6ba42526ee18a
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/akonadi/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/kde/kmailtransport.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/akonadi/default.nix b/pkgs/applications/kde/akonadi/default.nix
-index c860586e7164..f4e4c8223509 100644
---- a/pkgs/applications/kde/akonadi/default.nix
-+++ b/pkgs/applications/kde/akonadi/default.nix
-@@ -34,5 +34,6 @@ mkDerivation {
-     ''-DNIXPKGS_POSTGRES_PG_UPGRADE=\"\"''
-     ''-DNIXPKGS_POSTGRES_INITDB=\"\"''
-     ''-DNIX_OUT=\"${placeholder "out"}\"''
-+    ''-I${lib.getDev kio}/include/KF5''  # Fixes: kio_version.h: No such file or directory
-   ];
+diff --git a/pkgs/applications/kde/kmailtransport.nix b/pkgs/applications/kde/kmailtransport.nix
+index 5efdc959afb5..976bd634e66a 100644
+--- a/pkgs/applications/kde/kmailtransport.nix
++++ b/pkgs/applications/kde/kmailtransport.nix
+@@ -3,7 +3,7 @@
+   extra-cmake-modules, kdoctools,
+   akonadi, akonadi-mime, cyrus_sasl, kcmutils,
+   ki18n, kio, kmime, kwallet, ksmtp, libkgapi,
+-  kcalendarcore, kcontacts
++  kcalendarcore, kcontacts, qtkeychain, libsecret
+ }:
+ 
+ mkDerivation {
+@@ -13,7 +13,10 @@ mkDerivation {
+     maintainers = kdepimTeam;
+   };
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+-  buildInputs = [ akonadi kcmutils ki18n kio ksmtp libkgapi kcalendarcore kcontacts ];
++  buildInputs = [
++    akonadi kcmutils ki18n kio ksmtp libkgapi kcalendarcore kcontacts
++    qtkeychain libsecret
++  ];
+   propagatedBuildInputs = [ akonadi-mime cyrus_sasl kmime kwallet ];
+   outputs = [ "out" "dev" ];
  }
