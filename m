@@ -1,19 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ajour: 1.0.0 -> 1.1.0
-Date: Sat, 24 Apr 2021 10:16:57 +0000
-Message-ID: <120477.c826070306@nixpkgs.nixlore.dev>
-In-Reply-To: <120477@nixpkgs.nixlore.dev>
-References: <120477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] manim: remove old manim(lib) package and init at 0.15.2
+Date: Sat, 24 Apr 2021 10:17:05 +0000
+Message-ID: <120479.rc619639965@nixpkgs.nixlore.dev>
+In-Reply-To: <120479.r644019612@nixpkgs.nixlore.dev>
+References: <120479@nixpkgs.nixlore.dev> <120479.r644019612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120477#issuecomment-826070306
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120479#discussion_r619639965
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120477` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/manimpango/default.nix b/pkgs/development/python-modules/manimpango/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  patches = [ ./pangocairo.patch ];
+> +
+> +  # checks fail until manim is installed
+> +  doCheck = false;
+> +  checkInputs = [ pytest ];
+> +  checkPhase = ''
+> +    pytest
+> +  '';
 
-  1 package built:
-
-- ajour
+```suggestion
+  checkInputs = [ pytestCheckHook ];
+```
