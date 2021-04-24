@@ -1,16 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix make disk image automatic size
-Date: Sat, 24 Apr 2021 06:13:35 +0000
-Message-ID: <120489.c826042082@nixpkgs.nixlore.dev>
-In-Reply-To: <120489@nixpkgs.nixlore.dev>
-References: <120489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix clangd wrapper
+Date: Sat, 24 Apr 2021 06:14:31 +0000
+Message-ID: <120229.rc619596892@nixpkgs.nixlore.dev>
+In-Reply-To: <120229.rc619559095@nixpkgs.nixlore.dev>
+References: <120229@nixpkgs.nixlore.dev> <120229.rc619559095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120489#issuecomment-826042082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120229#discussion_r619596892
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess this could also revert the revert if it works? https://github.com/NixOS/nixpkgs/pull/120487
-I could test this on zfs with compression enabled.
+> diff --git a/pkgs/development/tools/clang-tools/wrapper b/pkgs/development/tools/clang-tools/wrapper
+> @@ -1,20 +1,27 @@
+> [...]
+> -export CPATH=${CPATH}${CPATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE})
+> -export CPATH=${CPATH}${CPATH:+':'}@libc_includes@
+> -export CPLUS_INCLUDE_PATH=${CPATH}${CPATH:+':'}@libcpp_includes@
+> +export CPATH=${CPATH}${CPATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
+> +					       $(<@clang@/nix-support/libc-cflags))
+> +export CPLUS_INCLUDE_PATH=${CPLUS_INCLUDE_PATH}${CPLUS_INCLUDE_PATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
+> +										      $(<@clang@/nix-support/libcxx-cxxflags) \
+> +										      $(<@clang@/nix-support/libc-cflags))
+
+I am surprised the editorconfig check is not picking this up.
