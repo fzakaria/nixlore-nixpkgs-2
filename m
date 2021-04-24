@@ -1,50 +1,31 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] mousai: init at 0.3.1
-Date: Sat, 24 Apr 2021 11:25:37 +0000
-Message-ID: <120515.patch.bb0319ac53fd@nixpkgs.nixlore.dev>
-In-Reply-To: <120515@nixpkgs.nixlore.dev>
-References: <120515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gimx: refactor
+Date: Sat, 24 Apr 2021 11:27:34 +0000
+Message-ID: <120516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120515/commits/bb0319ac53fd0f50b109ac0bb601e27273fa99e6
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120516
+X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mousai/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/mousai/default.nix b/pkgs/applications/audio/mousai/default.nix
-index 98d3a3bacac7..d632338bfbd8 100644
---- a/pkgs/applications/audio/mousai/default.nix
-+++ b/pkgs/applications/audio/mousai/default.nix
-@@ -14,14 +14,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "mousai";
--  version = "0.2.0";
-+  version = "0.3.1";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "SeaDve";
-     repo = "Mousai";
-     rev = "v${version}";
--    sha256 = "10g3wj9yy15yzyfa1l96i97i3k6blm064p49hn7hp001cmc3w045";
-+    sha256 = "0x57dci0prhlj79h74yh79cazn48rn0bckz5j3z4njk4fwc3fvfx";
-   };
- 
-   postPatch = ''
-@@ -65,10 +65,6 @@ python3.pkgs.buildPythonApplication rec {
-     "\${gappsWrapperArgs[@]}"
-   ];
- 
--  preFixup = ''
--    wrapPythonPrograms
--  '';
--
-   meta = with lib; {
-     description = "Simple application for identifying songs";
-     homepage = "https://github.com/SeaDve/Mousai";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120516
+base-commit: 68e02d17576d420b10eb5a92c53b02054bc6712e
