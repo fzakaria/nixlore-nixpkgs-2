@@ -1,38 +1,33 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] treewide: revert auto disk sizing for images
-Date: Sat, 24 Apr 2021 02:41:03 +0000
-Message-ID: <120487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "nixos/amazon-image: (temporarily) use fixed disk size again"
+Date: Sat, 24 Apr 2021 02:41:04 +0000
+Message-ID: <120487.patch.f521b12b0ed0@nixpkgs.nixlore.dev>
+In-Reply-To: <120487@nixpkgs.nixlore.dev>
+References: <120487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120487/commits/f521b12b0ed0a5ec96153542bea5705cb1a2b470
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Auto sizing of disk images currently doesn't quite work properly on filesystems where files can take *less* size than their contents, such as zfs with transparent compression enabled.
-
-This includes the Packet Hydra builders, and, as a result, will cause sporadic build failures until the underlying calculation is fixed.
-
-Reverts #120481, which did this only for EC2.
-Reverts #107212.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit 6a8359a92ab501ae62739e9d3302f48e3e73c750.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120487
-base-commit: d97478e369758e30b413c3247a01c41511672df2
+ nixos/maintainers/scripts/ec2/amazon-image.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
+index b05467fb9b89..653744986d13 100644
+--- a/nixos/maintainers/scripts/ec2/amazon-image.nix
++++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
+@@ -41,8 +41,7 @@ in {
+ 
+     sizeMB = mkOption {
+       type = with types; either (enum [ "auto" ]) int;
+-      # TODO(lukegb): this should be "auto"; see #120473
+-      default = if config.ec2.hvm then 2048 else 8192;
++      default = "auto";
+       example = 8192;
+       description = "The size in MB of the image";
+     };
