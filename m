@@ -1,15 +1,22 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 55.0.0 -> 56.0.0
-Date: Sat, 24 Apr 2021 15:16:32 +0000
-Message-ID: <120522.merged.1619277392@nixpkgs.nixlore.dev>
-In-Reply-To: <120522@nixpkgs.nixlore.dev>
-References: <120522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add instructions for creating package tests
+Date: Sat, 24 Apr 2021 15:17:11 +0000
+Message-ID: <120534.rc619672183@nixpkgs.nixlore.dev>
+In-Reply-To: <120534.r644041641@nixpkgs.nixlore.dev>
+References: <120534@nixpkgs.nixlore.dev> <120534.r644041641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120522
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120534#discussion_r619672183
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a67aad9c01d0883d3cb7fd619d80a0e2d156bd59.
+> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
+> @@ -83,6 +83,62 @@ If a security fix applies to both master and a stable release then, similar to r
+>  
+>  Critical security fixes may by-pass the staging branches and be delivered directly to release branches such as `master` and `release-*`.
+>  
+> +## Writing package tests {#submitting-changes-package-tests}
+
+Perhaps this should go to the coding conventions rather than submitting changes chapter?
