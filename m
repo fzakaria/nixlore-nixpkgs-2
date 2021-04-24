@@ -1,15 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipses: 2020-12 -> 2021-03
-Date: Sat, 24 Apr 2021 16:03:25 +0000
-Message-ID: <119730.c826114246@nixpkgs.nixlore.dev>
-In-Reply-To: <119730@nixpkgs.nixlore.dev>
-References: <119730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] networkmanager: 1.26.6 -> 1.26.8
+Date: Sat, 24 Apr 2021 16:47:48 +0000
+Message-ID: <120047.c826120269@nixpkgs.nixlore.dev>
+In-Reply-To: <120047@nixpkgs.nixlore.dev>
+References: <120047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119730#issuecomment-826114246
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120047#issuecomment-826120269
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done, thanks for the alert (I sure wish GH would do that for us automatically!)
+Closing as duplicate of #119868.
