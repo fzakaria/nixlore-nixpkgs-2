@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tabnine: update and fix binaries availability
-Date: Sat, 24 Apr 2021 01:04:32 +0000
-Message-ID: <120329.merged.1619226272@nixpkgs.nixlore.dev>
-In-Reply-To: <120329@nixpkgs.nixlore.dev>
-References: <120329@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_fdk-aac-encoder:_1.0.1_=E2=86=92_1.0.2?=
+Date: Sat, 24 Apr 2021 01:05:07 +0000
+Message-ID: <120356.merged.1619226307@nixpkgs.nixlore.dev>
+In-Reply-To: <120356@nixpkgs.nixlore.dev>
+References: <120356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120356
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 551ed846bf7580ff199c30db8fff6dc174ab37ae.
+Merged into master as cd3f083645d7a074ae9905e81449ba8e1ca330f0.
