@@ -1,15 +1,22 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "iFreilicht" <iFreilicht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.joplin: fix Darwin build
-Date: Sat, 24 Apr 2021 05:07:00 +0000
-Message-ID: <120490.c826035847@nixpkgs.nixlore.dev>
-In-Reply-To: <120490@nixpkgs.nixlore.dev>
-References: <120490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stm32cubemx: 6.0.1 -> 6.2.1
+Date: Sat, 24 Apr 2021 05:07:10 +0000
+Message-ID: <120341.rc619589986@nixpkgs.nixlore.dev>
+In-Reply-To: <120341.rc619556673@nixpkgs.nixlore.dev>
+References: <120341@nixpkgs.nixlore.dev> <120341.rc619556673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120490#issuecomment-826035847
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120341#discussion_r619589986
+X-GitHub-Login: iFreilicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120490` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/misc/stm32cubemx/default.nix b/pkgs/development/tools/misc/stm32cubemx/default.nix
+> @@ -12,36 +12,37 @@ let
+>  in
+>  stdenv.mkDerivation rec {
+>    pname = "stm32cubemx";
+> +  iconame = "STM32CubeMX";
+
+Unfortunately, it is. With this new version, the filename and format of the desktop icon was changed. See lines 36, 42 and 45
