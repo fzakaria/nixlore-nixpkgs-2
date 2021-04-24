@@ -1,38 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] jellyfin: 10.7.0 -> 10.7.1
-Date: Sat, 24 Apr 2021 12:45:22 +0000
-Message-ID: <120523.patch.51d043872ac0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] dotnetCorePackages.sdk_5_0: init at version 5.0.100-preview.8.20417.9
+Date: Sat, 24 Apr 2021 12:45:23 +0000
+Message-ID: <120523.patch.b57e250a49b8@nixpkgs.nixlore.dev>
 In-Reply-To: <120523@nixpkgs.nixlore.dev>
 References: <120523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120523/commits/51d043872ac0359d3ea3dbd4b07fa3b3cf1e1f5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120523/commits/b57e250a49b8675bf04f43274f3cf18e20c709a0
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8a487eae769985a0614d82325a9880e665987dc8)
+(cherry picked from commit 7b3d1d64f8d7e7a090d52dd2d2d801b2047c972c)
 ---
- pkgs/servers/jellyfin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/dotnet/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
-index 8a01da1768e3..684146dc6d76 100644
---- a/pkgs/servers/jellyfin/default.nix
-+++ b/pkgs/servers/jellyfin/default.nix
-@@ -18,12 +18,12 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "jellyfin";
--  version = "10.7.0";
-+  version = "10.7.1";
- 
-   # Impossible to build anything offline with dotnet
-   src = fetchurl {
-     url = "https://repo.jellyfin.org/releases/server/portable/versions/stable/combined/${version}/jellyfin_${version}.tar.gz";
--    sha256 = "sha256-63T1EBjtTWxg41W5gBDYCthgnokZ/e/B1s6BmymO32w=";
-+    sha256 = "sha256-pgFksZz0sD73uZDyUIhdFCgHPo67ZZiwklafyemJFGs=";
+diff --git a/pkgs/development/compilers/dotnet/default.nix b/pkgs/development/compilers/dotnet/default.nix
+index e04f7a03f942..2dd5088919d0 100644
+--- a/pkgs/development/compilers/dotnet/default.nix
++++ b/pkgs/development/compilers/dotnet/default.nix
+@@ -102,4 +102,15 @@ rec {
+       x86_64-darwin = "00xs87zj94v6yr6xs294bficp6lxpghyfswhnwqfkx62jy80qr5fa2y7s10ich3cbm2daa8dby56iizdvi7rnlvp23gfkq12gq4w1g8";
+     };
    };
- 
-   nativeBuildInputs = [
++
++  # v5.0.0
++
++  sdk_5_0 = buildNetCoreSdk {
++    version = "5.0.100-preview.8.20417.9";
++    sha512 = {
++      x86_64-linux = "2a4m4jb75hc0l135pjpinawlc0jr3rz9hyfm22kkaqs5wacwj5d87lsds2wvp2jf7r1f445098sg65l6az9zqwg4da52qrvcv1ck1hd";
++      aarch64-linux = "1zb5f3ihlcjbij6sa9nfvj9rn4frhdbiw0nplqm8lf8q2z2y7h210p8r4l1qwkkm080185kj7kgd2hja54hddgghva26jpq6r36b7hj";
++      x86_64-darwin = "0c5cj6b0kc4nrsbxfmal4c1z5anqbxr6gd6knpqfb6m30z37qiks16xakacrm69313wmqpr9mmyiwpj38gcsw2dam9hgzawibwnv4fv";
++    };
++  };
+ }
