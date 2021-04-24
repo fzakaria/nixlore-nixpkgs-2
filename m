@@ -1,31 +1,38 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] common-updater-scripts: Support flake-compat repos
-Date: Sat, 24 Apr 2021 02:53:57 +0000
-Message-ID: <120488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] common-updater-scripts: remove lib dependency
+Date: Sat, 24 Apr 2021 02:53:58 +0000
+Message-ID: <120488.patch.d788c091b634@nixpkgs.nixlore.dev>
+In-Reply-To: <120488@nixpkgs.nixlore.dev>
+References: <120488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120488/commits/d788c091b6348dd897c438a1ec2ad40822170e3c
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+So that the script can be used outside of nixpkgs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120488
-base-commit: d97478e369758e30b413c3247a01c41511672df2
+ pkgs/common-updater/scripts/update-source-version | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/common-updater/scripts/update-source-version b/pkgs/common-updater/scripts/update-source-version
+index 90543a9cfc6a..831f65e4d90d 100755
+--- a/pkgs/common-updater/scripts/update-source-version
++++ b/pkgs/common-updater/scripts/update-source-version
+@@ -99,11 +99,10 @@ if [[ -z "$oldUrl" ]]; then
+     die "Couldn't evaluate source url from '$attr.src'!"
+ fi
+ 
+-drvName=$(nix-instantiate $systemArg --eval -E "with import ./. {}; lib.getName $attr" | tr -d '"')
+-oldVersion=$(nix-instantiate $systemArg --eval -E "with import ./. {}; $attr.${versionKey} or (lib.getVersion $attr)" | tr -d '"')
++oldVersion=$(nix-instantiate $systemArg --eval -E "with import ./. {}; $attr.${versionKey} or (builtins.parseDrvName $attr.name).version" | tr -d '"')
+ 
+-if [[ -z "$drvName" || -z "$oldVersion" ]]; then
+-    die "Couldn't evaluate name and version from '$attr.name'!"
++if [[ -z "$oldVersion" ]]; then
++    die "Couldn't find out the old version of '$attr'!"
+ fi
+ 
+ if [[ "$oldVersion" = "$newVersion" ]]; then
