@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Moneyplex is Out-of-date and Links are broken
-Date: Sat, 24 Apr 2021 07:09:10 +0000
-Message-ID: <119349.c826047851@nixpkgs.nixlore.dev>
-In-Reply-To: <119349@nixpkgs.nixlore.dev>
-References: <119349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Sat, 24 Apr 2021 09:33:38 +0000
+Message-ID: <119398.c826064937@nixpkgs.nixlore.dev>
+In-Reply-To: <119398@nixpkgs.nixlore.dev>
+References: <119398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119349#issuecomment-826047851
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119398#issuecomment-826064937
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oyren Unless you plan on updating the package yourself, I think we ought to remove it from nixpkgs. @ts468 isn't active anymore.
+Will take some time to check the manual still builds after Haskell updates. Python packages can be fixed by their maintainers.
