@@ -1,36 +1,15 @@
-From: "Frank Doepper" <woffs@woffs.de>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nntp: 6.3.0 -> 6.4.0
-Date: Sat, 24 Apr 2021 17:02:42 +0000
-Message-ID: <120546.patch.0b2840ba4ed4@nixpkgs.nixlore.dev>
-In-Reply-To: <120546@nixpkgs.nixlore.dev>
-References: <120546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add instructions for creating package tests
+Date: Sat, 24 Apr 2021 17:04:09 +0000
+Message-ID: <120534.c826122522@nixpkgs.nixlore.dev>
+In-Reply-To: <120534@nixpkgs.nixlore.dev>
+References: <120534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120546/commits/0b2840ba4ed432b5e5a364e0c5bd18cb2535540f
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120534#issuecomment-826122522
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/nncp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/nncp/default.nix b/pkgs/tools/misc/nncp/default.nix
-index 2c821c333609..dbc709dd41c1 100644
---- a/pkgs/tools/misc/nncp/default.nix
-+++ b/pkgs/tools/misc/nncp/default.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nncp";
--  version = "6.3.0";
-+  version = "6.4.0";
- 
-   src = fetchurl {
-     url = "http://www.nncpgo.org/download/${pname}-${version}.tar.xz";
--    sha256 = "0ss6p91r9sr3q8p8f6mjjc2cspx3fq0q4w44gfxl0da2wc8nmhkn";
-+    sha256 = "16xrwhr7avss238k83ih1njl0gfca57ghg360ba9ixlssrb1239x";
-   };
- 
-   nativeBuildInputs = [ go redo-apenwarr ];
+nice improvement. There are also tests in pkgs/tests, should these be moved on to their respective software directory ?
