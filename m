@@ -1,15 +1,29 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openjfx-modular-sdk, openjfx-sdk: add OpenJFX SDK
-Date: Sat, 24 Apr 2021 05:07:00 +0000
-Message-ID: <114559.c826035846@nixpkgs.nixlore.dev>
-In-Reply-To: <114559@nixpkgs.nixlore.dev>
-References: <114559@nixpkgs.nixlore.dev>
+Date: Sat, 24 Apr 2021 11:50:28 +0000
+Message-ID: <114559.rc619649352@nixpkgs.nixlore.dev>
+In-Reply-To: <114559.patch.3cb1d6633361@nixpkgs.nixlore.dev>
+References: <114559@nixpkgs.nixlore.dev> <114559.patch.3cb1d6633361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114559#issuecomment-826035846
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114559#discussion_r619649352
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to OpenJFX 16. The URL of OpenJFX 11 was broken and fixed.
+> diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
+> @@ -67,47 +67,73 @@ let
+> [...]
+> +    '';
+>  
+> -  disallowedReferences = [ openjdk11-bootstrap ];
+> +    passthru.deps = deps;
+>  
+> -  passthru.deps = deps;
+> +    meta = with lib; {
+> +      homepage = "http://openjdk.java.net/projects/openjfx/";
+
+```suggestion
+      homepage = "https://openjdk.java.net/projects/openjfx/";
+```
