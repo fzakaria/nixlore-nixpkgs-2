@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spago: 0.20.0 -> 0.20.1
-Date: Sat, 24 Apr 2021 07:16:43 +0000
-Message-ID: <120061.rc619603140@nixpkgs.nixlore.dev>
-In-Reply-To: <120061.rc618057540@nixpkgs.nixlore.dev>
-References: <120061@nixpkgs.nixlore.dev> <120061.rc618057540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.sphinx-markdown-parser: init at 0.2.4
+Date: Sat, 24 Apr 2021 07:18:01 +0000
+Message-ID: <120115.rc619603289@nixpkgs.nixlore.dev>
+In-Reply-To: <120115.rc617969996@nixpkgs.nixlore.dev>
+References: <120115@nixpkgs.nixlore.dev> <120115.rc617969996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120061#discussion_r619603140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120115#discussion_r619603289
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/purescript/spago/spago.nix b/pkgs/development/tools/purescript/spago/spago.nix
-> @@ -1,39 +1,40 @@
+> diff --git a/pkgs/development/python-modules/sphinx-markdown-parser/default.nix b/pkgs/development/python-modules/sphinx-markdown-parser/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> -    turtle unliftio unordered-containers utf8-string vector versions
-> -    with-utf8 zlib
-> +    file-embed filepath foldl fsnotify generic-lens Glob http-client
-> +    http-conduit http-types lens-family-core megaparsec mtl network-uri
-> +    open-browser optparse-applicative prettyprinter process retry rio
-> +    rio-orphans safe semver-range stm stringsearch tar template-haskell
-> +    temporary text time transformers turtle unliftio
-> +    unordered-containers utf8-string versions with-utf8 zlib
+> +  pname = "sphinx_markdown_parser";
+> +  version = "0.2.4";
+> +
+> +  # PyPi release does not include requirements.txt
+> +  src = fetchFromGitHub {
+> +    owner = "clayrisser";
+> +    repo = "sphinx-markdown-parser";
+> +    rev = "2fd54373770882d1fb544dc6524c581c82eedc9e";
 
-I didn't know cabal2nix can do this. I thought this is done by hand.
+Can you add a comment that this rev is the release one? Otherwise another reviewer might request that the version number ist changed to unstable-XXXX-XX-XX.
