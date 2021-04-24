@@ -1,39 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python3Packages.angr: 9.0.6790 -> 9.0.6852
-Date: Sat, 24 Apr 2021 07:36:15 +0000
-Message-ID: <120495.patch.c150ea08736b@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python3Packages.angrop: 9.0.6790 -> 9.0.6852
+Date: Sat, 24 Apr 2021 07:36:16 +0000
+Message-ID: <120495.patch.f728aa666bde@nixpkgs.nixlore.dev>
 In-Reply-To: <120495@nixpkgs.nixlore.dev>
 References: <120495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120495/commits/c150ea08736b8bbc4ee950fe41fde743b8a40dd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120495/commits/f728aa666bde888473c2979f6797ef6bc576f795
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/angr/default.nix | 4 ++--
+ pkgs/development/python-modules/angrop/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
-index 1875c1deea06..b67c3524fae8 100644
---- a/pkgs/development/python-modules/angr/default.nix
-+++ b/pkgs/development/python-modules/angr/default.nix
-@@ -42,14 +42,14 @@ in
+diff --git a/pkgs/development/python-modules/angrop/default.nix b/pkgs/development/python-modules/angrop/default.nix
+index 45c092cf0d66..1237ed6fa46d 100644
+--- a/pkgs/development/python-modules/angrop/default.nix
++++ b/pkgs/development/python-modules/angrop/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "angr";
+   pname = "angrop";
 -  version = "9.0.6790";
 +  version = "9.0.6852";
    disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
-     owner = pname;
+     owner = "angr";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-PRghK/BdgxGpPuinkGr+rREza1pQXz2gxnXiSmxBSTc=";
-+    sha256 = "sha256-8BN706jqflhKmHVLQ1Y0k3GMScB1Hs5E/zndgq0sXB8=";
+-    sha256 = "16r22ajkj8sxbgsym0i85xdjvphgf1566p5s7d915kkj37qdrrpy";
++    sha256 = "sha256-uOf2d3TbTdLobqfdOUSVQ/mqyD3TaYPlPCNFsqcPrXo=";
    };
  
    propagatedBuildInputs = [
