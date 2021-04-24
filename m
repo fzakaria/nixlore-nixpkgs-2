@@ -1,44 +1,22 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/home-assistant: Restart systemd unit on restart service
-Date: Sat, 24 Apr 2021 12:55:44 +0000
-Message-ID: <120526.patch.f41349d30d5e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/home-assistant: harden systemd service
+Date: Sat, 24 Apr 2021 12:58:07 +0000
+Message-ID: <120526.c826089216@nixpkgs.nixlore.dev>
 In-Reply-To: <120526@nixpkgs.nixlore.dev>
 References: <120526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120526/commits/f41349d30d5e1cc72c8041616ecb8c36d56f3682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120526#issuecomment-826089216
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Home-assistant through its `--runner` commandline flag supports sending
-exit code 100 when the `homeassistant.restart` service is called.
-
-With `RestartForceExitStatus` we can listen for that specific exit code
-and restart the whole systemd unit, providing an actual clean restart
-with fresh processes. Additional treat exit code 100 as a successful
-termination.
----
- nixos/modules/services/misc/home-assistant.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-index 9ae86af08750..1985f1308811 100644
---- a/nixos/modules/services/misc/home-assistant.nix
-+++ b/nixos/modules/services/misc/home-assistant.nix
-@@ -267,11 +267,13 @@ in {
-           "CAP_NET_RAW"
-         ]));
-       in {
--        ExecStart = "${package}/bin/hass --config '${cfg.configDir}'";
-+        ExecStart = "${package}/bin/hass --runner --config '${cfg.configDir}'";
-         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-         User = "hass";
-         Group = "hass";
-         Restart = "on-failure";
-+        RestartForceExitStatus = "100";
-+        SuccessExitStatus = "100";
-         KillSignal = "SIGINT";
- 
-         # Hardening
+```
+14:27 <hexa-> is setting +eip (in any combination) on a capability in a systemd unit useful?
+14:27 <hexa-> like from what I understand CapabilityBoundingSet is basically the "p" (permitted)
+14:27 <hexa-> and AmbientCapabilities could be interpreted as "e" (effective)
+14:29 <hexa-> the manpage only states "Note that this option also affects the respective capabilities in the effective, permitted and inheritable capability sets."
+14:30 <hexa-> so I feel like there is no point in setting +eip or any combination thereof
+```
+I've removed `+eip` from `cap_net_admin` for this reason. Sadly I believe @peterhoeg, who originally added those capabilities (presumably due to the bluetooth tracker component) migrated to OpenHAB. So we'd need someone else to test or confirm this.
