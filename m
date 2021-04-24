@@ -1,83 +1,99 @@
 From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] python3Packages.fvcore: init at 0.1.5.post20210402
-Date: Sat, 24 Apr 2021 11:30:44 +0000
-Message-ID: <120517.patch.5c990e6bb6c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] python3Packages.detectron2: init at 0.2.1
+Date: Sat, 24 Apr 2021 11:30:45 +0000
+Message-ID: <120517.patch.17ad7eb23805@nixpkgs.nixlore.dev>
 In-Reply-To: <120517@nixpkgs.nixlore.dev>
 References: <120517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120517/commits/5c990e6bb6c10bd305efea014bf9ec3886f9575f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120517/commits/17ad7eb238056cc93e408daeccfad7197412d691
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fvcore/default.nix         | 44 +++++++++++++++++++
+ .../python-modules/detectron2/default.nix     | 60 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/fvcore/default.nix
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/detectron2/default.nix
 
-diff --git a/pkgs/development/python-modules/fvcore/default.nix b/pkgs/development/python-modules/fvcore/default.nix
+diff --git a/pkgs/development/python-modules/detectron2/default.nix b/pkgs/development/python-modules/detectron2/default.nix
 new file mode 100644
-index 000000000000..f61264e4b100
+index 000000000000..33a45b8c6992
 --- /dev/null
-+++ b/pkgs/development/python-modules/fvcore/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/detectron2/default.nix
+@@ -0,0 +1,60 @@
 +{ lib
 +, buildPythonPackage
++, cloudpickle
++, cython
 +, fetchFromGitHub
-+, fetchPypi
-+, iopath
-+, numpy
-+, pillow
++, fvcore
++, matplotlib
++, pycocotools
++, pydot
++, pytest
++, pytestrunner
++, pytorch
 +, pyyaml
-+, tabulate
-+, termcolor
++, tensorflow-tensorboard
 +, tqdm
-+, yacs
++, which
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "fvcore";
-+  version = "0.1.5.post20210402";
++  name = "detectron2";
++  version = "0.2.1";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0zrb1dhiqdmjs6s36a2wrk4m4hry34zdy27l7rflwzc2q093rmji";
++  src = fetchFromGitHub {
++    owner = "facebookresearch";
++    repo = "detectron2";
++    rev = "v${version}";
++    sha256 = "0icy7pxgj83bir26z6qfb3wxas45jii4agldwf70my2fngp23qpj";
 +  };
 +
-+  # There's an actual, proper test failure in here. Might blow up later
-+  doCheck = false;
++  nativeBuildInputs = [
++    which
++  ];
 +
 +  propagatedBuildInputs = [
-+    numpy
-+    yacs
++    cython
 +    pyyaml
++    pytorch
++    pydot
 +    tqdm
-+    termcolor
-+    pillow
-+    tabulate
-+    iopath
++    cloudpickle
++    fvcore
++    matplotlib
++    pycocotools
++    tensorflow-tensorboard
++  ];
++
++  doCheck = false;
++
++  checkInputs = [
++    pytest
++    pytestrunner
 +  ];
 +
 +  meta = with lib; {
-+    description = "Collection of common code that's shared among different research projects in FAIR computer vision team";
-+    homepage = "https://github.com/facebookresearch/fvcore";
++    description = "Facebooks's next-generation platform for object detection, segmentation and other visual recognition tasks";
++    homepage = "https://github.com/facebookresearch/detectron2";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 742385810073..8f1c571863d0 100644
+index 8f1c571863d0..83ce9389edbb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3860,6 +3860,8 @@ self: super: with self; {
+@@ -2464,6 +2464,8 @@ self: super: with self; {
  
-   fuzzywuzzy = callPackage ../development/python-modules/fuzzywuzzy { };
+   detect-secrets = callPackage ../development/python-modules/detect-secrets { };
  
-+  fvcore = callPackage ../development/python-modules/fvcore { };
++  detectron2 = callPackage ../development/python-modules/detectron2 { };
 +
-   fvs = callPackage ../development/python-modules/fvs { };
+   devito = callPackage ../development/python-modules/devito { };
  
-   fx2 = callPackage ../development/python-modules/fx2 { };
+   devolo-home-control-api = callPackage ../development/python-modules/devolo-home-control-api { };
