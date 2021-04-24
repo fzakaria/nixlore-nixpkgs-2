@@ -1,22 +1,32 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: add further SystemCallFilters
-Date: Sat, 24 Apr 2021 16:48:02 +0000
-Message-ID: <120530.rc619681734@nixpkgs.nixlore.dev>
-In-Reply-To: <120530.rc619675475@nixpkgs.nixlore.dev>
-References: <120530@nixpkgs.nixlore.dev> <120530.rc619675475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] steamPackages.steam: 1.0.0.69 -> 1.0.0.70, avoid 404s
+Date: Sat, 24 Apr 2021 16:50:28 +0000
+Message-ID: <120545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120530#discussion_r619681734
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120545
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -68,7 +68,6 @@ let
->      PrivateMounts = true;
->      # System Call Filtering
->      SystemCallArchitectures = "native";
-> -    SystemCallFilter = "~@clock @cpu-emulation @debug @keyring @module @mount @obsolete @reboot @resources @setuid @swap";
+###### Motivation for this change
+closes #120014 #120539
 
-Update PR.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120545
+base-commit: b7e08de1e9e9a3e484fd8952151c59571e5c479c
