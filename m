@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] libutp: init at unstable-2018-05-15
-Date: Sat, 24 Apr 2021 11:42:15 +0000
-Message-ID: <120512.rc619648496@nixpkgs.nixlore.dev>
+Date: Sat, 24 Apr 2021 11:44:07 +0000
+Message-ID: <120512.rc619648635@nixpkgs.nixlore.dev>
 In-Reply-To: <120512.patch.a5ff7eed5477@nixpkgs.nixlore.dev>
 References: <120512@nixpkgs.nixlore.dev> <120512.patch.a5ff7eed5477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120512#discussion_r619648496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120512#discussion_r619648635
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/libutp/default.nix b/pkgs/development/libraries/libutp/default.nix
 > @@ -0,0 +1,27 @@
 > [...]
+> +, cmake}:
 > +
 > +stdenv.mkDerivation rec {
 > +  pname = "libutp";
@@ -22,8 +23,9 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchFromGitHub {
 > +    owner = "transmission";
-> +    repo = "${pname}";
 
 ```suggestion
-    repo = pname;
+    owner = "bittorrent";
 ```
+
+There are no changes in transmission so far.
