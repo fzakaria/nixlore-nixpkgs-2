@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [release-20.09] steamPackages.steam: 1.0.0.69 -> 1.0.0.70
-Date: Sat, 24 Apr 2021 17:33:23 +0000
-Message-ID: <120554.c826126637@nixpkgs.nixlore.dev>
-In-Reply-To: <120554@nixpkgs.nixlore.dev>
-References: <120554@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cache manual results only for pushes
+Date: Sat, 24 Apr 2021 17:35:57 +0000
+Message-ID: <120555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120554#issuecomment-826126637
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120555
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @mweinelt
+I don't see much benefit for pushing to the cache for PRs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120555
+base-commit: 118485230c02d13f62133bce43177ffd49495694
