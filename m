@@ -1,15 +1,17 @@
-From: "jslight90" <jslight90@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] iSCSI HA storage cluster/SAN: drbd, pacemaker, corosync, iSCSI LIO
-Date: Sat, 24 Apr 2021 18:44:32 +0000
-Message-ID: <119904.c826136664@nixpkgs.nixlore.dev>
-In-Reply-To: <119904@nixpkgs.nixlore.dev>
-References: <119904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seaweedfs: add version check to passthru.tests
+Date: Sat, 24 Apr 2021 18:47:19 +0000
+Message-ID: <119636.c826137021@nixpkgs.nixlore.dev>
+In-Reply-To: <119636@nixpkgs.nixlore.dev>
+References: <119636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119904#issuecomment-826136664
-X-GitHub-Login: jslight90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119636#issuecomment-826137021
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to setup a highly-available SAN using these drbd changes, pacemaker, corosync, and iSCSI.  I plan to submit a pull request with the pacemaker pkg, and a module for a HA SAN (partially depends on these changes).
+It does belong in `passthru.tests` as it was discussed earlier (https://github.com/NixOS/nixpkgs/issues/73076). Today i finally documented it (https://github.com/NixOS/nixpkgs/pull/120534)!
+
+I would like to have a general, reusable test for this specific case.
