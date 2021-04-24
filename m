@@ -1,83 +1,75 @@
 From: "Frido Friedemann" <friede.mann@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.cloup: init at 0.14.0
-Date: Sat, 24 Apr 2021 00:12:50 +0000
-Message-ID: <120479.patch.6ab6d7f9f66e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.isosurfaces: init at 0.1.0
+Date: Sat, 24 Apr 2021 00:12:51 +0000
+Message-ID: <120479.patch.d37086b4bf46@nixpkgs.nixlore.dev>
 In-Reply-To: <120479@nixpkgs.nixlore.dev>
 References: <120479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120479/commits/6ab6d7f9f66ec353c03610fc40d49f88d84084ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120479/commits/d37086b4bf4612d0658f1a4786a4bd37bdbe378a
 X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cloup/default.nix          | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/cloup/default.nix
+ .../python-modules/isosurfaces/default.nix    | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/isosurfaces/default.nix
 
-diff --git a/pkgs/development/python-modules/cloup/default.nix b/pkgs/development/python-modules/cloup/default.nix
+diff --git a/pkgs/development/python-modules/isosurfaces/default.nix b/pkgs/development/python-modules/isosurfaces/default.nix
 new file mode 100644
-index 000000000000..92ccba675e0c
+index 000000000000..49f3fb90b296
 --- /dev/null
-+++ b/pkgs/development/python-modules/cloup/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/isosurfaces/default.nix
+@@ -0,0 +1,36 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, pytestCheckHook
-+, click
-+, setuptools-scm
-+, pythonOlder
++, numpy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "cloup";
-+  version = "0.14.0";
-+
-+  disabled = pythonOlder "3.6";
++  pname = "isosurfaces";
++  version = "0.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "4dec7e43905b7771884cda4f13ab8b7537bceaee467a92655e7660797ab08c47";
++    sha256 = "fa1b44e5e59d2f429add49289ab89e36f8dcda49b7badd99e0beea273be331f4";
 +  };
 +
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
++  propagatedBuildInputs = [ numpy ];
 +
-+  propagatedBuildInputs = [
-+    click
-+  ];
++  # no tests defined upstream
++  doCheck = false;
 +
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "cloup" ];
++  pythonImportsCheck = [ "isosurfaces" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/janLuke/cloup";
-+    description = "Click extended with option groups, constraints, aliases, help themes";
++    homepage = "https://github.com/jared-hughes/isosurfaces";
++    description = "Construct isolines/isosurfaces of a 2D/3D scalar field defined by a function";
 +    longDescription = ''
-+      Enriches Click with option groups, constraints, command aliases, help sections for subcommands, themes for --help and other stuff.
++      Construct isolines/isosurfaces of a 2D/3D scalar field defined by a
++      function, i.e. curves over which f(x,y)=0 or surfaces over which
++      f(x,y,z)=0. Most similar libraries use marching squares or similar over a
++      uniform grid, but this uses a quadtree to avoid wasting time sampling
++      many far from the implicit surface.
 +    '';
-+    license = licenses.bsd3;
++    license = licenses.mit;
 +    maintainers = with maintainers; [ friedelino ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5011f51be687..f19623c93a74 100644
+index f19623c93a74..d38627e7e75c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1757,6 +1757,8 @@ in {
+@@ -4303,6 +4303,8 @@ in {
  
-   cloudsplaining = callPackage ../development/python-modules/cloudsplaining { };
+   isort = callPackage ../development/python-modules/isort { };
  
-+  cloup = callPackage ../development/python-modules/cloup { };
++  isosurfaces = callPackage ../development/python-modules/isosurfaces { };
 +
-   clustershell = callPackage ../development/python-modules/clustershell { };
+   isounidecode = callPackage ../development/python-modules/isounidecode { };
  
-   clvm = callPackage ../development/python-modules/clvm { };
+   isoweek = callPackage ../development/python-modules/isoweek { };
