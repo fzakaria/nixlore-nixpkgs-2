@@ -1,22 +1,33 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add instructions for creating package tests
-Date: Sat, 24 Apr 2021 16:19:45 +0000
-Message-ID: <120534.rc619678760@nixpkgs.nixlore.dev>
-In-Reply-To: <120534.rc619672183@nixpkgs.nixlore.dev>
-References: <120534@nixpkgs.nixlore.dev> <120534.rc619672183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/fail2ban: add maxretry/extraPackages options
+Date: Sat, 24 Apr 2021 16:20:52 +0000
+Message-ID: <120541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120534#discussion_r619678760
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120541
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
-> @@ -83,6 +83,62 @@ If a security fix applies to both master and a stable release then, similar to r
->  
->  Critical security fixes may by-pass the staging branches and be delivered directly to release branches such as `master` and `release-*`.
->  
-> +## Writing package tests {#submitting-changes-package-tests}
+###### Motivation for this change
 
-yeah, the chapter name is not fitting. you are right that it fits to the other content. i moved it. thanks!
+fix #120338 and make `maxretry` configurable across all jails without duplicating the setting in each one
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120541
+base-commit: b7e08de1e9e9a3e484fd8952151c59571e5c479c
