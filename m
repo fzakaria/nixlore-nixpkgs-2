@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvpn3: init at 13_beta
-Date: Sat, 24 Apr 2021 09:31:11 +0000
-Message-ID: <120352.r644016604@nixpkgs.nixlore.dev>
-In-Reply-To: <120352@nixpkgs.nixlore.dev>
-References: <120352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.survey: 3.4.2 -> 3.4.3
+Date: Sat, 24 Apr 2021 09:31:35 +0000
+Message-ID: <120497.c826064683@nixpkgs.nixlore.dev>
+In-Reply-To: <120497@nixpkgs.nixlore.dev>
+References: <120497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120352#pullrequestreview-644016604
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120497#issuecomment-826064683
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff LGTM, not sure if it works and would be secure to use.
+Result of `nixpkgs-review pr 120497` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- maestral (python38Packages.maestral)
+- maestral-gui
+- python38Packages.survey
+- python39Packages.maestral
+- python39Packages.survey
