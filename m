@@ -1,15 +1,15 @@
-From: "blargg" <blargg@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yadm: 2.5.0 -> 3.1.0
-Date: Sat, 24 Apr 2021 20:17:38 +0000
-Message-ID: <120018.c826147988@nixpkgs.nixlore.dev>
-In-Reply-To: <120018@nixpkgs.nixlore.dev>
-References: <120018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: set isSystemUser
+Date: Sat, 24 Apr 2021 20:37:46 +0000
+Message-ID: <119803.merged.1619296666@nixpkgs.nixlore.dev>
+In-Reply-To: <119803@nixpkgs.nixlore.dev>
+References: <119803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120018#issuecomment-826147988
-X-GitHub-Login: blargg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119803
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also updated gpl3 -> gpl3Plus from r-rmcgibbo's suggestion. I checked the project license, and it matches the Plus version.
+Merged into master as ea5759474ac28cb06dcdc239d71db48fe433f100.
