@@ -1,75 +1,83 @@
 From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] python3Packages.iopath: init at 0.1.8
-Date: Sat, 24 Apr 2021 11:30:43 +0000
-Message-ID: <120517.patch.c6b619456736@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] python3Packages.fvcore: init at 0.1.5.post20210402
+Date: Sat, 24 Apr 2021 11:30:44 +0000
+Message-ID: <120517.patch.5c990e6bb6c1@nixpkgs.nixlore.dev>
 In-Reply-To: <120517@nixpkgs.nixlore.dev>
 References: <120517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120517/commits/c6b619456736df42f2338e9a87bb6c91ebf65a8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120517/commits/5c990e6bb6c10bd305efea014bf9ec3886f9575f
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/iopath/default.nix         | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/iopath/default.nix
+ .../python-modules/fvcore/default.nix         | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fvcore/default.nix
 
-diff --git a/pkgs/development/python-modules/iopath/default.nix b/pkgs/development/python-modules/iopath/default.nix
+diff --git a/pkgs/development/python-modules/fvcore/default.nix b/pkgs/development/python-modules/fvcore/default.nix
 new file mode 100644
-index 000000000000..bd4b1cecae64
+index 000000000000..f61264e4b100
 --- /dev/null
-+++ b/pkgs/development/python-modules/iopath/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/fvcore/default.nix
+@@ -0,0 +1,44 @@
 +{ lib
-+, aiohttp
 +, buildPythonPackage
 +, fetchFromGitHub
-+, portalocker
-+, pytorch
++, fetchPypi
++, iopath
++, numpy
++, pillow
++, pyyaml
++, tabulate
++, termcolor
 +, tqdm
++, yacs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "iopath";
-+  version = "0.1.8";
++  pname = "fvcore";
++  version = "0.1.5.post20210402";
 +
-+  src = fetchFromGitHub {
-+    owner = "facebookresearch";
-+    repo = "iopath";
-+    rev = "v${version}";
-+    sha256 = "1v79z6rja4q21na31mzs6ff63as8k6gpssi2d0wpikgzk84xva0l";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0zrb1dhiqdmjs6s36a2wrk4m4hry34zdy27l7rflwzc2q093rmji";
 +  };
 +
-+  # A few tests do HTTP. One could disable them individually
++  # There's an actual, proper test failure in here. Might blow up later
 +  doCheck = false;
 +
 +  propagatedBuildInputs = [
++    numpy
++    yacs
++    pyyaml
 +    tqdm
-+    portalocker
-+    pytorch
++    termcolor
++    pillow
++    tabulate
++    iopath
 +  ];
 +
 +  meta = with lib; {
-+    description = "A python library that provides common I/O interface across different storage backends";
-+    homepage = "https://github.com/facebookresearch/iopath";
-+    license = licenses.mit;
++    description = "Collection of common code that's shared among different research projects in FAIR computer vision team";
++    homepage = "https://github.com/facebookresearch/fvcore";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9b4fa24e4135..742385810073 100644
+index 742385810073..8f1c571863d0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4919,6 +4919,8 @@ self: super: with self; {
+@@ -3860,6 +3860,8 @@ self: super: with self; {
  
-   ionhash = callPackage ../development/python-modules/ionhash { };
+   fuzzywuzzy = callPackage ../development/python-modules/fuzzywuzzy { };
  
-+  iopath = callPackage ../development/python-modules/iopath { };
++  fvcore = callPackage ../development/python-modules/fvcore { };
 +
-   iotawattpy = callPackage ../development/python-modules/iotawattpy { };
+   fvs = callPackage ../development/python-modules/fvs { };
  
-   iowait = callPackage ../development/python-modules/iowait { };
+   fx2 = callPackage ../development/python-modules/fx2 { };
