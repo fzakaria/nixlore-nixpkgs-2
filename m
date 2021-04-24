@@ -1,123 +1,93 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixos/zigbee2mqtt: convert to rfc42 style settings
-Date: Sat, 24 Apr 2021 13:47:27 +0000
-Message-ID: <120529.patch.e0f1e1f7bf7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/zigbee2mqtt: harden systemd unit
+Date: Sat, 24 Apr 2021 13:47:28 +0000
+Message-ID: <120529.patch.a691549f7e2e@nixpkgs.nixlore.dev>
 In-Reply-To: <120529@nixpkgs.nixlore.dev>
 References: <120529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120529/commits/e0f1e1f7bf7e27f92c1a0215a7cc19eeed0499dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120529/commits/a691549f7e2e466aa3833992de55c72bcee36885
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2105.xml  |  6 +++
- nixos/modules/services/misc/zigbee2mqtt.nix | 49 +++++++++++----------
- 2 files changed, 32 insertions(+), 23 deletions(-)
+This is what is still exposed, and it allows me to control my lamps from
+within home-assistant.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
-index 6e4a9e7114b0..b45c19fa9af9 100644
---- a/nixos/doc/manual/release-notes/rl-2105.xml
-+++ b/nixos/doc/manual/release-notes/rl-2105.xml
-@@ -692,6 +692,12 @@ environment.systemPackages = [
-        <literal>skip-kernel-setup true</literal> and takes care of setting forwarding and rp_filter sysctls by itself as well
-        as for each interface in <varname>services.babeld.interfaces</varname>.
-      </para>
-+    </listitem>
-+   <listitem>
-+     <para>
-+      The <option>services.zigbee2mqtt.config</option> option has been renamed to <option>services.zigbee2mqtt.settings</option> and
-+      now follows <link xlink:href="https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md">RFC 0042</link>.
-+     </para>
-    </listitem>
-   </itemizedlist>
-  </section>
+✗ PrivateNetwork=                                             Service has access to the host's network                                            0.5
+✗ RestrictAddressFamilies=~AF_(INET|INET6)                    Service may allocate Internet sockets                                               0.3
+✗ DeviceAllow=                                                Service has a device ACL with some special devices                                  0.1
+✗ IPAddressDeny=                                              Service does not define an IP address allow list                                    0.2
+✗ PrivateDevices=                                             Service potentially has access to hardware devices                                  0.2
+✗ RootDirectory=/RootImage=                                   Service runs within the host's root directory                                       0.1
+✗ SupplementaryGroups=                                        Service runs with supplementary groups                                              0.1
+✗ MemoryDenyWriteExecute=                                     Service may create writable executable memory mappings                              0.1
+
+→ Overall exposure level for zigbee2mqtt.service: 1.3 OK 🙂
+---
+ nixos/modules/services/misc/zigbee2mqtt.nix | 41 ++++++++++++++++++++-
+ 1 file changed, 39 insertions(+), 2 deletions(-)
+
 diff --git a/nixos/modules/services/misc/zigbee2mqtt.nix b/nixos/modules/services/misc/zigbee2mqtt.nix
-index cd987eb76c76..63951348172c 100644
+index 63951348172c..1f721910c4c2 100644
 --- a/nixos/modules/services/misc/zigbee2mqtt.nix
 +++ b/nixos/modules/services/misc/zigbee2mqtt.nix
-@@ -5,26 +5,8 @@ with lib;
- let
-   cfg = config.services.zigbee2mqtt;
- 
--  configJSON = pkgs.writeText "configuration.json"
--    (builtins.toJSON (recursiveUpdate defaultConfig cfg.config));
--  configFile = pkgs.runCommand "configuration.yaml" { preferLocalBuild = true; } ''
--    ${pkgs.remarshal}/bin/json2yaml -i ${configJSON} -o $out
--  '';
--
--  # the default config contains all required settings,
--  # so the service starts up without crashing.
--  defaultConfig = {
--    homeassistant = false;
--    permit_join = false;
--    mqtt = {
--      base_topic = "zigbee2mqtt";
--      server = "mqtt://localhost:1883";
--    };
--    serial.port = "/dev/ttyACM0";
--    # put device configuration into separate file because configuration.yaml
--    # is copied from the store on startup
--    devices = "devices.yaml";
--  };
-+  format = pkgs.formats.yaml { };
-+  configFile = format.generate "zigbee2mqtt.yaml" cfg.settings;
- in
- {
-   meta.maintainers = with maintainers; [ sweber ];
-@@ -37,7 +19,11 @@ in
-       default = pkgs.zigbee2mqtt.override {
-         dataDir = cfg.dataDir;
+@@ -79,10 +79,48 @@ in
+         User = "zigbee2mqtt";
+         WorkingDirectory = cfg.dataDir;
+         Restart = "on-failure";
++
++        # Hardening
++        CapabilityBoundingSet = "";
++        DeviceAllow = [
++          config.services.zigbee2mqtt.settings.serial.port
++        ];
++        DevicePolicy = "closed";
++        LockPersonality = true;
++        MemoryDenyWriteExecute = false;
++        NoNewPrivileges = true;
++        PrivateDevices = false; # prevents access to /dev/serial, because it is set 0700 root:root
++        PrivateUsers = true;
++        PrivateTmp = true;
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProcSubset = "pid";
+         ProtectSystem = "strict";
+         ReadWritePaths = cfg.dataDir;
+-        PrivateTmp = true;
+         RemoveIPC = true;
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++        ];
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        SupplementaryGroups = [
++          "dialout"
++        ];
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "@system-service"
++          "~@privileged"
++          "~@resources"
++        ];
++        UMask = "0077";
        };
--      defaultText = "pkgs.zigbee2mqtt";
-+      defaultText = literalExample ''
-+        pkgs.zigbee2mqtt {
-+          dataDir = services.zigbee2mqtt.dataDir
-+        }
-+      '';
-       type = types.package;
+       preStart = ''
+         cp --no-preserve=mode ${configFile} "${cfg.dataDir}/configuration.yaml"
+@@ -93,7 +131,6 @@ in
+       home = cfg.dataDir;
+       createHome = true;
+       group = "zigbee2mqtt";
+-      extraGroups = [ "dialout" ];
+       uid = config.ids.uids.zigbee2mqtt;
      };
  
-@@ -47,9 +33,9 @@ in
-       type = types.path;
-     };
- 
--    config = mkOption {
-+    settings = mkOption {
-+      type = format.type;
-       default = {};
--      type = with types; nullOr attrs;
-       example = literalExample ''
-         {
-           homeassistant = config.services.home-assistant.enable;
-@@ -61,11 +47,28 @@ in
-       '';
-       description = ''
-         Your <filename>configuration.yaml</filename> as a Nix attribute set.
-+        Check the <link xlink:href="https://www.zigbee2mqtt.io/information/configuration.html">documentation</link>
-+        for possible options.
-       '';
-     };
-   };
- 
-   config = mkIf (cfg.enable) {
-+
-+    # preset config values
-+    services.zigbee2mqtt.settings = {
-+      homeassistant = mkDefault config.services.home-assistant.enable;
-+      permit_join = mkDefault false;
-+      mqtt = {
-+        base_topic = mkDefault "zigbee2mqtt";
-+        server = mkDefault "mqtt://localhost:1883";
-+      };
-+      serial.port = mkDefault "/dev/ttyACM0";
-+      # reference device configuration, that is kept in a separate file
-+      # to prevent it being overwritten in the units ExecStartPre script
-+      devices = mkDefault "devices.yaml";
-+    };
-+
-     systemd.services.zigbee2mqtt = {
-       description = "Zigbee2mqtt Service";
-       wantedBy = [ "multi-user.target" ];
