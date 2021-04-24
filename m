@@ -1,26 +1,22 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binwalk: 2.2.0 -> 2.3.1
-Date: Sat, 24 Apr 2021 17:49:05 +0000
-Message-ID: <120519.r644053278@nixpkgs.nixlore.dev>
-In-Reply-To: <120519@nixpkgs.nixlore.dev>
-References: <120519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [release-20.09] steamPackages.steam: 1.0.0.69 -> 1.0.0.70
+Date: Sat, 24 Apr 2021 17:50:01 +0000
+Message-ID: <120554.c826128962@nixpkgs.nixlore.dev>
+In-Reply-To: <120554@nixpkgs.nixlore.dev>
+References: <120554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120519#pullrequestreview-644053278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120554#issuecomment-826128962
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+release still has an older version of glibc, you can't reference opengl/vulkan application in release from an unstable base. Glibc will error with `libc.so.6: version `GLIBC_2.32' not found (required by /run/opengl-driver-32/lib/dri/radeonsi_dri.so`
 
-LGTM
+EDIT: However, you may be able to do a `LD_PRELOAD` on the release glibc to have that load first'
 
-Result of nixpkgs-review pr 120519 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- binwalk (python38Packages.binwalk)
-- python38Packages.binwalk-full
-- python39Packages.binwalk
-- python39Packages.binwalk-full
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+for this commit, this should work:
+```
+LD_PRELOAD=/nix/store/ih6cc23vy7j07l8ry41i8f0sf3lv1bk5-glibc-2.31-74/lib/ ./result/bin/steam
+```
