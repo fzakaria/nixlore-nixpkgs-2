@@ -1,34 +1,25 @@
 From: "olimorris" <olimorris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add VLS (new Vue language server) as a new node package
-Date: Sat, 24 Apr 2021 08:09:43 +0000
-Message-ID: <120498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add VLS language server as a node package
+Date: Sat, 24 Apr 2021 08:09:44 +0000
+Message-ID: <120498.patch.525c0852ca1d@nixpkgs.nixlore.dev>
+In-Reply-To: <120498@nixpkgs.nixlore.dev>
+References: <120498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120498/commits/525c0852ca1de0c17a09c60aaa2464ba18d58b85
 X-GitHub-Login: olimorris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Incorporating Nix into my Neovim workflow. I noticed that VLS (which is the new Vue Language Server) wasn't available as a node package.
-
-###### Things done
-
-Followed guide as per https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/node.section.md
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120498
-base-commit: 68e02d17576d420b10eb5a92c53b02054bc6712e
+ .../node-packages/node-packages.json          |    1 +
+ .../node-packages/node-packages.nix           | 3708 +++++++++--------
+ 2 files changed, 1966 insertions(+), 1743 deletions(-)
+
+[nixlore: this patch is 339729 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/525c0852ca1de0c17a09c60aaa2464ba18d58b85.patch
