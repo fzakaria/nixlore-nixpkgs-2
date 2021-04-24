@@ -1,31 +1,32 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] qcachegrind: fix path to hotshot2calltree
-Date: Sat, 24 Apr 2021 11:01:51 +0000
-Message-ID: <120514.patch.119a69de042a@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/19] Add alias kdeApplications
+Date: Sat, 24 Apr 2021 11:01:52 +0000
+Message-ID: <120514.patch.9820dd4d7136@nixpkgs.nixlore.dev>
 In-Reply-To: <120514@nixpkgs.nixlore.dev>
 References: <120514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120514/commits/119a69de042a5c1c37481ef5c6d4ec92c958bbed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120514/commits/9820dd4d7136d000675da50719881e0bc1af2ce9
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/qcachegrind/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/qt5-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/tools/analysis/qcachegrind/default.nix b/pkgs/development/tools/analysis/qcachegrind/default.nix
-index 5e321db01aa4..75729d1eea47 100644
---- a/pkgs/development/tools/analysis/qcachegrind/default.nix
-+++ b/pkgs/development/tools/analysis/qcachegrind/default.nix
-@@ -17,7 +17,7 @@ in stdenv.mkDerivation {
-   postInstall = ''
-      mkdir -p $out/bin
-      cp -p converters/dprof2calltree $out/bin/dprof2calltree
--     cp -p converters/hotshot2calltree.cmake $out/bin/hotshot2calltree
-+     cp -p converters/hotshot2calltree.in $out/bin/hotshot2calltree
-      cp -p converters/memprof2calltree $out/bin/memprof2calltree
-      cp -p converters/op2calltree $out/bin/op2calltree
-      cp -p converters/pprof2calltree $out/bin/pprof2calltree
+diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+index 06fbe3685051..b2dea3e51aec 100644
+--- a/pkgs/top-level/qt5-packages.nix
++++ b/pkgs/top-level/qt5-packages.nix
+@@ -47,6 +47,9 @@ in (kdeFrameworks // plasma5 // plasma5.thirdParty // kdeGear // qt5 // {
+ 
+   inherit kdeFrameworks plasma5 kdeGear qt5;
+ 
++  # Alias for backwards compatibility. Added 2021-05-07.
++  kdeApplications = lib.warn "kdeApplications was renamed to kdeGear" kdeGear;
++
+   ### LIBRARIES
+ 
+   accounts-qt = callPackage ../development/libraries/accounts-qt { };
