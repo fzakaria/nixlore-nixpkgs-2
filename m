@@ -1,35 +1,39 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] sqlcipher: 4.4.2 -> 4.4.3
-Date: Sat, 24 Apr 2021 10:40:04 +0000
-Message-ID: <120513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlcipher: 4.4.2 -> 4.4.3
+Date: Sat, 24 Apr 2021 10:40:05 +0000
+Message-ID: <120513.patch.0b59fe1947da@nixpkgs.nixlore.dev>
+In-Reply-To: <120513@nixpkgs.nixlore.dev>
+References: <120513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120513/commits/0b59fe1947da2180b7d00ca86e58dee5b520aae9
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-(cherry picked from commit a20706a61ef3101a9c852fcf8c10c004582e8d9f; #115568)
-
-This upgrade contains the fix for CVE-2021-3119.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit a20706a61ef3101a9c852fcf8c10c004582e8d9f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120513
-base-commit: 00f9323c2717e4b2ed0b3c38c107a75de4198562
+ pkgs/development/libraries/sqlcipher/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/sqlcipher/default.nix b/pkgs/development/libraries/sqlcipher/default.nix
+index 39cbba264cca..fc9bc9d6b0b1 100644
+--- a/pkgs/development/libraries/sqlcipher/default.nix
++++ b/pkgs/development/libraries/sqlcipher/default.nix
+@@ -4,13 +4,13 @@ assert readline != null -> ncurses != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "sqlcipher";
+-  version = "4.4.2";
++  version = "4.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "sqlcipher";
+     repo = "sqlcipher";
+     rev = "v${version}";
+-    sha256 = "0zhww6fpnfflnzp6091npz38ab6cpq75v3ghqvcj5kqg09vqm5na";
++    sha256 = "sha256-E23PTNnVZbBQtHL0YjUwHNVUA76XS8rlARBOVvX6zZw=";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles ];
