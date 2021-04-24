@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] GlobalProtect-OpenConnect: init at 1.2.6
-Date: Sat, 24 Apr 2021 09:45:48 +0000
-Message-ID: <106465.r644017545@nixpkgs.nixlore.dev>
-In-Reply-To: <106465@nixpkgs.nixlore.dev>
-References: <106465@nixpkgs.nixlore.dev>
+Date: Sat, 24 Apr 2021 13:26:05 +0000
+Message-ID: <106465.rc619659147@nixpkgs.nixlore.dev>
+In-Reply-To: <106465.rc619636604@nixpkgs.nixlore.dev>
+References: <106465@nixpkgs.nixlore.dev> <106465.rc619636604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106465#pullrequestreview-644017545
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106465#discussion_r619659147
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry to add another round.
+> diff --git a/pkgs/tools/networking/openconnect/default.nix b/pkgs/tools/networking/openconnect/default.nix
+> @@ -1,12 +1,39 @@
+> [...]
+> +      substituteInPlace $out/bin/vpnc-script \
+> +        --replace "which" "type -P" \
+> +        --replace "/sbin/resolvconf" "${openresolv}/bin/resolvconf"
+> +
+> +      wrapProgram $out/bin/vpnc-script \
+> +        --set OS ${os} \
+> +        --prefix PATH : "${lib.makeBinPath [ nettools gawk openresolv coreutils gnugrep ]}"
+> +    '';
+
+@SuperSandro2000 I agree with you that we should move that into an own top-level package.
