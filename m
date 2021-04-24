@@ -1,21 +1,20 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix make disk image automatic size
-Date: Sat, 24 Apr 2021 11:12:30 +0000
-Message-ID: <120489.r644023348@nixpkgs.nixlore.dev>
-In-Reply-To: <120489@nixpkgs.nixlore.dev>
-References: <120489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.notify-py: fix build on Darwin
+Date: Sat, 24 Apr 2021 11:15:31 +0000
+Message-ID: <120289.c826077172@nixpkgs.nixlore.dev>
+In-Reply-To: <120289@nixpkgs.nixlore.dev>
+References: <120289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120489#pullrequestreview-644023348
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120289#issuecomment-826077172
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 120289` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-code looks very clean and is good documented, thanks a lot for fixing my mess :)
+  2 packages built:
 
-I would be very happy to have the dynamic sized images in 21.05 if everything works
-
-Reviewed-by: lassulus <lassulus@users.noreply.github.com>
+- python38Packages.notify-py
+- python38Packages.toggl-cli
