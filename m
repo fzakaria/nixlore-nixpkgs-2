@@ -1,15 +1,15 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: fix Darwin build
-Date: Sat, 24 Apr 2021 01:53:23 +0000
-Message-ID: <120484.c826015973@nixpkgs.nixlore.dev>
-In-Reply-To: <120484@nixpkgs.nixlore.dev>
-References: <120484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gcsfs: init at 2021.04.0
+Date: Sat, 24 Apr 2021 01:53:35 +0000
+Message-ID: <120173.merged.1619229215@nixpkgs.nixlore.dev>
+In-Reply-To: <120173@nixpkgs.nixlore.dev>
+References: <120173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120484#issuecomment-826015973
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120173
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120484` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Merged into master as 01ad91b02cfbb417c4b19e7dcc675e676f8479cd.
