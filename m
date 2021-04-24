@@ -1,33 +1,61 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] treefmt: init at 0.1.1
-Date: Sat, 24 Apr 2021 12:27:33 +0000
-Message-ID: <120521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] treefmt: init at 0.1.1
+Date: Sat, 24 Apr 2021 12:27:34 +0000
+Message-ID: <120521.patch.ab2060bab751@nixpkgs.nixlore.dev>
+In-Reply-To: <120521@nixpkgs.nixlore.dev>
+References: <120521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120521/commits/ab2060bab751507e47b86afac3666ece37ce2c39
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In the long term, format all of nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120521
-base-commit: abd57b544e59b54a24f930899329508aa3ec3b17
+ pkgs/development/tools/treefmt/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/tools/treefmt/default.nix
+
+diff --git a/pkgs/development/tools/treefmt/default.nix b/pkgs/development/tools/treefmt/default.nix
+new file mode 100644
+index 000000000000..ab141f663e0c
+--- /dev/null
++++ b/pkgs/development/tools/treefmt/default.nix
+@@ -0,0 +1,22 @@
++{ lib, rustPlatform, fetchFromGitHub }:
++rustPlatform.buildRustPackage rec {
++  pname = "treefmt";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "numtide";
++    repo = "treefmt";
++    rev = "v${version}";
++    sha256 = "0a4yikkqppawii1q0kzsxwfp1aid688wa0lixjwfsl279lr69css";
++  };
++
++  cargoSha256 = "08k60gd23yanfraxpbw9hi7jbqgsxz9mv1ci6q9piis5742zlj9s";
++
++  meta = {
++    description = "one CLI to format the code tree";
++    homepage = "https://github.com/numtide/treefmt";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ zimbatm ];
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 25d52dddc9aa..cc0e43beeec0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30915,6 +30915,8 @@ in
+ 
+   fac-build = callPackage ../development/tools/build-managers/fac {};
+ 
++  treefmt = callPackage ../development/tools/treefmt {};
++
+   bottom = callPackage ../tools/system/bottom {};
+ 
+   cagebreak = callPackage ../applications/window-managers/cagebreak/default.nix {
