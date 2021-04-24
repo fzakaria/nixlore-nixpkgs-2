@@ -1,15 +1,50 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.gcsfs: init at 2021.04.0
-Date: Sat, 24 Apr 2021 01:53:35 +0000
-Message-ID: <120173.merged.1619229215@nixpkgs.nixlore.dev>
-In-Reply-To: <120173@nixpkgs.nixlore.dev>
-References: <120173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.hydrus: 434 -> 436
+Date: Sat, 24 Apr 2021 01:54:05 +0000
+Message-ID: <120451.c826016124@nixpkgs.nixlore.dev>
+In-Reply-To: <120451@nixpkgs.nixlore.dev>
+References: <120451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120173
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120451#issuecomment-826016124
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01ad91b02cfbb417c4b19e7dcc675e676f8479cd.
+Result of `nixpkgs-review pr 120451` at 3f524027 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- hydrus
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `qt5`.
+Near pkgs/applications/graphics/hydrus/default.nix:4:3:
+```
+  |
+4 | , qt5
+  |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 120451` at 3f524027 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- hydrus
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `qt5`.
+Near pkgs/applications/graphics/hydrus/default.nix:4:3:
+```
+  |
+4 | , qt5
+  |   ^
+```
