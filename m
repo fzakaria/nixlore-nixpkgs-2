@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: 1.30.2 -> 1.30.4
-Date: Sat, 24 Apr 2021 16:50:20 +0000
-Message-ID: <119864.closed.1619283020@nixpkgs.nixlore.dev>
-In-Reply-To: <119864@nixpkgs.nixlore.dev>
-References: <119864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamPackages.steam: 1.0.0.69 -> 1.0.0.70
+Date: Sat, 24 Apr 2021 16:51:13 +0000
+Message-ID: <120014.rc619682082@nixpkgs.nixlore.dev>
+In-Reply-To: <120014.rc617142646@nixpkgs.nixlore.dev>
+References: <120014@nixpkgs.nixlore.dev> <120014.rc617142646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119864
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120014#discussion_r619682082
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/games/steam/steam.nix b/pkgs/games/steam/steam.nix
+> @@ -2,15 +2,15 @@
+> [...]
+> +  version = "1.0.0.70";
+>  
+>  in stdenv.mkDerivation {
+>    pname = "steam-original";
+>    inherit version;
+>  
+>    src = fetchurl {
+>      url = "https://repo.steampowered.com/steam/pool/steam/s/steam/steam_${version}.tar.gz";
+
+I applied this in #120545
