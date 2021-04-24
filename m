@@ -1,32 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solr: 8.6.3 -> 8.9.0
-Date: Sat, 24 Apr 2021 18:19:48 +0000
-Message-ID: <120556.c826133468@nixpkgs.nixlore.dev>
-In-Reply-To: <120556@nixpkgs.nixlore.dev>
-References: <120556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdftk: mark unbroken on darwin
+Date: Sat, 24 Apr 2021 18:20:57 +0000
+Message-ID: <120558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120556#issuecomment-826133468
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120558
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120556` at 5a8899a5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+The package started compiling again after #119409 (the upgrade to gradle 7.0; see also https://github.com/NixOS/nixpkgs/pull/105458#issuecomment-735966116).
 
-  1 package built successfully:
+GitHub does not let me revert #105673 which would make sense here.
 
-- solr
+###### Things done
 
-  1 suggestion:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/servers/search/solr/default.nix:14:3:
-```
-   |
-14 |   installPhase = ''
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120558
+base-commit: 1c62c0f37092c101f6289d8975e694398bebfead
