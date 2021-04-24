@@ -1,32 +1,31 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/matrix-synapse: migrate to generators.toYAML and other cleanup
-Date: Sat, 24 Apr 2021 06:58:09 +0000
-Message-ID: <120260.rc619601346@nixpkgs.nixlore.dev>
-In-Reply-To: <120260.patch.aeb092a94eab@nixpkgs.nixlore.dev>
-References: <120260@nixpkgs.nixlore.dev> <120260.patch.aeb092a94eab@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Prometheus unbound exporter
+Date: Sat, 24 Apr 2021 07:00:24 +0000
+Message-ID: <120492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120260#discussion_r619601346
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120492
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
-> @@ -7,116 +7,119 @@ let
-> [...]
-> +    # Rooms
-> +    # Opentracing
-> +    # Workers
-> +  };
-> +
-> +  configFile = pkgs.writeText "homeserver.yaml" (
-> +    generators.toYAML { } (filterAttrs (_: v: v != null)
-> +      (mkMerge [ yamlConfig cfg.settings ])));
+###### Motivation for this change
 
-This merge doesn't work because it's within a `filterAttrs` and inside the generator. If anyone has an idea of how to make this actually merge, please let me know.
+###### Things done
 
-Right now, the config file that is generated looks like:
-```
-{"_type":merge",contents:[{...},{}]}
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120492
+base-commit: f456d423860f83439f656003e35d28e7eff859c4
