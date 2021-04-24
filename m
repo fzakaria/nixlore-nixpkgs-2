@@ -1,28 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/radicale: add settings option
-Date: Sat, 24 Apr 2021 16:24:54 +0000
-Message-ID: <120440.rc619679217@nixpkgs.nixlore.dev>
-In-Reply-To: <120440.rc619571093@nixpkgs.nixlore.dev>
-References: <120440@nixpkgs.nixlore.dev> <120440.rc619571093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add instructions for creating package tests
+Date: Sat, 24 Apr 2021 16:25:28 +0000
+Message-ID: <120534.rc619679258@nixpkgs.nixlore.dev>
+In-Reply-To: <120534.patch.c357fbeb5176@nixpkgs.nixlore.dev>
+References: <120534@nixpkgs.nixlore.dev> <120534.patch.c357fbeb5176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120440#discussion_r619679217
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120534#discussion_r619679258
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/radicale.nix b/nixos/modules/services/networking/radicale.nix
-> @@ -3,10 +3,30 @@
->  with lib;
->  
->  let
-> -
->    cfg = config.services.radicale;
->  
-> -  confFile = pkgs.writeText "radicale.conf" cfg.config;
-> +  format = let
+> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+> @@ -512,3 +512,73 @@ If you do need to do create this sort of patch file, one way to do so is with gi
+> [...]
+> +    # run dummy command
+> +    ${phoronix-test-suite}/bin/phoronix-test-suite dummy_module.dummy-command >/dev/null
+> +    # needed for Nix to register the command as successful
+> +    touch $out
+> +  ''
+> +```
+> +
+> +### Running package tests
 
-> No no I mean: can we actually format the IPs as we claim? The nixos (integration) test just covers one case as far as I can see. I would love to have a few tests. One case for each of the permissible input values.
+Looks auto-generated anchor of this heading collides with the heading with the same name from the rust section.You will need to add a custom anchor to make manual build.
 
-Wouldn't we have to put the generator in `lib/` for that? I honestly don't think unit tests are needed for such a simple thing as `concatStringsSep ", "`.
+```suggestion
+### Running package tests {#ssec-package-tests-running}
+```
+
+It would be prudent if you could do that for the other headings too.
