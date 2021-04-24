@@ -1,38 +1,22 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esbuild: 0.11.13 -> 0.11.14
-Date: Sat, 24 Apr 2021 16:14:52 +0000
-Message-ID: <120540.patch.7893552afadb@nixpkgs.nixlore.dev>
-In-Reply-To: <120540@nixpkgs.nixlore.dev>
-References: <120540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add instructions for creating package tests
+Date: Sat, 24 Apr 2021 16:19:45 +0000
+Message-ID: <120534.rc619678760@nixpkgs.nixlore.dev>
+In-Reply-To: <120534.rc619672183@nixpkgs.nixlore.dev>
+References: <120534@nixpkgs.nixlore.dev> <120534.rc619672183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120540/commits/7893552afadb4dc5dd81427cd6da673180e53a33
-X-GitHub-Login: schnusch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120534#discussion_r619678760
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/esbuild/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
+> @@ -83,6 +83,62 @@ If a security fix applies to both master and a stable release then, similar to r
+>  
+>  Critical security fixes may by-pass the staging branches and be delivered directly to release branches such as `master` and `release-*`.
+>  
+> +## Writing package tests {#submitting-changes-package-tests}
 
-diff --git a/pkgs/development/tools/esbuild/default.nix b/pkgs/development/tools/esbuild/default.nix
-index 33c47c7aed89..47f8b217bc5f 100644
---- a/pkgs/development/tools/esbuild/default.nix
-+++ b/pkgs/development/tools/esbuild/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "esbuild";
--  version = "0.11.13";
-+  version = "0.11.14";
- 
-   src = fetchFromGitHub {
-     owner = "evanw";
-     repo = "esbuild";
-     rev = "v${version}";
--    sha256 = "0v358n2vpa1l1a699zyq43yzb3lcxjp3k4acppx0ggva05qn9zd1";
-+    sha256 = "0qxylzc7lzpsp5hm3dl5jvy9aca8azn8dmbjz9z5n5rkdmm8vd9p";
-   };
- 
-   vendorSha256 = "1n5538yik72x94vzfq31qaqrkpxds5xys1wlibw2gn2am0z5c06q";
+yeah, the chapter name is not fitting. you are right that it fits to the other content. i moved it. thanks!
