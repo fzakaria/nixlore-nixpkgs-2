@@ -1,29 +1,29 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Sat, 24 Apr 2021 22:42:02 +0000
-Message-ID: <119719.rc619718850@nixpkgs.nixlore.dev>
-In-Reply-To: <119719.patch.22ecb14d70e3@nixpkgs.nixlore.dev>
-References: <119719@nixpkgs.nixlore.dev> <119719.patch.22ecb14d70e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yadm: 2.5.0 -> 3.1.0
+Date: Sat, 24 Apr 2021 22:42:52 +0000
+Message-ID: <120018.r644072329@nixpkgs.nixlore.dev>
+In-Reply-To: <120018@nixpkgs.nixlore.dev>
+References: <120018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r619718850
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120018#pullrequestreview-644072329
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/seahub/default.nix b/pkgs/development/python-modules/seahub/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    qrcode
-> +    pysearpc
-> +    seaserv
-> +  ];
-> +
-> +  installPhase = ''
-> +    cp -dr --no-preserve='ownership' . $out/
-> +    wrapProgram $out/manage.py \
+Approved.
 
-Instead of a wrapper shell script, it is also possible to patch the python script directly, see https://git.orlives.de/schmittlauch/nixos-seafile-overlay/src/branch/mainline/seafile-server/default.nix#L106
+LGTM.
 
-In the end, that might be a matter of taste though.
+Tested on macOS via nixpkgs-review; confirmed a few basic commands run as expected against an existing yadm repo.
+
+Thanks @blargg and @SuperSandro2000 
+
+### Note on compatibility (mostly for visitors later)
+
+After this bump, commands will start failing on "old" paths and printing a legacy path warning. Any cron-jobs/daemons/scripts/shell integrations you have that invoke yadm may break or misbehave once you update to this version until you upgrade/migrate your repo(s). I've opened #120569 to add a release note commenting on this.
+
+_(Aside: if you're in this situation and found this PR and need quick access to your repo before upgrading it, it looks like there are flags to override the locations--exact flags needed may vary by command--ex: `yadm --yadm-data ~/.config/yadm status`)_
+
+Reviewed-by: abathur <abathur@users.noreply.github.com>
