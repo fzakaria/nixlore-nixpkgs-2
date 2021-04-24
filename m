@@ -1,70 +1,32 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "JohnTitor" <JohnTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] subversion: add patch for CVE-2020-17525
-Date: Sat, 24 Apr 2021 20:15:08 +0000
-Message-ID: <120562.patch.c94fa9344083@nixpkgs.nixlore.dev>
-In-Reply-To: <120562@nixpkgs.nixlore.dev>
-References: <120562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nushell: 0.29.0 -> 0.30.0
+Date: Sat, 24 Apr 2021 20:15:14 +0000
+Message-ID: <120563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120562/commits/c94fa93440832d1bd9e2dcbbe32c6cafae3c4ce2
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120563
+X-GitHub-Login: JohnTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../subversion/CVE-2020-17525.patch               | 15 +++++++++++++++
- .../version-management/subversion/default.nix     |  5 +++--
- 2 files changed, 18 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/applications/version-management/subversion/CVE-2020-17525.patch
+###### Motivation for this change
+Changelog: https://www.nushell.sh/blog/2021-04-20-nushell_0_30.html
 
-diff --git a/pkgs/applications/version-management/subversion/CVE-2020-17525.patch b/pkgs/applications/version-management/subversion/CVE-2020-17525.patch
-new file mode 100644
-index 000000000000..c844c3773e34
---- /dev/null
-+++ b/pkgs/applications/version-management/subversion/CVE-2020-17525.patch
-@@ -0,0 +1,15 @@
-+Patch included in advisory @ https://subversion.apache.org/security/CVE-2020-17525-advisory.txt
-+
-+--- a/subversion/libsvn_repos/config_file.c
-++++ b/subversion/libsvn_repos/config_file.c
-+@@ -237,6 +237,10 @@ get_repos_config(svn_stream_t **stream,
-+     {
-+       /* Search for a repository in the full path. */
-+       repos_root_dirent = svn_repos_find_root_path(dirent, scratch_pool);
-++      if (repos_root_dirent == NULL)
-++        return svn_error_trace(handle_missing_file(stream, checksum, access,
-++                                                   url, must_exist,
-++                                                   svn_node_none));
-+ 
-+       /* Attempt to open a repository at repos_root_dirent. */
-+       SVN_ERR(svn_repos_open3(&access->repos, repos_root_dirent, NULL,
-diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
-index 1f604c44d785..9f780de748e9 100644
---- a/pkgs/applications/version-management/subversion/default.nix
-+++ b/pkgs/applications/version-management/subversion/default.nix
-@@ -17,7 +17,7 @@ assert javahlBindings -> jdk != null && perl != null;
- 
- let
- 
--  common = { version, sha256 }: stdenv.mkDerivation (rec {
-+  common = { version, sha256, extraPatches ? [ ] }: stdenv.mkDerivation (rec {
-     inherit version;
-     pname = "subversion";
- 
-@@ -35,7 +35,7 @@ let
-       ++ lib.optional perlBindings perl
-       ++ lib.optional saslSupport sasl;
- 
--    patches = [ ./apr-1.patch ];
-+    patches = [ ./apr-1.patch ] ++ extraPatches;
- 
-     # We are hitting the following issue even with APR 1.6.x
-     # -> https://issues.apache.org/jira/browse/SVN-4813
-@@ -118,5 +118,6 @@ in {
-   subversion = common {
-     version = "1.12.2";
-     sha256 = "0wgpw3kzsiawzqk4y0xgh1z93kllxydgv4lsviim45y5wk4bbl1v";
-+    extraPatches = [ ./CVE-2020-17525.patch ];
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120563
+base-commit: 7b2982e22eb3ca5016161abc0946f88bb43b1e09
