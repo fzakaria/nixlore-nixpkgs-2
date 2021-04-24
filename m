@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dask: fix sandboxed builds
-Date: Sat, 24 Apr 2021 05:21:19 +0000
-Message-ID: <120310.merged.1619241679@nixpkgs.nixlore.dev>
-In-Reply-To: <120310@nixpkgs.nixlore.dev>
-References: <120310@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackage dask.dataframe cannot be imported in sandboxed tests
+Date: Sat, 24 Apr 2021 05:21:21 +0000
+Message-ID: <120307.closed.1619241681@nixpkgs.nixlore.dev>
+In-Reply-To: <120307@nixpkgs.nixlore.dev>
+References: <120307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120307
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 292b2d389effb92c9e7e0f626895c15b7275117b.
+Closed.
