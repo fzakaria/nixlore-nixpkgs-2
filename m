@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfsUnstable: 2.1.0-rc3 -> 2.1.0-rc4
-Date: Sat, 24 Apr 2021 06:22:57 +0000
-Message-ID: <120317.c826043025@nixpkgs.nixlore.dev>
-In-Reply-To: <120317@nixpkgs.nixlore.dev>
-References: <120317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.dask-glm: add missing build dependency
+Date: Sat, 24 Apr 2021 06:29:30 +0000
+Message-ID: <120233.rc619598456@nixpkgs.nixlore.dev>
+In-Reply-To: <120233.rc619596896@nixpkgs.nixlore.dev>
+References: <120233@nixpkgs.nixlore.dev> <120233.rc619596896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120317#issuecomment-826043025
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120233#discussion_r619598456
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-rmcgibbo  is a bot.
+> diff --git a/pkgs/development/python-modules/dask-ml/default.nix b/pkgs/development/python-modules/dask-ml/default.nix
+> @@ -38,6 +39,7 @@ buildPythonPackage rec {
+>      scipy
+>      six
+>      toolz
+> +    setuptools-scm
+
+fixed in https://github.com/NixOS/nixpkgs/pull/120318
