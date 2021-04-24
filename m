@@ -1,13 +1,13 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: add instructions for creating package tests
-Date: Sat, 24 Apr 2021 19:21:23 +0000
-Message-ID: <120534.rc619698383@nixpkgs.nixlore.dev>
+Date: Sat, 24 Apr 2021 19:25:40 +0000
+Message-ID: <120534.rc619698788@nixpkgs.nixlore.dev>
 In-Reply-To: <120534.rc619681474@nixpkgs.nixlore.dev>
 References: <120534@nixpkgs.nixlore.dev> <120534.rc619681474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120534#discussion_r619698383
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120534#discussion_r619698788
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +Add the tests in `passthru.tests` to the package definition like this:
 
-I rember the first time I saw `passthru`, I went like: "?!?!!?!? (It's not even an english word)"
-
-Maybe one small phrase to introduce that concept here would be in order
-
-> By convention, we use the `passthru` attribute which allows us to store arbitrary data, ...
-
-(If that makes sense)
+@blaggacao yeah, that's true. there is reference documentation at https://nixos.org/manual/nixpkgs/stable/#sec-standard-meta-attributes
