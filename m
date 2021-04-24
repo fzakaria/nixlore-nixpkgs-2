@@ -1,31 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.angr: extend pythonImportsCheck
-Date: Sat, 24 Apr 2021 20:02:51 +0000
-Message-ID: <120561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.angr: extend pythonImportsCheck
+Date: Sat, 24 Apr 2021 20:02:52 +0000
+Message-ID: <120561.patch.0a5df89704f2@nixpkgs.nixlore.dev>
+In-Reply-To: <120561@nixpkgs.nixlore.dev>
+References: <120561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120561/commits/0a5df89704f200a23b93cbd89fe632e345499578
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120561
-base-commit: 7b2982e22eb3ca5016161abc0946f88bb43b1e09
+ pkgs/development/python-modules/angr/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index 1875c1deea06..a34f489a7bda 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -81,7 +81,9 @@ buildPythonPackage rec {
+   # Tests have additional requirements, e.g., pypcode and angr binaries
+   # cle is executing the tests with the angr binaries
+   doCheck = false;
+-  pythonImportsCheck = [ "angr" ];
++
++  # See http://angr.io/api-doc/
++  pythonImportsCheck = [ "angr" "claripy" "cle" "pyvex" "archinfo" ];
+ 
+   meta = with lib; {
+     description = "Powerful and user-friendly binary analysis platform";
