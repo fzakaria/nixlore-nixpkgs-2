@@ -1,31 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdu: remove unused input
-Date: Sat, 24 Apr 2021 09:30:30 +0000
-Message-ID: <120504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdu: remove unused input
+Date: Sat, 24 Apr 2021 09:30:31 +0000
+Message-ID: <120504.patch.bc222c449ec0@nixpkgs.nixlore.dev>
+In-Reply-To: <120504@nixpkgs.nixlore.dev>
+References: <120504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120504/commits/bc222c449ec0129034d49de361e34053587fba21
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120504
-base-commit: 1bd1332398defdfcb819906f165d065e7cde2f5e
+ pkgs/tools/system/gdu/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/tools/system/gdu/default.nix b/pkgs/tools/system/gdu/default.nix
+index 787702efff69..3b7ef2c88d94 100644
+--- a/pkgs/tools/system/gdu/default.nix
++++ b/pkgs/tools/system/gdu/default.nix
+@@ -1,5 +1,4 @@
+ { lib
+-, stdenv
+ , buildGoModule
+ , fetchFromGitHub
+ , installShellFiles
