@@ -1,41 +1,41 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "HolgerPeters" <HolgerPeters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solr: 8.6.3 -> 8.9.0
-Date: Sat, 24 Apr 2021 17:44:17 +0000
-Message-ID: <120556.patch.8a90e819f614@nixpkgs.nixlore.dev>
-In-Reply-To: <120556@nixpkgs.nixlore.dev>
-References: <120556@nixpkgs.nixlore.dev>
+Subject: Buck built with wrong JDK version
+Date: Sat, 24 Apr 2021 18:08:45 +0000
+Message-ID: <120557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120556/commits/8a90e819f6144271d5abb4a07c8538e52d2f4625
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120557
+X-GitHub-Login: HolgerPeters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-29262, CVE-2021-29943 and CVE-2021-27905.
+Buck build system is packaged with the wrong JDK it seems
+```
+% buck
+Error: A JNI error has occurred, please check your installation and try again
+Exception in thread "main" java.lang.Error: java.lang.NullPointerException
+	at java.base/java.nio.file.FileSystems$DefaultFileSystemHolder.getDefaultProvider(FileSystems.java:133)
+	< snip >
+	... 34 more
+You're using Java 11, but Buck requires Java 8.
+```
+# Additional context
 
-https://solr.apache.org/security.html#cve-2021-27905-ssrf-vulnerability-with-the-replication-handler
-https://solr.apache.org/security.html#cve-2021-29262-misapplied-zookeeper-acls-can-result-in-leakage-of-configured-authentication-and-authorization-settings
-https://solr.apache.org/security.html#cve-2021-29943-apache-solr-unprivileged-users-may-be-able-to-perform-unauthorized-readwrite-to-collections
+PR #119247 introduced a bump in JDK version, see (https://github.com/NixOS/nixpkgs/pull/119247#pullrequestreview-642420243).
+
+@jonringer @marsam @jgertm
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
 ---
- pkgs/servers/search/solr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/search/solr/default.nix b/pkgs/servers/search/solr/default.nix
-index 479a7616ae15..06be1f7741c8 100644
---- a/pkgs/servers/search/solr/default.nix
-+++ b/pkgs/servers/search/solr/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "solr";
--  version = "8.6.3";
-+  version = "8.9.0";
- 
-   src = fetchurl {
-     url = "mirror://apache/lucene/${pname}/${version}/${pname}-${version}.tgz";
--    sha256 = "0mbbmamajamxzcvdlrzx9wmv26kg9nhg9bzazk176dhhx3rjajf2";
-+    sha256 = "0qnslg2kdrkjwlvr45b6480pv4aym3lj9bjvrb0yl61kc3h71jf9";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/120557
