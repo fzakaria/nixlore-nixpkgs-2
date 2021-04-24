@@ -1,15 +1,33 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install: fix flake command
-Date: Sat, 24 Apr 2021 09:59:49 +0000
-Message-ID: <120508.c826067919@nixpkgs.nixlore.dev>
-In-Reply-To: <120508@nixpkgs.nixlore.dev>
-References: <120508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdns-recursor: 4.4.2 -> 4.4.3
+Date: Sat, 24 Apr 2021 10:07:10 +0000
+Message-ID: <120509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120508#issuecomment-826067919
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120509
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wish nixos-install's Flake support had an installer test...
+###### Motivation for this change
+
+Version bump
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via `nixosTests.pdns-recursor` `nixosTests.ncds`
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120509
+base-commit: 5d41312d3319338ded07f3f63c2ea9691fc29f4d
