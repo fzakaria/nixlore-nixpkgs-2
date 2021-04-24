@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.pysmartapp, python3Packages.pysmartthings, python3Packages.smhi, python3Packages.homeconnect
-Date: Sat, 24 Apr 2021 12:46:02 +0000
-Message-ID: <119628.c826087698@nixpkgs.nixlore.dev>
-In-Reply-To: <119628@nixpkgs.nixlore.dev>
-References: <119628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nheko: 0.8.1 -> 0.8.2
+Date: Sat, 24 Apr 2021 12:53:30 +0000
+Message-ID: <119962.c826088640@nixpkgs.nixlore.dev>
+In-Reply-To: <119962@nixpkgs.nixlore.dev>
+References: <119962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119628#issuecomment-826087698
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119962#issuecomment-826088640
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it was a bad idea to do so many packages at once. It makes mentoring very hard, given there are so many things to critique for first time contributors.
-
-> Let me cherry-pick the commits and do the tasks needed for Home Assistant.
-
-Indeed, let's pick them into their own branches and add the home-assistant integration one by one.
+@SuperSandro2000 I see you merged. Out of curiosity, what checks did you perform to validate the lmdbxx owner change? My searching the internet appears to say that as of today, lmdbxx in the mind of the public would still refer to the drycpp one, even though the hoytech one has started to appear on search engines.
