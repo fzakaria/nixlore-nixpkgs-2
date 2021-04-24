@@ -1,22 +1,19 @@
-From: "rastertail" <rastertail@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS on RISC-V
-Date: Fri, 23 Apr 2021 04:24:09 +0000
-Message-ID: <101651.c825375584@nixpkgs.nixlore.dev>
+Date: Sat, 24 Apr 2021 15:11:21 +0000
+Message-ID: <101651.c826107106@nixpkgs.nixlore.dev>
 In-Reply-To: <101651@nixpkgs.nixlore.dev>
 References: <101651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101651#issuecomment-825375584
-X-GitHub-Login: rastertail
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101651#issuecomment-826107106
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DieracDelta To be completely honest, I'm not totally sure what I'm doing makes any sense, so take this with a grain of salt: What I [think I] am doing right now is building a NixOS image that will be detected by U-Boot where I have built an OpenSBI+U-Boot firmware image following [these](https://github.com/riscv/opensbi/blob/master/docs/platform/qemu_virt.md) and [these](https://github.com/u-boot/u-boot/blob/master/doc/board/emulation/qemu-riscv.rst) instructions, not at all integrated into the NixOS build. Ultimately, I want to be able to run something like this (I think):
-```
-qemu-system-riscv64 -M virt -m 256M \
-	-bios path/to/opensbi/fw_payload.elf \
-	-drive file=path/to/nixos.img,format=raw,id=hd0 \
-	-device virtio-blk-device,drive=hd0
-```
-Also, related to picking this up again, I am now running into the issues in #116207 when trying to do a fully bootstrapped build, and when just cross-compiling, I run into other random errors depending on what NixOS revision I use.
+That's awesome. @rytone could you elaborate more on what you mean by fully bootstrapped? 
+
+I'm able to just spin up a nix shell with `crossPkgs.riscv64.gcc` successfully. For some reason `crossPkgs.riscv64.clang` won't build; the given error is that llvm7 doesn't exist for riscv. I'm not exactly sure how to override the llvm version.
+
+From that nix-shell, I can build opensbi and u-boot targeting riscv. I'd like to make derivations for opensbi and u-boot that allows for extra targets to be added as well as `.config` to be tweaked in the case of uboot. I'm not really sure where to start. I'm not familiar with the pre-existing infrastructure for uboot on arm; it seems a bit magical right now.
