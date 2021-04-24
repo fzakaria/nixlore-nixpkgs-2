@@ -1,41 +1,15 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "Melkor333" <Melkor333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/19] Add KDE Gear 21.04 to the release notes
-Date: Sat, 24 Apr 2021 11:01:54 +0000
-Message-ID: <120514.patch.af8532eee965@nixpkgs.nixlore.dev>
-In-Reply-To: <120514@nixpkgs.nixlore.dev>
-References: <120514@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 101: sqlite-3.33.0: 1 advisory [5.5]
+Date: Sat, 24 Apr 2021 11:06:13 +0000
+Message-ID: <120416.c826075980@nixpkgs.nixlore.dev>
+In-Reply-To: <120416@nixpkgs.nixlore.dev>
+References: <120416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120514/commits/af8532eee965150b4c5db5828cc58575106bb31f
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120416#issuecomment-826075980
+X-GitHub-Login: Melkor333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2105.xml | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
-index 53d11e10ca26..e2dc7bb40ace 100644
---- a/nixos/doc/manual/release-notes/rl-2105.xml
-+++ b/nixos/doc/manual/release-notes/rl-2105.xml
-@@ -100,6 +100,18 @@
-       Now nginx uses the zlib-ng library by default.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     KDE Gear (formerly KDE Applications) is upgraded to 21.04, see its
-+     <link xlink:href="https://kde.org/announcements/gear/21.04/">release
-+     notes</link> for details.
-+    </para>
-+    <para>
-+     The <code>kdeApplications</code> package set is now <code>kdeGear</code>,
-+     in keeping with the new name. The old name remains for compatibility, but
-+     it is deprecated.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+Sadly this has just been introduced shortly before version 33.0. `Needs patch`: https://github.com/sqlite/sqlite/commit/f39168e468af3b1d6b6d37efdcb081eced6724b2
