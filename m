@@ -1,27 +1,27 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-disk-image: fix broken EFI image builds
-Date: Sat, 24 Apr 2021 20:55:42 +0000
-Message-ID: <120251.rc619708707@nixpkgs.nixlore.dev>
-In-Reply-To: <120251.rc619691933@nixpkgs.nixlore.dev>
-References: <120251@nixpkgs.nixlore.dev> <120251.rc619691933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qhull: 2016.1 -> 2020.2
+Date: Sat, 24 Apr 2021 21:21:38 +0000
+Message-ID: <120531.rc619711369@nixpkgs.nixlore.dev>
+In-Reply-To: <120531.rc619703167@nixpkgs.nixlore.dev>
+References: <120531@nixpkgs.nixlore.dev> <120531.rc619703167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120251#discussion_r619708707
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120531#discussion_r619711369
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
-> @@ -302,9 +302,23 @@ in pkgs.vmTools.runInLinuxVM (
-> [...]
+> diff --git a/pkgs/development/libraries/qhull/default.nix b/pkgs/development/libraries/qhull/default.nix
+> @@ -1,13 +1,14 @@
+>  { lib, stdenv, fetchFromGitHub, cmake }:
 >  
-> +
-> +      ${optionalString (partitionTableType == "efi" || partitionTableType == "hybrid") ''
-> +        # This is needed for systemd-boot to find ESP from inside runInLinuxVM
-> +        mkdir /dev/block
-> +        ln -s /dev/vda1 /dev/block/254:1
-> +      ''}
-> +
+> -stdenv.mkDerivation {
+> -  name = "qhull-2016.1";
+> +stdenv.mkDerivation rec {
+> +  pname = "qhull";
+> +  version = "8.0.2";
 
-Ack, yeah, I had some weird false assumption that indeed doesn't make sense given what you pointed out. I agree with the original feedback now.
+Judging by the phrase "Qhull 8.0.2 (2020.2 candidate)" on their github, the fact that 2020.2 was tagged a week after v8.0.2 (at the same commit), and that many v releases do not have a year release it seems that v releases are like release candidates and yearly releases are stable.
+
+Please fix the commit title, currently it says "1016.1" instead of "2016.1".
