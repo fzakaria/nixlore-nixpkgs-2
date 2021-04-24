@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] networkmanager: 1.26.6 -> 1.26.8
-Date: Sat, 24 Apr 2021 11:00:28 +0000
-Message-ID: <119868.merged.1619262028@nixpkgs.nixlore.dev>
-In-Reply-To: <119868@nixpkgs.nixlore.dev>
-References: <119868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] taskwarrior-tui: 0.10.4 -> 0.13.12
+Date: Sat, 24 Apr 2021 11:48:59 +0000
+Message-ID: <119806.c826081133@nixpkgs.nixlore.dev>
+In-Reply-To: <119806@nixpkgs.nixlore.dev>
+References: <119806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119868
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119806#issuecomment-826081133
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 979d122f202f66495512a2aa1fb3dc969774a2d0.
+Then we should do that.
