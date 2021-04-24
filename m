@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Melkor333" <Melkor333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdlpop: init at 1.21
-Date: Tue, 13 Apr 2021 11:15:27 +0000
-Message-ID: <109146.merged.1618312527@nixpkgs.nixlore.dev>
-In-Reply-To: <109146@nixpkgs.nixlore.dev>
-References: <109146@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 98: binutils-2.31.1: 5 advisories [6.1]
+Date: Sat, 24 Apr 2021 10:19:03 +0000
+Message-ID: <109147.c826070550@nixpkgs.nixlore.dev>
+In-Reply-To: <109147@nixpkgs.nixlore.dev>
+References: <109147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109146
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109147#issuecomment-826070550
+X-GitHub-Login: Melkor333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f149cead2e4b4215c4d22b2df42e6bf8f371e11.
+If I understand correctly only `CVE-2020-35507` is still open for `nixos-20.09`.
