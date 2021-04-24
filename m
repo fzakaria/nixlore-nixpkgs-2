@@ -1,18 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/radicale: add settings option
-Date: Sat, 24 Apr 2021 06:20:15 +0000
-Message-ID: <120440.c826042783@nixpkgs.nixlore.dev>
-In-Reply-To: <120440@nixpkgs.nixlore.dev>
-References: <120440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsUnstable: 2.1.0-rc3 -> 2.1.0-rc4
+Date: Sat, 24 Apr 2021 06:22:57 +0000
+Message-ID: <120317.c826043025@nixpkgs.nixlore.dev>
+In-Reply-To: <120317@nixpkgs.nixlore.dev>
+References: <120317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120440#issuecomment-826042783
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120317#issuecomment-826043025
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, are the old versions of `radicale` still supported upstream?
-
-No, they are not. But using a newer version requires changes to the configuration (and the data format is different between version 1 and the others), so we keep them for old `system.stateVersion`s. I don't know of any vulnerabilities in the old versions.
-If we want to get rid of this behaviour, we could require that people set their own package unless the `system.stateVersion` is new enough.
+@r-rmcgibbo  is a bot.
