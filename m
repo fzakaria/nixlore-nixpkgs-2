@@ -1,29 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add instructions for creating package tests
-Date: Sat, 24 Apr 2021 15:22:14 +0000
-Message-ID: <120534.rc619672681@nixpkgs.nixlore.dev>
-In-Reply-To: <120534.r644041641@nixpkgs.nixlore.dev>
-References: <120534@nixpkgs.nixlore.dev> <120534.r644041641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems.doubles.netbsd: expand
+Date: Sat, 24 Apr 2021 15:22:59 +0000
+Message-ID: <120470.merged.1619277779@nixpkgs.nixlore.dev>
+In-Reply-To: <120470@nixpkgs.nixlore.dev>
+References: <120470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120534#discussion_r619672681
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120470
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
-> @@ -83,6 +83,62 @@ If a security fix applies to both master and a stable release then, similar to r
-> [...]
-> +    # needed for Nix to register the command as successful
-> +    touch $out
-> +  ''
-> +```
-> +
-> +You can run these tests with:
-> +
-> +```
-
-```suggestion
-```ShellSession
-```
+Merged into master as d243aae0f33967d7f379405736b59e37b241770b.
