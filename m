@@ -1,18 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.pysmartapp, python3Packages.pysmartthings, python3Packages.smhi, python3Packages.homeconnect
-Date: Sat, 24 Apr 2021 14:09:59 +0000
-Message-ID: <119628.c826098886@nixpkgs.nixlore.dev>
-In-Reply-To: <119628@nixpkgs.nixlore.dev>
-References: <119628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 1.8.6 -> 2.0.1
+Date: Sat, 24 Apr 2021 14:13:00 +0000
+Message-ID: <120049.rc619664440@nixpkgs.nixlore.dev>
+In-Reply-To: <120049.rc619601048@nixpkgs.nixlore.dev>
+References: <120049@nixpkgs.nixlore.dev> <120049.rc619601048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119628#issuecomment-826098886
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120049#discussion_r619664440
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- homeconnect: https://github.com/NixOS/nixpkgs/pull/120532
-- smhi-pkg: https://github.com/NixOS/nixpkgs/pull/120550
-- pysmartthings: https://github.com/NixOS/nixpkgs/pull/120567
-- pysmartapp: https://github.com/NixOS/nixpkgs/pull/120567
+> diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
+> @@ -1,40 +1,69 @@
+> [...]
+> +  '';
+> +
+> +  postInstall = ''
+> +    makeWrapper $out/bin/argocd $out/bin/argocd-util --set ARGOCD_BINARY_NAME argocd-util
+> +    makeWrapper $out/bin/argocd $out/bin/argocd-server --set ARGOCD_BINARY_NAME argocd-server
+> +    makeWrapper $out/bin/argocd $out/bin/argocd-repo-server --set ARGOCD_BINARY_NAME argocd-repo-server
+> +    makeWrapper $out/bin/argocd $out/bin/argocd-application-controller --set ARGOCD_BINARY_NAME argocd-application-controller
+> +    makeWrapper $out/bin/argocd $out/bin/argocd-dex --set ARGOCD_BINARY_NAME argocd-dex
+
+Done
