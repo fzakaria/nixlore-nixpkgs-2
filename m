@@ -1,33 +1,90 @@
-From: "Even Brenden" <evenbrenden@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluidsynth: 2.0.6 -> 2.2.0
-Date: Sat, 24 Apr 2021 19:23:26 +0000
-Message-ID: <120560.patch.ad33e5df92d7@nixpkgs.nixlore.dev>
-In-Reply-To: <120560@nixpkgs.nixlore.dev>
-References: <120560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buck: use jdk8
+Date: Sat, 24 Apr 2021 19:24:06 +0000
+Message-ID: <120559.c826141568@nixpkgs.nixlore.dev>
+In-Reply-To: <120559@nixpkgs.nixlore.dev>
+References: <120559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120560/commits/ad33e5df92d75257164718d86b25c7d6c2e18874
-X-GitHub-Login: evenbrenden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120559#issuecomment-826141568
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/fluidsynth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 120559` at ad521d00 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/fluidsynth/default.nix b/pkgs/applications/audio/fluidsynth/default.nix
-index a1fee315d44b..f4162313759c 100644
---- a/pkgs/applications/audio/fluidsynth/default.nix
-+++ b/pkgs/applications/audio/fluidsynth/default.nix
-@@ -11,8 +11,8 @@ let
-       sha256 = "0n75jq3xgq46hfmjkaaxz3gic77shs4fzajq40c8gk043i84xbdh";
-     };
-     "2" = {
--      fluidsynthVersion = "2.0.6";
--      sha256 = "0nas9pp9r8rnziznxm65x2yzf1ryg98zr3946g0br3s38sjf8l3a";
-+      fluidsynthVersion = "2.2.0";
-+      sha256 = "1769aqkw2hv9yfazyd8pmbfhyjk8k8bgdr63fz5w8zgr4n38cgqm";
-     };
-   };
- in
+  1 package built successfully:
+
+- buck
+
+  3 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/development/tools/build-managers/buck/default.nix:22:3:
+```
+   |
+22 |   buildPhase = ''
+   |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/tools/build-managers/buck/default.nix:14:15:
+```
+   |
+14 |   patches = [ ./pex-mtime.patch ];
+   |               ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/build-managers/buck/default.nix:31:3:
+```
+   |
+31 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 120559` at ad521d00 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- buck
+
+  3 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/tools/build-managers/buck/default.nix:14:15:
+```
+   |
+14 |   patches = [ ./pex-mtime.patch ];
+   |               ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/build-managers/buck/default.nix:31:3:
+```
+   |
+31 |   installPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/development/tools/build-managers/buck/default.nix:22:3:
+```
+   |
+22 |   buildPhase = ''
+   |   ^
+```
