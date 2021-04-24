@@ -1,22 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.dask-glm: add missing build dependency
-Date: Sat, 24 Apr 2021 06:14:33 +0000
-Message-ID: <120233.rc619596896@nixpkgs.nixlore.dev>
-In-Reply-To: <120233.patch.510dc52b8649@nixpkgs.nixlore.dev>
-References: <120233@nixpkgs.nixlore.dev> <120233.patch.510dc52b8649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] minio: 2021-02-14T04-01-33Z -> 2021-04-22T15-44-28Z
+Date: Sat, 24 Apr 2021 06:15:08 +0000
+Message-ID: <120457.rc619596955@nixpkgs.nixlore.dev>
+In-Reply-To: <120457.rc619560964@nixpkgs.nixlore.dev>
+References: <120457@nixpkgs.nixlore.dev> <120457.rc619560964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120233#discussion_r619596896
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120457#discussion_r619596955
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dask-ml/default.nix b/pkgs/development/python-modules/dask-ml/default.nix
-> @@ -38,6 +39,7 @@ buildPythonPackage rec {
->      scipy
->      six
->      toolz
-> +    setuptools-scm
+> diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
+> @@ -1,17 +1,17 @@
+> -{ stdenv, buildGoModule, fetchFromGitHub, nixosTests }:
+> +{ lib, buildGo116Module, fetchFromGitHub, nixosTests }:
+>  
+> -buildGoModule rec {
+> +buildGo116Module rec {
 
-This is wrong!!!!!
+How do you mean that?
