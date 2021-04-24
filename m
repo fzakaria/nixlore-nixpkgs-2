@@ -1,17 +1,30 @@
-From: "zeratax" <zeratax@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mangohud: init at 0.4.1
-Date: Fri, 23 Apr 2021 18:17:34 +0000
-Message-ID: <95225.c825836042@nixpkgs.nixlore.dev>
-In-Reply-To: <95225@nixpkgs.nixlore.dev>
-References: <95225@nixpkgs.nixlore.dev>
+Date: Sat, 24 Apr 2021 09:28:48 +0000
+Message-ID: <95225.rc619634935@nixpkgs.nixlore.dev>
+In-Reply-To: <95225.patch.5debc5776042@nixpkgs.nixlore.dev>
+References: <95225@nixpkgs.nixlore.dev> <95225.patch.5debc5776042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95225#issuecomment-825836042
-X-GitHub-Login: zeratax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95225#discussion_r619634935
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm not sure how to squash that merge and my commit properly
+> diff --git a/pkgs/tools/graphics/mangohud/combined.nix b/pkgs/tools/graphics/mangohud/combined.nix
+> @@ -0,0 +1,14 @@
+> [...]
+> +, libXNVCtrl
+> +}:
+> +let
+> +  mangohud_64 = pkgs.callPackage ./default.nix { inherit libXNVCtrl; };
+> +  mangohud_32 = pkgs.pkgsi686Linux.callPackage ./default.nix { inherit libXNVCtrl; };
+> +in
+> +pkgs.buildEnv rec {
+> +  name = "mangohud-${mangohud_64.version}";
 
-**Edit:** wow I did it!
+```suggestion
+  pname = "mangohud";
+  version = mangohud_64.version;
+```
