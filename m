@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] configuration-ghc-9.0.x.nix: patch newer alex
-Date: Sat, 24 Apr 2021 20:07:31 +0000
-Message-ID: <120535.c826146749@nixpkgs.nixlore.dev>
-In-Reply-To: <120535@nixpkgs.nixlore.dev>
-References: <120535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbsd: 8.0 -> 9.1
+Date: Sat, 24 Apr 2021 20:15:52 +0000
+Message-ID: <120549.c826147755@nixpkgs.nixlore.dev>
+In-Reply-To: <120549@nixpkgs.nixlore.dev>
+References: <120549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120535#issuecomment-826146749
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120549#issuecomment-826147755
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't we apply the patch for alex 3.2.6 then? <https://gitlab.haskell.org/ghc/head.hackage/-/commit/fe192e12b88b09499d4aff0e562713e820544bd6>
+@niacat Thanks for the tip. This is a plenty old commit I split off from an old WIP PR, so I am happy to go straight for 9.1 (or maybe even 9.2 if I don't get to this sooner).
