@@ -1,33 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add NixOS/Security as a reviewer for .github/workflows
-Date: Sat, 24 Apr 2021 17:23:25 +0000
-Message-ID: <120551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add NixOS/Security as a reviewer for .github/workflows
+Date: Sat, 24 Apr 2021 17:23:26 +0000
+Message-ID: <120551.patch.d6ed686eb2c1@nixpkgs.nixlore.dev>
+In-Reply-To: <120551@nixpkgs.nixlore.dev>
+References: <120551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120551/commits/d6ed686eb2c121cc5150c742702f908bcb6d9ab7
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Workflows are sensitive and require careful review, as they can easily have unintended side effects.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120551
-base-commit: 47d3e955fc40c045c3aafee19a9bd82d3d221abe
+ .github/CODEOWNERS | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index b85e92261218..fc116b32d5f3 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -11,7 +11,7 @@
+ /.github/CODEOWNERS @edolstra
+ 
+ # GitHub actions
+-/.github/workflows @Mic92 @zowoq
++/.github/workflows @NixOS/Security @Mic92 @zowoq
+ /.github/workflows/merge-staging @FRidh
+ 
+ # EditorConfig
