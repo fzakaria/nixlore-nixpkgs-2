@@ -1,33 +1,32 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "Austin Butler" <abutler@riotgames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages.joplin: fix Darwin build
-Date: Sat, 24 Apr 2021 04:57:17 +0000
-Message-ID: <120490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages.joplin: fix Darwin build
+Date: Sat, 24 Apr 2021 04:57:18 +0000
+Message-ID: <120490.patch.024cf2a8b0fc@nixpkgs.nixlore.dev>
+In-Reply-To: <120490@nixpkgs.nixlore.dev>
+References: <120490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120490/commits/024cf2a8b0fc195553d92e10039877d03d460c7b
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/98539.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120490
-base-commit: e4e75149fd5564a633a56af4a6c21a9d2f68c7ba
+ pkgs/development/node-packages/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+index 8d00e3595fec..ff9b4747e68b 100644
+--- a/pkgs/development/node-packages/default.nix
++++ b/pkgs/development/node-packages/default.nix
+@@ -285,6 +285,9 @@ let
+         libsecret
+         self.node-gyp-build
+         self.node-pre-gyp
++      ] ++ lib.optionals stdenv.isDarwin [
++        darwin.apple_sdk.frameworks.AppKit
++        darwin.apple_sdk.frameworks.Security
+       ];
+     };
+ 
