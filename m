@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] GlobalProtect-OpenConnect: init at 1.2.6
-Date: Sat, 24 Apr 2021 15:58:10 +0000
-Message-ID: <106465.rc619676374@nixpkgs.nixlore.dev>
+Date: Sat, 24 Apr 2021 16:00:22 +0000
+Message-ID: <106465.rc619676604@nixpkgs.nixlore.dev>
 In-Reply-To: <106465.rc619673304@nixpkgs.nixlore.dev>
 References: <106465@nixpkgs.nixlore.dev> <106465.rc619673304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106465#discussion_r619676374
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106465#discussion_r619676604
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      wantedBy = [ "multi-user.target" ];
 > +    };
 
-I'm confused... this is your PR. Who did you pass this along to?
+Sorry, I meant "passed on" as in "decided not to take".  The way I have it reads more clearly to me, so I exercised the dealer's choice and elected to leave it that way.
