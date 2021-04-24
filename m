@@ -1,30 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: enable smhi tests
-Date: Sat, 24 Apr 2021 17:20:10 +0000
-Message-ID: <120550.patch.e1054f07f1c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.smhi-pkg: init at 1.0.14
+Date: Sat, 24 Apr 2021 17:22:19 +0000
+Message-ID: <120550.c826125163@nixpkgs.nixlore.dev>
 In-Reply-To: <120550@nixpkgs.nixlore.dev>
 References: <120550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120550/commits/e1054f07f1c3fae9f8b96cb9d46cf75ddc27216f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120550#issuecomment-826125163
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 120550` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index f3f3efc8e6bc..32fd0d31b11e 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -356,6 +356,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "simulated"
-     "sleepiq"
-     "sma"
-+    "smhi"
-     "sensor"
-     "slack"
-     "smarttub"
+  3 packages built:
+
+- home-assistant
+- python38Packages.smhi-pkg
+- python39Packages.smhi-pkg
