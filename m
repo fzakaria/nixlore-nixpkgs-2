@@ -1,33 +1,38 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkvtoolnix: 55.0.0 -> 56.0.0
-Date: Sat, 24 Apr 2021 12:34:51 +0000
-Message-ID: <120522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkvtoolnix: 55.0.0 -> 56.0.0
+Date: Sat, 24 Apr 2021 12:34:52 +0000
+Message-ID: <120522.patch.60b30e4ef6be@nixpkgs.nixlore.dev>
+In-Reply-To: <120522@nixpkgs.nixlore.dev>
+References: <120522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120522/commits/60b30e4ef6beb178af07f36776da878fff7ed596
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120522
-base-commit: abd57b544e59b54a24f930899329508aa3ec3b17
+ pkgs/applications/video/mkvtoolnix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
+index d26acfd7c0b5..23bad049d6f8 100644
+--- a/pkgs/applications/video/mkvtoolnix/default.nix
++++ b/pkgs/applications/video/mkvtoolnix/default.nix
+@@ -13,13 +13,13 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "mkvtoolnix";
+-  version = "55.0.0";
++  version = "56.0.0";
+ 
+   src = fetchFromGitLab {
+     owner  = "mbunkus";
+     repo   = "mkvtoolnix";
+     rev    = "release-${version}";
+-    sha256 = "129azp4cpdd05f6072gkxdjj811aqs29nbw6v6qm8vv47gfvjcf7";
++    sha256 = "0nhpp1zkggxqjj7lhj6as5mcjcz5yk3l1d1xcgs7i9153blam1yj";
+   };
+ 
+   nativeBuildInputs = [
