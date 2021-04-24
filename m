@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] GlobalProtect-OpenConnect: init at 1.2.6
-Date: Sat, 24 Apr 2021 09:45:09 +0000
-Message-ID: <106465.rc619636531@nixpkgs.nixlore.dev>
-In-Reply-To: <106465.patch.e2b7cfedd6cf@nixpkgs.nixlore.dev>
-References: <106465@nixpkgs.nixlore.dev> <106465.patch.e2b7cfedd6cf@nixpkgs.nixlore.dev>
+Date: Sat, 24 Apr 2021 09:45:38 +0000
+Message-ID: <106465.rc619636604@nixpkgs.nixlore.dev>
+In-Reply-To: <106465.patch.6160d7374f87@nixpkgs.nixlore.dev>
+References: <106465@nixpkgs.nixlore.dev> <106465.patch.6160d7374f87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106465#discussion_r619636531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106465#discussion_r619636604
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/globalprotect-openconnect/default.nix b/pkgs/tools/networking/globalprotect-openconnect/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/tools/networking/openconnect/default.nix b/pkgs/tools/networking/openconnect/default.nix
+> @@ -1,12 +1,39 @@
 > [...]
-> +    substituteInPlace GPService/gpservice.h \
-> +      --replace /usr/local/bin/openconnect ${openconnect}/bin/openconnect;
-> +  '';
+> +      substituteInPlace $out/bin/vpnc-script \
+> +        --replace "which" "type -P" \
+> +        --replace "/sbin/resolvconf" "${openresolv}/bin/resolvconf"
 > +
-> +  meta = with lib; {
-> +    description = "GlobalProtect VPN client (GUI) for Linux based on OpenConnect that supports SAML auth mode";
-> +    homepage = "https://github.com/yuezk/GlobalProtect-openconnect";
-> +    license = licenses.gpl3;
+> +      wrapProgram $out/bin/vpnc-script \
+> +        --set OS ${os} \
+> +        --prefix PATH : "${lib.makeBinPath [ nettools gawk openresolv coreutils gnugrep ]}"
+> +    '';
 
-gpl3Plus or gpl3Only?
+Might another package want to use those? Maybe we should move it then to top-level.
