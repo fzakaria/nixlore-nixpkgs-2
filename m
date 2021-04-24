@@ -1,23 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pysmartthings: init at 0.7.6, python3Packages.pysmartapp: init at 0.3.3
-Date: Sat, 24 Apr 2021 21:39:52 +0000
-Message-ID: <120567.c826156977@nixpkgs.nixlore.dev>
-In-Reply-To: <120567@nixpkgs.nixlore.dev>
-References: <120567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] WIP: chatwoot
+Date: Sat, 24 Apr 2021 21:50:35 +0000
+Message-ID: <120566.c826157963@nixpkgs.nixlore.dev>
+In-Reply-To: <120566@nixpkgs.nixlore.dev>
+References: <120566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120567#issuecomment-826156977
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120566#issuecomment-826157963
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120567` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+just to summarize my experience with ruby: "what am i even doing anyways"
 
-  5 packages built:
-
-- home-assistant
-- python38Packages.pysmartapp
-- python38Packages.pysmartthings
-- python39Packages.pysmartapp
-- python39Packages.pysmartthings
+help greatly appreciated
