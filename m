@@ -1,42 +1,33 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ajour: 1.0.0 -> 1.1.0
-Date: Fri, 23 Apr 2021 23:55:47 +0000
-Message-ID: <120477.patch.d407a38a96d0@nixpkgs.nixlore.dev>
-In-Reply-To: <120477@nixpkgs.nixlore.dev>
-References: <120477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] castty: init at 2020-11-10
+Date: Sat, 24 Apr 2021 00:09:29 +0000
+Message-ID: <120478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120477/commits/d407a38a96d029d7a44df091ac898a27f648b277
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120478
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/games/ajour/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/games/ajour/default.nix b/pkgs/tools/games/ajour/default.nix
-index 3bc87680c52f..9cb79ceabe01 100644
---- a/pkgs/tools/games/ajour/default.nix
-+++ b/pkgs/tools/games/ajour/default.nix
-@@ -34,16 +34,16 @@ let
- 
- in rustPlatform.buildRustPackage rec {
-   pname = "Ajour";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "casperstorm";
-     repo = "ajour";
-     rev = version;
--    sha256 = "sha256-u48U4WGlrSl8T3YF7cjApyjNaUI4YyyHEy0TgJw7r/Y=";
-+    sha256 = "1xzsgxkdwdqcr8xs9ajr1ykfjjz95z9k7b7l644yijg31xf1lbq6";
-   };
- 
--  cargoSha256 = "sha256-Hdid70AB4AKtSsQBsr6K/de4nvI3rvghEWIwM7mpRIA=";
-+  cargoSha256 = "02g25wr0f2bjr7zmpll3iicc6i8wk1j9iavagg1vhbpynp6z013x";
- 
-   nativeBuildInputs = [
-     autoPatchelfHook
+[castty](https://github.com/dhobsd/castty) is a small CLI tool to record terminal screencasts, like asciinema, but with the option of recording sound.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120478
+base-commit: b7e08de1e9e9a3e484fd8952151c59571e5c479c
