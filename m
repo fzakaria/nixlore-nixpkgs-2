@@ -1,28 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "blargg" <blargg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] stdenv.mkDerivation: overlay style overridable recursive attributes
-Date: Sat, 24 Apr 2021 19:52:09 +0000
-Message-ID: <119942.rc619701836@nixpkgs.nixlore.dev>
-In-Reply-To: <119942.patch.0e00acafe9dc@nixpkgs.nixlore.dev>
-References: <119942@nixpkgs.nixlore.dev> <119942.patch.0e00acafe9dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yadm: 2.5.0 -> 3.1.0
+Date: Sat, 24 Apr 2021 20:15:25 +0000
+Message-ID: <120018.rc619704526@nixpkgs.nixlore.dev>
+In-Reply-To: <120018.rc617167536@nixpkgs.nixlore.dev>
+References: <120018@nixpkgs.nixlore.dev> <120018.rc617167536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#discussion_r619701836
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120018#discussion_r619704526
+X-GitHub-Login: blargg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/hello/default.nix b/pkgs/applications/misc/hello/default.nix
-> @@ -18,9 +18,16 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/version-management/yadm/default.nix b/pkgs/applications/version-management/yadm/default.nix
+> @@ -1,17 +1,17 @@
 > [...]
-> +    changelog = "https://git.savannah.gnu.org/cgit/hello.git/plain/NEWS?h=v${this.version}";
->      license = licenses.gpl3Plus;
->      maintainers = [ maintainers.eelco ];
->      platforms = platforms.all;
->    };
-> -}
-> +
-> +  passthru.tests.run = runCommand "hello-test-run" {
+>    src = fetchFromGitHub {
+> -    owner  = "TheLocehiliosan";
+> -    repo   = "yadm";
+> -    rev    = version;
+> -    sha256 = "128qlx8mp7h5ifapqqgsj3fwghn3q6x6ya0y33h5r7gnassd3njr";
+> +    owner = "TheLocehiliosan";
+> +    repo = "yadm";
+> +    rev = "a4d39c75045bfca9277284ff0513eb022237a88e";
 
-tests should be added in a separate file
-maybe then this whole concept does not work anymore
+Thank you, that's good advice. I'll use these in the future :smile:
