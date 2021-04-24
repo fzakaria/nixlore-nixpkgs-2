@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyturbojpeg: 1.4.2 -> 1.4.3
-Date: Sat, 24 Apr 2021 09:29:19 +0000
-Message-ID: <120499.merged.1619256559@nixpkgs.nixlore.dev>
-In-Reply-To: <120499@nixpkgs.nixlore.dev>
-References: <120499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdu: disable tests
+Date: Sat, 24 Apr 2021 09:29:55 +0000
+Message-ID: <120491.c826064505@nixpkgs.nixlore.dev>
+In-Reply-To: <120491@nixpkgs.nixlore.dev>
+References: <120491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120499
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120491#issuecomment-826064505
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bd1332398defdfcb819906f165d065e7cde2f5e.
+It also failed on hydra https://hydra.nixos.org/build/141687145/nixlog/1
