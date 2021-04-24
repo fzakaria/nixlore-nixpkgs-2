@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix clangd wrapper
-Date: Sat, 24 Apr 2021 01:11:31 +0000
-Message-ID: <120229.rc619559095@nixpkgs.nixlore.dev>
-In-Reply-To: <120229.patch.782cb7aea0e6@nixpkgs.nixlore.dev>
-References: <120229@nixpkgs.nixlore.dev> <120229.patch.782cb7aea0e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Convert builders/images/* to markdown
+Date: Sat, 24 Apr 2021 01:12:19 +0000
+Message-ID: <120231.r643736406@nixpkgs.nixlore.dev>
+In-Reply-To: <120231@nixpkgs.nixlore.dev>
+References: <120231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120229#discussion_r619559095
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120231#pullrequestreview-643736406
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/clang-tools/wrapper b/pkgs/development/tools/clang-tools/wrapper
-> @@ -1,20 +1,27 @@
-> [...]
-> -export CPATH=${CPATH}${CPATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE})
-> -export CPATH=${CPATH}${CPATH:+':'}@libc_includes@
-> -export CPLUS_INCLUDE_PATH=${CPATH}${CPATH:+':'}@libcpp_includes@
-> +export CPATH=${CPATH}${CPATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
-> +					       $(<@clang@/nix-support/libc-cflags))
-> +export CPLUS_INCLUDE_PATH=${CPLUS_INCLUDE_PATH}${CPLUS_INCLUDE_PATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
-> +										      $(<@clang@/nix-support/libcxx-cxxflags) \
-> +										      $(<@clang@/nix-support/libc-cflags))
+Approved.
 
-Please don't mix tabs and spaces.
+The diff looks good to me.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
