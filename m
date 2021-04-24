@@ -1,19 +1,22 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add VLS (new Vue language server) as a new node package
-Date: Sat, 24 Apr 2021 11:49:32 +0000
-Message-ID: <120498.r644025914@nixpkgs.nixlore.dev>
-In-Reply-To: <120498@nixpkgs.nixlore.dev>
-References: <120498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stm32cubemx: 6.0.1 -> 6.2.1
+Date: Sat, 24 Apr 2021 11:50:03 +0000
+Message-ID: <120341.rc619649315@nixpkgs.nixlore.dev>
+In-Reply-To: <120341.rc619556673@nixpkgs.nixlore.dev>
+References: <120341@nixpkgs.nixlore.dev> <120341.rc619556673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120498#pullrequestreview-644025914
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120341#discussion_r619649315
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/misc/stm32cubemx/default.nix b/pkgs/development/tools/misc/stm32cubemx/default.nix
+> @@ -12,36 +12,37 @@ let
+>  in
+>  stdenv.mkDerivation rec {
+>    pname = "stm32cubemx";
+> +  iconame = "STM32CubeMX";
 
-LGTM
-
-Reviewed-by: midchildan <midchildan@users.noreply.github.com>
+We should hardcode it there. Right now it is also exportet as an env. Alternative would be to move it into a  let in.
