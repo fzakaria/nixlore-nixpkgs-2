@@ -1,15 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nagios: use the correct option to restart on config change
-Date: Sat, 24 Apr 2021 16:29:16 +0000
-Message-ID: <120537.c826117781@nixpkgs.nixlore.dev>
-In-Reply-To: <120537@nixpkgs.nixlore.dev>
-References: <120537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add instructions for creating package tests
+Date: Sat, 24 Apr 2021 16:29:30 +0000
+Message-ID: <120534.rc619679786@nixpkgs.nixlore.dev>
+In-Reply-To: <120534.rc619679258@nixpkgs.nixlore.dev>
+References: <120534@nixpkgs.nixlore.dev> <120534.rc619679258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120537#issuecomment-826117781
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120534#discussion_r619679786
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My point is: it does the same thing, since there is no ExecReload.
+> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+> @@ -512,3 +512,73 @@ If you do need to do create this sort of patch file, one way to do so is with gi
+> [...]
+> +    # run dummy command
+> +    ${phoronix-test-suite}/bin/phoronix-test-suite dummy_module.dummy-command >/dev/null
+> +    # needed for Nix to register the command as successful
+> +    touch $out
+> +  ''
+> +```
+> +
+> +### Running package tests
+
+i hoped that that would not be needed
