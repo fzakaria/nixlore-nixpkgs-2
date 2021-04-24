@@ -1,27 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix clangd wrapper
-Date: Sat, 24 Apr 2021 06:14:31 +0000
-Message-ID: <120229.rc619596892@nixpkgs.nixlore.dev>
-In-Reply-To: <120229.rc619559095@nixpkgs.nixlore.dev>
-References: <120229@nixpkgs.nixlore.dev> <120229.rc619559095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.dask-glm: add missing build dependency
+Date: Sat, 24 Apr 2021 06:14:33 +0000
+Message-ID: <120233.rc619596896@nixpkgs.nixlore.dev>
+In-Reply-To: <120233.patch.510dc52b8649@nixpkgs.nixlore.dev>
+References: <120233@nixpkgs.nixlore.dev> <120233.patch.510dc52b8649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120229#discussion_r619596892
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120233#discussion_r619596896
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/clang-tools/wrapper b/pkgs/development/tools/clang-tools/wrapper
-> @@ -1,20 +1,27 @@
-> [...]
-> -export CPATH=${CPATH}${CPATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE})
-> -export CPATH=${CPATH}${CPATH:+':'}@libc_includes@
-> -export CPLUS_INCLUDE_PATH=${CPATH}${CPATH:+':'}@libcpp_includes@
-> +export CPATH=${CPATH}${CPATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
-> +					       $(<@clang@/nix-support/libc-cflags))
-> +export CPLUS_INCLUDE_PATH=${CPLUS_INCLUDE_PATH}${CPLUS_INCLUDE_PATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
-> +										      $(<@clang@/nix-support/libcxx-cxxflags) \
-> +										      $(<@clang@/nix-support/libc-cflags))
+> diff --git a/pkgs/development/python-modules/dask-ml/default.nix b/pkgs/development/python-modules/dask-ml/default.nix
+> @@ -38,6 +39,7 @@ buildPythonPackage rec {
+>      scipy
+>      six
+>      toolz
+> +    setuptools-scm
 
-I am surprised the editorconfig check is not picking this up.
+This is wrong!!!!!
