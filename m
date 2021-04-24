@@ -1,17 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pycocotools: init at 2.0.2; python3Packages.seqeval: init at 1.2.2
-Date: Sat, 24 Apr 2021 01:27:07 +0000
-Message-ID: <120276.r643738034@nixpkgs.nixlore.dev>
-In-Reply-To: <120276@nixpkgs.nixlore.dev>
-References: <120276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dask: fix sandboxed builds
+Date: Sat, 24 Apr 2021 01:30:25 +0000
+Message-ID: <120310.c826013128@nixpkgs.nixlore.dev>
+In-Reply-To: <120310@nixpkgs.nixlore.dev>
+References: <120310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120276#pullrequestreview-643738034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120310#issuecomment-826013128
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> One question: can github possibly garbage collect a patch if the upstream PR uses a merge strategy that modifies the history (e.g. rebase or squash)?
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+It shouldn't https://github.community/t/does-github-ever-purge-commits-or-files-that-were-visible-at-some-time/1944/2.
