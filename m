@@ -1,13 +1,13 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/radicale: add settings option
 Date: Sat, 24 Apr 2021 12:45:35 +0000
-Message-ID: <120440.rc619654867@nixpkgs.nixlore.dev>
+Message-ID: <120440.rc619654876@nixpkgs.nixlore.dev>
 In-Reply-To: <120440.rc619571093@nixpkgs.nixlore.dev>
 References: <120440@nixpkgs.nixlore.dev> <120440.rc619571093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120440#discussion_r619654867
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120440#discussion_r619654876
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -  confFile = pkgs.writeText "radicale.conf" cfg.config;
 > +  format = let
 
-No no I mean: can we actually format the IPs as we claim? The nixos (integration) test just covers one case as far as I can see. I would love to have a few tests. One case for each of the permissible input values.
+And essentially, I'm not doing anything except for replacing lists of strings with comma-separated strings and then I use `lib.generators.toINI`, which is tested in `lib/tests/misc.nix`.
