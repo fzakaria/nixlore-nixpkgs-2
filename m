@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryfs: disable tests on Darwin
-Date: Sat, 24 Apr 2021 10:33:48 +0000
-Message-ID: <120496.merged.1619260428@nixpkgs.nixlore.dev>
-In-Reply-To: <120496@nixpkgs.nixlore.dev>
-References: <120496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsmasq: 2.84 -> 2.85
+Date: Sat, 24 Apr 2021 10:34:57 +0000
+Message-ID: <120330.merged.1619260497@nixpkgs.nixlore.dev>
+In-Reply-To: <120330@nixpkgs.nixlore.dev>
+References: <120330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120496
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120330
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1341bcf1f8e2f5fbf685594789e6984203d2df79.
+Merged into staging as 6b24bc6db805f4da8f66ef76ee71be5093347be1.
