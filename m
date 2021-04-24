@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Sat, 24 Apr 2021 06:17:30 +0000
-Message-ID: <119398.c826042494@nixpkgs.nixlore.dev>
-In-Reply-To: <119398@nixpkgs.nixlore.dev>
-References: <119398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] macdylibbundler: deleted duplicate dylibbundler
+Date: Sat, 24 Apr 2021 07:02:34 +0000
+Message-ID: <119486.rc619601766@nixpkgs.nixlore.dev>
+In-Reply-To: <119486.patch.552e196ac2ec@nixpkgs.nixlore.dev>
+References: <119486@nixpkgs.nixlore.dev> <119486.patch.552e196ac2ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119398#issuecomment-826042494
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119486#discussion_r619601766
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, we're [getting](https://hydra.nixos.org/eval/1664901?compare=1664893) to a state that's good enough for master?  Or at least close?  It's certainly not like all the regressions got fixed (still mostly python packages), but...
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2340,7 +2340,7 @@ in
+>      enableSSH = true;
+>    };
+>  
+> -  dylibbundler = callPackage ../tools/misc/dylibbundler { };
+> +  dylibbundler = macdylibbundler;
+
+This should go into `aliases.nix`.
