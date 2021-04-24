@@ -1,37 +1,83 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.pysmartthings: init at 0.7.6, python3Packages.pysmartapp: init at 0.3.3
-Date: Sat, 24 Apr 2021 21:37:08 +0000
-Message-ID: <120567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.pysmartapp: init at 0.3.3
+Date: Sat, 24 Apr 2021 21:37:09 +0000
+Message-ID: <120567.patch.f9506dfbc7c3@nixpkgs.nixlore.dev>
+In-Reply-To: <120567@nixpkgs.nixlore.dev>
+References: <120567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120567/commits/f9506dfbc7c37e290fdb0c9d8493bc17f07c94d0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- Python library for interacting with the SmartThings cloud API
-- Python implementation to work with SmartApp lifecycle events
-
-Those are a Home Assistant dependency.
-
-@ulrikstrid did all the work to get this modules ready. It's a break-out from #119628.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120567
-base-commit: ea5759474ac28cb06dcdc239d71db48fe433f100
+ .../python-modules/pysmartapp/default.nix     | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 ++-
+ 2 files changed, 42 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pysmartapp/default.nix
+
+diff --git a/pkgs/development/python-modules/pysmartapp/default.nix b/pkgs/development/python-modules/pysmartapp/default.nix
+new file mode 100644
+index 000000000000..abf3796ae7f7
+--- /dev/null
++++ b/pkgs/development/python-modules/pysmartapp/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, httpsig
++, pytest-asyncio
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "pysmartapp";
++  version = "0.3.3";
++
++  src = fetchFromGitHub {
++    owner = "andrewsayre";
++    repo = pname;
++    rev = version;
++    sha256 = "03wk44siqxl15pa46x5vkg4q0mnga34ir7qn897576z2ivbx7awh";
++  };
++
++  propagatedBuildInputs = [
++    httpsig
++  ];
++
++  checkInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "pysmartapp" ];
++
++  meta = with lib; {
++    description = "Python implementation to work with SmartApp lifecycle events";
++    homepage = "https://github.com/andrewsayre/pysmartapp";
++    changelog = "https://github.com/andrewsayre/pysmartapp/releases/tag/${version}";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ce472c130a0b..63b161417347 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6514,10 +6514,12 @@ in {
+ 
+   pysmappee = callPackage ../development/python-modules/pysmappee { };
+ 
+-  pysmb = callPackage ../development/python-modules/pysmb { };
+-
+   pysmart-smartx = callPackage ../development/python-modules/pysmart-smartx { };
+ 
++  pysmartapp = callPackage ../development/python-modules/pysmartapp { };
++
++  pysmb = callPackage ../development/python-modules/pysmb { };
++
+   pysmbc = callPackage ../development/python-modules/pysmbc { };
+ 
+   pysmf = callPackage ../development/python-modules/pysmf { };
