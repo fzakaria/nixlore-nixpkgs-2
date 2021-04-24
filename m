@@ -1,27 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pynx584: init at 0.6
-Date: Sat, 24 Apr 2021 17:41:14 +0000
-Message-ID: <120272.rc619687492@nixpkgs.nixlore.dev>
-In-Reply-To: <120272.rc618770253@nixpkgs.nixlore.dev>
-References: <120272@nixpkgs.nixlore.dev> <120272.rc618770253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cache manual results only for pushes
+Date: Sat, 24 Apr 2021 17:41:45 +0000
+Message-ID: <120555.rc619687535@nixpkgs.nixlore.dev>
+In-Reply-To: <120555.patch.a87ce69bcc25@nixpkgs.nixlore.dev>
+References: <120555@nixpkgs.nixlore.dev> <120555.patch.a87ce69bcc25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120272#discussion_r619687492
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120555#discussion_r619687535
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pynx584/default.nix b/pkgs/development/python-modules/pynx584/default.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/.github/workflows/manual-nixpkgs.yml b/.github/workflows/manual-nixpkgs.yml
+> @@ -13,14 +12,8 @@ jobs:
 > [...]
-> +    flask
-> +    prettytable
-> +    pyserial
-> +    requests
-> +    stevedore
-> +  ];
-> +
-> +  # No GitHub releases available, tests are not present in PyPI release
+> -        with:
+> -          # pull_request_target checks out the base branch by default
+> -          ref: refs/pull/${{ github.event.pull_request.number }}/merge
+> +      - uses: actions/checkout@v2.3.4
+>        - uses: cachix/install-nix-action@v13
+> -        with:
+> -          # explicitly enable sandbox
+> -          extra_nix_config: sandbox = true
 
-Tag is up.
+Why delete this?
