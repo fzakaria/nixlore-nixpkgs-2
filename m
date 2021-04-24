@@ -1,22 +1,45 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ungoogled-chromium: 89.0.4389.114 -> 90.0.4430.85
-Date: Sat, 24 Apr 2021 10:28:55 +0000
-Message-ID: <120510.rc619641176@nixpkgs.nixlore.dev>
-In-Reply-To: <120510.patch.eb335f697eb7@nixpkgs.nixlore.dev>
-References: <120510@nixpkgs.nixlore.dev> <120510.patch.eb335f697eb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zookeeper: 3.6.2 -> 3.6.3
+Date: Sat, 24 Apr 2021 10:29:44 +0000
+Message-ID: <120511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120510#discussion_r619641176
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120511
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-> @@ -161,15 +161,7 @@ let
->      patches = [
->        ./patches/no-build-timestamps.patch # Optional patch to use SOURCE_DATE_EPOCH in compute_build_timestamp.py (should be upstreamed)
->        ./patches/widevine-79.patch # For bundling Widevine (DRM), might be replaceable via bundle_widevine_cdm=true in gnFlags
-> -      # ++ optional (versionRange "68" "72") (githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000")
+###### Motivation for this change
 
-Worth keeping this comment to describe how to use githubPatch?
+Fixes CVE-2020-25649, CVE-2021-21295, CVE-2021-28165 and CVE-2021-21409.
+
+https://zookeeper.apache.org/doc/r3.6.3/releasenotes.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- perl530Packages.NetZooKeeper
+- perl532Packages.NetZooKeeper
+- zkfuse
+- zookeeper
+- zookeeper_mt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120511
+base-commit: 68e02d17576d420b10eb5a92c53b02054bc6712e
