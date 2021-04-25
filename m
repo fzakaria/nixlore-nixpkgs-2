@@ -1,22 +1,15 @@
-From: "iFreilicht" <iFreilicht@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stm32cubemx: 6.0.1 -> 6.2.1
-Date: Sun, 25 Apr 2021 20:30:57 +0000
-Message-ID: <120341.rc619873127@nixpkgs.nixlore.dev>
-In-Reply-To: <120341.rc619556673@nixpkgs.nixlore.dev>
-References: <120341@nixpkgs.nixlore.dev> <120341.rc619556673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.async-upnp-client: 0.16.0 -> 0.16.1; python3Packages.clldutils: 3.7.0 -> 3.8.0; + deepmerge, sacn
+Date: Sun, 25 Apr 2021 20:32:52 +0000
+Message-ID: <120280.c826385765@nixpkgs.nixlore.dev>
+In-Reply-To: <120280@nixpkgs.nixlore.dev>
+References: <120280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120341#discussion_r619873127
-X-GitHub-Login: iFreilicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120280#issuecomment-826385765
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/stm32cubemx/default.nix b/pkgs/development/tools/misc/stm32cubemx/default.nix
-> @@ -12,36 +12,37 @@ let
->  in
->  stdenv.mkDerivation rec {
->    pname = "stm32cubemx";
-> +  iconame = "STM32CubeMX";
-
-Ah, good point! I moved it to the let in :)
+There was a new `async_upnp_client` release [published](https://github.com/StevenLooman/async_upnp_client/releases/tag/0.16.2).
