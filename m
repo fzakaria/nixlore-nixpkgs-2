@@ -1,24 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf-go: init at 1.26.0
-Date: Sun, 25 Apr 2021 13:21:27 +0000
-Message-ID: <120593.rc619815360@nixpkgs.nixlore.dev>
-In-Reply-To: <120593.patch.c9e6a60a04d6@nixpkgs.nixlore.dev>
-References: <120593@nixpkgs.nixlore.dev> <120593.patch.c9e6a60a04d6@nixpkgs.nixlore.dev>
+Subject: Re: zfs package fails to generate a module and provide zfs filesystem support
+Date: Sun, 25 Apr 2021 13:22:17 +0000
+Message-ID: <120585.c826323867@nixpkgs.nixlore.dev>
+In-Reply-To: <120585@nixpkgs.nixlore.dev>
+References: <120585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120593#discussion_r619815360
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120585#issuecomment-826323867
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/protobuf-go/default.nix b/pkgs/development/tools/protobuf-go/default.nix
-> @@ -0,0 +1,23 @@
-> +{ lib, buildGoModule, fetchFromGitHub }:
-> +
-> +buildGoModule rec {
-> +  pname = "go-protobuf";
-
-```suggestion
-  pname = "protobuf-go";
-```
+What do you mean by "add 'zfs' to configuration.nix" - do you mean in environment.systemPackages? If so, this is WAI. You'd need to add zfs to boot.supportedFilesystems (or add "zfs" to boot.kernelModules and boot.extraModulePackages) to get the kernel module.
