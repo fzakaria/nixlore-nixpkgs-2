@@ -1,26 +1,31 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inetutils: 1.9.4 -> 2.0
-Date: Sun, 25 Apr 2021 10:13:59 +0000
-Message-ID: <120576.rc619789656@nixpkgs.nixlore.dev>
-In-Reply-To: <120576.rc619784325@nixpkgs.nixlore.dev>
-References: <120576@nixpkgs.nixlore.dev> <120576.rc619784325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zen-kernels: 5.11.15 -> 5.11.16
+Date: Sun, 25 Apr 2021 10:24:53 +0000
+Message-ID: <120584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120576#discussion_r619789656
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120584
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/inetutils/default.nix b/pkgs/tools/networking/inetutils/default.nix
-> @@ -1,18 +1,18 @@
->  { stdenv, lib, fetchurl, ncurses, perl, help2man }:
->  
->  stdenv.mkDerivation rec {
-> -  name = "inetutils-1.9.4";
-> +  name = "inetutils-2.0";
->  
->    src = fetchurl {
->      url = "mirror://gnu/inetutils/${name}.tar.gz";
+###### Motivation for this change
 
-It's ~1M smaller, switched to it.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120584
+base-commit: c94c1874da67916f5cf0f1ef63c3b92a197b3bd3
