@@ -1,37 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkstyle: 8.41.1 -> 8.42
-Date: Sun, 25 Apr 2021 21:05:47 +0000
-Message-ID: <120645.patch.a3d1887a4266@nixpkgs.nixlore.dev>
-In-Reply-To: <120645@nixpkgs.nixlore.dev>
-References: <120645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.usbip: clarify license
+Date: Sun, 25 Apr 2021 21:11:34 +0000
+Message-ID: <120640.rc619878824@nixpkgs.nixlore.dev>
+In-Reply-To: <120640.rc619877942@nixpkgs.nixlore.dev>
+References: <120640@nixpkgs.nixlore.dev> <120640.rc619877942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120645/commits/a3d1887a426679c07f4839aa2dd592f0d491dafc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120640#discussion_r619878824
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/checkstyle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/usbip/default.nix b/pkgs/os-specific/linux/usbip/default.nix
+> @@ -27,7 +27,7 @@ stdenv.mkDerivation {
+>    meta = with lib; {
+>      homepage = "https://github.com/torvalds/linux/tree/master/tools/usb/usbip";
+>      description = "allows to pass USB device from server to client over the network";
+> -    license = licenses.gpl2;
+> +    license = licenses.gpl2Only;
 
-diff --git a/pkgs/development/tools/analysis/checkstyle/default.nix b/pkgs/development/tools/analysis/checkstyle/default.nix
-index 563119f6b3ab..ae95157a8e5e 100644
---- a/pkgs/development/tools/analysis/checkstyle/default.nix
-+++ b/pkgs/development/tools/analysis/checkstyle/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, makeWrapper, jre }:
- 
- stdenv.mkDerivation rec {
--  version = "8.41.1";
-+  version = "8.42";
-   pname = "checkstyle";
- 
-   src = fetchurl {
-     url = "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-${version}/checkstyle-${version}-all.jar";
--    sha256 = "sha256-zW6gjRu5YEH04xCbsW20FeFfmBg+i+aW3WpViBQigXI=";
-+    sha256 = "sha256-SYLr6qQp/kHzviwzCaXEnYTHHuH3j5ZzRLi8gs8xAao=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+But some other files in the linux/tools/usb/usbip tree have a GPL-2.0 identifier, like here: https://github.com/torvalds/linux/blob/master/tools/usb/usbip/libsrc/list.h or https://github.com/torvalds/linux/blob/master/tools/usb/usbip/cleanup.sh.
