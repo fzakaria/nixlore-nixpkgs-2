@@ -1,27 +1,17 @@
-From: "greizgh" <greizgh@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Sun, 25 Apr 2021 16:28:28 +0000
-Message-ID: <119719.rc619841320@nixpkgs.nixlore.dev>
-In-Reply-To: <119719.rc619718850@nixpkgs.nixlore.dev>
-References: <119719@nixpkgs.nixlore.dev> <119719.rc619718850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nheko: 0.8.1 -> 0.8.2
+Date: Sun, 25 Apr 2021 16:36:46 +0000
+Message-ID: <119962.c826352297@nixpkgs.nixlore.dev>
+In-Reply-To: <119962@nixpkgs.nixlore.dev>
+References: <119962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r619841320
-X-GitHub-Login: greizgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119962#issuecomment-826352297
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/seahub/default.nix b/pkgs/development/python-modules/seahub/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    qrcode
-> +    pysearpc
-> +    seaserv
-> +  ];
-> +
-> +  installPhase = ''
-> +    cp -dr --no-preserve='ownership' . $out/
-> +    wrapProgram $out/manage.py \
+And this fork was already adopted by gentoo.
 
-I don't see how to use `patchPythonScript` to bring `$out/thirdparts` into python path. Any idea?
+By the way, anyone knows why I did not get the maintainer notification for the lmdbxx change? The eval ran successfully, but I don't see the review requests
