@@ -1,27 +1,40 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inav-blackbox-tools: init at 2021-04-22
-Date: Sun, 25 Apr 2021 09:36:56 +0000
-Message-ID: <120573.rc619784703@nixpkgs.nixlore.dev>
-In-Reply-To: <120573.patch.580e83525b71@nixpkgs.nixlore.dev>
-References: <120573@nixpkgs.nixlore.dev> <120573.patch.580e83525b71@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] ffmpeg_2: mark as insecure
+Date: Sun, 25 Apr 2021 09:37:05 +0000
+Message-ID: <120582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120573#discussion_r619784703
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120582
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/inav-blackbox-tools/default.nix b/pkgs/tools/misc/inav-blackbox-tools/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "inav-blackbox-tools";
-> +  version = "2021-04-22";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "iNavFlight";
-> +    repo = "blackbox-tools";
-> +    rev = "0109e2fb9b44d593e60bca4cef4098d83c55c373";
+###### Motivation for this change
+It's outdated and insecure.
+closes https://github.com/NixOS/nixpkgs/issues/93984 and closes https://github.com/NixOS/nixpkgs/issues/120371
 
-Any particular reason for this rev vs. taking the last stable v0.4.5?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I did not test whether the packages actually still work, just whether they build and run.
+
+Two packages remain:
+* `stepmania` might compile with a newer Ffmpeg if we use a more recent revision (no release made though) or with the vendored Ffmpeg. cc @RubenAstudillo
+Package needs a new maintainer.
+* `pcsxr` should also work if updated to 1.9.95. See https://aur.archlinux.org/packages/pcsxr. I gave it a try but stopped after some complications. cc @rardiol
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120582
+base-commit: 4226837368068600e6afd11b5cbc6d586c7b5fa9
