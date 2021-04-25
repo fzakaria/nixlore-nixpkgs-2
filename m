@@ -1,38 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gbenchmark: 1.5.2 -> 1.5.3
-Date: Sun, 25 Apr 2021 23:55:18 +0000
-Message-ID: <120666.patch.4ff181860d41@nixpkgs.nixlore.dev>
-In-Reply-To: <120666@nixpkgs.nixlore.dev>
-References: <120666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wsjtx: 2.2.2 -> 2.3.1
+Date: Sun, 25 Apr 2021 23:55:51 +0000
+Message-ID: <120665.c826417713@nixpkgs.nixlore.dev>
+In-Reply-To: <120665@nixpkgs.nixlore.dev>
+References: <120665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120666/commits/4ff181860d41dcbd86217b5e52e29c7e51d6b137
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120665#issuecomment-826417713
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gbenchmark/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 120665` at 98589bb2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/gbenchmark/default.nix b/pkgs/development/libraries/gbenchmark/default.nix
-index c1f485e18d9b..456e311a0bf0 100644
---- a/pkgs/development/libraries/gbenchmark/default.nix
-+++ b/pkgs/development/libraries/gbenchmark/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gbenchmark";
--  version = "1.5.2";
-+  version = "1.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "benchmark";
-     rev = "v${version}";
--    sha256 = "13rxagpzw6bal6ajlmrxlh9kgfvcixn6j734b2bvfqz7lch8n0pa";
-+    sha256 = "sha256-h/e2vJacUp7PITez9HPzGc5+ofz7Oplso44VibECmsI=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+  1 package failed to build:
+
+- wsjtx <https://gist.github.com/9ff6c313d3e0b000b60d5f35858d91b0>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 120665` at f2744c6b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- wsjtx
