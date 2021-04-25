@@ -1,38 +1,28 @@
-From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qalculate-gtk: 3.17.0 -> 3.18.0
-Date: Sun, 25 Apr 2021 14:17:50 +0000
-Message-ID: <120603.patch.6b9e396a071f@nixpkgs.nixlore.dev>
-In-Reply-To: <120603@nixpkgs.nixlore.dev>
-References: <120603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] RFC: nixos/borgbackup: run as DynamicUser
+Date: Sun, 25 Apr 2021 14:21:02 +0000
+Message-ID: <120571.c826332668@nixpkgs.nixlore.dev>
+In-Reply-To: <120571@nixpkgs.nixlore.dev>
+References: <120571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120603/commits/6b9e396a071f10119c12f9f8b249d2b17aeb23ce
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120571#issuecomment-826332668
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/qalculate-gtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > If we do this, shouldn't we restrict read access to only those paths we want to back up?
+> 
+> With `cap_dac_read_search` we bypass all permissions checks and are able to read everything. Without it and with only `ReadOnlyPaths` we would still rely on file and directory permissions. So I'm not exactly sure how to accomplish this.
 
-diff --git a/pkgs/applications/science/math/qalculate-gtk/default.nix b/pkgs/applications/science/math/qalculate-gtk/default.nix
-index 7ee867930895..56b6df94e8fb 100644
---- a/pkgs/applications/science/math/qalculate-gtk/default.nix
-+++ b/pkgs/applications/science/math/qalculate-gtk/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qalculate-gtk";
--  version = "3.17.0";
-+  version = "3.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "qalculate";
-     repo = "qalculate-gtk";
-     rev = "v${version}";
--    sha256 = "sha256-Nxe1DZL8mh9aBWXQdlp5wC1l5b9mchlrRyE+LKC+yLI=";
-+    sha256 = "sha256-hE0di7B6dCnMmMBLgFkb6vPS4hS/7zD6BbviIucrn1I=";
-   };
- 
-   hardeningDisable = [ "format" ];
+I think the only way to achieve this is [`TemporaryFileSystem`](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#TemporaryFileSystem=). But I guess it's a little overkill.
+People who want it can use the `confinement` option.
+
+> > But we could just set DynamicUser only if user is not set.
+> 
+> The logic could be, that if you set `cfg.user` or `cfg.group` we don't set the cap for you, because you clearly want to constrain things manually, but instead set `ReadOnlyPaths` for `cfg.paths`.
+> 
+> If you didn't set any of that we run as `DynamicUser` and you can read whatever path.
+
+That's what I had in mind.
