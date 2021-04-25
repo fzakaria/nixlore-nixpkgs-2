@@ -1,40 +1,19 @@
-From: "Robbert Gurdeep Singh" <git@beardhatcode.be>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] languagetool: add preInstall and postInstall runhooks
-Date: Sun, 25 Apr 2021 13:34:52 +0000
-Message-ID: <120598.patch.ed85d8cdfb70@nixpkgs.nixlore.dev>
-In-Reply-To: <120598@nixpkgs.nixlore.dev>
-References: <120598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] RFC: nixos/borgbackup: run as DynamicUser
+Date: Sun, 25 Apr 2021 13:40:04 +0000
+Message-ID: <120571.c826326425@nixpkgs.nixlore.dev>
+In-Reply-To: <120571@nixpkgs.nixlore.dev>
+References: <120571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120598/commits/ed85d8cdfb705f8f1d350bdc6f51e0dfbca2015d
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120571#issuecomment-826326425
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/languagetool/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> But we could just set DynamicUser only if user is not set.
 
-diff --git a/pkgs/tools/text/languagetool/default.nix b/pkgs/tools/text/languagetool/default.nix
-index 57c46aab3813..810e3feaa228 100644
---- a/pkgs/tools/text/languagetool/default.nix
-+++ b/pkgs/tools/text/languagetool/default.nix
-@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
-   buildInputs = [ jre ];
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p $out/share
-     mv -- * $out/share/
- 
-@@ -22,6 +24,8 @@ stdenv.mkDerivation rec {
- 
-     makeWrapper ${jre}/bin/java $out/bin/languagetool-http-server \
-       --add-flags "-cp $out/share/languagetool-server.jar org.languagetool.server.HTTPServer"
-+
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
+The logic could be, that if you set `cfg.user` or `cfg.group` we don't set the cap for you, because you clearly want to constrain things manually, but instead set `ReadOnlyPaths` for `cfg.paths`.
+
+If you didn't set any of that we run as `DynamicUser` and you can read whatever path.
