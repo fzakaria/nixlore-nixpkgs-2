@@ -1,19 +1,22 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protontricks: 1.4.4 -> 1.5.0
-Date: Sun, 25 Apr 2021 16:12:10 +0000
-Message-ID: <120612.c826349014@nixpkgs.nixlore.dev>
-In-Reply-To: <120612@nixpkgs.nixlore.dev>
-References: <120612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] RFC: nixos/borgbackup: run as DynamicUser
+Date: Sun, 25 Apr 2021 16:20:08 +0000
+Message-ID: <120571.rc619840151@nixpkgs.nixlore.dev>
+In-Reply-To: <120571.patch.a2bfcf153966@nixpkgs.nixlore.dev>
+References: <120571@nixpkgs.nixlore.dev> <120571.patch.a2bfcf153966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120612#issuecomment-826349014
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120571#discussion_r619840151
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120612` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+> @@ -92,6 +90,7 @@ let
+>          PrivateTmp = cfg.privateTmp;
+>        };
+>        environment = {
+> +        BORG_BASE_DIR = userHome;
 
-  1 package built:
-
-- protontricks
+This should be added to `mkBorgWrapper`, though I really don't like that duplication. Neither do I like `mkBorgWrapper` at all.
