@@ -1,166 +1,81 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/borgbackup: optionally run as DynamicUser
-Date: Sun, 25 Apr 2021 00:06:50 +0000
-Message-ID: <120571.patch.a2bfcf153966@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests: update to work with DynamicUser change
+Date: Sun, 25 Apr 2021 00:06:51 +0000
+Message-ID: <120571.patch.4e5f09d6ce24@nixpkgs.nixlore.dev>
 In-Reply-To: <120571@nixpkgs.nixlore.dev>
 References: <120571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120571/commits/a2bfcf1539664166107e5e70c373486650b031c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120571/commits/4e5f09d6ce243d741131ad315d2eb83c50a4c05d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When setting user to `null` the systemd unit uses a DynamicUser setup
-with the CAP_DAC_READ_SEARCH capability, thereby being able to bypass
-filesystem read and search permission checks.
+The local job wants to write to /root/back:up, so it is crucial that it
+runs as root, make that explicit.
 
-To still be able to achieve privileged pre and post tasks, they are
-moved into ExecStartPre and ExecStopPost respectively.
+The `archiveName` option cannot be modified in `preHook` any longer,
+since it is not inserted into the backup script any longer. Instead we
+parse the archive name dynamically from `borg list` now.
 
-This doesn't come without breaking changes. The custom `exitStatus`
-variable is being dropped in favor of the inherited `EXIT_STATUS` and
-`EXIT_CODE`, that are provided by systemd itself. The exit trap itself
-seems to have only been created for cleanup tasks, which are moved to
-ExecStopPost, and the `exitStatus` variable, so it has been dropped
-entirely.
+Converted the local jobset to f'-strings, to make them easier to parse.
 ---
- .../from_md/release-notes/rl-2111.section.xml | 19 +++++++++++
- .../manual/release-notes/rl-2111.section.md   |  3 ++
- nixos/modules/services/backup/borgbackup.nix  | 33 ++++++++++---------
- 3 files changed, 39 insertions(+), 16 deletions(-)
+ nixos/tests/borgbackup.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index 27175564e9d0..0c513384f00d 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -672,6 +672,25 @@
-           <literal>yambar-wayland</literal> if you are on wayland.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The <literal>borgbackup</literal> module now runs its backup
-+          job with an unprivileged, dynamic user allocation, as opposed
-+          to root, if no explicit
-+          <link xlink:href="options.html#opt-services.borgbackup.jobs.&lt;name&gt;.user"><literal>services.borgbackup.jobs.&lt;name&gt;.user</literal></link>
-+          was set. This is possible by equipping the service with a
-+          capability (<literal>CAP_DAC_READ_SEARCH</literal>) that lets
-+          it bypass filesystem permission checks. Its pre- and
-+          post-hooks now run in <literal>ExecStartPre</literal> and
-+          <literal>ExecStopPost</literal> respectively, and are not part
-+          of the primary backup script anymore. They are still run as
-+          root, so that certain tasks (e.g. creating snapshots) still
-+          work. If you relied on the <literal>exitStatus</literal>
-+          variable in your post-hook you now need to migrate to the
-+          systemd provided <literal>EXIT_CODE</literal> variable
-+          instead.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-21.11-notable-changes">
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index 8596cea10d7e..610f75465769 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -168,6 +168,9 @@ pt-services.clipcat.enable).
+diff --git a/nixos/tests/borgbackup.nix b/nixos/tests/borgbackup.nix
+index fae1d2d07138..c78182d23d2d 100644
+--- a/nixos/tests/borgbackup.nix
++++ b/nixos/tests/borgbackup.nix
+@@ -7,7 +7,6 @@ let
+   keepFile = "important_file";
+   keepFileData = "important_data";
+   localRepo = "/root/back:up";
+-  archiveName = "my_archive";
+   remoteRepo = "borg@server:."; # No need to specify path
+   privateKey = pkgs.writeText "id_ed25519" ''
+     -----BEGIN OPENSSH PRIVATE KEY-----
+@@ -45,12 +44,10 @@ in {
+       services.borgbackup.jobs = {
  
- - The `yambar` package has been split into `yambar` and `yambar-wayland`, corresponding to the xorg and wayland backend respectively. Please switch to `yambar-wayland` if you are on wayland.
- 
-+- The `borgbackup` module now runs its backup job with an unprivileged, dynamic user allocation, as opposed to root, if no explicit [`services.borgbackup.jobs.<name>.user`](options.html#opt-services.borgbackup.jobs.<name>.user) was set. This is possible by equipping the service with a capability (`CAP_DAC_READ_SEARCH`) that lets it bypass filesystem permission checks.
-+  Its pre- and post-hooks now run in `ExecStartPre` and `ExecStopPost` respectively, and are not part of the primary backup script anymore. They are still run as root, so that certain tasks (e.g. creating snapshots) still work. If you relied on the `exitStatus` variable in your post-hook you now need to migrate to the systemd provided `EXIT_CODE` variable instead.
-+
- ## Other Notable Changes {#sec-release-21.11-notable-changes}
- 
- - The setting [`services.openssh.logLevel`](options.html#opt-services.openssh.logLevel) `"VERBOSE"` `"INFO"`. This brings NixOS in line with upstream and other Linux distributions, and reduces log spam on servers due to bruteforcing botnets.
-diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-index 18fb29fd72a5..d9d71f3ad00b 100644
---- a/nixos/modules/services/backup/borgbackup.nix
-+++ b/nixos/modules/services/backup/borgbackup.nix
-@@ -20,19 +20,8 @@ let
-       (mapAttrsToList (x: y: "--keep-${x}=${toString y}") cfg.prune.keep);
- 
-   mkBackupScript = cfg: ''
--    on_exit()
--    {
--      exitStatus=$?
--      # Reset the EXIT handler, or else we're called again on 'exit' below
--      trap - EXIT
--      ${cfg.postHook}
--      exit $exitStatus
--    }
--    trap 'on_exit' INT TERM QUIT EXIT
--
-     archiveName="${cfg.archiveBaseName}-$(date ${cfg.dateFormat})"
-     archiveSuffix="${optionalString cfg.appendFailedSuffix ".failed"}"
--    ${cfg.preHook}
-   '' + optionalString cfg.doInit ''
-     # Run borg init if the repo doesn't exist yet
-     if ! borg list $extraArgs > /dev/null; then
-@@ -70,16 +59,26 @@ let
- 
-   mkBackupService = name: cfg:
-     let
--      userHome = config.users.users.${cfg.user}.home;
-+      userHome = if !isNull cfg.user then config.users.users.${cfg.user}.home else "/var/lib/borgbackup";
-     in nameValuePair "borgbackup-job-${name}" {
-       description = "BorgBackup job ${name}";
-       path = with pkgs; [
-         borgbackup openssh
-       ];
-       script = mkBackupScript cfg;
--      serviceConfig = {
-+      serviceConfig = optionalAttrs (!isNull cfg.user) {
-         User = cfg.user;
-         Group = cfg.group;
-+      } // optionalAttrs (isNull cfg.user) {
-+        DynamicUser = true;
-+        User = "borgbackup";
-+        StateDirectory = "borgbackup";
-+        AmbientCapabilities = [
-+          "cap_dac_read_search"
-+        ];
-+      } // {
-+        ExecStartPre = "+${pkgs.writeShellScript "borgbackup-pre-${name}" cfg.preHook}";
-+        ExecStopPost = "+${pkgs.writeShellScript "borgbackup-post-${name}" cfg.postHook}";
-         # Only run when no other process is using CPU or disk
-         CPUSchedulingPolicy = "idle";
-         IOSchedulingClass = "idle";
-@@ -94,6 +93,8 @@ let
-       environment = {
-         BORG_REPO = cfg.repo;
-         inherit (cfg) extraArgs extraInitArgs extraCreateArgs extraPruneArgs;
-+      } // optionalAttrs (isNull cfg.user) {
-+        BORG_BASE_DIR = userHome;
-       } // (mkPassEnv cfg) // cfg.environment;
-       inherit (cfg) startAt;
-     };
-@@ -294,7 +295,7 @@ in {
-           };
- 
-           user = mkOption {
--            type = types.str;
-+            type = with types; nullOr str;
-             description = ''
-               The user <command>borg</command> is run as.
-               User or group need read permission
-@@ -304,7 +305,7 @@ in {
-           };
- 
-           group = mkOption {
--            type = types.str;
-+            type = with types; nullOr str;
-             description = ''
-               The group borg is run as. User or group needs read permission
-               for the specified <option>paths</option>.
-@@ -510,7 +511,7 @@ in {
-             description = ''
-               Shell commands to run just before exit. They are executed
-               even if a previous command exits with a non-zero exit code.
--              The latter is available as <literal>$exitStatus</literal>.
-+              The latter is available as <literal>$EXIT_CODE</literal>.
-             '';
-             default = "";
-           };
+         local = {
++          user = "root";
++          group = "root";
+           paths = dataDir;
+           repo = localRepo;
+-          preHook = ''
+-            # Don't append a timestamp
+-            archiveName="${archiveName}"
+-          '';
+           encryption = {
+             mode = "repokey";
+             inherit passphrase;
+@@ -128,19 +125,21 @@ in {
+         client.systemctl("start --wait borgbackup-job-local")
+         client.fail("systemctl is-failed borgbackup-job-local")
+         # Make sure exactly one archive has been created
+-        assert int(client.succeed("{} list '${localRepo}' | wc -l".format(borg))) > 0
++        assert int(client.succeed(f"{borg} list '${localRepo}' | wc -l")) > 0
++        # Retrieve the archive name
++        archive_name = client.succeed(
++            f"{borg} list '${localRepo}' | cut -d' ' -f1"
++        ).rstrip()
+         # Make sure excludeFile has been excluded
+         client.fail(
+-            "{} list '${localRepo}::${archiveName}' | grep -qF '${excludeFile}'".format(borg)
++            f"{borg} list '${localRepo}::{archive_name}' | grep -qF '${excludeFile}'"
+         )
+         # Make sure keepFile has the correct content
+-        client.succeed("{} extract '${localRepo}::${archiveName}'".format(borg))
++        client.succeed(f"{borg} extract '${localRepo}::{archive_name}'")
+         assert "${keepFileData}" in client.succeed("cat ${dataDir}/${keepFile}")
+         # Make sure the same is true when using `borg mount`
+         client.succeed(
+-            "mkdir -p /mnt/borg && {} mount '${localRepo}::${archiveName}' /mnt/borg".format(
+-                borg
+-            )
++            f"mkdir -p /mnt/borg && {borg} mount '${localRepo}::{archive_name}' /mnt/borg"
+         )
+         assert "${keepFileData}" in client.succeed(
+             "cat /mnt/borg/${dataDir}/${keepFile}"
