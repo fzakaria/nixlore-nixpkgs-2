@@ -1,20 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyflunearyou: switch to disabledTestPaths
-Date: Sat, 24 Apr 2021 06:49:34 +0000
-Message-ID: <117075.c826045577@nixpkgs.nixlore.dev>
-In-Reply-To: <117075@nixpkgs.nixlore.dev>
-References: <117075@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_3.38_=E2=86=92_40?=
+Date: Sun, 25 Apr 2021 18:50:07 +0000
+Message-ID: <117081.c826371495@nixpkgs.nixlore.dev>
+In-Reply-To: <117081@nixpkgs.nixlore.dev>
+References: <117081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117075#issuecomment-826045577
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081#issuecomment-826371495
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @fabaff Can you push the override?
-> 
-> Not, at the moment. `pyflunearyou` > 2.0 now uses poetry while older releases were setuptools-based. Need to figure out how this is handled or it's even possible and make sense.
-
-Maybe using the wheel also would work? https://pypi.org/project/pyflunearyou/#files
-It does not bundle pre-compiled files.
+Since staging-next has been merged, we can target this to master now. cc @vcunat @FRidh
