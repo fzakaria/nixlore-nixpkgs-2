@@ -1,81 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "yanganto" <yanganto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests: update to work with DynamicUser change
-Date: Sun, 25 Apr 2021 00:06:51 +0000
-Message-ID: <120571.patch.4e5f09d6ce24@nixpkgs.nixlore.dev>
-In-Reply-To: <120571@nixpkgs.nixlore.dev>
-References: <120571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] himalaya: 0.2.6 -> 0.2.7
+Date: Sun, 25 Apr 2021 00:11:52 +0000
+Message-ID: <120572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120571/commits/4e5f09d6ce243d741131ad315d2eb83c50a4c05d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120572
+X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The local job wants to write to /root/back:up, so it is crucial that it
-runs as root, make that explicit.
+###### Motivation for this change
 
-The `archiveName` option cannot be modified in `preHook` any longer,
-since it is not inserted into the backup script any longer. Instead we
-parse the archive name dynamically from `borg list` now.
+###### Things done
 
-Converted the local jobset to f'-strings, to make them easier to parse.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/tests/borgbackup.nix | 21 ++++++++++-----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
-
-diff --git a/nixos/tests/borgbackup.nix b/nixos/tests/borgbackup.nix
-index fae1d2d07138..c78182d23d2d 100644
---- a/nixos/tests/borgbackup.nix
-+++ b/nixos/tests/borgbackup.nix
-@@ -7,7 +7,6 @@ let
-   keepFile = "important_file";
-   keepFileData = "important_data";
-   localRepo = "/root/back:up";
--  archiveName = "my_archive";
-   remoteRepo = "borg@server:."; # No need to specify path
-   privateKey = pkgs.writeText "id_ed25519" ''
-     -----BEGIN OPENSSH PRIVATE KEY-----
-@@ -45,12 +44,10 @@ in {
-       services.borgbackup.jobs = {
- 
-         local = {
-+          user = "root";
-+          group = "root";
-           paths = dataDir;
-           repo = localRepo;
--          preHook = ''
--            # Don't append a timestamp
--            archiveName="${archiveName}"
--          '';
-           encryption = {
-             mode = "repokey";
-             inherit passphrase;
-@@ -128,19 +125,21 @@ in {
-         client.systemctl("start --wait borgbackup-job-local")
-         client.fail("systemctl is-failed borgbackup-job-local")
-         # Make sure exactly one archive has been created
--        assert int(client.succeed("{} list '${localRepo}' | wc -l".format(borg))) > 0
-+        assert int(client.succeed(f"{borg} list '${localRepo}' | wc -l")) > 0
-+        # Retrieve the archive name
-+        archive_name = client.succeed(
-+            f"{borg} list '${localRepo}' | cut -d' ' -f1"
-+        ).rstrip()
-         # Make sure excludeFile has been excluded
-         client.fail(
--            "{} list '${localRepo}::${archiveName}' | grep -qF '${excludeFile}'".format(borg)
-+            f"{borg} list '${localRepo}::{archive_name}' | grep -qF '${excludeFile}'"
-         )
-         # Make sure keepFile has the correct content
--        client.succeed("{} extract '${localRepo}::${archiveName}'".format(borg))
-+        client.succeed(f"{borg} extract '${localRepo}::{archive_name}'")
-         assert "${keepFileData}" in client.succeed("cat ${dataDir}/${keepFile}")
-         # Make sure the same is true when using `borg mount`
-         client.succeed(
--            "mkdir -p /mnt/borg && {} mount '${localRepo}::${archiveName}' /mnt/borg".format(
--                borg
--            )
-+            f"mkdir -p /mnt/borg && {borg} mount '${localRepo}::{archive_name}' /mnt/borg"
-         )
-         assert "${keepFileData}" in client.succeed(
-             "cat /mnt/borg/${dataDir}/${keepFile}"
+GitHub: https://github.com/NixOS/nixpkgs/pull/120572
+base-commit: 9839cda8dc0eae5fd2af4ffc970c95ebaa59b92c
