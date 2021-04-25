@@ -1,27 +1,27 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "mofrim" <mofrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport: 5.2.1 -> 6.1.2
-Date: Sun, 25 Apr 2021 10:19:18 +0000
-Message-ID: <120224.rc619790560@nixpkgs.nixlore.dev>
-In-Reply-To: <120224.patch.8e2d3f941e28@nixpkgs.nixlore.dev>
-References: <120224@nixpkgs.nixlore.dev> <120224.patch.8e2d3f941e28@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] googleearth-pro: fix xkb keyboard and use nixpkgs libs
+Date: Sun, 25 Apr 2021 10:27:54 +0000
+Message-ID: <120449.rc619791623@nixpkgs.nixlore.dev>
+In-Reply-To: <120449.patch.0cf4190344d1@nixpkgs.nixlore.dev>
+References: <120449@nixpkgs.nixlore.dev> <120449.patch.0cf4190344d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120224#discussion_r619790560
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120449#discussion_r619791623
+X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
-> @@ -1,35 +1,34 @@
+> diff --git a/pkgs/applications/misc/googleearth-pro/default.nix b/pkgs/applications/misc/googleearth-pro/default.nix
+> @@ -1,41 +1,54 @@
 > [...]
->    nativeBuildInputs = [ zip makeWrapper ];
->  
->    postBuild = ''
->      pushd .
-> -    cd $NIX_BUILD_TOP/go/src/github.com/gravitational/teleport
->      mkdir -p build
->      echo "making webassets"
->      cp -r ${webassets}/* webassets/
+> -    zlib
+> -    fontconfig
+> -    libproxy
+> -    libxml2
+> -    dbus
+> -    gst_all_1.gstreamer
+> -    gst_all_1.gst-plugins-base
+> -  ];
 
-You'll need to set `dontStrip = true;` to actually attach the webassets zip to the teleport binary. I'm surprised nobody has noticed this doesn't work, though... Maybe a difference between buildGoPackage/buildGoModule?
+Is this just not the canonical way of adding / pathing the right deps into the binary, or there any other downsides to using `lib.makeLibraryPath` ?
