@@ -1,27 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.robotframework: 4.0 -> 4.0.1
-Date: Sun, 25 Apr 2021 17:38:11 +0000
-Message-ID: <120605.c826360738@nixpkgs.nixlore.dev>
-In-Reply-To: <120605@nixpkgs.nixlore.dev>
-References: <120605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf-go: init at 1.26.0
+Date: Sun, 25 Apr 2021 17:42:03 +0000
+Message-ID: <120593.c826361250@nixpkgs.nixlore.dev>
+In-Reply-To: <120593@nixpkgs.nixlore.dev>
+References: <120593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120605#issuecomment-826360738
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120593#issuecomment-826361250
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Ran 0 tests in 0.000s
-> 
-> Please add something like
-> 
-> ```nix
-> checkPhase = ''
->   ${python.interpreter} utest/run.py
-> '';
-> ```
-> 
-> See https://github.com/robotframework/robotframework/tree/master/utest.
-
-It seems the zip-file from PyPi excludes several directories, `utest` being one of them.
+I could've sworn I grepped for the github repo name, but apparently not :laughing:
