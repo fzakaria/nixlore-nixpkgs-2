@@ -1,61 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add package for numworks epsilon
-Date: Sun, 25 Apr 2021 16:49:20 +0000
-Message-ID: <120613.c826353923@nixpkgs.nixlore.dev>
-In-Reply-To: <120613@nixpkgs.nixlore.dev>
-References: <120613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpfi: fix download URL
+Date: Sun, 25 Apr 2021 16:56:01 +0000
+Message-ID: <120614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120613#issuecomment-826353923
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120614
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120613` at 49451a7a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+The `file_nr` value was wrong, so it was downloading version 1.5.3 instead of 1.5.4.
 
-- numworks-epsilon
+###### Things done
 
-  3 suggestions:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/applications/science/math/numworks-epsilon/default.nix:36:3:
-```
-   |
-36 |   buildPhase = ''
-   |   ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-pkg-config is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/applications/science/math/numworks-epsilon/default.nix:24:3:
-```
-   |
-24 |   buildInputs = [
-   |   ^
-```
-- warning: unused-argument
-
-Unused argument: `coreutils`.
-Near pkgs/applications/science/math/numworks-epsilon/default.nix:3:3:
-```
-  |
-3 | , coreutils
-  |   ^
-```
---------
-
-Result of `nixpkgs-review pr 120613` at 4cfe9f84 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- numworks-epsilon <https://gist.github.com/a218e4ab6008c2fb08db6bd16b2383e3>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120614
+base-commit: 9788d31a0e856dd794ef7bccb7eebc9bae75cf21
