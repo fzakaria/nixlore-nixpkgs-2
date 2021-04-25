@@ -1,31 +1,27 @@
-From: "Ana Hobden" <operator@hoverbear.org>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim: set meta.mainProgram
-Date: Sun, 25 Apr 2021 23:14:31 +0000
-Message-ID: <120662.patch.c9ab377ebcf6@nixpkgs.nixlore.dev>
-In-Reply-To: <120662@nixpkgs.nixlore.dev>
-References: <120662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.btrfs: 12 -> 13
+Date: Sun, 25 Apr 2021 23:15:57 +0000
+Message-ID: <120638.rc619895088@nixpkgs.nixlore.dev>
+In-Reply-To: <120638.rc619894032@nixpkgs.nixlore.dev>
+References: <120638@nixpkgs.nixlore.dev> <120638.rc619894032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120662/commits/c9ab377ebcf6fbf729446abb0176d576896177d5
-X-GitHub-Login: Hoverbear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120638#discussion_r619895088
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ana Hobden <operator@hoverbear.org>
----
- pkgs/applications/editors/neovim/wrapper.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/python-modules/btrfs/default.nix b/pkgs/development/python-modules/btrfs/default.nix
+> @@ -1,22 +1,31 @@
+> [...]
+> +
+>    meta = with lib; {
+>      description = "Inspect btrfs filesystems";
+>      homepage = "https://github.com/knorrie/python-btrfs";
+>      license = licenses.lgpl3Plus;
+> -    platforms = platforms.linux;
+> -    maintainers = [ maintainers.evils ];
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
-index 8b42191bde69..66127980bf67 100644
---- a/pkgs/applications/editors/neovim/wrapper.nix
-+++ b/pkgs/applications/editors/neovim/wrapper.nix
-@@ -113,6 +113,7 @@ let
-       hydraPlatforms = [];
-       # prefer wrapper over the package
-       priority = (neovim.meta.priority or 0) - 1;
-+      mainProgram = "nvim";
-     };
-   };
- in
+nvm, just read the initial comment in its entirety
