@@ -1,37 +1,65 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maiko: init at 2021-04-14
-Date: Sun, 25 Apr 2021 10:30:06 +0000
-Message-ID: <120586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maiko: init at 2021-04-14
+Date: Sun, 25 Apr 2021 10:30:07 +0000
+Message-ID: <120586.patch.aee3e99ff10a@nixpkgs.nixlore.dev>
+In-Reply-To: <120586@nixpkgs.nixlore.dev>
+References: <120586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120586/commits/aee3e99ff10aaf97f720d821d8f4908c3dda7a94
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-> Maiko is the implementation of the Medley Interlisp virtual machine, for a byte-coded Lisp instruction set and some low-level functions for connecting with Lisp for access to display (via X11) and disk etc.
-
-https://interlisp.org/
-
-This is just the VM, the system image is here: https://github.com/Interlisp/medley
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120586
-base-commit: c94c1874da67916f5cf0f1ef63c3b92a197b3bd3
+ pkgs/misc/emulators/maiko/default.nix | 26 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/misc/emulators/maiko/default.nix
+
+diff --git a/pkgs/misc/emulators/maiko/default.nix b/pkgs/misc/emulators/maiko/default.nix
+new file mode 100644
+index 000000000000..e78b680d617a
+--- /dev/null
++++ b/pkgs/misc/emulators/maiko/default.nix
+@@ -0,0 +1,26 @@
++{ lib, stdenv, fetchFromGitHub, cmake, libX11 }:
++
++stdenv.mkDerivation rec {
++  pname = "maiko";
++  version = "2021-04-14";
++  src = fetchFromGitHub {
++    owner = "Interlisp";
++    repo = "maiko";
++    rev = "91fe7d51f9d607bcedde0e78e435ee188a8c84c0";
++    hash = "sha256-Y+ngep/xHw6RCU8XVRYSWH6S+9hJ74z50pGpIqS2CjM=";
++  };
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ libX11 ];
++  installPhase = ''
++    runHook preInstall
++    find . -maxdepth 1 -executable -type f -exec install -Dt $out/bin '{}' \;
++    runHook postInstall
++  '';
++  meta = with lib; {
++    description = "Medley Interlisp virtual machine";
++    homepage = "https://interlisp.org/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ehmry ];
++    inherit (libX11.meta) platforms;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d6ba1556197d..ec6365ac032e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29880,6 +29880,8 @@ in
+ 
+   loop = callPackage ../tools/misc/loop { };
+ 
++  maiko = callPackage ../misc/emulators/maiko { inherit (xorg) libX11; };
++
+   mailcore2 = callPackage ../development/libraries/mailcore2 {
+     icu = icu58;
+   };
