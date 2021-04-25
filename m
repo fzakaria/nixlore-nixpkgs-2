@@ -1,17 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "suryasr007" <suryasr007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cache manual results only for pushes
-Date: Sun, 25 Apr 2021 01:47:19 +0000
-Message-ID: <120555.c826199025@nixpkgs.nixlore.dev>
-In-Reply-To: <120555@nixpkgs.nixlore.dev>
-References: <120555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xplr: 0.5.6 -> 0.5.7
+Date: Sun, 25 Apr 2021 02:07:27 +0000
+Message-ID: <120547.r644081947@nixpkgs.nixlore.dev>
+In-Reply-To: <120547@nixpkgs.nixlore.dev>
+References: <120547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120555#issuecomment-826199025
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120547#pullrequestreview-644081947
+X-GitHub-Login: suryasr007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't see much benefit for pushing to the cache for PRs.
+Approved.
 
-I don't understand what this means or what you're trying to achieve here, can you explain in more detail?
+Reviewed-by: suryasr007 <suryasr007@users.noreply.github.com>
