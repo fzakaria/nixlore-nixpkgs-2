@@ -1,39 +1,108 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] ftgl: 2.1.3-rc5 -> 2.4.0; cimg: 2.9.6 -> 2.9.7; dialog: 1.3-2210306 -> 1.3-2210324; docutils: 0.16 -> 0.17.1; fme: refactor
-Date: Sun, 25 Apr 2021 19:01:19 +0000
-Message-ID: <120625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ftgl: 2.1.3-rc5 -> 2.4.0
+Date: Sun, 25 Apr 2021 19:01:20 +0000
+Message-ID: <120625.patch.2756b33d07ce@nixpkgs.nixlore.dev>
+In-Reply-To: <120625@nixpkgs.nixlore.dev>
+References: <120625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120625/commits/2756b33d07ced66570bb584b8fe9398ee3179ab8
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Repology is haunting me (just kidding, I am haunting myself)
-
-ftgl: 2.1.3-rc5 -> 2.4.0;
-cimg: 2.9.6 -> 2.9.7;
-dialog: 1.3-2210306 -> 1.3-2210324;
-docutils: 0.16 -> 0.17.1;
-fme: refactor
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120625
-base-commit: e6b6b82d799cb61d4d0b894aedd5bec62f5c6822
+ pkgs/development/libraries/ftgl/default.nix | 33 ++++++++++++++++-----
+ pkgs/top-level/all-packages.nix             |  2 +-
+ 2 files changed, 27 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/ftgl/default.nix b/pkgs/development/libraries/ftgl/default.nix
+index 5588e27356f0..466ffcbb73a0 100644
+--- a/pkgs/development/libraries/ftgl/default.nix
++++ b/pkgs/development/libraries/ftgl/default.nix
+@@ -1,28 +1,42 @@
+ { lib
+ , stdenv
+-, fetchurl
++, fetchFromGitHub
++, autoreconfHook
++, doxygen
++, freeglut
+ , freetype
++, GLUT
+ , libGL
+ , libGLU
+ , OpenGL
++, pkg-config
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ftgl";
+-  version = "2.1.3-rc5";
++  version = "2.4.0";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/${pname}-${version}.tar.gz";
+-    hash = "sha256-VFjWISJFSGlXLTn4qoV0X8BdVRgAG876Y71su40mVls=";
++  src = fetchFromGitHub {
++    owner = "frankheckenbach";
++    repo = "ftgl";
++    rev = "v${version}";
++    hash = "sha256-6TDNGoMeBLnucmHRgEDIVWcjlJb7N0sTluqBwRMMWn4=";
+   };
+ 
++  nativeBuildInputs = [
++    autoreconfHook
++    doxygen
++    pkg-config
++  ];
+   buildInputs = [
+     freetype
+   ] ++ (if stdenv.isDarwin then [
+     OpenGL
++    GLUT
+   ] else [
+     libGL
+     libGLU
++    freeglut
+   ]);
+ 
+   configureFlags = [
+@@ -31,8 +45,13 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  postInstall = ''
++    install -Dm644 src/FTSize.h -t ${placeholder "out"}/include/FTGL
++    install -Dm644 src/FTFace.h -t ${placeholder "out"}/include/FTGL
++  '';
++
+   meta = with lib; {
+-    homepage = "https://sourceforge.net/apps/mediawiki/ftgl/";
++    homepage = "https://github.com/frankheckenbach/ftgl";
+     description = "Font rendering library for OpenGL applications";
+     longDescription = ''
+       FTGL is a free cross-platform Open Source C++ library that uses Freetype2
+@@ -40,7 +59,7 @@ stdenv.mkDerivation rec {
+       pixmaps, texture maps, outlines, polygon mesh, and extruded polygon
+       rendering modes.
+     '';
+-    license = licenses.gpl3Plus;
++    license = licenses.mit;
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = platforms.unix;
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1da1e9d34577..62d644faad88 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4639,7 +4639,7 @@ in
+   frostwire-bin = callPackage ../applications/networking/p2p/frostwire/frostwire-bin.nix { };
+ 
+   ftgl = callPackage ../development/libraries/ftgl {
+-    inherit (darwin.apple_sdk.frameworks) OpenGL;
++    inherit (darwin.apple_sdk.frameworks) OpenGL GLUT;
+   };
+ 
+   ftop = callPackage ../os-specific/linux/ftop { };
