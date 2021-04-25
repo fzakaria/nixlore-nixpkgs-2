@@ -1,34 +1,39 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jetbrains.rider: fix internal dotnet runtime/SDK
-Date: Sun, 25 Apr 2021 11:31:13 +0000
-Message-ID: <120589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jetbrains.rider: fix internal dotnet runtime/SDK
+Date: Sun, 25 Apr 2021 11:31:14 +0000
+Message-ID: <120589.patch.92b42b47f0ab@nixpkgs.nixlore.dev>
+In-Reply-To: <120589@nixpkgs.nixlore.dev>
+References: <120589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120589/commits/92b42b47f0abff9f84c8ee5a151c576bf60d10ab
 X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Jetbrains have upgraded their internal runtime to .NET 5 (in 2021.1 I think).
-Without this, Rider crashes when opening any .NET solutions.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120589
-base-commit: 0cc25061b0a1d148e74516eeeb37c732a5d97bc6
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 1da4a24b3eae..8b8c8913ab71 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, callPackage, fetchurl
+ , jdk, cmake, libxml2, zlib, python3, ncurses5
+-, dotnet-sdk_3
++, dotnet-sdk_5
+ , autoPatchelfHook
+ , glib
+ , libdbusmenu
+@@ -197,7 +197,7 @@ let
+       patchPhase = lib.optionalString (!stdenv.isDarwin) (attrs.patchPhase + ''
+         rm -rf lib/ReSharperHost/linux-x64/dotnet
+         mkdir -p lib/ReSharperHost/linux-x64/dotnet/
+-        ln -s ${dotnet-sdk_3}/bin/dotnet lib/ReSharperHost/linux-x64/dotnet/dotnet
++        ln -s ${dotnet-sdk_5}/bin/dotnet lib/ReSharperHost/linux-x64/dotnet/dotnet
+       '');
+     });
+ 
