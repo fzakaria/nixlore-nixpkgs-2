@@ -1,32 +1,31 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.usbip: clarify license
-Date: Sun, 25 Apr 2021 20:47:04 +0000
-Message-ID: <120640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.usbip: clarify license
+Date: Sun, 25 Apr 2021 20:47:05 +0000
+Message-ID: <120640.patch.fe8de6564ddc@nixpkgs.nixlore.dev>
+In-Reply-To: <120640@nixpkgs.nixlore.dev>
+References: <120640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120640/commits/fe8de6564ddce3ce80e6ca11aeab2e3c043cf021
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120640
-base-commit: b1c9917f71a449a53356df2231ab6ff4a4e8c09e
+ pkgs/os-specific/linux/usbip/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/usbip/default.nix b/pkgs/os-specific/linux/usbip/default.nix
+index d98559c46001..43c22a8fd12a 100644
+--- a/pkgs/os-specific/linux/usbip/default.nix
++++ b/pkgs/os-specific/linux/usbip/default.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation {
+   meta = with lib; {
+     homepage = "https://github.com/torvalds/linux/tree/master/tools/usb/usbip";
+     description = "allows to pass USB device from server to client over the network";
+-    license = licenses.gpl2;
++    license = with licenses; [ gpl2Only gpl2Plus ];
+     platforms = platforms.linux;
+     broken = kernelOlder "4.10";
+   };
