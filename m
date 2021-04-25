@@ -1,78 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Empty list leads to non-existent CapabilityBoundingSet
-Date: Sun, 25 Apr 2021 18:16:02 +0000
-Message-ID: <120617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] punes: init at unstable-2021-04-25
+Date: Sun, 25 Apr 2021 18:21:35 +0000
+Message-ID: <120618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120617
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120618
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-There is difference between
-```
-  CapabilityBoundingSet = "";
-  CapabilityBoundingSet = [];
-```
-The first leads to a closed set of capabilities, the second to a open one.
+###### Motivation for this change
+Packaging [puNES](https://github.com/punesemu/puNES), a Qt-based NES emulator & NSF(e) player.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Set `CapabilityBoundingSet = [];` on a systemd unit
-2. Check `systemd-analyze security` for that unit
+![Bildschirmfoto von 2021-04-25 20-11-13](https://user-images.githubusercontent.com/23431373/116004312-72bbfc80-a602-11eb-8e3a-dd2356701238.png)
 
-**Expected behavior**
-If the list with one element will configure a closed bounding set, then the list with zero elements should configured a closed bounding set as well.
+Marked broken on Darwin because I haven't bothered to test it and the repo doesn't even mention macOS compilation.
 
-**Additional context**
-Example: OpenDKIM
+###### Things done
 
-https://github.com/NixOS/nixpkgs/blob/8059fbf15eac93783fa1e49cf718d1756f4b44fd/nixos/modules/services/mail/opendkim.nix#L137
-```
-[root@helios:~]# systemd-analyze security opendkim | grep CapabilityBoundingSet
-✗ CapabilityBoundingSet=~CAP_SET(UID|GID|PCAP)                Service may change UID/GID identities/capabilities                                  0.3
-✗ CapabilityBoundingSet=~CAP_SYS_ADMIN                        Service has administrator privileges                                                0.3
-✗ CapabilityBoundingSet=~CAP_SYS_PTRACE                       Service has ptrace() debugging abilities                                            0.3
-✗ CapabilityBoundingSet=~CAP_(CHOWN|FSETID|SETFCAP)           Service may change file ownership/access mode/capabilities unrestricted             0.2
-✗ CapabilityBoundingSet=~CAP_(DAC_*|FOWNER|IPC_OWNER)         Service may override UNIX file/IPC permission checks                                0.2
-✗ CapabilityBoundingSet=~CAP_NET_ADMIN                        Service has network configuration privileges                                        0.2
-✓ CapabilityBoundingSet=~CAP_SYS_MODULE                       Service cannot load kernel modules                                                     
-✓ CapabilityBoundingSet=~CAP_SYS_RAWIO                        Service has no raw I/O access                                                          
-✓ CapabilityBoundingSet=~CAP_SYS_TIME                         Service processes cannot change the system clock                                       
-✗ CapabilityBoundingSet=~CAP_AUDIT_*                          Service has audit subsystem access                                                  0.1
-✗ CapabilityBoundingSet=~CAP_KILL                             Service may send UNIX signals to arbitrary processes                                0.1
-✓ CapabilityBoundingSet=~CAP_MKNOD                            Service cannot create device nodes                                                     
-✗ CapabilityBoundingSet=~CAP_NET_(BIND_SERVICE|BROADCAST|RAW) Service has elevated networking privileges                                          0.1
-✓ CapabilityBoundingSet=~CAP_SYSLOG                           Service has no access to kernel logging                                                
-✗ CapabilityBoundingSet=~CAP_SYS_(NICE|RESOURCE)              Service has privileges to change resource use parameters                            0.1
-✗ CapabilityBoundingSet=~CAP_MAC_*                            Service may adjust SMACK MAC                                                        0.1
-✗ CapabilityBoundingSet=~CAP_SYS_BOOT                         Service may issue reboot()                                                          0.1
-✗ CapabilityBoundingSet=~CAP_LINUX_IMMUTABLE                  Service may mark files immutable                                                    0.1
-✗ CapabilityBoundingSet=~CAP_IPC_LOCK                         Service may lock memory into RAM                                                    0.1
-✗ CapabilityBoundingSet=~CAP_SYS_CHROOT                       Service may issue chroot()                                                          0.1
-✗ CapabilityBoundingSet=~CAP_BLOCK_SUSPEND                    Service may establish wake locks                                                    0.1
-✗ CapabilityBoundingSet=~CAP_LEASE                            Service may create file leases                                                      0.1
-✗ CapabilityBoundingSet=~CAP_SYS_PACCT                        Service may use acct()                                                              0.1
-✗ CapabilityBoundingSet=~CAP_SYS_TTY_CONFIG                   Service may issue vhangup()                                                         0.1
-✓ CapabilityBoundingSet=~CAP_WAKE_ALARM                       Service cannot program timers that wake up the system                                  
-```
-**Notify maintainers**
-
-@tnias (for opendkim, rspamd)
-@andir @flokli @Kloenk @Mic92 (for systemd)
-
-**Metadata**
-Seen on both release-20.09 and master today.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: 
-# a list of nixos modules affected by the problem
-module: systemd rspamd opendkim
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/120617
+GitHub: https://github.com/NixOS/nixpkgs/pull/120618
+base-commit: 9d1141f77a45f3412ea9b3d19ff8e851701692ca
