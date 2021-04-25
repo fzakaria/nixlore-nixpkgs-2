@@ -1,17 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] semiphemeral: init at 0.6
-Date: Sun, 25 Apr 2021 20:42:13 +0000
-Message-ID: <120619.r644179448@nixpkgs.nixlore.dev>
-In-Reply-To: <120619@nixpkgs.nixlore.dev>
-References: <120619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restream: init at 1.1
+Date: Sun, 25 Apr 2021 20:44:09 +0000
+Message-ID: <120596.rc619874982@nixpkgs.nixlore.dev>
+In-Reply-To: <120596.rc619865697@nixpkgs.nixlore.dev>
+References: <120596@nixpkgs.nixlore.dev> <120596.rc619865697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120619#pullrequestreview-644179448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120596#discussion_r619874982
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/misc/remarkable/reStream/default.nix b/pkgs/applications/misc/remarkable/reStream/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    # make the output directory
+> +    mkdir -p $out/bin
+> +
+> +    # copy the reMarkable ARM binary to the output directory
+> +    cp ${src}/restream.arm.static $out/bin
 
-Please also address @r-rmcgibbo's suggestion.
+What do other distros do? Maybe in `$out/share` somewhere?
