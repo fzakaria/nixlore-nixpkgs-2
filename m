@@ -1,18 +1,34 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] RFC: nixos/borgbackup: run as DynamicUser
-Date: Sun, 25 Apr 2021 13:31:44 +0000
-Message-ID: <120571.c826325180@nixpkgs.nixlore.dev>
-In-Reply-To: <120571@nixpkgs.nixlore.dev>
-References: <120571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] languagetool: 5.2 -> 5.3
+Date: Sun, 25 Apr 2021 13:34:50 +0000
+Message-ID: <120598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120571#issuecomment-826325180
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120598
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If we do this, shouldn't we restrict read access to only those paths we want to back up?
+###### Motivation for this change
 
+A new version was released :
+https://github.com/languagetool-org/languagetool/blob/v5.3/languagetool-standalone/CHANGES.md
 
-With `cap_dac_read_search` we bypass all permissions checks and are able to read everything. Without it and with only `ReadOnlyPaths` we would still rely on file and directory permissions. So I'm not exactly sure how to accomplish this.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date (no changes needed)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120598
+base-commit: 632292a4dba333fecd7ed2b3d5664ae3ade2a779
