@@ -1,15 +1,22 @@
 From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gptman: init at 0.8.0
-Date: Sun, 25 Apr 2021 09:29:38 +0000
-Message-ID: <120575.merged.1619342978@nixpkgs.nixlore.dev>
-In-Reply-To: <120575@nixpkgs.nixlore.dev>
-References: <120575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inetutils: 1.9.4 -> 2.0
+Date: Sun, 25 Apr 2021 09:34:15 +0000
+Message-ID: <120576.rc619784310@nixpkgs.nixlore.dev>
+In-Reply-To: <120576.patch.2a51117bdd6c@nixpkgs.nixlore.dev>
+References: <120576@nixpkgs.nixlore.dev> <120576.patch.2a51117bdd6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120576#discussion_r619784310
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 364a4ae062690de52949c2f2e720ca35681646a2.
+> diff --git a/pkgs/tools/networking/inetutils/default.nix b/pkgs/tools/networking/inetutils/default.nix
+> @@ -1,18 +1,18 @@
+>  { stdenv, lib, fetchurl, ncurses, perl, help2man }:
+>  
+>  stdenv.mkDerivation rec {
+> -  name = "inetutils-1.9.4";
+
+Please split to pname and version.
