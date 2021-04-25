@@ -1,35 +1,38 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sage: remove cypari2 override
-Date: Sun, 25 Apr 2021 21:23:37 +0000
-Message-ID: <120648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sage: remove cypari2 override
+Date: Sun, 25 Apr 2021 21:23:38 +0000
+Message-ID: <120648.patch.e1ad2f5aa422@nixpkgs.nixlore.dev>
+In-Reply-To: <120648@nixpkgs.nixlore.dev>
+References: <120648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120648/commits/e1ad2f5aa42283e79d33f8c6c8bbc20927fc68fe
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This reverts commit c12ef05bda5bf3d31918ee97d717cd3221926e8c that was recently merged with staging-next. We upgraded to cypari 2.1.2 in master in the meantime (#117123).
-
-cc @7c6f434c
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit c12ef05bda5bf3d31918ee97d717cd3221926e8c.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120648
-base-commit: 14f65f0dc595d132a4ec6f9e6cd604e04d0a2033
+ pkgs/applications/science/math/sage/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/pkgs/applications/science/math/sage/default.nix b/pkgs/applications/science/math/sage/default.nix
+index ef89caef4d7b..e39db4b1ac2d 100644
+--- a/pkgs/applications/science/math/sage/default.nix
++++ b/pkgs/applications/science/math/sage/default.nix
+@@ -11,14 +11,6 @@ let
+ 
+   python3 = pkgs.python3.override {
+     packageOverrides = self: super: {
+-      cypari2 = super.cypari2.overridePythonAttrs (oldAttrs: rec {
+-        version = "2.1.1";
+-        src = oldAttrs.src.override {
+-          inherit version;
+-          sha256 = "df1ef62e771ec36e5a456f5fc8b51bc6745b70f0efdd0c7a30c3f0b5f1fb93db";
+-        };
+-      });
+-
+       # `sagelib`, i.e. all of sage except some wrappers and runtime dependencies
+       sagelib = self.callPackage ./sagelib.nix {
+         inherit flint arb;
