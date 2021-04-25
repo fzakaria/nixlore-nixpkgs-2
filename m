@@ -1,108 +1,68 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] ftgl: 2.1.3-rc5 -> 2.4.0
-Date: Sun, 25 Apr 2021 19:01:20 +0000
-Message-ID: <120625.patch.2756b33d07ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] cimg: 2.9.6 -> 2.9.7
+Date: Sun, 25 Apr 2021 19:01:21 +0000
+Message-ID: <120625.patch.963a8cfe25b4@nixpkgs.nixlore.dev>
 In-Reply-To: <120625@nixpkgs.nixlore.dev>
 References: <120625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120625/commits/2756b33d07ced66570bb584b8fe9398ee3179ab8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120625/commits/963a8cfe25b4df70330495b01fa970516cc54b3d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ftgl/default.nix | 33 ++++++++++++++++-----
- pkgs/top-level/all-packages.nix             |  2 +-
- 2 files changed, 27 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/cimg/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/ftgl/default.nix b/pkgs/development/libraries/ftgl/default.nix
-index 5588e27356f0..466ffcbb73a0 100644
---- a/pkgs/development/libraries/ftgl/default.nix
-+++ b/pkgs/development/libraries/ftgl/default.nix
-@@ -1,28 +1,42 @@
- { lib
- , stdenv
--, fetchurl
+diff --git a/pkgs/development/libraries/cimg/default.nix b/pkgs/development/libraries/cimg/default.nix
+index 9c89279cd51f..f70513e0cd00 100644
+--- a/pkgs/development/libraries/cimg/default.nix
++++ b/pkgs/development/libraries/cimg/default.nix
+@@ -1,28 +1,33 @@
+-{ lib, stdenv, fetchFromGitHub }:
++{ lib
++, stdenv
 +, fetchFromGitHub
-+, autoreconfHook
-+, doxygen
-+, freeglut
- , freetype
-+, GLUT
- , libGL
- , libGLU
- , OpenGL
-+, pkg-config
- }:
++}:
  
  stdenv.mkDerivation rec {
-   pname = "ftgl";
--  version = "2.1.3-rc5";
-+  version = "2.4.0";
+   pname = "cimg";
+-  version = "2.9.6";
++  version = "2.9.7";
  
--  src = fetchurl {
--    url = "mirror://sourceforge/${pname}-${version}.tar.gz";
--    hash = "sha256-VFjWISJFSGlXLTn4qoV0X8BdVRgAG876Y71su40mVls=";
-+  src = fetchFromGitHub {
-+    owner = "frankheckenbach";
-+    repo = "ftgl";
-+    rev = "v${version}";
-+    hash = "sha256-6TDNGoMeBLnucmHRgEDIVWcjlJb7N0sTluqBwRMMWn4=";
+   src = fetchFromGitHub {
+     owner = "dtschump";
+     repo = "CImg";
+     rev = "v.${version}";
+-    sha256 = "sha256-RdOfog5FOw5XESyDFX68Lb2MUyCeUuPaq/0UVNTjNKo=";
++    sha256 = "sha256-cR2wvGtomT1cZh8wKMCfYDNuP3d1gKhHJavVnvuQ8Mc=";
    };
  
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    doxygen
-+    pkg-config
-+  ];
-   buildInputs = [
-     freetype
-   ] ++ (if stdenv.isDarwin then [
-     OpenGL
-+    GLUT
-   ] else [
-     libGL
-     libGLU
-+    freeglut
-   ]);
+   installPhase = ''
++    runHook preInstall
+     install -dm 755 $out/include/CImg/plugins $doc/share/doc/cimg/examples
+-
+     install -m 644 CImg.h $out/include/
+     cp -dr --no-preserve=ownership examples/* $doc/share/doc/cimg/examples/
+     cp -dr --no-preserve=ownership plugins/* $out/include/CImg/plugins/
+     cp README.txt $doc/share/doc/cimg/
++    runHook postInstall
+   '';
  
-   configureFlags = [
-@@ -31,8 +45,13 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "doc" ];
  
-   enableParallelBuilding = true;
- 
-+  postInstall = ''
-+    install -Dm644 src/FTSize.h -t ${placeholder "out"}/include/FTGL
-+    install -Dm644 src/FTFace.h -t ${placeholder "out"}/include/FTGL
-+  '';
-+
    meta = with lib; {
--    homepage = "https://sourceforge.net/apps/mediawiki/ftgl/";
-+    homepage = "https://github.com/frankheckenbach/ftgl";
-     description = "Font rendering library for OpenGL applications";
++    homepage = "http://cimg.eu/";
+     description = "A small, open source, C++ toolkit for image processing";
      longDescription = ''
-       FTGL is a free cross-platform Open Source C++ library that uses Freetype2
-@@ -40,7 +59,7 @@ stdenv.mkDerivation rec {
-       pixmaps, texture maps, outlines, polygon mesh, and extruded polygon
-       rendering modes.
+       CImg stands for Cool Image. It is easy to use, efficient and is intended
+@@ -30,7 +35,6 @@ stdenv.mkDerivation rec {
+       C++. Due to its generic conception, it can cover a wide range of image
+       processing applications.
      '';
--    license = licenses.gpl3Plus;
-+    license = licenses.mit;
-     maintainers = with maintainers; [ AndersonTorres ];
+-    homepage = "http://cimg.eu/";
+     license = licenses.cecill-c;
+     maintainers = [ maintainers.AndersonTorres ];
      platforms = platforms.unix;
-   };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1da1e9d34577..62d644faad88 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4639,7 +4639,7 @@ in
-   frostwire-bin = callPackage ../applications/networking/p2p/frostwire/frostwire-bin.nix { };
- 
-   ftgl = callPackage ../development/libraries/ftgl {
--    inherit (darwin.apple_sdk.frameworks) OpenGL;
-+    inherit (darwin.apple_sdk.frameworks) OpenGL GLUT;
-   };
- 
-   ftop = callPackage ../os-specific/linux/ftop { };
