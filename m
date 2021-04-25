@@ -1,55 +1,34 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] libsForQt5.libopenshot: tidy up nixpkgs-hammering comments
-Date: Sun, 25 Apr 2021 14:04:22 +0000
-Message-ID: <120600.patch.2bf2252d6a61@nixpkgs.nixlore.dev>
-In-Reply-To: <120600@nixpkgs.nixlore.dev>
-References: <120600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] streamlink: 2.0.0 -> 2.1.1
+Date: Sun, 25 Apr 2021 14:10:58 +0000
+Message-ID: <120601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120600/commits/2bf2252d6a61f55a1ba5375968b8b3788ede0c93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120601
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Remove now-unused dependency from arguments
-* Move swig to nativeBuildInputs
-* Add comment to fetchpatch
----
- pkgs/applications/video/openshot-qt/libopenshot.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Get rid of `ffmpeg_3`.
 
-diff --git a/pkgs/applications/video/openshot-qt/libopenshot.nix b/pkgs/applications/video/openshot-qt/libopenshot.nix
-index d635d6052cf7..246c3d5cab86 100644
---- a/pkgs/applications/video/openshot-qt/libopenshot.nix
-+++ b/pkgs/applications/video/openshot-qt/libopenshot.nix
-@@ -2,7 +2,7 @@
- , pkg-config, cmake, doxygen
- , libopenshot-audio, imagemagick, ffmpeg
- , swig, python3, jsoncpp
--, unittest-cpp, cppzmq, zeromq
-+, cppzmq, zeromq
- , qtbase, qtmultimedia
- , llvmPackages
- }:
-@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   patches = [
-+    # Fix build with GCC 10.
-     (fetchpatch {
-       name = "fix-build-with-gcc-10.patch";
-       url = "https://github.com/OpenShot/libopenshot/commit/13290364e7bea54164ab83d973951f2898ad9e23.diff";
-@@ -33,10 +34,10 @@ stdenv.mkDerivation rec {
-     export _REL_PYTHON_MODULE_PATH=$(toPythonPath $out)
-   '';
- 
--  nativeBuildInputs = [ pkg-config cmake doxygen ];
-+  nativeBuildInputs = [ pkg-config cmake doxygen swig ];
- 
-   buildInputs =
--  [ imagemagick ffmpeg swig python3 jsoncpp
-+  [ imagemagick ffmpeg python3 jsoncpp
-     cppzmq zeromq qtbase qtmultimedia ]
-     ++ optional stdenv.isDarwin llvmPackages.openmp
-   ;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@cole-h If you use this package, consider becoming a maintainer. I think the two listed maintainers are inactive.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120601
+base-commit: 14b427a7e4b50bdabeb05bb27f3c76c871dd3447
