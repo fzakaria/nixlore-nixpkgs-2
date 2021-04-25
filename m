@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovftool: init at 4.4.1
-Date: Sat, 24 Apr 2021 21:58:51 +0000
-Message-ID: <107599.c826158780@nixpkgs.nixlore.dev>
-In-Reply-To: <107599@nixpkgs.nixlore.dev>
-References: <107599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/exim: Make queue runner interval configurable and reduce it to 5m by default
+Date: Sun, 25 Apr 2021 10:15:17 +0000
+Message-ID: <107604.merged.1619345717@nixpkgs.nixlore.dev>
+In-Reply-To: <107604@nixpkgs.nixlore.dev>
+References: <107604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107599#issuecomment-826158780
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107604
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any chance of seeing this merged for 21.05?
+Merged into master as 30ab5fb0062212957e26a8079a805a0c5f67314e.
