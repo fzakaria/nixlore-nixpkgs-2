@@ -1,27 +1,52 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.btrfs: 12 -> 13
-Date: Sun, 25 Apr 2021 23:15:57 +0000
-Message-ID: <120638.rc619895088@nixpkgs.nixlore.dev>
-In-Reply-To: <120638.rc619894032@nixpkgs.nixlore.dev>
-References: <120638@nixpkgs.nixlore.dev> <120638.rc619894032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.37.1 -> 0.37.2
+Date: Sun, 25 Apr 2021 23:16:37 +0000
+Message-ID: <120654.c826406009@nixpkgs.nixlore.dev>
+In-Reply-To: <120654@nixpkgs.nixlore.dev>
+References: <120654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120638#discussion_r619895088
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120654#issuecomment-826406009
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/btrfs/default.nix b/pkgs/development/python-modules/btrfs/default.nix
-> @@ -1,22 +1,31 @@
-> [...]
-> +
->    meta = with lib; {
->      description = "Inspect btrfs filesystems";
->      homepage = "https://github.com/knorrie/python-btrfs";
->      license = licenses.lgpl3Plus;
-> -    platforms = platforms.linux;
-> -    maintainers = [ maintainers.evils ];
-> +    platforms = platforms.linux ++ platforms.darwin;
+Result of `nixpkgs-review pr 120654` at 68c34de7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-nvm, just read the initial comment in its entirety
+  1 package built successfully:
+
+- dnsproxy
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/networking/dnsproxy/default.nix:21:5:
+```
+   |
+21 |     license = licenses.gpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 120654` at 68c34de7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- dnsproxy
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/networking/dnsproxy/default.nix:21:5:
+```
+   |
+21 |     license = licenses.gpl3;
+   |     ^
+```
