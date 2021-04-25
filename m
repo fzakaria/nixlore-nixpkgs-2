@@ -1,27 +1,17 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simple-http-server: init at 0.6.1
-Date: Sun, 25 Apr 2021 13:52:21 +0000
-Message-ID: <120587.rc619819712@nixpkgs.nixlore.dev>
-In-Reply-To: <120587.rc619819519@nixpkgs.nixlore.dev>
-References: <120587@nixpkgs.nixlore.dev> <120587.rc619819519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] languagetool: 5.2 -> 5.3
+Date: Sun, 25 Apr 2021 13:53:52 +0000
+Message-ID: <120598.r644142762@nixpkgs.nixlore.dev>
+In-Reply-To: <120598@nixpkgs.nixlore.dev>
+References: <120598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120587#discussion_r619819712
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120598#pullrequestreview-644142762
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/simple-http-server/default.nix b/pkgs/servers/simple-http-server/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "Simple http server in Rust (Windows/Mac/Linux)";
-> +    homepage = "https://github.com/TheWaWaR/simple-http-server";
-> +    license = licenses.mit;
-> +    platforms = platforms.linux ++ platforms.darwin;
-> +    maintainers = with maintainers; [ backuitist globin ma27 ];
+Approved.
 
-Just like the makeWrapper part
+Reviewed-by: TredwellGit <TredwellGit@users.noreply.github.com>
