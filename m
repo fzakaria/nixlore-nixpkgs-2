@@ -1,44 +1,37 @@
-From: "alvatar" <alvatar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zfs package fails to generate a module and provide zfs filesystem support
-Date: Sun, 25 Apr 2021 10:28:38 +0000
-Message-ID: <120585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maiko: init at 2021-04-14
+Date: Sun, 25 Apr 2021 10:30:06 +0000
+Message-ID: <120586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120585
-X-GitHub-Login: alvatar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120586
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**zfs package fails to generate a module and provide zfs filesystem support (not NixOS on ZFS, just support for reading ZFS filesystems)**
-My intention is to just be able to mount a zfs external drive, not to run NixOS on ZFS as described [here](https://nixos.wiki/wiki/NixOS_on_ZFS).
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Add "zfs", or "zfsStable" or "zfsUnstable" to configuration.nix
+> Maiko is the implementation of the Medley Interlisp virtual machine, for a byte-coded Lisp instruction set and some low-level functions for connecting with Lisp for access to display (via X11) and disk etc.
 
-**Expected behavior**
- `zpool create -f mydrive /dev/sda` or  `zfs create poolname/name` should work. Instead, they say that zfs kernel module is not loaded and suggest loading it. After running `modprobe zfs`, I get this error:
-`modprobe: FATAL: Module zfs not found in directory /run/current-system/kernel-modules/lib/modules/5.4.111`
+https://interlisp.org/
 
+This is just the VM, the system image is here: https://github.com/Interlisp/medley
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.111, NixOS, 20.09.3888.4263ba5e133 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-20.09.3888.4263ba5e133, nixos-hardware"`
- - channels(alvatar): `"nixos-20.09.1500.edb26126d98"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
- 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/120585
+GitHub: https://github.com/NixOS/nixpkgs/pull/120586
+base-commit: c94c1874da67916f5cf0f1ef63c3b92a197b3bd3
