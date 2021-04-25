@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin_10_5: remove unmaintained version
-Date: Sun, 25 Apr 2021 09:42:14 +0000
-Message-ID: <120520.c826292806@nixpkgs.nixlore.dev>
-In-Reply-To: <120520@nixpkgs.nixlore.dev>
-References: <120520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.stevedore: 3.2.2 -> 3.3.0
+Date: Sun, 25 Apr 2021 09:45:22 +0000
+Message-ID: <120274.merged.1619343922@nixpkgs.nixlore.dev>
+In-Reply-To: <120274@nixpkgs.nixlore.dev>
+References: <120274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120520#issuecomment-826292806
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120274
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This also should fix #120389, and should partially fix #120388 + #120387 once backported.
-
-This fixes https://github.com/NixOS/nixpkgs/issues/120387, not the others.
+Merged into master as 29eb80c3868e869e7e798fdd964e0bea9c148a67.
