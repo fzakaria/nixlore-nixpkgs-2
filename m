@@ -1,15 +1,17 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "thatsmydoing" <thatsmydoing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsjail: fix bison link error
-Date: Sun, 25 Apr 2021 18:41:20 +0000
-Message-ID: <120462.c826370320@nixpkgs.nixlore.dev>
-In-Reply-To: <120462@nixpkgs.nixlore.dev>
-References: <120462@nixpkgs.nixlore.dev>
+Subject: Re: Cannot forward ports; iptables does not recognize `--to-destination` option
+Date: Sun, 25 Apr 2021 18:57:01 +0000
+Message-ID: <120069.c826372433@nixpkgs.nixlore.dev>
+In-Reply-To: <120069@nixpkgs.nixlore.dev>
+References: <120069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120462#issuecomment-826370320
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120069#issuecomment-826372433
+X-GitHub-Login: thatsmydoing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to merge this rather fast: nsjail is just unusable without patc. I'll probably click on the merge button on Wednesday unless anybody voices some objections.
+I'd recommend you unlock kernel modules and if it succeeds, check the difference in iptables modules.
+
+Just a wild guess, but have you tried adding `ipt_DNAT` / `xt_nat`?
