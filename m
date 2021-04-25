@@ -1,15 +1,29 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: 3.4.4 -> 3.4.5
-Date: Sun, 25 Apr 2021 21:33:01 +0000
-Message-ID: <120592.c826393363@nixpkgs.nixlore.dev>
-In-Reply-To: <120592@nixpkgs.nixlore.dev>
-References: <120592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] semiphemeral: init at 0.6
+Date: Sun, 25 Apr 2021 21:34:43 +0000
+Message-ID: <120619.rc619882037@nixpkgs.nixlore.dev>
+In-Reply-To: <120619.r644183567@nixpkgs.nixlore.dev>
+References: <120619@nixpkgs.nixlore.dev> <120619.r644183567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120592#issuecomment-826393363
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120619#discussion_r619882037
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Guess not. But in cases where upstream have done 99% of the LTS for us it feels like we may as well.
+> diff --git a/pkgs/tools/social/twitter/semiphemeral/default.nix b/pkgs/tools/social/twitter/semiphemeral/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "c90d73b14c826f262b1339d1f5926c5abc6431181090ea87177af821c0866fb7";
+> +  };
+> +
+> +  pythonImportsCheck = [ "semiphemeral" ];
+> +
+> +  propagatedBuildInputs = [ click sqlalchemy flask tweepy colorama ];
+
+```suggestion
+  propagatedBuildInputs = with python3.pkgs; [ click sqlalchemy flask tweepy colorama ];
+```
