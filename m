@@ -1,15 +1,17 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg-full: add vulkan and glslang features
-Date: Sun, 25 Apr 2021 13:17:09 +0000
-Message-ID: <120482.c826323156@nixpkgs.nixlore.dev>
-In-Reply-To: <120482@nixpkgs.nixlore.dev>
-References: <120482@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 101: privoxy-3.0.28: 9 advisories [7.5]
+Date: Sun, 25 Apr 2021 13:30:22 +0000
+Message-ID: <120410.c826324981@nixpkgs.nixlore.dev>
+In-Reply-To: <120410@nixpkgs.nixlore.dev>
+References: <120410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120482#issuecomment-826323156
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120410#issuecomment-826324981
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just cherry-picked my commit and https://github.com/NixOS/nixpkgs/pull/118990/commits/72354f8ec17b76e70faf2f6b1f1e7ae9a3b9e3c5 onto nixos-unstable and that seems to build fine too.
+Upgrading to privoxy 3.0.32 addresses all of the CVEs (including those in the two linked issues) except for CVE-2019-3699, which seems to be specific to OpenSUSE. 
+
+3.0.32 is already in master.
