@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "greizgh" <greizgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.tlc:_20200328_=E2=86=92_20210316?=
-Date: Sun, 25 Apr 2021 09:51:38 +0000
-Message-ID: <119771.merged.1619344298@nixpkgs.nixlore.dev>
-In-Reply-To: <119771@nixpkgs.nixlore.dev>
-References: <119771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/seafile: init service
+Date: Sun, 25 Apr 2021 10:10:15 +0000
+Message-ID: <119719.rc619789259@nixpkgs.nixlore.dev>
+In-Reply-To: <119719.rc619717137@nixpkgs.nixlore.dev>
+References: <119719@nixpkgs.nixlore.dev> <119719.rc619717137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119771
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r619789259
+X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4f48c85476b2a7227e587c9a9cfb3b9b41af554.
+> diff --git a/pkgs/servers/seafile-server/oniguruma.nix b/pkgs/servers/seafile-server/oniguruma.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "oniguruma";
+> +  version = "unstable-2021-04-23";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "haiwen";
+> +    repo = "libevhtp";
+> +    rev = "18c649203f009ef1d77d6f8301eba09af3777adf";
+
+Thank you for this, we now rely on upstream libevthp.
