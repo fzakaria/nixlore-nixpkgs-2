@@ -1,83 +1,174 @@
-From: "Dusk Banks" <me@bb010g.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] buildenv: pass preferLocalBuild & allowSubstitutes
-Date: Sun, 25 Apr 2021 05:11:32 +0000
-Message-ID: <120578.patch.c588d0eae13d@nixpkgs.nixlore.dev>
-In-Reply-To: <120578@nixpkgs.nixlore.dev>
-References: <120578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inetutils: 1.9.4 -> 2.0
+Date: Sun, 25 Apr 2021 05:17:20 +0000
+Message-ID: <120576.c826256849@nixpkgs.nixlore.dev>
+In-Reply-To: <120576@nixpkgs.nixlore.dev>
+References: <120576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120578/commits/c588d0eae13d346a212fa4d562408aabd162329d
-X-GitHub-Login: bb010g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120576#issuecomment-826256849
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Avoids an `.overrideAttrs` invocation in `buildTexliveCombinedEnv`.
----
- pkgs/build-support/buildenv/default.nix        | 8 +++++---
- pkgs/tools/typesetting/tex/texlive/combine.nix | 6 ++++--
- 2 files changed, 9 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 120576` at a8aab896 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
-index c2186cf6bfa0..c4c081c586a6 100644
---- a/pkgs/build-support/buildenv/default.nix
-+++ b/pkgs/build-support/buildenv/default.nix
-@@ -40,6 +40,9 @@ lib.makeOverridable
- , nativeBuildInputs ? [] # Handy e.g. if using makeWrapper in `postBuild`.
- , buildInputs ? []
- 
-+, preferLocalBuild ? true
-+, allowSubstitutes ? false
-+
- , passthru ? {}
- , meta ? {}
- }:
-@@ -55,7 +58,8 @@ runCommand name
-   rec {
-     inherit manifest ignoreCollisions checkCollisionContents passthru
-             meta pathsToLink extraPrefix postBuild
--            nativeBuildInputs buildInputs;
-+            nativeBuildInputs buildInputs
-+            preferLocalBuild allowSubstitutes;
-     pkgs = builtins.toJSON (map (drv: {
-       paths =
-         # First add the usual output(s): respect if user has chosen explicitly,
-@@ -71,8 +75,6 @@ runCommand name
-           (builtins.map (outName: drv.${outName} or null) extraOutputsToInstall);
-       priority = drv.meta.priority or 5;
-     }) paths);
--    preferLocalBuild = true;
--    allowSubstitutes = false;
-     # XXX: The size is somewhat arbitrary
-     passAsFile = if builtins.stringLength pkgs >= 128*1024 then [ "pkgs" ] else [ ];
-   }
-diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-index 3b13c6d1fd84..9d3950131391 100644
---- a/pkgs/tools/typesetting/tex/texlive/combine.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
-@@ -41,7 +41,7 @@ let
-   mkUniqueOutPaths = pkgs: uniqueStrings
-     (map (p: p.outPath) (builtins.filter lib.isDerivation pkgs));
- 
--in (buildEnv {
-+in buildEnv {
-   name = "texlive-${extraName}-${texliveBin.texliveYear}${extraVersion}";
- 
-   extraPrefix = "/share/texmf";
-@@ -53,6 +53,8 @@ in (buildEnv {
-     "/tex/generic/config" # make it a real directory for scheme-infraonly
-   ];
- 
-+  allowSubstitutes = true;
-+
-   buildInputs = [ makeWrapper ] ++ pkgList.extraInputs;
- 
-   # This is set primarily to help find-tarballs.nix to do its job
-@@ -279,6 +281,6 @@ in (buildEnv {
-   ''
-     + texliveBin.cleanBrokenLinks
-   ;
--}).overrideAttrs (_: { allowSubstitutes = true; })
-+}
- # TODO: make TeX fonts visible by fontconfig: it should be enough to install an appropriate file
- #       similarly, deal with xe(la)tex font visibility?
+  16 packages marked as broken and skipped:
+
+- bareos
+- libvirt_5_9_0
+- linuxPackages-libre.zfs
+- linuxPackages-libre.zfsStable
+- linuxPackages-libre.zfsUnstable
+- linuxPackages_hardkernel_4_14.zfs
+- linuxPackages_hardkernel_4_14.zfsStable
+- linuxPackages_hardkernel_4_14.zfsUnstable
+- linuxPackages_hardkernel_latest.zfs
+- linuxPackages_hardkernel_latest.zfsStable
+- ...
+
+  4 packages failed to build:
+
+- libvmi <https://gist.github.com/8f1a164ca0c8e1ecf19e5e8015377001>
+- qubes-core-vchan-xen <https://gist.github.com/0802d4bfacbb6bde993bfa96fff5ae88>
+- rubyPackages_3_0.ruby-libvirt <https://gist.github.com/8b1d82ab45b2e87c3e48dea621fc6394>
+- xen <https://gist.github.com/edf474ab65ac343654c46cd78390614c> (xenPackages.xen-vanilla ,xenPackages.xen_4_10-vanilla ,xen_4_10)
+
+  44 packages skipped due to time constraints:
+
+- ceph (ceph-dev)
+- ceph-client
+- gnome3.gnome-boxes
+- libceph
+- linuxPackages.zfs (linuxPackages.zfsStable ,linuxPackages_5_10.zfs ,linuxPackages_5_10.zfsStable)
+- linuxPackages.zfsUnstable (linuxPackages_5_10.zfsUnstable)
+- linuxPackages_4_14.zfs (linuxPackages_4_14.zfsStable)
+- linuxPackages_4_14.zfsUnstable
+- linuxPackages_4_19.zfs (linuxPackages_4_19.zfsStable)
+- linuxPackages_4_19.zfsUnstable
+- ...
+
+  42 packages built successfully:
+
+- collectd
+- collectd-data
+- dnstwist
+- docker-machine-kvm
+- docker-machine-kvm2
+- easysnap
+- gnome3.gnome-nettool
+- grml-zsh-config
+- gsmartcontrol
+- haskellPackages.libvirt-hs
+- haskellPackages.libzfs
+- inetutils
+- libguestfs
+- libvirt
+- libvirt-glib
+- linuxPackages_xen_dom0.zfsUnstable
+- minikube
+- minishift
+- nixopsUnstable
+- partition-manager
+- perl530Packages.SysVirt
+- perl532Packages.SysVirt
+- python38Packages.guestfs
+- python38Packages.libvirt
+- python38Packages.whois
+- python39Packages.guestfs
+- python39Packages.libvirt
+- python39Packages.whois
+- rubyPackages.ruby-libvirt (rubyPackages_2_6.ruby-libvirt)
+- rubyPackages_2_7.ruby-libvirt
+- sanoid
+- smartmontools
+- terraform-providers.libvirt
+- tlp
+- vagrant
+- virt-manager
+- virt-top
+- virt-viewer
+- virtlyst
+- zfs (zfsStable)
+- zfsUnstable
+- zfstools
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 120576` at a8aab896 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  26 packages marked as broken and skipped:
+
+- bareos
+- libvirt_5_9_0
+- libvmi
+- linuxPackages-libre.zfs
+- linuxPackages-libre.zfsStable
+- linuxPackages-libre.zfsUnstable
+- linuxPackages_hardkernel_4_14.zfs
+- linuxPackages_hardkernel_4_14.zfsStable
+- linuxPackages_hardkernel_4_14.zfsUnstable
+- linuxPackages_hardkernel_latest.zfs
+- ...
+
+  24 packages skipped due to time constraints:
+
+- ceph (ceph-dev)
+- ceph-client
+- gnome3.gnome-boxes
+- libceph
+- linuxPackages.zfsUnstable (linuxPackages_5_10.zfsUnstable ,linuxPackages_xen_dom0.zfsUnstable)
+- linuxPackages_4_14.zfs (linuxPackages_4_14.zfsStable)
+- linuxPackages_4_19.zfs (linuxPackages_4_19.zfsStable)
+- linuxPackages_4_19.zfsUnstable
+- linuxPackages_4_4.zfs (linuxPackages_4_4.zfsStable)
+- linuxPackages_4_4.zfsUnstable
+- ...
+
+  41 packages built successfully:
+
+- collectd
+- collectd-data
+- dnstwist
+- docker-machine-kvm
+- docker-machine-kvm2
+- gnome3.gnome-nettool
+- grml-zsh-config
+- gsmartcontrol
+- haskellPackages.libvirt-hs
+- haskellPackages.libzfs
+- inetutils
+- libguestfs
+- libvirt
+- libvirt-glib
+- linuxPackages.zfs (linuxPackages.zfsStable ,linuxPackages_5_10.zfs ,linuxPackages_5_10.zfsStable ,linuxPackages_xen_dom0.zfs ,linuxPackages_xen_dom0.zfsStable)
+- linuxPackages_4_14.zfsUnstable
+- linuxPackages_lqx.zfsUnstable
+- linuxPackages_zen.zfsUnstable
+- minikube
+- minishift
+- nixopsUnstable
+- perl530Packages.SysVirt
+- perl532Packages.SysVirt
+- python38Packages.guestfs
+- python38Packages.libvirt
+- python38Packages.whois
+- python39Packages.guestfs
+- python39Packages.libvirt
+- python39Packages.whois
+- sanoid
+- smartmontools
+- terraform-full
+- terraform-providers.libvirt
+- tlp
+- vagrant
+- virt-manager
+- virt-top
+- virt-viewer
+- zfs (zfsStable)
+- zfsUnstable
+- zfstools
