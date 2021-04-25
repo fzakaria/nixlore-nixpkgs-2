@@ -1,27 +1,15 @@
 From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] teleport: 5.2.1 -> 6.1.2
-Date: Sun, 25 Apr 2021 17:28:18 +0000
-Message-ID: <120224.rc619848913@nixpkgs.nixlore.dev>
-In-Reply-To: <120224.rc619790560@nixpkgs.nixlore.dev>
-References: <120224@nixpkgs.nixlore.dev> <120224.rc619790560@nixpkgs.nixlore.dev>
+Date: Sun, 25 Apr 2021 17:29:31 +0000
+Message-ID: <120224.merged.1619371771@nixpkgs.nixlore.dev>
+In-Reply-To: <120224@nixpkgs.nixlore.dev>
+References: <120224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120224#discussion_r619848913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120224
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
-> @@ -1,35 +1,34 @@
-> [...]
->    nativeBuildInputs = [ zip makeWrapper ];
->  
->    postBuild = ''
->      pushd .
-> -    cd $NIX_BUILD_TOP/go/src/github.com/gravitational/teleport
->      mkdir -p build
->      echo "making webassets"
->      cp -r ${webassets}/* webassets/
-
-Awesome, thanks :)
+Merged into master as 6af7bcbd9324a12624dad9a799898e68d2e5d092.
