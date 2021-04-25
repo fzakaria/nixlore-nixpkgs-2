@@ -1,19 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protontricks: 1.4.4 -> 1.5.0
-Date: Sun, 25 Apr 2021 18:21:39 +0000
-Message-ID: <120612.c826367378@nixpkgs.nixlore.dev>
-In-Reply-To: <120612@nixpkgs.nixlore.dev>
-References: <120612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.robotframework: 4.0 -> 4.0.1
+Date: Sun, 25 Apr 2021 18:21:43 +0000
+Message-ID: <120605.merged.1619374903@nixpkgs.nixlore.dev>
+In-Reply-To: <120605@nixpkgs.nixlore.dev>
+References: <120605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120612#issuecomment-826367378
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120605
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120612` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- protontricks
+Merged into master as a41dc34040ca3d4bc568f18db933cc0f5daf4b9f.
