@@ -1,23 +1,36 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.usbip: clarify license
-Date: Sun, 25 Apr 2021 21:11:34 +0000
-Message-ID: <120640.rc619878824@nixpkgs.nixlore.dev>
-In-Reply-To: <120640.rc619877942@nixpkgs.nixlore.dev>
-References: <120640@nixpkgs.nixlore.dev> <120640.rc619877942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libsForQt5.qtwebengine: use ffmpeg instead of ffmpeg_3
+Date: Sun, 25 Apr 2021 21:12:12 +0000
+Message-ID: <120646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120640#discussion_r619878824
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120646
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/usbip/default.nix b/pkgs/os-specific/linux/usbip/default.nix
-> @@ -27,7 +27,7 @@ stdenv.mkDerivation {
->    meta = with lib; {
->      homepage = "https://github.com/torvalds/linux/tree/master/tools/usb/usbip";
->      description = "allows to pass USB device from server to client over the network";
-> -    license = licenses.gpl2;
-> +    license = licenses.gpl2Only;
+###### Motivation for this change
+#94003 and #120372
 
-But some other files in the linux/tools/usb/usbip tree have a GPL-2.0 identifier, like here: https://github.com/torvalds/linux/blob/master/tools/usb/usbip/libsrc/list.h or https://github.com/torvalds/linux/blob/master/tools/usb/usbip/cleanup.sh.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I did not test this cause I don't have an aarch64 machine that's powerful enough.
+
+cc @NixOS/qt-kde
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120646
+base-commit: e6b6b82d799cb61d4d0b894aedd5bec62f5c6822
