@@ -1,13 +1,13 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stlink: 1.6.0 -> 1.7.0
-Date: Sun, 25 Apr 2021 02:32:58 +0000
-Message-ID: <120570.rc619737477@nixpkgs.nixlore.dev>
-In-Reply-To: <120570.patch.99b78565f9d1@nixpkgs.nixlore.dev>
-References: <120570@nixpkgs.nixlore.dev> <120570.patch.99b78565f9d1@nixpkgs.nixlore.dev>
+Date: Sun, 25 Apr 2021 02:45:12 +0000
+Message-ID: <120570.rc619738489@nixpkgs.nixlore.dev>
+In-Reply-To: <120570.rc619737477@nixpkgs.nixlore.dev>
+References: <120570@nixpkgs.nixlore.dev> <120570.rc619737477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120570#discussion_r619737477
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120570#discussion_r619738489
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,5 @@ Content-Transfer-Encoding: 8bit
 >      mkdir -p $out/etc/modprobe.d
 >    '';
 
-Rather than this postPatch/preInstall, can I suggest:
-
-```nix
-  cmakeFlags = [
-    "-DSTLINK_MODPROBED_DIR=${placeholder "out"}/etc/modprobe.d"
-    "-DSTLINK_UDEV_RULES_DIR=${placeholder "out"}/lib/udev/rules.d"
-  ];
-```
-?
+you sure can
+thanks
