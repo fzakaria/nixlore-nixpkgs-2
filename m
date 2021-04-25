@@ -1,22 +1,24 @@
-From: "bb010g" <bb010g@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] texlive: Refactors toward working texdoc
-Date: Sun, 25 Apr 2021 05:42:46 +0000
-Message-ID: <120578.c826261776@nixpkgs.nixlore.dev>
-In-Reply-To: <120578@nixpkgs.nixlore.dev>
-References: <120578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] RFC: nixos/borgbackup: run as DynamicUser
+Date: Sun, 25 Apr 2021 06:20:34 +0000
+Message-ID: <120571.rc619758188@nixpkgs.nixlore.dev>
+In-Reply-To: <120571.patch.a2bfcf153966@nixpkgs.nixlore.dev>
+References: <120571@nixpkgs.nixlore.dev> <120571.patch.a2bfcf153966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120578#issuecomment-826261776
-X-GitHub-Login: bb010g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120571#discussion_r619758188
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg-eval [results in](https://gist.github.com/GrahamcOfBorg/9bf7766bce3800da26df2a797ea5453b):
+> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+> @@ -92,6 +95,7 @@ let
+>          PrivateTmp = cfg.privateTmp;
+>        };
+>        environment = {
+> +        HOME = "/var/lib/borgbackup";
 
+```suggestion
+        BORG_BASE_DIR = "/var/lib/borgbackup";
 ```
-nix-env did not evaluate cleanly:
- ["trace: warning: Obsolete attribute `bin\' is used. It was renamed to `texliveBin\'."]
- ```
-
-I can't find any package that using `bin`, so I presume this is from evaluating all of `texlive`'s attributes? I'm not sure what a proper fix for this is. Should `lib.warn` not be used on `bin`? (The warning was based on `lib.modules.mkRenamedOptionModule`.)
