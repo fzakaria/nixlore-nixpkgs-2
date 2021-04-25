@@ -1,68 +1,129 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] cimg: 2.9.6 -> 2.9.7
-Date: Sun, 25 Apr 2021 19:01:21 +0000
-Message-ID: <120625.patch.963a8cfe25b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] dialog: 1.3-2210306 -> 1.3-2210324
+Date: Sun, 25 Apr 2021 19:01:22 +0000
+Message-ID: <120625.patch.3a7af6de81ee@nixpkgs.nixlore.dev>
 In-Reply-To: <120625@nixpkgs.nixlore.dev>
 References: <120625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120625/commits/963a8cfe25b4df70330495b01fa970516cc54b3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120625/commits/3a7af6de81eedf4de73b6487e92a88babcb03f6b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/cimg/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ .../development/tools/misc/dialog/default.nix | 40 ------------------
+ pkgs/tools/misc/dialog/default.nix            | 42 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 43 insertions(+), 41 deletions(-)
+ delete mode 100644 pkgs/development/tools/misc/dialog/default.nix
+ create mode 100644 pkgs/tools/misc/dialog/default.nix
 
-diff --git a/pkgs/development/libraries/cimg/default.nix b/pkgs/development/libraries/cimg/default.nix
-index 9c89279cd51f..f70513e0cd00 100644
---- a/pkgs/development/libraries/cimg/default.nix
-+++ b/pkgs/development/libraries/cimg/default.nix
-@@ -1,28 +1,33 @@
--{ lib, stdenv, fetchFromGitHub }:
+diff --git a/pkgs/development/tools/misc/dialog/default.nix b/pkgs/development/tools/misc/dialog/default.nix
+deleted file mode 100644
+index dca8d9666af5..000000000000
+--- a/pkgs/development/tools/misc/dialog/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, ncurses
+-, withLibrary ? false, libtool
+-, unicodeSupport ? true
+-, enableShared ? !stdenv.isDarwin
+-}:
+-
+-assert withLibrary -> libtool != null;
+-assert unicodeSupport -> ncurses.unicode && ncurses != null;
+-
+-stdenv.mkDerivation rec {
+-  pname = "dialog";
+-  version = "1.3-20210306";
+-
+-  src = fetchurl {
+-    url = "ftp://ftp.invisible-island.net/dialog/${pname}-${version}.tgz";
+-    hash = "sha256-pz57YHtjX2PAICuzMTEG5wD5H+Sp9NJspwA/brK5yw8=";
+-  };
+-
+-  buildInputs = [ ncurses ];
+-
+-  configureFlags = [
+-    "--disable-rpath-hacks"
+-    (lib.withFeature withLibrary "libtool")
+-    "--with-ncurses${lib.optionalString unicodeSupport "w"}"
+-    "--with-libtool-opts=${lib.optionalString enableShared "-shared"}"
+-  ];
+-
+-  installTargets = [ "install${lib.optionalString withLibrary "-full"}" ];
+-
+-  meta = with lib; {
+-    homepage = "https://invisible-island.net/dialog/dialog.html";
+-    description = "Display dialog boxes from shell";
+-    license = licenses.lgpl21Plus;
+-    maintainers = with maintainers; [ AndersonTorres spacefrogg ];
+-    platforms = ncurses.meta.platforms;
+-  };
+-}
+diff --git a/pkgs/tools/misc/dialog/default.nix b/pkgs/tools/misc/dialog/default.nix
+new file mode 100644
+index 000000000000..744f55aed10b
+--- /dev/null
++++ b/pkgs/tools/misc/dialog/default.nix
+@@ -0,0 +1,42 @@
 +{ lib
 +, stdenv
-+, fetchFromGitHub
++, fetchurl
++, ncurses
++, withLibrary ? false, libtool
++, unicodeSupport ? true
++, enableShared ? !stdenv.isDarwin
 +}:
- 
- stdenv.mkDerivation rec {
-   pname = "cimg";
--  version = "2.9.6";
-+  version = "2.9.7";
- 
-   src = fetchFromGitHub {
-     owner = "dtschump";
-     repo = "CImg";
-     rev = "v.${version}";
--    sha256 = "sha256-RdOfog5FOw5XESyDFX68Lb2MUyCeUuPaq/0UVNTjNKo=";
-+    sha256 = "sha256-cR2wvGtomT1cZh8wKMCfYDNuP3d1gKhHJavVnvuQ8Mc=";
++
++assert withLibrary -> libtool != null;
++assert unicodeSupport -> ncurses.unicode && ncurses != null;
++
++stdenv.mkDerivation rec {
++  pname = "dialog";
++  version = "1.3-20210324";
++
++  src = fetchurl {
++    url = "ftp://ftp.invisible-island.net/dialog/${pname}-${version}.tgz";
++    hash = "sha256-AcLR4umvmwg+ogDKrQhP39pVF41bv05Cyf/0STUVFlM=";
++  };
++
++  buildInputs = [
++    ncurses
++  ];
++
++  configureFlags = [
++    "--disable-rpath-hacks"
++    (lib.withFeature withLibrary "libtool")
++    "--with-ncurses${lib.optionalString unicodeSupport "w"}"
++    "--with-libtool-opts=${lib.optionalString enableShared "-shared"}"
++  ];
++
++  installTargets = [ "install${lib.optionalString withLibrary "-full"}" ];
++
++  meta = with lib; {
++    homepage = "https://invisible-island.net/dialog/dialog.html";
++    description = "Display dialog boxes from shell";
++    license = licenses.lgpl21Plus;
++    maintainers = with maintainers; [ AndersonTorres spacefrogg ];
++    platforms = ncurses.meta.platforms;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 62d644faad88..c8a494924816 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2264,7 +2264,7 @@ in
+     inherit (haskellPackages) ghcWithPackages diagrams-builder;
    };
  
-   installPhase = ''
-+    runHook preInstall
-     install -dm 755 $out/include/CImg/plugins $doc/share/doc/cimg/examples
--
-     install -m 644 CImg.h $out/include/
-     cp -dr --no-preserve=ownership examples/* $doc/share/doc/cimg/examples/
-     cp -dr --no-preserve=ownership plugins/* $out/include/CImg/plugins/
-     cp README.txt $doc/share/doc/cimg/
-+    runHook postInstall
-   '';
+-  dialog = callPackage ../development/tools/misc/dialog { };
++  dialog = callPackage ../tools/misc/dialog { };
  
-   outputs = [ "out" "doc" ];
+   dibbler = callPackage ../tools/networking/dibbler { };
  
-   meta = with lib; {
-+    homepage = "http://cimg.eu/";
-     description = "A small, open source, C++ toolkit for image processing";
-     longDescription = ''
-       CImg stands for Cool Image. It is easy to use, efficient and is intended
-@@ -30,7 +35,6 @@ stdenv.mkDerivation rec {
-       C++. Due to its generic conception, it can cover a wide range of image
-       processing applications.
-     '';
--    homepage = "http://cimg.eu/";
-     license = licenses.cecill-c;
-     maintainers = [ maintainers.AndersonTorres ];
-     platforms = platforms.unix;
