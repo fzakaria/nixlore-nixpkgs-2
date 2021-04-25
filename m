@@ -1,109 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.gruvbox-nvim: init at 2021-04-23
-Date: Sun, 25 Apr 2021 20:07:35 +0000
-Message-ID: <120629.c826382327@nixpkgs.nixlore.dev>
-In-Reply-To: <120629@nixpkgs.nixlore.dev>
-References: <120629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nix-containers: bind container units to machined and dbus
+Date: Sun, 25 Apr 2021 20:08:43 +0000
+Message-ID: <120636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120629#issuecomment-826382327
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120636
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120629` at 1f7f1954 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build:
+fix  #109695 (containers don't stop properly during system shutdown). not sure whether this is the best way to do it, but can't think of something better that doesn't require moving away from machinectl commands again
 
-- vimPlugins.vim-clap <https://gist.github.com/e6fb517e4e5ab542674df74699ee1b8e>
+###### Things done
 
-  2 packages built successfully:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- spacevim
-- vimPlugins.vim-hexokinase
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
-
---------
-
-Result of `nixpkgs-review pr 120629` at 1f7f1954 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- vimPlugins.vim-clap <https://gist.github.com/f019321fd6fee69a68720989f6d6e345>
-
-  24 packages built successfully:
-
-- spacevim
-- vimPlugins.Coqtail
-- vimPlugins.aniseed
-- vimPlugins.chadtree
-- vimPlugins.conjure
-- vimPlugins.defx-nvim
-- vimPlugins.deoplete-fish
-- vimPlugins.deoplete-khard
-- vimPlugins.deoplete-nvim
-- vimPlugins.galaxyline-nvim
-- vimPlugins.gitsigns-nvim
-- vimPlugins.gruvbox-nvim
-- vimPlugins.lspsaga-nvim
-- vimPlugins.neogit
-- vimPlugins.nvim-bqf
-- vimPlugins.nvim-hlslens
-- vimPlugins.nvim-treesitter
-- vimPlugins.packer-nvim
-- vimPlugins.plenary-nvim
-- vimPlugins.ranger-vim
-- vimPlugins.vim-go
-- vimPlugins.vim-hexokinase
-- vimPlugins.vim-matchup
-- vimPlugins.vimoutliner
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120636
+base-commit: 1e4cba2908b2f21f9de4b518da579296d01887bf
