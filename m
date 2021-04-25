@@ -1,431 +1,246 @@
 From: "Dusk Banks" <me@bb010g.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] texlive: make extensible
-Date: Sun, 25 Apr 2021 05:11:26 +0000
-Message-ID: <120578.patch.f66d8165f4c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] texlive: rename bin -> texliveBin
+Date: Sun, 25 Apr 2021 05:11:27 +0000
+Message-ID: <120578.patch.33612d3ac948@nixpkgs.nixlore.dev>
 In-Reply-To: <120578@nixpkgs.nixlore.dev>
 References: <120578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120578/commits/f66d8165f4c1ea04310d34bb9efc48f63eacc870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120578/commits/33612d3ac9482d52b72fdff2d9495873d2e79920
 X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Evaluation is slightly quicker now, too.
-No derivations are changed.
+An alias that warns is provided.
 ---
- pkgs/tools/typesetting/tex/texlive/bin.nix    |  12 +-
- .../tools/typesetting/tex/texlive/combine.nix |  15 +-
- .../tools/typesetting/tex/texlive/default.nix | 253 ++++++++++--------
- 3 files changed, 154 insertions(+), 126 deletions(-)
+ pkgs/applications/misc/gummi/default.nix      |  2 +-
+ .../misc/zathura/core/default.nix             |  2 +-
+ pkgs/desktops/gnome-3/core/evince/default.nix |  2 +-
+ pkgs/desktops/mate/atril/default.nix          |  2 +-
+ .../tools/typesetting/tex/texlive/combine.nix | 18 +++++-----
+ .../tools/typesetting/tex/texlive/default.nix | 34 ++++++++++++++++---
+ pkgs/top-level/aliases.nix                    |  2 +-
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 8 files changed, 44 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-index fb9b748b5d0a..58a98e7268de 100644
---- a/pkgs/tools/typesetting/tex/texlive/bin.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
-@@ -1,17 +1,19 @@
- { lib, stdenv, fetchurl
--, texlive
- , zlib, libiconv, libpng, libX11
- , freetype, gd, libXaw, icu, ghostscript, libXpm, libXmu, libXext
- , perl, perlPackages, python3Packages, pkg-config
- , poppler, libpaper, graphite2, zziplib, harfbuzz, potrace, gmp, mpfr
- , brotli, cairo, pixman, xorg, clisp, biber, woff2, xxHash
- , makeWrapper, shortenPerlShebang
-+# texlive
-+, combine, texlivePackages
- }:
- 
- # Useful resource covering build options:
- # http://tug.org/texlive/doc/tlbuild.html
- 
- let
-+  tl = texlivePackages;
-   withSystemLibs = map (libname: "--with-system-${libname}");
- 
-   year = "2020";
-@@ -291,7 +293,7 @@ latexindent = perlPackages.buildPerlPackage rec {
-   pname = "latexindent";
-   inherit (src) version;
- 
--  src = lib.head (builtins.filter (p: p.tlType == "run") texlive.latexindent.pkgs);
-+  src = lib.head (builtins.filter (p: p.tlType == "run") tl.latexindent.pkgs);
- 
-   outputs = [ "out" ];
- 
-@@ -322,7 +324,7 @@ pygmentex = python3Packages.buildPythonApplication rec {
-   pname = "pygmentex";
-   inherit (src) version;
- 
--  src = lib.head (builtins.filter (p: p.tlType == "run") texlive.pygmentex.pkgs);
-+  src = lib.head (builtins.filter (p: p.tlType == "run") tl.pygmentex.pkgs);
- 
-   propagatedBuildInputs = with python3Packages; [ pygments chardet ];
- 
-@@ -358,7 +360,7 @@ pygmentex = python3Packages.buildPythonApplication rec {
- texlinks = stdenv.mkDerivation rec {
-   name = "texlinks.sh";
- 
--  src = lib.head (builtins.filter (p: p.tlType == "run") texlive.texlive-scripts-extra.pkgs);
-+  src = lib.head (builtins.filter (p: p.tlType == "run") tl.texlive-scripts-extra.pkgs);
- 
-   dontBuild = true;
-   doCheck = false;
-@@ -444,7 +446,7 @@ xindy = stdenv.mkDerivation {
- 
-   nativeBuildInputs = [
-     pkg-config perl
--    (texlive.combine { inherit (texlive) scheme-basic cyrillic ec; })
-+    (combine { inherit (tl) scheme-basic cyrillic ec; })
+diff --git a/pkgs/applications/misc/gummi/default.nix b/pkgs/applications/misc/gummi/default.nix
+index f0416e232dcd..1c3744a39e4b 100644
+--- a/pkgs/applications/misc/gummi/default.nix
++++ b/pkgs/applications/misc/gummi/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
    ];
-   buildInputs = [ clisp libiconv ];
+   buildInputs = [
+     glib gtksourceview3 gtk3 gtkspell3 poppler
+-    texlive.bin.core # needed for synctex
++    texlive.texliveBin.core # needed for synctex
+   ];
  
+   postInstall = ''
+diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
+index 5690dc0db104..29e580e44f84 100644
+--- a/pkgs/applications/misc/zathura/core/default.nix
++++ b/pkgs/applications/misc/zathura/core/default.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     gtk girara libintl sqlite glib file librsvg
+-    texlive.bin.core
++    texlive.texliveBin.core
+   ] ++ optional stdenv.isLinux libseccomp
+     ++ optional stdenv.isDarwin gtk-mac-integration;
+ 
+diff --git a/pkgs/desktops/gnome-3/core/evince/default.nix b/pkgs/desktops/gnome-3/core/evince/default.nix
+index 31828bad0af1..07510b3f434c 100644
+--- a/pkgs/desktops/gnome-3/core/evince/default.nix
++++ b/pkgs/desktops/gnome-3/core/evince/default.nix
+@@ -93,7 +93,7 @@ stdenv.mkDerivation rec {
+     pango
+     poppler
+     t1lib
+-    texlive.bin.core # kpathsea for DVI support
++    texlive.texliveBin.core # kpathsea for DVI support
+   ] ++ lib.optional supportXPS libgxps
+     ++ lib.optionals supportMultimedia (with gst_all_1; [
+       gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav ]);
+diff --git a/pkgs/desktops/mate/atril/default.nix b/pkgs/desktops/mate/atril/default.nix
+index 7e8afde588c6..c22c52c8bfcf 100644
+--- a/pkgs/desktops/mate/atril/default.nix
++++ b/pkgs/desktops/mate/atril/default.nix
+@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
+     mate.caja
+     mate.mate-desktop
+     hicolor-icon-theme
+-    texlive.bin.core  # for synctex, used by the pdf back-end
++    texlive.texliveBin.core  # for synctex, used by the pdf back-end
+   ]
+   ++ optionals enableDjvu [ djvulibre ]
+   ++ optionals enableEpub [ webkitgtk ]
 diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-index f553908d9ccb..8a3de82366bd 100644
+index 8a3de82366bd..3b13c6d1fd84 100644
 --- a/pkgs/tools/typesetting/tex/texlive/combine.nix
 +++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
-@@ -1,11 +1,14 @@
--params: with params;
--# combine =
--args@{
--  pkgFilter ? (pkg: pkg.tlType == "run" || pkg.tlType == "bin" || pkg.pname == "core")
-+{ lib, stdenv, buildEnv, makeWrapper, writeText
-+, python3, ruby, perl, ghostscript
-+, combineTexlivePackages
-+, bin
-+}:
-+
-+{ pkgFilter ? (pkg: pkg.tlType == "run" || pkg.tlType == "bin" || pkg.pname == "core")
- , extraName ? "combined"
- , extraVersion ? ""
- , ...
--}:
-+} @ args:
- let
+@@ -1,7 +1,7 @@
+ { lib, stdenv, buildEnv, makeWrapper, writeText
+ , python3, ruby, perl, ghostscript
+ , combineTexlivePackages
+-, bin
++, texliveBin
+ }:
+ 
+ { pkgFilter ? (pkg: pkg.tlType == "run" || pkg.tlType == "bin" || pkg.pname == "core")
+@@ -13,8 +13,8 @@ let
    pkgSet = removeAttrs args [ "pkgFilter" "extraName" "extraVersion" ] // {
      # include a fake "core" package
-@@ -15,7 +18,7 @@ let
+     core.pkgs = [
+-      (bin.core.out // { pname = "core"; tlType = "bin"; })
+-      (bin.core.doc // { pname = "core"; tlType = "doc"; })
++      (texliveBin.core.out // { pname = "core"; tlType = "bin"; })
++      (texliveBin.core.doc // { pname = "core"; tlType = "doc"; })
      ];
    };
    pkgList = rec {
--    all = lib.filter pkgFilter (combinePkgs pkgSet);
-+    all = lib.filter pkgFilter (combineTexlivePackages pkgSet);
-     splitBin = builtins.partition (p: p.tlType == "bin") all;
-     bin = mkUniqueOutPaths splitBin.right
-       ++ lib.optional
+@@ -42,7 +42,7 @@ let
+     (map (p: p.outPath) (builtins.filter lib.isDerivation pkgs));
+ 
+ in (buildEnv {
+-  name = "texlive-${extraName}-${bin.texliveYear}${extraVersion}";
++  name = "texlive-${extraName}-${texliveBin.texliveYear}${extraVersion}";
+ 
+   extraPrefix = "/share/texmf";
+ 
+@@ -80,7 +80,7 @@ in (buildEnv {
+     export TEXMFDIST="$out/share/texmf"
+     export TEXMFSYSCONFIG="$out/share/texmf-config"
+     export TEXMFSYSVAR="$out/share/texmf-var"
+-    export PERL5LIB="$out/share/texmf/scripts/texlive:${bin.core.out}/share/texmf-dist/scripts/texlive"
++    export PERL5LIB="$out/share/texmf/scripts/texlive:${texliveBin.core.out}/share/texmf-dist/scripts/texlive"
+   '' +
+     # patch texmf-dist  -> $out/share/texmf
+     # patch texmf-local -> $out/share/texmf-local
+@@ -202,9 +202,9 @@ in (buildEnv {
+     ln -sf fmtutil "$out/bin/mktexfmt"
+ 
+     perl `type -P mktexlsr.pl` ./share/texmf
+-    ${bin.texlinks} "$out/bin" && wrapBin
++    ${texliveBin.texlinks} "$out/bin" && wrapBin
+     (perl `type -P fmtutil.pl` --sys --all || true) | grep '^fmtutil' # too verbose
+-    #${bin.texlinks} "$out/bin" && wrapBin # do we need to regenerate format links?
++    #${texliveBin.texlinks} "$out/bin" && wrapBin # do we need to regenerate format links?
+ 
+     # Disable unavailable map files
+     echo y | perl `type -P updmap.pl` --sys --syncwithtrees --force
+@@ -217,7 +217,7 @@ in (buildEnv {
+   ''
+     (
+       cd "$out/share/texmf/scripts"
+-      source '${bin.core.out}/share/texmf-dist/scripts/texlive/scripts.lst'
++      source '${texliveBin.core.out}/share/texmf-dist/scripts/texlive/scripts.lst'
+       for s in $texmf_scripts; do
+         [[ -x "./$s" ]] || continue
+         tName="$(basename $s | sed 's/\.[a-z]\+$//')" # remove extension
+@@ -277,7 +277,7 @@ in (buildEnv {
+       )
+     fi
+   ''
+-    + bin.cleanBrokenLinks
++    + texliveBin.cleanBrokenLinks
+   ;
+ }).overrideAttrs (_: { allowSubstitutes = true; })
+ # TODO: make TeX fonts visible by fontconfig: it should be enough to install an appropriate file
 diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index 52521a80809f..2bdfb28b6737 100644
+index 2bdfb28b6737..265f20c784f6 100644
 --- a/pkgs/tools/typesetting/tex/texlive/default.nix
 +++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -2,15 +2,35 @@
-   - source: ../../../../../doc/languages-frameworks/texlive.xml
-   - current html: https://nixos.org/nixpkgs/manual/#sec-language-texlive
- */
--{ stdenv, lib, fetchurl, runCommand, writeText, buildEnv
-+let
-+  fixedHashes' = import ./fixedHashes.nix;
-+  tlPkgs = import ./pkgs.nix;
-+in
-+{ lib, fetchurl, runCommand
- , callPackage, ghostscriptX, harfbuzz, poppler_min
--, makeWrapper, python3, ruby, perl
- , useFixedHashes ? true
- , recurseIntoAttrs
- }:
- let
-+  inherit (lib) makeExtensible;
-+  applyOverExtensible = applyOverExtensibleWithCustomName "extend";
-+  applyOverExtensibleWithCustomName = extenderName: f: extensible:
-+    f (extensible // {
-+      ${extenderName} = g: f (extensible.${extenderName} g);
-+    });
+@@ -23,13 +23,37 @@ let
+   # sha1 in base32 was chosen as a compromise between security and length
+   fixedHashes = lib.optionalAttrs useFixedHashes fixedHashes';
+ 
++  # From pkgs/top-level/aliases.nix
++  removeRecurseForDerivations = alias:
++    if alias.recurseForDerivations or false then
++      removeAttrs alias ["recurseForDerivations"]
++    else alias;
++  removeDistribute = alias:
++    if lib.isDerivation alias then
++      lib.dontDistribute alias
++    else alias;
++  checkInPkgs = super: n: alias: if builtins.hasAttr n super
++    then throw "Alias ${n} is still in texlive"
++    else alias;
++  mapAliases = super:
++    let checkInPkgs' = checkInPkgs super; in
++    lib.mapAttrs (n: alias:
++      removeDistribute (removeRecurseForDerivations (checkInPkgs' n alias))
++    );
 +
-+  # map: name -> fixed-output hash
-+  # sha1 in base32 was chosen as a compromise between security and length
-+  fixedHashes = lib.optionalAttrs useFixedHashes fixedHashes';
++  warnRenamed = from: to: lib.warn
++    "Obsolete attribute `${from}' is used. It was renamed to `${to}'.";
 +
-+  texliveFinalizer = super:
-+    super.texlivePackages //
-+    super;
-+in
-+applyOverExtensible texliveFinalizer (makeExtensible (self: {
+   texliveFinalizer = super:
+     super.texlivePackages //
++    mapAliases super {
++      bin = warnRenamed "bin" "texliveBin" super.texliveBin; # added 2020-04-24
++    } //
+     super;
+ in
+ applyOverExtensible texliveFinalizer (makeExtensible (self: {
    # various binaries (compiled)
-   bin = callPackage ./bin.nix {
-+    inherit (self) combine texlivePackages;
+-  bin = callPackage ./bin.nix {
++  texliveBin = callPackage ./bin.nix {
+     inherit (self) combine texlivePackages;
      poppler = poppler_min; # otherwise depend on various X stuff
      ghostscript = ghostscriptX;
-     harfbuzz = harfbuzz.override {
-@@ -18,87 +38,24 @@ let
-     };
-   };
+@@ -122,7 +146,7 @@ applyOverExtensible texliveFinalizer (makeExtensible (self: {
  
--  # map: name -> fixed-output hash
--  # sha1 in base32 was chosen as a compromise between security and length
--  fixedHashes = lib.optionalAttrs useFixedHashes (import ./fixedHashes.nix);
--
--  # function for creating a working environment from a set of TL packages
--  combine = import ./combine.nix {
--    inherit bin combinePkgs buildEnv lib makeWrapper writeText
--      stdenv python3 ruby perl;
--    ghostscript = ghostscriptX; # could be without X, probably, but we use X above
--  };
--
--  # the set of TeX Live packages, collections, and schemes; using upstream naming
--  tl = let
--    orig = import ./pkgs.nix tl;
--    removeSelfDep = lib.mapAttrs
--      (n: p: if p ? deps then p // { deps = lib.filterAttrs (dn: _: n != dn) p.deps; }
--                         else p);
--    clean = removeSelfDep (orig // {
--      # overrides of texlive.tlpdb
--
--      texlive-msg-translations = orig.texlive-msg-translations // {
--        hasRunfiles = false; # only *.po for tlmgr
--      };
--
--      xdvi = orig.xdvi // { # it seems to need it to transform fonts
--        deps = (orig.xdvi.deps or {}) // { inherit (tl) metafont; };
--      };
--
--      # remove dependency-heavy packages from the basic collections
--      collection-basic = orig.collection-basic // {
--        deps = removeAttrs orig.collection-basic.deps [ "metafont" "xdvi" ];
--      };
--      # add them elsewhere so that collections cover all packages
--      collection-metapost = orig.collection-metapost // {
--        deps = orig.collection-metapost.deps // { inherit (tl) metafont; };
--      };
--      collection-plaingeneric = orig.collection-plaingeneric // {
--        deps = orig.collection-plaingeneric.deps // { inherit (tl) xdvi; };
--      };
--    }); # overrides
--
--    # tl =
--    in lib.mapAttrs flatDeps clean;
--    # TODO: texlive.infra for web2c config?
--
--
--  flatDeps = pname: attrs:
--    let
--      version = attrs.version or (builtins.toString attrs.revision);
--      mkPkgV = tlType: let
--        pkg = attrs // {
--          sha512 = attrs.sha512.${tlType};
--          inherit pname tlType version;
--        };
--        in mkPkg pkg;
--    in {
--      # TL pkg contains lists of packages: runtime files, docs, sources, binaries
--      pkgs =
--        # tarball of a collection/scheme itself only contains a tlobj file
--        [( if (attrs.hasRunfiles or false) then mkPkgV "run"
--            # the fake derivations are used for filtering of hyphenation patterns
--          else { inherit pname version; tlType = "run"; }
--        )]
--        ++ lib.optional (attrs.sha512 ? doc) (mkPkgV "doc")
--        ++ lib.optional (attrs.sha512 ? source) (mkPkgV "source")
--        ++ lib.optional (bin ? ${pname})
--            ( bin.${pname} // { inherit pname; tlType = "bin"; } )
--        ++ combinePkgs (attrs.deps or {});
--    };
--
--  snapshot = {
-+  texliveSnapshot = {
-     year = "2021";
-     month = "04";
-     day = "08";
-   };
- 
-   # create a derivation that contains an unpacked upstream TL package
--  mkPkg = { pname, tlType, revision, version, sha512, postUnpack ? "", stripPrefix ? 1, ... }@args:
-+  buildTexlivePackage = let
-+    inherit (lib) optionalAttrs optionalString;
-+    snapshot = self.texliveSnapshot;
-+  in ({ pname, tlType
-+    , revision, version, sha512
-+    , postUnpack ? ""
-+    , stripPrefix ? 1
-+    , ... } @ args:
+   flattenTexlivePackage = let
+     inherit (lib) optional;
+-    inherit (self) bin buildTexlivePackage combineTexlivePackages;
++    inherit (self) texliveBin buildTexlivePackage combineTexlivePackages;
+   in pname: args:
      let
-       # the basename used by upstream (without ".tar.xz" suffix)
--      urlName = pname + lib.optionalString (tlType != "run") ".${tlType}";
-+      urlName = pname + optionalString (tlType != "run") ".${tlType}";
-       tlName = urlName + "-${version}";
-       fixedHash = fixedHashes.${tlName} or null; # be graceful about missing hashes
+       version = args.version or (builtins.toString args.revision);
+@@ -139,14 +163,14 @@ applyOverExtensible texliveFinalizer (makeExtensible (self: {
+           else { inherit pname version; tlType = "run"; })]
+         ++ optional (args.sha512 ? doc) (buildTexlivePackageV "doc")
+         ++ optional (args.sha512 ? source) (buildTexlivePackageV "source")
+-        ++ optional (bin ? ${pname})
+-            (bin.${pname} // { inherit pname; tlType = "bin"; })
++        ++ optional (texliveBin ? ${pname})
++            (texliveBin.${pname} // { inherit pname; tlType = "bin"; })
+         ++ combineTexlivePackages (args.deps or {});
+     };
  
-@@ -123,16 +80,16 @@ let
+   # function for creating a working environment from a set of TL packages
+   combine = callPackage ./combine.nix {
+-    inherit (self) bin combineTexlivePackages;
++    inherit (self) texliveBin combineTexlivePackages;
+     ghostscript = ghostscriptX; # could be without X, probably, but we use X above
+   };
  
-       passthru = {
-         inherit pname tlType version;
--      } // lib.optionalAttrs (sha512 != "") { inherit src; };
-+      } // optionalAttrs (sha512 != "") { inherit src; };
-       unpackCmd = file: ''
-         tar -xf ${file} \
-           '--strip-components=${toString stripPrefix}' \
-           -C "$out" --anchored --exclude=tlpkg --keep-old-files
-       '' + postUnpack;
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 999c26e320bd..2067ecde56c6 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -591,7 +591,7 @@ mapAliases ({
+   procps-ng = procps; # added 2018-06-08
+   proj_5 = throw "Proj-5 has been removed from nixpkgs, use proj instead."; # added 2021-04-12
+   prometheus-cups-exporter = throw "outdated and broken by design; removed by developer."; # added 2021-03-16
+-  pygmentex = texlive.bin.pygmentex; # added 2019-12-15
++  pygmentex = texlive.texliveBin.pygmentex; # added 2019-12-15
+   pyload = throw "pyload has been removed from nixpkgs, as it was unmaintained."; # added 2021-03-21
+   pyo3-pack = maturin;
+   pmenu = throw "pmenu has been removed from nixpkgs, as its maintainer is no longer interested in the package."; # added 2019-12-10
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 61b0646ef9a7..f48fd748e0d1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16975,7 +16975,7 @@ in
+   });
  
--    in if sha512 == "" then
-+    in if sha512 == ""
-       # hash stripped from pkgs.nix to save space -> fetch&unpack in a single step
--      fetchurl {
-+      then fetchurl {
-         inherit urls;
-         sha1 = if fixedHash == null then throw "TeX Live package ${tlName} is missing hash!"
-           else fixedHash;
-@@ -141,51 +98,117 @@ let
-         downloadToTemp = true;
-         postFetch = ''mkdir "$out";'' + unpackCmd "$downloadedFile";
-         # TODO: perhaps override preferHashedMirrors and allowSubstitutes
--     }
--        // passthru
-+      } // passthru
- 
--    else runCommand "texlive-${tlName}"
--      ( { # lots of derivations, not meant to be cached
-+      else runCommand "texlive-${tlName}"
-+        ({ # lots of derivations, not meant to be cached
-           preferLocalBuild = true; allowSubstitutes = false;
-           inherit passthru;
--        } // lib.optionalAttrs (fixedHash != null) {
-+        } // optionalAttrs (fixedHash != null) {
-           outputHash = fixedHash;
-           outputHashAlgo = "sha1";
-           outputHashMode = "recursive";
--        }
--      )
--      ( ''
-+        })
-+        (''
-           mkdir "$out"
--        '' + unpackCmd "'${src}'"
--      );
-+        '' + unpackCmd "'${src}'")
-+  );
- 
-   # combine a set of TL packages into a single TL meta-package
--  combinePkgs = pkgSet: lib.concatLists # uniqueness is handled in `combine`
--    (lib.mapAttrsToList (_n: a: a.pkgs) pkgSet);
-+  combineTexlivePackages = let
-+    inherit (lib) concatLists mapAttrsToList;
-+  in pkgSet: concatLists # uniqueness is handled in `combine`
-+    (mapAttrsToList (_n: a: a.pkgs) pkgSet);
-+
-+  flattenTexlivePackage = let
-+    inherit (lib) optional;
-+    inherit (self) bin buildTexlivePackage combineTexlivePackages;
-+  in pname: args:
-+    let
-+      version = args.version or (builtins.toString args.revision);
-+      buildTexlivePackageV = tlType: buildTexlivePackage (args // {
-+        sha512 = args.sha512.${tlType};
-+        inherit pname tlType version;
-+      });
-+    in {
-+      # TL pkg contains lists of packages: runtime files, docs, sources, binaries
-+      pkgs =
-+        # tarball of a collection/scheme itself only contains a tlobj file
-+        [(if (args.hasRunfiles or false) then buildTexlivePackageV "run"
-+          # the fake derivations are used for filtering of hyphenation patterns
-+          else { inherit pname version; tlType = "run"; })]
-+        ++ optional (args.sha512 ? doc) (buildTexlivePackageV "doc")
-+        ++ optional (args.sha512 ? source) (buildTexlivePackageV "source")
-+        ++ optional (bin ? ${pname})
-+            (bin.${pname} // { inherit pname; tlType = "bin"; })
-+        ++ combineTexlivePackages (args.deps or {});
-+    };
- 
--in
--  tl // {
--    inherit bin combine;
--
--    # Pre-defined combined packages for TeX Live schemes,
--    # to make nix-env usage more comfortable and build selected on Hydra.
--    combined = with lib; recurseIntoAttrs (
--      mapAttrs
--        (pname: attrs:
--          addMetaAttrs rec {
--            description = "TeX Live environment for ${pname}";
--            platforms = lib.platforms.all;
--            maintainers = with lib.maintainers;  [ veprbl ];
--          }
--          (combine {
--            ${pname} = attrs;
--            extraName = "combined" + lib.removePrefix "scheme" pname;
--            extraVersion = ".${snapshot.year}${snapshot.month}${snapshot.day}";
--          })
--        )
--        { inherit (tl)
--            scheme-basic scheme-context scheme-full scheme-gust scheme-infraonly
--            scheme-medium scheme-minimal scheme-small scheme-tetex;
-+  # function for creating a working environment from a set of TL packages
-+  combine = callPackage ./combine.nix {
-+    inherit (self) bin combineTexlivePackages;
-+    ghostscript = ghostscriptX; # could be without X, probably, but we use X above
-+  };
-+
-+  # the set of TeX Live packages, collections, and schemes; using upstream naming
-+  originalTexlivePackages = tlPkgs self.texlivePackages;
-+  texlivePackages = let
-+    inherit (lib) filterAttrs mapAttrs;
-+    inherit (self) flattenTexlivePackage;
-+    tl = self.texlivePackages;
-+    origTl = self.originalTexlivePackages;
-+    removeSelfDep = mapAttrs
-+      (n: p: if p ? deps then p // { deps = filterAttrs (dn: _: n != dn) p.deps; }
-+                         else p);
-+    clean = removeSelfDep (origTl // {
-+      # overrides of texlive.tlpdb
-+
-+      texlive-msg-translations = origTl.texlive-msg-translations // {
-+        hasRunfiles = false; # only *.po for tlmgr
-+      };
-+
-+      xdvi = origTl.xdvi // { # it seems to need it to transform fonts
-+        deps = (origTl.xdvi.deps or {}) // { inherit (tl) metafont; };
-+      };
-+
-+      # remove dependency-heavy packages from the basic collections
-+      collection-basic = origTl.collection-basic // {
-+        deps = removeAttrs origTl.collection-basic.deps [ "metafont" "xdvi" ];
-+      };
-+      # add them elsewhere so that collections cover all packages
-+      collection-metapost = origTl.collection-metapost // {
-+        deps = origTl.collection-metapost.deps // { inherit (tl) metafont; };
-+      };
-+      collection-plaingeneric = origTl.collection-plaingeneric // {
-+        deps = origTl.collection-plaingeneric.deps // { inherit (tl) xdvi; };
-+      };
-+    }); # overrides
-+  in mapAttrs flattenTexlivePackage clean;
-+  # TODO: texlive.infra for web2c config?
-+
-+  # Pre-defined combined packages for TeX Live schemes,
-+  # to make nix-env usage more comfortable and build selected on Hydra.
-+  combined = let
-+    inherit (lib) addMetaAttrs mapAttrs removePrefix;
-+    inherit (self) combine texlivePackages;
-+    snapshot = self.texliveSnapshot;
-+  in recurseIntoAttrs (
-+    mapAttrs
-+      (pname: attrs:
-+        addMetaAttrs rec {
-+          description = "TeX Live environment for ${pname}";
-+          platforms = lib.platforms.all;
-+          maintainers = [ lib.maintainers.veprbl ];
-         }
--    );
--  }
-+        (combine {
-+          ${pname} = attrs;
-+          extraName = "combined" + removePrefix "scheme" pname;
-+          extraVersion = ".${snapshot.year}${snapshot.month}${snapshot.day}";
-+        })
-+      )
-+      { inherit (texlivePackages)
-+          scheme-basic scheme-context scheme-full scheme-gust scheme-infraonly
-+          scheme-medium scheme-minimal scheme-small scheme-tetex;
-+      }
-+  );
-+}))
+   poppler_min = poppler.override { # TODO: maybe reduce even more
+-    # this is currently only used by texlive.bin.
++    # this is currently only used by texlive.texliveBin.
+     minimal = true;
+     suffix = "min";
+   };
