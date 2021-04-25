@@ -1,15 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wireshark: 3.4.4 -> 3.4.5
-Date: Sun, 25 Apr 2021 13:24:14 +0000
-Message-ID: <120592.c826324156@nixpkgs.nixlore.dev>
+Date: Sun, 25 Apr 2021 13:25:57 +0000
+Message-ID: <120592.c826324422@nixpkgs.nixlore.dev>
 In-Reply-To: <120592@nixpkgs.nixlore.dev>
 References: <120592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120592#issuecomment-826324156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120592#issuecomment-826324422
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` happy, nixos x86_64.
+Just need a darwin tester now
