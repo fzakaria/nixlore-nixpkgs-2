@@ -1,15 +1,24 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgsync: init at 0.6.6
-Date: Sun, 25 Apr 2021 02:20:06 +0000
-Message-ID: <119884.merged.1619317206@nixpkgs.nixlore.dev>
-In-Reply-To: <119884@nixpkgs.nixlore.dev>
-References: <119884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: add afterservices option
+Date: Sun, 25 Apr 2021 03:45:17 +0000
+Message-ID: <120024.c826246069@nixpkgs.nixlore.dev>
+In-Reply-To: <120024@nixpkgs.nixlore.dev>
+References: <120024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119884
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120024#issuecomment-826246069
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e7de907c7e9421e4d932acadf45bd8686eff884.
+@aanderse thanks for the comment!
+I agree with you actually.
+
+However I feel this is a footgun, or at least a nuisance. You shouldn't have to find out that your production config is wrong.
+Is there somewhere where it would be appropriate to add a comment? Something in the lines of
+```
+remember that vector config defines a topology. Depending on the config you might have to adjust the `systemd.service.vector.requires`
+```
+Or something in the like.
+The idea being to help people configure vector correctly out of the box.
