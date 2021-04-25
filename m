@@ -1,30 +1,69 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasma5Packages.discover: mark as insecure
-Date: Sun, 25 Apr 2021 22:08:31 +0000
-Message-ID: <120656.patch.e0f4836afc7b@nixpkgs.nixlore.dev>
-In-Reply-To: <120656@nixpkgs.nixlore.dev>
-References: <120656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conky: 1.12.1 -> 1.12.2
+Date: Sun, 25 Apr 2021 22:12:38 +0000
+Message-ID: <120647.c826398215@nixpkgs.nixlore.dev>
+In-Reply-To: <120647@nixpkgs.nixlore.dev>
+References: <120647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120656/commits/e0f4836afc7b9209d9a4dfb6837e95b6972e2e12
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120647#issuecomment-826398215
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/plasma-5/discover.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Result of `nixpkgs-review pr 120647` at df6b6663 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/desktops/plasma-5/discover.nix b/pkgs/desktops/plasma-5/discover.nix
-index a859285e0789..6c49058cdc39 100644
---- a/pkgs/desktops/plasma-5/discover.nix
-+++ b/pkgs/desktops/plasma-5/discover.nix
-@@ -17,4 +17,7 @@ mkDerivation {
-     karchive kconfig kcrash kdbusaddons kdeclarative kio kirigami2 kitemmodels knewstuff kwindowsystem kxmlgui
-     plasma-framework
-   ];
-+  meta.knownVulnerabilities = [
-+    "https://kde.org/info/security/advisory-20210310-1.txt"
-+  ];
- }
+  1 package built successfully:
+
+- conky
+
+  4 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+man is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/os-specific/linux/conky/default.nix:93:3:
+```
+   |
+93 |   buildInputs = [ glib libXinerama ]
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+docbook_xml_dtd_44 is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/os-specific/linux/conky/default.nix:93:3:
+```
+   |
+93 |   buildInputs = [ glib libXinerama ]
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+docbook2x is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/os-specific/linux/conky/default.nix:93:3:
+```
+   |
+93 |   buildInputs = [ glib libXinerama ]
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+docbook-xsl-nons is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/os-specific/linux/conky/default.nix:93:3:
+```
+   |
+93 |   buildInputs = [ glib libXinerama ]
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 120647` at df6b6663 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- conky
