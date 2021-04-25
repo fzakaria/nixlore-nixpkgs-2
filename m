@@ -1,28 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] RFC: nixos/borgbackup: run as DynamicUser
-Date: Sun, 25 Apr 2021 14:21:02 +0000
-Message-ID: <120571.c826332668@nixpkgs.nixlore.dev>
-In-Reply-To: <120571@nixpkgs.nixlore.dev>
-References: <120571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.letsencrypt: init at 0.2.5
+Date: Sun, 25 Apr 2021 14:21:40 +0000
+Message-ID: <120604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120571#issuecomment-826332668
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120604
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > If we do this, shouldn't we restrict read access to only those paths we want to back up?
-> 
-> With `cap_dac_read_search` we bypass all permissions checks and are able to read everything. Without it and with only `ReadOnlyPaths` we would still rely on file and directory permissions. So I'm not exactly sure how to accomplish this.
+###### Motivation for this change
 
-I think the only way to achieve this is [`TemporaryFileSystem`](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#TemporaryFileSystem=). But I guess it's a little overkill.
-People who want it can use the `confinement` option.
+Dependency of `git-paf` 3.4.0.
 
-> > But we could just set DynamicUser only if user is not set.
-> 
-> The logic could be, that if you set `cfg.user` or `cfg.group` we don't set the cap for you, because you clearly want to constrain things manually, but instead set `ReadOnlyPaths` for `cfg.paths`.
-> 
-> If you didn't set any of that we run as `DynamicUser` and you can read whatever path.
+###### Things done
 
-That's what I had in mind.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120604
+base-commit: a86418ac62a03001c741339a9d045752762b0d68
