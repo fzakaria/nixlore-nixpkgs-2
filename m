@@ -1,42 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastmod: 0.4.1 -> 0.4.2
-Date: Sun, 25 Apr 2021 22:28:56 +0000
-Message-ID: <120658.patch.a4f435a7dbe2@nixpkgs.nixlore.dev>
-In-Reply-To: <120658@nixpkgs.nixlore.dev>
-References: <120658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagelol: init at 0.2
+Date: Sun, 25 Apr 2021 22:36:54 +0000
+Message-ID: <120659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120658/commits/a4f435a7dbe28bb8669144b6301638a6cc7a888f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120659
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/fastmod/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+A really interesting package i would love to have available in nixpkgs.
 
-diff --git a/pkgs/tools/text/fastmod/default.nix b/pkgs/tools/text/fastmod/default.nix
-index ba2bedd5eacc..e838e2931c7e 100644
---- a/pkgs/tools/text/fastmod/default.nix
-+++ b/pkgs/tools/text/fastmod/default.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fastmod";
--  version = "0.4.1";
-+  version = "0.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "facebookincubator";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0nrh6h5imbpl7i0sqqm16x9ggazww5739vng1ay1v6sgbbs0a095";
-+    sha256 = "sha256-Lv8hARD/aVWiWpJQmPWPeACpX15+3NogoUl5yh63E7A=";
-   };
- 
--  cargoSha256 = "18bspi59vfnqijxgipmv2h6h5iy7qynpk1ph46yhjsnndjlxxcba";
-+  cargoSha256 = "sha256-L1MKoVacVKcpEG2IfS+eENxFZNiSaTDTxfFbFlvzYl8=";
- 
-   buildInputs = lib.optional stdenv.isDarwin Security;
- 
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120659
+base-commit: b1c9917f71a449a53356df2231ab6ff4a4e8c09e
