@@ -1,27 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.{h2, hpack}: init at 0.8.0
-Date: Sun, 25 Apr 2021 19:38:52 +0000
-Message-ID: <120606.rc619865552@nixpkgs.nixlore.dev>
-In-Reply-To: <120606.patch.042bf24ee689@nixpkgs.nixlore.dev>
-References: <120606@nixpkgs.nixlore.dev> <120606.patch.042bf24ee689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpfi: fix download URL
+Date: Sun, 25 Apr 2021 19:39:23 +0000
+Message-ID: <120614.c826378496@nixpkgs.nixlore.dev>
+In-Reply-To: <120614@nixpkgs.nixlore.dev>
+References: <120614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120606#discussion_r619865552
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120614#issuecomment-826378496
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/h2/default.nix b/pkgs/development/ocaml-modules/h2/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    faraday
-> +    base64
-> +    psq
-> +    hpack
-> +    httpaf
-> +  ];
-> +
-> +  doCheck = true;
-
-Tests fail with OCaml 4.06.
+I'll test on top of https://github.com/NixOS/nixpkgs/pull/116365 and report back.
