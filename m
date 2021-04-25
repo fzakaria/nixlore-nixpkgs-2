@@ -1,37 +1,37 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: patches: use correct CVE numbers for CVE-2021-20221 & CVE-2021-20181
-Date: Sun, 25 Apr 2021 18:12:35 +0000
-Message-ID: <120616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: patches: use correct CVE numbers for CVE-2021-20221 & CVE-2021-20181
+Date: Sun, 25 Apr 2021 18:12:36 +0000
+Message-ID: <120616.patch.5b0b678a3110@nixpkgs.nixlore.dev>
+In-Reply-To: <120616@nixpkgs.nixlore.dev>
+References: <120616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120616/commits/5b0b678a31100332903324f434e1d4f053a5f404
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A fixup to #120591 where I got a few of the CVE numbers used in filenames wrong.
-
-Doesn't help that these two aren't known to the NVD. Debian's tracker has more information though.
-
-https://security-tracker.debian.org/tracker/CVE-2021-20221
-https://security-tracker.debian.org/tracker/CVE-2021-20181
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120616
-base-commit: 6af7bcbd9324a12624dad9a799898e68d2e5d092
+ pkgs/applications/virtualization/qemu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index d01af5dddb83..a10b8bd4b287 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -90,12 +90,12 @@ stdenv.mkDerivation rec {
+       sha256 = "0sj0kr0g6jalygr5mb9i17fgr491jzaxvk3dvala0268940s01x9";
+     })
+     (fetchpatch {
+-      name = "CVE-2020-20221.patch";
++      name = "CVE-2021-20221.patch";
+       url = "https://sources.debian.org/data/main/q/qemu/1:5.2+dfsg-10/debian/patches/arm_gic-fix-interrupt-ID-in-GICD_SGIR-CVE-2021-20221.patch";
+       sha256 = "1iyvcw87hzlc57fg5l87vddqmch8iw2yghk0s125hk5shn1bygjq";
+     })
+     (fetchpatch {
+-      name = "CVE-2020-20181.patch";
++      name = "CVE-2021-20181.patch";
+       url = "https://sources.debian.org/data/main/q/qemu/1:5.2+dfsg-10/debian/patches/9pfs-Fully-restart-unreclaim-loop-CVE-2021-20181.patch";
+       sha256 = "149ifiazj6rn4d4mv2c7lcayq744fijsv5abxlb8bhbkj99wd64f";
+     })
