@@ -1,15 +1,35 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ftgl: 2.1.3-rc5 -> 2.4.0; cimg: 2.9.6 -> 2.9.7; dialog: 1.3-2210306 -> 1.3-2210324; docutils: 0.16 -> 0.17.1; fme: refactor
-Date: Sun, 25 Apr 2021 23:01:47 +0000
-Message-ID: <120625.c826403814@nixpkgs.nixlore.dev>
-In-Reply-To: <120625@nixpkgs.nixlore.dev>
-References: <120625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tela-icon-theme: init at 2021-01-21
+Date: Sun, 25 Apr 2021 23:06:48 +0000
+Message-ID: <120660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120625#issuecomment-826403814
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120660
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted the docutils bump in https://github.com/NixOS/nixpkgs/commit/fbf8ee0a701b3e28ae25c5263e8af2938621ca61 as it causes a mass rebuild.
+###### Motivation for this change
+
+Tela icon theme is a flat colorful design icon theme
+
+https://github.com/vinceliuice/Tela-icon-theme
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120660
+base-commit: daa65fe748ffa6df75f657470e18fd838b7bd325
