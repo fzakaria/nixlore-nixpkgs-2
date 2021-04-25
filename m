@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/nebula: add basic module
-Date: Wed, 21 Apr 2021 08:17:30 +0000
-Message-ID: <111518.merged.1618993050@nixpkgs.nixlore.dev>
-In-Reply-To: <111518@nixpkgs.nixlore.dev>
-References: <111518@nixpkgs.nixlore.dev>
+Subject: Re: Mattermost service fails to build in pure evaluation mode (e.g. with flakes)
+Date: Sun, 25 Apr 2021 22:01:43 +0000
+Message-ID: <111076.c826396791@nixpkgs.nixlore.dev>
+In-Reply-To: <111076@nixpkgs.nixlore.dev>
+References: <111076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111518
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111076#issuecomment-826396791
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2900f685f6ac39bb05fd0fa60af4d369d4c6e84.
+@pinpox I fixed this by using jq in the startup script. See #119200, it should fix your usecase.
