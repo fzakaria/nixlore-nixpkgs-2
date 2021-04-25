@@ -1,96 +1,84 @@
 From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/duplicity: add options to not keep backups forever
-Date: Sun, 25 Apr 2021 18:42:57 +0000
-Message-ID: <120622.patch.e67e79642e10@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/duplicity: add options to exercise all possible verbs
+Date: Sun, 25 Apr 2021 18:42:58 +0000
+Message-ID: <120622.patch.41c7fa448fbc@nixpkgs.nixlore.dev>
 In-Reply-To: <120622@nixpkgs.nixlore.dev>
 References: <120622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120622/commits/e67e79642e1091db5e964488696cfae01d787f3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120622/commits/41c7fa448fbc81b8345d5cf2a8495fba253b879d
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current module add backups forever, with no way to prune old ones.
-
-Add an option to remove backups after n full backups or after some
-amount of time.
-
-Also run duplicity cleanup to clean unused files in case some previous
-backup was improperly interrupted.
+except restore ;)
 ---
- nixos/modules/services/backup/duplicity.nix | 52 +++++++++++++++------
- 1 file changed, 39 insertions(+), 13 deletions(-)
+ nixos/modules/services/backup/duplicity.nix | 30 +++++++++++++++++++--
+ 1 file changed, 28 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/backup/duplicity.nix b/nixos/modules/services/backup/duplicity.nix
-index 7bf81a938f10..42d78376d83a 100644
+index 42d78376d83a..1f6883ed02b7 100644
 --- a/nixos/modules/services/backup/duplicity.nix
 +++ b/nixos/modules/services/backup/duplicity.nix
-@@ -91,6 +91,28 @@ in
-         <manvolnum>1</manvolnum></citerefentry>.
+@@ -84,7 +84,7 @@ in
+     extraFlags = mkOption {
+       type = types.listOf types.str;
+       default = [ ];
+-      example = [ "--full-if-older-than" "1M" ];
++      example = [ "--backend-retry-delay" "100" ];
+       description = ''
+         Extra command-line flags passed to duplicity. See
+         <citerefentry><refentrytitle>duplicity</refentrytitle>
+@@ -92,6 +92,20 @@ in
        '';
      };
+ 
++    fullIfOlderThan = mkOption {
++      type = types.str;
++      default = "never";
++      example = "1M";
++      description = ''
++        If <literal>"never"</literal> (the default) always do incremental
++        backups (the first backup will be a full backup, of course).  If
++        <literal>"always"</literal> always do full backups.  Otherwise, this
++        must be a string representing a duration. Full backups will be made
++        when the latest full backup is older than this duration. If this is not
++        the case, an incremental backup is performed.
++      '';
++    };
 +
-+    cleanup = {
-+      maxAge = mkOption {
-+        type = types.nullOr types.str;
-+        default = null;
-+        example = "6M";
-+        description = ''
-+          If non-null, delete all backup sets older than the given time.  Old backup sets
-+          will not be deleted if backup sets newer than time depend on them.
-+        '';
-+      };
-+      maxFull = mkOption {
+     cleanup = {
+       maxAge = mkOption {
+         type = types.nullOr types.str;
+@@ -112,6 +126,16 @@ in
+           associated incremental sets).
+         '';
+       };
++      maxIncr = mkOption {
 +        type = types.nullOr types.int;
 +        default = null;
-+        example = 2;
++        example = 1;
 +        description = ''
-+          If non-null, delete all backups sets that are older than the count:th last full
-+          backup (in other words, keep the last count full backups and
-+          associated incremental sets).
++          If non-null, delete incremental sets of all backups sets that are
++          older than the count:th last full backup (in other words, keep only
++          old full backups and not their increments).
 +        '';
 +      };
-+    };
+     };
    };
  
-   config = mkIf cfg.enable {
-@@ -100,20 +122,24 @@ in
- 
-         environment.HOME = stateDirectory;
- 
--        serviceConfig = {
--          ExecStart = ''
--                        ${pkgs.duplicity}/bin/duplicity ${escapeShellArgs (
--                          [
--                            cfg.root
--                            cfg.targetUrl
--                            "--archive-dir"
--            stateDirectory
--                          ]
--                          ++ concatMap (p: [ "--include" p ]) cfg.include
--                          ++ concatMap (p: [ "--exclude" p ]) cfg.exclude
--                          ++ cfg.extraFlags
--            )}
-+        script =
-+          let
-+            target = escapeShellArg cfg.targetUrl;
-+            extra = escapeShellArgs ([ "--archive-dir" stateDirectory ] ++ cfg.extraFlags);
-+            dup = "${pkgs.duplicity}/bin/duplicity";
-+          in
-+          ''
-+            set -x
-+            ${dup} cleanup ${target} --force ${extra}
-+            ${lib.optionalString (cfg.cleanup.maxAge != null) "${dup} remove-older-than ${lib.escapeShellArg cfg.cleanup.maxAge} ${target} --force ${extra}"}
-+            ${lib.optionalString (cfg.cleanup.maxFull != null) "${dup} remove-all-but-n-full ${toString cfg.cleanup.maxFull} ${target} --force ${extra}"}
-+            exec ${dup} incr ${lib.escapeShellArgs (
-+              [ cfg.root cfg.targetUrl ]
-+              ++ concatMap (p: [ "--include" p ]) cfg.include
-+              ++ concatMap (p: [ "--exclude" p ]) cfg.exclude
-+              )} ${extra}
+@@ -133,10 +157,12 @@ in
+             ${dup} cleanup ${target} --force ${extra}
+             ${lib.optionalString (cfg.cleanup.maxAge != null) "${dup} remove-older-than ${lib.escapeShellArg cfg.cleanup.maxAge} ${target} --force ${extra}"}
+             ${lib.optionalString (cfg.cleanup.maxFull != null) "${dup} remove-all-but-n-full ${toString cfg.cleanup.maxFull} ${target} --force ${extra}"}
+-            exec ${dup} incr ${lib.escapeShellArgs (
++            ${lib.optionalString (cfg.cleanup.maxIncr != null) "${dup} remove-all-incr-but-n-full ${toString cfg.cleanup.maxIncr} ${target} --force ${extra}"}
++            exec ${dup} ${if cfg.fullIfOlderThan == "always" then "full" else "incr"} ${lib.escapeShellArgs (
+               [ cfg.root cfg.targetUrl ]
+               ++ concatMap (p: [ "--include" p ]) cfg.include
+               ++ concatMap (p: [ "--exclude" p ]) cfg.exclude
++              ++ (lib.optionals (cfg.fullIfOlderThan != "never" && cfg.fullIfOlderThan != "always") [ "--full-if-older-than" cfg.fullIfOlderThan ])
+               )} ${extra}
            '';
-+        serviceConfig = {
-           PrivateTmp = true;
-           ProtectSystem = "strict";
-           ProtectHome = "read-only";
+         serviceConfig = {
