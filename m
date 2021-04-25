@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-boot-builder.py: ignore profile names with invalid chars
-Date: Sun, 25 Apr 2021 10:35:00 +0000
-Message-ID: <114637.merged.1619346900@nixpkgs.nixlore.dev>
-In-Reply-To: <114637@nixpkgs.nixlore.dev>
-References: <114637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lmdbxx: switch to active fork, 0.9.14.0 -> 1.0.0; nheko: 0.8.1 -> 0.8.2
+Date: Sun, 25 Apr 2021 16:35:47 +0000
+Message-ID: <115052.c826352179@nixpkgs.nixlore.dev>
+In-Reply-To: <115052@nixpkgs.nixlore.dev>
+References: <115052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114637
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115052#issuecomment-826352179
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2136e90fa39c2cfc5ec48e67315be4e08c741493.
+#119962 does the same and was merged two days ago, closing
