@@ -1,32 +1,40 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mplayer: use ffmpeg instead of ffmpeg_3
-Date: Sun, 25 Apr 2021 21:03:14 +0000
-Message-ID: <120643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.adb-enhanced: 2.5.10 -> 2.5.11
+Date: Sun, 25 Apr 2021 21:03:15 +0000
+Message-ID: <120642.patch.c5ae3c333ba3@nixpkgs.nixlore.dev>
+In-Reply-To: <120642@nixpkgs.nixlore.dev>
+References: <120642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120643
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120642/commits/c5ae3c333ba3ac7f813d2abe721035c9b9eb6c16
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#94003 and #120372
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120643
-base-commit: e6b6b82d799cb61d4d0b894aedd5bec62f5c6822
+ pkgs/development/python-modules/adb-enhanced/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/adb-enhanced/default.nix b/pkgs/development/python-modules/adb-enhanced/default.nix
+index 59eb468868a8..d782de26ab72 100644
+--- a/pkgs/development/python-modules/adb-enhanced/default.nix
++++ b/pkgs/development/python-modules/adb-enhanced/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "adb-enhanced";
+-  version = "2.5.10";
++  version = "2.5.11";
+ 
+   disabled = pythonOlder "3.4";
+ 
+@@ -10,7 +10,7 @@ buildPythonPackage rec {
+     owner = "ashishb";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-JMbcOk9Yr4WbfVUMKe5zZZWvvjKwhpPMdBt9d7xE6ek=";
++    sha256 = "sha256-jb5O7Qxk2xAX5sax6nqywcGBJao5Xfff9s1yvdfvDCs=";
+   };
+ 
+   postPatch = ''
