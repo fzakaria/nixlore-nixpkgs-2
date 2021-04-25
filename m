@@ -1,32 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] plasma5Packages.discover: mark as insecure
-Date: Sun, 25 Apr 2021 22:08:30 +0000
-Message-ID: <120656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plasma5Packages.discover: mark as insecure
+Date: Sun, 25 Apr 2021 22:08:31 +0000
+Message-ID: <120656.patch.e0f4836afc7b@nixpkgs.nixlore.dev>
+In-Reply-To: <120656@nixpkgs.nixlore.dev>
+References: <120656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120656/commits/e0f4836afc7b9209d9a4dfb6837e95b6972e2e12
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-closes https://github.com/NixOS/nixpkgs/issues/120368
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120656
-base-commit: 09fca5c571d540f1be9a12ca53ad6bff764660db
+ pkgs/desktops/plasma-5/discover.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/desktops/plasma-5/discover.nix b/pkgs/desktops/plasma-5/discover.nix
+index a859285e0789..6c49058cdc39 100644
+--- a/pkgs/desktops/plasma-5/discover.nix
++++ b/pkgs/desktops/plasma-5/discover.nix
+@@ -17,4 +17,7 @@ mkDerivation {
+     karchive kconfig kcrash kdbusaddons kdeclarative kio kirigami2 kitemmodels knewstuff kwindowsystem kxmlgui
+     plasma-framework
+   ];
++  meta.knownVulnerabilities = [
++    "https://kde.org/info/security/advisory-20210310-1.txt"
++  ];
+ }
