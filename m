@@ -1,107 +1,96 @@
 From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/duplicity: format
-Date: Sun, 25 Apr 2021 18:42:56 +0000
-Message-ID: <120622.patch.166d5cc85144@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/duplicity: add options to not keep backups forever
+Date: Sun, 25 Apr 2021 18:42:57 +0000
+Message-ID: <120622.patch.e67e79642e10@nixpkgs.nixlore.dev>
 In-Reply-To: <120622@nixpkgs.nixlore.dev>
 References: <120622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120622/commits/166d5cc8514427125c62b6247670d7439656ced6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120622/commits/e67e79642e1091db5e964488696cfae01d787f3d
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Current module add backups forever, with no way to prune old ones.
+
+Add an option to remove backups after n full backups or after some
+amount of time.
+
+Also run duplicity cleanup to clean unused files in case some previous
+backup was improperly interrupted.
 ---
- nixos/modules/services/backup/duplicity.nix | 37 +++++++++++----------
- 1 file changed, 20 insertions(+), 17 deletions(-)
+ nixos/modules/services/backup/duplicity.nix | 52 +++++++++++++++------
+ 1 file changed, 39 insertions(+), 13 deletions(-)
 
 diff --git a/nixos/modules/services/backup/duplicity.nix b/nixos/modules/services/backup/duplicity.nix
-index a8d564248623..7bf81a938f10 100644
+index 7bf81a938f10..42d78376d83a 100644
 --- a/nixos/modules/services/backup/duplicity.nix
 +++ b/nixos/modules/services/backup/duplicity.nix
-@@ -1,16 +1,17 @@
--{ config, lib, pkgs, ...}:
-+{ config, lib, pkgs, ... }:
+@@ -91,6 +91,28 @@ in
+         <manvolnum>1</manvolnum></citerefentry>.
+       '';
+     };
++
++    cleanup = {
++      maxAge = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        example = "6M";
++        description = ''
++          If non-null, delete all backup sets older than the given time.  Old backup sets
++          will not be deleted if backup sets newer than time depend on them.
++        '';
++      };
++      maxFull = mkOption {
++        type = types.nullOr types.int;
++        default = null;
++        example = 2;
++        description = ''
++          If non-null, delete all backups sets that are older than the count:th last full
++          backup (in other words, keep the last count full backups and
++          associated incremental sets).
++        '';
++      };
++    };
+   };
  
- with lib;
--
- let
-   cfg = config.services.duplicity;
+   config = mkIf cfg.enable {
+@@ -100,20 +122,24 @@ in
  
-   stateDirectory = "/var/lib/duplicity";
+         environment.HOME = stateDirectory;
  
--  localTarget = if hasPrefix "file://" cfg.targetUrl
-+  localTarget =
-+    if hasPrefix "file://" cfg.targetUrl
-     then removePrefix "file://" cfg.targetUrl else null;
- 
--in {
-+in
-+{
-   options.services.duplicity = {
-     enable = mkEnableOption "backups with duplicity";
- 
-@@ -24,7 +25,7 @@ in {
- 
-     include = mkOption {
-       type = types.listOf types.str;
--      default = [];
-+      default = [ ];
-       example = [ "/home" ];
-       description = ''
-         List of paths to include into the backups. See the FILE SELECTION
-@@ -35,7 +36,7 @@ in {
- 
-     exclude = mkOption {
-       type = types.listOf types.str;
--      default = [];
-+      default = [ ];
-       description = ''
-         List of paths to exclude from backups. See the FILE SELECTION section in
-         <citerefentry><refentrytitle>duplicity</refentrytitle>
-@@ -82,7 +83,7 @@ in {
- 
-     extraFlags = mkOption {
-       type = types.listOf types.str;
--      default = [];
-+      default = [ ];
-       example = [ "--full-if-older-than" "1M" ];
-       description = ''
-         Extra command-line flags passed to duplicity. See
-@@ -101,15 +102,17 @@ in {
- 
-         serviceConfig = {
-           ExecStart = ''
--            ${pkgs.duplicity}/bin/duplicity ${escapeShellArgs (
--              [
--                cfg.root
--                cfg.targetUrl
--                "--archive-dir" stateDirectory
--              ]
--              ++ concatMap (p: [ "--include" p ]) cfg.include
--              ++ concatMap (p: [ "--exclude" p ]) cfg.exclude
--              ++ cfg.extraFlags)}
-+                        ${pkgs.duplicity}/bin/duplicity ${escapeShellArgs (
-+                          [
-+                            cfg.root
-+                            cfg.targetUrl
-+                            "--archive-dir"
-+            stateDirectory
-+                          ]
-+                          ++ concatMap (p: [ "--include" p ]) cfg.include
-+                          ++ concatMap (p: [ "--exclude" p ]) cfg.exclude
-+                          ++ cfg.extraFlags
-+            )}
+-        serviceConfig = {
+-          ExecStart = ''
+-                        ${pkgs.duplicity}/bin/duplicity ${escapeShellArgs (
+-                          [
+-                            cfg.root
+-                            cfg.targetUrl
+-                            "--archive-dir"
+-            stateDirectory
+-                          ]
+-                          ++ concatMap (p: [ "--include" p ]) cfg.include
+-                          ++ concatMap (p: [ "--exclude" p ]) cfg.exclude
+-                          ++ cfg.extraFlags
+-            )}
++        script =
++          let
++            target = escapeShellArg cfg.targetUrl;
++            extra = escapeShellArgs ([ "--archive-dir" stateDirectory ] ++ cfg.extraFlags);
++            dup = "${pkgs.duplicity}/bin/duplicity";
++          in
++          ''
++            set -x
++            ${dup} cleanup ${target} --force ${extra}
++            ${lib.optionalString (cfg.cleanup.maxAge != null) "${dup} remove-older-than ${lib.escapeShellArg cfg.cleanup.maxAge} ${target} --force ${extra}"}
++            ${lib.optionalString (cfg.cleanup.maxFull != null) "${dup} remove-all-but-n-full ${toString cfg.cleanup.maxFull} ${target} --force ${extra}"}
++            exec ${dup} incr ${lib.escapeShellArgs (
++              [ cfg.root cfg.targetUrl ]
++              ++ concatMap (p: [ "--include" p ]) cfg.include
++              ++ concatMap (p: [ "--exclude" p ]) cfg.exclude
++              )} ${extra}
            '';
++        serviceConfig = {
            PrivateTmp = true;
            ProtectSystem = "strict";
-@@ -130,7 +133,7 @@ in {
-     assertions = singleton {
-       # Duplicity will fail if the last file selection option is an include. It
-       # is not always possible to detect but this simple case can be caught.
--      assertion = cfg.include != [] -> cfg.exclude != [] || cfg.extraFlags != [];
-+      assertion = cfg.include != [ ] -> cfg.exclude != [ ] || cfg.extraFlags != [ ];
-       message = ''
-         Duplicity will fail if you only specify included paths ("Because the
-         default is to include all files, the expression is redundant. Exiting
+           ProtectHome = "read-only";
