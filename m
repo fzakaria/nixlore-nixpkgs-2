@@ -1,27 +1,17 @@
-From: "greizgh" <greizgh@users.noreply.github.com>
+From: "iko-soy" <iko-soy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Sun, 25 Apr 2021 10:10:15 +0000
-Message-ID: <119719.rc619789259@nixpkgs.nixlore.dev>
-In-Reply-To: <119719.rc619717137@nixpkgs.nixlore.dev>
-References: <119719@nixpkgs.nixlore.dev> <119719.rc619717137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] runLaTeX: added dependency search path argument.
+Date: Sun, 25 Apr 2021 10:49:48 +0000
+Message-ID: <119883.c826303231@nixpkgs.nixlore.dev>
+In-Reply-To: <119883@nixpkgs.nixlore.dev>
+References: <119883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r619789259
-X-GitHub-Login: greizgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119883#issuecomment-826303231
+X-GitHub-Login: iko-soy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/seafile-server/oniguruma.nix b/pkgs/servers/seafile-server/oniguruma.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "oniguruma";
-> +  version = "unstable-2021-04-23";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "haiwen";
-> +    repo = "libevhtp";
-> +    rev = "18c649203f009ef1d77d6f8301eba09af3777adf";
+*Turns out*, calling `toString` on a path actually converts to a string referring to the source file (not in `/nix/store`). So, this PR is very much broken. I am not planning to fix it any time soon.
 
-Thank you for this, we now rely on upstream libevthp.
+The way I resolved the issue in my particular use case was by explicitly specifying all files in `extraFiles`.
