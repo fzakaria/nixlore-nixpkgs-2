@@ -1,17 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: add version check to passthru.tests
-Date: Sat, 24 Apr 2021 23:54:13 +0000
-Message-ID: <119636.r644075555@nixpkgs.nixlore.dev>
-In-Reply-To: <119636@nixpkgs.nixlore.dev>
-References: <119636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgsync: init at 0.6.6
+Date: Sun, 25 Apr 2021 02:19:55 +0000
+Message-ID: <119884.r644082680@nixpkgs.nixlore.dev>
+In-Reply-To: <119884@nixpkgs.nixlore.dev>
+References: <119884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119636#pullrequestreview-644075555
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119884#pullrequestreview-644082680
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-generally looks good
+Reviewed-by: marsam <marsam@users.noreply.github.com>
