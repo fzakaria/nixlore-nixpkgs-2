@@ -1,34 +1,36 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "Robbert Gurdeep Singh" <git@beardhatcode.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] languagetool: 5.2 -> 5.3
-Date: Sun, 25 Apr 2021 13:34:50 +0000
-Message-ID: <120598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] languagetool: 5.2 -> 5.3
+Date: Sun, 25 Apr 2021 13:34:51 +0000
+Message-ID: <120598.patch.024b4917eb9c@nixpkgs.nixlore.dev>
+In-Reply-To: <120598@nixpkgs.nixlore.dev>
+References: <120598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120598/commits/024b4917eb9cd8ac094a365e724a7e83ea2584bd
 X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A new version was released :
-https://github.com/languagetool-org/languagetool/blob/v5.3/languagetool-standalone/CHANGES.md
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date (no changes needed)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120598
-base-commit: 632292a4dba333fecd7ed2b3d5664ae3ade2a779
+ pkgs/tools/text/languagetool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/languagetool/default.nix b/pkgs/tools/text/languagetool/default.nix
+index 90ddd5b69290..57c46aab3813 100644
+--- a/pkgs/tools/text/languagetool/default.nix
++++ b/pkgs/tools/text/languagetool/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "LanguageTool";
+-  version = "5.2";
++  version = "5.3";
+ 
+   src = fetchzip {
+     url = "https://www.languagetool.org/download/${pname}-${version}.zip";
+-    sha256 = "1fz3rxqg5z2jxbalraz8lwkzj0jh69zzfmf3vpwywilvl7xlhdrd";
++    sha256 = "1km20ajqb65vkhkrf94zy5srcss66ix8padp7ng59pa8pj11wmi2";
+   };
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ jre ];
