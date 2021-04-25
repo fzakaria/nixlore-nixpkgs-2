@@ -1,19 +1,32 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "jupblb" <jupblb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vls: init at 0.7.2
-Date: Sun, 25 Apr 2021 19:19:48 +0000
-Message-ID: <120599.r644172818@nixpkgs.nixlore.dev>
-In-Reply-To: <120599@nixpkgs.nixlore.dev>
-References: <120599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.gruvbox-nvim: init at 2021-04-23
+Date: Sun, 25 Apr 2021 19:21:02 +0000
+Message-ID: <120629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120599#pullrequestreview-644172818
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120629
+X-GitHub-Login: jupblb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Added https://github.com/npxbr/gruvbox.nvim along with an override for it's dependency, https://github.com/rktjmp/lush.nvim (see https://github.com/npxbr/gruvbox.nvim#installing)
 
-Confirmed that the LSP server is able to do completion. LGTM.
+###### Things done
 
-Reviewed-by: midchildan <midchildan@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120629
+base-commit: 77485293df3fdbb5a44d7a560adbefdc377dccda
