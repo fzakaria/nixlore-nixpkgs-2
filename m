@@ -1,15 +1,23 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graalvmce: 21.0.0 -> 21.2.0
-Date: Sun, 25 Apr 2021 15:00:25 +0000
-Message-ID: <120072.c826338502@nixpkgs.nixlore.dev>
-In-Reply-To: <120072@nixpkgs.nixlore.dev>
-References: <120072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add build target support
+Date: Sun, 25 Apr 2021 15:06:55 +0000
+Message-ID: <120249.rc619830406@nixpkgs.nixlore.dev>
+In-Reply-To: <120249.rc619773920@nixpkgs.nixlore.dev>
+References: <120249@nixpkgs.nixlore.dev> <120249.rc619773920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120072#issuecomment-826338502
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120249#discussion_r619830406
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that's what I thought, I'll try that
+> diff --git a/pkgs/test/haskell-setBuildTarget/default.nix b/pkgs/test/haskell-setBuildTarget/default.nix
+> @@ -0,0 +1,26 @@
+> +{ pkgs, haskellPackages }: with pkgs.haskell.lib;
+> +
+> +
+> +let
+> +  drv     = haskellPackages.callCabal2nix "haskell-setBuildTarget" ./. {};
+
+The error message is an import failure of a store path, so that's precisely the ifd failure :)
