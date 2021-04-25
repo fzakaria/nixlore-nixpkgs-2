@@ -1,37 +1,76 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.{h2, hpack}: init at 0.8.0
-Date: Sun, 25 Apr 2021 14:49:30 +0000
-Message-ID: <120606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.hpack: init at 0.8.0
+Date: Sun, 25 Apr 2021 14:49:31 +0000
+Message-ID: <120606.patch.9ef22e7acf44@nixpkgs.nixlore.dev>
+In-Reply-To: <120606@nixpkgs.nixlore.dev>
+References: <120606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120606/commits/9ef22e7acf445a22ff6a9cb17b850ad15121b707
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Dependencies of `git-paf` 3.4.0.
-
-Mostly based on <https://github.com/anmonteiro/nix-overlays/blob/master/ocaml/h2/default.nix>. I want to add the other h2-* packages as well, but not motivated currently since this also entails packaging all gluten-* packages.
-
-@anmonteiro I'd be happy to add you as maintainer as well if you want to.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120606
-base-commit: e6b6b82d799cb61d4d0b894aedd5bec62f5c6822
+ .../ocaml-modules/hpack/default.nix           | 37 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/hpack/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/hpack/default.nix b/pkgs/development/ocaml-modules/hpack/default.nix
+new file mode 100644
+index 000000000000..ec967312b874
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/hpack/default.nix
+@@ -0,0 +1,37 @@
++{ buildDunePackage
++, lib
++, fetchurl
++, angstrom
++, faraday
++}:
++
++buildDunePackage rec {
++  pname = "hpack";
++  version = "0.8.0";
++
++  src = fetchurl {
++    url = "https://github.com/anmonteiro/ocaml-h2/releases/download/${version}/h2-${version}.tbz";
++    sha256 = "0qcn3yvyz0h419fjg9nb20csfmwmh3ihz0zb0jfzdycf5w4mlry6";
++  };
++
++  useDune2 = true;
++  minimumOCamlVersion = "4.04";
++
++  propagatedBuildInputs = [
++    angstrom
++    faraday
++  ];
++
++  # circular dependency
++  doCheck = false;
++
++  meta = {
++    license = lib.licenses.bsd3;
++    description = "An HPACK (Header Compression for HTTP/2) implementation in OCaml";
++    homepage = "https://github.com/anmonteiro/ocaml-h2";
++    maintainers = with lib.maintainers; [
++      sternenseemann
++      anmonteiro
++    ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index d8c1f2d3e403..47321775fc05 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -413,6 +413,8 @@ let
+ 
+     hmap = callPackage ../development/ocaml-modules/hmap { };
+ 
++    hpack = callPackage ../development/ocaml-modules/hpack { };
++
+     hxd = callPackage ../development/ocaml-modules/hxd { };
+ 
+     imagelib = callPackage ../development/ocaml-modules/imagelib { };
