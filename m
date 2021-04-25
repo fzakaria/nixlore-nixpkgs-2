@@ -1,27 +1,25 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.openshift: init at 0.12.0
-Date: Sun, 25 Apr 2021 11:18:17 +0000
-Message-ID: <119960.rc619798448@nixpkgs.nixlore.dev>
-In-Reply-To: <119960.rc616843214@nixpkgs.nixlore.dev>
-References: <119960@nixpkgs.nixlore.dev> <119960.rc616843214@nixpkgs.nixlore.dev>
+Date: Sun, 25 Apr 2021 11:23:09 +0000
+Message-ID: <119960.c826307738@nixpkgs.nixlore.dev>
+In-Reply-To: <119960@nixpkgs.nixlore.dev>
+References: <119960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119960#discussion_r619798448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119960#issuecomment-826307738
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-string-utils/default.nix b/pkgs/development/python-modules/python-string-utils/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "python-string-utils";
-> +  version = "1.0.0";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "sha256-3PkGCwPwdkfApgNAjciwP4B/O1SgXG4Z6xRGAlb6wMs=";
-> +  };
-
-tests are nbot bundled via pypi, I added a doCheck = false; with a comment to explain this. I've added the import check
+dunno if it is transient but seems like there is an issue with fetchPypi / pypi
+```
+curl -L https://pypi.io/packages/source/o/openshift/openshift-0.12.0.tar.gz                                                                                                                                                                            ~/home
+<html>
+<head><title>504 Gateway Time-out</title></head>
+<body bgcolor="white">
+<center><h1>504 Gateway Time-out</h1></center>
+<hr><center>nginx/1.13.9</center>
+</body>
+</html>
+```
