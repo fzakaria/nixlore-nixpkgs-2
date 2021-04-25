@@ -1,15 +1,17 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.openshift: init at 0.12.0
-Date: Sun, 25 Apr 2021 13:13:18 +0000
-Message-ID: <119960.merged.1619356398@nixpkgs.nixlore.dev>
-In-Reply-To: <119960@nixpkgs.nixlore.dev>
-References: <119960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] runLaTeX: added dependency search path argument.
+Date: Sun, 25 Apr 2021 14:11:41 +0000
+Message-ID: <119883.c826331292@nixpkgs.nixlore.dev>
+In-Reply-To: <119883@nixpkgs.nixlore.dev>
+References: <119883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119960
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119883#issuecomment-826331292
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e9671b6cb2341af2b3db9c8461aaf066239f7dc.
+> _Turns out_, calling `toString` on a path actually converts to a string referring to the source file (not in `/nix/store`).
+
+Well, you could always replace `toString` with string interpolation `${}`. I still could not understand why did you need toString in the first place and haven't had time to look into that.
