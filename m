@@ -1,54 +1,36 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "Taeer Bar-Yam" <taeer@bar-yam.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsStatic: don't overwrite openssl version
-Date: Sun, 25 Apr 2021 15:22:10 +0000
-Message-ID: <120608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsStatic: don't overwrite openssl version
+Date: Sun, 25 Apr 2021 15:22:11 +0000
+Message-ID: <120608.patch.1d715c0614d4@nixpkgs.nixlore.dev>
+In-Reply-To: <120608@nixpkgs.nixlore.dev>
+References: <120608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120608/commits/1d715c0614d4ccb39b1307ed61d53004dc446373
 X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Right now pkgsStatic is clobbering the default openssl version, which causes problems when cross-compiling to windows.
-
-This is the expression I'm testing:
-```
-with import <nixpkgs> {
-  inherit system;
-  crossSystem = {
-    config = "x86_64-w64-mingw32";
-    libc = "msvcrt";
-  };
-
-  config = {
-    allowUnsupportedSystem = true;
-    permittedInsecurePackages = [
-      "openssl-1.0.2u"
-    ];
-  };
-  crossOverlays = [(self: super: {
-    openssl_1_0_2 = super.openssl_1_0_2.override { withPerl = false; };
-  })];
-};
-
-pkgsStatic.openssl
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120608
-base-commit: 9fecb15e9fdeb67966176e308c3d52d405985672
+ pkgs/top-level/static.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
+index 3cddcde603d8..eec444473eca 100644
+--- a/pkgs/top-level/static.nix
++++ b/pkgs/top-level/static.nix
+@@ -110,8 +110,11 @@ in {
+     if set ? overrideScope' then set.overrideScope' ocamlStaticAdapter else set
+   ) super.ocaml-ng;
+ 
+-  openssl = super.openssl_1_1.overrideAttrs (o: {
+-    # OpenSSL doesn't like the `--enable-static` / `--disable-shared` flags.
++  # OpenSSL doesn't like the `--enable-static` / `--disable-shared` flags.
++  openssl_1_0_2 = super.openssl_1_0_2.overrideAttrs (o: {
++    configureFlags = (removeUnknownConfigureFlags o.configureFlags);
++  });
++  openssl_1_1 = super.openssl_1_1.overrideAttrs (o: {
+     configureFlags = (removeUnknownConfigureFlags o.configureFlags);
+   });
+ 
