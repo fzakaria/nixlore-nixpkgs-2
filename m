@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.hydrus: 434 -> 436
-Date: Sun, 25 Apr 2021 07:27:26 +0000
-Message-ID: <120451.merged.1619335646@nixpkgs.nixlore.dev>
-In-Reply-To: <120451@nixpkgs.nixlore.dev>
-References: <120451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] configuration-ghc-9.0.x.nix: patch newer alex
+Date: Sun, 25 Apr 2021 07:32:19 +0000
+Message-ID: <120535.c826274326@nixpkgs.nixlore.dev>
+In-Reply-To: <120535@nixpkgs.nixlore.dev>
+References: <120535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120451
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120535#issuecomment-826274326
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36ef250562a6bcd382117c9a530e33205c47c245.
+Looks good to me, this at least builds on x86_64 linux.
+
+Thanks!
