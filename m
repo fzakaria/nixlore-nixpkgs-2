@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 101: subversion-1.9.12: 1 advisory [7.5]
-Date: Sun, 25 Apr 2021 07:47:16 +0000
-Message-ID: <120420.c826276232@nixpkgs.nixlore.dev>
-In-Reply-To: <120420@nixpkgs.nixlore.dev>
-References: <120420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tensorflow: mark as requiring big-parallel
+Date: Sun, 25 Apr 2021 07:50:26 +0000
+Message-ID: <120483.merged.1619337026@nixpkgs.nixlore.dev>
+In-Reply-To: <120483@nixpkgs.nixlore.dev>
+References: <120483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120420#issuecomment-826276232
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120483
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ckauhaus This doesn't affect nixos-unstable since `subversion19` has been removed there. Why did you scan a commit from March 19 for nixos-unstable?
+Merged into master as 441f8ef8e4fc5542ad2a6d90d1dbadc0797b2341.
