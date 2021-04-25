@@ -1,36 +1,26 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ffmpeg: add support for libsrt
-Date: Sun, 25 Apr 2021 04:37:33 +0000
-Message-ID: <120577.c826252511@nixpkgs.nixlore.dev>
-In-Reply-To: <120577@nixpkgs.nixlore.dev>
-References: <120577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] RFC: nixos/borgbackup: run as DynamicUser
+Date: Sun, 25 Apr 2021 04:53:41 +0000
+Message-ID: <120571.rc619749919@nixpkgs.nixlore.dev>
+In-Reply-To: <120571.patch.a2bfcf153966@nixpkgs.nixlore.dev>
+References: <120571@nixpkgs.nixlore.dev> <120571.patch.a2bfcf153966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120577#issuecomment-826252511
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120571#discussion_r619749919
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@colemickens Your flake builds without srt support as it uses ffmpeg_4, usage of it is what prompted me to go down the rabbit hole, recompiling with ffmpeg-full of course works.
+> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+> @@ -78,8 +76,13 @@ let
+>        ];
+>        script = mkBackupScript cfg;
+>        serviceConfig = {
+> -        User = cfg.user;
+> -        Group = cfg.group;
+> +        ExecStartPre = "+${pkgs.writeShellScript "borgbackup-pre-${name}" cfg.preHook}";
+> +        ExecStopPost = "+${pkgs.writeShellScript "borgbackup-post-${name}" cfg.postHook}";
 
-[Here's some docs](https://obsproject.com/wiki/Streaming-With-SRT-Protocol) on how to use SRT in obs-studio if you'd like to play.
-
-https://github.com/colemickens/nixpkgs-wayland/blob/f198492e2c92c3d2ecd821ffae636aa4073f01b2/flake.nix#L96-L97
-
-```diff
-diff --git a/flake.nix b/flake.nix
-index 6f8bc47f..2638b52d 100644
---- a/flake.nix
-+++ b/flake.nix
-@@ -94,7 +94,7 @@
-             i3status-rust    = prev.callPackage ./pkgs/i3status-rust {};
-             neatvnc = prev.callPackage ./pkgs/neatvnc {};
-             obs-studio = prev.libsForQt5.callPackage ./pkgs/obs-studio {
--              ffmpeg = prev.ffmpeg_4;
-+              ffmpeg = prev.ffmpeg-full;
-               vlc = prev.vlc;
-             };
-             wlfreerdp = prev.callPackage ./pkgs/wlfreerdp {
-
-```
+post hooks are also used for monitoring. Is there a way to still get `exitStatus` in this case? I currently do this: https://github.com/Mic92/dotfiles/blob/e22911ae4d929bc91316a2c4a4112ad175b5bc77/nixos/matchbox/modules/borgbackup.nix#L34
+Is ExecStopPost executed in both the error and success case?
