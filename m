@@ -1,35 +1,35 @@
 From: "Philipp Kern" <pkern@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] jitsi-videobridge: 2.1-416-g2f43d1b4 -> 2.1-478-gc6da57bd
-Date: Sun, 25 Apr 2021 10:11:30 +0000
-Message-ID: <120583.patch.71862e66cd9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] jicofo: 1.0-690 -> 1.0-740
+Date: Sun, 25 Apr 2021 10:11:31 +0000
+Message-ID: <120583.patch.33d421b6625d@nixpkgs.nixlore.dev>
 In-Reply-To: <120583@nixpkgs.nixlore.dev>
 References: <120583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120583/commits/71862e66cd9ebfc1e17961970bce1eadce487799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120583/commits/33d421b6625dcd65f56e19dc515ece0243f11924
 X-GitHub-Login: pkern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/jitsi-videobridge/default.nix | 4 ++--
+ pkgs/servers/jicofo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/jitsi-videobridge/default.nix b/pkgs/servers/jitsi-videobridge/default.nix
-index 35cd6906012d..8641bcb78f83 100644
---- a/pkgs/servers/jitsi-videobridge/default.nix
-+++ b/pkgs/servers/jitsi-videobridge/default.nix
+diff --git a/pkgs/servers/jicofo/default.nix b/pkgs/servers/jicofo/default.nix
+index 49e40713a0a4..bcbd5389af30 100644
+--- a/pkgs/servers/jicofo/default.nix
++++ b/pkgs/servers/jicofo/default.nix
 @@ -2,10 +2,10 @@
  
  let
-   pname = "jitsi-videobridge2";
--  version = "2.1-416-g2f43d1b4";
-+  version = "2.1-478-gc6da57bd";
+   pname = "jicofo";
+-  version = "1.0-690";
++  version = "1.0-740";
    src = fetchurl {
      url = "https://download.jitsi.org/stable/${pname}_${version}-1_all.deb";
--    sha256 = "0s9wmbba1nlpxaawzmaqg92882y5sfs2ws64w5sqvpi7n77hy54m";
-+    sha256 = "1z439nmjl42gigl1xraw5s9f58fj1nmv4nqalqd5li4sgym368n8";
+-    sha256 = "1w5nz2p6scd7w0ac93vhxlk5i8in5160c0icwl27m4x4km9xf6al";
++    sha256 = "1p590n0l7xn27zkbmlp5pzdxp51dmwc0my2zwaj9cpnxqq7cdj23";
    };
  in
  stdenv.mkDerivation {
