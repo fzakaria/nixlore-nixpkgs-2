@@ -1,28 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink: 2.0.0 -> 2.1.1
-Date: Sun, 25 Apr 2021 14:44:57 +0000
-Message-ID: <120601.c826336130@nixpkgs.nixlore.dev>
-In-Reply-To: <120601@nixpkgs.nixlore.dev>
-References: <120601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] RFC: nixos/borgbackup: run as DynamicUser
+Date: Sun, 25 Apr 2021 14:45:16 +0000
+Message-ID: <120571.c826336176@nixpkgs.nixlore.dev>
+In-Reply-To: <120571@nixpkgs.nixlore.dev>
+References: <120571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120601#issuecomment-826336130
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120571#issuecomment-826336176
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120601` at 42cca18c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> > If we're already touching this service, let's split repos and jobs into two different files.
+> 
+> I consider this orthogonal to the idea of this pull request, but I can certainly do that, when everything else is fleshed out.
 
-  2 packages built successfully:
-
-- streamlink
-- streamlink-twitch-gui-bin
-
---------
-
-Result of `nixpkgs-review pr 120601` at 42cca18c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- streamlink
+I can just do it in a different pull request, once this one is merged.
