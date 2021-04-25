@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-review: 2.0.0 -> 2.1.0
-Date: Sun, 25 Apr 2021 13:13:52 +0000
-Message-ID: <120485.merged.1619356432@nixpkgs.nixlore.dev>
-In-Reply-To: <120485@nixpkgs.nixlore.dev>
-References: <120485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [release-20.09] steamPackages.steam: 1.0.0.69 -> 1.0.0.70
+Date: Sun, 25 Apr 2021 13:14:42 +0000
+Message-ID: <120554.c826322790@nixpkgs.nixlore.dev>
+In-Reply-To: <120554@nixpkgs.nixlore.dev>
+References: <120554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120485
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120554#issuecomment-826322790
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 632292a4dba333fecd7ed2b3d5664ae3ade2a779.
+Yeah, don't mind me though. If it works for someone else we shouldn't hold this back due to faulty LD_PRELOAD shenanigans.
