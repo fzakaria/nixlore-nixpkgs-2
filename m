@@ -1,36 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/rspamd: Fix CapabilityBoundingSet option
-Date: Sun, 25 Apr 2021 18:29:13 +0000
-Message-ID: <120620.patch.6f358fa1d48d@nixpkgs.nixlore.dev>
-In-Reply-To: <120620@nixpkgs.nixlore.dev>
-References: <120620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kile-wl: init at unstable-2021-04-22
+Date: Sun, 25 Apr 2021 18:31:59 +0000
+Message-ID: <120621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120620/commits/6f358fa1d48d162b529635b7e137ea562b236621
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120621
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An empty list results in no CapabilityBoundingSet at all, an empty
-string however will set `CapabilityBoundingSet=`, which represents a
-closed set.
+###### Motivation for this change
 
-Related: #120617
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/mail/rspamd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/mail/rspamd.nix b/nixos/modules/services/mail/rspamd.nix
-index 2f9d28195bd8..473ddd52357d 100644
---- a/nixos/modules/services/mail/rspamd.nix
-+++ b/nixos/modules/services/mail/rspamd.nix
-@@ -410,7 +410,7 @@ in
-         StateDirectoryMode = "0700";
- 
-         AmbientCapabilities = [];
--        CapabilityBoundingSet = [];
-+        CapabilityBoundingSet = "";
-         DevicePolicy = "closed";
-         LockPersonality = true;
-         NoNewPrivileges = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/120621
+base-commit: e035c1b4172005931ca890c160cfcbdcc0a9609a
