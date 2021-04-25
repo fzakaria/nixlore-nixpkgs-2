@@ -1,49 +1,34 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] subversion19: mark as insecure
-Date: Sun, 25 Apr 2021 07:58:54 +0000
-Message-ID: <120580.patch.d720c1001e9f@nixpkgs.nixlore.dev>
-In-Reply-To: <120580@nixpkgs.nixlore.dev>
-References: <120580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdb: 10.1 -> 10.2
+Date: Sun, 25 Apr 2021 08:51:21 +0000
+Message-ID: <120581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120580/commits/d720c1001e9fa9409799d62198126462f70f8038
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120581
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/subversion/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
-index c045c9378836..275a196231c5 100644
---- a/pkgs/applications/version-management/subversion/default.nix
-+++ b/pkgs/applications/version-management/subversion/default.nix
-@@ -17,7 +17,7 @@ assert javahlBindings -> jdk != null && perl != null;
- 
- let
- 
--  common = { version, sha256, extraBuildInputs ? [ ] }: stdenv.mkDerivation (rec {
-+  common = { version, sha256, extraBuildInputs ? [ ], knownVulnerabilities ? [ ] }: stdenv.mkDerivation (rec {
-     inherit version;
-     pname = "subversion";
- 
-@@ -101,6 +101,7 @@ let
-       homepage = "http://subversion.apache.org/";
-       maintainers = with maintainers; [ eelco lovek323 ];
-       platforms = platforms.linux ++ platforms.darwin;
-+      inherit knownVulnerabilities;
-     };
- 
-   } // stdenv.lib.optionalAttrs stdenv.isDarwin {
-@@ -114,6 +115,9 @@ in {
-   subversion19 = common {
-     version = "1.9.12";
-     sha256 = "15z33gdnfiqblm5515020wfdwnp2837r3hnparava6m2fgyiafiw";
-+    knownVulnerabilities = [
-+      "https://subversion.apache.org/security/CVE-2020-17525-advisory.txt"
-+    ];
-   };
- 
-   subversion_1_10 = common {
+###### Motivation for this change
+See https://sourceware.org/pipermail/gdb/2021-April/049400.html for
+release announcement
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120581
+base-commit: 92003c2ff7446e24895d33c12d35a4f2573ed384
