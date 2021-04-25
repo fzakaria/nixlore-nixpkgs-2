@@ -1,31 +1,36 @@
-From: "andreisergiu98" <andreisergiu98@users.noreply.github.com>
+From: "Andrei Pampu" <pampu.s.andrei@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sonarr: 3.0.5.1144 -> 3.0.6.1196
-Date: Sun, 25 Apr 2021 19:55:42 +0000
-Message-ID: <120632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sonarr: 3.0.5.1144 -> 3.0.6.1196
+Date: Sun, 25 Apr 2021 19:55:43 +0000
+Message-ID: <120632.patch.cdd61f4b713c@nixpkgs.nixlore.dev>
+In-Reply-To: <120632@nixpkgs.nixlore.dev>
+References: <120632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120632/commits/cdd61f4b713c6e923159646641928ec015bf0d85
 X-GitHub-Login: andreisergiu98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120632
-base-commit: e035c1b4172005931ca890c160cfcbdcc0a9609a
+ pkgs/servers/sonarr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sonarr/default.nix b/pkgs/servers/sonarr/default.nix
+index cdaa96464e7b..2ffbbb270237 100644
+--- a/pkgs/servers/sonarr/default.nix
++++ b/pkgs/servers/sonarr/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sonarr";
+-  version = "3.0.5.1144";
++  version = "3.0.6.1196";
+ 
+   src = fetchurl {
+     url = "https://download.sonarr.tv/v3/main/${version}/Sonarr.main.${version}.linux.tar.gz";
+-    sha256 = "1ajqh3hvjfsbs6rb2f8dnndxsycmlzamp0cwjwkh1j2dinbzdbvp";
++    sha256 = "10fm5s1ayjmj0ip5510rb0nfh08gdaxin0xf2f3qw1z5kxys88fm";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
