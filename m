@@ -1,19 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] RFC: nixos/borgbackup: run as DynamicUser
-Date: Sun, 25 Apr 2021 13:40:04 +0000
-Message-ID: <120571.c826326425@nixpkgs.nixlore.dev>
-In-Reply-To: <120571@nixpkgs.nixlore.dev>
-References: <120571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple-http-server: init at 0.6.1
+Date: Sun, 25 Apr 2021 13:40:11 +0000
+Message-ID: <120587.c826326446@nixpkgs.nixlore.dev>
+In-Reply-To: <120587@nixpkgs.nixlore.dev>
+References: <120587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120571#issuecomment-826326425
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120587#issuecomment-826326446
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But we could just set DynamicUser only if user is not set.
+Result of `nixpkgs-review pr 120587` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The logic could be, that if you set `cfg.user` or `cfg.group` we don't set the cap for you, because you clearly want to constrain things manually, but instead set `ReadOnlyPaths` for `cfg.paths`.
+  1 package built:
 
-If you didn't set any of that we run as `DynamicUser` and you can read whatever path.
+- simple-http-server
