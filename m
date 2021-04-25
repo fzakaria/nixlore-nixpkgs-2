@@ -1,30 +1,54 @@
-From: "Andrei Pampu" <pampu.s.andrei@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/ombi: set ombi as system user
-Date: Sun, 25 Apr 2021 20:08:59 +0000
-Message-ID: <120637.patch.e88bf5f13b0e@nixpkgs.nixlore.dev>
-In-Reply-To: <120637@nixpkgs.nixlore.dev>
-References: <120637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonarr: 3.0.5.1144 -> 3.0.6.1196
+Date: Sun, 25 Apr 2021 20:10:13 +0000
+Message-ID: <120632.c826382695@nixpkgs.nixlore.dev>
+In-Reply-To: <120632@nixpkgs.nixlore.dev>
+References: <120632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120637/commits/e88bf5f13b0eb099a66a3aa5a95f1e13eb1a10c4
-X-GitHub-Login: andreisergiu98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120632#issuecomment-826382695
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/ombi.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 120632` at cdd61f4b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/misc/ombi.nix b/nixos/modules/services/misc/ombi.nix
-index 83f433e0be4a..b5882168e519 100644
---- a/nixos/modules/services/misc/ombi.nix
-+++ b/nixos/modules/services/misc/ombi.nix
-@@ -70,6 +70,7 @@ in {
- 
-     users.users = mkIf (cfg.user == "ombi") {
-       ombi = {
-+        isSystemUser = true;
-         group = cfg.group;
-         home = cfg.dataDir;
-       };
+  1 package built successfully:
+
+- sonarr
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/sonarr/default.nix:14:3:
+```
+   |
+14 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 120632` at cdd61f4b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- sonarr <https://gist.github.com/257905019082240037a7af9efac2204c>
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/sonarr/default.nix:14:3:
+```
+   |
+14 |   installPhase = ''
+   |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
