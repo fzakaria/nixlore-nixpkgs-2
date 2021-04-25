@@ -1,37 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: patches: use correct CVE numbers for CVE-2021-20221 & CVE-2021-20181
-Date: Sun, 25 Apr 2021 18:12:36 +0000
-Message-ID: <120616.patch.5b0b678a3110@nixpkgs.nixlore.dev>
-In-Reply-To: <120616@nixpkgs.nixlore.dev>
-References: <120616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add patches for many CVEs
+Date: Sun, 25 Apr 2021 18:15:34 +0000
+Message-ID: <120591.c826366317@nixpkgs.nixlore.dev>
+In-Reply-To: <120591@nixpkgs.nixlore.dev>
+References: <120591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120616/commits/5b0b678a31100332903324f434e1d4f053a5f404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120591#issuecomment-826366317
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/qemu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index d01af5dddb83..a10b8bd4b287 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -90,12 +90,12 @@ stdenv.mkDerivation rec {
-       sha256 = "0sj0kr0g6jalygr5mb9i17fgr491jzaxvk3dvala0268940s01x9";
-     })
-     (fetchpatch {
--      name = "CVE-2020-20221.patch";
-+      name = "CVE-2021-20221.patch";
-       url = "https://sources.debian.org/data/main/q/qemu/1:5.2+dfsg-10/debian/patches/arm_gic-fix-interrupt-ID-in-GICD_SGIR-CVE-2021-20221.patch";
-       sha256 = "1iyvcw87hzlc57fg5l87vddqmch8iw2yghk0s125hk5shn1bygjq";
-     })
-     (fetchpatch {
--      name = "CVE-2020-20181.patch";
-+      name = "CVE-2021-20181.patch";
-       url = "https://sources.debian.org/data/main/q/qemu/1:5.2+dfsg-10/debian/patches/9pfs-Fully-restart-unreclaim-loop-CVE-2021-20181.patch";
-       sha256 = "149ifiazj6rn4d4mv2c7lcayq744fijsv5abxlb8bhbkj99wd64f";
-     })
+I got about halfway into backporting these fixes to 20.09's 5.1.0, but stopped because I'm not happy enough about them. It's one thing making them apply cleanly and compile, but there are very few tests (which we don't actually run for qemu) and I'm not confident our wider nixos tests even exercise half of the subsystems touched.
