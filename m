@@ -1,93 +1,31 @@
-From: "pennae" <github@quasiparticle.net>
+From: "andreisergiu98" <andreisergiu98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nix-containers: bind container units to machined and dbus
-Date: Sun, 25 Apr 2021 20:08:44 +0000
-Message-ID: <120636.patch.a35234cef89c@nixpkgs.nixlore.dev>
-In-Reply-To: <120636@nixpkgs.nixlore.dev>
-References: <120636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ombi: 4.0.1292 -> 4.0.1345
+Date: Sun, 25 Apr 2021 20:08:57 +0000
+Message-ID: <120637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120636/commits/a35234cef89ca32529dcfc8d0034e272950a57da
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120637
+X-GitHub-Login: andreisergiu98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-currently there's a race during system poweroff, between containers shutting
-down via machinectl and machined/dbus being stopped. if machined or dbus are
-stopped before the containers units can dispath their stop commands the commands
-fail, leaving the containers alive. systemd will ultimately kill them hard after
-the stop timeout, which can have unpleasant consequences.
----
- .../virtualisation/nixos-containers.nix       |  8 ++++-
- nixos/tests/containers-shutdown.nix           | 36 +++++++++++++++++++
- 2 files changed, 43 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/containers-shutdown.nix
+###### Motivation for this change
 
-diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-index f15d58758412..4001f4e38e53 100644
---- a/nixos/modules/virtualisation/nixos-containers.nix
-+++ b/nixos/modules/virtualisation/nixos-containers.nix
-@@ -737,6 +737,12 @@ in
-     unit = {
-       description = "Container '%i'";
- 
-+      # since the stop script uses machinectl we need both machined and dbus always available,
-+      # otherwise the stop script will fail and cause the entire container to be killed hard
-+      # after the stop timeout elapses.
-+      after    = [ "systemd-machined.service" "dbus.service" ];
-+      requires = [ "systemd-machined.service" "dbus.service" ];
-+
-       unitConfig.RequiresMountsFor = "/var/lib/containers/%i";
- 
-       path = [ pkgs.iproute2 ];
-@@ -788,7 +794,7 @@ in
-             {
-               wantedBy = [ "machines.target" ];
-               wants = [ "network.target" ];
--              after = [ "network.target" ];
-+              after = unit.after ++ [ "network.target" ];
-               restartTriggers = [
-                 containerConfig.path
-                 config.environment.etc."containers/${name}.conf".source
-diff --git a/nixos/tests/containers-shutdown.nix b/nixos/tests/containers-shutdown.nix
-new file mode 100644
-index 000000000000..996d99ddcb52
---- /dev/null
-+++ b/nixos/tests/containers-shutdown.nix
-@@ -0,0 +1,36 @@
-+import ./make-test-python.nix ({ pkgs, lib, ... }: {
-+  name = "containers-shutdown";
-+
-+  machine = { pkgs, ... }: {
-+    containers.autostart = {
-+      autoStart = true;
-+      config = {};
-+    };
-+
-+    containers.triggered = {
-+      config = {};
-+    };
-+  };
-+
-+  testScript = ''
-+    assert "autostart" in machine.succeed("nixos-container list")
-+    assert "triggered" in machine.succeed("nixos-container list")
-+
-+    machine.wait_for_unit("machines.target")
-+
-+    # stopping either machined or dbus must stop all containers.
-+
-+    machine.succeed("nixos-container start triggered")
-+    machine.systemctl("stop systemd-machined.service")
-+    machine.wait_until_fails("systemctl is-active systemd-machined.service")
-+    machine.fail("systemctl is-active container@active.service")
-+    machine.fail("systemctl is-active container@triggered.service")
-+
-+    machine.systemctl("start container@autostart.service")
-+    machine.succeed("nixos-container start triggered")
-+    machine.succeed("systemctl stop dbus.service")
-+    machine.wait_until_fails("systemctl is-active dbus.service")
-+    machine.fail("systemctl is-active container@active.service")
-+    machine.fail("systemctl is-active container@triggered.service")
-+  '';
-+})
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120637
+base-commit: 56d46af5d0a7746cf85351536238c1cb0f32a844
