@@ -1,15 +1,15 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpfi: fix download URL
-Date: Sun, 25 Apr 2021 22:45:29 +0000
-Message-ID: <120614.c826402015@nixpkgs.nixlore.dev>
-In-Reply-To: <120614@nixpkgs.nixlore.dev>
-References: <120614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/{opendkim,rspamd}: Fix CapabilityBoundingSet option
+Date: Sun, 25 Apr 2021 22:51:25 +0000
+Message-ID: <120620.c826402662@nixpkgs.nixlore.dev>
+In-Reply-To: <120620@nixpkgs.nixlore.dev>
+References: <120620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120614#issuecomment-826402015
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120620#issuecomment-826402662
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After applying https://github.com/NixOS/nixpkgs/pull/116365 and https://github.com/NixOS/nixpkgs/pull/120648, this PR will build fine.
+@GrahamcOfBorg test rspamd
