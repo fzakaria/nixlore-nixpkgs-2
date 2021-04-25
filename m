@@ -1,25 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/home-assistant: harden systemd service
-Date: Sun, 25 Apr 2021 11:19:37 +0000
-Message-ID: <120526.rc619798608@nixpkgs.nixlore.dev>
-In-Reply-To: <120526.rc619770151@nixpkgs.nixlore.dev>
-References: <120526@nixpkgs.nixlore.dev> <120526.rc619770151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tboot: 1.9.8 -> 1.10.1
+Date: Sun, 25 Apr 2021 11:33:28 +0000
+Message-ID: <120486.rc619800474@nixpkgs.nixlore.dev>
+In-Reply-To: <120486.rc619648369@nixpkgs.nixlore.dev>
+References: <120486@nixpkgs.nixlore.dev> <120486.rc619648369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120526#discussion_r619798608
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120486#discussion_r619800474
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-> @@ -251,16 +251,54 @@ in {
->          User = "hass";
->          Group = "hass";
->          Restart = "on-failure";
-> +        KillSignal = "SIGINT";
-> +
-> +        # Hardening
-> +        AmbientCapabilities = lib.mkForce [
+> diff --git a/pkgs/tools/security/tboot/default.nix b/pkgs/tools/security/tboot/default.nix
+> @@ -1,27 +1,23 @@
+> [...]
+>  
+>    enableParallelBuilding = true;
+>  
+> -  hardeningDisable = [ "pic" "stackprotector" ];
+> -
+> -  NIX_CFLAGS_COMPILE = [ "-Wno-error=address-of-packed-member" ];
+> +  preConfigure = ''
+> +    substituteInPlace tboot/Makefile --replace /usr/bin/perl ${perl}/bin/perl
 
-Yeah, could be. The `lib.mkForce` is a Copy/paste remainder of my local test setup.
+pkgsi686Linux.tboot builds.
