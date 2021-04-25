@@ -1,38 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "amanjeev" <amanjeev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conky: 1.12.1 -> 1.12.2
-Date: Sun, 25 Apr 2021 21:16:02 +0000
-Message-ID: <120647.patch.df6b666353d3@nixpkgs.nixlore.dev>
-In-Reply-To: <120647@nixpkgs.nixlore.dev>
-References: <120647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] semiphemeral: init at 0.6
+Date: Sun, 25 Apr 2021 21:16:55 +0000
+Message-ID: <120619.rc619879564@nixpkgs.nixlore.dev>
+In-Reply-To: <120619.rc619874574@nixpkgs.nixlore.dev>
+References: <120619@nixpkgs.nixlore.dev> <120619.rc619874574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120647/commits/df6b666353d33cbedf3960c2465d306a718a997b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120619#discussion_r619879564
+X-GitHub-Login: amanjeev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/conky/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/social/twitter/semiphemeral/default.nix b/pkgs/tools/social/twitter/semiphemeral/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +, buildPythonApplication
+> +, fetchPypi
+> +, click
+> +, sqlalchemy
+> +, flask
+> +, tweepy
+> +, colorama
+> +}:
 
-diff --git a/pkgs/os-specific/linux/conky/default.nix b/pkgs/os-specific/linux/conky/default.nix
-index 0e7eaa19b4de..9bd8890e7134 100644
---- a/pkgs/os-specific/linux/conky/default.nix
-+++ b/pkgs/os-specific/linux/conky/default.nix
-@@ -68,13 +68,13 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "conky";
--  version = "1.12.1";
-+  version = "1.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "brndnmtthws";
-     repo = "conky";
-     rev = "v${version}";
--    sha256 = "sha256-qQx9+Z1OAQlbHupflzHD5JV4NqedoF8A57F1+rPT3/o=";
-+    sha256 = "sha256-x6bR5E5LIvKWiVM15IEoUgGas/hcRp3F/O4MTOhVPb8=";
-   };
- 
-   postPatch = ''
+I am not sure if I understand.  This does not build. 
+
+```
+error: undefined variable 'click' at /home/aj/proj/nix-nixos/nixpkgs/pkgs/tools/social/twitter/semiphemeral/default.nix:16:29
+```
+
+Perhaps I need to remove this line 
+
+```
+propagatedBuildInputs = [ click sqlalchemy flask tweepy colorama ];
+```
+
+But I had added that because there were errors post-installation of `semiphemeral` not being able to find `click` ... etc.
