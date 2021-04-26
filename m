@@ -1,29 +1,35 @@
-From: "diogox" <diogox@users.noreply.github.com>
+From: "Diogo Xavier" <diogoxavierpinto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] frugal: init at 3.14.2
-Date: Mon, 26 Apr 2021 11:05:53 +0000
-Message-ID: <120721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add diogox
+Date: Mon, 26 Apr 2021 11:05:54 +0000
+Message-ID: <120721.patch.b8764372956f@nixpkgs.nixlore.dev>
+In-Reply-To: <120721@nixpkgs.nixlore.dev>
+References: <120721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120721/commits/b8764372956f0c96bf1618f03700207941ef606d
 X-GitHub-Login: diogox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120721
-base-commit: c89bf4519524a2cc428b7da12d64cb1f76503335
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4a481b5ecf09..413cbe79db90 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2433,6 +2433,12 @@
+     githubId = 8404455;
+     name = "Diego Lelis";
+   };
++  diogox = {
++    name = "Diogo Xavier";
++    email = "13244408+diogox@users.noreply.github.com";
++    github = "diogox";
++    githubId = 13244408;
++  };
+   dipinhora = {
+     email = "dipinhora+github@gmail.com";
+     github = "dipinhora";
