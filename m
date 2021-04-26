@@ -1,30 +1,48 @@
-From: "Alexander Bantyev" <balsoft@balsoft.ru>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] fixup! pipewire, nixos/pipewire: improve documentation
-Date: Mon, 26 Apr 2021 15:00:40 +0000
-Message-ID: <120748.patch.2e26b48f1cbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] pipewire: Fix tests
+Date: Mon, 26 Apr 2021 15:00:41 +0000
+Message-ID: <120748.patch.5f9fc34b3a10@nixpkgs.nixlore.dev>
 In-Reply-To: <120748@nixpkgs.nixlore.dev>
 References: <120748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120748/commits/2e26b48f1cbb71f2a1719188a0a18130b5183b59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120748/commits/5f9fc34b3a1075fc1cde2227817fd7b8216adbf9
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/desktops/pipewire/README.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/installed-tests/pipewire.nix           | 10 ++++++++++
+ pkgs/development/libraries/pipewire/test-paths.nix |  2 +-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/desktops/pipewire/README.md b/nixos/modules/services/desktops/pipewire/README.md
-index 0f6f9ff09a12..d461b521b1f0 100644
---- a/nixos/modules/services/desktops/pipewire/README.md
-+++ b/nixos/modules/services/desktops/pipewire/README.md
-@@ -1,6 +1,6 @@
- # Updating
+diff --git a/nixos/tests/installed-tests/pipewire.nix b/nixos/tests/installed-tests/pipewire.nix
+index f4154b5d2fd7..b04265658fcf 100644
+--- a/nixos/tests/installed-tests/pipewire.nix
++++ b/nixos/tests/installed-tests/pipewire.nix
+@@ -2,4 +2,14 @@
  
- 1. Update the version & hash in pkgs/development/libraries/pipewire/default.nix
--2. run `nix build -f /path/to/nixpkgs/checkout pipewire`
-+2. run `nix build -f /path/to/nixpkgs/checkout pipewire pipewire.mediaSession`
- 3. copy all JSON files from result/nix-support/etc/pipewire and result-mediaSession/nix-support/etc/pipewire/media-session.d to this directory, like this: `cp result/nix-support/etc/pipewire/* result-mediaSession/nix-support/etc/pipewire/media-session.d/* .`
- 4. add new files to the module config and passthru tests
+ makeInstalledTest {
+   tested = pkgs.pipewire;
++  testConfig = {
++    hardware.pulseaudio.enable = false;
++    services.pipewire = {
++      enable = true;
++      pulse.enable = true;
++      jack.enable = true;
++      alsa.enable = true;
++      alsa.support32Bit = true;
++    };
++  };
+ }
+diff --git a/pkgs/development/libraries/pipewire/test-paths.nix b/pkgs/development/libraries/pipewire/test-paths.nix
+index 11d00e7c2ca1..939b79686e3f 100644
+--- a/pkgs/development/libraries/pipewire/test-paths.nix
++++ b/pkgs/development/libraries/pipewire/test-paths.nix
+@@ -1,4 +1,4 @@
+-{ lib, runCommand, pipewire, paths-out, paths-lib }:
++{ lib, runCommand, pipewire, paths-out, paths-lib, paths-out-media-session }:
+ 
+ let
+   check-path = output: path: ''
