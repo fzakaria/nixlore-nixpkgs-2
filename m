@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable Xen PVH in Kernel
-Date: Sun, 25 Apr 2021 11:56:57 +0000
-Message-ID: <115182.closed.1619351817@nixpkgs.nixlore.dev>
-In-Reply-To: <115182@nixpkgs.nixlore.dev>
-References: <115182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwayland: 1.20.10 -> 21.1.1
+Date: Mon, 26 Apr 2021 08:57:08 +0000
+Message-ID: <115552.c826647693@nixpkgs.nixlore.dev>
+In-Reply-To: <115552@nixpkgs.nixlore.dev>
+References: <115552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115182
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115552#issuecomment-826647693
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/368
