@@ -1,36 +1,40 @@
 From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.lmdb: 1.1.1 -> 1.2.1
-Date: Mon, 26 Apr 2021 20:38:59 +0000
-Message-ID: <120785.patch.96dacf13c629@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lmdb: 0.9.28 -> 0.9.29
+Date: Mon, 26 Apr 2021 20:39:00 +0000
+Message-ID: <120785.patch.687563983352@nixpkgs.nixlore.dev>
 In-Reply-To: <120785@nixpkgs.nixlore.dev>
 References: <120785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120785/commits/96dacf13c629db8d6e628f60167939a5f5b93a61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120785/commits/687563983352b3b40a59f7fb857e8d843769ee60
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This has a fix for https://bugs.openldap.org/show_bug.cgi?id=9461,
+thus fixing pythonPackages.lmdb:
+https://github.com/jnwatson/py-lmdb/issues/278
 ---
- pkgs/development/python-modules/lmdb/default.nix | 4 ++--
+ pkgs/development/libraries/lmdb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lmdb/default.nix b/pkgs/development/python-modules/lmdb/default.nix
-index 6980ddcb010a..3e78626238a7 100644
---- a/pkgs/development/python-modules/lmdb/default.nix
-+++ b/pkgs/development/python-modules/lmdb/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/libraries/lmdb/default.nix b/pkgs/development/libraries/lmdb/default.nix
+index 229e82c323aa..d8d034b04b77 100644
+--- a/pkgs/development/libraries/lmdb/default.nix
++++ b/pkgs/development/libraries/lmdb/default.nix
+@@ -2,12 +2,12 @@
  
- buildPythonPackage rec {
+ stdenv.mkDerivation rec {
    pname = "lmdb";
--  version = "1.1.1";
-+  version = "1.2.1";
+-  version = "0.9.28";
++  version = "0.9.29";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "165cd1669b29b16c2d5cc8902b90fede15a7ee475c54d466f1444877a3f511ac";
-+    sha256 = "5f76a90ebd08922acca11948779b5055f7a262687178e9e94f4e804b9f8465bc";
+   src = fetchgit {
+     url = "https://git.openldap.org/openldap/openldap.git";
+     rev = "LMDB_${version}";
+-    sha256 = "012a8bs49cswsnzw7k4piis5b6dn4by85w7a7mai9i04xcjyy9as";
++    sha256 = "0airps4cd0d91nbgy7hgvifa801snxwxzwxyr6pdv61plsi7h8l3";
    };
  
-   buildInputs = [ lmdb ];
+   postUnpack = "sourceRoot=\${sourceRoot}/libraries/liblmdb";
