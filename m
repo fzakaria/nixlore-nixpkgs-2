@@ -1,32 +1,70 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] subversion: 1.12.2 -> 1.14.1
-Date: Mon, 26 Apr 2021 12:05:58 +0000
-Message-ID: <120731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] py3c: init at 1.3.1
+Date: Mon, 26 Apr 2021 12:05:59 +0000
+Message-ID: <120731.patch.e097d99f0daf@nixpkgs.nixlore.dev>
+In-Reply-To: <120731@nixpkgs.nixlore.dev>
+References: <120731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120731/commits/e097d99f0daf73e12048d66918a0c759d3cbd07a
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/120562#issuecomment-826599361
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120731
-base-commit: 7f9a5ad257a5cd57a45ae200ee0259403de16be2
+ pkgs/development/libraries/py3c/default.nix | 31 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/libraries/py3c/default.nix
+
+diff --git a/pkgs/development/libraries/py3c/default.nix b/pkgs/development/libraries/py3c/default.nix
+new file mode 100644
+index 000000000000..2a89161ef389
+--- /dev/null
++++ b/pkgs/development/libraries/py3c/default.nix
+@@ -0,0 +1,31 @@
++{ lib, stdenv, fetchFromGitHub, python2, python3 }:
++
++stdenv.mkDerivation rec {
++  pname = "py3c";
++  version = "1.3.1";
++
++  src = fetchFromGitHub {
++    owner = "encukou";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "04i2z7hrig78clc59q3i1z2hh24g7z1bfvxznlzxv00d4s57nhpi";
++  };
++
++  makeFlags = [
++    "prefix=${placeholder "out"}"
++  ];
++
++  doCheck = true;
++
++  checkInputs = [
++    python2
++    python3
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/encukou/py3c";
++    description = "Python 2/3 compatibility layer for C extensions";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ajs124 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2da323ce7088..1456529d7b2b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12028,6 +12028,8 @@ in
+   pypy27Packages = pypy27.pkgs;
+   pypy3Packages = pypy3.pkgs;
+ 
++  py3c = callPackage ../development/libraries/py3c { };
++
+   pythonManylinuxPackages = callPackage ./../development/interpreters/python/manylinux { };
+ 
+   update-python-libraries = callPackage ../development/interpreters/python/update-python-libraries { };
