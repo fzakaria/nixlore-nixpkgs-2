@@ -1,31 +1,95 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pylxd: fix build
-Date: Mon, 26 Apr 2021 09:10:13 +0000
-Message-ID: <120704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.mock-services: init at 0.3.1
+Date: Mon, 26 Apr 2021 09:10:14 +0000
+Message-ID: <120704.patch.84d3d95f564d@nixpkgs.nixlore.dev>
+In-Reply-To: <120704@nixpkgs.nixlore.dev>
+References: <120704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120704/commits/84d3d95f564d4fead92b975a3335898cbbf45b69
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120704
-base-commit: ee04d772e494e66c3748de3ba4620a35176172e7
+ .../python-modules/mock-services/default.nix  | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mock-services/default.nix
+
+diff --git a/pkgs/development/python-modules/mock-services/default.nix b/pkgs/development/python-modules/mock-services/default.nix
+new file mode 100644
+index 000000000000..2917b21dcfe4
+--- /dev/null
++++ b/pkgs/development/python-modules/mock-services/default.nix
+@@ -0,0 +1,56 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, fetchpatch
++, attrs
++, funcsigs
++, requests-mock
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "mock-services";
++  version = "0.3.1";
++
++  src = fetchFromGitHub {
++    owner = "peopledoc";
++    repo = "mock-services";
++    rev = version;
++    sha256 = "1rqyyfwngi1xsd9a81irjxacinkj1zf6nqfvfxhi55ky34x5phf9";
++  };
++
++  patches = [
++    # Fix issues due to internal API breaking in latest versions of requests-mock
++    (fetchpatch {
++      url = "https://github.com/peopledoc/mock-services/commit/88d3a0c9ef4dd7d5e011068ed2fdbbecc4a1a03a.patch";
++      sha256 = "0a4pwxr33kr525sp8q4mb4cr3n2b51mj2a3052lhg6brdbi4gnms";
++    })
++  ];
++
++  propagatedBuildInputs = [
++    attrs
++    funcsigs
++    requests-mock
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # require networking
++    "test_real_http_1"
++    "test_restart_http_mock"
++    "test_start_http_mock"
++    "test_stop_http_mock"
++  ];
++
++  pythonImportsCheck = [ "mock_services" ];
++
++  meta = with lib; {
++    description = "Mock an entire service API based on requests-mock";
++    homepage = "https://github.com/peopledoc/mock-services";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 439d4d8e4a5c..f5059edc63a5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4184,6 +4184,8 @@ in {
+ 
+   mock-open = callPackage ../development/python-modules/mock-open { };
+ 
++  mock-services = callPackage ../development/python-modules/mock-services { };
++
+   modeled = callPackage ../development/python-modules/modeled { };
+ 
+   moderngl = callPackage ../development/python-modules/moderngl { };
