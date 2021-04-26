@@ -1,33 +1,27 @@
-From: "JesusMtnez" <jesusmartinez93@gmail.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscx/scalameta-metals: 1.10.3 -> 1.10.4
-Date: Mon, 26 Apr 2021 03:54:42 +0000
-Message-ID: <120691.patch.d0a055fe90fc@nixpkgs.nixlore.dev>
-In-Reply-To: <120691@nixpkgs.nixlore.dev>
-References: <120691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inav-blackbox-tools: init at 2021-04-22
+Date: Mon, 26 Apr 2021 04:26:03 +0000
+Message-ID: <120573.rc619963945@nixpkgs.nixlore.dev>
+In-Reply-To: <120573.rc619784703@nixpkgs.nixlore.dev>
+References: <120573@nixpkgs.nixlore.dev> <120573.rc619784703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120691/commits/d0a055fe90fc86583cfddafb409e2807766ce11d
-X-GitHub-Login: JesusMtnez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120573#discussion_r619963945
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/inav-blackbox-tools/default.nix b/pkgs/tools/misc/inav-blackbox-tools/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "inav-blackbox-tools";
+> +  version = "2021-04-22";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "iNavFlight";
+> +    repo = "blackbox-tools";
+> +    rev = "0109e2fb9b44d593e60bca4cef4098d83c55c373";
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 72581f340a3b..15d280c07501 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -839,8 +839,8 @@ let
-         mktplcRef = {
-           name = "metals";
-           publisher = "scalameta";
--          version = "1.10.3";
--          sha256 = "0m4qm1z1j6gfqjjnxl8v48ga7zkaspjy3gcnkrch3aj4fyafjl09";
-+          version = "1.10.4";
-+          sha256 = "0q6zjpdi98png4vpzz39q85nxmsh3h1nnan58saz5rr83d6jgj89";
-         };
-         meta = {
-           license = lib.licenses.asl20;
+There's only been one commit since then, but it's an important bug fix (for me)! Given the very low rate of development there I'm not sure when to expect a new release.
