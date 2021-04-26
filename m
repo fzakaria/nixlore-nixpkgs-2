@@ -1,122 +1,118 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kgt: init at 2021-04-07
-Date: Mon, 26 Apr 2021 22:16:18 +0000
-Message-ID: <120795.patch.90805dcaf0f4@nixpkgs.nixlore.dev>
-In-Reply-To: <120795@nixpkgs.nixlore.dev>
-References: <120795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix grab-site and python3Packages.lmdb
+Date: Mon, 26 Apr 2021 22:17:19 +0000
+Message-ID: <120785.c827179335@nixpkgs.nixlore.dev>
+In-Reply-To: <120785@nixpkgs.nixlore.dev>
+References: <120785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120795/commits/90805dcaf0f47681e66a37b6269324c965b4adc2
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120785#issuecomment-827179335
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/kgt/default.nix | 81 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  4 ++
- 2 files changed, 85 insertions(+)
- create mode 100644 pkgs/development/tools/kgt/default.nix
+Result of `nixpkgs-review pr 120785` at 68756398 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/kgt/default.nix b/pkgs/development/tools/kgt/default.nix
-new file mode 100644
-index 000000000000..94f72ceac10b
---- /dev/null
-+++ b/pkgs/development/tools/kgt/default.nix
-@@ -0,0 +1,81 @@
-+{ lib, stdenv, fetchFromGitHub, bmake, cleanPackaging }:
-+
-+stdenv.mkDerivation {
-+  pname = "kgt";
-+  version = "2021-04-07";
-+
-+  src = fetchFromGitHub {
-+    owner = "katef";
-+    repo = "kgt";
-+    # 2021-04-07, no version tags (yet)
-+    rev = "a7cbc52d368e413a3f1212c0fafccc05b2a42606";
-+    sha256 = "1x6q30xb8ihxi26rzk3s2hqd827fim4l4wn3qq252ibrwcq6lqyj";
-+    fetchSubmodules = true;
-+  };
-+
-+  outputs = [ "bin" "doc" "out" ];
-+
-+  nativeBuildInputs = [ bmake ];
-+  enableParallelBuilding = true;
-+
-+  makeFlags = [ "-r" "PREFIX=$(bin)" ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    ${cleanPackaging.commonFileActions {
-+        docFiles = [
-+          "README.md"
-+          "LICENCE"
-+          "examples"
-+          # TODO: this is just a docbook file, not a mangpage yet
-+          # https://github.com/katef/kgt/issues/50
-+          "man"
-+          "examples"
-+          "doc"
-+        ];
-+        noiseFiles = [
-+          "build/src"
-+          "build/lib"
-+          "Makefile"
-+          "src/**/*.c"
-+          "src/**/*.h"
-+          "src/**/Makefile"
-+          "src/**/lexer.lx"
-+          "src/**/parser.sid"
-+          "src/**/parser.act"
-+          "share/git"
-+          "share/css"
-+          "share/xsl"
-+          ".gitignore"
-+          ".gitmodules"
-+          ".gitattributes"
-+          ".github"
-+        ];
-+      }} $doc/share/doc/kgt
-+
-+    install -Dm755 build/bin/kgt $bin/bin/kgt
-+    rm build/bin/kgt
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    ${cleanPackaging.checkForRemainingFiles}
-+  '';
-+
-+  meta = with lib; {
-+    description = "BNF wrangling and railroad diagrams";
-+    longDescription = ''
-+      KGT: Kate's Grammar Tool
-+
-+      Input: Various BNF-like syntaxes
-+      Output: Various BNF-like syntaxes, AST dumps, and Railroad Syntax Diagrams
-+    '';
-+    homepage    = "https://github.com/katef/kgt";
-+    license     = licenses.bsd2;
-+    platforms   = platforms.unix;
-+    maintainers = with maintainers; [ Profpatsch ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2d6636416eeb..a55a0321f266 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24099,6 +24099,10 @@ in
- 
-   kexi = libsForQt514.callPackage ../applications/office/kexi { };
- 
-+  kgt = callPackage ../development/tools/kgt {
-+    inherit (skawarePackages) cleanPackaging;
-+  };
-+
-   khronos = callPackage ../applications/office/khronos { };
- 
-   keyfinder = libsForQt5.callPackage ../applications/audio/keyfinder { };
+  61 packages marked as broken and skipped:
+
+- gnome3.gnome-books
+- gnome3.gnome-documents
+- libsForQt512.baloo
+- libsForQt512.baloo-widgets
+- libsForQt512.discover
+- libsForQt512.dolphin
+- libsForQt512.dolphin-plugins
+- libsForQt512.dragon
+- libsForQt512.elisa
+- libsForQt512.gwenview
+- ...
+
+  1 package failed to build:
+
+- pantheon.appcenter <https://gist.github.com/5812deb25182870b4b733b4798f5d993>
+
+  48 packages skipped due to time constraints:
+
+- caffe
+- denemo
+- dero
+- gerbil
+- gerbil-unstable
+- glom
+- kdev-php
+- kdev-python
+- kdevelop-unwrapped
+- libmodsecurity
+- ...
+
+  44 packages built successfully:
+
+- appstream
+- bookworm
+- evince (gnome3.evince)
+- gawkextlib.lmdb
+- gnome-feeds
+- gnome3.sushi
+- grab-site
+- haskellPackages.lmdb
+- haskellPackages.lmdb-high-level
+- haskellPackages.lmdb-simple
+- knot-dns
+- knot-resolver
+- libsForQt5.appstream-qt (libsForQt515.appstream-qt ,plasma5Packages.appstream-qt)
+- libsForQt5.baloo (libsForQt515.baloo ,plasma5Packages.baloo)
+- libsForQt5.baloo-widgets (libsForQt515.baloo-widgets ,plasma5Packages.baloo-widgets)
+- libsForQt5.dragon (libsForQt515.dragon ,plasma5Packages.dragon)
+- libsForQt5.kde-cli-tools (libsForQt515.kde-cli-tools ,plasma5Packages.kde-cli-tools)
+- libsForQt5.khotkeys (libsForQt515.khotkeys ,plasma5Packages.khotkeys)
+- libsForQt5.kmenuedit (libsForQt515.kmenuedit ,plasma5Packages.kmenuedit)
+- libsForQt5.krohnkite (libsForQt515.krohnkite ,plasma5Packages.krohnkite)
+- libsForQt5.kwin-dynamic-workspaces (libsForQt515.kwin-dynamic-workspaces ,plasma5Packages.kwin-dynamic-workspaces)
+- libsForQt5.kwin-tiling (libsForQt515.kwin-tiling ,plasma5Packages.kwin-tiling)
+- libsForQt5.parachute (libsForQt515.parachute ,plasma5Packages.parachute)
+- libsForQt5.plasma-browser-integration (libsForQt515.plasma-browser-integration ,plasma5Packages.plasma-browser-integration)
+- libsForQt5.plasma-disks (libsForQt515.plasma-disks ,plasma5Packages.plasma-disks)
+- libsForQt5.plasma-workspace (libsForQt515.plasma-workspace ,plasma5Packages.plasma-workspace)
+- libsForQt5.systemsettings (libsForQt515.systemsettings ,plasma5Packages.systemsettings)
+- libsForQt514.appstream-qt
+- libsForQt514.baloo
+- libsForQt514.baloo-widgets
+- lmdb
+- metadata-cleaner
+- meteo
+- pantheon.elementary-calculator
+- pantheon.elementary-camera
+- pantheon.elementary-code
+- pantheon.elementary-greeter
+- pantheon.elementary-terminal
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+- python38Packages.lmdb
+- python39Packages.lmdb
+- setzer
+- snippetpixie
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+
+Near pkgs/development/libraries/lmdb/default.nix:28:3:
+```
+   |
+28 |   checkPhase = "make test";
+   |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/development/libraries/lmdb/default.nix:15:15:
+```
+   |
+15 |   patches = [ ./hardcoded-compiler.patch ];
+   |               ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
