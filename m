@@ -1,33 +1,38 @@
-From: "robintown" <robintown@users.noreply.github.com>
+From: "Robin Townsend" <robin@robin.town>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "minecraft-launcher: 2.2.1441 -> 2.2.741"
-Date: Mon, 26 Apr 2021 19:32:57 +0000
-Message-ID: <120779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "minecraft-launcher: 2.2.1441 -> 2.2.741"
+Date: Mon, 26 Apr 2021 19:32:58 +0000
+Message-ID: <120779.patch.78f77869b95d@nixpkgs.nixlore.dev>
+In-Reply-To: <120779@nixpkgs.nixlore.dev>
+References: <120779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120779/commits/78f77869b95d94255d4b347f02a7c7dcbad98a52
 X-GitHub-Login: robintown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Reverts #120232, since it downgraded minecraft-launcher to an older version when the more recent version was still working.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit dabfce650aa297748a5737d663b5ccf9be41495c, since it
+downgraded minecraft-launcher to an older version.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120779
-base-commit: 8e4fe32876ca15e3d5eb3ecd3ca0b224417f5f17
+ pkgs/games/minecraft/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/minecraft/default.nix b/pkgs/games/minecraft/default.nix
+index d98a7dd25e2c..3d0b53035edd 100644
+--- a/pkgs/games/minecraft/default.nix
++++ b/pkgs/games/minecraft/default.nix
+@@ -88,11 +88,11 @@ in
+ stdenv.mkDerivation rec {
+   pname = "minecraft-launcher";
+ 
+-  version = "2.2.741";
++  version = "2.2.1441";
+ 
+   src = fetchurl {
+     url = "https://launcher.mojang.com/download/linux/x86_64/minecraft-launcher_${version}.tar.gz";
+-    sha256 = "0bm78ybn91ihibxgmlpk7dl2zxy4a57k86qmb08cif3ifbflzkvw";
++    sha256 = "03q579hvxnsh7d00j6lmfh53rixdpf33xb5zlz7659pvb9j5w0cm";
+   };
+ 
+   icon = fetchurl {
