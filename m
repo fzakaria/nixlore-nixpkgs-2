@@ -1,17 +1,22 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{opendkim,rspamd}: Fix CapabilityBoundingSet option
-Date: Mon, 26 Apr 2021 07:42:21 +0000
-Message-ID: <120620.c826591359@nixpkgs.nixlore.dev>
-In-Reply-To: <120620@nixpkgs.nixlore.dev>
-References: <120620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ffmpeg_2: mark as insecure
+Date: Mon, 26 Apr 2021 07:45:02 +0000
+Message-ID: <120582.rc620048801@nixpkgs.nixlore.dev>
+In-Reply-To: <120582.rc619905459@nixpkgs.nixlore.dev>
+References: <120582@nixpkgs.nixlore.dev> <120582.rc619905459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120620#issuecomment-826591359
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120582#discussion_r620048801
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I applied the patches and my setup seems to work just fine.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -24092,11 +24092,6 @@ in
+>  
+>    kile = libsForQt5.callPackage ../applications/editors/kile { };
+>  
+> -  kino = callPackage ../applications/video/kino {
 
-Maybe @nlewo could check if nixos-mailserver tests still work.
+indeed
