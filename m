@@ -1,35 +1,35 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] `nix.gc.automatic`: default to true
-Date: Mon, 26 Apr 2021 16:39:31 +0000
-Message-ID: <120759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/nix-gc: default to true
+Date: Mon, 26 Apr 2021 16:39:32 +0000
+Message-ID: <120759.patch.d94625a0d9fa@nixpkgs.nixlore.dev>
+In-Reply-To: <120759@nixpkgs.nixlore.dev>
+References: <120759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120759/commits/d94625a0d9fa94a04bca22a6ca90e00bd6e2bb4e
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Assuming most users want some kind of GC, turning it on makes it easy
+for both newcomers and experienced users to get the behaviour they want.
 
-I assume most users want some kind of GC. Novices are the ones who would have a hard time finding out this setting, and would be surprised with their disk filling up without recourse.
-
-Power users, on the other hand, know where to look in case they want to turn GC off..
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Those who want it off know where to look.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120759
-base-commit: 99de33bb1d8724c5a60369c4605b4f517bb78fc9
+ nixos/modules/services/misc/nix-gc.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/nix-gc.nix b/nixos/modules/services/misc/nix-gc.nix
+index a7a6a3b59644..2a7f8bf9fcef 100644
+--- a/nixos/modules/services/misc/nix-gc.nix
++++ b/nixos/modules/services/misc/nix-gc.nix
+@@ -15,7 +15,7 @@ in
+     nix.gc = {
+ 
+       automatic = mkOption {
+-        default = false;
++        default = true;
+         type = types.bool;
+         description = "Automatically run the garbage collector at a specific time.";
+       };
