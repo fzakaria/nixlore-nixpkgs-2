@@ -1,35 +1,72 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] innernet: test and fixup
-Date: Mon, 26 Apr 2021 18:19:00 +0000
-Message-ID: <120768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] innernet:
+Date: Mon, 26 Apr 2021 18:19:01 +0000
+Message-ID: <120768.patch.1a6899f701a1@nixpkgs.nixlore.dev>
+In-Reply-To: <120768@nixpkgs.nixlore.dev>
+References: <120768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120768/commits/1a6899f701a1c1966a6a1835d2b59695e26791e8
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 - add simple packaging test
 - add manpages
-- remove unused linuxHeaders input (nixpkgs-review suggestion from #120686)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+- remove unused linuxHeaders input
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120768
-base-commit: ee8e469ca928357417f3d6951433a4b26dbfa7fc
+ pkgs/tools/networking/innernet/default.nix | 34 +++++++++++++++++++---
+ 1 file changed, 30 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/innernet/default.nix b/pkgs/tools/networking/innernet/default.nix
+index abc7aca61a32..4573db5879e1 100644
+--- a/pkgs/tools/networking/innernet/default.nix
++++ b/pkgs/tools/networking/innernet/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, rustPlatform, fetchFromGitHub, llvmPackages, linuxHeaders, sqlite, Security }:
++{ lib, stdenv, rustPlatform, fetchFromGitHub, llvmPackages, sqlite, installShellFiles, Security }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "innernet";
+@@ -10,11 +10,37 @@ rustPlatform.buildRustPackage rec {
+     rev = "v${version}";
+     sha256 = "sha256-Z4F5RYPVgFiiDBg6lxILjAh/a/rL7IJBqHIJ/tQyLnE=";
+   };
+-  LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
++  cargoSha256 = "sha256-WSkN5aXMgfqZJAV1b3elF7kwf2f5OpcntKSf8620YcY=";
+ 
+-  nativeBuildInputs = with llvmPackages; [ llvm clang ];
++  nativeBuildInputs = with llvmPackages; [
++    llvm
++    clang
++    installShellFiles
++  ];
+   buildInputs = [ sqlite ] ++ lib.optionals stdenv.isDarwin [ Security ];
+-  cargoSha256 = "sha256-WSkN5aXMgfqZJAV1b3elF7kwf2f5OpcntKSf8620YcY=";
++
++  LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
++
++  postInstall = ''
++    installManPage doc/innernet-server.8.gz
++    installManPage doc/innernet.8.gz
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    if [[ "$("$out/bin/${pname}"-server --version)" == "${pname}-server ${version}" ]]; then
++      echo '${pname}-server smoke check passed'
++    else
++      echo '${pname}-server smoke check failed'
++      return 1
++    fi
++    if [[ "$("$out/bin/${pname}" --version)" == "${pname} ${version}" ]]; then
++      echo '${pname} smoke check passed'
++    else
++      echo '${pname} smoke check failed'
++      return 1
++    fi
++  '';
+ 
+   meta = with lib; {
+     description = "A private network system that uses WireGuard under the hood";
