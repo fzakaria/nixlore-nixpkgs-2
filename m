@@ -1,12 +1,12 @@
 From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bucklespring: init at 2021-01-21
-Date: Mon, 26 Apr 2021 02:01:19 +0000
-Message-ID: <110454.rc619927197@nixpkgs.nixlore.dev>
-In-Reply-To: <110454.rc619913450@nixpkgs.nixlore.dev>
-References: <110454@nixpkgs.nixlore.dev> <110454.rc619913450@nixpkgs.nixlore.dev>
+Date: Mon, 26 Apr 2021 02:02:12 +0000
+Message-ID: <110454.rc619927400@nixpkgs.nixlore.dev>
+In-Reply-To: <110454.rc619913472@nixpkgs.nixlore.dev>
+References: <110454@nixpkgs.nixlore.dev> <110454.rc619913472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110454#discussion_r619927197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110454#discussion_r619927400
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/audio/bucklespring/default.nix b/pkgs/applications/audio/bucklespring/default.nix
 > @@ -0,0 +1,61 @@
 > [...]
+> +    install -D ./buckle.desktop $out/share/applications/buckle.desktop
+> +    install -D ./buckle $out/bin/buckle
+> +    wrapProgram $out/bin/buckle --add-flags "-p $out/share/wav"
 > +
-> +  nativeBuildInputs = [ pkg-config makeWrapper ];
+> +    runHook postInstall
+> +  '';
 > +
-> +  buildInputs = [ openal alure ]
-> +    ++ optionals (legacy) [ libXtst libX11 ]
-> +    ++ optionals (!legacy) [ libinput ];
-> +
-> +  makeFlags = optionals (!legacy) [ "libinput=1" ];
+> +  meta = {
 
-no
+this feels very contradictory to your other feedback regarding `lib`
