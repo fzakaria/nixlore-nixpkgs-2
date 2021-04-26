@@ -1,73 +1,39 @@
 From: =?utf-8?q?Alu=C3=ADsio_Augusto_Silva_Gon=C3=A7alves?= <aluisio@aasg.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.openapi-schema-validator: init at 0.1.5
-Date: Mon, 26 Apr 2021 21:50:11 +0000
-Message-ID: <120793.patch.ac9adabaf5ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.openapi-spec-validator: add missing dependency on openapi-schema-validator
+Date: Mon, 26 Apr 2021 21:50:12 +0000
+Message-ID: <120793.patch.a5a5eea48036@nixpkgs.nixlore.dev>
 In-Reply-To: <120793@nixpkgs.nixlore.dev>
 References: <120793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120793/commits/ac9adabaf5adc4ecd40aa7b89764f73edd3a9427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120793/commits/a5a5eea48036c6215aa7a6972bb89181f03ef40d
 X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This new dependency was missed on our update to 0.3.0.
 ---
- .../openapi-schema-validator/default.nix      | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/openapi-schema-validator/default.nix
+ .../python-modules/openapi-spec-validator/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openapi-schema-validator/default.nix b/pkgs/development/python-modules/openapi-schema-validator/default.nix
-new file mode 100644
-index 000000000000..f09a42ddd69b
---- /dev/null
-+++ b/pkgs/development/python-modules/openapi-schema-validator/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytestCheckHook
-+, isodate
-+, jsonschema
-+, pytest-flake8
-+, pytestcov
-+, rfc3339-validator
-+, six
-+, strict-rfc3339
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "openapi-schema-validator";
-+  version = "0.1.5";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "a4b2712020284cee880b4c55faa513fbc2f8f07f365deda6098f8ab943c9f0df";
-+  };
-+
-+  propagatedBuildInputs = [ isodate jsonschema six strict-rfc3339 rfc3339-validator ];
-+
-+  checkInputs = [ pytestCheckHook pytestcov pytest-flake8 ];
-+  pythonImportsCheck = [ "openapi_schema_validator" ];
-+
-+  meta = with lib; {
-+    description = "Validates OpenAPI schema against the OpenAPI Schema Specification v3.0";
-+    homepage = "https://github.com/p1c2u/openapi-schema-validator";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ AluisioASG ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 085320b5e912..12c78a70a30e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4594,6 +4594,8 @@ in {
+diff --git a/pkgs/development/python-modules/openapi-spec-validator/default.nix b/pkgs/development/python-modules/openapi-spec-validator/default.nix
+index 1cd95bcd6ab3..88455e726107 100644
+--- a/pkgs/development/python-modules/openapi-spec-validator/default.nix
++++ b/pkgs/development/python-modules/openapi-spec-validator/default.nix
+@@ -1,5 +1,5 @@
+ { lib, buildPythonPackage, isPy27, fetchPypi
+-, jsonschema, pyyaml, six, pathlib
++, jsonschema, openapi-schema-validator, pyyaml, six, pathlib
+ , mock, pytest, pytestcov, pytest-flake8, tox, setuptools }:
  
-   openant = callPackage ../development/python-modules/openant { };
+ buildPythonPackage rec {
+@@ -11,7 +11,7 @@ buildPythonPackage rec {
+     sha256 = "53ba3d884e98ff2062d5ada025aa590541dcd665b8f81067dc82dd61c0923759";
+   };
  
-+  openapi-schema-validator = callPackage ../development/python-modules/openapi-schema-validator { };
-+
-   openapi-spec-validator = callPackage ../development/python-modules/openapi-spec-validator { };
+-  propagatedBuildInputs = [ jsonschema pyyaml six setuptools ]
++  propagatedBuildInputs = [ jsonschema openapi-schema-validator pyyaml six setuptools ]
+     ++ (lib.optionals (isPy27) [ pathlib ]);
  
-   openbabel-bindings = callPackage ../development/python-modules/openbabel-bindings {
+   checkInputs = [ mock pytest pytestcov pytest-flake8 tox ];
