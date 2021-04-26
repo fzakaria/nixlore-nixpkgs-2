@@ -1,15 +1,15 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into jugginglab
-Date: Mon, 26 Apr 2021 16:24:26 +0000
-Message-ID: <120757.patch.5e335e3b967b@nixpkgs.nixlore.dev>
-In-Reply-To: <120757@nixpkgs.nixlore.dev>
-References: <120757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] ungoogled-chromium: 89.0.4389.114 -> 90.0.4430.85
+Date: Mon, 26 Apr 2021 16:32:26 +0000
+Message-ID: <120739.merged.1619454746@nixpkgs.nixlore.dev>
+In-Reply-To: <120739@nixpkgs.nixlore.dev>
+References: <120739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120757/commits/5e335e3b967bc65d260d5b38a8979b8ffd6789aa
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120739
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5e335e3b967bc65d260d5b38a8979b8ffd6789aa is a merge and has no patch of its own.]
+Merged into release-20.09 as 692fae1cf87a91bb79b4f485e975535448a66309.
