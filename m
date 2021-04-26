@@ -1,13 +1,13 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] php.extensions.snuffleupagus: init at 0.7.0
-Date: Mon, 26 Apr 2021 08:30:02 +0000
-Message-ID: <120699.rc620081254@nixpkgs.nixlore.dev>
+Date: Mon, 26 Apr 2021 08:31:00 +0000
+Message-ID: <120699.rc620081983@nixpkgs.nixlore.dev>
 In-Reply-To: <120699.rc620079520@nixpkgs.nixlore.dev>
 References: <120699@nixpkgs.nixlore.dev> <120699.rc620079520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120699#discussion_r620081254
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120699#discussion_r620081983
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [
 > +    pcre2
 
-Where does `pcre'` come from? The variable is undefined when I just replace this...
+It has to be part of the arguments at the top of this file as well, it's defined in the file php-packages.nix
