@@ -1,17 +1,35 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix grab-site and python3Packages.lmdb
-Date: Mon, 26 Apr 2021 21:38:51 +0000
-Message-ID: <120785.r645138457@nixpkgs.nixlore.dev>
-In-Reply-To: <120785@nixpkgs.nixlore.dev>
-References: <120785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] llvmPackages_7: misc improvements for lldClang
+Date: Mon, 26 Apr 2021 21:39:16 +0000
+Message-ID: <120790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120785#pullrequestreview-645138457
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120790
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+This stems from my attempts to make `ncurses` (more specifically its C++ library) work with `useLLVM == true`. While this hasn't worked out yet, the libunwind derivation is at least a bit better now.
+
+Curiously, it works with LLVM 8 and I'm not sure what difference between the versions exactly causes that.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120790
+base-commit: 1f520667be7fea3a83bf259f23ac79b1fa49c3fc
