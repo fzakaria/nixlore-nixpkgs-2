@@ -1,24 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rgp: 1.9 -> 1.10
-Date: Mon, 26 Apr 2021 09:27:52 +0000
-Message-ID: <120244.rc620125661@nixpkgs.nixlore.dev>
-In-Reply-To: <120244.rc619605572@nixpkgs.nixlore.dev>
-References: <120244@nixpkgs.nixlore.dev> <120244.rc619605572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] castty: init at 2020-11-10
+Date: Mon, 26 Apr 2021 09:43:43 +0000
+Message-ID: <120478.merged.1619430223@nixpkgs.nixlore.dev>
+In-Reply-To: <120478@nixpkgs.nixlore.dev>
+References: <120478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120244#discussion_r620125661
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120478
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rgp/default.nix b/pkgs/development/tools/rgp/default.nix
-> @@ -59,6 +60,12 @@ stdenv.mkDerivation rec {
->      mkdir -p $out/opt/rgp $out/bin
->      cp -r . $out/opt/rgp/
->  
-> +    for script in $out/opt/rgp/scripts/*; do
-> +      substituteInPlace $script \
-> +        --replace "/bin/bash" "${bash}/bin/bash"
-
-Thanks, it’s now using `patchShebangs`.
+Merged into master as 1586cbd915e652a6a204c11ec55dc7678fd3a322.
