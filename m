@@ -1,16 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: migrate away from ffmpeg_3
-Date: Mon, 26 Apr 2021 14:40:14 +0000
-Message-ID: <120705.c826889749@nixpkgs.nixlore.dev>
-In-Reply-To: <120705@nixpkgs.nixlore.dev>
-References: <120705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxctl: 1.22.1 -> 1.22.2
+Date: Mon, 26 Apr 2021 14:50:46 +0000
+Message-ID: <120664.merged.1619448646@nixpkgs.nixlore.dev>
+In-Reply-To: <120664@nixpkgs.nixlore.dev>
+References: <120664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120705#issuecomment-826889749
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120664
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ardour builds and runs with regular ffmpeg.
-A new release is expected any day now, is it OK if I fix it in the PR for that?
+Merged into master as 9d1141f77a45f3412ea9b3d19ff8e851701692ca.
