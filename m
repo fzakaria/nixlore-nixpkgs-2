@@ -1,32 +1,18 @@
-From: =?utf-8?q?Ma=C3=ABlys_Bras_de_fer?= <mae.bdf@outlook.com>
+From: "netcrns" <netcrns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fish: fix help for builtins
-Date: Mon, 26 Apr 2021 16:14:58 +0000
-Message-ID: <120756.patch.30a13e7c6084@nixpkgs.nixlore.dev>
-In-Reply-To: <120756@nixpkgs.nixlore.dev>
-References: <120756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] movine: init at 0.11.0
+Date: Mon, 26 Apr 2021 16:15:04 +0000
+Message-ID: <120754.c826969308@nixpkgs.nixlore.dev>
+In-Reply-To: <120754@nixpkgs.nixlore.dev>
+References: <120754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120756/commits/30a13e7c60845c7f89b6ed7d9f75dbccf2748d08
-X-GitHub-Login: m-bdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120754#issuecomment-826969308
+X-GitHub-Login: netcrns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed trailing spaces in `sed` script that made it miss an occurrence of `nroff`.
----
- pkgs/shells/fish/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Trying to compile this locally doesn't work because you aren't in the maintainer list, you have to add another commit `maintainers: add <real name/username>` to add yourself as a maintainer in `maintainers/maintainers-list.nix`
 
-diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-index b2677715d514..61b2fe3032b2 100644
---- a/pkgs/shells/fish/default.nix
-+++ b/pkgs/shells/fish/default.nix
-@@ -233,7 +233,7 @@ let
-       sed -e "s|sed |${gnused}/bin/sed |"                  \
-           -i "$out/share/fish/functions/alias.fish"        \
-              "$out/share/fish/functions/prompt_pwd.fish"
--      sed -i "s|nroff |${groff}/bin/nroff |"               \
-+      sed -i "s|nroff|${groff}/bin/nroff|"                 \
-              "$out/share/fish/functions/__fish_print_help.fish"
-       sed -e "s|clear;|${getBin ncurses}/bin/clear;|"      \
-           -i "$out/share/fish/functions/fish_default_key_bindings.fish"
+I've added myself to the maintainers-list [here](https://github.com/NixOS/nixpkgs/pull/120010), in an open PR.
+What's the etiquette in this situation? Just do it again here?
