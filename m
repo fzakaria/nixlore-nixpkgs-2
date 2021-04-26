@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.iso8601: switch to pytestCheckHook
-Date: Mon, 26 Apr 2021 07:55:00 +0000
-Message-ID: <120698.c826600369@nixpkgs.nixlore.dev>
-In-Reply-To: <120698@nixpkgs.nixlore.dev>
-References: <120698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpegthumbnailer: use ffmpeg instead of ffmpeg_3
+Date: Mon, 26 Apr 2021 08:00:35 +0000
+Message-ID: <120611.c826604333@nixpkgs.nixlore.dev>
+In-Reply-To: <120611@nixpkgs.nixlore.dev>
+References: <120611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120698#issuecomment-826600369
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120611#issuecomment-826604333
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Failed to rebase](https://github.com/NixOS/nixpkgs/actions/runs/784760516)
+> In the future ffmpegthumbnailer itself should be updated to not use deprecated functionality.
+
+Which functionality are you talking about?
