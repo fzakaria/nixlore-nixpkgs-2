@@ -1,16 +1,27 @@
-From: "netcrns" <netcrns@users.noreply.github.com>
+From: "greizgh" <greizgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] sozu: 0.11.56 -> 0.12.0, nixos/sozu: init
-Date: Mon, 26 Apr 2021 17:15:28 +0000
-Message-ID: <120010.c827008692@nixpkgs.nixlore.dev>
-In-Reply-To: <120010@nixpkgs.nixlore.dev>
-References: <120010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/seafile: init service
+Date: Mon, 26 Apr 2021 18:23:18 +0000
+Message-ID: <119719.rc620543245@nixpkgs.nixlore.dev>
+In-Reply-To: <119719.rc619719547@nixpkgs.nixlore.dev>
+References: <119719@nixpkgs.nixlore.dev> <119719.rc619719547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120010#issuecomment-827008692
-X-GitHub-Login: netcrns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r620543245
+X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed stuff to bring some order into my mess.
-I've also removed myself from the maintainers-list, in favour of doing that [here](https://github.com/NixOS/nixpkgs/pull/120754), seeing as that PR will probably be merged before this one.
+> diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
+> @@ -0,0 +1,276 @@
+> [...]
+> +
+> +    seafilePackage = mkOption {
+> +      type = types.package;
+> +      description = "Which package to use for the seafile server.";
+> +      default = pkgs.seafile-server;
+> +    };
+> +
+> +    seahubSecretKeyFile = mkOption {
+
+Indeed that's cleaner :+1:
