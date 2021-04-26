@@ -1,15 +1,19 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mattermost service fails to build in pure evaluation mode (e.g. with flakes)
-Date: Sun, 25 Apr 2021 22:10:55 +0000
-Message-ID: <111076.c826398021@nixpkgs.nixlore.dev>
-In-Reply-To: <111076@nixpkgs.nixlore.dev>
-References: <111076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipscan: 3.7.3 -> 3.7.4
+Date: Mon, 26 Apr 2021 15:09:23 +0000
+Message-ID: <111112.c826914629@nixpkgs.nixlore.dev>
+In-Reply-To: <111112@nixpkgs.nixlore.dev>
+References: <111112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111076#issuecomment-826398021
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111112#issuecomment-826914629
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To add on: config.json is probably necessary because it contains a bunch of preconfigured "reasonable defaults." But it's not necessary to merge them with configured options using Nix.
+Result of `nixpkgs-review pr 111112` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ipscan
