@@ -1,21 +1,33 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "chrispickard" <chrispickard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] stdenv.mkDerivation: overlay style overridable recursive attributes
-Date: Mon, 26 Apr 2021 14:42:03 +0000
-Message-ID: <119942.c826891106@nixpkgs.nixlore.dev>
-In-Reply-To: <119942@nixpkgs.nixlore.dev>
-References: <119942@nixpkgs.nixlore.dev>
+Subject: Re: IntelliJ IDEA Ultimate 2021.1 crashes on startup
+Date: Mon, 26 Apr 2021 15:01:49 +0000
+Message-ID: <119618.c826906761@nixpkgs.nixlore.dev>
+In-Reply-To: <119618@nixpkgs.nixlore.dev>
+References: <119618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#issuecomment-826891106
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119618#issuecomment-826906761
+X-GitHub-Login: chrispickard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> what if i override a package and also test another package that depend on it in it's `passthru.tests`?
+hey everyone,
+sorry I was out essentially all last week, however whatever work you all did took care of it. I'm on
 
-If you don't use `this` in a `tests` attribute, you're not testing the final package. In such a case you should override that package to use `this`. You could use `pkgs.extend` for this purpose.
+```
+» nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.29, NixOS, 21.05pre284548.1fe6ed37fd9 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(chris.pickard): `"home-manager"`
+ - channels(root): `"nixos-21.05pre284548.1fe6ed37fd9"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
-> I don't have to manually specify something to be able to use $out in buildPhase, why do i have to for passthru.tests?
+```
 
-`$out` is a shell variable that only exists inside the derivation. When you write a test in a separate derivation, its `$out` will not equal the `$out` of the original derivation, so you'll need to use the Nix expression language to be able to reference it. Variables in the Nix expression are mostly lexically scoped and immutable, unlike bash's global-by-default mutable scope. The only exception is the `with` keyword, which is only a fallback for variable references that would be unresolvable otherwise.
+and it is working again.
+
+@Tchekda: Are you still having the same issue? if it's fixed feel free to close this issue
