@@ -1,15 +1,26 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] forgit-fish: init 0.0.0
-Date: Mon, 26 Apr 2021 11:22:40 +0000
-Message-ID: <120673.merged.1619436160@nixpkgs.nixlore.dev>
-In-Reply-To: <120673@nixpkgs.nixlore.dev>
-References: <120673@nixpkgs.nixlore.dev>
+Date: Mon, 26 Apr 2021 11:23:05 +0000
+Message-ID: <120673.rc620205351@nixpkgs.nixlore.dev>
+In-Reply-To: <120673.patch.16e9a584c4ba@nixpkgs.nixlore.dev>
+References: <120673@nixpkgs.nixlore.dev> <120673.patch.16e9a584c4ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120673
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120673#discussion_r620205351
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b164642941e7060f5c565e85746239e96f323cd1.
+> diff --git a/pkgs/shells/fish/plugins/forgit.nix b/pkgs/shells/fish/plugins/forgit.nix
+> @@ -0,0 +1,22 @@
+> +{ lib, buildFishPlugin, fetchFromGitHub, git, fzf }:
+> +
+> +buildFishPlugin rec {
+> +  pname = "forgit";
+> +  version = "unstable-2021-04-09";
+> +
+> +  buildInputs = [ git fzf ];
+
+I don't think this has any effect because `git` and `fzf` are runtime dependencies of the plugin, not build dependencies.
+You might have to `substituteInPlace` the references to `git`, `fzf` and `bat` with their nix store paths in the plugin's script instead.
