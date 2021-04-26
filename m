@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Make it easy to try out content-addressed derivations
-Date: Mon, 26 Apr 2021 14:21:06 +0000
-Message-ID: <120316.merged.1619446866@nixpkgs.nixlore.dev>
-In-Reply-To: <120316@nixpkgs.nixlore.dev>
-References: <120316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xplr: 0.5.6 -> 0.5.7
+Date: Mon, 26 Apr 2021 14:30:07 +0000
+Message-ID: <120547.r644744165@nixpkgs.nixlore.dev>
+In-Reply-To: <120547@nixpkgs.nixlore.dev>
+References: <120547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120316
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120547#pullrequestreview-644744165
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b19be4124d642e21a8520bd8ad5496059d8e620.
+Approved.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
