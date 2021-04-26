@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mangohud: init at 0.4.1
-Date: Mon, 26 Apr 2021 01:00:18 +0000
-Message-ID: <95225.rc619912841@nixpkgs.nixlore.dev>
-In-Reply-To: <95225.rc619634935@nixpkgs.nixlore.dev>
-References: <95225@nixpkgs.nixlore.dev> <95225.rc619634935@nixpkgs.nixlore.dev>
+Date: Mon, 26 Apr 2021 16:37:32 +0000
+Message-ID: <95225.c826984404@nixpkgs.nixlore.dev>
+In-Reply-To: <95225@nixpkgs.nixlore.dev>
+References: <95225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95225#discussion_r619912841
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95225#issuecomment-826984404
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/mangohud/combined.nix b/pkgs/tools/graphics/mangohud/combined.nix
-> @@ -0,0 +1,14 @@
-> [...]
-> +, libXNVCtrl
-> +}:
-> +let
-> +  mangohud_64 = pkgs.callPackage ./default.nix { inherit libXNVCtrl; };
-> +  mangohud_32 = pkgs.pkgsi686Linux.callPackage ./default.nix { inherit libXNVCtrl; };
-> +in
-> +pkgs.buildEnv rec {
-> +  name = "mangohud-${mangohud_64.version}";
+Result of `nixpkgs-review pr 95225` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> I don't think that's possible in buildEnv?
+  1 package built:
 
-I did not know that.
+- mangohud
