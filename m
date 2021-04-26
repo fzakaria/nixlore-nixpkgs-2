@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.paf: init at 0.8.0; ocamlPackages.letsencrypt: init at 0.2.4
-Date: Mon, 26 Apr 2021 13:23:09 +0000
-Message-ID: <120716.merged.1619443389@nixpkgs.nixlore.dev>
-In-Reply-To: <120716@nixpkgs.nixlore.dev>
-References: <120716@nixpkgs.nixlore.dev>
+Subject: Re: mbp2018-bridge build fails
+Date: Mon, 26 Apr 2021 13:25:38 +0000
+Message-ID: <120720.c826833630@nixpkgs.nixlore.dev>
+In-Reply-To: <120720@nixpkgs.nixlore.dev>
+References: <120720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120716
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120720#issuecomment-826833630
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 595501325310b7507acf42bd52f292066889c1a5.
+If the tag was removed, I guess we can always use the revision-sha?
