@@ -1,15 +1,21 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lmdbxx: switch to active fork, 0.9.14.0 -> 1.0.0; nheko: 0.8.1 -> 0.8.2
-Date: Sun, 25 Apr 2021 16:35:47 +0000
-Message-ID: <115052.closed.1619368547@nixpkgs.nixlore.dev>
-In-Reply-To: <115052@nixpkgs.nixlore.dev>
-References: <115052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openjfx-modular-sdk, openjfx-sdk: add OpenJFX SDK
+Date: Mon, 26 Apr 2021 00:30:29 +0000
+Message-ID: <114559.rc619907156@nixpkgs.nixlore.dev>
+In-Reply-To: <114559.patch.3cb1d6633361@nixpkgs.nixlore.dev>
+References: <114559@nixpkgs.nixlore.dev> <114559.patch.3cb1d6633361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115052
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114559#discussion_r619907156
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
+> @@ -15,8 +15,8 @@ let
+>      version = "${major}${update}-${build}";
+>  
+>      src = fetchurl {
+
+Please use fetchFromGitHub.
