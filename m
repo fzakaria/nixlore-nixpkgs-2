@@ -1,21 +1,41 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "minecraft-launcher: 2.2.1441 -> 2.2.741"
+Subject: [PATCH 0/3] Fix grab-site and python3Packages.lmdb
 Date: Mon, 26 Apr 2021 20:38:57 +0000
-Message-ID: <120779.c827131852@nixpkgs.nixlore.dev>
-In-Reply-To: <120779@nixpkgs.nixlore.dev>
-References: <120779@nixpkgs.nixlore.dev>
+Message-ID: <120785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120779#issuecomment-827131852
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120785
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120779` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+This fixes:
+- python3Packages.lmdb
+  - upgraded lmdb to fix a failing test with lmdb 0.9.28: https://github.com/jnwatson/py-lmdb/issues/278
+  - removed the strange dependency on ludios_wpull, which was breaking the python38Packages.lmdb build
+- grab-site, which depends on python37Packages.lmdb
 
-- minecraft
+###### Things done
 
-Human notes: Actual game launches fine too on a somewhat modded `1.16.5`, however the launcher segfaults once the game is closed. (probably not introduced in this PR though and doesn't matter)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc maintainers @copumpkin @jb55 @vcunat
+
+I confirmed that grab-site now builds and runs on NixOS master.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120785
+base-commit: 8e4fe32876ca15e3d5eb3ecd3ca0b224417f5f17
