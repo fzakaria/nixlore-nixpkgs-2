@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Syncthing relies on insecure version of go
-Date: Sun, 25 Apr 2021 07:08:34 +0000
-Message-ID: <113906.closed.1619334514@nixpkgs.nixlore.dev>
-In-Reply-To: <113906@nixpkgs.nixlore.dev>
-References: <113906@nixpkgs.nixlore.dev>
+Subject: Re: Cross bootstrap tools have broken stackprotector support
+Date: Mon, 26 Apr 2021 18:23:20 +0000
+Message-ID: <113977.c827051455@nixpkgs.nixlore.dev>
+In-Reply-To: <113977@nixpkgs.nixlore.dev>
+References: <113977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113906
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113977#issuecomment-827051455
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Maybe this isn't the morally correct fix, but I'm also hitting this problem... Thoughts on merging the provided fix into Nixpkgs?
