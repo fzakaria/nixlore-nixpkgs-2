@@ -1,31 +1,39 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "Dominik Schrempf" <dominik.schrempf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jugglinglab: 1.2.1 -> 1.4.1 [WIP]
-Date: Mon, 26 Apr 2021 16:24:24 +0000
-Message-ID: <120757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jugglinglab: 1.2.1 -> 1.4.1
+Date: Mon, 26 Apr 2021 16:24:25 +0000
+Message-ID: <120757.patch.60c8313384fd@nixpkgs.nixlore.dev>
+In-Reply-To: <120757@nixpkgs.nixlore.dev>
+References: <120757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120757/commits/60c8313384fd2d933f371c10da6adaf78e38abce
 X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120757
-base-commit: e3848b9312c2d22ffeada7f2ae22cbcc0a5796c4
+ pkgs/tools/misc/jugglinglab/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/jugglinglab/default.nix b/pkgs/tools/misc/jugglinglab/default.nix
+index f9038da04b57..a87b40e06078 100644
+--- a/pkgs/tools/misc/jugglinglab/default.nix
++++ b/pkgs/tools/misc/jugglinglab/default.nix
+@@ -1,12 +1,12 @@
+ { lib, stdenv, fetchFromGitHub, jre, makeWrapper, ant, jdk }:
+ stdenv.mkDerivation rec {
+-  version = "1.2.1";
+-  name = "jugglinglab";
++  version = "1.4.1";
++  pname = "jugglinglab";
+   src = fetchFromGitHub {
+     owner = "jkboyce";
+     repo = "jugglinglab";
+-    rev = "1908012682d8c39a9b92248a20f285455104c510"; # v1.2.1 does not have a tag on Github
+-    sha256 = "0dvcyjwynvapqbjchrln59vdskrm3w6kh0knxcn4bx61vcz3171z";
++    rev = "v${version}";
++    sha256 = "sha256-GQm/TMQ1WSEn/6xOSqO0X3D8e/KpkQVz9Imtn6NDbOI=";
+   };
+   buildInputs = [ jre ];
+   nativeBuildInputs = [ ant jdk makeWrapper ];
