@@ -1,15 +1,15 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "EchedelleLR" <EchedelleLR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord: clicking links does not open them in browser
-Date: Sun, 25 Apr 2021 17:18:37 +0000
-Message-ID: <108995.closed.1619371117@nixpkgs.nixlore.dev>
-In-Reply-To: <108995@nixpkgs.nixlore.dev>
-References: <108995@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Trinity Desktop Environment
+Date: Mon, 26 Apr 2021 06:32:15 +0000
+Message-ID: <108967.c826545892@nixpkgs.nixlore.dev>
+In-Reply-To: <108967@nixpkgs.nixlore.dev>
+References: <108967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108995
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108967#issuecomment-826545892
+X-GitHub-Login: EchedelleLR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Any update?
