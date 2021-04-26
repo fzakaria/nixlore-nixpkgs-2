@@ -1,69 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.dotmap: init at 1.3.23
-Date: Mon, 26 Apr 2021 18:09:08 +0000
-Message-ID: <120766.patch.ed8f7c60cd46@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.timeago: init at 1.0.15
+Date: Mon, 26 Apr 2021 18:09:09 +0000
+Message-ID: <120766.patch.dd1ca470dbc0@nixpkgs.nixlore.dev>
 In-Reply-To: <120766@nixpkgs.nixlore.dev>
 References: <120766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120766/commits/ed8f7c60cd46824990e8d8106cb881c2e3386a86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120766/commits/dd1ca470dbc083d98e4b2180a2b72c7dec3a7835
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dotmap/default.nix         | 30 +++++++++++++++++++
+ .../python-modules/timeago/default.nix        | 32 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/dotmap/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/timeago/default.nix
 
-diff --git a/pkgs/development/python-modules/dotmap/default.nix b/pkgs/development/python-modules/dotmap/default.nix
+diff --git a/pkgs/development/python-modules/timeago/default.nix b/pkgs/development/python-modules/timeago/default.nix
 new file mode 100644
-index 000000000000..cb5f032a6f26
+index 000000000000..0c2a688f674e
 --- /dev/null
-+++ b/pkgs/development/python-modules/dotmap/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/timeago/default.nix
+@@ -0,0 +1,32 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dotmap";
-+  version = "1.3.23";
++  pname = "timeago";
++  version = "1.0.15";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0hy88kzzb7zhxfr7iyvl6rhmvz02538pbna7zypaard4a88bbbka";
++  src = fetchFromGitHub {
++    owner = "hustcc";
++    repo = pname;
++    rev = version;
++    sha256 = "03vm7c02l4g2d1x33w382i1psk8i3an7xchk69yinha33fjj1cag";
 +  };
 +
 +  checkInputs = [
 +    pytestCheckHook
 +  ];
 +
-+  pytestFlagsArray = [ "dotmap/test.py" ];
++  pytestFlagsArray = [ "test/testcase.py" ];
 +
-+  pythonImportsCheck = [ "dotmap" ];
++  pythonImportsCheck = [ "timeago" ];
 +
 +  meta = with lib; {
-+    description = "Python for dot-access dictionaries";
-+    homepage = "https://github.com/drgrib/dotmap";
++    description = "Python module to format past datetime output";
++    homepage = "https://github.com/hustcc/timeago";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index adb4a4aa4038..64c618dffe71 100644
+index 64c618dffe71..76ae19d29f42 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2030,6 +2030,8 @@ in {
-     inherit (pkgs) graphviz;
-   };
+@@ -8014,6 +8014,8 @@ in {
  
-+  dotmap = callPackage ../development/python-modules/dotmap { };
+   tilestache = callPackage ../development/python-modules/tilestache { };
+ 
++  timeago = callPackage ../development/python-modules/timeago { };
 +
-   dparse = callPackage ../development/python-modules/dparse { };
+   timelib = callPackage ../development/python-modules/timelib { };
  
-   dpath = callPackage ../development/python-modules/dpath { };
+   timeout-decorator = callPackage ../development/python-modules/timeout-decorator { };
