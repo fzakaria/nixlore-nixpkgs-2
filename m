@@ -1,19 +1,31 @@
-From: "HugoReeves" <HugoReeves@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: 1.7.10 -> 1.7.11
-Date: Mon, 26 Apr 2021 22:16:15 +0000
-Message-ID: <120747.r645159648@nixpkgs.nixlore.dev>
-In-Reply-To: <120747@nixpkgs.nixlore.dev>
-References: <120747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kgt: init at 2021-04-07
+Date: Mon, 26 Apr 2021 22:16:17 +0000
+Message-ID: <120795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120747#pullrequestreview-645159648
-X-GitHub-Login: HugoReeves
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120795
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Unable to build and test on Linux right now but LGTM.
+###### Things done
 
-Reviewed-by: HugoReeves <HugoReeves@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120795
+base-commit: 504194e256e00b37901c4652b71a179522aa1d7d
