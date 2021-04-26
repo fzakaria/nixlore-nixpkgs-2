@@ -1,19 +1,16 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] stdenv.mkDerivation: overlay style overridable recursive attributes
-Date: Mon, 26 Apr 2021 13:55:41 +0000
-Message-ID: <119942.c826855571@nixpkgs.nixlore.dev>
-In-Reply-To: <119942@nixpkgs.nixlore.dev>
-References: <119942@nixpkgs.nixlore.dev>
+Subject: Re: gnome-terminal doesn't reliably refresh
+Date: Mon, 26 Apr 2021 14:22:01 +0000
+Message-ID: <120050.c826875650@nixpkgs.nixlore.dev>
+In-Reply-To: <120050@nixpkgs.nixlore.dev>
+References: <120050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#issuecomment-826855571
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120050#issuecomment-826875650
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see how this can be useful in the case of using `overrideAttrs`, but i don't like that we would have to add this overhead to every package.
-
-It is a common use case to use the current package in `passthru.tests`, so could we achieve this with a more elegant implementation? I don't have to manually specify something to be able to use `$out` in buildPhase, why do i have to for `passthru.tests`?
-
-When thinking this further, what if i override a package and also test another package that depend on it in it's `passthru.tests`?
+using nixos-unstable with nvidia drivers here, did not notice anything strange with gnome terminal and zsh as default shell, when using `nix repl`
+Did you test with other terminals? Is there anything useful in the log outputs of gnome-terminal?
