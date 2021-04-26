@@ -1,35 +1,56 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] llvmPackages_7: misc improvements for lldClang
-Date: Mon, 26 Apr 2021 21:39:16 +0000
-Message-ID: <120790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] llvmPackages_7.libunwind: simplify expressions
+Date: Mon, 26 Apr 2021 21:39:17 +0000
+Message-ID: <120790.patch.53adcfb79813@nixpkgs.nixlore.dev>
+In-Reply-To: <120790@nixpkgs.nixlore.dev>
+References: <120790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120790/commits/53adcfb79813bebeb1ab2be85432367ec281ce39
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This stems from my attempts to make `ncurses` (more specifically its C++ library) work with `useLLVM == true`. While this hasn't worked out yet, the libunwind derivation is at least a bit better now.
-
-Curiously, it works with LLVM 8 and I'm not sure what difference between the versions exactly causes that.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* Use LLVM_PATH instead of llvm-config
+* Pass less unnecessary options to cmake
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120790
-base-commit: 1f520667be7fea3a83bf259f23ac79b1fa49c3fc
+ .../development/compilers/llvm/7/libunwind/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/7/libunwind/default.nix b/pkgs/development/compilers/llvm/7/libunwind/default.nix
+index 14c0abc5153f..e8e96cf11cd8 100644
+--- a/pkgs/development/compilers/llvm/7/libunwind/default.nix
++++ b/pkgs/development/compilers/llvm/7/libunwind/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, version, fetch, fetchpatch, cmake, llvm, libcxx
++{ lib, stdenv, version, fetch, fetchpatch, cmake, llvm
+ , enableShared ? !stdenv.hostPlatform.isStatic
+ }:
+ 
+@@ -8,6 +8,11 @@ stdenv.mkDerivation {
+ 
+   src = fetch "libunwind" "035dsxs10nyiqd00q07yycvmkjl01yz4jdlrjvmch8klxg4pyjhp";
+ 
++  postUnpack = ''
++    unpackFile ${llvm.src}
++    cmakeFlagsArray=($cmakeFlagsArray -DLLVM_PATH=$PWD/$(ls -d llvm-*))
++  '';
++
+   patches = [
+     ./gnu-install-dirs.patch
+   ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
+@@ -24,12 +29,11 @@ stdenv.mkDerivation {
+     })
+   ];
+ 
+-  nativeBuildInputs = [ cmake llvm.dev ];
++  nativeBuildInputs = [ cmake ];
+ 
+   cmakeFlags = lib.optionals (!enableShared) [
+     "-DLIBUNWIND_ENABLE_SHARED=OFF"
+   ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
+-    "-DLIBUNWIND_HAS_NOSTDINCXX_FLAG=ON"
+     "-DLLVM_ENABLE_LIBCXX=ON"
+   ];
+ }
