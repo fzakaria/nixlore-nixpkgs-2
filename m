@@ -1,39 +1,67 @@
 From: "Jonathan Wilkins" <jonathan@wilkins.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add Jonathan Wilkins
-Date: Mon, 26 Apr 2021 12:13:07 +0000
-Message-ID: <120733.patch.d490493d0056@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zsh-z: init at unstable-2021-02-15
+Date: Mon, 26 Apr 2021 12:13:08 +0000
+Message-ID: <120733.patch.a690b4e1230d@nixpkgs.nixlore.dev>
 In-Reply-To: <120733@nixpkgs.nixlore.dev>
 References: <120733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120733/commits/d490493d0056cd0f54e52a70bd6a4292bcb67512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120733/commits/a690b4e1230d98e74522655134fe3ee4d6585f4b
 X-GitHub-Login: evalexpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/shells/zsh/zsh-z/default.nix | 28 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/shells/zsh/zsh-z/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4a481b5ecf09..f2a8bbfad9cf 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3101,6 +3101,16 @@
-     githubId = 2147649;
-     name = "Euan Kemp";
-   };
-+  evalexpr = {
-+    name = "Jonathan Wilkins";
-+    email = "nixos@wilkins.tech";
-+    github = "evalexpr";
-+    githubId = 23485511;
-+    keys = [{
-+      longkeyid = "rsa4096/0x2D1D402E17763DD6";
-+      fingerprint = "8129 5B85 9C5A F703 C2F4  1E29 2D1D 402E 1776 3DD6";
-+    }];
+diff --git a/pkgs/shells/zsh/zsh-z/default.nix b/pkgs/shells/zsh/zsh-z/default.nix
+new file mode 100644
+index 000000000000..9623ff6648cd
+--- /dev/null
++++ b/pkgs/shells/zsh/zsh-z/default.nix
+@@ -0,0 +1,28 @@
++{ lib, stdenvNoCC, fetchFromGitHub }:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "zsh-z";
++  version = "unstable-2021-02-15";
++
++  src = fetchFromGitHub {
++    owner = "agkozak";
++    repo = pname;
++    rev = "595c883abec4682929ffe05eb2d088dd18e97557";
++    sha256 = "sha256-HnwUWqzwavh/Qox+siOe5lwTp7PBdiYx+9M0NMNFx00=";
 +  };
-   evanjs = {
-     email = "evanjsx@gmail.com";
-     github = "evanjs";
++
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir -p $out/share/zsh-z
++    cp _zshz zsh-z.plugin.zsh $out/share/zsh-z
++  '';
++
++  meta = with lib; {
++    description = "Jump quickly to directories that you have visited frequently in the past, or recently";
++    homepage = "https://github.com/agkozak/zsh-z";
++    license = licenses.mit;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.evalexpr ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fcfa0b51d852..e20f64eb2d4e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9853,6 +9853,8 @@ in
+ 
+   zsh-you-should-use = callPackage ../shells/zsh/zsh-you-should-use { };
+ 
++  zsh-z = callPackage ../shells/zsh/zsh-z { };
++
+   zssh = callPackage ../tools/networking/zssh { };
+ 
+   zstd = callPackage ../tools/compression/zstd {
