@@ -1,27 +1,21 @@
-From: "chessai" <chessai@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] init duckling service
-Date: Mon, 26 Apr 2021 19:59:38 +0000
-Message-ID: <119672.rc620607038@nixpkgs.nixlore.dev>
-In-Reply-To: <119672.rc615243816@nixpkgs.nixlore.dev>
-References: <119672@nixpkgs.nixlore.dev> <119672.rc615243816@nixpkgs.nixlore.dev>
+Subject: Re: gnome-terminal doesn't reliably refresh
+Date: Mon, 26 Apr 2021 20:24:19 +0000
+Message-ID: <120050.c827123691@nixpkgs.nixlore.dev>
+In-Reply-To: <120050@nixpkgs.nixlore.dev>
+References: <120050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119672#discussion_r620607038
-X-GitHub-Login: chessai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120050#issuecomment-827123691
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/duckling.nix b/nixos/modules/services/misc/duckling.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +          Port on which duckling will run.
-> +        '';
-> +      };
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    users.users.duckling = {
+I have tried briefly neovim-0.4.4 and did not encounter any issue (I have also maximized and minimized the window of gnome-terminal and worked without issue)
 
-No, I'm not. Do you have any pointers?
+gnome-terminal's about page states the following:
+```
+A terminal emulator for the GNOME desktop
+Using VTE version 0.62.2 +BIDI +GNUTLS +ICU +SYSTEMD
+```
