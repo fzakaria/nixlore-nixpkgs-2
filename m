@@ -1,27 +1,27 @@
-From: "mofrim" <mofrim@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] manim: remove old manim(lib) package and init at 0.15.2
-Date: Mon, 26 Apr 2021 20:07:24 +0000
-Message-ID: <120479.rc620611983@nixpkgs.nixlore.dev>
-In-Reply-To: <120479.rc620601512@nixpkgs.nixlore.dev>
-References: <120479@nixpkgs.nixlore.dev> <120479.rc620601512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Prometheus unbound exporter
+Date: Mon, 26 Apr 2021 20:08:49 +0000
+Message-ID: <120492.rc620612945@nixpkgs.nixlore.dev>
+In-Reply-To: <120492.patch.ba13dc065269@nixpkgs.nixlore.dev>
+References: <120492@nixpkgs.nixlore.dev> <120492.patch.ba13dc065269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120479#discussion_r620611983
-X-GitHub-Login: mofrim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120492#discussion_r620612945
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4011,6 +4013,18 @@ in {
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/unbound.nix b/nixos/modules/services/monitoring/prometheus/exporters/unbound.nix
+> @@ -0,0 +1,72 @@
 > [...]
->  
-> +  mapbox-earcut = callPackage ../development/python-modules/mapbox-earcut { };
+> +      type = types.enum [ "shm" "tcp" "uds" ];
+> +      default = "shm";
+> +      description = ''
+> +        Which methods the exporter uses to get the information from unbound.
+> +      '';
+> +    };
 > +
-> +  mapsplotlib = callPackage ../development/python-modules/mapsplotlib { };
-> +
-> +  marionette_driver = callPackage ../development/python-modules/marionette-harness/marionette_driver.nix { };
-> +
-> +  marionette-harness = callPackage ../development/python-modules/marionette-harness { };
+> +    listenAddress = mkOption {
 
-hmmm, yes there was a merge of master into this branch. but i don't understand where this comes from. I didn't touch marionette*
+No need to add that here, that's already added to each exporter module.
