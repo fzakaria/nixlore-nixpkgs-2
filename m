@@ -1,35 +1,70 @@
-From: "AluisioASG" <AluisioASG@users.noreply.github.com>
+From: =?utf-8?q?Alu=C3=ADsio_Augusto_Silva_Gon=C3=A7alves?= <aluisio@aasg.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.openapi-spec-validator: add missing dependency on openapi-schema-validator
-Date: Mon, 26 Apr 2021 21:50:09 +0000
-Message-ID: <120793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.rfc3339-validator: init at 0.1.3
+Date: Mon, 26 Apr 2021 21:50:10 +0000
+Message-ID: <120793.patch.c52c7fb467d0@nixpkgs.nixlore.dev>
+In-Reply-To: <120793@nixpkgs.nixlore.dev>
+References: <120793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120793/commits/c52c7fb467d0c9d8a4d7cdae332d27ce782111be
 X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a new dependency introduced in 0.2.10 (or 0.3.0 since we updated straight to that).
-
-###### Motivation for this change
-
-Trying to unbreak #120447.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120793
-base-commit: 1cf28a9f3bf55557bd8d0905556c288a95e885aa
+ .../rfc3339-validator/default.nix             | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rfc3339-validator/default.nix
+
+diff --git a/pkgs/development/python-modules/rfc3339-validator/default.nix b/pkgs/development/python-modules/rfc3339-validator/default.nix
+new file mode 100644
+index 000000000000..f51a232550ba
+--- /dev/null
++++ b/pkgs/development/python-modules/rfc3339-validator/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++, hypothesis
++, six
++, strict-rfc3339
++}:
++
++buildPythonPackage rec {
++  pname = "rfc3339-validator";
++  version = "0.1.3";
++
++  src = fetchPypi {
++    pname = "rfc3339_validator";
++    inherit version;
++    sha256 = "7a578aa0740e9ee2b48356fe1f347139190c4c72e27f303b3617054efd15df32";
++  };
++
++  propagatedBuildInputs = [ six ];
++
++  checkInputs = [ pytestCheckHook hypothesis strict-rfc3339 ];
++  pythonImportsCheck = [ "rfc3339_validator" ];
++
++  meta = with lib; {
++    description = "RFC 3339 validator for Python";
++    homepage = "https://github.com/naimetti/rfc3339-validator";
++    license = licenses.mit;
++    maintainers = with maintainers; [ AluisioASG ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index adb4a4aa4038..085320b5e912 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7020,6 +7020,8 @@ in {
+ 
+   retworkx = callPackage ../development/python-modules/retworkx { };
+ 
++  rfc3339-validator = callPackage ../development/python-modules/rfc3339-validator { };
++
+   rfc3986 = callPackage ../development/python-modules/rfc3986 { };
+ 
+   rfc3987 = callPackage ../development/python-modules/rfc3987 { };
