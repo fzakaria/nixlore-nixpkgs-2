@@ -1,15 +1,17 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: provide a deterministically built gcc
-Date: Mon, 26 Apr 2021 10:38:20 +0000
-Message-ID: <112928.c826724803@nixpkgs.nixlore.dev>
+Date: Mon, 26 Apr 2021 10:43:10 +0000
+Message-ID: <112928.c826728132@nixpkgs.nixlore.dev>
 In-Reply-To: <112928@nixpkgs.nixlore.dev>
 References: <112928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112928#issuecomment-826724803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112928#issuecomment-826728132
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think `fastStdenv` really helps.  The majority of the extra cost will be paid by hydra.nixos.org, I believe.  I'm not sure if paying 7&ndash;12% extra is worth the benefit, but I personally provide for just an insignificant bit of the build farm...
+As for PGO generally, I believe the main benefit is in better estimates of which code-paths are hot and which are cold.  That should be mostly independent of the machine and more sensitive of the "training inputs".  The rule of thumb is to optimize hot paths for speed and cold paths for code size (which can also improve speed due to saving CPU instruction caches).
+
+EDIT: I forgot to add that PGO and LTO have a good synergy, i.e. using both at once can improve more than sum of using either.
