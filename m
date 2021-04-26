@@ -1,22 +1,17 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ffmpeg_2: mark as insecure
-Date: Mon, 26 Apr 2021 07:45:02 +0000
-Message-ID: <120582.rc620048801@nixpkgs.nixlore.dev>
-In-Reply-To: <120582.rc619905459@nixpkgs.nixlore.dev>
-References: <120582@nixpkgs.nixlore.dev> <120582.rc619905459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subversion: add patch for CVE-2020-17525
+Date: Mon, 26 Apr 2021 07:46:43 +0000
+Message-ID: <120562.c826594459@nixpkgs.nixlore.dev>
+In-Reply-To: <120562@nixpkgs.nixlore.dev>
+References: <120562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120582#discussion_r620048801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120562#issuecomment-826594459
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -24092,11 +24092,6 @@ in
->  
->    kile = libsForQt5.callPackage ../applications/editors/kile { };
->  
-> -  kino = callPackage ../applications/video/kino {
+> I'd rather just upgrade to 1.14.1
 
-indeed
+We would still need to apply this patch on 20.09.
