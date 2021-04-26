@@ -1,31 +1,67 @@
-From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pythonPackages.popplet-qt5: update project URL
-Date: Mon, 26 Apr 2021 22:42:09 +0000
-Message-ID: <120798.patch.24e6fbf4416d@nixpkgs.nixlore.dev>
-In-Reply-To: <120798@nixpkgs.nixlore.dev>
-References: <120798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.openapi-spec-validator: add missing dependency on openapi-schema-validator
+Date: Mon, 26 Apr 2021 22:42:15 +0000
+Message-ID: <120793.c827188251@nixpkgs.nixlore.dev>
+In-Reply-To: <120793@nixpkgs.nixlore.dev>
+References: <120793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120798/commits/24e6fbf4416d4e20cbc1e45bbbffca28f4d1d964
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120793#issuecomment-827188251
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/poppler-qt5/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 120793` at 2e8fcd22 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/poppler-qt5/default.nix b/pkgs/development/python-modules/poppler-qt5/default.nix
-index b15bd3cb8ad1..94d86f7b7133 100644
---- a/pkgs/development/python-modules/poppler-qt5/default.nix
-+++ b/pkgs/development/python-modules/poppler-qt5/default.nix
-@@ -57,7 +57,7 @@ buildPythonPackage rec {
-   dontWrapQtApps = true;
- 
-   meta = with lib; {
--    homepage = "https://github.com/wbsoft/python-poppler-qt5";
-+    homepage = "https://github.com/frescobaldi/python-poppler-qt5";
-     license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [ eduardosm ];
-   };
+  5 packages failed to build:
+
+- apache-airflow <https://gist.github.com/d71207f4d2a54c7dd94b413a263c65c3>
+- python38Packages.connexion <https://gist.github.com/ddf87f8d2f515e6953928f42bf74179a>
+- python38Packages.flask-appbuilder <https://gist.github.com/782f1a7dad2f79e8f26a563f8cbf4311>
+- python39Packages.connexion <https://gist.github.com/b522f30563e107029ad99ec8012ca9ba>
+- python39Packages.flask-appbuilder <https://gist.github.com/ef77337037746d27980cb99ee2c6df76>
+
+  10 packages built successfully:
+
+- python38Packages.apispec
+- python38Packages.openapi-schema-validator
+- python38Packages.openapi-spec-validator
+- python38Packages.prance
+- python38Packages.rfc3339-validator
+- python39Packages.apispec
+- python39Packages.openapi-schema-validator
+- python39Packages.openapi-spec-validator
+- python39Packages.prance
+- python39Packages.rfc3339-validator
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 120793` at 2e8fcd22 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages failed to build:
+
+- apache-airflow <https://gist.github.com/18c0544e3cd5dc956d739f81f2e4faf5>
+- python38Packages.connexion <https://gist.github.com/19413ecbd7d1fd8028e23628efc199ff>
+- python38Packages.flask-appbuilder <https://gist.github.com/7d7ebc674a830e721cdc81ca70c4716b>
+- python39Packages.connexion <https://gist.github.com/151a571a28894f3dcadfddbd77a8202c>
+- python39Packages.flask-appbuilder <https://gist.github.com/eef15360b8adcf8cf66b711700140727>
+
+  10 packages built successfully:
+
+- python38Packages.apispec
+- python38Packages.openapi-schema-validator
+- python38Packages.openapi-spec-validator
+- python38Packages.prance
+- python38Packages.rfc3339-validator
+- python39Packages.apispec
+- python39Packages.openapi-schema-validator
+- python39Packages.openapi-spec-validator
+- python39Packages.prance
+- python39Packages.rfc3339-validator
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
