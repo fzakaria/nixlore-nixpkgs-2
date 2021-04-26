@@ -1,22 +1,32 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jitsi-meet: 1.0.4628 -> 1.0.4938
-Date: Mon, 26 Apr 2021 21:19:22 +0000
-Message-ID: <120583.c827153755@nixpkgs.nixlore.dev>
-In-Reply-To: <120583@nixpkgs.nixlore.dev>
-References: <120583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.hstspreload: 2021.3.29 -> 2021.4.26
+Date: Mon, 26 Apr 2021 21:24:51 +0000
+Message-ID: <120789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120583#issuecomment-827153755
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120789
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nixos test hangs at `journalctl -b -u jicofo -o cat | grep -q 'connected .JID: focus@auth.server'` and on my real server I get this:
->
-> ```
-> Apr 25 18:37:54 hallow prosody[13145]: focus.jitsi.kern.pm:component: Component not connected, bouncing error for: <iq from='oqz91punnu4uib_b@jitsi.kern.pm/5XwWiAVf' type='set' to='focus.jitsi.kern.pm' id='7f403d62-3d23-45f9-91f6-b70df7cba5c0:sendIQ'>
-> ```
-In terms of the NixOS test, it looks like some of the log messages we look for seem to have changed (https://github.com/jitsi/jicofo/blob/stable/jitsi-meet_5390/src/main/java/org/jitsi/impl/protocol/xmpp/XmppProtocolProvider.java#L266 --> https://github.com/jitsi/jicofo/blob/stable/jitsi-meet_5765/src/main/java/org/jitsi/impl/protocol/xmpp/XmppProviderImpl.java#L205)
+###### Motivation for this change
+Update to latest upstream release 2021.4.26
 
-Interestingly in the test connection.getUser() == null... hrm.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120789
+base-commit: 8f19637a39b50804103016ac1716c20969bba974
