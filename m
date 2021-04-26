@@ -1,36 +1,36 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nbren12" <nbren12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.dtoa: disable hardening feature based on more accurate condition
-Date: Mon, 26 Apr 2021 17:42:50 +0000
-Message-ID: <120714.c827026161@nixpkgs.nixlore.dev>
-In-Reply-To: <120714@nixpkgs.nixlore.dev>
-References: <120714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dask: disable network tests
+Date: Mon, 26 Apr 2021 17:42:56 +0000
+Message-ID: <120764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120714#issuecomment-827026161
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120764
+X-GitHub-Login: nbren12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How were you able to trigger this outside of darwin?
+There were hydra failures (https://hydra.nixos.org/build/141870744/nixlog/1) for some tests requiring data on github (failing on mac and linux), and tests requiring local network access on mac.
+Disable the former and enable the latter.
 
-I've tried to check the failure like so, but it seems to be expecting gcc either way, something we should fix as well probably:
-```
-$ nix-build -E 'with import <nixpkgs> {}; ocamlPackages.dtoa.override { stdenv = clangStdenv; buildDunePackage = ocamlPackages.buildDunePackage.override { stdenv = clangStdenv; }; }'
-these derivations will be built:
-  /nix/store/m71j6247239b891a8rn6mwdpa9cq1ip0-ocaml4.10.2-dtoa-0.3.2.drv
-building '/nix/store/m71j6247239b891a8rn6mwdpa9cq1ip0-ocaml4.10.2-dtoa-0.3.2.drv'...
-unpacking sources
-unpacking source archive /nix/store/18k1yw6sg09f2nvkqmr8sh2mx0ag8zfm-dtoa-v0.3.2.tbz
-source root is dtoa-v0.3.2
-setting SOURCE_DATE_EPOCH to timestamp 1560728223 of file dtoa-v0.3.2/test/test.ml
-patching sources
-configuring
-no configure script, doing nothing
-building
-Error: Program gcc not found in the tree or in PATH
- (context: default)
+###### Motivation for this change
 
-builder for '/nix/store/m71j6247239b891a8rn6mwdpa9cq1ip0-ocaml4.10.2-dtoa-0.3.2.drv' failed with exit code 1
-error: build of '/nix/store/m71j6247239b891a8rn6mwdpa9cq1ip0-ocaml4.10.2-dtoa-0.3.2.drv' failed
-```
+https://hydra.nixos.org/build/141870744/nixlog/1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120764
+base-commit: 8d9e2c31f98e99e9cfcdd3aa638c8f4e313c5ca0
