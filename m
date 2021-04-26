@@ -1,15 +1,21 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: Allow multiple ndkVersions to be specified
-Date: Sun, 25 Apr 2021 14:08:05 +0000
-Message-ID: <119092.merged.1619359685@nixpkgs.nixlore.dev>
-In-Reply-To: <119092@nixpkgs.nixlore.dev>
-References: <119092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mx-puppet-discord: init at 2021-01-22
+Date: Mon, 26 Apr 2021 00:19:48 +0000
+Message-ID: <119510.rc619905248@nixpkgs.nixlore.dev>
+In-Reply-To: <119510.patch.e14e57fb1989@nixpkgs.nixlore.dev>
+References: <119510@nixpkgs.nixlore.dev> <119510.patch.e14e57fb1989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119092
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119510#discussion_r619905248
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14b427a7e4b50bdabeb05bb27f3c76c871dd3447.
+> diff --git a/pkgs/servers/mx-puppet-discord/default.nix b/pkgs/servers/mx-puppet-discord/default.nix
+> @@ -0,0 +1,45 @@
+> +{ stdenv, fetchFromGitHub, pkgs, lib, nodejs, nodePackages, pkgconfig, libjpeg
+
+```suggestion
+{ stdenv, fetchFromGitHub, pkgs, lib, nodejs, nodePackages, pkg-config, libjpeg
+```
