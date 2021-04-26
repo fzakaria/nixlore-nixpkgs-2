@@ -1,18 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Maintainers: please don't push directly to master/release branches
-Date: Mon, 26 Apr 2021 16:42:11 +0000
-Message-ID: <118661.c826987329@nixpkgs.nixlore.dev>
+Date: Mon, 26 Apr 2021 17:11:51 +0000
+Message-ID: <118661.c827006415@nixpkgs.nixlore.dev>
 In-Reply-To: <118661@nixpkgs.nixlore.dev>
 References: <118661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-826987329
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-827006415
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I hope to get that going soon, but yeah. https://discourse.nixos.org/t/automating-pr-backports/12565 was quite so I'll prepare a prototype this week.
+@Ma27 said https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-816764675
+> Also I'd like to suggest to reflect our way of reviewing things:
+> 
+> We currently have 2.4k open PRs. I agree that it makes sense to audit changes, to check for potential breakage or bugs etc. But I don't think it helps (for newcomers and for keeping the queue under control) to leave nit-picky comments such as suggesting to write `callPackage foo/bar { }` rather than `callPackage foo/bar {}` or suggesting changes that are not related to the patch itself, but apply to (usually small) issues that happen to be in the same file.
+> 
+> Most of this can be automated by a tool and shouldn't require human effort. I personally think that focusing on things in changes that actually matter (well - from my PoV at least, feel free to disagree!) would make reviews more efficient and easier to justify (in contrast to "unreviewed" changes).
 
-Oh I wasn't sure how fast you'd plan to be :D 
-But in that case, leaving it as-is is fine IMHO :)
+Is there an existing PR/issue regarding adding some sort of linting system to the CI to help avoid nitpicky manual reviews? The home manager project has standardized on using `nixfmt` for example.
