@@ -1,82 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] subversion: add patch for CVE-2020-17525
-Date: Mon, 26 Apr 2021 10:16:00 +0000
-Message-ID: <120702.c826709143@nixpkgs.nixlore.dev>
-In-Reply-To: <120702@nixpkgs.nixlore.dev>
-References: <120702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.paf: init at 0.8.0; ocamlPackages.letsencrypt: init at 0.2.4
+Date: Mon, 26 Apr 2021 10:19:47 +0000
+Message-ID: <120716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120702#issuecomment-826709143
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120716
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120702` at 127849d1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages marked as broken and skipped:
+Dependencies of `git-paf` 3.4.0
 
-- python27Packages.pysvn
-- rabbitvcs
+###### Things done
 
-  2 packages skipped due to time constraints:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- git-doc (gitAndTools.git-doc)
-- gitFull (gitAndTools.gitFull)
-
-  19 packages built successfully:
-
-- cabal2nix
-- dep2nix
-- gitSVN (gitAndTools.gitSVN)
-- gitAndTools.svn-all-fast-export (gitAndTools.svn_all_fast_export)
-- svn2git (gitAndTools.svn2git)
-- hydra-migration
-- hydra-unstable
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-update-source
-- perl530Packages.SVNSimple
-- perl532Packages.SVNSimple
-- rapidsvn
-- subversion
-- subversionClient
-- svnfs
-- urjtag
-- vcstool
-- ydiff
-
---------
-
-Result of `nixpkgs-review pr 120702` at 127849d1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- python27Packages.pysvn
-- rabbitvcs
-
-  1 package skipped due to time constraints:
-
-- git-doc (gitAndTools.git-doc)
-
-  19 packages built successfully:
-
-- cabal2nix
-- dep2nix
-- gitFull (gitAndTools.gitFull)
-- gitSVN (gitAndTools.gitSVN)
-- gitAndTools.svn-all-fast-export (gitAndTools.svn_all_fast_export)
-- svn2git (gitAndTools.svn2git)
-- hydra-migration
-- hydra-unstable
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-update-source
-- perl530Packages.SVNSimple
-- perl532Packages.SVNSimple
-- subversion
-- subversionClient
-- svnfs
-- urjtag
-- vcstool
-- ydiff
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120716
+base-commit: c5120548fc236070bb63e9968c06646464abac79
