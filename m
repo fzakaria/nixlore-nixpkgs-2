@@ -1,111 +1,122 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] llvmPackages: Always put `libunwind` before `openmp`
-Date: Mon, 26 Apr 2021 21:39:20 +0000
-Message-ID: <120790.patch.894f0c6ec895@nixpkgs.nixlore.dev>
-In-Reply-To: <120790@nixpkgs.nixlore.dev>
-References: <120790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform_0_15: 0.15.0 -> 0.15.1
+Date: Mon, 26 Apr 2021 21:40:37 +0000
+Message-ID: <120786.c827163707@nixpkgs.nixlore.dev>
+In-Reply-To: <120786@nixpkgs.nixlore.dev>
+References: <120786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120790/commits/894f0c6ec8952f5074d48a373506524f75700012
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120786#issuecomment-827163707
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This keeps the "main bootstrap" together.
----
- pkgs/development/compilers/llvm/10/default.nix | 3 +--
- pkgs/development/compilers/llvm/11/default.nix | 3 +--
- pkgs/development/compilers/llvm/12/default.nix | 1 -
- pkgs/development/compilers/llvm/8/default.nix  | 3 +--
- pkgs/development/compilers/llvm/9/default.nix  | 3 +--
- 5 files changed, 4 insertions(+), 9 deletions(-)
+Result of `nixpkgs-review pr 120786` at c9196d07 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/llvm/10/default.nix b/pkgs/development/compilers/llvm/10/default.nix
-index e2e78e16d797..b63caf151f3d 100644
---- a/pkgs/development/compilers/llvm/10/default.nix
-+++ b/pkgs/development/compilers/llvm/10/default.nix
-@@ -188,13 +188,12 @@ let
-         libunwind = libraries.libunwind;
-       }));
- 
--    openmp = callPackage ./openmp.nix {};
--
-     libunwind = callPackage ./libunwind ({} //
-       (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
-         stdenv = overrideCC stdenv buildLlvmTools.lldClangNoLibcxx;
-       }));
- 
-+    openmp = callPackage ./openmp.nix {};
-   });
- 
- in { inherit tools libraries; } // libraries // tools
-diff --git a/pkgs/development/compilers/llvm/11/default.nix b/pkgs/development/compilers/llvm/11/default.nix
-index 69c6564babe7..d119460736c3 100644
---- a/pkgs/development/compilers/llvm/11/default.nix
-+++ b/pkgs/development/compilers/llvm/11/default.nix
-@@ -189,13 +189,12 @@ let
-         libunwind = libraries.libunwind;
-       }));
- 
--    openmp = callPackage ./openmp.nix {};
--
-     libunwind = callPackage ./libunwind ({} //
-       (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
-         stdenv = overrideCC stdenv buildLlvmTools.lldClangNoLibcxx;
-       }));
- 
-+    openmp = callPackage ./openmp.nix {};
-   });
- 
- in { inherit tools libraries; } // libraries // tools
-diff --git a/pkgs/development/compilers/llvm/12/default.nix b/pkgs/development/compilers/llvm/12/default.nix
-index 9a2bfb3fb40e..73a8b7a90a0e 100644
---- a/pkgs/development/compilers/llvm/12/default.nix
-+++ b/pkgs/development/compilers/llvm/12/default.nix
-@@ -236,7 +236,6 @@ let
-     });
- 
-     openmp = callPackage ./openmp { inherit llvm_meta; };
--
-   });
- 
- in { inherit tools libraries; } // libraries // tools
-diff --git a/pkgs/development/compilers/llvm/8/default.nix b/pkgs/development/compilers/llvm/8/default.nix
-index bcbbd155e36c..2ff579d071d5 100644
---- a/pkgs/development/compilers/llvm/8/default.nix
-+++ b/pkgs/development/compilers/llvm/8/default.nix
-@@ -191,13 +191,12 @@ let
-         libunwind = libraries.libunwind;
-       }));
- 
--    openmp = callPackage ./openmp.nix {};
--
-     libunwind = callPackage ./libunwind ({} //
-       (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
-         stdenv = overrideCC stdenv buildLlvmTools.lldClangNoLibcxx;
-       }));
- 
-+    openmp = callPackage ./openmp.nix {};
-   });
- 
- in { inherit tools libraries; } // libraries // tools
-diff --git a/pkgs/development/compilers/llvm/9/default.nix b/pkgs/development/compilers/llvm/9/default.nix
-index 0660bac137f6..8a1400dfd375 100644
---- a/pkgs/development/compilers/llvm/9/default.nix
-+++ b/pkgs/development/compilers/llvm/9/default.nix
-@@ -191,13 +191,12 @@ let
-         libunwind = libraries.libunwind;
-       }));
- 
--    openmp = callPackage ./openmp.nix {};
--
-     libunwind = callPackage ./libunwind ({} //
-       (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
-         stdenv = overrideCC stdenv buildLlvmTools.lldClangNoLibcxx;
-       }));
- 
-+    openmp = callPackage ./openmp.nix {};
-   });
- 
- in { inherit tools libraries; } // libraries // tools
+  1 package built successfully:
+
+- terraform_0_15
+
+  5 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:171:17:
+```
+    |
+171 |     patches = [ ./provider-path-0_15.patch ];
+    |                 ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:163:17:
+```
+    |
+163 |     patches = [ ./provider-path.patch ];
+    |                 ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:144:9:
+```
+    |
+144 |         (fetchpatch {
+    |         ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:143:9:
+```
+    |
+143 |         ./provider-path.patch
+    |         ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:155:17:
+```
+    |
+155 |     patches = [ ./provider-path.patch ];
+    |                 ^
+```
+--------
+
+Result of `nixpkgs-review pr 120786` at c9196d07 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- terraform_0_15
+
+  5 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:163:17:
+```
+    |
+163 |     patches = [ ./provider-path.patch ];
+    |                 ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:144:9:
+```
+    |
+144 |         (fetchpatch {
+    |         ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:155:17:
+```
+    |
+155 |     patches = [ ./provider-path.patch ];
+    |                 ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:143:9:
+```
+    |
+143 |         ./provider-path.patch
+    |         ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:171:17:
+```
+    |
+171 |     patches = [ ./provider-path-0_15.patch ];
+    |                 ^
+```
