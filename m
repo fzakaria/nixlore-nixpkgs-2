@@ -1,19 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.installer: Fix grub1 test being unreliable
-Date: Mon, 26 Apr 2021 12:14:41 +0000
-Message-ID: <120667.r644597900@nixpkgs.nixlore.dev>
-In-Reply-To: <120667@nixpkgs.nixlore.dev>
-References: <120667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] krita: 4.4.2 -> 4.4.3
+Date: Mon, 26 Apr 2021 12:14:57 +0000
+Message-ID: <120706.c826787148@nixpkgs.nixlore.dev>
+In-Reply-To: <120706@nixpkgs.nixlore.dev>
+References: <120706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120667#pullrequestreview-644597900
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120706#issuecomment-826787148
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>     * `gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
 
-Looks good
-
-Reviewed-by: davidak <davidak@users.noreply.github.com>
+Fixed
