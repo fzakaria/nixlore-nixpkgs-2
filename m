@@ -1,15 +1,15 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-lint: fix tests on darwin
-Date: Mon, 26 Apr 2021 17:18:44 +0000
-Message-ID: <120758.c827010628@nixpkgs.nixlore.dev>
-In-Reply-To: <120758@nixpkgs.nixlore.dev>
-References: <120758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabridge, yabridgectl: hard code wine path
+Date: Mon, 26 Apr 2021 17:18:46 +0000
+Message-ID: <120627.c827010655@nixpkgs.nixlore.dev>
+In-Reply-To: <120627@nixpkgs.nixlore.dev>
+References: <120627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120758#issuecomment-827010628
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120627#issuecomment-827010655
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, this doesn't appear to fix the issue on macOS, at least not for me.
+I split the fix for printing the wine version with `WINELOADER` into a separate patch file and submitted a pull request upstream: https://github.com/robbert-vdh/yabridge/pull/95.
