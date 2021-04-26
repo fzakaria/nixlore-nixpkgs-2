@@ -1,19 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] innernet: 1.1.0 -> 1.2.0
-Date: Mon, 26 Apr 2021 17:57:52 +0000
-Message-ID: <120686.r644964997@nixpkgs.nixlore.dev>
-In-Reply-To: <120686@nixpkgs.nixlore.dev>
-References: <120686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabridge, yabridgectl: hard code wine path
+Date: Mon, 26 Apr 2021 18:00:28 +0000
+Message-ID: <120627.c827037823@nixpkgs.nixlore.dev>
+In-Reply-To: <120627@nixpkgs.nixlore.dev>
+References: <120627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120686#pullrequestreview-644964997
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120627#issuecomment-827037823
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'd like to address suggestion in another pr.
-
-Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
+Thanks @robbert-vdh! There weren't any problems with the Nix build, but I updated this commit to use the upstream patches.
