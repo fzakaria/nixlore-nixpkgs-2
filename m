@@ -1,19 +1,32 @@
-From: "omgbebebe" <omgbebebe@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gxkb: 0.9.0 -> 0.9.1
-Date: Mon, 26 Apr 2021 05:36:53 +0000
-Message-ID: <120680.r644277837@nixpkgs.nixlore.dev>
-In-Reply-To: <120680@nixpkgs.nixlore.dev>
-References: <120680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.btrfs: 12 -> 13
+Date: Mon, 26 Apr 2021 06:00:36 +0000
+Message-ID: <120638.rc619993823@nixpkgs.nixlore.dev>
+In-Reply-To: <120638.patch.016cf922fcdd@nixpkgs.nixlore.dev>
+References: <120638@nixpkgs.nixlore.dev> <120638.patch.016cf922fcdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120680#pullrequestreview-644277837
-X-GitHub-Login: omgbebebe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120638#discussion_r619993823
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/btrfs/default.nix b/pkgs/development/python-modules/btrfs/default.nix
+> @@ -1,22 +1,31 @@
+> [...]
+> +
+>    meta = with lib; {
+>      description = "Inspect btrfs filesystems";
+>      homepage = "https://github.com/knorrie/python-btrfs";
+>      license = licenses.lgpl3Plus;
+> -    platforms = platforms.linux;
+> -    maintainers = [ maintainers.evils ];
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-LGTM
+if `btrfs-space-calculator` is useful on darwin, any reason to think it's not useful on all unix systems?
 
-Reviewed-by: omgbebebe <omgbebebe@users.noreply.github.com>
+edit: no line == python.meta.platforms == linux ++ darwin for python3, which is what the executables use
+
+```suggestion
+```
