@@ -1,43 +1,36 @@
 From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.lmdb: don't depend on ludios_wpull
-Date: Mon, 26 Apr 2021 20:38:58 +0000
-Message-ID: <120785.patch.cead5384d87d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.lmdb: 1.1.1 -> 1.2.1
+Date: Mon, 26 Apr 2021 20:38:59 +0000
+Message-ID: <120785.patch.96dacf13c629@nixpkgs.nixlore.dev>
 In-Reply-To: <120785@nixpkgs.nixlore.dev>
 References: <120785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120785/commits/cead5384d87d4f702034c468c03624354e025cfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120785/commits/96dacf13c629db8d6e628f60167939a5f5b93a61
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes no sense and yet was added in 65eccfad5d32328d12cf8b42d02560905a8c9bae
-
-This was breaking the build of python3Packages.lmdb because ludios_wpull does not
-build on 3.8, only 3.7.
 ---
- pkgs/development/python-modules/lmdb/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/python-modules/lmdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/lmdb/default.nix b/pkgs/development/python-modules/lmdb/default.nix
-index fc7748765f31..6980ddcb010a 100644
+index 6980ddcb010a..3e78626238a7 100644
 --- a/pkgs/development/python-modules/lmdb/default.nix
 +++ b/pkgs/development/python-modules/lmdb/default.nix
-@@ -4,7 +4,6 @@
- , pytestCheckHook
- , cffi
- , lmdb
--, ludios_wpull
- }:
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-@@ -18,8 +17,6 @@ buildPythonPackage rec {
+   pname = "lmdb";
+-  version = "1.1.1";
++  version = "1.2.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "165cd1669b29b16c2d5cc8902b90fede15a7ee475c54d466f1444877a3f511ac";
++    sha256 = "5f76a90ebd08922acca11948779b5055f7a262687178e9e94f4e804b9f8465bc";
+   };
  
    buildInputs = [ lmdb ];
- 
--  propogatedBuildInputs = [ ludios_wpull ];
--
-   checkInputs = [ cffi pytestCheckHook ];
- 
-   LMDB_FORCE_SYSTEM=1;
