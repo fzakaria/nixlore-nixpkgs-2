@@ -1,19 +1,17 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Openssl mingw fix
-Date: Sun, 25 Apr 2021 15:58:23 +0000
-Message-ID: <108170.c826347027@nixpkgs.nixlore.dev>
+Date: Mon, 26 Apr 2021 18:53:28 +0000
+Message-ID: <108170.c827068748@nixpkgs.nixlore.dev>
 In-Reply-To: <108170@nixpkgs.nixlore.dev>
 References: <108170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108170#issuecomment-826347027
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108170#issuecomment-827068748
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also getting `attribute 'coreutils' missing` when I just apply this patch and try to cross-compile `openssl_1_1`. Presumably this is because openssl is part of the bootstrapping process, and at the point where it's supposed to work, `buildPackages.coreutils` doesn't exist yet?
+I fixed it; the bootstrapping issue was just because of the `fetchurl` overrides in `all-packages.nix` being quite delicate.
 
-We could do something like
-`if buildPackages ? coreutils then buildPackages.coreutils else coreutils`
-but maybe that's too kludgy. It did fix the issue for me.
+I also answered by question above;  `config` is not installed so this is perfectly safe.
