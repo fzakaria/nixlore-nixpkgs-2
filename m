@@ -1,33 +1,40 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "Yurii Rashkovskii" <yrashk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fossil: 2.14 -> 2.15.1
-Date: Mon, 26 Apr 2021 08:28:08 +0000
-Message-ID: <120700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fossil: 2.14 -> 2.15.1
+Date: Mon, 26 Apr 2021 08:28:09 +0000
+Message-ID: <120700.patch.fdcb12799d8a@nixpkgs.nixlore.dev>
+In-Reply-To: <120700@nixpkgs.nixlore.dev>
+References: <120700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120700/commits/fdcb12799d8a6197ed51d4308582f358d7b55dc2
 X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New version available
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120700
-base-commit: 0e391039ed045f7d3dc7aa48adf4ad20b3fe759c
+ pkgs/applications/version-management/fossil/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
+index af2ed175ac87..5b756258cd5f 100644
+--- a/pkgs/applications/version-management/fossil/default.nix
++++ b/pkgs/applications/version-management/fossil/default.nix
+@@ -15,7 +15,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fossil";
+-  version = "2.14";
++  version = "2.15.1";
+ 
+   src = fetchurl {
+     urls =
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+         "https://www.fossil-scm.org/index.html/uv/fossil-src-${version}.tar.gz"
+       ];
+     name = "${pname}-${version}.tar.gz";
+-    sha256 = "sha256-uNDJIBlt2K4pFS+nRI5ROh+nxYiHG3heP7/Ae0KgX7k=";
++    sha256 = "sha256-gNJ5I8ZjsqLHEPiujNVJhi4E+MBChXBidMNK48jKF9E=";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles tcl ];
