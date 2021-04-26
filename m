@@ -1,32 +1,37 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clojure: 1.10.3.814 -> 1.10.3.822
-Date: Mon, 26 Apr 2021 11:37:42 +0000
-Message-ID: <120725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clojure: 1.10.3.814 -> 1.10.3.822
+Date: Mon, 26 Apr 2021 11:37:43 +0000
+Message-ID: <120725.patch.dea924ccf8cf@nixpkgs.nixlore.dev>
+In-Reply-To: <120725@nixpkgs.nixlore.dev>
+References: <120725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120725/commits/dea924ccf8cfc507964160b3dfcb6807c9a2d428
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120725
-base-commit: c5a51a7859784b696d7ebcaee0be1b1b3b77cc4d
+ pkgs/development/interpreters/clojure/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
+index a96fb03aab20..a18a51aa621b 100644
+--- a/pkgs/development/interpreters/clojure/default.nix
++++ b/pkgs/development/interpreters/clojure/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "clojure";
+-  version = "1.10.3.814";
++  version = "1.10.3.822";
+ 
+   src = fetchurl {
+     # https://clojure.org/releases/tools
+     url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
+-    sha256 = "sha256-+jpnhuKPvxKJA8xDo9GiRKpFJdPYRJTssmZtafadEn4=";
++    sha256 = "14vl2lycbcihashs8443rgwi4llkjkrfwls9sfr7dq3mi2g7fidb";
+   };
+ 
+   nativeBuildInputs = [
