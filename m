@@ -1,45 +1,56 @@
-From: "Noah D. Brenowitz" <nbren12@gmail.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dask: disable network tests
-Date: Mon, 26 Apr 2021 17:42:57 +0000
-Message-ID: <120764.patch.4fb241466ff4@nixpkgs.nixlore.dev>
-In-Reply-To: <120764@nixpkgs.nixlore.dev>
-References: <120764@nixpkgs.nixlore.dev>
+Subject: Pantheon screenshot glitch
+Date: Mon, 26 Apr 2021 17:49:28 +0000
+Message-ID: <120765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120764/commits/4fb241466ff44d9e2fb25213f46170c5cdd5927d
-X-GitHub-Login: nbren12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120765
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There were hydra failures (https://hydra.nixos.org/build/141870744/nixlog/1) for some tests requiring data on github (failing on mac and linux), and tests requiring local network access on mac.
-Disable the former and enable the latter.
----
- pkgs/development/python-modules/dask/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+**Describe the bug**
+When i didn't took a screenshot for some time, the first one is glitched. The second is as expected.
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index 13c03a1f7968..1c6d37681a68 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -72,7 +72,10 @@ buildPythonPackage rec {
-       --replace "cmdclass=versioneer.get_cmdclass()," ""
-   '';
- 
--  pytestFlagsArray = [ "-n $NIX_BUILD_CORES" ];
-+  pytestFlagsArray = [
-+    "-n $NIX_BUILD_CORES"
-+    "-m 'not network'"
-+  ];
- 
-   disabledTests = [
-     "test_annotation_pack_unpack"
-@@ -82,6 +85,8 @@ buildPythonPackage rec {
-     "test_auto_blocksize_csv"
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   pythonImportsCheck = [ "dask.dataframe" "dask" "dask.array" ];
- 
-   meta = with lib; {
+![Screenshot from 2021-04-22 03-05-06](https://user-images.githubusercontent.com/91113/116127106-bb89b900-a6c7-11eb-995c-be8acbc0f476.png)
+
+Often it has parts of the framebuffer in it like this:
+
+![Screenshot from 2021-04-21 23-50-50](https://user-images.githubusercontent.com/91113/116127287-f1c73880-a6c7-11eb-9059-f5ad0d55b697.png)
+
+This happens only with the screenshot feature where you select an area (SHIFT+PRINT).
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. use pantheon desktop
+2. SHIFT+PRINT
+3. see screenshot
+
+**Expected behavior**
+screenshots not glitched
+
+**Additional context**
+This didn't happen some time ago.
+
+**Notify maintainers**
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.11.13, NixOS, 21.05pre283367.0a5f5bab0e0 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210326_dd77f71`
+ - channels(root): `"home-manager-20.09, nixos-21.05pre283367.0a5f5bab0e0, nixos-hardware, nixos-unstable-21.05pre283367.0a5f5bab0e0"`
+ - nixpkgs: `/home/davidak/.cache/nixpkgs-review/pr-95225/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/120765
