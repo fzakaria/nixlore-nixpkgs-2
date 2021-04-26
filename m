@@ -1,15 +1,17 @@
-From: "drodriguez" <drodriguez@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: Fix Darwin SDK module
-Date: Mon, 26 Apr 2021 18:54:51 +0000
-Message-ID: <118781.c827069597@nixpkgs.nixlore.dev>
-In-Reply-To: <118781@nixpkgs.nixlore.dev>
-References: <118781@nixpkgs.nixlore.dev>
+Subject: Re: Maintainers: please don't push directly to master/release branches
+Date: Mon, 26 Apr 2021 22:47:28 +0000
+Message-ID: <118661.c827189953@nixpkgs.nixlore.dev>
+In-Reply-To: <118661@nixpkgs.nixlore.dev>
+References: <118661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118781#issuecomment-827069597
-X-GitHub-Login: drodriguez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-827189953
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to know if we have a plan for this pull request. Should I change it to some of the proposed solutions above? Should I find some other solution? Thanks!
+It would be better to remove the link to this PR from the bot’s message, otherwise I think we will be forced to unsubscribe, lest we receive a notification every time someone pushes to master. Or is that part of the goal? ;)
+
+Could it point to a text file instead?
