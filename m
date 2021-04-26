@@ -1,31 +1,38 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] remmina: 1.4.12 -> 1.4.13
-Date: Mon, 26 Apr 2021 09:55:50 +0000
-Message-ID: <120710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] remmina: 1.4.12 -> 1.4.13
+Date: Mon, 26 Apr 2021 09:55:51 +0000
+Message-ID: <120710.patch.538d160a381b@nixpkgs.nixlore.dev>
+In-Reply-To: <120710@nixpkgs.nixlore.dev>
+References: <120710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120710/commits/538d160a381b132052c924d6bacdd50b3e36b45b
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120710
-base-commit: 1586cbd915e652a6a204c11ec55dc7678fd3a322
+ pkgs/applications/networking/remote/remmina/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/remmina/default.nix b/pkgs/applications/networking/remote/remmina/default.nix
+index 3421050d1ede..098e3ac0016f 100644
+--- a/pkgs/applications/networking/remote/remmina/default.nix
++++ b/pkgs/applications/networking/remote/remmina/default.nix
+@@ -13,13 +13,13 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "remmina";
+-  version = "1.4.12";
++  version = "1.4.13";
+ 
+   src = fetchFromGitLab {
+     owner  = "Remmina";
+     repo   = "Remmina";
+     rev    = "v${version}";
+-    sha256 = "sha256-CjlNEmca4Kob5rdpZa+YfvdOIDDDYfhNsGYqGDxSGKY=";
++    sha256 = "sha256-R+RfczAnt5R0YmXt5SmH8gOuWOH0LZ/70pOMDAXJgsE=";
+   };
+ 
+   nativeBuildInputs = [ cmake ninja pkg-config wrapGAppsHook ];
