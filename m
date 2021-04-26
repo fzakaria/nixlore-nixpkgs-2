@@ -1,32 +1,27 @@
-From: "Mihai Fufezan" <fufexan@pm.me>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] openboard: update meta.description
-Date: Mon, 26 Apr 2021 08:29:26 +0000
-Message-ID: <120701.patch.8a41a6077344@nixpkgs.nixlore.dev>
-In-Reply-To: <120701@nixpkgs.nixlore.dev>
-References: <120701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.extensions.snuffleupagus: init at 0.7.0
+Date: Mon, 26 Apr 2021 08:30:02 +0000
+Message-ID: <120699.rc620081254@nixpkgs.nixlore.dev>
+In-Reply-To: <120699.rc620079520@nixpkgs.nixlore.dev>
+References: <120699@nixpkgs.nixlore.dev> <120699.rc620079520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120701/commits/8a41a6077344348a7514fea10f06e373e26ddc73
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120699#discussion_r620081254
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/openboard/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/development/php-packages/snuffleupagus/default.nix b/pkgs/development/php-packages/snuffleupagus/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    owner = "jvoisin";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "1la6wa9xznc110b7isiy502x71mkvhisq6m8llhczpq4rs4nbcw2";
+> +  };
+> +
+> +  buildInputs = [
+> +    pcre2
 
-diff --git a/pkgs/applications/graphics/openboard/default.nix b/pkgs/applications/graphics/openboard/default.nix
-index fefe34dc097b..859c22192181 100644
---- a/pkgs/applications/graphics/openboard/default.nix
-+++ b/pkgs/applications/graphics/openboard/default.nix
-@@ -107,8 +107,7 @@ in mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    description =
--      "Cross-platform interactive whiteboard application intended for use in a classroom setting";
-+    description = "Interactive whiteboard application";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ fufexan ];
-     platforms = platforms.linux;
+Where does `pcre'` come from? The variable is undefined when I just replace this...
