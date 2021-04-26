@@ -1,25 +1,29 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: use ffmpeg instead of ffmpeg_3
-Date: Mon, 26 Apr 2021 07:34:51 +0000
-Message-ID: <120653.r644347632@nixpkgs.nixlore.dev>
-In-Reply-To: <120653@nixpkgs.nixlore.dev>
-References: <120653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgit-fish: init 0.0.0
+Date: Mon, 26 Apr 2021 07:34:56 +0000
+Message-ID: <120673.rc620042087@nixpkgs.nixlore.dev>
+In-Reply-To: <120673.patch.16e9a584c4ba@nixpkgs.nixlore.dev>
+References: <120673@nixpkgs.nixlore.dev> <120673.patch.16e9a584c4ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120653#pullrequestreview-644347632
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120673#discussion_r620042087
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/shells/fish/plugins/forgit.nix b/pkgs/shells/fish/plugins/forgit.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +    owner = "wfxr";
+> +    repo = "forgit";
+> +    rev = "7806fc3ab37ac479c315eb54b164f67ba9ed17ea";
+> +    sha256 = "sha256-a7wjuqXe3+y5zlgSLk5J31WoORbieFimvtr0FQHRY5M=";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "";
 
-Using https://senkorasic.com/testmedia/ with `pulseaudioSupport` enabled:
+Missing description.
 
-- WEBM (24fps, VP9+Opus, 1280x720): video + audio works
-- MP4 (24fps, H.264+AAC, 1280x720): video + audio works
-- HEVC (24fps, H.265+AAC, 1920x1080): audio only (as [expected](https://caniuse.com/hevc))
-
-Disabling `pulseaudioSupport` did not affect video playback.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Just copy the one from GitHub (maybe without the zzz emoji tho)
