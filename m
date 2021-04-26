@@ -1,25 +1,20 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsocket: init at 1.4.29
-Date: Mon, 26 Apr 2021 09:43:13 +0000
-Message-ID: <120695.rc620137437@nixpkgs.nixlore.dev>
-In-Reply-To: <120695.rc620017240@nixpkgs.nixlore.dev>
-References: <120695@nixpkgs.nixlore.dev> <120695.rc620017240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] krita: 4.4.2 -> 4.4.3
+Date: Mon, 26 Apr 2021 09:43:18 +0000
+Message-ID: <120706.c826684479@nixpkgs.nixlore.dev>
+In-Reply-To: <120706@nixpkgs.nixlore.dev>
+References: <120706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120695#discussion_r620137437
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120706#issuecomment-826684479
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/gsocket/default.nix b/pkgs/tools/networking/gsocket/default.nix
-> @@ -0,0 +1,23 @@
-> +{ lib, stdenv, fetchFromGitHub, autoreconfHook, openssl }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "gsocket";
-> +  version = "v1.4.29";
+Result of `nixpkgs-review pr 120706` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Commit title should also be changed to exclude the v:
+  2 packages built:
 
-- `gsocket: init at 1.4.29`
+- gmic-qt-krita (gmic_krita_qt)
+- krita
