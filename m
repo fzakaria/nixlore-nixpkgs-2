@@ -1,23 +1,19 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust crate builder ignores `cargo:rustc` directives from build.rs
-Date: Mon, 26 Apr 2021 04:16:16 +0000
-Message-ID: <119382.c826488423@nixpkgs.nixlore.dev>
-In-Reply-To: <119382@nixpkgs.nixlore.dev>
-References: <119382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mx-puppet-discord: init at 2021-01-22
+Date: Mon, 26 Apr 2021 04:30:56 +0000
+Message-ID: <119510.rc619965211@nixpkgs.nixlore.dev>
+In-Reply-To: <119510.rc619905344@nixpkgs.nixlore.dev>
+References: <119510@nixpkgs.nixlore.dev> <119510.rc619905344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119382#issuecomment-826488423
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119510#discussion_r619965211
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I stumbled upon the following in `configure-crate.nix`:
+> diff --git a/pkgs/servers/mx-puppet-discord/generate.sh b/pkgs/servers/mx-puppet-discord/generate.sh
+> @@ -0,0 +1,19 @@
+> +#!/usr/bin/env nix-shell
 
-```
-grep -P "^cargo:(?!(rustc-|warning=|rerun-if-changed=|rerun-if-env-changed))" target/build/${crateName}.opt \
-       | awk -F= "/^cargo:/ { sub(/^cargo:/, \"\", \$1); gsub(/-/, \"_\", \$1); print \"export \" toupper(\"DEP_$(echo $CRATENAME)_\" \$1) \"=\" \$2 }" > target/env
-     set -e
-```
-
-so it possibly seems like it should work
+Had a go at doing this, but building it straight from nodePackages complains about missing node-pre-gyp, and overriding that adding it as a build input has mismatched versions of some dependencies, so it hasn't taken into account the lockfile. In short, I'm unable to get this working with the global nodePackages.
