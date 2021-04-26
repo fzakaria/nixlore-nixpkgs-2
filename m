@@ -1,116 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.poppler-qt5: 0.24.2 -> 21.1.0
-Date: Mon, 26 Apr 2021 23:07:53 +0000
-Message-ID: <120798.c827197187@nixpkgs.nixlore.dev>
-In-Reply-To: <120798@nixpkgs.nixlore.dev>
-References: <120798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] undistract-me: init at unstable-2020-08-09
+Date: Mon, 26 Apr 2021 23:16:36 +0000
+Message-ID: <120800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120798#issuecomment-827197187
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120800
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120798` at 9a102640 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Closes #119879
 
-  4 packages built successfully:
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  No binary files, enabled with:
+  ```
+  programs.bash.undistract-me.enable = true;
+  ```
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- frescobaldi
-- krop
-- python38Packages.poppler-qt5
-- python39Packages.poppler-qt5
-
-  4 suggestions:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/poppler-qt5/default.nix:20:0:
-```
-   |
-20 |   version = "21.1.0";
-   | ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/poppler-qt5/default.nix:84:5:
-```
-   |
-84 |     maintainers = with maintainers; [ ];
-   |     ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/poppler-qt5/default.nix:83:5:
-```
-   |
-83 |     license = licenses.gpl2;
-   |     ^
-```
-- warning: unused-argument
-
-Unused argument: `substituteAll`.
-Near pkgs/development/python-modules/poppler-qt5/default.nix:15:3:
-```
-   |
-15 | , substituteAll
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 120798` at 9a102640 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built successfully:
-
-- frescobaldi
-- krop
-- python38Packages.poppler-qt5
-- python39Packages.poppler-qt5
-
-  4 suggestions:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/poppler-qt5/default.nix:20:0:
-```
-   |
-20 |   version = "21.1.0";
-   | ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/poppler-qt5/default.nix:83:5:
-```
-   |
-83 |     license = licenses.gpl2;
-   |     ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/poppler-qt5/default.nix:84:5:
-```
-   |
-84 |     maintainers = with maintainers; [ ];
-   |     ^
-```
-- warning: unused-argument
-
-Unused argument: `substituteAll`.
-Near pkgs/development/python-modules/poppler-qt5/default.nix:15:3:
-```
-   |
-15 | , substituteAll
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120800
+base-commit: 62f241d4457381b1a0cdd0903501ad5f90e888c1
