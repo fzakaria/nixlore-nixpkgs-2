@@ -1,55 +1,51 @@
-From: "Andrey Kuznetsov" <fear@loathing.in>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffsend: fix build on darwin
-Date: Mon, 26 Apr 2021 09:44:32 +0000
-Message-ID: <120707.patch.9b2ec3bc7244@nixpkgs.nixlore.dev>
-In-Reply-To: <120707@nixpkgs.nixlore.dev>
-References: <120707@nixpkgs.nixlore.dev>
+Subject: Lutris has no icons in minimal DE setups
+Date: Mon, 26 Apr 2021 09:45:13 +0000
+Message-ID: <120708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120707/commits/9b2ec3bc7244bab24d268a9f6b13691ececf4e78
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120708
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ffsend/default.nix | 5 +++--
- pkgs/top-level/all-packages.nix    | 4 +++-
- 2 files changed, 6 insertions(+), 3 deletions(-)
+**Describe the bug**
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/tools/misc/ffsend/default.nix b/pkgs/tools/misc/ffsend/default.nix
-index ff1c4c7b8922..75e1084e0bda 100644
---- a/pkgs/tools/misc/ffsend/default.nix
-+++ b/pkgs/tools/misc/ffsend/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, fetchFromGitLab, rustPlatform, cmake, pkg-config, openssl
--, darwin, installShellFiles
-+, installShellFiles
-+, CoreFoundation, CoreServices, Security, AppKit, libiconv
- 
- , x11Support ? stdenv.isLinux || stdenv.hostPlatform.isBSD
- , xclip ? null, xsel ? null
-@@ -29,7 +30,7 @@ buildRustPackage rec {
- 
-   nativeBuildInputs = [ cmake pkg-config installShellFiles ];
-   buildInputs =
--    if stdenv.isDarwin then (with darwin.apple_sdk.frameworks; [ CoreFoundation CoreServices Security AppKit ])
-+    if stdenv.isDarwin then [ libiconv CoreFoundation CoreServices Security AppKit ]
-     else [ openssl ];
- 
-   preBuild = lib.optionalString (x11Support && usesX11) (
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 30b49b3f71f6..d5be7a9defbb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4451,7 +4451,9 @@ in
- 
-   ferm = callPackage ../tools/networking/ferm { };
- 
--  ffsend = callPackage ../tools/misc/ffsend { };
-+  ffsend = callPackage ../tools/misc/ffsend {
-+    inherit (darwin.apple_sdk.frameworks) CoreFoundation CoreServices Security AppKit;
-+  };
- 
-   fgallery = callPackage ../tools/graphics/fgallery { };
- 
+When running lutris in a minimal DE such as none+i3, lutris has no icons for its various menus. You need to manually add a theme like `gnome3.adwaita-icon-theme` to your `systemPackages` and even then some are missing.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Build VM with minimal DE (i.e. just the startx "desktopManager")
+2. Run startx in VM
+3. Run Lutris from one of the xterms
+
+**Expected behavior**
+A clear and concise description of what you expected to happen.
+
+Some form of icon should display by default.
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+@Chiiruno (ミルク🎶)
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/120708
