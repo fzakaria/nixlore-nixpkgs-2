@@ -1,27 +1,34 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgit-fish: init 0.0.0
-Date: Mon, 26 Apr 2021 11:23:23 +0000
-Message-ID: <120673.rc620205519@nixpkgs.nixlore.dev>
-In-Reply-To: <120673.rc620205351@nixpkgs.nixlore.dev>
-References: <120673@nixpkgs.nixlore.dev> <120673.rc620205351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zerotierone: 1.6.4 -> 1.6.5
+Date: Mon, 26 Apr 2021 11:23:24 +0000
+Message-ID: <120722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120673#discussion_r620205519
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120722
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/plugins/forgit.nix b/pkgs/shells/fish/plugins/forgit.nix
-> @@ -0,0 +1,22 @@
-> +{ lib, buildFishPlugin, fetchFromGitHub, git, fzf }:
-> +
-> +buildFishPlugin rec {
-> +  pname = "forgit";
-> +  version = "unstable-2021-04-09";
-> +
-> +  buildInputs = [ git fzf ];
+###### Motivation for this change
+Update to latest version: https://github.com/zerotier/ZeroTierOne/releases
 
-that was second too late..
-But aren't nativeBuildInputs the build dependencies? 
-Also, I just checked the code, it always refers to them without the full path, so if they're the path it should work.
+Formatted with nixpkgs-fmt
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120722
+base-commit: b164642941e7060f5c565e85746239e96f323cd1
