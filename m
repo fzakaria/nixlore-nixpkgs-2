@@ -1,20 +1,23 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python2: Should it get knownVulnerabilities tag like openssl-1.0.2?
-Date: Mon, 26 Apr 2021 06:17:08 +0000
-Message-ID: <120693@nixpkgs.nixlore.dev>
+Subject: gnupg-ccid.rules - rules for CCID permission configuration
+Date: Mon, 26 Apr 2021 06:31:51 +0000
+Message-ID: <120694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120693
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120694
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently there's no knownVulnerabilities tag on python2 and patches are backported.
+**Project description**
+I'm testing out some stuff with gnupg-2.3.1. It looks like they default to CCID over PC/SC mode, and this made me notice that we don't have a nixos module for enabling gnupg's udev rules for this scenario.
 
-Still, it might make sense to include a knownVulnerabilities tag warning people of the discontinued support, just [as was done with an old openssl version](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/openssl/default.nix#L183).
+I don't know the exact canonical source for the rules. Their online doc pages link to it and say to download it and place it manually. I think I'll go ahead and create a module/package for it.
 
-Additionally it requires people to specifically "opt-in" to python2 by adding the warning, as it needs to be skipped with a flag. This would notify people that may have not been aware they still have a python2 dependency in their system.
+https://gnupg.org/howtos/card-howto/en/smartcard-howto-single.html
+https://gnupg.org/howtos/card-howto/en/gnupg-ccid.rules
+https://gnupg.org/howtos/card-howto/en/gnupg-ccid
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/120693
+GitHub: https://github.com/NixOS/nixpkgs/issues/120694
