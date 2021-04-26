@@ -1,27 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trezor-suite: 21.2.2 -> 21.4.1
-Date: Mon, 26 Apr 2021 13:13:38 +0000
-Message-ID: <120671.rc620283436@nixpkgs.nixlore.dev>
-In-Reply-To: <120671.rc620069601@nixpkgs.nixlore.dev>
-References: <120671@nixpkgs.nixlore.dev> <120671.rc620069601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] openboard: init at 1.6.1
+Date: Mon, 26 Apr 2021 13:17:13 +0000
+Message-ID: <120701.c826827741@nixpkgs.nixlore.dev>
+In-Reply-To: <120701@nixpkgs.nixlore.dev>
+References: <120701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120671#discussion_r620283436
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120701#issuecomment-826827741
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/trezor-suite/default.nix b/pkgs/applications/blockchains/trezor-suite/default.nix
-> @@ -7,12 +7,12 @@
-> [...]
-> -  version = "21.2.2";
-> +  version = "21.4.1";
->    name = "${pname}-${version}";
->  
->    src = fetchurl {
->      url = "https://github.com/trezor/${pname}/releases/download/v${version}/Trezor-Suite-${version}-linux-x86_64.AppImage";
-> -    sha256 = "0dj3azx9jvxchrpm02w6nkcis6wlnc6df04z7xc6f66fwn6r3kkw";
-> +    sha256 = "khkWilBDVhUrO4B+HnKC4hlSRh0ndZbGuC3f6BrCQZw=";
-
- nix-prefetch-url should work just fine I guess
+You can't remove commits in a branch that others use without causing a huge mess. Everyone would have to rebase. You can rewrite the history in a pull request, but never do that in master.
