@@ -1,27 +1,15 @@
-From: "mofrim" <mofrim@users.noreply.github.com>
+From: "AluisioASG" <AluisioASG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] manim: remove old manim(lib) package and init at 0.15.2
-Date: Mon, 26 Apr 2021 21:07:03 +0000
-Message-ID: <120479.rc620649764@nixpkgs.nixlore.dev>
-In-Reply-To: <120479.rc620601512@nixpkgs.nixlore.dev>
-References: <120479@nixpkgs.nixlore.dev> <120479.rc620601512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dyndnsc: 0.5.1 -> 0.6.1
+Date: Mon, 26 Apr 2021 21:24:34 +0000
+Message-ID: <120447.c827156230@nixpkgs.nixlore.dev>
+In-Reply-To: <120447@nixpkgs.nixlore.dev>
+References: <120447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120479#discussion_r620649764
-X-GitHub-Login: mofrim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120447#issuecomment-827156230
+X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4011,6 +4013,18 @@ in {
-> [...]
->  
-> +  mapbox-earcut = callPackage ../development/python-modules/mapbox-earcut { };
-> +
-> +  mapsplotlib = callPackage ../development/python-modules/mapsplotlib { };
-> +
-> +  marionette_driver = callPackage ../development/python-modules/marionette-harness/marionette_driver.nix { };
-> +
-> +  marionette-harness = callPackage ../development/python-modules/marionette-harness { };
-
-found out i messed up the merge. now it should be okay
+Updated pytest-console-scripts to 1.2.0 but got hit by a broken dependency during rebase.
