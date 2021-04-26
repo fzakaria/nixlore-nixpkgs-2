@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mx-puppet-discord: init at 2021-01-22
-Date: Mon, 26 Apr 2021 00:20:22 +0000
-Message-ID: <119510.r644197901@nixpkgs.nixlore.dev>
-In-Reply-To: <119510@nixpkgs.nixlore.dev>
-References: <119510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Init Mobilizon
+Date: Mon, 26 Apr 2021 01:53:04 +0000
+Message-ID: <119132.rc619925031@nixpkgs.nixlore.dev>
+In-Reply-To: <119132.patch.8c32950d01c5@nixpkgs.nixlore.dev>
+References: <119132@nixpkgs.nixlore.dev> <119132.patch.8c32950d01c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119510#pullrequestreview-644197901
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r619925031
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/web-apps/mobilizon.nix b/nixos/modules/services/web-apps/mobilizon.nix
+> @@ -0,0 +1,358 @@
+> [...]
+> +    };
+> +
+> +    # Add the required PostgreSQL extensions to the local PostgreSQL server,
+> +    # if local PostgreSQL is configured.
+> +    systemd.services.mobilizon-postgresql = mkIf isLocalPostgres {
+> +      description = "Mobilizon PostgreSQL setup";
+> +
+> +      after = [ "postgresql.service" ];
+
+I think you need requires here too
+https://wiki.archlinux.org/index.php/systemd#Handling_dependencies
