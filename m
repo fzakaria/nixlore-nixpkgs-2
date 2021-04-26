@@ -1,15 +1,15 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_alt-ergo:_2.3.3_=E2=86=92_2.4.0?=
-Date: Mon, 26 Apr 2021 06:32:18 +0000
-Message-ID: <119850.merged.1619418738@nixpkgs.nixlore.dev>
-In-Reply-To: <119850@nixpkgs.nixlore.dev>
-References: <119850@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.coqhammer:_1.3_=E2=86=92_1.3.1?=
+Date: Mon, 26 Apr 2021 06:33:17 +0000
+Message-ID: <119893.c826546453@nixpkgs.nixlore.dev>
+In-Reply-To: <119893@nixpkgs.nixlore.dev>
+References: <119893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119893#issuecomment-826546453
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35dfa0e927924956cd47c083709a8147afea6d3d.
+@GrahamcOfBorg build coqPackages_8_13.coqhammer
