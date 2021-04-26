@@ -1,25 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.karton-autoit-ripper: init at 1.0.0
-Date: Mon, 26 Apr 2021 13:40:49 +0000
-Message-ID: <120742.c826844619@nixpkgs.nixlore.dev>
-In-Reply-To: <120742@nixpkgs.nixlore.dev>
-References: <120742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: 1.10.3.814 -> 1.10.3.822
+Date: Mon, 26 Apr 2021 13:42:04 +0000
+Message-ID: <120725.r644686700@nixpkgs.nixlore.dev>
+In-Reply-To: <120725@nixpkgs.nixlore.dev>
+References: <120725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120742#issuecomment-826844619
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120725#pullrequestreview-644686700
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120742` at d8c45d87 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages marked as broken and skipped:
+Code wise, LGTM.
 
-- python38Packages.karton-autoit-ripper
-- python39Packages.karton-autoit-ripper
+Didn't got `nixpkgs-review` to run on this package since this also updated Lumo (that also needs a full build of Node and takes forever to run).
 
-  2 packages built successfully:
+I did a local testing, and seems fine:
 
-- python38Packages.autoit-ripper
-- python39Packages.autoit-ripper
+```
+$ ./result/bin/clojure --version
+Clojure CLI version 1.10.3.822
+
+$ ./result/bin/clojure
+Picked up _JAVA_OPTIONS: -Dawt.useSystemAAFontSettings=gasp
+Picked up _JAVA_OPTIONS: -Dawt.useSystemAAFontSettings=gasp
+Clojure 1.10.3
+user=> (+ 1 1)
+2
+user=>
+```
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
