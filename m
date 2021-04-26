@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum: 4.1.1 -> 4.1.2
-Date: Mon, 26 Apr 2021 18:10:39 +0000
-Message-ID: <120751.merged.1619460639@nixpkgs.nixlore.dev>
-In-Reply-To: <120751@nixpkgs.nixlore.dev>
-References: <120751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.meshtastic: init at 1.2.30
+Date: Mon, 26 Apr 2021 18:10:41 +0000
+Message-ID: <120766.c827043819@nixpkgs.nixlore.dev>
+In-Reply-To: <120766@nixpkgs.nixlore.dev>
+References: <120766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120751
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120766#issuecomment-827043819
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7126a221e08c3557334559d8bd3234776fcd557.
+[Failed to rebase](https://github.com/NixOS/nixpkgs/actions/runs/786524076)
