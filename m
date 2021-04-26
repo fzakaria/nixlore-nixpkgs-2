@@ -1,36 +1,69 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.meshtastic: init at 1.2.30
-Date: Mon, 26 Apr 2021 18:09:07 +0000
-Message-ID: <120766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.dotmap: init at 1.3.23
+Date: Mon, 26 Apr 2021 18:09:08 +0000
+Message-ID: <120766.patch.ed8f7c60cd46@nixpkgs.nixlore.dev>
+In-Reply-To: <120766@nixpkgs.nixlore.dev>
+References: <120766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120766/commits/ed8f7c60cd46824990e8d8106cb881c2e3386a86
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A Python client for using Meshtastic devices. This small library (and example application) provides an easy API for sending and receiving messages over mesh radios. It also provides access to any of the operations/data available in the device user interface or the Android application. Events are delivered using a publish-subscribe model, and you can subscribe to only the message types you are interested in.
-
-https://meshtastic.github.io/Meshtastic-python/
-
-Requires `tabulate-0.8.9` which is only available in `staging`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120766
-base-commit: f0290a5d27b290bf66e72f4e3793251aa9ebdd4d
+ .../python-modules/dotmap/default.nix         | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dotmap/default.nix
+
+diff --git a/pkgs/development/python-modules/dotmap/default.nix b/pkgs/development/python-modules/dotmap/default.nix
+new file mode 100644
+index 000000000000..cb5f032a6f26
+--- /dev/null
++++ b/pkgs/development/python-modules/dotmap/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "dotmap";
++  version = "1.3.23";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0hy88kzzb7zhxfr7iyvl6rhmvz02538pbna7zypaard4a88bbbka";
++  };
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pytestFlagsArray = [ "dotmap/test.py" ];
++
++  pythonImportsCheck = [ "dotmap" ];
++
++  meta = with lib; {
++    description = "Python for dot-access dictionaries";
++    homepage = "https://github.com/drgrib/dotmap";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index adb4a4aa4038..64c618dffe71 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2030,6 +2030,8 @@ in {
+     inherit (pkgs) graphviz;
+   };
+ 
++  dotmap = callPackage ../development/python-modules/dotmap { };
++
+   dparse = callPackage ../development/python-modules/dparse { };
+ 
+   dpath = callPackage ../development/python-modules/dpath { };
