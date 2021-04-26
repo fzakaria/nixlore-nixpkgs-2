@@ -1,15 +1,17 @@
-From: "amanjeev" <amanjeev@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] semiphemeral: init at 0.6
-Date: Mon, 26 Apr 2021 15:06:33 +0000
-Message-ID: <120619.c826910910@nixpkgs.nixlore.dev>
-In-Reply-To: <120619@nixpkgs.nixlore.dev>
-References: <120619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pipewire: 0.3.25 -> 0.3.26
+Date: Mon, 26 Apr 2021 15:14:31 +0000
+Message-ID: <120748.r644797531@nixpkgs.nixlore.dev>
+In-Reply-To: <120748@nixpkgs.nixlore.dev>
+References: <120748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120619#issuecomment-826910910
-X-GitHub-Login: amanjeev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120748#pullrequestreview-644797531
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hoverbear suggested I use `nixpjgs-fmt` before committing. Will do and push! Sorry about this.
+Changes requested.
+
+Please update the default config json files in `nixos/modules/services/desktops/pipewire` as described in the README.md of that directory. Seems there have been some upstream changes to the templates.
