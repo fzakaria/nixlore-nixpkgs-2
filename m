@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.iso8601: switch to pytestCheckHook
-Date: Mon, 26 Apr 2021 08:37:35 +0000
-Message-ID: <120698.c826632520@nixpkgs.nixlore.dev>
-In-Reply-To: <120698@nixpkgs.nixlore.dev>
-References: <120698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.extensions.snuffleupagus: init at 0.7.0
+Date: Mon, 26 Apr 2021 08:39:40 +0000
+Message-ID: <120699.c826634057@nixpkgs.nixlore.dev>
+In-Reply-To: <120699@nixpkgs.nixlore.dev>
+References: <120699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120698#issuecomment-826632520
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120699#issuecomment-826634057
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The maintainer has been inactive for almost three years. We need a new one.
+The commit message could be worded `php.extensions.snuffleupagus: init at 0.7.0` since that's the name of the attribute of only this extensions :slightly_smiling_face:
