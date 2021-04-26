@@ -1,36 +1,33 @@
-From: "JesusMtnez" <jesusmartinez93@gmail.com>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbt: 1.5.0 -> 1.5.1
-Date: Mon, 26 Apr 2021 03:48:51 +0000
-Message-ID: <120690.patch.eb52df2470a3@nixpkgs.nixlore.dev>
-In-Reply-To: <120690@nixpkgs.nixlore.dev>
-References: <120690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscx/scalameta-metals: 1.10.3 -> 1.10.4
+Date: Mon, 26 Apr 2021 03:54:41 +0000
+Message-ID: <120691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120690/commits/eb52df2470a3daedcd01cc8f6dbee39d2feed7d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120691
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/sbt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
-index 00e70c46b2a9..7b9c6bca7e2b 100644
---- a/pkgs/development/tools/build-managers/sbt/default.nix
-+++ b/pkgs/development/tools/build-managers/sbt/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sbt";
--  version = "1.5.0";
-+  version = "1.5.1";
- 
-   src = fetchurl {
-     url = "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz";
--    sha256 = "1dj241cj3v8kzqnz5s499rijpl7wv4rw171swqnc0xza90513pxa";
-+    sha256 = "0dsbqipr549awv584fyl227s1gknlpsf5krp990w7w3bbxl3avb7";
-   };
- 
-   postPatch = ''
+Update VScode / VSCodium scalameta.metals extension
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120691
+base-commit: 9d1141f77a45f3412ea9b3d19ff8e851701692ca
