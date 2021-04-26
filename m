@@ -1,32 +1,41 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_oh-my-zsh:_2021-04-11_=E2=86=92_2021-04-26?=
-Date: Mon, 26 Apr 2021 14:29:50 +0000
-Message-ID: <120746@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_oh-my-zsh:_2021-04-11_=E2=86=92_2021-04-26?=
+Date: Mon, 26 Apr 2021 14:29:51 +0000
+Message-ID: <120746.patch.320660ced3cd@nixpkgs.nixlore.dev>
+In-Reply-To: <120746@nixpkgs.nixlore.dev>
+References: <120746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120746/commits/320660ced3cd3b951c60aff21f4013401db3adff
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updtae
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120746
-base-commit: 674de725cbcfa58679199ca160d3e28802f19900
+ pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
+index 00610232e439..23c783246e91 100644
+--- a/pkgs/shells/zsh/oh-my-zsh/default.nix
++++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
+@@ -5,15 +5,15 @@
+ , git, nix, nixfmt, jq, coreutils, gnused, curl, cacert }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2021-04-11";
++  version = "2021-04-26";
+   pname = "oh-my-zsh";
+-  rev = "12669f29f0843b8b980dd137f150a74511f88842";
++  rev = "63a7422d8dd5eb93c849df0ab9e679e6f333818a";
+ 
+   src = fetchFromGitHub {
+     inherit rev;
+     owner = "ohmyzsh";
+     repo = "ohmyzsh";
+-    sha256 = "07vcxw60cvlh745lgy03l6vgsxkalmwh386akvrpvbg9a6p6k8rb";
++    sha256 = "1spi6y5jmha0bf1s69mycpmksxjniqmcnvkvmza4rhji8v8b120w";
+   };
+ 
+   installPhase = ''
