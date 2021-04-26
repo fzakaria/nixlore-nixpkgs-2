@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: make-disk-image.sh doesn't work with partitionTableType="efi": Failed to open file system "/dev/block/254:1": No such file or directory
-Date: Mon, 26 Apr 2021 08:04:00 +0000
-Message-ID: <93381.closed.1619424240@nixpkgs.nixlore.dev>
-In-Reply-To: <93381@nixpkgs.nixlore.dev>
-References: <93381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.pandoc-sidenote: 0.19.0.0 -> 0.20.0.0, remove broken
+Date: Mon, 26 Apr 2021 20:32:01 +0000
+Message-ID: <93421.c827127881@nixpkgs.nixlore.dev>
+In-Reply-To: <93421@nixpkgs.nixlore.dev>
+References: <93421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93381
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93421#issuecomment-827127881
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This should be good now, sorry for the delay
