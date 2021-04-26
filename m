@@ -1,73 +1,44 @@
 From: "sveitser" <sveitser@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.black: 20.8b1 -> 21.5b1
-Date: Mon, 26 Apr 2021 01:28:05 +0000
-Message-ID: <120684.patch.0e7ee4d6a052@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pyls-black: add patch to fix test
+Date: Mon, 26 Apr 2021 01:28:06 +0000
+Message-ID: <120684.patch.6f6270d477a3@nixpkgs.nixlore.dev>
 In-Reply-To: <120684@nixpkgs.nixlore.dev>
 References: <120684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120684/commits/0e7ee4d6a05201a08944f81c33337a72b84fa5d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120684/commits/6f6270d477a33bb727b26d45af71a45fdb559cc2
 X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Avoid excluding files during tests by setting a project root.
-- Enable some previously disabled tests.
 ---
- pkgs/development/python-modules/black/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ .../development/python-modules/pyls-black/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
-index 3346afbb4ab9..0ce3b8d0eaea 100644
---- a/pkgs/development/python-modules/black/default.nix
-+++ b/pkgs/development/python-modules/black/default.nix
-@@ -8,6 +8,7 @@
- , dataclasses
- , mypy-extensions
- , pathspec
-+, parameterized
- , regex
- , toml
- , typed-ast
-@@ -15,13 +16,13 @@
+diff --git a/pkgs/development/python-modules/pyls-black/default.nix b/pkgs/development/python-modules/pyls-black/default.nix
+index c59a67606ee6..7c8652b0a5e3 100644
+--- a/pkgs/development/python-modules/pyls-black/default.nix
++++ b/pkgs/development/python-modules/pyls-black/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchFromGitHub
++{ lib, buildPythonPackage, fetchFromGitHub, fetchpatch
+ , black, toml, pytest, python-language-server, isPy3k
+ }:
  
- buildPythonPackage rec {
-   pname = "black";
--  version = "20.8b1";
-+  version = "21.5b1";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1spv6sldp3mcxr740dh3ywp25lly9s8qlvs946fin44rl1x5a0hw";
-+    sha256 = "1cdkrl5vw26iy7s23v2zpr39m6g5xsgxhfhagzzflgfbvdc56s93";
+@@ -13,6 +13,15 @@ buildPythonPackage rec {
+     sha256 = "0cjf0mjn156qp0x6md6mncs31hdpzfim769c2lixaczhyzwywqnj";
    };
  
-   nativeBuildInputs = [ setuptools_scm ];
-@@ -30,19 +31,19 @@ buildPythonPackage rec {
-   # Black starts a local server and needs to bind a local address.
-   __darwinAllowLocalNetworking = true;
- 
--  checkInputs =  [ pytestCheckHook ];
-+  checkInputs =  [ pytestCheckHook parameterized ];
- 
-   preCheck = ''
-     export PATH="$PATH:$out/bin"
++  # Fix test failure with black 21.4b0+
++  # Remove if https://github.com/rupert/pyls-black/pull/39 merged.
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/rupert/pyls-black/commit/728207b540d9c25eb0d1cd96419ebfda2e257f63.patch";
++      sha256 = "0i3w5myhjl5lq1lpkizagnmk6m8fkn3igfyv5f2qcrn5n7f119ak";
++    })
++  ];
 +
-+    # The top directory /build matches black's DEFAULT_EXCLUDE regex.
-+    # Make /build the project root for black tests to avoid excluding files.
-+    touch ../.git
-   '';
+   disabled = !isPy3k;
  
-   disabledTests = [
--    # Don't know why these tests fails
--    "test_cache_multiple_files"
--    "test_failed_formatting_does_not_get_cached"
-     # requires network access
-     "test_gen_check_output"
--    "test_process_queue"
-   ] ++ lib.optionals stdenv.isDarwin [
-     # fails on darwin
-     "test_expression_diff"
+   checkPhase = ''
