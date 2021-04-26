@@ -1,12 +1,12 @@
 From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bucklespring: init at 2021-01-21
-Date: Mon, 26 Apr 2021 02:00:31 +0000
-Message-ID: <110454.rc619926968@nixpkgs.nixlore.dev>
-In-Reply-To: <110454.rc619913280@nixpkgs.nixlore.dev>
-References: <110454@nixpkgs.nixlore.dev> <110454.rc619913280@nixpkgs.nixlore.dev>
+Date: Mon, 26 Apr 2021 02:01:19 +0000
+Message-ID: <110454.rc619927197@nixpkgs.nixlore.dev>
+In-Reply-To: <110454.rc619913450@nixpkgs.nixlore.dev>
+References: <110454@nixpkgs.nixlore.dev> <110454.rc619913450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110454#discussion_r619926968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110454#discussion_r619927197
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/audio/bucklespring/default.nix b/pkgs/applications/audio/bucklespring/default.nix
 > @@ -0,0 +1,61 @@
 > [...]
-> +, libX11
-> +}:
 > +
-> +with lib;
+> +  nativeBuildInputs = [ pkg-config makeWrapper ];
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "bucklespring";
-> +  version = "git-2021-01-21";
+> +  buildInputs = [ openal alure ]
+> +    ++ optionals (legacy) [ libXtst libX11 ]
+> +    ++ optionals (!legacy) [ libinput ];
+> +
+> +  makeFlags = optionals (!legacy) [ "libinput=1" ];
 
-see https://github.com/NixOS/nixpkgs/pull/110454#discussion_r615311545
+no
