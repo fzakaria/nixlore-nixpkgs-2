@@ -1,28 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ghp-import: 0.5.5 -> 1.1.0
-Date: Mon, 26 Apr 2021 22:45:27 +0000
-Message-ID: <120794.rc620700818@nixpkgs.nixlore.dev>
-In-Reply-To: <120794.patch.b35cbf454e2d@nixpkgs.nixlore.dev>
-References: <120794@nixpkgs.nixlore.dev> <120794.patch.b35cbf454e2d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] subversion: add patch for CVE-2020-17525
+Date: Mon, 26 Apr 2021 22:48:42 +0000
+Message-ID: <120702.c827190376@nixpkgs.nixlore.dev>
+In-Reply-To: <120702@nixpkgs.nixlore.dev>
+References: <120702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120794#discussion_r620700818
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120702#issuecomment-827190376
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ghp-import/default.nix b/pkgs/development/python-modules/ghp-import/default.nix
-> @@ -0,0 +1,26 @@
-> +{ buildPythonPackage
-> +, dateutil
-> +, fetchPypi
-> +, lib
-
-```suggestion
-{ lib
-, buildPythonPackage
-, fetchPypi
-, dateutil
-```
-Conventionally, lib & buildPythonPackage & fetchpypi go first.
+Needs to be rebased.
