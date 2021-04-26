@@ -1,46 +1,34 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlsunset: 0.1.0 -> 0.2.0
-Date: Mon, 26 Apr 2021 12:25:17 +0000
-Message-ID: <120736.patch.b664b77ebaee@nixpkgs.nixlore.dev>
-In-Reply-To: <120736@nixpkgs.nixlore.dev>
-References: <120736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.frozendict: 1.2 -> 2.0.3
+Date: Mon, 26 Apr 2021 12:33:02 +0000
+Message-ID: <120737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120736/commits/b664b77ebaeec7b6be24372e73338189a869a01e
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120737
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/wlsunset/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Fix build of `python310.pkgs.canonicaljson`.
 
-diff --git a/pkgs/tools/wayland/wlsunset/default.nix b/pkgs/tools/wayland/wlsunset/default.nix
-index 931f394d6890..3572f63f57e5 100644
---- a/pkgs/tools/wayland/wlsunset/default.nix
-+++ b/pkgs/tools/wayland/wlsunset/default.nix
-@@ -1,19 +1,19 @@
--{ lib, stdenv, fetchFromSourcehut, meson, pkg-config, ninja, wayland
-+{ lib, stdenv, fetchFromSourcehut, meson, pkg-config, ninja, wayland, scdoc
- , wayland-protocols
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "wlsunset";
--  version = "0.1.0";
-+  version = "0.2.0";
- 
-   src = fetchFromSourcehut {
-     owner = "~kennylevinsen";
-     repo = pname;
-     rev = version;
--    sha256 = "12snizvf49y40cirhr2brgyldhsykv4k2gnln2sdrajqzhrc98v6";
-+    sha256 = "0hhsddh3rs066rbsjksr8kcwg8lvglbvs67dq0r5wx5c1xcwb51w";
-   };
- 
--  nativeBuildInputs = [ meson pkg-config ninja wayland ];
-+  nativeBuildInputs = [ meson pkg-config ninja wayland scdoc ];
-   buildInputs = [ wayland wayland-protocols ];
- 
-   meta = with lib; {
+The downside is that this breaks frozendict on python2.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120737
+base-commit: 2f9cf506dd12c86a322ace5ae74b4eafee172cc2
