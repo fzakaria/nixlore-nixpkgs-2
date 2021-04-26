@@ -1,34 +1,27 @@
-From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
+From: "evalexpr" <evalexpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc: rl-2105: mention new nix.gc.automatic default
-Date: Mon, 26 Apr 2021 16:39:33 +0000
-Message-ID: <120759.patch.3ddd26fdf60d@nixpkgs.nixlore.dev>
-In-Reply-To: <120759@nixpkgs.nixlore.dev>
-References: <120759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsh-z: init at unstable-2021-02-15
+Date: Mon, 26 Apr 2021 16:41:19 +0000
+Message-ID: <120733.c826986826@nixpkgs.nixlore.dev>
+In-Reply-To: <120733@nixpkgs.nixlore.dev>
+References: <120733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120759/commits/3ddd26fdf60de66fb0073b3f9946d66478e80f8c
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120733#issuecomment-826986826
+X-GitHub-Login: evalexpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2105.xml | 5 +++++
- 1 file changed, 5 insertions(+)
+> 1 package built successfully:
+> 1 suggestion:
+> 
+>     * warning: [missing-phase-hooks](https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md?rgh-link-date=2021-04-26T12%3A41%3A26Z)
+>       `installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+>       Near pkgs/shells/zsh/zsh-z/default.nix:16:3:
+>       ```
+>          |
+>       16 |   installPhase = ''
+>          |   ^
+>       ```
 
-diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
-index 5fbef88c4a5c..99224b446dc5 100644
---- a/nixos/doc/manual/release-notes/rl-2105.xml
-+++ b/nixos/doc/manual/release-notes/rl-2105.xml
-@@ -706,6 +706,11 @@ environment.systemPackages = [
-      for details.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     The setting <xref linkend="opt-nix.gc.automatic" /> defaults to <literal>true</literal> now.
-+    </para>
-+   </listitem>
-    <listitem>
-     <para>
-      The Mailman NixOS module (<literal>services.mailman</literal>) has a new
+I'm unsure if this is relevant or not, I guess so? though the other zsh packages in this directory don't contain these lines.
