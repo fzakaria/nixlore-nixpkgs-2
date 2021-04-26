@@ -1,15 +1,27 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitleaks: 7.4.0 -> 7.4.1
-Date: Mon, 26 Apr 2021 04:50:39 +0000
-Message-ID: <120672.merged.1619412639@nixpkgs.nixlore.dev>
-In-Reply-To: <120672@nixpkgs.nixlore.dev>
-References: <120672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inav-blackbox-tools: init at 2021-04-22
+Date: Mon, 26 Apr 2021 04:57:49 +0000
+Message-ID: <120573.rc619972505@nixpkgs.nixlore.dev>
+In-Reply-To: <120573.rc619912332@nixpkgs.nixlore.dev>
+References: <120573@nixpkgs.nixlore.dev> <120573.rc619912332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120672
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120573#discussion_r619972505
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abc021b6162f065eb8bfd093f0f0e105b5885152.
+> diff --git a/pkgs/tools/misc/inav-blackbox-tools/default.nix b/pkgs/tools/misc/inav-blackbox-tools/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    description = "Tools for working with blackbox flight logs";
+> +    homepage = "https://github.com/inavflight/blackbox-tools";
+> +    license = licenses.gpl3Only;
+> +    maintainers = with maintainers; [ expipiplus1 ];
+> +    platforms = platforms.all;
+> +  };
+> +}
+> +
+
+Thanks.
