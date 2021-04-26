@@ -1,33 +1,35 @@
-From: "busti" <busti@users.noreply.github.com>
+From: "busti" <mbust@live.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] octoprint.python.pkgs.octoprint-ldap: init at 1.1.0
-Date: Mon, 26 Apr 2021 02:23:08 +0000
-Message-ID: <120689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add busti
+Date: Mon, 26 Apr 2021 02:23:09 +0000
+Message-ID: <120689.patch.2becd9a70147@nixpkgs.nixlore.dev>
+In-Reply-To: <120689@nixpkgs.nixlore.dev>
+References: <120689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120689/commits/2becd9a70147ce6230bcf6b0dea3791d7f76782b
 X-GitHub-Login: busti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I would like to use ldap auth in octoprint
-
-###### Things done
-Add a plugin for ldap authentication in octoprint
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120689
-base-commit: e1bc639fd4c4664484df656a2dd05e7f827543cc
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4a481b5ecf09..a5dc63263f14 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1486,6 +1486,12 @@
+     githubId = 7214361;
+     name = "Roman Gerasimenko";
+   };
++  busti = {
++    email = "nixos@busti.cool";
++    github = "busti";
++    githubId = 3575167;
++    name = "Moritz Bust";
++  };
+   bburdette = {
+     email = "bburdette@protonmail.com";
+     github = "bburdette";
