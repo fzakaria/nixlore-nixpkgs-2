@@ -1,31 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yadm: add release note for 3.x
-Date: Mon, 26 Apr 2021 00:15:43 +0000
-Message-ID: <120569.rc619904439@nixpkgs.nixlore.dev>
-In-Reply-To: <120569@nixpkgs.nixlore.dev>
-References: <120569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub2: Add samueldr as maintainer
+Date: Mon, 26 Apr 2021 00:19:39 +0000
+Message-ID: <120670.r644197882@nixpkgs.nixlore.dev>
+In-Reply-To: <120670@nixpkgs.nixlore.dev>
+References: <120670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120569#discussion_r619904439
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120670#pullrequestreview-644197882
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/yadm/default.nix b/pkgs/applications/version-management/yadm/default.nix
-> @@ -20,12 +22,15 @@ stdenv.mkDerivation {
-> [...]
-> -    install -D completion/yadm.bash_completion $out/share/bash-completion/completions/yadm.bash
->      runHook postInstall
->    '';
->  
-> +  postInstall = ''
-> +    installManPage yadm.1
-> +    installShellCompletion --zsh --name _yadm completion/zsh/_yadm
-> +    installShellCompletion --bash --name yadm.bash completion/bash/yadm
+Approved.
 
-```suggestion
-    installShellCompletion --cmd ydm \
-      --zsh completion/zsh/_yadm \
-      --bash completion/bash/yadm
-```
+Happy to see someone stepping up for such a central package, thank you!
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
