@@ -1,60 +1,49 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exaile: init at 4.1.1
-Date: Mon, 26 Apr 2021 17:09:53 +0000
-Message-ID: <120761.c827005126@nixpkgs.nixlore.dev>
-In-Reply-To: <120761@nixpkgs.nixlore.dev>
-References: <120761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs/stdenv/make-derivation: move hostSuffix before the version
+Date: Mon, 26 Apr 2021 17:11:46 +0000
+Message-ID: <120762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120761#issuecomment-827005126
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120762
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120761` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Adding the hostSuffix to the end of the derivation's name is problematic
+since some stuff, including user facing programs like nix-env rely on
+the behavior of parseDrvName instead of pname and version.
+builtins.parseDrvName currently thinks that the cross compilation target
+added via hostSuffix is part of the version. This has the practical
+consequence for example that nix-env would think a cross compiled
+derivation would be an updated version of a native derivation of the
+same package and version — breaking user's profiles.
 
-  1 package built:
+We can easily prevent this by moving the hostSuffix in between pname and
+version. In case name is passed to mkDerivation this is of course not
+possible and we are forced to fall back to the old behavior.
 
-- exaile
+This change could serve as a replacement for the migitation we
+introduced with the -static appendix to pname in order to avoid
+confusion between nix and nixStatic as outlined in the comment added
+with this commit.
 
-But running it on `unstable` returns:
-```
-INFO    : Loading Exaile devel...
-INFO    : Using Python 3.8.8
-INFO    : Using PyGObject 3.38.0
-INFO    : Loading settings...
-INFO    : Using Locale en_US UTF-8
-INFO    : Using Mutagen 1.45.1
-INFO    : Using GStreamer 1.18.2
-INFO    : Reconfiguring crossfading
-INFO    : Crossfade: disabled
-INFO    : Using GTK+ 3.24.27
-INFO    : Using GTK+ theme oomox-aaa
+###### Motivation for this change
 
-(exaile:365772): Gtk-WARNING **: 19:09:15.337: Could not find the icon 'starred'. The 'hicolor' theme
-was not found either, perhaps you need to install it.
-You can get a copy from:
-	http://icon-theme.freedesktop.org/releases
-WARNING : Icon "starred" not found
-ERROR   : Unhandled exception
-Traceback (most recent call last):
-  File "/nix/store/7c1h3xqqpb4frwg7da4w0b1rg6mh8rvw-exaile-4.1.1/lib/exaile/xl/main.py", line 561, in __init__
-    self.__init()
-  File "/nix/store/7c1h3xqqpb4frwg7da4w0b1rg6mh8rvw-exaile-4.1.1/lib/exaile/xl/main.py", line 629, in __init
-    from xlgui.widgets.info import Splash
-  File "/nix/store/7c1h3xqqpb4frwg7da4w0b1rg6mh8rvw-exaile-4.1.1/lib/exaile/xlgui/widgets/info.py", line 36, in <module>
-    from xlgui.widgets import playlist
-  File "/nix/store/7c1h3xqqpb4frwg7da4w0b1rg6mh8rvw-exaile-4.1.1/lib/exaile/xlgui/widgets/playlist.py", line 41, in <module>
-    from xlgui.widgets.common import AutoScrollTreeView
-  File "/nix/store/7c1h3xqqpb4frwg7da4w0b1rg6mh8rvw-exaile-4.1.1/lib/exaile/xlgui/widgets/common.py", line 42, in <module>
-    from xlgui import icons
-  File "/nix/store/7c1h3xqqpb4frwg7da4w0b1rg6mh8rvw-exaile-4.1.1/lib/exaile/xlgui/icons.py", line 760, in <module>
-    MANAGER = IconManager()
-  File "/nix/store/7c1h3xqqpb4frwg7da4w0b1rg6mh8rvw-exaile-4.1.1/lib/exaile/xlgui/icons.py", line 536, in __init__
-    self.rating_active_pixbuf = ExtendedPixbuf(
-  File "/nix/store/7c1h3xqqpb4frwg7da4w0b1rg6mh8rvw-exaile-4.1.1/lib/exaile/xlgui/icons.py", line 62, in __init__
-    pixbuf.get_colorspace(),
-AttributeError: 'NoneType' object has no attribute 'get_colorspace'
-```
-This is inside the nix-review shell.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120762
+base-commit: 61fd1e15953be7059f1bf7a4a15ebfd684bf2cf0
