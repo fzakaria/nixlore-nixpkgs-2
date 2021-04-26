@@ -1,19 +1,40 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wsjtx: 2.2.2 -> 2.3.1
-Date: Mon, 26 Apr 2021 09:56:16 +0000
-Message-ID: <120665.c826694246@nixpkgs.nixlore.dev>
-In-Reply-To: <120665@nixpkgs.nixlore.dev>
-References: <120665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bug_report.md: remove confusing 'maintainer information' section
+Date: Mon, 26 Apr 2021 09:58:49 +0000
+Message-ID: <120711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120665#issuecomment-826694246
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120711
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120665` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+###### Motivation for this change
 
-- wsjtx
+When I started out, I was confused by this section and no idea what to put in
+and I don't think I'm the only one as I rarely see it filled out.
+
+This means there isn't much usefulness in it for bot processing either; better
+just remove it.
+
+cc @zimbatm
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120711
+base-commit: e6351a0f88f8945b00fa3f593858e901e956ceaf
