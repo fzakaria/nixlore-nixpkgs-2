@@ -1,27 +1,27 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inav-blackbox-tools: init at 2021-04-22
-Date: Mon, 26 Apr 2021 04:57:49 +0000
-Message-ID: <120573.rc619972505@nixpkgs.nixlore.dev>
-In-Reply-To: <120573.rc619912332@nixpkgs.nixlore.dev>
-References: <120573@nixpkgs.nixlore.dev> <120573.rc619912332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] punes: init at unstable-2021-04-25
+Date: Mon, 26 Apr 2021 05:24:17 +0000
+Message-ID: <120618.rc619980757@nixpkgs.nixlore.dev>
+In-Reply-To: <120618.rc619856648@nixpkgs.nixlore.dev>
+References: <120618@nixpkgs.nixlore.dev> <120618.rc619856648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120573#discussion_r619972505
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120618#discussion_r619980757
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/inav-blackbox-tools/default.nix b/pkgs/tools/misc/inav-blackbox-tools/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/misc/emulators/punes/default.nix b/pkgs/misc/emulators/punes/default.nix
+> @@ -0,0 +1,68 @@
 > [...]
-> +    description = "Tools for working with blackbox flight logs";
-> +    homepage = "https://github.com/inavflight/blackbox-tools";
-> +    license = licenses.gpl3Only;
-> +    maintainers = with maintainers; [ expipiplus1 ];
-> +    platforms = platforms.all;
-> +  };
-> +}
 > +
+> +  configurePhase = ''
+> +    runHook preConfigure
+> +
+> +    ./configure $configureFlags
+> +
+> +    runHook postConfigure
+> +  '';
 
-Thanks.
+Found it.
