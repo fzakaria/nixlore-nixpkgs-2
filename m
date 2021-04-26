@@ -1,31 +1,37 @@
-From: "jalr" <jalr@users.noreply.github.com>
+From: "jalr" <mail@jalr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chatterino2: 2.2.2 -> 2.3.0
-Date: Mon, 26 Apr 2021 01:02:52 +0000
-Message-ID: <120681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chatterino2: 2.2.2 -> 2.3.0
+Date: Mon, 26 Apr 2021 01:02:53 +0000
+Message-ID: <120681.patch.203f8c8ade36@nixpkgs.nixlore.dev>
+In-Reply-To: <120681@nixpkgs.nixlore.dev>
+References: <120681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120681/commits/203f8c8ade362d4308967d4bb729f137be7ed3ad
 X-GitHub-Login: jalr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120681
-base-commit: caba0b6a233503262879e62de7911b8549dce795
+ .../networking/instant-messengers/chatterino2/default.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+index f9789cfda418..075fd5b3a20a 100644
+--- a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
++++ b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+@@ -2,12 +2,12 @@
+ 
+ mkDerivation rec {
+   pname = "chatterino2";
+-  version = "2.2.2";
++  version = "2.3.0";
+   src = fetchFromGitHub {
+     owner = "Chatterino";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "026cs48hmqkv7k4akbm205avj2pn3x1g7q46chwa707k9km325dz";
++    sha256 = "0x12zcrbkxn2nn0hqkj1amrxv4q032id282cajzsx7by970r1shd";
+     fetchSubmodules = true;
+   };
+   nativeBuildInputs = [ qmake pkg-config wrapQtAppsHook ];
