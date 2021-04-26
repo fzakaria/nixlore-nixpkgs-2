@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to change/override the default clang compiler of stdenv globally?
-Date: Mon, 26 Apr 2021 06:57:06 +0000
-Message-ID: <101662.c826560735@nixpkgs.nixlore.dev>
-In-Reply-To: <101662@nixpkgs.nixlore.dev>
-References: <101662@nixpkgs.nixlore.dev>
+Subject: Re: haskell: Overriding compiler causes duplicate GHCs on PATH
+Date: Mon, 26 Apr 2021 06:57:08 +0000
+Message-ID: <101580.c826560768@nixpkgs.nixlore.dev>
+In-Reply-To: <101580@nixpkgs.nixlore.dev>
+References: <101580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101662#issuecomment-826560735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101580#issuecomment-826560768
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
