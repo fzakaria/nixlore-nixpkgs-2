@@ -1,15 +1,31 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] punes: init at unstable-2021-04-25
-Date: Mon, 26 Apr 2021 15:17:21 +0000
-Message-ID: <120618.c826923020@nixpkgs.nixlore.dev>
-In-Reply-To: <120618@nixpkgs.nixlore.dev>
-References: <120618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pyqt5: 5.15.2 -> 5.15.4
+Date: Mon, 26 Apr 2021 15:19:30 +0000
+Message-ID: <120749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120618#issuecomment-826923020
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120749
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gave it an attempt on Darwin and it's definitely neither compatible nor supported. Adjusted platforms & buildInputs accordingly.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120749
+base-commit: 0b95e8cbfaf1b00809cb713d8dfb76bdc2861102
