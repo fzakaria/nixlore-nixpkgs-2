@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/stdenv/make-derivation: move hostSuffix before the version
-Date: Mon, 26 Apr 2021 17:11:46 +0000
-Message-ID: <120762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/stdenv/make-derivation: move hostSuffix before the version
+Date: Mon, 26 Apr 2021 17:11:47 +0000
+Message-ID: <120762.patch.b0c26d2c4038@nixpkgs.nixlore.dev>
+In-Reply-To: <120762@nixpkgs.nixlore.dev>
+References: <120762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120762/commits/b0c26d2c4038d2768b9b0191ddeed16377419f7b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,23 +29,40 @@ This change could serve as a replacement for the migitation we
 introduced with the -static appendix to pname in order to avoid
 confusion between nix and nixStatic as outlined in the comment added
 with this commit.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120762
-base-commit: 61fd1e15953be7059f1bf7a4a15ebfd684bf2cf0
+ pkgs/stdenv/generic/make-derivation.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index de1b1abd6155..730c90c227c5 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -200,9 +200,7 @@ in rec {
+         // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+           name =
+             let
+-              staticMarker = lib.optionalString stdenv.hostPlatform.isStatic "-static";
+-              name' = attrs.name or
+-                "${attrs.pname}${staticMarker}-${attrs.version}";
++              # Indicate the host platform of the derivation if cross compiling.
+               # Fixed-output derivations like source tarballs shouldn't get a host
+               # suffix. But we have some weird ones with run-time deps that are
+               # just used for their side-affects. Those might as well since the
+@@ -210,7 +208,16 @@ in rec {
+               hostSuffix = lib.optionalString
+                 (stdenv.hostPlatform != stdenv.buildPlatform && !dontAddHostSuffix)
+                 "-${stdenv.hostPlatform.config}";
+-            in name' + hostSuffix;
++              # Disambiguate statically built packages. This was originally
++              # introduce as a means to prevent nix-env to get confused between
++              # nix and nixStatic. This should be also achieved by moving the
++              # hostSuffix before the version, so we could contemplate removing
++              # it again.
++              staticMarker = lib.optionalString stdenv.hostPlatform.isStatic "-static";
++            in
++              if attrs ? name
++              then attrs.name + hostSuffix
++              else "${attrs.pname}${staticMarker}${hostSuffix}-${attrs.version}";
+         }) // {
+           builder = attrs.realBuilder or stdenv.shell;
+           args = attrs.args or ["-e" (attrs.builder or ./default-builder.sh)];
