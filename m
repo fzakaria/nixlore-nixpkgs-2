@@ -1,32 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazygit: 0.27.3 -> 0.28.1
-Date: Mon, 26 Apr 2021 13:12:48 +0000
-Message-ID: <120732.r644654003@nixpkgs.nixlore.dev>
-In-Reply-To: <120732@nixpkgs.nixlore.dev>
-References: <120732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trezor-suite: 21.2.2 -> 21.4.1
+Date: Mon, 26 Apr 2021 13:13:38 +0000
+Message-ID: <120671.rc620283436@nixpkgs.nixlore.dev>
+In-Reply-To: <120671.rc620069601@nixpkgs.nixlore.dev>
+References: <120671@nixpkgs.nixlore.dev> <120671.rc620069601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120732#pullrequestreview-644654003
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120671#discussion_r620283436
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/blockchains/trezor-suite/default.nix b/pkgs/applications/blockchains/trezor-suite/default.nix
+> @@ -7,12 +7,12 @@
+> [...]
+> -  version = "21.2.2";
+> +  version = "21.4.1";
+>    name = "${pname}-${version}";
+>  
+>    src = fetchurl {
+>      url = "https://github.com/trezor/${pname}/releases/download/v${version}/Trezor-Suite-${version}-linux-x86_64.AppImage";
+> -    sha256 = "0dj3azx9jvxchrpm02w6nkcis6wlnc6df04z7xc6f66fwn6r3kkw";
+> +    sha256 = "khkWilBDVhUrO4B+HnKC4hlSRh0ndZbGuC3f6BrCQZw=";
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/120732#issuecomment-826823964)
-- [ ] all depending packages build
-- [x] tested on x86_64
-
-```bash
-...ew/pr-120732]$ ./results/lazygit/bin/lazygit -h
-lazygit
-
-  Flags: 
-    -h --help               Displays help with available flag, subcommand, and positional value parameters.
-[...]                       
-```
-
-Change looks good to me. TUI works.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+ nix-prefetch-url should work just fine I guess
