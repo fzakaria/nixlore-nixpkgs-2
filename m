@@ -1,33 +1,49 @@
-From: "AluisioASG" <AluisioASG@users.noreply.github.com>
+From: =?utf-8?q?Alu=C3=ADsio_Augusto_Silva_Gon=C3=A7alves?= <aluisio@aasg.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] r128gain: replace ffmpeg_3 with ffmpeg
-Date: Mon, 26 Apr 2021 20:17:37 +0000
-Message-ID: <120783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] r128gain: replace ffmpeg_3 with ffmpeg
+Date: Mon, 26 Apr 2021 20:17:38 +0000
+Message-ID: <120783.patch.2efafe69ef0f@nixpkgs.nixlore.dev>
+In-Reply-To: <120783@nixpkgs.nixlore.dev>
+References: <120783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120783/commits/2efafe69ef0f83bb9c68b889db9055228ba46ef7
 X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See https://github.com/NixOS/nixpkgs/issues/120705 for the rationale.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120783
-base-commit: 8e4fe32876ca15e3d5eb3ecd3ca0b224417f5f17
+ pkgs/applications/audio/r128gain/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/audio/r128gain/default.nix b/pkgs/applications/audio/r128gain/default.nix
+index 3044acb32649..96053d08d00f 100644
+--- a/pkgs/applications/audio/r128gain/default.nix
++++ b/pkgs/applications/audio/r128gain/default.nix
+@@ -3,7 +3,7 @@
+ , genericUpdater
+ , substituteAll
+ , common-updater-scripts
+-, ffmpeg_3
++, ffmpeg
+ , python3Packages
+ , sox
+ }:
+@@ -20,12 +20,10 @@ python3Packages.buildPythonApplication rec {
+   };
+ 
+   patches = [
+-    (
+-      substituteAll {
+-        src = ./ffmpeg-location.patch;
+-        ffmpeg = ffmpeg_3;
+-      }
+-    )
++    (substituteAll {
++      src = ./ffmpeg-location.patch;
++      inherit ffmpeg;
++    })
+   ];
+ 
+   propagatedBuildInputs = with python3Packages; [ crcmod ffmpeg-python mutagen tqdm ];
