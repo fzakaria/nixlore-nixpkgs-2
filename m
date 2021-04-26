@@ -1,23 +1,15 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pipewire: 0.3.25 -> 0.3.26
-Date: Mon, 26 Apr 2021 15:15:16 +0000
-Message-ID: <120748.c826921499@nixpkgs.nixlore.dev>
-In-Reply-To: <120748@nixpkgs.nixlore.dev>
-References: <120748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] punes: init at unstable-2021-04-25
+Date: Mon, 26 Apr 2021 15:17:21 +0000
+Message-ID: <120618.c826923020@nixpkgs.nixlore.dev>
+In-Reply-To: <120618@nixpkgs.nixlore.dev>
+References: <120618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120748#issuecomment-826921499
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120618#issuecomment-826923020
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on NixOS, with something similar to
-
-```
-nix-build -A pipewire
-systemctl --user stop pipewire.service pipewire.socket pipewire-media-session.service pipewire-pulse.service pipewire-pulse.socket
-./result/bin/pipewire &
-./result-mediaSession/bin/pipewire-media-session &
-./result-pulse/bin/pipewire-pulse &
-```
+Gave it an attempt on Darwin and it's definitely neither compatible nor supported. Adjusted platforms & buildInputs accordingly.
