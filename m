@@ -1,41 +1,31 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] qmmp: switch from ffmpeg_3 to ffmpeg
-Date: Mon, 26 Apr 2021 18:29:35 +0000
-Message-ID: <120771.patch.27e8279ae2b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] qmmp: fix license
+Date: Mon, 26 Apr 2021 18:29:36 +0000
+Message-ID: <120771.patch.b36f95d88c33@nixpkgs.nixlore.dev>
 In-Reply-To: <120771@nixpkgs.nixlore.dev>
 References: <120771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120771/commits/27e8279ae2b162dc20f78fe9cee8b6379fc6e3fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120771/commits/b36f95d88c33bc51bf155680168d99c292128d7c
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ref. issue #120705.
 ---
- pkgs/applications/audio/qmmp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/qmmp/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/audio/qmmp/default.nix b/pkgs/applications/audio/qmmp/default.nix
-index 25263f2a2cbd..59a61715f81d 100644
+index 59a61715f81d..b3bc579ca965 100644
 --- a/pkgs/applications/audio/qmmp/default.nix
 +++ b/pkgs/applications/audio/qmmp/default.nix
-@@ -4,7 +4,7 @@
- , curl, libmms
- # input plugins
- , libmad, taglib, libvorbis, libogg, flac, libmpcdec, libmodplug, libsndfile
--, libcdio, cdparanoia, libcddb, faad2, ffmpeg_3, wildmidi
-+, libcdio, cdparanoia, libcddb, faad2, ffmpeg, wildmidi
- # output plugins
- , alsaLib, libpulseaudio
- # effect plugins
-@@ -44,7 +44,7 @@ mkDerivation rec {
-       curl libmms
-       # input plugins
-       libmad taglib libvorbis libogg flac libmpcdec libmodplug libsndfile
--      libcdio cdparanoia libcddb faad2 ffmpeg_3 wildmidi
-+      libcdio cdparanoia libcddb faad2 ffmpeg wildmidi
-       # output plugins
-       alsaLib libpulseaudio
-       # effect plugins
+@@ -54,7 +54,7 @@ mkDerivation rec {
+   meta = with lib; {
+     description = "Qt-based audio player that looks like Winamp";
+     homepage = "http://qmmp.ylsoftware.com/";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.bjornfor ];
+     repositories.svn = "http://qmmp.googlecode.com/svn/";
