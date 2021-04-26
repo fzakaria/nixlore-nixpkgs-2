@@ -1,39 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qmmp: switch from ffmpeg_3 to ffmpeg
-Date: Mon, 26 Apr 2021 19:00:18 +0000
-Message-ID: <120771.c827072705@nixpkgs.nixlore.dev>
-In-Reply-To: <120771@nixpkgs.nixlore.dev>
-References: <120771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mldonkey: 3.1.6 -> 3.1.7-2
+Date: Mon, 26 Apr 2021 19:10:12 +0000
+Message-ID: <120776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120771#issuecomment-827072705
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120776
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120771` at 27e8279a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+Be able to use a more recent OCaml version for building.
 
-- qmmp
+###### Things done
 
-  1 suggestion:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/audio/qmmp/default.nix:57:5:
-```
-   |
-57 |     license = licenses.gpl2;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 120771` at 27e8279a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- qmmp
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120776
+base-commit: 8e4fe32876ca15e3d5eb3ecd3ca0b224417f5f17
