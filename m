@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libreddit: init at 0.10.1
-Date: Sun, 25 Apr 2021 20:59:47 +0000
-Message-ID: <113185.rc619877244@nixpkgs.nixlore.dev>
-In-Reply-To: <113185.rc615807725@nixpkgs.nixlore.dev>
-References: <113185@nixpkgs.nixlore.dev> <113185.rc615807725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazarr: 0.9.0.8 -> 0.9.1
+Date: Mon, 26 Apr 2021 16:42:25 +0000
+Message-ID: <113252.c826987479@nixpkgs.nixlore.dev>
+In-Reply-To: <113252@nixpkgs.nixlore.dev>
+References: <113252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113185#discussion_r619877244
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113252#issuecomment-826987479
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/libreddit.nix b/nixos/modules/services/misc/libreddit.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +        default = false;
-> +        description = "Open ports in the firewall for the libreddit web interface";
-> +      };
-> +
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-
-Ok, I will add this detail.
+Stale. Newer version already merged.
