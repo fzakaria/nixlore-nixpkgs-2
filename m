@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix grab-site and python3Packages.lmdb
-Date: Mon, 26 Apr 2021 21:36:09 +0000
-Message-ID: <120785.c827161604@nixpkgs.nixlore.dev>
-In-Reply-To: <120785@nixpkgs.nixlore.dev>
-References: <120785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hatasmota: 0.2.9 -> 0.2.10
+Date: Mon, 26 Apr 2021 21:37:07 +0000
+Message-ID: <120787.c827162023@nixpkgs.nixlore.dev>
+In-Reply-To: <120787@nixpkgs.nixlore.dev>
+References: <120787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120785#issuecomment-827161604
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120787#issuecomment-827162023
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3.pkgs.lmdb
+@GrahamcOfBorg test home-assistant
