@@ -1,36 +1,39 @@
-From: "vale981" <vale981@users.noreply.github.com>
+From: "Valentin Boettcher" <hiro@protagon.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add roswell.
-Date: Mon, 26 Apr 2021 17:34:27 +0000
-Message-ID: <120763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Valentin Boettcher
+Date: Mon, 26 Apr 2021 17:34:28 +0000
+Message-ID: <120763.patch.f99ab79b9447@nixpkgs.nixlore.dev>
+In-Reply-To: <120763@nixpkgs.nixlore.dev>
+References: <120763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120763/commits/f99ab79b94477cd74a1a8a0439f67d9f53c1b8e4
 X-GitHub-Login: vale981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Although roswell isn't much use as a lisp implementation manager on nix, it nevertheless can be useful.
-
-I have wrapped it, so that the correct lisp implementation is chosen.
-
-It would be great if some people test it and report if it works.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120763
-base-commit: 5ba2e4e9c65d32ea3d7def475655227a3835d2dc
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ee12b1a24db3..163106a08f28 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3991,6 +3991,16 @@
+     githubId = 19825977;
+     name = "Hiren Shah";
+   };
++  hiro98 = {
++    email = "hiro@protagon.space";
++    github = "vale981";
++    githubId = 4025991;
++    name = "Valentin Boettcher";
++    keys = [{
++      longkeyid = "rsa2048/0xC22D4DE4D7B32D19";
++      fingerprint = "45A9 9917 578C D629 9F5F  B5B4 C22D 4DE4 D7B3 2D19";
++    }];
++  };
+   hjones2199 = {
+     email = "hjones2199@gmail.com";
+     github = "hjones2199";
