@@ -1,36 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strace: 5.11 -> 5.12
-Date: Mon, 26 Apr 2021 18:24:01 +0000
-Message-ID: <120769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strace: 5.11 -> 5.12
+Date: Mon, 26 Apr 2021 18:24:02 +0000
+Message-ID: <120769.patch.86f1c0fb7719@nixpkgs.nixlore.dev>
+In-Reply-To: <120769@nixpkgs.nixlore.dev>
+References: <120769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120769/commits/86f1c0fb77191f36b0f0e36762ae018037fb1ae2
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 ChangeLog: https://github.com/strace/strace/releases/tag/v5.12
-
-Added a `9.needs: port to stable` label because new kernel minors get backported to stable and each strace release (including this one) adds support for e.g. newly added syscalls, so a new `strace` may be useful there as well.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120769
-base-commit: ee8e469ca928357417f3d6951433a4b26dbfa7fc
+ pkgs/development/tools/misc/strace/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
+index f36b1cf4495b..7ce0971c09de 100644
+--- a/pkgs/development/tools/misc/strace/default.nix
++++ b/pkgs/development/tools/misc/strace/default.nix
+@@ -6,11 +6,11 @@ assert stdenv.isLinux;
+ 
+ stdenv.mkDerivation rec {
+   pname = "strace";
+-  version = "5.11";
++  version = "5.12";
+ 
+   src = fetchurl {
+     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-/+NAsQwUWg+Fc0Jx6czlZFfSPyGn6lkxqzL4z055OHk=";
++    sha256 = "sha256-KRce350lL4nJiKTDQN/exmL0WMuMY9hUMdZLq1kR58Q=";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
