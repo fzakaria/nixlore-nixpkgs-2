@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcsfuse: 0.33.2 -> 0.34.0
-Date: Mon, 26 Apr 2021 01:54:39 +0000
-Message-ID: <117771.merged.1619402079@nixpkgs.nixlore.dev>
-In-Reply-To: <117771@nixpkgs.nixlore.dev>
-References: <117771@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: innernet (open-source, Rust, tailscale-alternative)
+Date: Mon, 26 Apr 2021 03:14:25 +0000
+Message-ID: <118005.c826472376@nixpkgs.nixlore.dev>
+In-Reply-To: <118005@nixpkgs.nixlore.dev>
+References: <118005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117771
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118005#issuecomment-826472376
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dd7a0d327421ecc6a9bc53e8a011481d6a3c1a2.
+@ptman do you plan to send a PR? I want to help get the `innernet` momentum rolling and I think a nixos module would really help
+
+if you don't want to, I can run with it and get something submitted to start iterating on.
+
+Thanks!
