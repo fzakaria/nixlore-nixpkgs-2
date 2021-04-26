@@ -1,15 +1,36 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.mirage-crypto*: 0.10.0 -> 0.10.1
-Date: Mon, 26 Apr 2021 12:59:51 +0000
-Message-ID: <120724.merged.1619441991@nixpkgs.nixlore.dev>
-In-Reply-To: <120724@nixpkgs.nixlore.dev>
-References: <120724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.karton-autoit-ripper: init at 1.0.0
+Date: Mon, 26 Apr 2021 13:00:35 +0000
+Message-ID: <120742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120724
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120742
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5120548fc236070bb63e9968c06646464abac79.
+###### Motivation for this change
+AutoIt script ripper for Karton framework
+
+https://github.com/CERT-Polska/karton-autoit-ripper
+
+Related to #81418
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120742
+base-commit: c5120548fc236070bb63e9968c06646464abac79
