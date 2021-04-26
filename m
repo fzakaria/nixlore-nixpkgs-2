@@ -1,39 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "busti" <busti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scribusUnstable: 1.5.6.1 -> 1.5.7
-Date: Mon, 26 Apr 2021 02:19:24 +0000
-Message-ID: <120683.c826456838@nixpkgs.nixlore.dev>
-In-Reply-To: <120683@nixpkgs.nixlore.dev>
-References: <120683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] octoprint.python.pkgs.octoprint-ldap: init at 1.1.0
+Date: Mon, 26 Apr 2021 02:23:08 +0000
+Message-ID: <120689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120683#issuecomment-826456838
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120689
+X-GitHub-Login: busti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120683` at cbf77752 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+I would like to use ldap auth in octoprint
 
-  1 package built successfully:
+###### Things done
+Add a plugin for ldap authentication in octoprint
 
-- scribusUnstable
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/office/scribus/unstable.nix:81:5:
-```
-   |
-81 |     license = with licenses; [
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 120683` at cbf77752 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- scribusUnstable
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120689
+base-commit: e1bc639fd4c4664484df656a2dd05e7f827543cc
