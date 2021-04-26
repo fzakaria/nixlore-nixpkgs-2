@@ -1,17 +1,39 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] punes: init at unstable-2021-04-25
-Date: Mon, 26 Apr 2021 10:31:55 +0000
-Message-ID: <120618.c826720457@nixpkgs.nixlore.dev>
-In-Reply-To: <120618@nixpkgs.nixlore.dev>
-References: <120618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remmina: 1.4.12 -> 1.4.13
+Date: Mon, 26 Apr 2021 10:45:35 +0000
+Message-ID: <120710.c826729750@nixpkgs.nixlore.dev>
+In-Reply-To: <120710@nixpkgs.nixlore.dev>
+References: <120710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120618#issuecomment-826720457
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120710#issuecomment-826729750
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds but doesn't run on my Ubuntu machine, I think it's some `alsaLib`<->system problem and not something I can fix in the packaging?
+Result of `nixpkgs-review pr 120710` at 538d160a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-![grafik](https://user-images.githubusercontent.com/23431373/116068840-f8838a80-a68a-11eb-966f-0ec114d48931.png)
+  1 package built successfully:
+
+- remmina
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/networking/remote/remmina/default.nix:54:5:
+```
+   |
+54 |     license = licenses.gpl2;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 120710` at efccf840 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- remmina
