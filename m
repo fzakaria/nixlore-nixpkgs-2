@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovftool: init at 4.4.1
-Date: Mon, 26 Apr 2021 09:32:04 +0000
-Message-ID: <107599.c826674957@nixpkgs.nixlore.dev>
-In-Reply-To: <107599@nixpkgs.nixlore.dev>
-References: <107599@nixpkgs.nixlore.dev>
+Subject: Re: python3 library build is not deterministic
+Date: Mon, 26 Apr 2021 17:36:22 +0000
+Message-ID: <107951.closed.1619458582@nixpkgs.nixlore.dev>
+In-Reply-To: <107951@nixpkgs.nixlore.dev>
+References: <107951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107599#issuecomment-826674957
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107951
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Closed.
