@@ -1,19 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.iso8601: switch to pytestCheckHook
-Date: Mon, 26 Apr 2021 18:28:24 +0000
-Message-ID: <120698.c827054483@nixpkgs.nixlore.dev>
-In-Reply-To: <120698@nixpkgs.nixlore.dev>
-References: <120698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plasma-pass: init at 1.2.0
+Date: Mon, 26 Apr 2021 18:28:57 +0000
+Message-ID: <120770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120698#issuecomment-827054483
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120770
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120698` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
+Reviewed-by: William Casarin <jb55@jb55.com>
+Link: https://lists.sr.ht/~andir/nixpkgs-dev/%3C20210426121952.17969-1-mail@beyermatthias.de%3E
 
-  1 package built:
-
-- python3Packages.iso8601
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120770
+base-commit: ba6f0e8f03632e0c5ae74ae10d0f745d4413dfd5
