@@ -1,19 +1,25 @@
 From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsocket: init at 1.4.29
-Date: Mon, 26 Apr 2021 07:18:23 +0000
-Message-ID: <120695.c826574739@nixpkgs.nixlore.dev>
-In-Reply-To: <120695@nixpkgs.nixlore.dev>
-References: <120695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgit-fish: init 0.0.0
+Date: Mon, 26 Apr 2021 07:21:10 +0000
+Message-ID: <120673.rc620033272@nixpkgs.nixlore.dev>
+In-Reply-To: <120673.patch.16e9a584c4ba@nixpkgs.nixlore.dev>
+References: <120673@nixpkgs.nixlore.dev> <120673.patch.16e9a584c4ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120695#issuecomment-826574739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120673#discussion_r620033272
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120695` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
+> @@ -14,6 +14,7 @@ lib.makeScope newScope (self: with self; {
+>    fishtape_3 = callPackage ./fishtape_3.nix { };
+>  
+>    foreign-env = callPackage ./foreign-env { };
+> +  forgit-fish = callPackage ./forgit.nix { };
 
-  1 package built:
+```suggestion
 
-- gsocket
+  forgit-fish = callPackage ./forgit.nix { };
+```
