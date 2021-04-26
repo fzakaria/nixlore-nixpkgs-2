@@ -1,13 +1,13 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/network: allow configuring tempaddr for undeclared interfaces
-Date: Mon, 26 Apr 2021 07:23:51 +0000
-Message-ID: <118037.rc620034820@nixpkgs.nixlore.dev>
+Date: Mon, 26 Apr 2021 07:44:24 +0000
+Message-ID: <118037.rc620048361@nixpkgs.nixlore.dev>
 In-Reply-To: <118037.rc611905629@nixpkgs.nixlore.dev>
 References: <118037@nixpkgs.nixlore.dev> <118037.rc611905629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118037#discussion_r620034820
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118037#discussion_r620048361
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        This sets the ipv6.conf.*.use_tempaddr sysctl for all
 
-I thought the reference to `networking.interfaces` would be enough. I have added a reference in the other direction though, since I think the global option is likely to be more useful in typical scenarios.
+Ah, I think missed that. Still, how about `Whether to enable IPv6 Privacy Extensions for interfaces not specified explicitly with <option>networking.interfaces.&lt;name&gt;.tempAddress.</option>`?
