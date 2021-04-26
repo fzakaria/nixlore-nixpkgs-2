@@ -1,22 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin_10_5: remove unmaintained version
-Date: Mon, 26 Apr 2021 00:56:53 +0000
-Message-ID: <120520.rc619912067@nixpkgs.nixlore.dev>
-In-Reply-To: <120520.patch.2ad8aa72ae32@nixpkgs.nixlore.dev>
-References: <120520@nixpkgs.nixlore.dev> <120520.patch.2ad8aa72ae32@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix make disk image automatic size
+Date: Mon, 26 Apr 2021 00:59:45 +0000
+Message-ID: <120489.rc619912709@nixpkgs.nixlore.dev>
+In-Reply-To: <120489.rc619906631@nixpkgs.nixlore.dev>
+References: <120489@nixpkgs.nixlore.dev> <120489.rc619906631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120520#discussion_r619912067
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120489#discussion_r619912709
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2689,8 +2689,6 @@ in
->  
->    jellyfin = callPackage ../servers/jellyfin { };
->  
-> -  jellyfin_10_5 = callPackage ../servers/jellyfin/10.5.x.nix { };
+> diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+> @@ -235,12 +255,45 @@ let format' = format; in let
+> [...]
+> +        reservedSpace=0
+>        ''}
+> -      diskSize=$(( $(set -- $(du -d0 $root); echo "$1") + $additionalSpace ))
+> -      truncate -s "$diskSize"K $diskImage
+> +      additionalSpace=$(( $(numfmt --from=iec '${additionalSpace}') + reservedSpace ))
+> +
+> +      # Compute required space in filesystem blocks
+> +      diskUsage=$(find . ! -type d -exec 'du' '--apparent-size' '--block-size' "${blockSize}" '{}' ';' | cut -f1 | sum_lines)
 
-Please add an alias to aliases.nix.
+This inodes accounting comes from a contributor who's not contributing anymore. I don't know the details. But I assume they take as much space as files. Directories and symlinks have distinct inodes when listing them with `ls -i`.
