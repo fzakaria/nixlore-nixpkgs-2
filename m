@@ -1,45 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] innernet: 1.1.0 -> 1.2.0
-Date: Mon, 26 Apr 2021 01:47:45 +0000
-Message-ID: <120686.patch.c62b3e0d6a91@nixpkgs.nixlore.dev>
-In-Reply-To: <120686@nixpkgs.nixlore.dev>
-References: <120686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rbw: 1.1.2 -> 1.2.0
+Date: Mon, 26 Apr 2021 01:54:13 +0000
+Message-ID: <120687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120686/commits/c62b3e0d6a91df360b8f72615f99789295039518
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120687
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/innernet/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/innernet/default.nix b/pkgs/tools/networking/innernet/default.nix
-index a195841ab575..abc7aca61a32 100644
---- a/pkgs/tools/networking/innernet/default.nix
-+++ b/pkgs/tools/networking/innernet/default.nix
-@@ -2,19 +2,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "innernet";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "tonarino";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-OomCSA02ypFVzkYMcmkFREWB6x7oxgpt7x2zRANIDMw=";
-+    sha256 = "sha256-Z4F5RYPVgFiiDBg6lxILjAh/a/rL7IJBqHIJ/tQyLnE=";
-   };
-   LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
- 
-   nativeBuildInputs = with llvmPackages; [ llvm clang ];
-   buildInputs = [ sqlite ] ++ lib.optionals stdenv.isDarwin [ Security ];
--  cargoSha256 = "sha256-GYNk3j8fjKSo3Qk6Qy0l6kNINK3FxlSYoEkJSx7kVpk=";
-+  cargoSha256 = "sha256-WSkN5aXMgfqZJAV1b3elF7kwf2f5OpcntKSf8620YcY=";
- 
-   meta = with lib; {
-     description = "A private network system that uses WireGuard under the hood";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120687
+base-commit: e8dc8adab655eb27957859c62bef11484b53f639
