@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mousai: init at 0.3.1
-Date: Sat, 24 Apr 2021 11:26:53 +0000
-Message-ID: <118498.closed.1619263613@nixpkgs.nixlore.dev>
-In-Reply-To: <118498@nixpkgs.nixlore.dev>
-References: <118498@nixpkgs.nixlore.dev>
+Subject: Re: package request: couchbase
+Date: Mon, 26 Apr 2021 01:01:59 +0000
+Message-ID: <118510.c826437038@nixpkgs.nixlore.dev>
+In-Reply-To: <118510@nixpkgs.nixlore.dev>
+References: <118510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118498
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118510#issuecomment-826437038
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I ended up not needing couchbase, so I'll close this to help maintainers focus on other requests. Feel free to comment if someone else wants this package
