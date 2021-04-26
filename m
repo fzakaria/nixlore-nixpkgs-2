@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-media-driver: 21.1.3 -> 21.2.0
-Date: Mon, 26 Apr 2021 16:33:06 +0000
-Message-ID: <120734.merged.1619454786@nixpkgs.nixlore.dev>
-In-Reply-To: <120734@nixpkgs.nixlore.dev>
-References: <120734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] movine: init at 0.11.0
+Date: Mon, 26 Apr 2021 16:34:40 +0000
+Message-ID: <120754.c826982527@nixpkgs.nixlore.dev>
+In-Reply-To: <120754@nixpkgs.nixlore.dev>
+References: <120754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120734
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120754#issuecomment-826982527
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 801720a106a7650155945c6cc458a5c8ecccc355.
+If you do it correctly (maybe with git-cherry-pick, and remove it from the other PR) I don't see why not.
