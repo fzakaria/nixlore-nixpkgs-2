@@ -1,57 +1,80 @@
-From: "Joe Hermaszewski" <git@monoid.al>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pangolin: 2017-08-02 -> 0.6
-Date: Mon, 26 Apr 2021 12:20:15 +0000
-Message-ID: <120735.patch.6396b6b49a77@nixpkgs.nixlore.dev>
-In-Reply-To: <120735@nixpkgs.nixlore.dev>
-References: <120735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maven: 3.6.3 -> 3.8.1
+Date: Mon, 26 Apr 2021 12:22:11 +0000
+Message-ID: <120723.c826791671@nixpkgs.nixlore.dev>
+In-Reply-To: <120723@nixpkgs.nixlore.dev>
+References: <120723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120735/commits/6396b6b49a7724a9ecab22bf460c1473947ada4b
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120723#issuecomment-826791671
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop ffmpeg_3 dependency in favor of ffmpeg: https://github.com/NixOS/nixpkgs/issues/120705
----
- pkgs/development/libraries/pangolin/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+Result of `nixpkgs-review pr 120723` at 31ae9e36 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/pangolin/default.nix b/pkgs/development/libraries/pangolin/default.nix
-index 0e5d705a1ce6..331284021e3b 100644
---- a/pkgs/development/libraries/pangolin/default.nix
-+++ b/pkgs/development/libraries/pangolin/default.nix
-@@ -1,18 +1,18 @@
- { stdenv, lib, fetchFromGitHub, cmake, pkg-config, doxygen, libGL, glew
--, xorg , ffmpeg_3, python3 , libjpeg, libpng, libtiff, eigen
-+, xorg, ffmpeg, libjpeg, libpng, libtiff, eigen
- , Carbon ? null, Cocoa ? null
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "pangolin";
- 
--  version = "2017-08-02";
-+  version = "0.6";
- 
-   src = fetchFromGitHub {
-     owner = "stevenlovegrove";
-     repo = "Pangolin";
--    rev = "f05a8cdc4f0e32cc1664a430f1f85e60e233c407";
--    sha256 = "0pfbaarlsw7f7cmsppm7m13nz0k530wwwyczy2l9k448p3v7x9j0";
-+    rev = "v${version}";
-+    sha256 = "0abjajxj7lc2yajshimar4w8kf8115prsjnhy83s6jc7cbz63wj8";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config doxygen ];
-@@ -21,8 +21,7 @@ stdenv.mkDerivation {
-     libGL
-     glew
-     xorg.libX11
--    ffmpeg_3
--    python3
-+    ffmpeg
-     libjpeg
-     libpng
-     libtiff
+  8 packages marked as broken and skipped:
+
+- hadoop
+- hadoop_2_7
+- hadoop_2_8
+- hadoop_2_9
+- pig
+- python38Packages.skein
+- python39Packages.skein
+- spark
+
+  3 packages failed to build:
+
+- hadoop_3_0 <https://gist.github.com/62a39f543b1946153341b7d26b8a59b0>
+- hadoop_3_1 <https://gist.github.com/16007d64b095601105ac1ce9b6db85bc>
+- plantuml-server <https://gist.github.com/89e48dd381239edef720b0942d91fc6a>
+
+  11 packages built successfully:
+
+- cryptomator
+- dbeaver
+- exhibitor
+- gephi
+- global-platform-pro
+- javaPackages.junit_4_12
+- javaPackages.mavenHello_1_0
+- javaPackages.mavenHello_1_1
+- maven (maven3)
+- soapui
+- sourcetrail
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 120723` at 31ae9e36 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- pig
+- python38Packages.skein
+- python39Packages.skein
+- spark
+
+  1 package failed to build:
+
+- plantuml-server <https://gist.github.com/bd0825efd9fc047d73c1b923ae8728e7>
+
+  10 packages built successfully:
+
+- cryptomator
+- dbeaver
+- exhibitor
+- global-platform-pro
+- javaPackages.junit_4_12
+- javaPackages.mavenHello_1_0
+- javaPackages.mavenHello_1_1
+- maven (maven3)
+- soapui
+- sourcetrail
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
