@@ -1,19 +1,36 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/stdenv/make-derivation: move hostSuffix before the version
-Date: Mon, 26 Apr 2021 18:20:31 +0000
-Message-ID: <120762.r644983697@nixpkgs.nixlore.dev>
-In-Reply-To: <120762@nixpkgs.nixlore.dev>
-References: <120762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] strace: 5.11 -> 5.12
+Date: Mon, 26 Apr 2021 18:24:01 +0000
+Message-ID: <120769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120762#pullrequestreview-644983697
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120769
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Overall this is a very good idea. Thanks for doing!
+###### Motivation for this change
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+ChangeLog: https://github.com/strace/strace/releases/tag/v5.12
+
+Added a `9.needs: port to stable` label because new kernel minors get backported to stable and each strace release (including this one) adds support for e.g. newly added syscalls, so a new `strace` may be useful there as well.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120769
+base-commit: ee8e469ca928357417f3d6951433a4b26dbfa7fc
