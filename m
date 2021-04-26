@@ -1,38 +1,42 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-media-driver: 21.1.3 -> 21.2.0
-Date: Mon, 26 Apr 2021 12:18:02 +0000
-Message-ID: <120734.patch.af3d71a1557c@nixpkgs.nixlore.dev>
-In-Reply-To: <120734@nixpkgs.nixlore.dev>
-References: <120734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.signedjson: fix build
+Date: Mon, 26 Apr 2021 12:18:34 +0000
+Message-ID: <120669.rc620241426@nixpkgs.nixlore.dev>
+In-Reply-To: <120669.rc620037419@nixpkgs.nixlore.dev>
+References: <120669@nixpkgs.nixlore.dev> <120669.rc620037419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120734/commits/af3d71a1557cfade72f4bfb0b9c1c8f794b3d4d2
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120669#discussion_r620241426
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/intel-media-driver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/signedjson/default.nix b/pkgs/development/python-modules/signedjson/default.nix
+> @@ -1,24 +1,25 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0280f8zyycsmd7iy65bs438flm7m8ffs1kcxfbvhi8hbazkqc19m";
+>    };
+>  
+> -  propagatedBuildInputs = [ canonicaljson unpaddedbase64 pynacl typing-extensions ];
+> +  nativeBuildInputs = [ setuptools-scm ];
+> +  propagatedBuildInputs = [ canonicaljson unpaddedbase64 pynacl typing-extensions importlib-metadata ];
 
-diff --git a/pkgs/development/libraries/intel-media-driver/default.nix b/pkgs/development/libraries/intel-media-driver/default.nix
-index c60b00552b57..b983e01aa0ab 100644
---- a/pkgs/development/libraries/intel-media-driver/default.nix
-+++ b/pkgs/development/libraries/intel-media-driver/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-media-driver";
--  version = "21.1.3";
-+  version = "21.2.0";
- 
-   src = fetchFromGitHub {
-     owner  = "intel";
-     repo   = "media-driver";
-     rev    = "intel-media-${version}";
--    sha256 = "1y6y6dia2y3b798f668q26pzwb1xai5d5jpmllpcxs9qikhkkx8p";
-+    sha256 = "101wbg5j00amdbfz4p6mpg90wi549dl78jd34mac5g6zhcpwqbh9";
-   };
- 
-   cmakeFlags = [
+Apparently `typing-extensions` is needed:
+```
+ERROR: Could not find a version that satisfies the requirement typing-extensions>=3.5 (from signedjson)
+ERROR: No matching distribution found for typing-extensions>=3.5
+builder for '/nix/store/aj8lsyi88f9xw2wnmslvh1gmf92c9qbw-python3.9-signedjson-1.1.1.drv' failed with exit code 1
+```
+```
+ERROR: Could not find a version that satisfies the requirement importlib-metadata (from signedjson)
+ERROR: No matching distribution found for importlib-metadata
+builder for '/nix/store/mhy3va7r5yig7a7rn8bl3i2jbvngibcm-python3.8-signedjson-1.1.1.drv' failed with exit code 1
+```
+
+I can't test python 3.10, because canonicaljson fails.
+```
+builder for '/nix/store/5j2liar6pj5nb0s8iy4i7bq4g5cy0478-python3.10-canonicaljson-1.4.0.drv' failed with exit code 1
+```
