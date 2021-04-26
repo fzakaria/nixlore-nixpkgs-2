@@ -1,30 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chroma: 0.8.2 -> 0.9.1
-Date: Mon, 26 Apr 2021 13:20:53 +0000
-Message-ID: <120741.c826830249@nixpkgs.nixlore.dev>
-In-Reply-To: <120741@nixpkgs.nixlore.dev>
-References: <120741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.paf: init at 0.8.0; ocamlPackages.letsencrypt: init at 0.2.4
+Date: Mon, 26 Apr 2021 13:23:09 +0000
+Message-ID: <120716.merged.1619443389@nixpkgs.nixlore.dev>
+In-Reply-To: <120716@nixpkgs.nixlore.dev>
+References: <120716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120741#issuecomment-826830249
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120716
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120741` at 85b653c9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- chroma <https://gist.github.com/c306b108ea0dd12902a9cc217d8cef98>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
-
---------
-
-Result of `nixpkgs-review pr 120741` at 85b653c9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- chroma
+Merged into master as 595501325310b7507acf42bd52f292066889c1a5.
