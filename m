@@ -1,36 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubesec: init at 2.11.0
-Date: Mon, 26 Apr 2021 10:22:54 +0000
-Message-ID: <120717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubesec: init at 2.11.0
+Date: Mon, 26 Apr 2021 10:22:55 +0000
+Message-ID: <120717.patch.38568801d39c@nixpkgs.nixlore.dev>
+In-Reply-To: <120717@nixpkgs.nixlore.dev>
+References: <120717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120717/commits/38568801d39cb2382b07a49434f2cc6b78624654
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Security risk analysis for Kubernetes resources
-
-https://github.com/controlplaneio/kubesec
-
-Related to #81418
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120717
-base-commit: 43d751a574d057bf3ae9010a615505324aa74a3b
+ pkgs/tools/security/kubesec/default.nix | 28 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/security/kubesec/default.nix
+
+diff --git a/pkgs/tools/security/kubesec/default.nix b/pkgs/tools/security/kubesec/default.nix
+new file mode 100644
+index 000000000000..3059ba9af9f5
+--- /dev/null
++++ b/pkgs/tools/security/kubesec/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "kubesec";
++  version = "2.11.0";
++
++  src = fetchFromGitHub {
++    owner = "controlplaneio";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0rv5qywh8107rqdly1x7wkb6dljalyn9abrkm12bxa7cqscp9b4z";
++  };
++
++  vendorSha256 = "0xngnx67giwp0g7c19xhb6kmc9m3bjlwk2wwp9bn9vwkmss3ysyp";
++
++  # Tests wants to download additional files
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Security risk analysis tool for Kubernetes resources";
++    homepage = "https://github.com/controlplaneio/kubesec";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dca92c4cc47c..a278269032c2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13065,6 +13065,8 @@ in
+ 
+   kubeprompt = callPackage ../development/tools/kubeprompt { };
+ 
++  kubesec = callPackage ../tools/security/kubesec { };
++
+   kubespy = callPackage ../applications/networking/cluster/kubespy { };
+ 
+   kubicorn = callPackage ../development/tools/kubicorn {  };
