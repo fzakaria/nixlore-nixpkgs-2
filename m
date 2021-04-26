@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: libadwaita
-Date: Mon, 26 Apr 2021 11:53:45 +0000
-Message-ID: <120728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qogir-theme: 2021-02-09 -> 2021-04-20
+Date: Mon, 26 Apr 2021 11:53:55 +0000
+Message-ID: <120628.r644580690@nixpkgs.nixlore.dev>
+In-Reply-To: <120628@nixpkgs.nixlore.dev>
+References: <120628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120728
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120628#pullrequestreview-644580690
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Library to help with developing UI for mobile devices using GTK/GNOME
+Approved.
 
-**Metadata**
-* homepage URL: https://gnome.pages.gitlab.gnome.org/libadwaita/
-* source URL: https://gitlab.gnome.org/GNOME/libadwaita
-* license: lgpl21Plus
-* platforms: linux
-
-cc @NixOS/gnome 
-
-This is needed for e.g. https://blogs.gnome.org/haeckerfelix/2021/04/09/new-shortwave-release/.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/120728
+Reviewed-by: romildo <romildo@users.noreply.github.com>
