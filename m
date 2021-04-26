@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 101: gitjacker-0.0.3: 1 advisory [9.8]
-Date: Mon, 26 Apr 2021 18:35:02 +0000
-Message-ID: <120376.closed.1619462102@nixpkgs.nixlore.dev>
-In-Reply-To: <120376@nixpkgs.nixlore.dev>
-References: <120376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] libupnp: add patch for CVE-2020-13848
+Date: Mon, 26 Apr 2021 18:35:55 +0000
+Message-ID: <120543.c827058950@nixpkgs.nixlore.dev>
+In-Reply-To: <120543@nixpkgs.nixlore.dev>
+References: <120543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120376
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120543#issuecomment-827058950
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+No, upstream had handily done a bunch of reformatting in this file inbetween 1.12 and this fix.
