@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlcipher: 4.4.2 -> 4.4.3
-Date: Sat, 24 Apr 2021 10:35:40 +0000
-Message-ID: <115568.merged.1619260540@nixpkgs.nixlore.dev>
-In-Reply-To: <115568@nixpkgs.nixlore.dev>
-References: <115568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solr: 8.6.3 -> 8.8.1
+Date: Mon, 26 Apr 2021 05:24:45 +0000
+Message-ID: <115613.c826511966@nixpkgs.nixlore.dev>
+In-Reply-To: <115613@nixpkgs.nixlore.dev>
+References: <115613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115568
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115613#issuecomment-826511966
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 080acfcc44f58ec8f50a64be8df204f1349fcc0b.
+Close if https://github.com/NixOS/nixpkgs/pull/120556 is merged
