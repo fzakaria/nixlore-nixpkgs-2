@@ -1,24 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arrow-cpp: 3.0.0 -> 4.0.0
-Date: Tue, 27 Apr 2021 12:51:25 +0000
-Message-ID: <120854.rc621177369@nixpkgs.nixlore.dev>
-In-Reply-To: <120854.patch.2d9f3e32d9bd@nixpkgs.nixlore.dev>
-References: <120854@nixpkgs.nixlore.dev> <120854.patch.2d9f3e32d9bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chroma: 0.8.2 -> 0.9.1
+Date: Tue, 27 Apr 2021 12:52:34 +0000
+Message-ID: <120741.c827582645@nixpkgs.nixlore.dev>
+In-Reply-To: <120741@nixpkgs.nixlore.dev>
+References: <120741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120854#discussion_r621177369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120741#issuecomment-827582645
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-> @@ -111,6 +116,8 @@ in stdenv.mkDerivation rec {
->      "-DCMAKE_INSTALL_RPATH=@loader_path/../lib" # needed for tools executables
->    ] ++ lib.optional (!stdenv.isx86_64) "-DARROW_USE_SIMD=OFF";
->  
-> +  ARROW_XSIMD_URL = "${xsimd.src}";
-
-```suggestion
-  ARROW_XSIMD_URL = xsimd.src;
-```
+Why did r-rmcgibbo detect a hash mismatch?
