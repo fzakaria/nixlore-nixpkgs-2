@@ -1,21 +1,33 @@
-From: "michel-slm" <michel-slm@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eternal-terminal: 6.0.13 -> 6.1.7
-Date: Mon, 26 Apr 2021 23:52:21 +0000
-Message-ID: <120801.c827212423@nixpkgs.nixlore.dev>
-In-Reply-To: <120801@nixpkgs.nixlore.dev>
-References: <120801@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] ffmpeg_3 -> ffmpeg patches
+Date: Tue, 27 Apr 2021 00:38:19 +0000
+Message-ID: <120802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120801#issuecomment-827212423
-X-GitHub-Login: michel-slm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120802
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the person who wrote that Fedora spec and some associated upstream Eternal Terminal cmake fixes:
-- Sentry is a third party logging library; it does not support some architectures (on Fedora's side: ppc64le and s390x; turns out it also does not support macOS)
-- With vcpkg (that comes from Microsoft, https://github.com/microsoft/vcpkg) you can't do an offline build (at least, not without making some other changes)
+###### Motivation for this change
 
-We don't disable crash log on Fedora but I suspect it's a similar issue.
+https://github.com/NixOS/nixpkgs/issues/120705
 
-Sentry (and maybe Crashlog?) likely can be enabled on Linux though, can it be disabled conditionally only for the macOS build?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120802
+base-commit: 3a7d278b54f1cdc11f30d823ad7a2b02555f54d4
