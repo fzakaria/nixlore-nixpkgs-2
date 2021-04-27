@@ -1,32 +1,52 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mediaelch: 2.8.6 -> 2.8.8
-Date: Tue, 27 Apr 2021 11:46:19 +0000
-Message-ID: <120853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mediaelch: 2.8.6 -> 2.8.8
+Date: Tue, 27 Apr 2021 11:46:20 +0000
+Message-ID: <120853.patch.47a330d01f57@nixpkgs.nixlore.dev>
+In-Reply-To: <120853@nixpkgs.nixlore.dev>
+References: <120853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120853/commits/47a330d01f576f181735791e7c38cfdd5b5680db
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[update](https://mediaelch.github.io/mediaelch-blog/posts/mediaelch-v2.8.8/)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120853
-base-commit: 127c5565a82309288fa85ab5d0ddbfc4e871285e
+ pkgs/applications/misc/mediaelch/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/mediaelch/default.nix b/pkgs/applications/misc/mediaelch/default.nix
+index 4adfe0f65262..de145efd4440 100644
+--- a/pkgs/applications/misc/mediaelch/default.nix
++++ b/pkgs/applications/misc/mediaelch/default.nix
+@@ -9,23 +9,25 @@
+ , qtbase
+ , qtdeclarative
+ , qtmultimedia
++, qtsvg
++, qttools
+ }:
+ 
+ mkDerivation rec {
+   pname = "mediaelch";
+-  version = "2.8.6";
++  version = "2.8.8";
+ 
+   src = fetchFromGitHub {
+     owner = "Komet";
+     repo = "MediaElch";
+     rev = "v${version}";
+-    sha256 = "1134vw7hr0mpqcsxjq4bqmg5760dngz17bzj97ypfc5cvzcxjh43";
++    sha256 = "0yif0ibmlj0bhl7fnhg9yclxg2iyjygmjhffinp5kgqy0vaabkzw";
+     fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [ qmake ];
++  nativeBuildInputs = [ qmake qttools ];
+ 
+-  buildInputs = [ curl libmediainfo libzen ffmpeg qtbase qtdeclarative qtmultimedia ];
++  buildInputs = [ curl libmediainfo libzen ffmpeg qtbase qtdeclarative qtmultimedia qtsvg ];
+ 
+   prePatch = ''
+     substituteInPlace MediaElch.pro --replace "/usr" "$out"
