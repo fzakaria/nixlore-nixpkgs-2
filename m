@@ -1,22 +1,34 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] last-resort: init at 13.001
-Date: Tue, 27 Apr 2021 21:20:22 +0000
-Message-ID: <120729.rc621609140@nixpkgs.nixlore.dev>
-In-Reply-To: <120729.rc621116027@nixpkgs.nixlore.dev>
-References: <120729@nixpkgs.nixlore.dev> <120729.rc621116027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v8: Fix darwin build
+Date: Tue, 27 Apr 2021 21:21:25 +0000
+Message-ID: <120936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120729#discussion_r621609140
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120936
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -10299,6 +10299,12 @@
->      githubId = 2212422;
->      name = "uwap";
->    };
-> +  V = {
+###### Motivation for this change
+Unbreak `v8` on darwin. Fixes  #120709.
 
-We have the `github` and `githubId` fields for GitHub usernames and user IDs. For the sake of all that is holy, don't bother people about their names. If you want to pick a fight over that, you're welcome to do that with me (`maintainers.edef`) instead. If you're in search of a venue for that, you can find us both in `#nixos` and associated channels, with our IRC nicks matching our names.
+Thanks to @jdelStrother for reporting and initial fixes!
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120936
+base-commit: eb4372d68fc3df484d4858ad8b0b59e09415c3b9
