@@ -1,23 +1,15 @@
-From: "jupblb" <jupblb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.gruvbox-nvim: init at 2021-04-23
-Date: Tue, 27 Apr 2021 13:24:40 +0000
-Message-ID: <120629.rc621204884@nixpkgs.nixlore.dev>
-In-Reply-To: <120629.rc621173807@nixpkgs.nixlore.dev>
-References: <120629@nixpkgs.nixlore.dev> <120629.rc621173807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pylxd: fix build
+Date: Tue, 27 Apr 2021 13:24:49 +0000
+Message-ID: <120704.merged.1619529889@nixpkgs.nixlore.dev>
+In-Reply-To: <120704@nixpkgs.nixlore.dev>
+References: <120704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120629#discussion_r621204884
-X-GitHub-Login: jupblb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120704
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -273,6 +273,10 @@ self: super: {
->      dependencies = with self; [ plenary-nvim ];
->    });
->  
-> +  gruvbox-nvim = super.gruvbox-nvim.overrideAttrs (old: {
-> +    dependencies = with super; [ lush-nvim ];
-
-Right, I missed that (I'm a bit fuzzy on `super`/`self`). Thanks for spotting this. Fixed. :)
+Merged into master as f21f86911ccee84ce4c078e87a399064f478d9e6.
