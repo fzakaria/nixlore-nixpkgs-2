@@ -1,27 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/adguardhome: init
-Date: Tue, 27 Apr 2021 11:30:03 +0000
-Message-ID: <120568.rc621119581@nixpkgs.nixlore.dev>
-In-Reply-To: <120568.rc620119095@nixpkgs.nixlore.dev>
-References: <120568@nixpkgs.nixlore.dev> <120568.rc620119095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg-normalize: 1.19.0 -> 1.22.1
+Date: Tue, 27 Apr 2021 11:31:03 +0000
+Message-ID: <120848.c827535644@nixpkgs.nixlore.dev>
+In-Reply-To: <120848@nixpkgs.nixlore.dev>
+References: <120848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120568#discussion_r621119581
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120848#issuecomment-827535644
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +      type = nullOr (either path (enum [ "syslog" ]));
-> +      description = ''
-> +        Path to log file. If null: write to stdout; if 'syslog': write to system log.
-> +      '';
-> +    };
-> +
-> +    pidFile = mkOption {
-> +      default = "/run/AdGuardHome.pid";
+Result of `nixpkgs-review pr 120848` at ecf9ff2b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The correct way is using https://www.freedesktop.org/software/systemd/man/systemd.exec.html#RuntimeDirectory=.
+  3 packages built successfully:
+
+- ffmpeg-normalize
+- python38Packages.ffmpeg-progress-yield
+- python39Packages.ffmpeg-progress-yield
+
+--------
+
+Result of `nixpkgs-review pr 120848` at ecf9ff2b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- ffmpeg-normalize
+- python38Packages.ffmpeg-progress-yield
+- python39Packages.ffmpeg-progress-yield
