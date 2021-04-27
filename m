@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonModules.Nuitka: 0.6.8.4 -> 0.6.14.5
-Date: Tue, 27 Apr 2021 22:03:31 +0000
-Message-ID: <120843.rc621636213@nixpkgs.nixlore.dev>
-In-Reply-To: <120843.patch.8813edcc64b6@nixpkgs.nixlore.dev>
-References: <120843@nixpkgs.nixlore.dev> <120843.patch.8813edcc64b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bottom-rs: init at unstable-2021-04-27
+Date: Tue, 27 Apr 2021 22:05:43 +0000
+Message-ID: <120937.c827967148@nixpkgs.nixlore.dev>
+In-Reply-To: <120937@nixpkgs.nixlore.dev>
+References: <120937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120843#discussion_r621636213
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120937#issuecomment-827967148
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nuitka/default.nix b/pkgs/development/python-modules/nuitka/default.nix
-> @@ -5,24 +5,23 @@
-> [...]
-> -in buildPythonPackage rec {
-> -  version = "0.6.8.4";
-> +buildPythonPackage rec {
-> +  version = "0.6.14.5";
->    pname = "Nuitka";
->  
->    # Latest version is not yet on PyPi
->    src = fetchurl {
+> but the package seems to be undeterministic.
 
-Please use fetchFromGitHub.
+As far as I can tell, the contents of the archives themselves are identical, so unsure why this would be happening...
+```
+> diff -r a/ b/
+<no output>
+```
