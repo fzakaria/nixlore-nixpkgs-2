@@ -1,28 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] ffmpeg_3 -> ffmpeg patches
-Date: Tue, 27 Apr 2021 10:18:50 +0000
-Message-ID: <120802.rc621072457@nixpkgs.nixlore.dev>
-In-Reply-To: <120802.patch.5eefe24c94d4@nixpkgs.nixlore.dev>
-References: <120802@nixpkgs.nixlore.dev> <120802.patch.5eefe24c94d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ViennaRNA: 2.4.17 -> 2.4.18
+Date: Tue, 27 Apr 2021 10:19:03 +0000
+Message-ID: <120840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120802#discussion_r621072457
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120840
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wxSVG/default.nix b/pkgs/development/libraries/wxSVG/default.nix
-> @@ -1,34 +1,44 @@
-> [...]
-> +, pkg-config
-> +, wxGTK
-> +}:
->  
->  stdenv.mkDerivation rec {
-> -
->    pname = "wxSVG";
->    srcName = "wxsvg-${version}";
+###### Motivation for this change
 
-```suggestion
-```
+- version update
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120840
+base-commit: 34595fbd3974a10bc37bcfdb47b5beaedfe14b5b
