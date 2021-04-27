@@ -1,21 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arrow-cpp: 3.0.0 -> 4.0.0
-Date: Tue, 27 Apr 2021 12:58:05 +0000
-Message-ID: <120854.rc621182797@nixpkgs.nixlore.dev>
-In-Reply-To: <120854.patch.2d9f3e32d9bd@nixpkgs.nixlore.dev>
-References: <120854@nixpkgs.nixlore.dev> <120854.patch.2d9f3e32d9bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: go: inherit platforms instead of using platforms.all
+Date: Tue, 27 Apr 2021 12:58:17 +0000
+Message-ID: <120697.merged.1619528297@nixpkgs.nixlore.dev>
+In-Reply-To: <120697@nixpkgs.nixlore.dev>
+References: <120697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120854#discussion_r621182797
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120697
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-> @@ -1,6 +1,7 @@
->  { stdenv, lib, fetchurl, fetchFromGitHub, fetchpatch, fixDarwinDylibNames
-
-```suggestion
-{ stdenv, lib, fetchurl, fetchFromGitHub, fixDarwinDylibNames
-```
+Merged into master as 1cf28a9f3bf55557bd8d0905556c288a95e885aa.
