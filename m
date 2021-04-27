@@ -1,36 +1,76 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add roswell.
-Date: Tue, 27 Apr 2021 05:17:48 +0000
-Message-ID: <120763.rc620872226@nixpkgs.nixlore.dev>
-In-Reply-To: <120763.r645445375@nixpkgs.nixlore.dev>
-References: <120763@nixpkgs.nixlore.dev> <120763.r645445375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jack2: 1.9.17 -> 1.9.18
+Date: Tue, 27 Apr 2021 05:18:34 +0000
+Message-ID: <120810.c827319291@nixpkgs.nixlore.dev>
+In-Reply-To: <120810@nixpkgs.nixlore.dev>
+References: <120810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120763#discussion_r620872226
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120810#issuecomment-827319291
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/roswell/default.nix b/pkgs/development/roswell/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  meta = {
-> +    description = "Roswell is a Lisp implementation installer/manager, launcher, and much more!";
-> +    license = lib.licenses.mit;
-> +    maintainers = [lib.maintainers.hiro98];
-> +    platforms = lib.platforms.linux;
-> +    homepage = "https://github.com/roswell/roswell";
-> +  };
-> +}
+Result of `nixpkgs-review pr 120810` at 8f9fff8e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  meta = with lib; {
-    description = "Roswell is a Lisp implementation installer/manager, launcher, and much more!";
-    license = licenses.mit;
-    maintainers = with maintainers; [ hiro98 ];
-    platforms = platforms.linux;
-    homepage = "https://github.com/roswell/roswell";
-  };
-}
-```
+  76 packages marked as broken and skipped:
+
+- beret
+- foo-yc20
+- frogatto
+- gnome3.gnome-books
+- gnome3.gnome-documents
+- gnunet-gtk
+- gnuradio3_7
+- gnuradio3_7Packages.ais
+- gnuradio3_7Packages.gnuradio
+- gnuradio3_7Packages.gsm
+- ...
+
+  1 package failed to build:
+
+- renoise <https://gist.github.com/2d90d6f1ebf2ae5ade084d70053d571b>
+
+  974 packages skipped due to time constraints:
+
+- CHOWTapeModel
+- MIDIVisualizer
+- MMA
+- Sylk
+- _1oom
+- _20kly
+- a2jmidid
+- abbaye-des-morts
+- abuse
+- adapta-gtk-theme
+- ...
+
+  23 packages built successfully:
+
+- SDL2_mixer
+- SDL_mixer
+- alsaPluginWrapper
+- alsaPlugins
+- baudline
+- castty
+- fluidsynth
+- fluidsynth_1
+- gst_all_1.gst-plugins-good
+- jack_capture
+- jack_oscrolloscope
+- jackmeter
+- libjack2
+- libsoundio
+- pcaudiolib
+- portaudio
+- python38Packages.pyaudio
+- python38Packages.rtmixer
+- python38Packages.sounddevice
+- rtaudio
+- rtmidi
+- zita-ajbridge
+- zita-njbridge
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
