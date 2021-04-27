@@ -1,26 +1,15 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bpython: fix build
-Date: Tue, 27 Apr 2021 18:40:39 +0000
-Message-ID: <120909.c827831662@nixpkgs.nixlore.dev>
-In-Reply-To: <120909@nixpkgs.nixlore.dev>
-References: <120909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcint: 4.1.1 -> 4.1.3
+Date: Tue, 27 Apr 2021 18:40:56 +0000
+Message-ID: <120823.c827831815@nixpkgs.nixlore.dev>
+In-Reply-To: <120823@nixpkgs.nixlore.dev>
+References: <120823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120909#issuecomment-827831662
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120823#issuecomment-827831815
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->     * Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Done
-
-> warning: unused-argument
-
-Done
-
-
->     * Please add a comment on the line above, explaining the purpose of this patch.
-
-Not part of this PR
+Followed up in #120915
