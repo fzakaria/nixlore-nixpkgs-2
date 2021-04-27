@@ -1,40 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] belle-sip: 4.5.1 -> 4.5.3
-Date: Tue, 27 Apr 2021 16:17:08 +0000
-Message-ID: <120883.patch.329ec9eda436@nixpkgs.nixlore.dev>
-In-Reply-To: <120883@nixpkgs.nixlore.dev>
-References: <120883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.signedjson: fix build
+Date: Tue, 27 Apr 2021 16:17:17 +0000
+Message-ID: <120669.rc621375994@nixpkgs.nixlore.dev>
+In-Reply-To: <120669.rc620037419@nixpkgs.nixlore.dev>
+References: <120669@nixpkgs.nixlore.dev> <120669.rc620037419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120883/commits/329ec9eda436cd20bcbced53b1bef99139ce43c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120669#discussion_r621375994
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/belle-sip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/signedjson/default.nix b/pkgs/development/python-modules/signedjson/default.nix
+> @@ -1,24 +1,25 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0280f8zyycsmd7iy65bs438flm7m8ffs1kcxfbvhi8hbazkqc19m";
+>    };
+>  
+> -  propagatedBuildInputs = [ canonicaljson unpaddedbase64 pynacl typing-extensions ];
+> +  nativeBuildInputs = [ setuptools-scm ];
+> +  propagatedBuildInputs = [ canonicaljson unpaddedbase64 pynacl typing-extensions importlib-metadata ];
 
-diff --git a/pkgs/development/libraries/belle-sip/default.nix b/pkgs/development/libraries/belle-sip/default.nix
-index 0f8a61bed244..76a3b96533cd 100644
---- a/pkgs/development/libraries/belle-sip/default.nix
-+++ b/pkgs/development/libraries/belle-sip/default.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "belle-sip";
--  version = "4.5.1";
-+  version = "4.5.3";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.linphone.org";
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     group = "BC";
-     repo = pname;
-     rev = version;
--    sha256 = "0d1wf0jv9lb0s6r49i9gz5nrx8jzpkx558hywll7idma9d0mr61p";
-+    sha256 = "sha256-N5hcQUuqtngo5R6iUvq8X6KebfkvxUSy0WDRtCVwPDQ=";
-   };
- 
-   nativeBuildInputs = [ antlr3_4 cmake ];
+@jonringer So… do I need to do something here? I don't really know much about python things, but `matrix-synapse` doesn't build because of this.
