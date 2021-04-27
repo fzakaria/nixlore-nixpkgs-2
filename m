@@ -1,51 +1,36 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "netcrns" <netcrns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ViennaRNA: 2.4.17 -> 2.4.18
-Date: Tue, 27 Apr 2021 10:19:04 +0000
-Message-ID: <120840.patch.4bda49e963a9@nixpkgs.nixlore.dev>
-In-Reply-To: <120840@nixpkgs.nixlore.dev>
-References: <120840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] movine: init at 0.11.0
+Date: Tue, 27 Apr 2021 10:19:34 +0000
+Message-ID: <120754.rc621072950@nixpkgs.nixlore.dev>
+In-Reply-To: <120754.rc620943978@nixpkgs.nixlore.dev>
+References: <120754@nixpkgs.nixlore.dev> <120754.rc620943978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120840/commits/4bda49e963a9da24794e027d5b8a0de0f6637941
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120754#discussion_r621072950
+X-GitHub-Login: netcrns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/molecular-dynamics/viennarna/default.nix     | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16499,6 +16499,8 @@ in
+>  
+>    mono-addins = callPackage ../development/libraries/mono-addins { };
+>  
+> +  movine = callPackage ../development/tools/database/movine { };
 
-diff --git a/pkgs/applications/science/molecular-dynamics/viennarna/default.nix b/pkgs/applications/science/molecular-dynamics/viennarna/default.nix
-index b3af602f578f..1629a6bba268 100644
---- a/pkgs/applications/science/molecular-dynamics/viennarna/default.nix
-+++ b/pkgs/applications/science/molecular-dynamics/viennarna/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchurl
- , gsl
- , mpfr
-@@ -8,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ViennaRNA";
--  version = "2.4.17";
-+  version = "2.4.18";
- 
-   src = fetchurl {
-     url = "https://www.tbi.univie.ac.at/RNA/download/sourcecode/2_4_x/${pname}-${version}.tar.gz";
--    sha256 = "08f1h2a8fn1s2zwf1244smiydhgwxgcnzy6irpdlmpvwygv0irmi";
-+    sha256 = "17b0mcfkms0gn1a3faa4cakig65k9nk282x6mdh1mmjwbqzp5akw";
-   };
- 
-   buildInputs = [
-@@ -33,5 +34,7 @@ stdenv.mkDerivation rec {
-     license = licenses.unfree;
-     maintainers = with maintainers; [ prusnak ];
-     platforms = platforms.unix;
-+    # Perl bindings fail on aarch64-darwin with "Undefined symbols for architecture arm64"
-+    broken = stdenv.isDarwin && stdenv.isAarch64;
-   };
- }
+I was not able to build this with unstable nix any more, so I discarded those changes.
+Is this strictly necessary? I will have to look into why it fails on unstable, in that case.
+Edit: Referring to the darwin inherit, specifically.
+`{ rustPlatform, fetchFromGitHub, lib, stdenv, pkg-config, postgresql, sqlite, openssl, Security }:`
+```
+$ nix-build -E '(import <nixpkgs> {}).callPackage ./default.nix {}'
+error: anonymous function at /home/crns/code/repos/NixOS/nixpkgs/pkgs/development/tools/database/movine/default.nix:1:1 called without required argument 'Security'
+
+       at /nix/store/5n41361gyp2pbr10hmgmn9khkswcqvlb-nixpkgs-21.05pre284216.8d0340aee5c/nixpkgs/lib/customisation.nix:69:16:
+
+           68|     let
+           69|       result = f origArgs;
+             |                ^
+           70|
+```
