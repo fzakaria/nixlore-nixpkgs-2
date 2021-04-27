@@ -1,43 +1,40 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11.legacy_390: 390.138 -> 390.143
-Date: Tue, 27 Apr 2021 17:44:19 +0000
-Message-ID: <120857.c827792055@nixpkgs.nixlore.dev>
-In-Reply-To: <120857@nixpkgs.nixlore.dev>
-References: <120857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tpm2-tools: fix broken wrappers
+Date: Tue, 27 Apr 2021 17:44:58 +0000
+Message-ID: <120905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120857#issuecomment-827792055
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120905
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120857` run on i686-linux [1](https://github.com/Mic92/nixpkgs-review)
+symlinks like `tpm2_createprimary -> tpm2` were wrapped, causing argv0
+issues due to double wrapping:
+```
+   $ tpm2_ptool init
+   [..]
+   RuntimeError: Could not execute tpm2_createprimary: b'ERROR:
+   /nix/store/[..]/bin/.tpm2_createprimary-wrapped: unknown tool.
+```
+This patch only wraps the `tpm2` and `tss2` executables, and not the
+symlinks to them `tpm2_*` and `tss2_*`
 
-  2 packages marked as broken and skipped:
+###### Things done
 
-- linuxPackages-libre.nvidia_x11
-- linuxPackages_latest-libre.nvidia_x11
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  3 packages failed to build:
-
-- linuxPackages_lqx.nvidia_x11
-- linuxPackages_xanmod.nvidia_x11
-- linuxPackages_zen.nvidia_x11
-
-  12 packages built:
-
-- bumblebee
-- linuxPackages.nvidia_x11
-- linuxPackages_4_14.nvidia_x11
-- linuxPackages_4_19.nvidia_x11
-- linuxPackages_4_4.nvidia_x11
-- linuxPackages_4_9.nvidia_x11
-- linuxPackages_5_11.nvidia_x11
-- linuxPackages_5_4.nvidia_x11
-- linuxPackages_hardened.nvidia_x11
-- linuxPackages_latest_hardened.nvidia_x11
-- primus
-- psensor
-
-3 dependency-induced failures, but on mainstream kernels it went fine.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120905
+base-commit: d06818e5a4d34acc9235a7f1e32a34d10e6cd4a4
