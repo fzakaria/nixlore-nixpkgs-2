@@ -1,43 +1,40 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] eaglemode: xineLib -> xine-lib
-Date: Tue, 27 Apr 2021 00:38:31 +0000
-Message-ID: <120802.patch.df26e9a55dc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] quodlibet: xineLib -> xine-lib
+Date: Tue, 27 Apr 2021 00:38:32 +0000
+Message-ID: <120802.patch.72dacfd325b2@nixpkgs.nixlore.dev>
 In-Reply-To: <120802@nixpkgs.nixlore.dev>
 References: <120802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120802/commits/df26e9a55dc22931bbad3ff81df03597059a1e35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120802/commits/72dacfd325b2e5bb7ec042403459e6458e8fa63b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/eaglemode/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/quodlibet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/eaglemode/default.nix b/pkgs/applications/misc/eaglemode/default.nix
-index d411ce7ae819..65a74c4aca48 100644
---- a/pkgs/applications/misc/eaglemode/default.nix
-+++ b/pkgs/applications/misc/eaglemode/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, perl, libX11, libXinerama, libjpeg, libpng, libtiff, pkg-config,
--librsvg, glib, gtk2, libXext, libXxf86vm, poppler, xineLib, ghostscript, makeWrapper }:
-+librsvg, glib, gtk2, libXext, libXxf86vm, poppler, xine-lib, ghostscript, makeWrapper }:
+diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
+index 2110a0deb242..738bf161cd59 100644
+--- a/pkgs/applications/audio/quodlibet/default.nix
++++ b/pkgs/applications/audio/quodlibet/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchurl, python3, wrapGAppsHook, gettext, libsoup, gnome3, gtk3, gdk-pixbuf, librsvg,
+   tag ? "", xvfb_run, dbus, glibcLocales, glib, glib-networking, gobject-introspection, hicolor-icon-theme,
+   gst_all_1, withGstPlugins ? true,
+-  xineBackend ? false, xineLib,
++  xineBackend ? false, xine-lib,
+   withDbusPython ? false, withPyInotify ? false, withMusicBrainzNgs ? false, withPahoMqtt ? false,
+   webkitgtk ? null,
+   keybinder3 ? null, gtksourceview ? null, libmodplug ? null, kakasi ? null, libappindicator-gtk3 ? null }:
+@@ -23,7 +23,7 @@ python3.pkgs.buildPythonApplication rec {
+   checkInputs = [ gdk-pixbuf hicolor-icon-theme ] ++ (with python3.pkgs; [ pytest pytest_xdist polib xvfb_run dbus.daemon glibcLocales ]);
  
- stdenv.mkDerivation rec {
-   pname = "eaglemode";
-@@ -12,11 +12,11 @@ stdenv.mkDerivation rec {
+   buildInputs = [ gnome3.adwaita-icon-theme libsoup glib glib-networking gtk3 webkitgtk gdk-pixbuf keybinder3 gtksourceview libmodplug libappindicator-gtk3 kakasi gobject-introspection ]
+-    ++ (if xineBackend then [ xineLib ] else with gst_all_1;
++    ++ (if xineBackend then [ xine-lib ] else with gst_all_1;
+     [ gstreamer gst-plugins-base ] ++ optionals withGstPlugins [ gst-plugins-good gst-plugins-ugly gst-plugins-bad ]);
  
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ perl libX11 libXinerama libjpeg libpng libtiff
--    librsvg glib gtk2 libXxf86vm libXext poppler xineLib ghostscript makeWrapper ];
-+    librsvg glib gtk2 libXxf86vm libXext poppler xine-lib ghostscript makeWrapper ];
- 
-   # The program tries to dlopen Xxf86vm, Xext and Xinerama, so we use the
-   # trick on NIX_LDFLAGS and dontPatchELF to make it find them.
--  # I use 'yes y' to skip a build error linking with xineLib,
-+  # I use 'yes y' to skip a build error linking with xine-lib,
-   # because xine stopped exporting "_x_vo_new_port"
-   #  https://sourceforge.net/projects/eaglemode/forums/forum/808824/topic/5115261
-   buildPhase = ''
+   propagatedBuildInputs = with python3.pkgs; [ pygobject3 pycairo mutagen gst-python feedparser ]
