@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catgirl: 1.6 -> 1.7
-Date: Tue, 27 Apr 2021 19:22:11 +0000
-Message-ID: <120894.merged.1619551331@nixpkgs.nixlore.dev>
-In-Reply-To: <120894@nixpkgs.nixlore.dev>
-References: <120894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ethminer: provide a CUDA-free version
+Date: Tue, 27 Apr 2021 19:24:16 +0000
+Message-ID: <120588.rc621527501@nixpkgs.nixlore.dev>
+In-Reply-To: <120588.rc621209368@nixpkgs.nixlore.dev>
+References: <120588@nixpkgs.nixlore.dev> <120588.rc621209368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120894
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120588#discussion_r621527501
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce61c7ce592409c6c9abdefb83f0b91b2f401c4f.
+> diff --git a/pkgs/tools/misc/ethminer/default.nix b/pkgs/tools/misc/ethminer/default.nix
+> @@ -8,29 +9,30 @@
+>    boost,
+>    makeWrapper,
+>    cudatoolkit,
+> +  withCuda ? cudatoolkit != null,
+
+This is really badly documented, but the default name for this flag now seems to be `cudaSupport, with its value set to `config.cudaSupport`:
+
+https://github.com/NixOS/nixpkgs/blob/350f9bd822e1c5017482e6364dbafda36ff4157a/pkgs/top-level/all-packages.nix#L1723
+
+This has the benefit that if someone already has `cudaSupport = true; allowUnfree = true` in their nixpkgs `config`, CUDA support would also be enabled automatically for ethminer.
