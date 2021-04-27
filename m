@@ -1,19 +1,23 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nsis: enable builds on darwin.
-Date: Tue, 27 Apr 2021 18:46:17 +0000
-Message-ID: <120903.c827834847@nixpkgs.nixlore.dev>
-In-Reply-To: <120903@nixpkgs.nixlore.dev>
-References: <120903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bpython: fix build
+Date: Tue, 27 Apr 2021 18:47:40 +0000
+Message-ID: <120909.rc621502327@nixpkgs.nixlore.dev>
+In-Reply-To: <120909.patch.70aebf32b171@nixpkgs.nixlore.dev>
+References: <120909@nixpkgs.nixlore.dev> <120909.patch.70aebf32b171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120903#issuecomment-827834847
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120909#discussion_r621502327
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120903` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/bpython/default.nix b/pkgs/development/python-modules/bpython/default.nix
+> @@ -24,7 +26,7 @@ buildPythonPackage rec {
+>      which = "${which}/bin/which";
+>    })];
+>  
+> -  propagatedBuildInputs = [ curtsies greenlet pygments requests urwid ];
+> +  propagatedBuildInputs = [ curtsies greenlet pygments requests urwid pyxdg ];
 
-  1 package built:
-
-- nsis
+These could be sorted alphabetically on separate lines.
