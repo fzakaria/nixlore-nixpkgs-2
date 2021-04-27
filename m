@@ -1,45 +1,32 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "maisem" <maisem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tpm2-tools: remove nested wrappers
-Date: Tue, 27 Apr 2021 17:44:59 +0000
-Message-ID: <120905.patch.d7564b07c83a@nixpkgs.nixlore.dev>
-In-Reply-To: <120905@nixpkgs.nixlore.dev>
-References: <120905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] createrepo_c: 0.11.1 -> 0.17.1
+Date: Tue, 27 Apr 2021 17:45:10 +0000
+Message-ID: <120906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120905/commits/d7564b07c83a0817f42d4ba25c0cd7f9f1bdb778
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120906
+X-GitHub-Login: maisem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-symlinks like `tpm2_createprimary -> tpm2` were wrapped, causing argv0
-issues due to double wrapping:
+###### Motivation for this change
+createrepo_c doesn't build on darwin, this fixes that by updating the version to `0.17.1`.
 
-   $ tpm2_ptool init
-   [..]
-   RuntimeError: Could not execute tpm2_createprimary: b'ERROR:
-   /nix/store/[..]/bin/.tpm2_createprimary-wrapped: unknown tool.
+###### Things done
 
-This patch only wraps the `tpm2` and `tss2` executables, and not the
-symlinks to them `tpm2_*` and `tss2_*`
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/tpm2-tools/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/security/tpm2-tools/default.nix b/pkgs/tools/security/tpm2-tools/default.nix
-index 73368f40476d..52964b620ddf 100644
---- a/pkgs/tools/security/tpm2-tools/default.nix
-+++ b/pkgs/tools/security/tpm2-tools/default.nix
-@@ -21,10 +21,8 @@ stdenv.mkDerivation rec {
-       tpm2-tss
-     ] ++ (lib.optional abrmdSupport tpm2-abrmd));
-   in ''
--    for bin in $out/bin/*; do
--      wrapProgram $bin \
--        --suffix LD_LIBRARY_PATH : "${ldLibraryPath}"
--    done
-+    wrapProgram $out/bin/tpm2 --suffix LD_LIBRARY_PATH : "${ldLibraryPath}"
-+    wrapProgram $out/bin/tss2 --suffix LD_LIBRARY_PATH : "${ldLibraryPath}"
-   '';
- 
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/120906
+base-commit: 3b07746b0a362092f90248948270ddbae7a2fb2d
