@@ -1,28 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chezmoi: 2.0.10 -> 2.0.11
+Subject: [PATCH 1/1] erlang: 23.3.1 -> 23.3.2
 Date: Tue, 27 Apr 2021 21:34:11 +0000
-Message-ID: <120927.r646378736@nixpkgs.nixlore.dev>
-In-Reply-To: <120927@nixpkgs.nixlore.dev>
-References: <120927@nixpkgs.nixlore.dev>
+Message-ID: <120939.patch.de046fb9f1eb@nixpkgs.nixlore.dev>
+In-Reply-To: <120939@nixpkgs.nixlore.dev>
+References: <120939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120927#pullrequestreview-646378736
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120939/commits/de046fb9f1eb23b8dcad13cbf6a39f6e3c71e628
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ pkgs/development/interpreters/erlang/R23.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-- [x] package built (see hhttps://github.com/NixOS/nixpkgs/pull/120927#issuecomment-827943769)
-- [ ] all depending packages build
-- [x] tested on x86_64
-
-```bash
-...ew/pr-120927]$ ./results/chezmoi/bin/chezmoi archive
-.cache/00007000001750000014400000000000140421013660 ...
-```
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+diff --git a/pkgs/development/interpreters/erlang/R23.nix b/pkgs/development/interpreters/erlang/R23.nix
+index 0e8e402ab3b0..5334429fbbac 100644
+--- a/pkgs/development/interpreters/erlang/R23.nix
++++ b/pkgs/development/interpreters/erlang/R23.nix
+@@ -3,6 +3,6 @@
+ # How to obtain `sha256`:
+ # nix-prefetch-url --unpack https://github.com/erlang/otp/archive/OTP-${version}.tar.gz
+ mkDerivation {
+-  version = "23.3.1";
+-  sha256 = "1nx9yv3l8hf37js7pqs536ywy786mxhkqba1jsmy1b3yc6xki1mq";
++  version = "23.3.2";
++  sha256 = "eU3BmBJqrcg3FmkuAIfB3UoSNfQQfvGNyC2jBffwm/w=";
+ }
