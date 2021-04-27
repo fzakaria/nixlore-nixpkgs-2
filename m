@@ -1,35 +1,48 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [20.09] strace: 5.8 -> 5.12
-Date: Tue, 27 Apr 2021 13:38:23 +0000
-Message-ID: <120864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] strace: 5.8 -> 5.9
+Date: Tue, 27 Apr 2021 13:38:24 +0000
+Message-ID: <120864.patch.5b719e6c2053@nixpkgs.nixlore.dev>
+In-Reply-To: <120864@nixpkgs.nixlore.dev>
+References: <120864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120864/commits/5b719e6c205305ecc22d18e6c9098443c5b38e0c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backports strace updates up to #120769
-
-> Added a 9.needs: port to stable label because new kernel minors get backported to stable and each strace release (including this one) adds support for e.g. newly added syscalls, so a new strace may be useful there as well.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 (cherry picked from commit 3f01bf51e78efc59d445bf792d29b2dd535c2acf)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120864
-base-commit: d4e7af972158a14ebdd9c828b1c2e07e2ce7ef1c
+ pkgs/development/tools/misc/strace/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
+index ccbed6d430af..14f4d5ef12e1 100644
+--- a/pkgs/development/tools/misc/strace/default.nix
++++ b/pkgs/development/tools/misc/strace/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "strace";
+-  version = "5.8";
++  version = "5.9";
+ 
+   src = fetchurl {
+     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "1abs3svkg9985f4jrxx34sj1dcpsf95vv1a0g01c777zgygncjnz";
++    sha256 = "1nb6bm6ll6cxd6a2fc67c0qn39gbh6rkqrpv83lw6ijm8sw3wirr";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+@@ -18,10 +18,6 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = stdenv.lib.optional (!stdenv.hostPlatform.isx86) "--enable-mpers=check";
+ 
+-  # fails 1 out of 523 tests with
+-  # "strace-k.test: failed test: ../../strace -e getpid -k ../stack-fcall output mismatch"
+-  doCheck = false;
+-
+   meta = with stdenv.lib; {
+     homepage = "https://strace.io/";
+     description = "A system call tracer for Linux";
