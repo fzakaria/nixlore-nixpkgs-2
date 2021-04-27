@@ -1,31 +1,73 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] bpython: fix build
-Date: Tue, 27 Apr 2021 17:55:58 +0000
-Message-ID: <120909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.cwcwidth: init at 0.1.4
+Date: Tue, 27 Apr 2021 17:55:59 +0000
+Message-ID: <120909.patch.afdf5089e71d@nixpkgs.nixlore.dev>
+In-Reply-To: <120909@nixpkgs.nixlore.dev>
+References: <120909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120909/commits/afdf5089e71d08d3669cf012a9cd81201df1c3ed
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120909
-base-commit: 5f6dd3dd1ecf24eb7776e214640eeda9a01b5dba
+ .../python-modules/cwcwidth/default.nix       | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cwcwidth/default.nix
+
+diff --git a/pkgs/development/python-modules/cwcwidth/default.nix b/pkgs/development/python-modules/cwcwidth/default.nix
+new file mode 100644
+index 000000000000..a17a8a936aa0
+--- /dev/null
++++ b/pkgs/development/python-modules/cwcwidth/default.nix
+@@ -0,0 +1,34 @@
++{ lib, buildPythonPackage, fetchPypi, cython, pytestCheckHook }:
++
++buildPythonPackage rec {
++  pname = "cwcwidth";
++  version = "0.1.4";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1azrphpkcyggg38xvkfb9dpc4xmmm90p02kf8dkqd4d6j5w96aj8";
++  };
++
++  nativeBuildInputs = [ cython ];
++
++  checkInputs = [ pytestCheckHook ];
++  # Hack needed to make pytest + cython work
++  # https://github.com/NixOS/nixpkgs/pull/82410#issuecomment-827186298
++  preCheck = ''
++    export HOME=$(mktemp -d)
++    cp -r $TMP/$sourceRoot/tests $HOME
++    pushd $HOME
++  '';
++  postCheck = "popd";
++
++  pythonImportsCheck = [ "cwcwidth" ];
++
++  meta = with lib; {
++    description = "Python bindings for wc(s)width";
++    homepage = "https://github.com/sebastinas/cwcwidth";
++    changelog = "https://github.com/sebastinas/cwcwidth/blob/main/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ eduardosm ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 032d6972654f..f9e3ffa4263f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1609,6 +1609,8 @@ in {
+ 
+   cvxpy = callPackage ../development/python-modules/cvxpy { };
+ 
++  cwcwidth = callPackage ../development/python-modules/cwcwidth { };
++
+   cx_Freeze = callPackage ../development/python-modules/cx_freeze { };
+ 
+   cx_oracle = callPackage ../development/python-modules/cx_oracle { };
