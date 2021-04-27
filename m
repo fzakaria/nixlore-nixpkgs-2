@@ -1,16 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib.trivial.warnIf: init
-Date: Tue, 27 Apr 2021 13:43:40 +0000
-Message-ID: <120865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.trivial.warnIf: init
+Date: Tue, 27 Apr 2021 13:43:41 +0000
+Message-ID: <120865.patch.ca0e98351980@nixpkgs.nixlore.dev>
+In-Reply-To: <120865@nixpkgs.nixlore.dev>
+References: <120865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120865/commits/ca0e98351980cb15324fbcdb4a2b5ada53b522ce
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 It's a common pattern in Nixpkgs to want to emit a warning in certain
 cases, but not actually change behaviours.
@@ -26,21 +26,44 @@ like 'x' is being chosen conditionally.
 To make this clearer, I introduce a "warnIf" function, which makes it
 clear that the only thing being affected by the condition is whether
 the warning is generated, not the value being returned.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120865
-base-commit: bb80d578e8ad3cb5a607f468ac00cc546d0396dc
+ lib/default.nix | 5 +++--
+ lib/trivial.nix | 3 +++
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/lib/default.nix b/lib/default.nix
+index 50320669e280..ccae0bbc3ab4 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -66,8 +66,9 @@ let
+       stringLength sub substring tail trace;
+     inherit (self.trivial) id const pipe concat or and bitAnd bitOr bitXor
+       bitNot boolToString mergeAttrs flip mapNullable inNixShell isFloat min max
+-      importJSON importTOML warn info showWarnings nixpkgsVersion version mod compare
+-      splitByAndCompare functionArgs setFunctionArgs isFunction toHexString toBaseDigits;
++      importJSON importTOML warn warnIf info showWarnings nixpkgsVersion version
++      mod compare splitByAndCompare functionArgs setFunctionArgs isFunction
++      toHexString toBaseDigits;
+     inherit (self.fixedPoints) fix fix' converge extends composeExtensions
+       composeManyExtensions makeExtensible makeExtensibleWithCustomName;
+     inherit (self.attrsets) attrByPath hasAttrByPath setAttrByPath
+diff --git a/lib/trivial.nix b/lib/trivial.nix
+index be6d0115f5b8..f6f5da5998ff 100644
+--- a/lib/trivial.nix
++++ b/lib/trivial.nix
+@@ -297,12 +297,15 @@ rec {
+   # Usage:
+   # {
+   #   foo = lib.warn "foo is deprecated" oldFoo;
++  #   bar = lib.warnIf (bar == "") "Empty bar is deprecated" bar;
+   # }
+   #
+   # TODO: figure out a clever way to integrate location information from
+   # something like __unsafeGetAttrPos.
+ 
+   warn = msg: builtins.trace "[1;31mwarning: ${msg}[0m";
++  warnIf = cond: msg: if cond then warn msg else id;
++
+   info = msg: builtins.trace "INFO: ${msg}";
+ 
+   showWarnings = warnings: res: lib.fold (w: x: warn w x) res warnings;
