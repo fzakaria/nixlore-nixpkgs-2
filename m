@@ -1,49 +1,40 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irqbalance: 1.7.0 -> 1.8.0
-Date: Tue, 27 Apr 2021 05:20:33 +0000
-Message-ID: <120808.c827319984@nixpkgs.nixlore.dev>
-In-Reply-To: <120808@nixpkgs.nixlore.dev>
-References: <120808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add roswell.
+Date: Tue, 27 Apr 2021 05:20:55 +0000
+Message-ID: <120763.rc620873409@nixpkgs.nixlore.dev>
+In-Reply-To: <120763.r645445375@nixpkgs.nixlore.dev>
+References: <120763@nixpkgs.nixlore.dev> <120763.r645445375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120808#issuecomment-827319984
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120763#discussion_r620873409
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120808` at 87b899d9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/roswell/default.nix b/pkgs/development/roswell/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "roswell";
+> +  version = "21.01.14.108";
+> +  src = fetchgit {
+> +    url = "https://github.com/roswell/roswell.git";
+> +    rev = "v${version}";
+> +    sha256 = "1hj9q3ig7naky3pb3jkl9yjc9xkg0k7js3glxicv0aqffx9hkp3p";
+> +  };
 
-  1 package built successfully:
+```suggestion
+{ lib, stdenv, fetchFromGitHub, automake, gnumake, gnum4,
+autoconf, curl, autoreconfHook, makeWrapper, sbcl}:
 
-- irqbalance
-
-  2 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/os-specific/linux/irqbalance/default.nix:29:3:
+stdenv.mkDerivation rec {
+  pname = "roswell";
+  version = "21.01.14.108";
+  src = fetchFromGitHub {
+    owner = "roswell";
+    repo = pname;
+    rev = "v${version}";
+    sha256 = "1hj9q3ig7naky3pb3jkl9yjc9xkg0k7js3glxicv0aqffx9hkp3p";
+  };
 ```
-   |
-29 |   meta = {
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/os-specific/linux/irqbalance/default.nix:32:5:
-```
-   |
-32 |     license = lib.licenses.gpl2;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 120808` at 87b899d9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- irqbalance
