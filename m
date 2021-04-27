@@ -1,33 +1,71 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fastd: fix build on aarch64
-Date: Tue, 27 Apr 2021 12:23:22 +0000
-Message-ID: <120859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fastd: fix build on aarch64
+Date: Tue, 27 Apr 2021 12:23:23 +0000
+Message-ID: <120859.patch.f2a5083dc7f9@nixpkgs.nixlore.dev>
+In-Reply-To: <120859@nixpkgs.nixlore.dev>
+References: <120859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120859/commits/f2a5083dc7f970ad124d296225a3a51bc0495628
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://nix-cache.s3.amazonaws.com/log/8n7ap217w110lzh4wa82m0i89b9vzcsz-fastd-21.drv
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120859
-base-commit: 1f4dedfa64cef880c30b4818574778f167dcef00
+ pkgs/tools/networking/fastd/default.nix | 38 ++++++++++++++++++++++---
+ 1 file changed, 34 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/fastd/default.nix b/pkgs/tools/networking/fastd/default.nix
+index ed7bb0b01d3f..af75641a5b93 100644
+--- a/pkgs/tools/networking/fastd/default.nix
++++ b/pkgs/tools/networking/fastd/default.nix
+@@ -1,5 +1,16 @@
+-{ lib, stdenv, fetchFromGitHub, bison, meson, ninja, pkg-config
+-, libuecc, libsodium, libcap, json_c, openssl }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, bison
++, meson
++, ninja
++, pkg-config
++, libuecc
++, libsodium
++, libcap
++, json_c
++, openssl
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "fastd";
+@@ -12,8 +23,27 @@ stdenv.mkDerivation rec {
+     sha256 = "1p4k50dk8byrghbr0fwmgwps8df6rlkgcd603r14i71m5g27z5gw";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config bison meson ninja ];
+-  buildInputs = [ libuecc libsodium libcap json_c openssl ];
++  nativeBuildInputs = [
++    bison
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    json_c
++    libcap
++    libsodium
++    libuecc
++    openssl
++  ];
++
++  # some options are only available on x86
++  mesonFlags = lib.optionals (!stdenv.isx86_64 && !stdenv.isi686) [
++    "-Dcipher_salsa20_xmm=disabled"
++    "-Dcipher_salsa2012_xmm=disabled"
++    "-Dmac_ghash_pclmulqdq=disabled"
++  ];
+ 
+   enableParallelBuilding = true;
+ 
