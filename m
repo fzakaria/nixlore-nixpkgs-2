@@ -1,31 +1,86 @@
-From: "Ana Hobden" <operator@hoverbear.org>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: add meta.mainProgram
-Date: Tue, 27 Apr 2021 14:08:12 +0000
-Message-ID: <120872.patch.87d77c6d886c@nixpkgs.nixlore.dev>
-In-Reply-To: <120872@nixpkgs.nixlore.dev>
-References: <120872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.oci-seccomp-bpf-hook: 1.2.2 -> 1.2.3
+Date: Tue, 27 Apr 2021 14:08:54 +0000
+Message-ID: <120861.c827636159@nixpkgs.nixlore.dev>
+In-Reply-To: <120861@nixpkgs.nixlore.dev>
+References: <120861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120872/commits/87d77c6d886ccee6993f502c2f02c1e7462d1499
-X-GitHub-Login: Hoverbear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120861#issuecomment-827636159
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ana Hobden <operator@hoverbear.org>
----
- pkgs/applications/editors/vscode/vscode.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 120861` at 1765c300 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index 35637c8fc867..f517f95a812d 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -45,6 +45,7 @@ in
-         Open source source code editor developed by Microsoft for Windows,
-         Linux and macOS
-       '';
-+      mainProgram = "code";
-       longDescription = ''
-         Open source source code editor developed by Microsoft for Windows,
-         Linux and macOS. It includes support for debugging, embedded Git
+  4 packages marked as broken and skipped:
+
+- linuxPackages-libre.oci-seccomp-bpf-hook
+- linuxPackages_latest-libre.oci-seccomp-bpf-hook
+- linuxPackages_testing_bcachefs.oci-seccomp-bpf-hook
+- linuxPackages_xanmod.oci-seccomp-bpf-hook
+
+  7 packages built successfully:
+
+- linuxPackages.oci-seccomp-bpf-hook (linuxPackages_5_10.oci-seccomp-bpf-hook)
+- linuxPackages_5_11.oci-seccomp-bpf-hook (linuxPackages_latest.oci-seccomp-bpf-hook)
+- linuxPackages_5_4.oci-seccomp-bpf-hook
+- linuxPackages_hardened.oci-seccomp-bpf-hook
+- linuxPackages_latest_hardened.oci-seccomp-bpf-hook
+- linuxPackages_lqx.oci-seccomp-bpf-hook
+- linuxPackages_zen.oci-seccomp-bpf-hook
+
+--------
+
+Result of `nixpkgs-review pr 120861` at 1765c300 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- linuxPackages-libre.oci-seccomp-bpf-hook
+- linuxPackages_latest-libre.oci-seccomp-bpf-hook
+
+  9 packages built successfully:
+
+- linuxPackages.oci-seccomp-bpf-hook (linuxPackages_5_10.oci-seccomp-bpf-hook)
+- linuxPackages_5_11.oci-seccomp-bpf-hook (linuxPackages_latest.oci-seccomp-bpf-hook)
+- linuxPackages_5_4.oci-seccomp-bpf-hook
+- linuxPackages_hardened.oci-seccomp-bpf-hook
+- linuxPackages_latest_hardened.oci-seccomp-bpf-hook
+- linuxPackages_lqx.oci-seccomp-bpf-hook
+- linuxPackages_testing_bcachefs.oci-seccomp-bpf-hook
+- linuxPackages_xanmod.oci-seccomp-bpf-hook
+- linuxPackages_zen.oci-seccomp-bpf-hook
+
+  3 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+
+Near pkgs/development/go-modules/generic/default.nix:210:5:
+```
+    |
+210 |     checkPhase = args.checkPhase or ''
+    |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/go-modules/generic/default.nix:220:5:
+```
+    |
+220 |     installPhase = args.installPhase or ''
+    |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild`.
+
+Near pkgs/development/go-modules/generic/default.nix:145:5:
+```
+    |
+145 |     buildPhase = args.buildPhase or ''
+    |     ^
+```
