@@ -1,107 +1,32 @@
-From: "Marc Seeger" <mseeger@fb.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdnf: 0.60.0 -> 0.61.1
-Date: Tue, 27 Apr 2021 17:32:09 +0000
-Message-ID: <120899.patch.91ba4016a05a@nixpkgs.nixlore.dev>
-In-Reply-To: <120899@nixpkgs.nixlore.dev>
-References: <120899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssl: fix static compilation on windows
+Date: Tue, 27 Apr 2021 17:33:21 +0000
+Message-ID: <120900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120899/commits/91ba4016a05a63c394eea5b6aac3a3f9c562f6f2
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120900
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package-management/libdnf/darwin.patch    | 57 -------------------
- .../package-management/libdnf/default.nix     |  6 +-
- 2 files changed, 2 insertions(+), 61 deletions(-)
- delete mode 100644 pkgs/tools/package-management/libdnf/darwin.patch
+###### Motivation for this change
+With the recent MinGW version bump of openssl (https://github.com/NixOS/nixpkgs/pull/108170), the tests no longer build statically for windows. Everything else seems to work. I have not tested the actual functionality of openssl though, just that it builds, and things that depend on it build
 
-diff --git a/pkgs/tools/package-management/libdnf/darwin.patch b/pkgs/tools/package-management/libdnf/darwin.patch
-deleted file mode 100644
-index 53f2c04f9ef4..000000000000
---- a/pkgs/tools/package-management/libdnf/darwin.patch
-+++ /dev/null
-@@ -1,57 +0,0 @@
--diff --git src/libdnf/config.h src/libdnf/config.h
--index 16121f6f..737d0bc4 100644
----- src/libdnf/config.h
--+++ src/libdnf/config.h
--@@ -18,7 +18,12 @@
--  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
--  */
-- 
--+
--+#ifdef __APPLE__
--+#include <stdint.h>
--+#else
-- #include <bits/wordsize.h>
--+#endif
--
-- 
-- #if __WORDSIZE == 32
-- #include "config-32.h"
--diff --git src/libdnf/hy-iutil.cpp src/libdnf/hy-iutil.cpp
--index 497c560d..5de077fa 100644
----- src/libdnf/hy-iutil.cpp
--+++ src/libdnf/hy-iutil.cpp
--@@ -22,7 +22,7 @@
-- #include <errno.h>
-- #include <dirent.h>
-- #include <fcntl.h>
---#include <linux/limits.h>
--+#include <limits.h>
-- #include <pwd.h>
-- #include <unistd.h>
-- #include <stdio.h>
--diff --git src/libdnf/hy-util.cpp src/libdnf/hy-util.cpp
--index 295fdc1b..9d584b8a 100644
----- src/libdnf/hy-util.cpp
--+++ src/libdnf/hy-util.cpp
--@@ -24,7 +24,20 @@
-- #include <ctype.h>
-- #include <sys/utsname.h>
-- #include <sys/stat.h>
---#include <sys/auxv.h>
--+
--+// Darwin compatibility hacks
--+typedef int auxv_t;
--+#ifndef AT_HWCAP2
--+#define AT_HWCAP2 26
--+#endif
--+#ifndef AT_HWCAP
--+#define AT_HWCAP 16
--+#endif
--+static unsigned long getauxval(unsigned long type)
--+{
--+  unsigned long ret = 0;
--+  return ret;
--+}
-- 
-- // hawkey
-- #include "dnf-types.h"
-diff --git a/pkgs/tools/package-management/libdnf/default.nix b/pkgs/tools/package-management/libdnf/default.nix
-index 5d4a0716cc7a..446761cca1dd 100644
---- a/pkgs/tools/package-management/libdnf/default.nix
-+++ b/pkgs/tools/package-management/libdnf/default.nix
-@@ -3,17 +3,15 @@
- 
- gcc9Stdenv.mkDerivation rec {
-   pname = "libdnf";
--  version = "0.60.0";
-+  version = "0.61.1";
- 
-   src = fetchFromGitHub {
-     owner = "rpm-software-management";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-cZlUhzmfplj2XEpWWwPfT/fiH2cj3lIc44UVrFHcl3s=";
-+    sha256 = "sha256-ad0Q/8FEaSqsuA6tVC5SB4bTrGJY/8Xb8S8zrsDIyVc=";
-   };
- 
--  patches = lib.optionals stdenv.isDarwin [ ./darwin.patch ];
--
-   nativeBuildInputs = [
-     cmake
-     gettext
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120900
+base-commit: e50164a7ce00019cba2b07b5ec0fc85f22ec72c0
