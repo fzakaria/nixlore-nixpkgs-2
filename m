@@ -1,62 +1,73 @@
 From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.pytest-doctestplus: unbreak
-Date: Tue, 27 Apr 2021 14:12:49 +0000
-Message-ID: <120874.patch.928d3fc2fb2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.astropy-healpix: unbreak
+Date: Tue, 27 Apr 2021 14:12:50 +0000
+Message-ID: <120874.patch.8fa0db7b69f6@nixpkgs.nixlore.dev>
 In-Reply-To: <120874@nixpkgs.nixlore.dev>
 References: <120874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120874/commits/928d3fc2fb2c62d574352a9885bf1a88c6699e1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120874/commits/8fa0db7b69f69079d574b9fc2116aec05b71e8b5
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-doctestplus/default.nix               | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ .../astropy-healpix/default.nix               | 33 ++++++++++++++-----
+ 1 file changed, 25 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-doctestplus/default.nix b/pkgs/development/python-modules/pytest-doctestplus/default.nix
-index 335846fc3425..2b1ab664a139 100644
---- a/pkgs/development/python-modules/pytest-doctestplus/default.nix
-+++ b/pkgs/development/python-modules/pytest-doctestplus/default.nix
-@@ -4,7 +4,9 @@
- , isPy27
- , six
- , pytest
-+, pytestCheckHook
+diff --git a/pkgs/development/python-modules/astropy-healpix/default.nix b/pkgs/development/python-modules/astropy-healpix/default.nix
+index e82faba97583..80ef403b2cc0 100644
+--- a/pkgs/development/python-modules/astropy-healpix/default.nix
++++ b/pkgs/development/python-modules/astropy-healpix/default.nix
+@@ -3,25 +3,42 @@
+ , fetchPypi
  , numpy
-+, setuptools_scm
+ , astropy
+-, astropy-helpers
++, astropy-extension-helpers
++, setuptools-scm
++, pytestCheckHook
++, pytest-doctestplus
++, hypothesis
  }:
  
  buildPythonPackage rec {
-@@ -17,7 +19,12 @@ buildPythonPackage rec {
-     sha256 = "6fe747418461d7b202824a3486ba8f4fa17a9bd0b1eddc743ba1d6d87f03391a";
+   pname = "astropy-healpix";
+   version = "0.6";
+ 
+-  doCheck = false; # tests require pytest-astropy
+-
+   src = fetchPypi {
+-    inherit pname version;
++    inherit version;
++    pname = lib.replaceStrings ["-"] ["_"] pname;
+     sha256 = "409a6621c383641456c074f0f0350a24a4a58e910eaeef14e9bbce3e00ad6690";
    };
  
--  buildInputs = [ pytest ];
+-  propagatedBuildInputs = [ numpy astropy astropy-helpers ];
 +  nativeBuildInputs = [
-+    setuptools_scm
++    astropy-extension-helpers
++    setuptools-scm
 +  ];
-+  buildInputs = [
-+    pytest
++
++  propagatedBuildInputs = [
++    numpy
++    astropy
 +  ];
- 
-   propagatedBuildInputs = [
-     six
-@@ -25,14 +32,9 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
--    pytest
++
++  checkInputs = [
 +    pytestCheckHook
-   ];
++    pytest-doctestplus
++    hypothesis
++  ];
  
--  # check_distribution incorrectly pulls pytest version
--  checkPhase = ''
--    pytest -k 'not check_distribution'
--  '';
--
+-  # Disable automatic update of the astropy-helper module
+-  postPatch = ''
+-    substituteInPlace setup.cfg --replace "auto_use = True" "auto_use = False"
++  # tests must be run in the build directory
++  preCheck = ''
++    cd build/lib*
+   '';
+ 
    meta = with lib; {
-     description = "Pytest plugin with advanced doctest features";
-     homepage = "https://astropy.org";
