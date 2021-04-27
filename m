@@ -1,33 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exaile: init at 4.1.1
-Date: Tue, 27 Apr 2021 11:08:35 +0000
-Message-ID: <120761.rc621105350@nixpkgs.nixlore.dev>
-In-Reply-To: <120761.patch.2a7446d521d2@nixpkgs.nixlore.dev>
-References: <120761@nixpkgs.nixlore.dev> <120761.patch.2a7446d521d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.PyGithub: 1.54.1 -> 1.55
+Date: Tue, 27 Apr 2021 11:08:49 +0000
+Message-ID: <120847.c827524260@nixpkgs.nixlore.dev>
+In-Reply-To: <120847@nixpkgs.nixlore.dev>
+References: <120847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120761#discussion_r621105350
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120847#issuecomment-827524260
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/exaile/default.nix b/pkgs/applications/audio/exaile/default.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +  ];
-> +
-> +  doCheck = true;
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    XDG_CACHE_HOME=$(mktemp -d) EXAILE_DIR="$(pwd)" PYTHONPATH="$PYTHONPATH:$(pwd)" py.test tests
-> +    runHook postCheck
-> +  '';
-
-```suggestion
-  preCheck = '' 
-    export XDG_CACHE_HOME=$(mktemp -d)
-    export EXAILE_DIR="$(pwd)"
-    export PYTHONPATH="$PYTHONPATH:$(pwd)"
-  '';
-```
+Requires for some packages #120804 to be merged.
