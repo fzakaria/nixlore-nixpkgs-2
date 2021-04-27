@@ -1,30 +1,32 @@
-From: "legendofmiracles" <legendofmiracles@protonmail.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushell: sets main program
-Date: Tue, 27 Apr 2021 11:46:03 +0000
-Message-ID: <120852.patch.2dc6743ba7d0@nixpkgs.nixlore.dev>
-In-Reply-To: <120852@nixpkgs.nixlore.dev>
-References: <120852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mediaelch: 2.8.6 -> 2.8.8
+Date: Tue, 27 Apr 2021 11:46:19 +0000
+Message-ID: <120853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120852/commits/2dc6743ba7d00829353d4bcc07f429f7a7281396
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120853
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nushell/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+[update](https://mediaelch.github.io/mediaelch-blog/posts/mediaelch-v2.8.8/)
 
-diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index ee291ccdc03c..98a73e1acd38 100644
---- a/pkgs/shells/nushell/default.nix
-+++ b/pkgs/shells/nushell/default.nix
-@@ -49,6 +49,7 @@ rustPlatform.buildRustPackage rec {
-     license = licenses.mit;
-     maintainers = with maintainers; [ Br1ght0ne johntitor marsam ];
-     platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" "aarch64-linux" ];
-+    mainProgram = "nu";
-   };
- 
-   passthru = {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120853
+base-commit: 127c5565a82309288fa85ab5d0ddbfc4e871285e
