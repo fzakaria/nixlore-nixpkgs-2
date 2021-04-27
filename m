@@ -1,33 +1,51 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "Taeer Bar-Yam" <taeer@bar-yam.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] get_iplayer: 3.24 -> 3.27
-Date: Tue, 27 Apr 2021 13:32:38 +0000
-Message-ID: <120863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] get_iplayer: 3.24 -> 3.27
+Date: Tue, 27 Apr 2021 13:32:39 +0000
+Message-ID: <120863.patch.71d5b93ec5fa@nixpkgs.nixlore.dev>
+In-Reply-To: <120863@nixpkgs.nixlore.dev>
+References: <120863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120863/commits/71d5b93ec5fa5e079390781b36d0e87ca6176b54
 X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump, and switch ffmpeg_3 -> ffmpeg
-see https://github.com/NixOS/nixpkgs/issues/120705#issuecomment-827598969
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120863
-base-commit: daa65fe748ffa6df75f657470e18fd838b7bd325
+ pkgs/applications/misc/get_iplayer/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/get_iplayer/default.nix b/pkgs/applications/misc/get_iplayer/default.nix
+index d4f50451719b..f2692243db6b 100644
+--- a/pkgs/applications/misc/get_iplayer/default.nix
++++ b/pkgs/applications/misc/get_iplayer/default.nix
+@@ -1,16 +1,16 @@
+-{ lib, fetchFromGitHub, atomicparsley, flvstreamer, ffmpeg_3, makeWrapper, perl, perlPackages, rtmpdump}:
++{ lib, fetchFromGitHub, atomicparsley, flvstreamer, ffmpeg, makeWrapper, perl, perlPackages, rtmpdump}:
+ 
+ with lib;
+ 
+ perlPackages.buildPerlPackage rec {
+   pname = "get_iplayer";
+-  version = "3.24";
++  version = "3.27";
+ 
+   src = fetchFromGitHub {
+     owner = "get-iplayer";
+     repo = "get_iplayer";
+     rev = "v${version}";
+-    sha256 = "0yd84ncb6cjrk4v4kz3zrddkl7iwkm3zlfbjyswd9hanp8fvd4q3";
++    sha256 = "077y31gg020wjpx5pcivqgkqawcjxh5kjnvq97x2gd7i3wwc30qi";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -26,7 +26,7 @@ perlPackages.buildPerlPackage rec {
+   installPhase = ''
+     mkdir -p $out/bin $out/share/man/man1
+     cp get_iplayer $out/bin
+-    wrapProgram $out/bin/get_iplayer --suffix PATH : ${makeBinPath [ atomicparsley ffmpeg_3 flvstreamer rtmpdump ]} --prefix PERL5LIB : $PERL5LIB
++    wrapProgram $out/bin/get_iplayer --suffix PATH : ${makeBinPath [ atomicparsley ffmpeg flvstreamer rtmpdump ]} --prefix PERL5LIB : $PERL5LIB
+     cp get_iplayer.1 $out/share/man/man1
+   '';
+ 
