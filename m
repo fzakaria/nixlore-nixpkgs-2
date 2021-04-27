@@ -1,27 +1,30 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] perlPackages.LaTeXML: make into a texlive package
-Date: Tue, 27 Apr 2021 15:02:30 +0000
-Message-ID: <118743.rc621297320@nixpkgs.nixlore.dev>
-In-Reply-To: <118743.rc621294845@nixpkgs.nixlore.dev>
-References: <118743@nixpkgs.nixlore.dev> <118743.rc621294845@nixpkgs.nixlore.dev>
+Date: Tue, 27 Apr 2021 15:05:29 +0000
+Message-ID: <118743.rc621301177@nixpkgs.nixlore.dev>
+In-Reply-To: <118743.rc621293768@nixpkgs.nixlore.dev>
+References: <118743@nixpkgs.nixlore.dev> <118743.rc621293768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118743#discussion_r621297320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118743#discussion_r621301177
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -10948,13 +10948,14 @@ let
+> @@ -10973,11 +10974,21 @@ let
 > [...]
-> +  LaTeXML = lib.recursiveUpdate (buildPerlPackage rec {
->      pname = "LaTeXML";
->      version = "0.8.5";
->      src = fetchurl {
->        url = "mirror://cpan/authors/id/B/BR/BRMILLER/${pname}-${version}.tar.gz";
->        sha256 = "0dr69rgl4si9i9ww1r4dc7apgb7y6f7ih808w4g0924cvz823s0x";
+>      meta = {
+>        description = "Transforms TeX and LaTeX into XML/HTML/MathML";
+>        license = lib.licenses.free;
 >      };
-> +    outputs = [ "out" "tex" ];
+> +  }) {
+> +    tlType = "bin";
+> +    pkgs = [ LaTeXML LaTeXML.tex ] ++
+> +      (builtins.concatMap (builtins.getAttr "pkgs") (with pkgs.texlive; [ dvipng dvisvgm ]));
 
-Will answer this myself: It's to split bin from run, I guess.
+Also, shouldn't it be something like
+```
+deps = [ "dvipng" "dvisvgm" ];
+```
