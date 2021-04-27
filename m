@@ -1,27 +1,27 @@
-From: "iFreilicht" <iFreilicht@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stm32cubemx: 6.0.1 -> 6.2.1
-Date: Tue, 27 Apr 2021 16:18:12 +0000
-Message-ID: <120341.rc621377028@nixpkgs.nixlore.dev>
-In-Reply-To: <120341.rc621172346@nixpkgs.nixlore.dev>
-References: <120341@nixpkgs.nixlore.dev> <120341.rc621172346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Prometheus unbound exporter
+Date: Tue, 27 Apr 2021 16:19:33 +0000
+Message-ID: <120492.rc621378639@nixpkgs.nixlore.dev>
+In-Reply-To: <120492.rc620614727@nixpkgs.nixlore.dev>
+References: <120492@nixpkgs.nixlore.dev> <120492.rc620614727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120341#discussion_r621377028
-X-GitHub-Login: iFreilicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120492#discussion_r621378639
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/stm32cubemx/default.nix b/pkgs/development/tools/misc/stm32cubemx/default.nix
-> @@ -1,47 +1,52 @@
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/unbound.nix b/nixos/modules/services/monitoring/prometheus/exporters/unbound.nix
+> @@ -0,0 +1,72 @@
 > [...]
-> +  version = "6.2.1";
->    desktopItem = makeDesktopItem {
->      name = "stm32CubeMX";
->      exec = "stm32cubemx";
->      desktopName = "STM32CubeMX";
->      categories = "Development;";
->      icon = "stm32cubemx";
->    };
+> +        Additional parameters passed to <command>unbound-telemetry</command>.
+> +      '';
+> +    };
+> +  };
+> +
+> +  serviceOpts = mkMerge ([{
+> +    serviceConfig = {
+> +      # User = "unbound";
 
-Done!
+Accessing the shared memory segment seems to work already without a normal user, with `DynamicUser` enabled. As mentioned, metric collection from shared memory is not yet implemented.
