@@ -1,186 +1,43 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] dvdstyler: xineUI -> xine-ui
-Date: Tue, 27 Apr 2021 00:38:30 +0000
-Message-ID: <120802.patch.e44606ff470b@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] eaglemode: xineLib -> xine-lib
+Date: Tue, 27 Apr 2021 00:38:31 +0000
+Message-ID: <120802.patch.df26e9a55dc2@nixpkgs.nixlore.dev>
 In-Reply-To: <120802@nixpkgs.nixlore.dev>
 References: <120802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120802/commits/e44606ff470b29af631f33bdd4a5b63abf34bd1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120802/commits/df26e9a55dc22931bbad3ff81df03597059a1e35
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/dvdstyler/default.nix | 135 ++++++++++--------
- 1 file changed, 79 insertions(+), 56 deletions(-)
+ pkgs/applications/misc/eaglemode/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/dvdstyler/default.nix b/pkgs/applications/video/dvdstyler/default.nix
-index 6366a222722f..83c38b933dd4 100644
---- a/pkgs/applications/video/dvdstyler/default.nix
-+++ b/pkgs/applications/video/dvdstyler/default.nix
-@@ -1,84 +1,107 @@
--{ lib, stdenv, fetchurl, pkg-config
--, flex, bison, gettext
--, xineUI, wxSVG
-+{ lib
-+, stdenv
-+, fetchurl
-+, bison
-+, cdrtools
-+, docbook5
-+, dvdauthor
-+, dvdplusrwtools
-+, flex
- , fontconfig
--, xmlto, docbook5, zip
--, cdrtools, dvdauthor, dvdplusrwtools
-+, gettext
-+, makeWrapper
-+, pkg-config
-+, wxSVG
-+, xine-ui
-+, xmlto
-+, zip
-+
- , dvdisasterSupport ? true, dvdisaster ? null
- , thumbnailSupport ? true, libgnomeui ? null
- , udevSupport ? true, udev ? null
- , dbusSupport ? true, dbus ? null
--, makeWrapper }:
--
--with lib;
--stdenv.mkDerivation rec {
-+}:
+diff --git a/pkgs/applications/misc/eaglemode/default.nix b/pkgs/applications/misc/eaglemode/default.nix
+index d411ce7ae819..65a74c4aca48 100644
+--- a/pkgs/applications/misc/eaglemode/default.nix
++++ b/pkgs/applications/misc/eaglemode/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, perl, libX11, libXinerama, libjpeg, libpng, libtiff, pkg-config,
+-librsvg, glib, gtk2, libXext, libXxf86vm, poppler, xineLib, ghostscript, makeWrapper }:
++librsvg, glib, gtk2, libXext, libXxf86vm, poppler, xine-lib, ghostscript, makeWrapper }:
  
-+let
-+  inherit (lib) optionals makeBinPath;
-+in stdenv.mkDerivation rec {
-   pname = "dvdstyler";
--  srcName = "DVDStyler-${version}";
-   version = "3.1.2";
+ stdenv.mkDerivation rec {
+   pname = "eaglemode";
+@@ -12,11 +12,11 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
--    url = "mirror://sourceforge/project/dvdstyler/dvdstyler/${version}/${srcName}.tar.bz2";
-+    url = "mirror://sourceforge/project/dvdstyler/dvdstyler/${version}/DVDStyler-${version}.tar.bz2";
-     sha256 = "03lsblqficcadlzkbyk8agh5rqcfz6y6dqvy9y866wqng3163zq4";
-   };
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ perl libX11 libXinerama libjpeg libpng libtiff
+-    librsvg glib gtk2 libXxf86vm libXext poppler xineLib ghostscript makeWrapper ];
++    librsvg glib gtk2 libXxf86vm libXext poppler xine-lib ghostscript makeWrapper ];
  
--  nativeBuildInputs =
--  [ pkg-config ];
--
--  packagesToBinPath =
--  [ cdrtools dvdauthor dvdplusrwtools ];
--
--  buildInputs =
--  [ flex bison gettext xineUI
--    wxSVG fontconfig xmlto
--    docbook5 zip makeWrapper ]
--  ++ packagesToBinPath
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+  buildInputs = [
-+    bison
-+    cdrtools
-+    docbook5
-+    dvdauthor
-+    dvdplusrwtools
-+    flex
-+    fontconfig
-+    gettext
-+    makeWrapper
-+    wxSVG
-+    xine-ui
-+    xmlto
-+    zip
-+ ]
-   ++ optionals dvdisasterSupport [ dvdisaster ]
-   ++ optionals udevSupport [ udev ]
-   ++ optionals dbusSupport [ dbus ]
-   ++ optionals thumbnailSupport [ libgnomeui ];
- 
--  binPath = makeBinPath packagesToBinPath;
- 
--  postInstall = ''
--    wrapProgram $out/bin/dvdstyler \
--      --prefix PATH ":" "${binPath}"
--  '';
-+  postInstall = let
-+    binPath = makeBinPath [
-+      cdrtools
-+      dvdauthor
-+      dvdplusrwtools
-+    ]; in
-+    ''
-+       wrapProgram $out/bin/dvdstyler --prefix PATH ":" "${binPath}"
-+    '';
- 
-   meta = with lib; {
-+    homepage = "https://www.dvdstyler.org/";
-     description = "A DVD authoring software";
-     longDescription = ''
--    DVDStyler is a cross-platform free DVD authoring application for the
--    creation of professional-looking DVDs. It allows not only burning of video
--    files on DVD that can be played practically on any standalone DVD player,
--    but also creation of individually designed DVD menus. It is Open Source
--    Software and is completely free.
-+      DVDStyler is a cross-platform free DVD authoring application for the
-+      creation of professional-looking DVDs. It allows not only burning of video
-+      files on DVD that can be played practically on any standalone DVD player,
-+      but also creation of individually designed DVD menus. It is Open Source
-+      Software and is completely free.
-+
-+      Some of its features include:
- 
--    Some of its features include:
--    -  create and burn DVD video with interactive menus
--    - design your own DVD menu or select one from the list of ready to use menu
--      templates
--    - create photo slideshow
--    - add multiple subtitle and audio tracks
--    - support of AVI, MOV, MP4, MPEG, OGG, WMV and other file formats
--    - support of MPEG-2, MPEG-4, DivX, Xvid, MP2, MP3, AC-3 and other audio and
--      video formats
--    - support of multi-core processor
--    - use MPEG and VOB files without reencoding
--    - put files with different audio/video format on one DVD (support of
--      titleset)
--    - user-friendly interface with support of drag & drop
--    - flexible menu creation on the basis of scalable vector graphic
--    - import of image file for background
--    - place buttons, text, images and other graphic objects anywhere on the menu
--      screen
--    - change the font/color and other parameters of buttons and graphic objects
--    - scale any button or graphic object
--    - copy any menu object or whole menu
--    - customize navigation using DVD scripting
-+      - create and burn DVD video with interactive menus
-+      - design your own DVD menu or select one from the list of ready to use menu
-+        templates
-+      - create photo slideshow
-+      - add multiple subtitle and audio tracks
-+      - support of AVI, MOV, MP4, MPEG, OGG, WMV and other file formats
-+      - support of MPEG-2, MPEG-4, DivX, Xvid, MP2, MP3, AC-3 and other audio and
-+        video formats
-+      - support of multi-core processor
-+      - use MPEG and VOB files without reencoding
-+      - put files with different audio/video format on one DVD (support of
-+        titleset)
-+      - user-friendly interface with support of drag & drop
-+      - flexible menu creation on the basis of scalable vector graphic
-+      - import of image file for background
-+      - place buttons, text, images and other graphic objects anywhere on the menu
-+        screen
-+      - change the font/color and other parameters of buttons and graphic objects
-+      - scale any button or graphic object
-+      - copy any menu object or whole menu
-+      - customize navigation using DVD scripting
-     '';
--    homepage = "http://www.dvdstyler.org/";
--    license = with licenses; gpl2;
-+    license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ AndersonTorres ];
-     platforms = with platforms; linux;
-   };
+   # The program tries to dlopen Xxf86vm, Xext and Xinerama, so we use the
+   # trick on NIX_LDFLAGS and dontPatchELF to make it find them.
+-  # I use 'yes y' to skip a build error linking with xineLib,
++  # I use 'yes y' to skip a build error linking with xine-lib,
+   # because xine stopped exporting "_x_vo_new_port"
+   #  https://sourceforge.net/projects/eaglemode/forums/forum/808824/topic/5115261
+   buildPhase = ''
