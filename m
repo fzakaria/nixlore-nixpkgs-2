@@ -1,27 +1,27 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.btrfs: 12 -> 13
-Date: Tue, 27 Apr 2021 20:40:34 +0000
-Message-ID: <120638.rc621584496@nixpkgs.nixlore.dev>
-In-Reply-To: <120638.rc619894010@nixpkgs.nixlore.dev>
-References: <120638@nixpkgs.nixlore.dev> <120638.rc619894010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restream: init at 1.1
+Date: Tue, 27 Apr 2021 20:41:50 +0000
+Message-ID: <120596.rc621585246@nixpkgs.nixlore.dev>
+In-Reply-To: <120596.rc619865697@nixpkgs.nixlore.dev>
+References: <120596@nixpkgs.nixlore.dev> <120596.rc619865697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120638#discussion_r621584496
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120596#discussion_r621585246
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/btrfs/default.nix b/pkgs/development/python-modules/btrfs/default.nix
-> @@ -1,22 +1,31 @@
+> diff --git a/pkgs/applications/misc/remarkable/reStream/default.nix b/pkgs/applications/misc/remarkable/reStream/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +    repo = "python-btrfs";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-ZQSp+pbHABgBTrCwC2YsUUXAf/StP4ny7MEhBgCRqgE=";
->    };
->  
-> +  postInstall = ''
-> +    mkdir -p "$out/bin"
-> +    mv bin/btrfs-* "$out/bin"
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    # make the output directory
+> +    mkdir -p $out/bin
+> +
+> +    # copy the reMarkable ARM binary to the output directory
+> +    cp ${src}/restream.arm.static $out/bin
 
-Thank you for your suggestion.
+I do not know.
