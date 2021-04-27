@@ -1,85 +1,45 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] wxSVG: ffmpeg_3 -> ffmpeg
-Date: Tue, 27 Apr 2021 00:38:24 +0000
-Message-ID: <120802.patch.5eefe24c94d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] xineLib -> xine-lib
+Date: Tue, 27 Apr 2021 00:38:25 +0000
+Message-ID: <120802.patch.b13d36b973d5@nixpkgs.nixlore.dev>
 In-Reply-To: <120802@nixpkgs.nixlore.dev>
 References: <120802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120802/commits/5eefe24c94d451b93b75a2ea89232737777e7d9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120802/commits/b13d36b973d52157555e7c0be17e023819ddd600
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And refactor.
+Rename it to a more intuitive name, and create a corresponding alias.
 ---
- pkgs/development/libraries/wxSVG/default.nix | 45 ++++++++++++--------
- 1 file changed, 27 insertions(+), 18 deletions(-)
+ pkgs/top-level/aliases.nix      | 1 +
+ pkgs/top-level/all-packages.nix | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/wxSVG/default.nix b/pkgs/development/libraries/wxSVG/default.nix
-index 5e7f7b71fbe5..f83f7e408977 100644
---- a/pkgs/development/libraries/wxSVG/default.nix
-+++ b/pkgs/development/libraries/wxSVG/default.nix
-@@ -1,34 +1,43 @@
--{ lib, stdenv, fetchurl
--, pkg-config, wxGTK
--, ffmpeg_3, libexif
--, cairo, pango }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, cairo
-+, ffmpeg
-+, libexif
-+, pango
-+, pkg-config
-+, wxGTK
-+}:
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index eadd95870cac..85ce57e9b313 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -849,6 +849,7 @@ mapAliases ({
+   xbmcPlain = kodiPlain; # added 2018-04-25
+   xbmcPlugins = kodiPackages; # added 2018-04-25
+   kodiPlugins = kodiPackages; # added 2021-03-09;
++  xineLib = xine-lib; # added 2021-04-27
+   xmonad_log_applet_gnome3 = xmonad_log_applet; # added 2018-05-01
+   xmpppy = throw "xmpppy has been removed from nixpkgs as it is unmaintained and python2-only";
+   pyIRCt = throw "pyIRCt has been removed from nixpkgs as it is unmaintained and python2-only";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 80373d50963e..980cf6585d36 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18074,7 +18074,7 @@ in
  
- stdenv.mkDerivation rec {
--
-   pname = "wxSVG";
--  srcName = "wxsvg-${version}";
-   version = "1.5.22";
+   xed = callPackage ../development/libraries/xed { };
  
-   src = fetchurl {
--    url = "mirror://sourceforge/project/wxsvg/wxsvg/${version}/${srcName}.tar.bz2";
--    sha256 = "0agmmwg0zlsw1idygvqjpj1nk41akzlbdha0hsdk1k8ckz6niq8d";
-+    url = "mirror://sourceforge/project/wxsvg/wxsvg/${version}/wxsvg-${version}.tar.bz2";
-+    hash = "sha256-DeFozZ8MzTCbhkDBtuifKpBpg7wS7+dbDFzTDx6v9Sk=";
-   };
+-  xineLib = callPackage ../development/libraries/xine-lib { };
++  xine-lib = callPackage ../development/libraries/xine-lib { };
  
--  nativeBuildInputs = [ pkg-config ];
--
--  propagatedBuildInputs = [ wxGTK ffmpeg_3 libexif ];
--
--  buildInputs = [ cairo pango ];
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+  buildInputs = [
-+    cairo
-+    ffmpeg
-+    libexif
-+    pango
-+    wxGTK
-+  ];
+   xautolock = callPackage ../misc/screensavers/xautolock { };
  
-   meta = with lib; {
-+    homepage = "http://wxsvg.sourceforge.net/";
-     description = "A SVG manipulation library built with wxWidgets";
-     longDescription = ''
--    wxSVG is C++ library to create, manipulate and render
--    Scalable Vector Graphics (SVG) files with the wxWidgets toolkit.
-+      wxSVG is C++ library to create, manipulate and render Scalable Vector
-+      Graphics (SVG) files with the wxWidgets toolkit.
-     '';
--    homepage = "http://wxsvg.sourceforge.net/";
--    license = with licenses; gpl2;
-+    license = with licenses; gpl2Plus;
-     maintainers = with maintainers; [ AndersonTorres ];
--    platforms = with platforms; linux;
-+    platforms = wxGTK.meta.platforms;
-   };
- }
