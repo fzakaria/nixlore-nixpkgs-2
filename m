@@ -1,75 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libical: 3.0.9 -> 3.0.10
-Date: Tue, 27 Apr 2021 06:47:42 +0000
-Message-ID: <120826.c827357781@nixpkgs.nixlore.dev>
-In-Reply-To: <120826@nixpkgs.nixlore.dev>
-References: <120826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wrangler: 1.16.0 -> 1.16.1
+Date: Tue, 27 Apr 2021 06:56:15 +0000
+Message-ID: <120830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120826#issuecomment-827357781
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120830
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120826` at dd6c14a8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  185 packages marked as broken and skipped:
+package update
 
-- gimpPlugins.exposureBlend
-- gimpPlugins.texturize
-- glimpsePlugins.exposureBlend
-- glimpsePlugins.texturize
-- gnokii
-- gnome3.gnome-books
-- gnome3.gnome-documents
-- gnunet-gtk
-- libsForQt512.akonadi-calendar
-- libsForQt512.akonadi-import-wizard
-- ...
+###### Things done
 
-  772 packages skipped due to time constraints:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- adapta-gtk-theme
-- adoptopenjdk-icedtea-web
-- almanah
-- anydesk
-- apostrophe
-- appgate-sdp
-- aravis
-- arc-theme
-- areca
-- arx-libertatis
-- ...
-
-  16 packages built successfully:
-
-- bluez (bluez5)
-- cwiid
-- libical
-- libnma
-- linuxPackages.xpadneo (linuxPackages_5_10.xpadneo)
-- networkmanager
-- obex_data_server
-- obexfs
-- obexftp
-- openobex
-- python38Packages.bleak
-- python38Packages.pybluez
-- python38Packages.python-dbusmock
-- ubertooth
-- urserver
-- wiiuse
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/libraries/libical/default.nix:92:3:
-```
-   |
-92 |   meta = with lib; {
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120830
+base-commit: 1a47b8fe6ffeaa07949d89549bd1fa1673701876
