@@ -1,31 +1,30 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tela-icon-theme: init at 2021-01-21
-Date: Tue, 27 Apr 2021 12:49:21 +0000
-Message-ID: <120660.rc621175692@nixpkgs.nixlore.dev>
-In-Reply-To: <120660.patch.1975e5a3262e@nixpkgs.nixlore.dev>
-References: <120660@nixpkgs.nixlore.dev> <120660.patch.1975e5a3262e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maven: 3.6.3 -> 3.8.1
+Date: Tue, 27 Apr 2021 12:49:32 +0000
+Message-ID: <120723.rc621175852@nixpkgs.nixlore.dev>
+In-Reply-To: <120723.patch.5bf7ee0a7be1@nixpkgs.nixlore.dev>
+References: <120723@nixpkgs.nixlore.dev> <120723.patch.5bf7ee0a7be1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120660#discussion_r621175692
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120723#discussion_r621175852
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/tela-icon-theme/default.nix b/pkgs/data/icons/tela-icon-theme/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  dontDropIconThemeCache = true;
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    patchShebangs install.sh
-> +    mkdir -p $out/share/icons
-> +    ./install.sh -a -d $out/share/icons
+> diff --git a/pkgs/development/tools/build-managers/apache-maven/default.nix b/pkgs/development/tools/build-managers/apache-maven/default.nix
+> @@ -2,7 +2,7 @@
+>  
+>  assert jdk != null;
+>  
+> -let version = "3.6.3"; in
+> +let version = "3.8.1"; in
+>  stdenv.mkDerivation rec {
+>    pname = "apache-maven";
+>    inherit version;
 
 ```suggestion
-    ./install.sh -a -d $out/share/icons
-    jdupes -l -r $out/share/icons
+stdenv.mkDerivation rec {
+  pname = "apache-maven";
+  version = "3.8.1";
 ```
-Use `jdupes` to make relative symlinks for duplicates w/o prompting, and for every directory, process its subdirectories too.
