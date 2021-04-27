@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: Remove tadeokondrak as maintainer
-Date: Tue, 27 Apr 2021 19:13:51 +0000
-Message-ID: <120922.merged.1619550831@nixpkgs.nixlore.dev>
-In-Reply-To: <120922@nixpkgs.nixlore.dev>
-References: <120922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffms: 2.23 -> 2.40
+Date: Tue, 27 Apr 2021 19:15:48 +0000
+Message-ID: <120846.c827853297@nixpkgs.nixlore.dev>
+In-Reply-To: <120846@nixpkgs.nixlore.dev>
+References: <120846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120922
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120846#issuecomment-827853297
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 662ff71a9a2baa5c667d9103615273b09f62c329.
+> Sure, since it has no maintainers. Feel free to add me in this PR.
+
+That's what I did. Thanks a lot!
