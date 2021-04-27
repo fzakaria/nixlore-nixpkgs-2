@@ -1,27 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eternal-terminal: 6.0.13 -> 6.1.7
-Date: Tue, 27 Apr 2021 10:30:55 +0000
-Message-ID: <120801.rc621080593@nixpkgs.nixlore.dev>
-In-Reply-To: <120801.patch.715f47fe0641@nixpkgs.nixlore.dev>
-References: <120801@nixpkgs.nixlore.dev> <120801.patch.715f47fe0641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] slither-analyzer: 0.7.0 -> 0.7.1
+Date: Tue, 27 Apr 2021 10:31:20 +0000
+Message-ID: <120845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120801#discussion_r621080593
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120845
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/eternal-terminal/default.nix b/pkgs/tools/networking/eternal-terminal/default.nix
-> @@ -3,22 +3,31 @@
-> [...]
-> +  ];
-> +
->    nativeBuildInputs = [ cmake ];
-> -  buildInputs = [ gflags libsodium protobuf ];
-> +  buildInputs = [ gflags openssl zlib libsodium protobuf ];
->  
->    meta = with lib; {
->      description = "Remote shell that automatically reconnects without interrupting the session";
+###### Motivation for this change
+Fix conflict from #119165.
 
-Please update the homepage to https://eternalterminal.dev/.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120845
+base-commit: ad21fe666dcf5a875c438925b6507621a5d5357a
