@@ -1,19 +1,21 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Maintainers: please don't push directly to master/release branches
-Date: Tue, 27 Apr 2021 07:27:17 +0000
-Message-ID: <118661.c827380758@nixpkgs.nixlore.dev>
+Date: Tue, 27 Apr 2021 08:02:33 +0000
+Message-ID: <118661.c827403677@nixpkgs.nixlore.dev>
 In-Reply-To: <118661@nixpkgs.nixlore.dev>
 References: <118661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-827380758
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-827403677
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be better to remove the link to this PR from the bot’s message, otherwise I think we will be forced to unsubscribe, lest we receive a notification every time someone pushes to master. Or is that part of the goal? ;)
-> 
-> Could it point to a text file instead?
+> Is there an existing PR/issue regarding adding some sort of linting system to the CI to help avoid nitpicky manual reviews?
 
-The goal is to have a public and transparent log of all direct pushes.
+IIRC this was brought up a few times on IRC, but I don't know of any existing issue. However:
+
+* IMHO it doesn't matter anyways whether we do e.g. `callPackage ./. {}` vs `callPackage ./. { }`.
+* The last time this was discussed in `#nixos-dev` (IIRC) it was agreed that if we establish a formatter, it should be primarily used on new packages. Apart from the fact that formatting makes backports usually harder (because you'll run into way more merge conflicts), my experience is that most formatters (to be fair, I have to take a way closer look at both `nixfmt` and `nixpkgs-fmt`, but from what I've seen we'll have the problem here as well) make it harder to `git blame` a file. Despite the IMHO problematic name I generally use this to understand why a line of code looks the way it does when I don't understand it entirely.
+  So what I want to say is, if we start using a formatter, I personally think that we should be careful with applying it to existing code.
