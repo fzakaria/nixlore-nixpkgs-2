@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediaelch: 2.8.6 -> 2.8.8
-Date: Tue, 27 Apr 2021 12:04:21 +0000
-Message-ID: <120853.merged.1619525061@nixpkgs.nixlore.dev>
-In-Reply-To: <120853@nixpkgs.nixlore.dev>
-References: <120853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mldonkey: 3.1.6 -> 3.1.7-2
+Date: Tue, 27 Apr 2021 12:04:34 +0000
+Message-ID: <120776.c827553362@nixpkgs.nixlore.dev>
+In-Reply-To: <120776@nixpkgs.nixlore.dev>
+References: <120776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120853
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120776#issuecomment-827553362
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa7d26e7f1a2828df247941c0fc024470c504960.
+I built it and run successfully, looks good!
