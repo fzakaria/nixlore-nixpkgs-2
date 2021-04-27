@@ -1,44 +1,31 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nix depends on openssl.bin
-Date: Tue, 27 Apr 2021 23:12:32 +0000
-Message-ID: <120948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pgspecial: add configobj to checkInputs
+Date: Tue, 27 Apr 2021 23:13:56 +0000
+Message-ID: <120949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120948
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120949
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-openssl.dev depends on openssl.bin which bloats the closure size of Nix among other things.
+###### Motivation for this change
+Tests currently fail: <https://hydra.nixos.org/build/141969386>, `configobj>=5.0.6` in [requirements-dev.txt](https://github.com/dbcli/pgspecial/blob/2e84eeaa7be4575e27e47eef11effbd7faf51941/requirements-dev.txt#L10)
 
-**To Reproduce**
-```
-~/.local/src/nixpkgs $ nix-store --query --requisites $(nix-build -A openssl.dev) | grep openssl
-/nix/store/5bg9dy337rp8r1mcc4cdrjwhw1kwmppj-openssl-1.1.1k
-/nix/store/w99zrfcvxvh0y46sx8p6lbdjla4wdxnj-openssl-1.1.1k-bin
-/nix/store/8iyzxj2ysxnknxc7jrldcsk2zzhv7ff1-openssl-1.1.1k-dev
-```
-
-**Expected behavior**
-Not see -bin in the dependencies of openssl.
-
-**Notify maintainers**
-@peti 
-@thefloweringash 
-I believe this was introduce in https://github.com/NixOS/nixpkgs/commit/ef24a2815
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: openssl
-# a list of nixos modules affected by the problem
-module:
-```
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/120948
+GitHub: https://github.com/NixOS/nixpkgs/pull/120949
+base-commit: 1ee0595d5d039ed570eed942f5ec2beb429a00df
