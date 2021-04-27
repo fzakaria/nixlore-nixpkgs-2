@@ -1,33 +1,36 @@
-From: "French-isotope" <French-isotope@users.noreply.github.com>
+From: "French-isotope" <83166352+French-isotope@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update maintainer-list.nix
-Date: Tue, 27 Apr 2021 02:08:36 +0000
-Message-ID: <120805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update maintainer-list.nix
+Date: Tue, 27 Apr 2021 02:08:37 +0000
+Message-ID: <120805.patch.7e066a86cd09@nixpkgs.nixlore.dev>
+In-Reply-To: <120805@nixpkgs.nixlore.dev>
+References: <120805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120805/commits/7e066a86cd090866f1e1ccd4b3e8f58e34cef8cd
 X-GitHub-Login: French-isotope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Adding "french-isotope" as maintainer.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120805
-base-commit: 71b96cc6ce5b5c34ba6a296dfd614f2c608de345
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 36140b3889bd..c64a62ba998b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3441,6 +3441,12 @@
+     githubId = 13279982;
+     name = "freezeboy";
+   };
++  French-isotope = {
++    email = "french.isotope@gmail.com";
++    github = "French-isotope";
++    githubId = 83166352;
++    name = "French Isotope";
++  };
+   Fresheyeball = {
+     email = "fresheyeball@gmail.com";
+     github = "Fresheyeball";
