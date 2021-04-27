@@ -1,27 +1,17 @@
-From: "vale981" <vale981@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add roswell.
-Date: Tue, 27 Apr 2021 11:14:04 +0000
-Message-ID: <120763.rc621108851@nixpkgs.nixlore.dev>
-In-Reply-To: <120763.rc621051202@nixpkgs.nixlore.dev>
-References: <120763@nixpkgs.nixlore.dev> <120763.rc621051202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] plasma5Packages.discover: patch CVE-2021-28117
+Date: Tue, 27 Apr 2021 11:14:40 +0000
+Message-ID: <120778.c827527372@nixpkgs.nixlore.dev>
+In-Reply-To: <120778@nixpkgs.nixlore.dev>
+References: <120778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120763#discussion_r621108851
-X-GitHub-Login: vale981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120778#issuecomment-827527372
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/roswell/default.nix b/pkgs/development/roswell/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    sha256 = "1hj9q3ig7naky3pb3jkl9yjc9xkg0k7js3glxicv0aqffx9hkp3p";
-> +  };
-> +
-> +  configurePhase = ''
-> +    runHook preConfigure
-> +    sh bootstrap && ./configure --prefix $out
-> +    runHook postConfigure
-> +  '';
+> Why do you target the release branch?
 
-that breaks it bc. it tries to init autotools "the wrong way"
+What else should I target?
