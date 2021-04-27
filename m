@@ -1,17 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild --use-remote-sudo fails with sudo error
-Date: Tue, 27 Apr 2021 09:37:48 +0000
-Message-ID: <118655.c827467398@nixpkgs.nixlore.dev>
-In-Reply-To: <118655@nixpkgs.nixlore.dev>
-References: <118655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq: init at 1.7.0
+Date: Tue, 27 Apr 2021 09:45:43 +0000
+Message-ID: <119038.rc621048217@nixpkgs.nixlore.dev>
+In-Reply-To: <119038@nixpkgs.nixlore.dev>
+References: <119038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118655#issuecomment-827467398
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119038#discussion_r621048217
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ignore the `hidepid` spam: https://github.com/systemd/systemd/issues/16896#issuecomment-683120176
+> diff --git a/pkgs/applications/blockchains/bisq-desktop/mkdeps.nix b/pkgs/applications/blockchains/bisq-desktop/mkdeps.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +  '';
+> +
+> +in
+> +pkgs.stdenv.mkDerivation {
+> +  name = "${pname}-deps-${version}.nix";
+> +
+> +  phases = [ "installPhase" ];
+> +
 
-On the failing sudo: There is some instability in nscd when used with `google-oslogin`, causing `sudo` to fail - see upstream issue https://github.com/GoogleCloudPlatform/guest-oslogin/issues/33. I'm somewhat suspecting google-oslogin itself to be the culprit, but haven't found the time to drill down into this - any help would be appreciated.
+```suggestion
+```
+Please do not overwrite the phases and disable the ones which are not required.
