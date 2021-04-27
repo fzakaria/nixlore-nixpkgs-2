@@ -1,68 +1,43 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyu2f: 0.1.4 -> 0.1.5a
-Date: Tue, 27 Apr 2021 17:43:34 +0000
-Message-ID: <120904.patch.16c8941c1325@nixpkgs.nixlore.dev>
-In-Reply-To: <120904@nixpkgs.nixlore.dev>
-References: <120904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11.legacy_390: 390.138 -> 390.143
+Date: Tue, 27 Apr 2021 17:44:19 +0000
+Message-ID: <120857.c827792055@nixpkgs.nixlore.dev>
+In-Reply-To: <120857@nixpkgs.nixlore.dev>
+References: <120857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120904/commits/16c8941c1325a7d61f0ca2258b0b484f854055bb
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120857#issuecomment-827792055
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyu2f/default.nix          | 26 ++++++++-----------
- 1 file changed, 11 insertions(+), 15 deletions(-)
+Result of `nixpkgs-review pr 120857` run on i686-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pyu2f/default.nix b/pkgs/development/python-modules/pyu2f/default.nix
-index 281511192fe5..cf7b3eb2aeb0 100644
---- a/pkgs/development/python-modules/pyu2f/default.nix
-+++ b/pkgs/development/python-modules/pyu2f/default.nix
-@@ -1,34 +1,30 @@
--{ stdenv, lib, fetchFromGitHub, buildPythonPackage,
--  six, mock, pyfakefs, unittest2, pytest
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, six
-+, mock
-+, pyfakefs
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "pyu2f";
--  version = "0.1.4";
-+  version = "0.1.5a";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = pname;
-     rev = version;
--    sha256 = "0waxdydvxn05a8ab9j235mz72x7p4pwa59pnxyk1zzbwxnpxb3p9";
-+    sha256 = "0mx7bn1p3n0fxyxa82wg3c719hby7vqkxv57fhf7zvhlg2zfnr0v";
-   };
- 
--  # Platform detection for linux fails
--  postPatch = lib.optionalString stdenv.isLinux ''
--    rm pyu2f/tests/hid/macos_test.py
--  '';
--
-   propagatedBuildInputs = [ six ];
- 
--  checkInputs = [ pytest mock pyfakefs unittest2 ];
--
--  checkPhase = ''
--    pytest pyu2f/tests
--  '';
-+  checkInputs = [ mock pyfakefs pytestCheckHook ];
- 
-   meta = with lib; {
-     description = "U2F host library for interacting with a U2F device over USB";
--    homepage = "https://github.com/google/pyu2f/";
-+    homepage = "https://github.com/google/pyu2f";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ prusnak ];
-   };
+  2 packages marked as broken and skipped:
+
+- linuxPackages-libre.nvidia_x11
+- linuxPackages_latest-libre.nvidia_x11
+
+  3 packages failed to build:
+
+- linuxPackages_lqx.nvidia_x11
+- linuxPackages_xanmod.nvidia_x11
+- linuxPackages_zen.nvidia_x11
+
+  12 packages built:
+
+- bumblebee
+- linuxPackages.nvidia_x11
+- linuxPackages_4_14.nvidia_x11
+- linuxPackages_4_19.nvidia_x11
+- linuxPackages_4_4.nvidia_x11
+- linuxPackages_4_9.nvidia_x11
+- linuxPackages_5_11.nvidia_x11
+- linuxPackages_5_4.nvidia_x11
+- linuxPackages_hardened.nvidia_x11
+- linuxPackages_latest_hardened.nvidia_x11
+- primus
+- psensor
+
+3 dependency-induced failures, but on mainstream kernels it went fine.
