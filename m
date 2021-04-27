@@ -1,32 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.angr: 9.0.6852 -> 9.0.6885 and dependencies
-Date: Tue, 27 Apr 2021 20:25:07 +0000
-Message-ID: <120931.c827906083@nixpkgs.nixlore.dev>
-In-Reply-To: <120931@nixpkgs.nixlore.dev>
-References: <120931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyu2f: 0.1.4 -> 0.1.5a
+Date: Tue, 27 Apr 2021 20:25:32 +0000
+Message-ID: <120904.rc621574794@nixpkgs.nixlore.dev>
+In-Reply-To: <120904.rc621512711@nixpkgs.nixlore.dev>
+References: <120904@nixpkgs.nixlore.dev> <120904.rc621512711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120931#issuecomment-827906083
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120904#discussion_r621574794
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120931` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/pyu2f/default.nix b/pkgs/development/python-modules/pyu2f/default.nix
+> @@ -1,34 +1,35 @@
+> [...]
+> -  postPatch = lib.optionalString stdenv.isLinux ''
+> -    rm pyu2f/tests/hid/macos_test.py
+> -  '';
+> -
+>    propagatedBuildInputs = [ six ];
+>  
+> -  checkInputs = [ pytest mock pyfakefs unittest2 ];
+> +  checkInputs = [ mock pyfakefs pytest unittest2 ];
 
-  14 packages built:
-
-- python38Packages.ailment
-- python38Packages.angr
-- python38Packages.angrop
-- python38Packages.archinfo
-- python38Packages.claripy
-- python38Packages.cle
-- python38Packages.pyvex
-- python39Packages.ailment
-- python39Packages.angr
-- python39Packages.angrop
-- python39Packages.archinfo
-- python39Packages.claripy
-- python39Packages.cle
-- python39Packages.pyvex
+I tried building without mock and it failed.
