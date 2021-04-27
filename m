@@ -1,15 +1,21 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] khal: 0.10.2 -> 0.10.3
-Date: Tue, 27 Apr 2021 20:29:27 +0000
-Message-ID: <120920.merged.1619555367@nixpkgs.nixlore.dev>
-In-Reply-To: <120920@nixpkgs.nixlore.dev>
-References: <120920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli: fix shell completion
+Date: Tue, 27 Apr 2021 20:32:44 +0000
+Message-ID: <120901.c827910470@nixpkgs.nixlore.dev>
+In-Reply-To: <120901@nixpkgs.nixlore.dev>
+References: <120901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120920
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120901#issuecomment-827910470
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c69051a71bfd92e30c10a825a3c7c0b8fc278265.
+> 1 package built successfully:
+> 1 suggestion:
+> * warning: [stale-substitute](https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md)
+>   Stale substituteInPlace detected.
+>   substituteStream(): WARNING: pattern 'cryptography>=2.3.1,<3.0.0' doesn't match anything in file 'setup.py'
+
+This seems like it is out of scope to do as part of this PR.
