@@ -1,27 +1,22 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bpython: fix build
-Date: Tue, 27 Apr 2021 21:18:11 +0000
-Message-ID: <120909.rc621607732@nixpkgs.nixlore.dev>
-In-Reply-To: <120909.rc621504960@nixpkgs.nixlore.dev>
-References: <120909@nixpkgs.nixlore.dev> <120909.rc621504960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] last-resort: init at 13.001
+Date: Tue, 27 Apr 2021 21:20:22 +0000
+Message-ID: <120729.rc621609140@nixpkgs.nixlore.dev>
+In-Reply-To: <120729.rc621116027@nixpkgs.nixlore.dev>
+References: <120729@nixpkgs.nixlore.dev> <120729.rc621116027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120909#discussion_r621607732
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120729#discussion_r621609140
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cwcwidth/default.nix b/pkgs/development/python-modules/cwcwidth/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1azrphpkcyggg38xvkfb9dpc4xmmm90p02kf8dkqd4d6j5w96aj8";
-> +  };
-> +
-> +  nativeBuildInputs = [ cython ];
-> +
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10299,6 +10299,12 @@
+>      githubId = 2212422;
+>      name = "uwap";
+>    };
+> +  V = {
 
-Done, I included the workaround
+We have the `github` and `githubId` fields for GitHub usernames and user IDs. For the sake of all that is holy, don't bother people about their names. If you want to pick a fight over that, you're welcome to do that with me (`maintainers.edef`) instead. If you're in search of a venue for that, you can find us both in `#nixos` and associated channels, with our IRC nicks matching our names.
