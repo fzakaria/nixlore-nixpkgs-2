@@ -1,31 +1,32 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-pass: init at 1.2.0
-Date: Tue, 27 Apr 2021 20:21:35 +0000
-Message-ID: <120770.c827903908@nixpkgs.nixlore.dev>
-In-Reply-To: <120770@nixpkgs.nixlore.dev>
-References: <120770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] python3Packages.angr: 9.0.6852 -> 9.0.6885 and dependencies
+Date: Tue, 27 Apr 2021 20:22:19 +0000
+Message-ID: <120931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120770#issuecomment-827903908
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120931
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Tue, Apr 27, 2021 at 01:01:36PM -0700, Sandro wrote:
->> I do not see the problem with an extra layer of review before
->submission here.
->
->That's not the problem.
->
->> I really don't see a problem here.
->
->I could submit a package with you in the maintainer field where you don't want to be and I think we shouldn't allow that.
+###### Motivation for this change
+Update to latest upstream release 9.0.6885
 
-We already have the discourse inbox forum for this exact purpose. People
-have been submitting patches on behalf of other people for awhile. git
-explicitly supports this use case which is why there is separate
-committer and author fields. 
+###### Things done
 
-Are you stating that I am untrustworthy? I have been part of this
-community since 2015, who are you?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120931
+base-commit: 093c7395732496848b7c89eb0210151a8744ed92
