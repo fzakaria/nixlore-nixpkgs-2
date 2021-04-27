@@ -1,27 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Unbreak haskellPackages.HTF
-Date: Tue, 27 Apr 2021 12:48:01 +0000
-Message-ID: <120849.rc621174620@nixpkgs.nixlore.dev>
-In-Reply-To: <120849.rc621110878@nixpkgs.nixlore.dev>
-References: <120849@nixpkgs.nixlore.dev> <120849.rc621110878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pipewire: 0.3.25 -> 0.3.26
+Date: Tue, 27 Apr 2021 12:49:09 +0000
+Message-ID: <120833.c827580370@nixpkgs.nixlore.dev>
+In-Reply-To: <120833@nixpkgs.nixlore.dev>
+References: <120833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120849#discussion_r621174620
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120833#issuecomment-827580370
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -284,7 +284,11 @@ self: super: {
->    hsbencher = dontCheck super.hsbencher;
->    hsexif = dontCheck super.hsexif;
->    hspec-server = dontCheck super.hspec-server;
-> -  HTF = dontCheck super.HTF;
-> +  HTF = overrideCabal super.HTF (orig: {
-> +    preBuild = ''
-> +      patchShebangs --build scripts
-
-Added a comment.
-
-There's not really a bug upstream. They use bash scripts, we just need to fixup for the sandbox. /bin/sh wouldn't be appropriate since they use bash features.
+Either PR seems fine (I'm still confused about the hash syntax policy but whatever). The update script is a step in the right direction so that would be nice to have. However a more common case than new config files getting added seems to be that the available keys change, so the tests should also compare found files and warn about differences.
