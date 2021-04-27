@@ -1,33 +1,29 @@
-From: "Markus Schneider" <mschneider@linkdot.org>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] added uxplay to all-packages
-Date: Tue, 27 Apr 2021 18:59:49 +0000
-Message-ID: <120918.patch.0844679315d3@nixpkgs.nixlore.dev>
-In-Reply-To: <120918@nixpkgs.nixlore.dev>
-References: <120918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyu2f: 0.1.4 -> 0.1.5a
+Date: Tue, 27 Apr 2021 19:03:12 +0000
+Message-ID: <120904.rc621512711@nixpkgs.nixlore.dev>
+In-Reply-To: <120904.patch.16c8941c1325@nixpkgs.nixlore.dev>
+References: <120904@nixpkgs.nixlore.dev> <120904.patch.16c8941c1325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120918/commits/0844679315d3ba928f16dd321e157c21aa514228
-X-GitHub-Login: feijoas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120904#discussion_r621512711
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/development/python-modules/pyu2f/default.nix b/pkgs/development/python-modules/pyu2f/default.nix
+> @@ -1,34 +1,35 @@
+> [...]
+> -  postPatch = lib.optionalString stdenv.isLinux ''
+> -    rm pyu2f/tests/hid/macos_test.py
+> -  '';
+> -
+>    propagatedBuildInputs = [ six ];
+>  
+> -  checkInputs = [ pytest mock pyfakefs unittest2 ];
+> +  checkInputs = [ mock pyfakefs pytest unittest2 ];
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9fe55d433d1a..fa91eed50a4d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19392,6 +19392,10 @@ in
- 
-   urserver = callPackage ../servers/urserver { };
- 
-+  uxplay = callPackage ../servers/uxplay {
-+    inherit (gst_all_1) gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly;
-+  };
-+
-   victoriametrics = callPackage ../servers/nosql/victoriametrics { };
- 
-   virtlyst = libsForQt5.callPackage ../servers/web-apps/virtlyst { };
+Could this be reduced to ``checkInputs = [ pytestCheckHook pyfakefs mock ];``? Could also remove the custom ``checkPhase``.
+
+Unittest2 is only needed for python < 2.7, and mock is only needed for python < 3.3.
