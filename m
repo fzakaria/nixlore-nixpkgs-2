@@ -1,26 +1,28 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ethminer: provide a CUDA-free version
-Date: Tue, 27 Apr 2021 19:24:16 +0000
-Message-ID: <120588.rc621527501@nixpkgs.nixlore.dev>
-In-Reply-To: <120588.rc621209368@nixpkgs.nixlore.dev>
-References: <120588@nixpkgs.nixlore.dev> <120588.rc621209368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabridge, yabridgectl: hard code wine path
+Date: Tue, 27 Apr 2021 19:24:34 +0000
+Message-ID: <120627.rc621527696@nixpkgs.nixlore.dev>
+In-Reply-To: <120627.patch.9cbe07c1b244@nixpkgs.nixlore.dev>
+References: <120627@nixpkgs.nixlore.dev> <120627.patch.9cbe07c1b244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120588#discussion_r621527501
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120627#discussion_r621527696
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ethminer/default.nix b/pkgs/tools/misc/ethminer/default.nix
-> @@ -8,29 +9,30 @@
->    boost,
->    makeWrapper,
->    cudatoolkit,
-> +  withCuda ? cudatoolkit != null,
+> diff --git a/pkgs/tools/audio/yabridgectl/default.nix b/pkgs/tools/audio/yabridgectl/default.nix
+> @@ -17,6 +22,13 @@ rustPlatform.buildRustPackage rec {
+>  
+>    patchFlags = [ "-p3" ];
+>  
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  postFixup = ''
+> +    wrapProgram "$out/bin/yabridgectl" \
+> +      --prefix PATH : "${wine}/bin"
 
-This is really badly documented, but the default name for this flag now seems to be `cudaSupport, with its value set to `config.cudaSupport`:
-
-https://github.com/NixOS/nixpkgs/blob/350f9bd822e1c5017482e6364dbafda36ff4157a/pkgs/top-level/all-packages.nix#L1723
-
-This has the benefit that if someone already has `cudaSupport = true; allowUnfree = true` in their nixpkgs `config`, CUDA support would also be enabled automatically for ethminer.
+```suggestion
+      --prefix PATH : ${lib.makeBinPath [ wine ]}
+```
