@@ -1,47 +1,50 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tektoncd-cli: 0.17.2 -> 0.18.0
-Date: Tue, 27 Apr 2021 16:50:17 +0000
-Message-ID: <120890.patch.36b4a44c2a90@nixpkgs.nixlore.dev>
-In-Reply-To: <120890@nixpkgs.nixlore.dev>
-References: <120890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.astropy: unbreak multiple modules
+Date: Tue, 27 Apr 2021 16:50:29 +0000
+Message-ID: <120874.c827756867@nixpkgs.nixlore.dev>
+In-Reply-To: <120874@nixpkgs.nixlore.dev>
+References: <120874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120890/commits/36b4a44c2a903e8d80e07a4739fd27b5d8f4a0cd
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120874#issuecomment-827756867
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/tektoncd-cli/default.nix             | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+The spectral-cube error looks to be caused by the radio-beam update (https://github.com/radio-astro-tools/spectral-cube/issues/708) from 5446c0cc1cf5 / #117452
 
-diff --git a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
-index 9ab5b94251bd..979216b3ccd5 100644
---- a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
-+++ b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "tektoncd-cli";
--  version = "0.17.2";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "tektoncd";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-7VG9OFt1yVt4st8EM1aiRqLCHwjSqib28GoamoJHHnM=";
-+    sha256 = "sha256-vZxpfVMUl1EZwCuLlwmSKWrz86aTjWYlAIwO4b9ACqk=";
-   };
- 
-   vendorSha256 = null;
-@@ -24,6 +24,8 @@ buildGoModule rec {
-   excludedPackages = "\\(third_party\\|cmd/docs\\)";
- 
-   preCheck = ''
-+    # Some tests try to write to the home dir
-+    export HOME="$TMPDIR"
-     # Change the golden files to match our desired version
-     sed -i "s/dev/${version}/" pkg/cmd/version/testdata/TestGetVersions-*.golden
-   '';
+---------------------------
+
+Build report after a86a447a87f3c93cf187e8432da5f32226a3d784:
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  26 packages built:
+
+- python38Packages.aplpy
+- python38Packages.asdf
+- python38Packages.astropy-healpix
+- python38Packages.drms
+- python38Packages.glymur
+- python38Packages.pyregion
+- python38Packages.pytest-astropy
+- python38Packages.pytest-doctestplus
+- python38Packages.pytest-filter-subpackage
+- python38Packages.radio_beam
+- python38Packages.reproject
+- python38Packages.spectral-cube
+- python38Packages.sunpy
+- python39Packages.aplpy
+- python39Packages.asdf
+- python39Packages.astropy-healpix
+- python39Packages.drms
+- python39Packages.glymur
+- python39Packages.pyregion
+- python39Packages.pytest-astropy
+- python39Packages.pytest-doctestplus
+- python39Packages.pytest-filter-subpackage
+- python39Packages.radio_beam
+- python39Packages.reproject
+- python39Packages.spectral-cube
+- python39Packages.sunpy
