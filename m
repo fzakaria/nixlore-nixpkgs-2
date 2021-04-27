@@ -1,15 +1,16 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] undistract-me: init at unstable-2020-08-09
-Date: Tue, 27 Apr 2021 20:45:31 +0000
-Message-ID: <120800.r646340975@nixpkgs.nixlore.dev>
-In-Reply-To: <120800@nixpkgs.nixlore.dev>
-References: <120800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: 4.1.0 -> 4.1.1
+Date: Tue, 27 Apr 2021 20:45:32 +0000
+Message-ID: <120919.c827918173@nixpkgs.nixlore.dev>
+In-Reply-To: <120919@nixpkgs.nixlore.dev>
+References: <120919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120800#pullrequestreview-646340975
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120919#issuecomment-827918173
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+The `fenics` and `pygmt` build failure are unrelated.
+See to the HDF5 update (https://github.com/NixOS/nixpkgs/pull/117584) for `fenics` build failure.
