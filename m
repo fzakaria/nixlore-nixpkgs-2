@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "georgyo" <georgyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Kernels 2021-04-21
-Date: Tue, 27 Apr 2021 14:08:35 +0000
-Message-ID: <120068.c827635935@nixpkgs.nixlore.dev>
-In-Reply-To: <120068@nixpkgs.nixlore.dev>
-References: <120068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 2.24.1 -> 3.1.0
+Date: Tue, 27 Apr 2021 14:13:16 +0000
+Message-ID: <120091.c827639438@nixpkgs.nixlore.dev>
+In-Reply-To: <120091@nixpkgs.nixlore.dev>
+References: <120091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120068#issuecomment-827635935
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120091#issuecomment-827639438
+X-GitHub-Login: georgyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test kernel-latest kernel-lts latestKernel.login latestKernel.hardened
+@mudrii Anything else needed before getting this merged?
