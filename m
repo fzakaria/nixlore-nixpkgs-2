@@ -1,15 +1,17 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 99: minio-2020-08-08T04-50-06Z: 1 advisory [7.7]
-Date: Mon, 26 Apr 2021 18:37:59 +0000
-Message-ID: <113468.c827060018@nixpkgs.nixlore.dev>
-In-Reply-To: <113468@nixpkgs.nixlore.dev>
-References: <113468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] skawarePackages: add man page documentation ports
+Date: Tue, 27 Apr 2021 08:28:12 +0000
+Message-ID: <113118.c827421090@nixpkgs.nixlore.dev>
+In-Reply-To: <113118@nixpkgs.nixlore.dev>
+References: <113118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113468#issuecomment-827060018
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113118#issuecomment-827421090
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+They seem to be update quite frequently, I think it’s okay if we add them to the “official” skaware release outputs instead of putting them in different attributes. They might be slightly out of date, but better than no manpage by default.
+
+Can we just pull them in one `skawarePackages.manpages` and then add them to the post-install of build-skaware package?
