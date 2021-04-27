@@ -1,22 +1,35 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Automatically formatting nixpkgs
-Date: Tue, 27 Apr 2021 16:20:54 +0000
-Message-ID: <120832.c827737972@nixpkgs.nixlore.dev>
-In-Reply-To: <120832@nixpkgs.nixlore.dev>
-References: <120832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spyder: fix build
+Date: Tue, 27 Apr 2021 16:22:07 +0000
+Message-ID: <120884.c827738792@nixpkgs.nixlore.dev>
+In-Reply-To: <120884@nixpkgs.nixlore.dev>
+References: <120884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120832#issuecomment-827737972
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120884#issuecomment-827738792
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the original reason for bringing this up was due to nitpicky formatting requests pushing away new contributors. Personally, I see there being two options:
+Result of `nixpkgs-review pr 120884` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-1. have a strict linter
-2. nitpicky formatting requests should be eliminated
+  6 packages failed to build:
 
-One challenge with the latter option is that the definition of "nitpick" is not very clear.
+- python39Packages.pyls-black
+- python39Packages.pyls-isort
+- python39Packages.pyls-mypy
+- python39Packages.pyls-spyder
+- python39Packages.python-language-server
+- python39Packages.spyder
 
-Personally, I'm a fan of the "explicit over implicit" rule, so I would be in favor of a linter, but I understand the difficulties that would create with things like `git blame`.
+  8 packages built:
+
+- python38Packages.pyls-black
+- python38Packages.pyls-isort
+- python38Packages.pyls-mypy
+- python38Packages.pyls-spyder
+- python38Packages.python-language-server
+- spyder (python38Packages.spyder)
+- python38Packages.textdistance
+- python39Packages.textdistance
