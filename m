@@ -1,79 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [20.09] qemu: 5.1.0 -> 5.2.0
-Date: Tue, 27 Apr 2021 22:08:12 +0000
-Message-ID: <120935.c827968217@nixpkgs.nixlore.dev>
-In-Reply-To: <120935@nixpkgs.nixlore.dev>
-References: <120935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] kitty: 0.19.3 -> 0.20.2
+Date: Tue, 27 Apr 2021 22:11:16 +0000
+Message-ID: <120943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120935#issuecomment-827968217
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120943
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120935` at 1e17a38a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+https://github.com/kovidgoyal/kitty/releases/tag/v0.20.2
+There is a harmless failure to create a directory in one test that I will fix upstream in the future.
+Also clarify the license to gpl3Only and remove an unused variable.
+Closes #120814.
 
-  2 packages marked as broken and skipped:
+###### Things done
 
-- linuxPackages_hardkernel_4_14.virtualbox
-- linuxPackages_hardkernel_latest.virtualbox
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  39 packages skipped due to time constraints:
-
-- alpine-make-vm-image
-- aqemu
-- cloud-init
-- cloud-utils
-- cot (python38Packages.cot)
-- libguestfs
-- linuxPackages-libre.virtualbox
-- linuxPackages.virtualbox (linuxPackages_5_4.virtualbox)
-- linuxPackages_4_14.virtualbox
-- linuxPackages_4_19.virtualbox
-- ...
-
-  5 packages built successfully:
-
-- qemu_kvm
-- qemu_xen (qemu_xen_4_8)
-- qemu_xen-light (qemu_xen_4_8-light)
-- qemu_xen_4_10
-- qemu_xen_4_10-light
-
---------
-
-Result of `nixpkgs-review pr 120935` at 1e17a38a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  11 packages marked as broken and skipped:
-
-- libguestfs
-- python27Packages.guestfs
-- python37Packages.guestfs
-- python38Packages.guestfs
-- qemu_xen
-- qemu_xen-light
-- qemu_xen_4_10
-- qemu_xen_4_10-light
-- qemu_xen_4_8
-- qemu_xen_4_8-light
-- ...
-
-  10 packages skipped due to time constraints:
-
-- aqemu
-- cloud-init
-- cloud-utils
-- cot (python38Packages.cot)
-- multibootusb
-- out-of-tree
-- python37Packages.cot
-- qemu_kvm
-- qemu_test
-- qtemu
-
-  3 packages built successfully:
-
-- alpine-make-vm-image
-- qemu
-- qemu-utils
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120943
+base-commit: 3bed46e4b91ec1c55bd614ca818dac0bdb0dda01
