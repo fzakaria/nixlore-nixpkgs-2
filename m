@@ -1,26 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steamPackages.fhs: load vendored steam libraries
-Date: Tue, 27 Apr 2021 17:58:04 +0000
-Message-ID: <120829.rc621460987@nixpkgs.nixlore.dev>
-In-Reply-To: <120829.rc621074372@nixpkgs.nixlore.dev>
-References: <120829@nixpkgs.nixlore.dev> <120829.rc621074372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just: 0.9.0 -> 0.9.1
+Date: Tue, 27 Apr 2021 17:59:10 +0000
+Message-ID: <120908.c827801446@nixpkgs.nixlore.dev>
+In-Reply-To: <120908@nixpkgs.nixlore.dev>
+References: <120908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120829#discussion_r621460987
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120908#issuecomment-827801446
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-> @@ -47,7 +47,10 @@ let
->    ldPath = lib.optionals stdenv.is64bit [ "/lib64" ]
->    ++ [ "/lib32" ]
->    ++ map (x: "/steamrt/${steam-runtime-wrapped.arch}/" + x) steam-runtime-wrapped.libs
-> -  ++ lib.optionals (steam-runtime-wrapped-i686 != null) (map (x: "/steamrt/${steam-runtime-wrapped-i686.arch}/" + x) steam-runtime-wrapped-i686.libs);
-> +  ++ lib.optionals (steam-runtime-wrapped-i686 != null) (map (x: "/steamrt/${steam-runtime-wrapped-i686.arch}/" + x) steam-runtime-wrapped-i686.libs)
-> +  # allows for steam play and other valve utilities to work
-> +  ++ lib.optionals stdenv.is64bit [ "\${HOME}/.steam/steam/ubuntu12_64" ]
-> +  ++ [ "\${HOME}/.steam/steam/ubuntu12_32" ];
+Result of `nixpkgs-review pr 120908` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I had this originally, but whitespace will break the path
+  1 package built:
+
+- just
