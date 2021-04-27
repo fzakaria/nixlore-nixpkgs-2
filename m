@@ -1,28 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] manim: remove old manim(lib) package and init at 0.15.2
-Date: Tue, 27 Apr 2021 11:58:36 +0000
-Message-ID: <120479.rc621138574@nixpkgs.nixlore.dev>
-In-Reply-To: <120479@nixpkgs.nixlore.dev>
-References: <120479@nixpkgs.nixlore.dev>
+Date: Tue, 27 Apr 2021 11:59:14 +0000
+Message-ID: <120479.rc621139081@nixpkgs.nixlore.dev>
+In-Reply-To: <120479.rc619639902@nixpkgs.nixlore.dev>
+References: <120479@nixpkgs.nixlore.dev> <120479.rc619639902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120479#discussion_r621138574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120479#discussion_r621139081
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/manimpango/default.nix b/pkgs/development/python-modules/manimpango/default.nix
-> @@ -0,0 +1,79 @@
+> diff --git a/pkgs/development/python-modules/mapbox-earcut/default.nix b/pkgs/development/python-modules/mapbox-earcut/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
+> +buildPythonPackage rec {
+> +  pname = "mapbox-earcut";
+> +  version = "2.2.2";
 > +
-> +  # pangocairo is part of normal cairo-package, so remove corresponding deps
-> +  # from setup.py
-> +  patches = [ ./pangocairo.patch ];
-> +
-> +  # checks fail until manim is installed
-> +  doCheck = false;
-> +  checkInputs = [ pytestCheckHook ];
+> +  src = fetchFromGitHub {
+> +    owner = "skogler";
+> +    repo = "mapbox_earcut_python";
+> +    rev = "257c2c82819acf72b2b757f200c160e55b9427fc";
 
-```suggestion
-```
+Then we need to change the version number to unstable-XXXX-XX-XX where the XXXX-XX-XX is the date of the commit.
