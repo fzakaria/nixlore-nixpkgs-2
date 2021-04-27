@@ -1,27 +1,17 @@
-From: "chessai" <chessai@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] init duckling service
-Date: Tue, 27 Apr 2021 16:54:31 +0000
-Message-ID: <119672.rc621411874@nixpkgs.nixlore.dev>
-In-Reply-To: <119672.rc615243816@nixpkgs.nixlore.dev>
-References: <119672@nixpkgs.nixlore.dev> <119672.rc615243816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] iSCSI HA storage cluster/SAN: drbd, pacemaker, corosync, iSCSI LIO
+Date: Tue, 27 Apr 2021 17:06:53 +0000
+Message-ID: <119904.c827767590@nixpkgs.nixlore.dev>
+In-Reply-To: <119904@nixpkgs.nixlore.dev>
+References: <119904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119672#discussion_r621411874
-X-GitHub-Login: chessai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119904#issuecomment-827767590
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/duckling.nix b/nixos/modules/services/misc/duckling.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +          Port on which duckling will run.
-> +        '';
-> +      };
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    users.users.duckling = {
+> One problem I ran into, the OCF files
 
-Changed to a DynamicUser
+I've resolved the issue with OCF files by building drbd and pacemaker twice. Once to extract the OCF files and once with all the combined OCF files from a derivation called `ocf-resource-agents`. It is no longer necessary to put files at `/usr/lib/ocf`.
