@@ -1,36 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.PyGithub: 1.54.1 -> 1.55
-Date: Tue, 27 Apr 2021 10:39:09 +0000
-Message-ID: <120847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.PyGithub: 1.54.1 -> 1.55
+Date: Tue, 27 Apr 2021 10:39:10 +0000
+Message-ID: <120847.patch.accee089d97e@nixpkgs.nixlore.dev>
+In-Reply-To: <120847@nixpkgs.nixlore.dev>
+References: <120847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120847/commits/accee089d97e4164ade95e96cd72ee47e813b8cb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.55
-
-Change log: https://github.com/PyGithub/PyGithub/releases/tag/v1.55
-
-For #120804 to get `criticality-score` to build.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120847
-base-commit: ad21fe666dcf5a875c438925b6507621a5d5357a
+ pkgs/development/python-modules/pyGithub/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyGithub/default.nix b/pkgs/development/python-modules/pyGithub/default.nix
+index c214b375ff38..0fbd26c4a44a 100644
+--- a/pkgs/development/python-modules/pyGithub/default.nix
++++ b/pkgs/development/python-modules/pyGithub/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "PyGithub";
+-  version = "1.54.1";
++  version = "1.55";
+   disabled = !isPy3k;
+ 
+   src = fetchFromGitHub {
+     owner = "PyGithub";
+     repo = "PyGithub";
+     rev = "v${version}";
+-    sha256 = "1nl74bp5ikdnrc8xq0qr25ryl1mvarf0xi43k8w5jzlrllhq0nkq";
++    sha256 = "sha256-PuGCBFSbM91NtSzuyf0EQUr3LiuHDq90OwkSf53rSyA=";
+   };
+ 
+   checkInputs = [ httpretty parameterized pytestCheckHook ];
