@@ -1,30 +1,36 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.btrfs: 12 -> 13
-Date: Tue, 27 Apr 2021 01:52:09 +0000
-Message-ID: <120638.rc620786877@nixpkgs.nixlore.dev>
-In-Reply-To: <120638.rc619993823@nixpkgs.nixlore.dev>
-References: <120638@nixpkgs.nixlore.dev> <120638.rc619993823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-gitlab: 2.6.0 -> 2.7.1
+Date: Tue, 27 Apr 2021 01:53:13 +0000
+Message-ID: <120804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120638#discussion_r620786877
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120804
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/btrfs/default.nix b/pkgs/development/python-modules/btrfs/default.nix
-> @@ -1,22 +1,31 @@
-> [...]
-> +
->    meta = with lib; {
->      description = "Inspect btrfs filesystems";
->      homepage = "https://github.com/knorrie/python-btrfs";
->      license = licenses.lgpl3Plus;
-> -    platforms = platforms.linux;
-> -    maintainers = [ maintainers.evils ];
-> +    platforms = platforms.linux ++ platforms.darwin;
+Fixes the build, disable tests, as they rely on a local GitLab instance
+running on docker. Adds pythonImportsCheck.
 
-i'm not sure
-on the one hand, if you use it on darwin and are willing to maintain that aspect of the package, it could be fine
-on the other hand, even if you conditionally add the other scripts, presumably the python module itself is still useless on darwin, this could cause confusion
-running a python script is somewhat trivial, so the cost of not providing it on darwin is small
+###### Motivation for this change
+
+Fixes the build.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120804
+base-commit: 71b96cc6ce5b5c34ba6a296dfd614f2c608de345
