@@ -1,27 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfido2: 1.5.0 -> 1.7.0
-Date: Tue, 27 Apr 2021 11:38:07 +0000
-Message-ID: <120652.rc621124911@nixpkgs.nixlore.dev>
-In-Reply-To: <120652.rc621122437@nixpkgs.nixlore.dev>
-References: <120652@nixpkgs.nixlore.dev> <120652.rc621122437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pipewire: 0.3.25 -> 0.3.26
+Date: Tue, 27 Apr 2021 11:39:30 +0000
+Message-ID: <120833.c827539932@nixpkgs.nixlore.dev>
+In-Reply-To: <120833@nixpkgs.nixlore.dev>
+References: <120833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120652#discussion_r621124911
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120833#issuecomment-827539932
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libfido2/default.nix b/pkgs/development/libraries/libfido2/default.nix
-> @@ -7,30 +8,45 @@
-> [...]
->  }:
->  
->  stdenv.mkDerivation rec {
->    pname = "libfido2";
-> -  version = "1.5.0";
-> +  version = "1.7.0";
->    src = fetchurl {
->      url = "https://developers.yubico.com/${pname}/Releases/${pname}-${version}.tar.gz";
+I would be OK with any way to get 0.3.26 in nixpkgs, I just really wanted hardware volume to work :)
 
-Releases on https://developers.yubico.com/libfido2/Releases/ are signed
+If you want to, I can close my PR and just merge yours.
