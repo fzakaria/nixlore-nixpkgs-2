@@ -1,10 +1,12 @@
-From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
+From: "Tadeo Kondrak" <me@tadeo.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discord: Remove tadeokondrak as maintainer
-Date: Tue, 27 Apr 2021 19:11:40 +0000
-Message-ID: <120922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discord: Remove tadeokondrak as maintainer
+Date: Tue, 27 Apr 2021 19:11:41 +0000
+Message-ID: <120922.patch.754c14f16b88@nixpkgs.nixlore.dev>
+In-Reply-To: <120922@nixpkgs.nixlore.dev>
+References: <120922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120922/commits/754c14f16b8872ad1571e9921f512a45bc6987f7
 X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 I added myself as a maintainer when I made a significant change to the
 package, but I no longer use Discord.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120922
-base-commit: cf9bf19bf32f8866b19fca02705e02be204a601d
+ .../applications/networking/instant-messengers/discord/base.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/base.nix b/pkgs/applications/networking/instant-messengers/discord/base.nix
+index b649fd20d512..841c979e97f9 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/base.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/base.nix
+@@ -75,7 +75,7 @@ in stdenv.mkDerivation rec {
+     homepage = "https://discordapp.com/";
+     downloadPage = "https://discordapp.com/download";
+     license = licenses.unfree;
+-    maintainers = with maintainers; [ ldesgoui MP2E tadeokondrak ];
++    maintainers = with maintainers; [ ldesgoui MP2E ];
+     platforms = [ "x86_64-linux" ];
+   };
+ }
