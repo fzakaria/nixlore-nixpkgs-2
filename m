@@ -1,25 +1,20 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deb: 1.29.1 -> 1.29.2
-Date: Tue, 27 Apr 2021 19:21:06 +0000
-Message-ID: <120895.r646267042@nixpkgs.nixlore.dev>
-In-Reply-To: <120895@nixpkgs.nixlore.dev>
-References: <120895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: update SystemCallFilters
+Date: Tue, 27 Apr 2021 19:21:18 +0000
+Message-ID: <120913.c827856388@nixpkgs.nixlore.dev>
+In-Reply-To: <120913@nixpkgs.nixlore.dev>
+References: <120913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120895#pullrequestreview-646267042
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120913#issuecomment-827856388
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Could you please provide some more information here? I have some questions.
 
-* [x] Diff LGTM
-* [x] Commits LGTM
-* [x] Builds via ``nix-review`` on x86-64-linux
-```
-1 package built:
-cargo-deb
-```
+- What is the problem here? You are showing some log lines followed by a core dump but I don't get how they explain why the service crashes. Also I don't really get what the problem is at all.
+- How did you arrive to this solution? Was it just trial and error or do you have some additional knowledge about why these SystemCallFilters are not needed?
 
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+Also could you be more specific in the commit message? If I understand this right you are *fixing* something here, not just *optimizing*.
