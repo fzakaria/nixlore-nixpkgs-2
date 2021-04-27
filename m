@@ -1,18 +1,33 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] rt: 4.4.4 -> 5.0.1
-Date: Tue, 27 Apr 2021 20:15:22 +0000
-Message-ID: <120926.r646319336@nixpkgs.nixlore.dev>
-In-Reply-To: <120926@nixpkgs.nixlore.dev>
-References: <120926@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_libosmium:_2.16.0_=E2=86=92_2.17.0?=
+Date: Tue, 27 Apr 2021 20:16:50 +0000
+Message-ID: <120921.c827901132@nixpkgs.nixlore.dev>
+In-Reply-To: <120921@nixpkgs.nixlore.dev>
+References: <120921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120926#pullrequestreview-646319336
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120921#issuecomment-827901132
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 120921` at bb0df45c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The patches included in this PR needs more details:
-What are their purpose? Are they found in other distributions?
+  3 packages built successfully:
+
+- osm2pgsql
+- python38Packages.pyosmium
+- python39Packages.pyosmium
+
+--------
+
+Result of `nixpkgs-review pr 120921` at bb0df45c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built successfully:
+
+- libosmium
+- osm2pgsql
+- osmium-tool
+- python38Packages.pyosmium
+- python39Packages.pyosmium
