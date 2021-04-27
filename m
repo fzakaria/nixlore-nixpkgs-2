@@ -1,17 +1,26 @@
-From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffms: 2.23 -> 2.40
-Date: Tue, 27 Apr 2021 19:08:54 +0000
-Message-ID: <120846.c827849034@nixpkgs.nixlore.dev>
-In-Reply-To: <120846@nixpkgs.nixlore.dev>
-References: <120846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodelife: 0.9.0.129 -> 0.9.8.143
+Date: Tue, 27 Apr 2021 19:09:49 +0000
+Message-ID: <120902.r646258206@nixpkgs.nixlore.dev>
+In-Reply-To: <120902@nixpkgs.nixlore.dev>
+References: <120902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120846#issuecomment-827849034
-X-GitHub-Login: tadeokondrak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120902#pullrequestreview-646258206
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would you like to become a maintainer of ffms?
+Approved.
 
-Sure, since it has no maintainers. Feel free to add me in this PR.
+* [x] Diff LGTM
+* [x] Commits LgTM
+* [x] Builds via ``nix-review`` on x86-64-linux
+
+```
+1 package built:
+kodelife
+```
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
