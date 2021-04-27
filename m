@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.adafruit-platformdetect: 3.6.0 -> 3.8.0
-Date: Tue, 27 Apr 2021 10:57:30 +0000
-Message-ID: <120777.merged.1619521050@nixpkgs.nixlore.dev>
-In-Reply-To: <120777@nixpkgs.nixlore.dev>
-References: <120777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlitecpp: update metadata
+Date: Tue, 27 Apr 2021 10:57:47 +0000
+Message-ID: <120824.c827514190@nixpkgs.nixlore.dev>
+In-Reply-To: <120824@nixpkgs.nixlore.dev>
+References: <120824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120777
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120824#issuecomment-827514190
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9c6cc463eefdb7ffe3204619847d4c91b254b7d.
+Squash commits ~~?~~
