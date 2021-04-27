@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ftgl: 2.1.3-rc5 -> 2.4.0; cimg: 2.9.6 -> 2.9.7; dialog: 1.3-2210306 -> 1.3-2210324; docutils: 0.16 -> 0.17.1; fme: refactor
-Date: Tue, 27 Apr 2021 11:16:41 +0000
-Message-ID: <120625.rc621110523@nixpkgs.nixlore.dev>
-In-Reply-To: <120625.patch.963a8cfe25b4@nixpkgs.nixlore.dev>
-References: <120625@nixpkgs.nixlore.dev> <120625.patch.963a8cfe25b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Unbreak haskellPackages.HTF
+Date: Tue, 27 Apr 2021 11:17:09 +0000
+Message-ID: <120849.rc621110878@nixpkgs.nixlore.dev>
+In-Reply-To: <120849.patch.55f5842f1b5a@nixpkgs.nixlore.dev>
+References: <120849@nixpkgs.nixlore.dev> <120849.patch.55f5842f1b5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120625#discussion_r621110523
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120849#discussion_r621110878
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cimg/default.nix b/pkgs/development/libraries/cimg/default.nix
-> @@ -1,36 +1,40 @@
-> [...]
->      cp README.txt $doc/share/doc/cimg/
-> +    runHook postInstall
->    '';
->  
->    outputs = [ "out" "doc" ];
->  
->    meta = with lib; {
-> +    homepage = "http://cimg.eu/";
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -284,7 +284,11 @@ self: super: {
+>    hsbencher = dontCheck super.hsbencher;
+>    hsexif = dontCheck super.hsexif;
+>    hspec-server = dontCheck super.hspec-server;
+> -  HTF = dontCheck super.HTF;
+> +  HTF = overrideCabal super.HTF (orig: {
+> +    preBuild = ''
+> +      patchShebangs --build scripts
 
-Redirects to https://cimg.eu/.
+Oh, and can you add a comment about why this is needed?  Or why it wasn't needed before?
+
+It would be great if you could report this upstream as well and put a link to the upstream github issue here as a comment.
