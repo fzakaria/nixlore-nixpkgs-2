@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] exaile: init at 4.1.1
-Date: Tue, 27 Apr 2021 11:08:07 +0000
-Message-ID: <120761.rc621105073@nixpkgs.nixlore.dev>
+Date: Tue, 27 Apr 2021 11:08:35 +0000
+Message-ID: <120761.rc621105350@nixpkgs.nixlore.dev>
 In-Reply-To: <120761.patch.2a7446d521d2@nixpkgs.nixlore.dev>
 References: <120761@nixpkgs.nixlore.dev> <120761.patch.2a7446d521d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120761#discussion_r621105073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120761#discussion_r621105350
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,19 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/audio/exaile/default.nix b/pkgs/applications/audio/exaile/default.nix
 > @@ -0,0 +1,110 @@
 > [...]
-> +  ++ optional multimediaKeySupport keybinder3
-> +  ++ optional musicBrainzSupport python3.pkgs.musicbrainzngs
-> +  ++ optional podcastSupport python3.pkgs.feedparser
-> +  ++ optional wikipediaSupport webkitgtk;
+> +  ];
 > +
-> +  checkInputs = with python3.pkgs; [
-> +    mox3
-> +    pytest
+> +  doCheck = true;
+> +  checkPhase = ''
+> +    runHook preCheck
+> +    XDG_CACHE_HOME=$(mktemp -d) EXAILE_DIR="$(pwd)" PYTHONPATH="$PYTHONPATH:$(pwd)" py.test tests
+> +    runHook postCheck
+> +  '';
 
 ```suggestion
-    pytestCheckHook
+  preCheck = '' 
+    export XDG_CACHE_HOME=$(mktemp -d)
+    export EXAILE_DIR="$(pwd)"
+    export PYTHONPATH="$PYTHONPATH:$(pwd)"
+  '';
 ```
