@@ -1,15 +1,24 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-lint: fix tests on darwin
-Date: Tue, 27 Apr 2021 07:16:24 +0000
-Message-ID: <120758.merged.1619507784@nixpkgs.nixlore.dev>
-In-Reply-To: <120758@nixpkgs.nixlore.dev>
-References: <120758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] ffmpeg_3 -> ffmpeg patches
+Date: Tue, 27 Apr 2021 07:17:03 +0000
+Message-ID: <120802.rc620930104@nixpkgs.nixlore.dev>
+In-Reply-To: <120802.patch.5495d6d2b2a4@nixpkgs.nixlore.dev>
+References: <120802@nixpkgs.nixlore.dev> <120802.patch.5495d6d2b2a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120758
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120802#discussion_r620930104
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96b7e9502c1593960e608ffbc271ccbd301fef45.
+> diff --git a/pkgs/misc/emulators/ppsspp/default.nix b/pkgs/misc/emulators/ppsspp/default.nix
+> @@ -54,14 +54,16 @@ mkDerivation rec {
+>    ];
+>  
+>    installPhase = ''
+> +    runHook postInstall
+
+```suggestion
+    runHook preInstall
+```
