@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscx/scalameta-metals: 1.10.3 -> 1.10.4
-Date: Tue, 27 Apr 2021 12:20:24 +0000
-Message-ID: <120691.merged.1619526024@nixpkgs.nixlore.dev>
-In-Reply-To: <120691@nixpkgs.nixlore.dev>
-References: <120691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11.legacy_390: 390.138 -> 390.143
+Date: Tue, 27 Apr 2021 12:21:29 +0000
+Message-ID: <120857.r645786163@nixpkgs.nixlore.dev>
+In-Reply-To: <120857@nixpkgs.nixlore.dev>
+References: <120857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120691
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120857#pullrequestreview-645786163
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdce3b59c110220d80fc379d4ea9cb210e67a1be.
+Approved.
+
+I can not with my card, but don't see any problems from minor version bump
+
+Reviewed-by: baracoder <baracoder@users.noreply.github.com>
