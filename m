@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazygit: 0.27.3 -> 0.28.1
-Date: Tue, 27 Apr 2021 07:45:32 +0000
-Message-ID: <120821.closed.1619509532@nixpkgs.nixlore.dev>
-In-Reply-To: <120821@nixpkgs.nixlore.dev>
-References: <120821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glsurf: build with ocaml 4.05
+Date: Tue, 27 Apr 2021 07:47:44 +0000
+Message-ID: <120799.c827393682@nixpkgs.nixlore.dev>
+In-Reply-To: <120799@nixpkgs.nixlore.dev>
+References: <120799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120821
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120799#issuecomment-827393682
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks, I vaguely remembered that, but forgot to check if it's in master already. I'll just rebase this on staging.
