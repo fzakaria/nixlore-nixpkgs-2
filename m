@@ -1,24 +1,35 @@
-From: "wagnerf42" <wagnerf42@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidiaLegacy340 not working: using the wrong libGL.so file
-Date: Tue, 27 Apr 2021 08:26:08 +0000
-Message-ID: <120602.c827419636@nixpkgs.nixlore.dev>
-In-Reply-To: <120602@nixpkgs.nixlore.dev>
-References: <120602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pipewire: 0.3.25 -> 0.3.26
+Date: Tue, 27 Apr 2021 08:28:04 +0000
+Message-ID: <120833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120602#issuecomment-827419636
-X-GitHub-Login: wagnerf42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120833
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it seems related to [this](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=881789)
+###### Motivation for this change
+- Update `pipewire` to the latest version. See the [changelog](https://gitlab.freedesktop.org/pipewire/pipewire/-/raw/f0fc4f7fc644c29762fa34e57e60d4b5cbcefb47/NEWS) for details.
+- Fix the tests
+- Add an update script
 
-they say that *glvnd is trying to fallback to a generic libGLX_indirect
-library if vendor-specific library doesn't exist or GLX_EXT_glvnd is not
-present *
+###### Things done
+- Tested manually
 
-i checked using `xdpyinfo -queryExtensions` and the nvidia x server does not provide
-GLX_EXT_glvnd
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-do you have this extension on your working nvidia card ?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120833
+base-commit: 39a51c9923e0fed2a454dc2702c5c888aefb069f
