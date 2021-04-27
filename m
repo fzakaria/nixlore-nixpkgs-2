@@ -1,21 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ScarletHg" <ScarletHg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xineLib: 1.2.9 -> 1.2.11
+Subject: Re: migrate away from ffmpeg_3
 Date: Tue, 27 Apr 2021 13:17:05 +0000
-Message-ID: <120641.rc621198302@nixpkgs.nixlore.dev>
-In-Reply-To: <120641.patch.220c54fc29a8@nixpkgs.nixlore.dev>
-References: <120641@nixpkgs.nixlore.dev> <120641.patch.220c54fc29a8@nixpkgs.nixlore.dev>
+Message-ID: <120705.c827598969@nixpkgs.nixlore.dev>
+In-Reply-To: <120705@nixpkgs.nixlore.dev>
+References: <120705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120641#discussion_r621198302
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120705#issuecomment-827598969
+X-GitHub-Login: ScarletHg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xine-lib/default.nix b/pkgs/development/libraries/xine-lib/default.nix
-> @@ -38,6 +30,6 @@ stdenv.mkDerivation rec {
->      homepage = "http://www.xine-project.org/";
+I cannot submit a PR in a reasonable amount of time due to my current employer, but I can confirm that get_iplayer version `3.27` (SHA-256: `077y31gg020wjpx5pcivqgkqawcjxh5kjnvq97x2gd7i3wwc30qi`) builds and smoke tests fine using the ffmpeg package.
 
-```suggestion
-    homepage = "https://sourceforge.net/projects/xine/";
-```
+If someone would like to submit a PR updating the version and making the ffmpeg change, I would appreciate it greatly. ❤️
