@@ -1,73 +1,64 @@
 From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.astropy-healpix: unbreak
-Date: Tue, 27 Apr 2021 14:12:50 +0000
-Message-ID: <120874.patch.8fa0db7b69f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.radio_beam: unbreak
+Date: Tue, 27 Apr 2021 14:12:51 +0000
+Message-ID: <120874.patch.df52f5afb104@nixpkgs.nixlore.dev>
 In-Reply-To: <120874@nixpkgs.nixlore.dev>
 References: <120874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120874/commits/8fa0db7b69f69079d574b9fc2116aec05b71e8b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120874/commits/df52f5afb104b107d14413cc0ca92eb774d7d284
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../astropy-healpix/default.nix               | 33 ++++++++++++++-----
- 1 file changed, 25 insertions(+), 8 deletions(-)
+ .../python-modules/radio_beam/default.nix     | 20 ++++++-------------
+ 1 file changed, 6 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/astropy-healpix/default.nix b/pkgs/development/python-modules/astropy-healpix/default.nix
-index e82faba97583..80ef403b2cc0 100644
---- a/pkgs/development/python-modules/astropy-healpix/default.nix
-+++ b/pkgs/development/python-modules/astropy-healpix/default.nix
-@@ -3,25 +3,42 @@
+diff --git a/pkgs/development/python-modules/radio_beam/default.nix b/pkgs/development/python-modules/radio_beam/default.nix
+index f1f3200bb7b0..58137e3adbdb 100644
+--- a/pkgs/development/python-modules/radio_beam/default.nix
++++ b/pkgs/development/python-modules/radio_beam/default.nix
+@@ -2,9 +2,8 @@
  , fetchPypi
- , numpy
+ , buildPythonPackage
  , astropy
+-, pytest
+-, pytest-astropy
 -, astropy-helpers
-+, astropy-extension-helpers
-+, setuptools-scm
 +, pytestCheckHook
 +, pytest-doctestplus
-+, hypothesis
+ , scipy
  }:
  
- buildPythonPackage rec {
-   pname = "astropy-healpix";
-   version = "0.6";
+@@ -13,25 +12,18 @@ buildPythonPackage rec {
+   version = "0.3.3";
  
--  doCheck = false; # tests require pytest-astropy
--
    src = fetchPypi {
 -    inherit pname version;
 +    inherit version;
-+    pname = lib.replaceStrings ["-"] ["_"] pname;
-     sha256 = "409a6621c383641456c074f0f0350a24a4a58e910eaeef14e9bbce3e00ad6690";
++    pname = "radio-beam";
+     sha256 = "e34902d91713ccab9f450b9d3e82317e292cf46a30bd42f9ad3c9a0519fcddcd";
    };
  
--  propagatedBuildInputs = [ numpy astropy astropy-helpers ];
-+  nativeBuildInputs = [
-+    astropy-extension-helpers
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    numpy
-+    astropy
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    pytest-doctestplus
-+    hypothesis
-+  ];
+   propagatedBuildInputs = [ astropy ];
  
+-  nativeBuildInputs = [ astropy-helpers ];
+-
 -  # Disable automatic update of the astropy-helper module
 -  postPatch = ''
 -    substituteInPlace setup.cfg --replace "auto_use = True" "auto_use = False"
-+  # tests must be run in the build directory
+-  '';
+-
+-  checkInputs = [ pytest pytest-astropy scipy ];
++  checkInputs = [ pytestCheckHook pytest-doctestplus scipy ];
+ 
+   # Tests must be run in the build directory
+-  checkPhase = ''
 +  preCheck = ''
-+    cd build/lib*
+     cd build/lib
+-    pytest
    '';
  
-   meta = with lib; {
+   meta = {
