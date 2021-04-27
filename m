@@ -1,27 +1,18 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steamPackages.fhs: load vendored steam libraries
-Date: Tue, 27 Apr 2021 07:11:48 +0000
-Message-ID: <120829.c827371438@nixpkgs.nixlore.dev>
-In-Reply-To: <120829@nixpkgs.nixlore.dev>
-References: <120829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ffmpeg_2: mark as insecure
+Date: Tue, 27 Apr 2021 07:13:58 +0000
+Message-ID: <120582.c827372774@nixpkgs.nixlore.dev>
+In-Reply-To: <120582@nixpkgs.nixlore.dev>
+References: <120582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120829#issuecomment-827371438
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120582#issuecomment-827372774
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120829` at 85798149 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Does ultrastardx still work with ffmpeg3?
 
-  1 package skipped due to time constraints:
-
-- lutris
-
-  5 packages built successfully:
-
-- kodiPackages.steam-launcher
-- protontricks
-- steam
-- steam-run
-- steamcmd
+I was able to build and run it. It played some sounds but I didn't test any functionality.
+However, we are also trying to get rid of `ffmpeg_3`: https://github.com/NixOS/nixpkgs/issues/120705
