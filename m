@@ -1,34 +1,27 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-cli: fix shell completion
-Date: Tue, 27 Apr 2021 17:34:51 +0000
-Message-ID: <120901.patch.14517b9e497b@nixpkgs.nixlore.dev>
-In-Reply-To: <120901@nixpkgs.nixlore.dev>
-References: <120901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.signedjson: fix build
+Date: Tue, 27 Apr 2021 17:34:57 +0000
+Message-ID: <120669.rc621443421@nixpkgs.nixlore.dev>
+In-Reply-To: <120669.rc620037419@nixpkgs.nixlore.dev>
+References: <120669@nixpkgs.nixlore.dev> <120669.rc620037419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120901/commits/14517b9e497bb881545f7a2b59e6a59f06e1ba03
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120669#discussion_r621443421
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/azure-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/signedjson/default.nix b/pkgs/development/python-modules/signedjson/default.nix
+> @@ -1,24 +1,25 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0280f8zyycsmd7iy65bs438flm7m8ffs1kcxfbvhi8hbazkqc19m";
+>    };
+>  
+> -  propagatedBuildInputs = [ canonicaljson unpaddedbase64 pynacl typing-extensions ];
+> +  nativeBuildInputs = [ setuptools-scm ];
+> +  propagatedBuildInputs = [ canonicaljson unpaddedbase64 pynacl typing-extensions importlib-metadata ];
 
-diff --git a/pkgs/tools/admin/azure-cli/default.nix b/pkgs/tools/admin/azure-cli/default.nix
-index 0c41f4127c80..925ed7699aef 100644
---- a/pkgs/tools/admin/azure-cli/default.nix
-+++ b/pkgs/tools/admin/azure-cli/default.nix
-@@ -152,9 +152,9 @@ py.pkgs.toPythonApplication (py.pkgs.buildAzureCliPackage {
-     argcomplete
-   ];
- 
--  # TODO: make shell completion actually work
--  # uses argcomplete, so completion needs PYTHONPATH to work
-   postInstall = ''
-+    substituteInPlace az.completion.sh \
-+      --replace register-python-argcomplete ${py.pkgs.argcomplete}/bin/register-python-argcomplete
-     installShellCompletion --bash --name az.bash az.completion.sh
-     installShellCompletion --zsh --name _az az.completion.sh
- 
+Ok. So I'll leave `typing-extensions` as is. As for `importlib-metadata`, I pulled in [this patch](https://github.com/matrix-org/python-signedjson/commit/c40c83f844fee3c1c7b0c5d1508f87052334b4e5) and made it conditional to < 3.8, as @fabaff suggested.
