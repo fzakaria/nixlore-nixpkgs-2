@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.btrfs: 12 -> 13
-Date: Tue, 27 Apr 2021 10:04:41 +0000
-Message-ID: <120638.rc621062686@nixpkgs.nixlore.dev>
-In-Reply-To: <120638.rc619894032@nixpkgs.nixlore.dev>
-References: <120638@nixpkgs.nixlore.dev> <120638.rc619894032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform_0_15: 0.15.0 -> 0.15.1
+Date: Tue, 27 Apr 2021 10:04:55 +0000
+Message-ID: <120786.merged.1619517895@nixpkgs.nixlore.dev>
+In-Reply-To: <120786@nixpkgs.nixlore.dev>
+References: <120786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120638#discussion_r621062686
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120786
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/btrfs/default.nix b/pkgs/development/python-modules/btrfs/default.nix
-> @@ -1,22 +1,31 @@
-> [...]
-> +
->    meta = with lib; {
->      description = "Inspect btrfs filesystems";
->      homepage = "https://github.com/knorrie/python-btrfs";
->      license = licenses.lgpl3Plus;
-> -    platforms = platforms.linux;
-> -    maintainers = [ maintainers.evils ];
-> +    platforms = platforms.linux ++ platforms.darwin;
-
-```suggestion
-```
-
-buildPythonPackage defaults to that.
+Merged into master as da98ae6198dac36d82e9d71503423dc48df4db8e.
