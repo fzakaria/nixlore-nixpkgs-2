@@ -1,40 +1,31 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ripgrep-all: use ffmpeg 4
-Date: Tue, 27 Apr 2021 07:32:42 +0000
-Message-ID: <120831.patch.971940c996ce@nixpkgs.nixlore.dev>
-In-Reply-To: <120831@nixpkgs.nixlore.dev>
-References: <120831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] movine: init at 0.11.0
+Date: Tue, 27 Apr 2021 07:33:40 +0000
+Message-ID: <120754.rc620941134@nixpkgs.nixlore.dev>
+In-Reply-To: <120754.patch.25cd84fd1941@nixpkgs.nixlore.dev>
+References: <120754@nixpkgs.nixlore.dev> <120754.patch.25cd84fd1941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120831/commits/971940c996cef634aab4ef5911e5f6c6b2090a48
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120754#discussion_r620941134
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also #120705. `ffmpeg` is only used to search for metadata and
-chapters in video files (such as `.mkv`, `.mp4` etc.). Confirmed that
-with both `ffmpeg` versions the same result is provided.
----
- pkgs/tools/text/ripgrep-all/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/database/movine/default.nix b/pkgs/development/tools/database/movine/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  };
+> +
+> +  cargoSha256 = "sha256-4ghfenwmauR4Ft9n7dvBflwIMXPdFq1vh6FpIegHnZk=";
+> +
+> +  nativeBuildInputs = with pkgs; [ pkg-config ];
+> +  buildInputs = [ pkgs.postgresql_12 pkgs.sqlite ] ++ (
+> +    if !stdenv.isDarwin then [ pkgs.openssl ] else [ darwin.apple_sdk.frameworks.Security ]
+> +  );
 
-diff --git a/pkgs/tools/text/ripgrep-all/default.nix b/pkgs/tools/text/ripgrep-all/default.nix
-index 5d6a74327d42..ec023dd72a32 100644
---- a/pkgs/tools/text/ripgrep-all/default.nix
-+++ b/pkgs/tools/text/ripgrep-all/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, rustPlatform, makeWrapper, ffmpeg_3
-+{ stdenv, lib, fetchFromGitHub, rustPlatform, makeWrapper, ffmpeg
- , pandoc, poppler_utils, ripgrep, Security, imagemagick, tesseract
- }:
- 
-@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
- 
-   postInstall = ''
-     wrapProgram $out/bin/rga \
--      --prefix PATH ":" "${lib.makeBinPath [ ffmpeg_3 pandoc poppler_utils ripgrep imagemagick tesseract ]}"
-+      --prefix PATH ":" "${lib.makeBinPath [ ffmpeg pandoc poppler_utils ripgrep imagemagick tesseract ]}"
-   '';
- 
-   # Use upstream's example data to run a couple of queries to ensure the dependencies
+```suggestion
+  buildInputs = [ postgresql sqlite ] ++ (
+    if !stdenv.isDarwin then [ openssl ] else [ Security ]
+  );
+```
