@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] punes: init at unstable-2021-04-25
-Date: Tue, 27 Apr 2021 12:57:08 +0000
-Message-ID: <120618.merged.1619528228@nixpkgs.nixlore.dev>
-In-Reply-To: <120618@nixpkgs.nixlore.dev>
-References: <120618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arrow-cpp: 3.0.0 -> 4.0.0
+Date: Tue, 27 Apr 2021 12:58:05 +0000
+Message-ID: <120854.rc621182797@nixpkgs.nixlore.dev>
+In-Reply-To: <120854.patch.2d9f3e32d9bd@nixpkgs.nixlore.dev>
+References: <120854@nixpkgs.nixlore.dev> <120854.patch.2d9f3e32d9bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120618
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120854#discussion_r621182797
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecff9e8dc72e30c951a9f66b63c820d1ec07bf9f.
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -1,6 +1,7 @@
+>  { stdenv, lib, fetchurl, fetchFromGitHub, fetchpatch, fixDarwinDylibNames
+
+```suggestion
+{ stdenv, lib, fetchurl, fetchFromGitHub, fixDarwinDylibNames
+```
