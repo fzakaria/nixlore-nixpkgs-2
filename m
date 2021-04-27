@@ -1,23 +1,19 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "a12l" <a12l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bpython: fix build
-Date: Tue, 27 Apr 2021 18:47:40 +0000
-Message-ID: <120909.rc621502327@nixpkgs.nixlore.dev>
-In-Reply-To: <120909.patch.70aebf32b171@nixpkgs.nixlore.dev>
-References: <120909@nixpkgs.nixlore.dev> <120909.patch.70aebf32b171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pijul: 1.0.0-alpha.46 -> 1.0.0-alpha.48
+Date: Tue, 27 Apr 2021 18:48:14 +0000
+Message-ID: <120917.c827836062@nixpkgs.nixlore.dev>
+In-Reply-To: <120917@nixpkgs.nixlore.dev>
+References: <120917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120909#discussion_r621502327
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120917#issuecomment-827836062
+X-GitHub-Login: a12l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bpython/default.nix b/pkgs/development/python-modules/bpython/default.nix
-> @@ -24,7 +26,7 @@ buildPythonPackage rec {
->      which = "${which}/bin/which";
->    })];
->  
-> -  propagatedBuildInputs = [ curtsies greenlet pygments requests urwid ];
-> +  propagatedBuildInputs = [ curtsies greenlet pygments requests urwid pyxdg ];
+Result of `nixpkgs-review pr 120917` [1](https://github.com/Mic92/nixpkgs-review)
 
-These could be sorted alphabetically on separate lines.
+  1 package built:
+
+- pijul
