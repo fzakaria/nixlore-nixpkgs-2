@@ -1,27 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.django_extensions tests fail
-Date: Tue, 27 Apr 2021 21:49:07 +0000
-Message-ID: <120941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] file-roller: fixed fatal error occuring when extracting zip files
+Date: Tue, 27 Apr 2021 21:50:05 +0000
+Message-ID: <120934.rc621629149@nixpkgs.nixlore.dev>
+In-Reply-To: <120934.patch.f3d8eacd9648@nixpkgs.nixlore.dev>
+References: <120934@nixpkgs.nixlore.dev> <120934.patch.f3d8eacd9648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120941
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120934#discussion_r621629149
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks the build when the mailman module is enabled.
+> diff --git a/pkgs/desktops/gnome-3/apps/file-roller/default.nix b/pkgs/desktops/gnome-3/apps/file-roller/default.nix
+> @@ -24,6 +24,11 @@ stdenv.mkDerivation rec {
+>      patchShebangs data/set-mime-type-entry.py
+>    '';
+>  
+> +  postFixup = ''
+> +    wrapProgram "$out/bin/file-roller" \
+> +      --prefix PATH : ${lib.makeBinPath [ unzip ]}
 
-```
-$ nix-build -A python3Packages.django_extensions
-[...]
-=========================== short test summary info ============================
-FAILED tests/templatetags/test_syntax_color.py::SyntaxColorTagTests::test_should_colorize_table_with_default_lexer
-= 1 failed, 467 passed, 4 skipped, 3 xfailed, 7 xpassed, 237 warnings in 20.79s =
-
-```
-
-Caused by changes in https://github.com/NixOS/nixpkgs/pull/117452
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/120941
+How is cpio invoked? Won’t it be needed here as well?
