@@ -1,23 +1,29 @@
-From: "netcrns" <netcrns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] movine: init at 0.11.0
-Date: Tue, 27 Apr 2021 11:08:06 +0000
-Message-ID: <120754.rc621105056@nixpkgs.nixlore.dev>
-In-Reply-To: <120754.rc620943978@nixpkgs.nixlore.dev>
-References: <120754@nixpkgs.nixlore.dev> <120754.rc620943978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exaile: init at 4.1.1
+Date: Tue, 27 Apr 2021 11:08:07 +0000
+Message-ID: <120761.rc621105073@nixpkgs.nixlore.dev>
+In-Reply-To: <120761.patch.2a7446d521d2@nixpkgs.nixlore.dev>
+References: <120761@nixpkgs.nixlore.dev> <120761.patch.2a7446d521d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120754#discussion_r621105056
-X-GitHub-Login: netcrns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120761#discussion_r621105073
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16499,6 +16499,8 @@ in
->  
->    mono-addins = callPackage ../development/libraries/mono-addins { };
->  
-> +  movine = callPackage ../development/tools/database/movine { };
+> diff --git a/pkgs/applications/audio/exaile/default.nix b/pkgs/applications/audio/exaile/default.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +  ++ optional multimediaKeySupport keybinder3
+> +  ++ optional musicBrainzSupport python3.pkgs.musicbrainzngs
+> +  ++ optional podcastSupport python3.pkgs.feedparser
+> +  ++ optional wikipediaSupport webkitgtk;
+> +
+> +  checkInputs = with python3.pkgs; [
+> +    mox3
+> +    pytest
 
-ah, yeah, good point lmao
-works fine now, cheers
+```suggestion
+    pytestCheckHook
+```
