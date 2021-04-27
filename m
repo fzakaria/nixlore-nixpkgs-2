@@ -1,50 +1,34 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.astropy: unbreak multiple modules
-Date: Tue, 27 Apr 2021 16:50:29 +0000
-Message-ID: <120874.c827756867@nixpkgs.nixlore.dev>
-In-Reply-To: <120874@nixpkgs.nixlore.dev>
-References: <120874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opera: add libdrm and mesa dependencies
+Date: Tue, 27 Apr 2021 16:51:58 +0000
+Message-ID: <120891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120874#issuecomment-827756867
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120891
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The spectral-cube error looks to be caused by the radio-beam update (https://github.com/radio-astro-tools/spectral-cube/issues/708) from 5446c0cc1cf5 / #117452
+###### Motivation for this change
+Fixes #120873 (Opera failing to build)
 
----------------------------
+I'm not quite sure _why_ the Opera build started failing, but adding the missing shared libraries fixes it.
 
-Build report after a86a447a87f3c93cf187e8432da5f32226a3d784:
+###### Things done
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  26 packages built:
-
-- python38Packages.aplpy
-- python38Packages.asdf
-- python38Packages.astropy-healpix
-- python38Packages.drms
-- python38Packages.glymur
-- python38Packages.pyregion
-- python38Packages.pytest-astropy
-- python38Packages.pytest-doctestplus
-- python38Packages.pytest-filter-subpackage
-- python38Packages.radio_beam
-- python38Packages.reproject
-- python38Packages.spectral-cube
-- python38Packages.sunpy
-- python39Packages.aplpy
-- python39Packages.asdf
-- python39Packages.astropy-healpix
-- python39Packages.drms
-- python39Packages.glymur
-- python39Packages.pyregion
-- python39Packages.pytest-astropy
-- python39Packages.pytest-doctestplus
-- python39Packages.pytest-filter-subpackage
-- python39Packages.radio_beam
-- python39Packages.reproject
-- python39Packages.spectral-cube
-- python39Packages.sunpy
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120891
+base-commit: 24063d067f434de0d03e8a0f15437ae08b9dc1be
