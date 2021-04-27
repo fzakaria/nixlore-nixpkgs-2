@@ -1,29 +1,27 @@
-From: "greizgh" <greizgh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Tue, 27 Apr 2021 20:30:55 +0000
-Message-ID: <119719.rc621578308@nixpkgs.nixlore.dev>
-In-Reply-To: <119719.patch.32e6d672bc70@nixpkgs.nixlore.dev>
-References: <119719@nixpkgs.nixlore.dev> <119719.patch.32e6d672bc70@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 1.8.6 -> 2.0.1
+Date: Tue, 27 Apr 2021 22:18:27 +0000
+Message-ID: <120049.rc621643359@nixpkgs.nixlore.dev>
+In-Reply-To: <120049.rc619601048@nixpkgs.nixlore.dev>
+References: <120049@nixpkgs.nixlore.dev> <120049.rc619601048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r621578308
-X-GitHub-Login: greizgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120049#discussion_r621643359
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/seafile-server/default.nix b/pkgs/servers/seafile-server/default.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
+> @@ -1,40 +1,69 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "haiwen";
-> +    repo = "seafile-server";
-> +    rev = "v${version}-server";
-> +    sha256 = "1lmp3hld3sgfjbzzv0vigpfgyrx37277wwdg2bvm5ipl9as2jga8";
-> +  };
+> +  '';
 > +
-> +  patches = [ ./recent-libevhtp.patch ];
+> +  postInstall = ''
+> +    makeWrapper $out/bin/argocd $out/bin/argocd-util --set ARGOCD_BINARY_NAME argocd-util
+> +    makeWrapper $out/bin/argocd $out/bin/argocd-server --set ARGOCD_BINARY_NAME argocd-server
+> +    makeWrapper $out/bin/argocd $out/bin/argocd-repo-server --set ARGOCD_BINARY_NAME argocd-repo-server
+> +    makeWrapper $out/bin/argocd $out/bin/argocd-application-controller --set ARGOCD_BINARY_NAME argocd-application-controller
+> +    makeWrapper $out/bin/argocd $out/bin/argocd-dex --set ARGOCD_BINARY_NAME argocd-dex
 
-I'm not sure this is enough, in my most recent test http upload failed.
-
-**edit**: confirmed, after switching back to seafile's fork http upload is functional again.
+I think you did not push it.
