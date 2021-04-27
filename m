@@ -1,28 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restream: init at 1.1
-Date: Tue, 27 Apr 2021 20:03:21 +0000
-Message-ID: <120596.rc621560329@nixpkgs.nixlore.dev>
-In-Reply-To: <120596@nixpkgs.nixlore.dev>
-References: <120596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] rt: 4.4.4 -> 5.0.1
+Date: Tue, 27 Apr 2021 20:04:47 +0000
+Message-ID: <120926.c827893382@nixpkgs.nixlore.dev>
+In-Reply-To: <120926@nixpkgs.nixlore.dev>
+References: <120926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120596#discussion_r621560329
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120926#issuecomment-827893382
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/remarkable/reStream/default.nix b/pkgs/applications/misc/remarkable/reStream/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    # make the output directory
-
-```suggestion
-```
+:shipit:
