@@ -1,27 +1,15 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.poppler-qt5: 0.24.2 -> 21.1.0
-Date: Tue, 27 Apr 2021 11:02:59 +0000
-Message-ID: <120798.rc621101752@nixpkgs.nixlore.dev>
-In-Reply-To: <120798.rc621083040@nixpkgs.nixlore.dev>
-References: <120798@nixpkgs.nixlore.dev> <120798.rc621083040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slither-analyzer: 0.7.0 -> 0.7.1
+Date: Tue, 27 Apr 2021 11:04:56 +0000
+Message-ID: <120845.merged.1619521496@nixpkgs.nixlore.dev>
+In-Reply-To: <120845@nixpkgs.nixlore.dev>
+References: <120845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120798#discussion_r621101752
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120845
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/poppler-qt5/default.nix b/pkgs/development/python-modules/poppler-qt5/default.nix
-> @@ -1,44 +1,87 @@
-> [...]
-> -      src = ./poppler-include-dir.patch;
-> -      poppler_include_dir = "${poppler.dev}/include/poppler";
-> -    })
-> +    # Fix for https://github.com/frescobaldi/python-poppler-qt5/issues/43
->      (fetchpatch {
-> -      url = "https://github.com/wbsoft/python-poppler-qt5/commit/faf4d1308f89560b0d849671226e3080dfc72e79.patch";
-> -      sha256 = "18krhh6wzsnpxzlzv02nginb1vralla8ai24zqk10nc4mj6fkj86";
-> +      url = "https://patch-diff.githubusercontent.com/raw/frescobaldi/python-poppler-qt5/pull/45.patch";
-
-Fixed
+Merged into master as 5ebffcc75372cc46900e0821721b48d81e934d84.
