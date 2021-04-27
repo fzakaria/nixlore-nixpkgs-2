@@ -1,27 +1,27 @@
-From: "chessai" <chessai@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] init duckling service
-Date: Tue, 27 Apr 2021 16:49:13 +0000
-Message-ID: <119672.rc621407661@nixpkgs.nixlore.dev>
-In-Reply-To: <119672.rc615243612@nixpkgs.nixlore.dev>
-References: <119672@nixpkgs.nixlore.dev> <119672.rc615243612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] iSCSI HA storage cluster/SAN: drbd, pacemaker, corosync, iSCSI LIO
+Date: Tue, 27 Apr 2021 16:53:04 +0000
+Message-ID: <119904.rc621410633@nixpkgs.nixlore.dev>
+In-Reply-To: <119904.rc621403758@nixpkgs.nixlore.dev>
+References: <119904@nixpkgs.nixlore.dev> <119904.rc621403758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119672#discussion_r621407661
-X-GitHub-Login: chessai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119904#discussion_r621410633
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/duckling.nix b/nixos/modules/services/misc/duckling.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/misc/logging/pacemaker/default.nix b/pkgs/misc/logging/pacemaker/default.nix
+> @@ -0,0 +1,89 @@
 > [...]
-> +        type = types.path;
-> +        default = "/var/lib/duckling";
-> +        description = ''
-> +          Directory to store duckling's logs.
-> +        '';
-> +      };
+> +, libxslt
+> +, pam
+> +, pkg-config
+> +, python3
 > +
-> +      package = mkOption {
+> +# Pacemaker is compiled twice, once with forOCR = true to extract its
+> +# OCF definitions for use in the ocf-resource-agents derivation, then
+> +# again with forOCR = false, where the ocf-resource-agents is provided
 
-You're right - removed
+thanks; fixed.
