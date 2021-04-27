@@ -1,39 +1,65 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libofx: 0.10.1 -> 0.10.2
-Date: Tue, 27 Apr 2021 06:41:34 +0000
-Message-ID: <120827.c827354715@nixpkgs.nixlore.dev>
-In-Reply-To: <120827@nixpkgs.nixlore.dev>
-References: <120827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libical: 3.0.9 -> 3.0.10
+Date: Tue, 27 Apr 2021 06:47:42 +0000
+Message-ID: <120826.c827357781@nixpkgs.nixlore.dev>
+In-Reply-To: <120826@nixpkgs.nixlore.dev>
+References: <120826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120827#issuecomment-827354715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120826#issuecomment-827357781
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120827` at ff8c5f06 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 120826` at dd6c14a8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages built successfully:
+  185 packages marked as broken and skipped:
 
-- gnucash
-- grisbi
-- homebank
-- kmymoney
-- libofx
+- gimpPlugins.exposureBlend
+- gimpPlugins.texturize
+- glimpsePlugins.exposureBlend
+- glimpsePlugins.texturize
+- gnokii
+- gnome3.gnome-books
+- gnome3.gnome-documents
+- gnunet-gtk
+- libsForQt512.akonadi-calendar
+- libsForQt512.akonadi-import-wizard
+- ...
 
---------
+  772 packages skipped due to time constraints:
 
-Result of `nixpkgs-review pr 120827` at ff8c5f06 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- adapta-gtk-theme
+- adoptopenjdk-icedtea-web
+- almanah
+- anydesk
+- apostrophe
+- appgate-sdp
+- aravis
+- arc-theme
+- areca
+- arx-libertatis
+- ...
 
-  6 packages built successfully:
+  16 packages built successfully:
 
-- gnucash
-- grisbi
-- homebank
-- kmymoney
-- libofx
-- skrooge
+- bluez (bluez5)
+- cwiid
+- libical
+- libnma
+- linuxPackages.xpadneo (linuxPackages_5_10.xpadneo)
+- networkmanager
+- obex_data_server
+- obexfs
+- obexftp
+- openobex
+- python38Packages.bleak
+- python38Packages.pybluez
+- python38Packages.python-dbusmock
+- ubertooth
+- urserver
+- wiiuse
 
   1 suggestion:
 
@@ -41,9 +67,9 @@ Result of `nixpkgs-review pr 120827` at ff8c5f06 run on x86_64-linux [1](https:/
 
 Package does not have a maintainer. Consider adding yourself?
 
-Near pkgs/development/libraries/libofx/default.nix:25:5:
+Near pkgs/development/libraries/libical/default.nix:92:3:
 ```
    |
-25 |     maintainers = [ ];
-   |     ^
+92 |   meta = with lib; {
+   |   ^
 ```
