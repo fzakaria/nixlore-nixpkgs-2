@@ -1,37 +1,25 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-score: 1.10.1 -> 1.11.0
-Date: Tue, 27 Apr 2021 07:48:42 +0000
-Message-ID: <120817.r645541610@nixpkgs.nixlore.dev>
-In-Reply-To: <120817@nixpkgs.nixlore.dev>
-References: <120817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-gitlab: 2.6.0 -> 2.7.1
+Date: Tue, 27 Apr 2021 07:51:37 +0000
+Message-ID: <120804.c827396357@nixpkgs.nixlore.dev>
+In-Reply-To: <120804@nixpkgs.nixlore.dev>
+References: <120804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120817#pullrequestreview-645541610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120804#issuecomment-827396357
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 120804` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/120817#issuecomment-827391551)
-- [ ] all depending packages build
-- [x] tested on x86_64
+  2 packages failed to build:
 
-```bash
-...ew/pr-120817]$ ./results/kube-score/bin/kube-score 
-Usage of kube-score:
-kube-score [action] --flags
+- python38Packages.criticality-score
+- python39Packages.criticality-score
 
-Actions:
-        score   Checks all files in the input, and gives them a score and recommendations
-        list    Prints a CSV list of all available score checks
-        version Print the version of kube-score
-        help    Print this message
+  2 packages built:
 
-Run "kube-score [action] --help" for more information about a particular command                      
-```
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- python38Packages.python-gitlab
+- python39Packages.python-gitlab
