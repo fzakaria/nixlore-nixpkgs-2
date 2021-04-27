@@ -1,15 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yle-dl: use latest ffmpeg
-Date: Tue, 27 Apr 2021 11:48:57 +0000
-Message-ID: <120773.merged.1619524137@nixpkgs.nixlore.dev>
-In-Reply-To: <120773@nixpkgs.nixlore.dev>
-References: <120773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains.rider: fix internal dotnet runtime/SDK
+Date: Tue, 27 Apr 2021 11:50:03 +0000
+Message-ID: <120589.rc621132701@nixpkgs.nixlore.dev>
+In-Reply-To: <120589.patch.bcf3e890a4d0@nixpkgs.nixlore.dev>
+References: <120589@nixpkgs.nixlore.dev> <120589.patch.bcf3e890a4d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120589#discussion_r621132701
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 745d6ecb4ed8e82a8382726df2eeff56b16f53bb.
+> diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+> @@ -1,6 +1,6 @@
+>  { lib, stdenv, callPackage, fetchurl
+>  , jdk, cmake, libxml2, zlib, python3, ncurses5
+
+```suggestion
+, jdk, cmake, zlib, python3
+```
