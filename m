@@ -1,44 +1,28 @@
-From: "wnklmnn" <wnklmnn@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jugglinglab: 1.2.1 -> 1.4.1 [WIP]
-Date: Tue, 27 Apr 2021 18:12:49 +0000
-Message-ID: <120757.c827810319@nixpkgs.nixlore.dev>
-In-Reply-To: <120757@nixpkgs.nixlore.dev>
-References: <120757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nsis: enable builds on darwin.
+Date: Tue, 27 Apr 2021 18:23:55 +0000
+Message-ID: <120903.rc621485078@nixpkgs.nixlore.dev>
+In-Reply-To: <120903.patch.97c3b52ec16b@nixpkgs.nixlore.dev>
+References: <120903@nixpkgs.nixlore.dev> <120903.patch.97c3b52ec16b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120757#issuecomment-827810319
-X-GitHub-Login: wnklmnn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120903#discussion_r621485078
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Actually, it turns out that the new version uses OR-tools, which seems to be unavailable for Java in NixOS. I guess we need to package OR-tools first...
+> diff --git a/pkgs/development/tools/nsis/default.nix b/pkgs/development/tools/nsis/default.nix
+> @@ -28,30 +29,34 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    nativeBuildInputs = [ sconsPackages.scons_3_1_2 ];
+> -  buildInputs = [ zlib ];
+> +  buildInputs = [ zlib libiconv ];
+> +
+> +  preBuild = (if stdenv.isLinux then ''
 
-I've noticed that on aswell. I also naively tried adding 'jkd' and 'maven' to the dependencies of or-tools and adding 'package_java'  as a build target. Sadly I does not seem to be that easy :(
-
-nix-build or-tools with jdk and maven
-```
-[INFO] Scanning for projects...
-[INFO]
-[INFO] --------------< com.google.ortools:ortools-linux-x86-64 >---------------
-[INFO] Building com.google.ortools:ortools-linux-x86-64 8.1.9999
-[INFO] --------------------------------[ jar ]---------------------------------
-Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-source-plugin/3.2.0/maven-source-plugin-3.2.0.pom
-[INFO] ------------------------------------------------------------------------
-[INFO] BUILD FAILURE
-[INFO] ------------------------------------------------------------------------
-[INFO] Total time:  0.247 s
-[INFO] Finished at: 2021-04-27T14:29:53Z
-[INFO] ------------------------------------------------------------------------
-[ERROR] Plugin org.apache.maven.plugins:maven-source-plugin:3.2.0 or one of its dependencies could not be resolved: Failed to read artifact descriptor for org.apache.maven.plugins:maven-source-plugin:jar:3.2.0: Could not transfer artifact org.apache.maven.plugins:maven-source-plugin:pom:3.2.0 from/to central (https://repo.maven.apache.org/maven2): Transfer failed for https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-source-plugin/3.2.0/maven-source-plugin-3.2.0.pom: Unknown host repo.maven.apache.org: Name or service not known -> [Help 1]
-[ERROR]
-[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
-[ERROR] Re-run Maven using the -X switch to enable full debug logging.
-[ERROR]
-[ERROR] For more information about the errors and possible solutions, please read the following articles:
-[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/PluginResolutionException
-make: *** [makefiles/Makefile.java.mk:401: temp_java/ortools-linux-x86-64/timestamp] Error 1
-make: *** Waiting for unfinished jobs....
-builder for '/nix/store/bv0y4zdk9yjy4kwjzndan6wma85lh70a-or-tools-8.1.drv' failed with exit code 2
-error: build of '/nix/store/bv0y4zdk9yjy4kwjzndan6wma85lh70a-or-tools-8.1.drv' failed
+You could use `lib.optionalString` here like so:
+```suggestion
+  preBuild = lib.optionalString stdenv.isLinux ''
 ```
