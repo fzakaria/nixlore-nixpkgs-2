@@ -1,27 +1,17 @@
-From: "French-isotope" <French-isotope@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.fbtftp: init at 0.4
-Date: Tue, 27 Apr 2021 15:01:57 +0000
-Message-ID: <120871.rc621296756@nixpkgs.nixlore.dev>
-In-Reply-To: <120871.rc621256185@nixpkgs.nixlore.dev>
-References: <120871@nixpkgs.nixlore.dev> <120871.rc621256185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pipewire: 0.3.25 -> 0.3.26
+Date: Tue, 27 Apr 2021 15:04:22 +0000
+Message-ID: <120833.c827678429@nixpkgs.nixlore.dev>
+In-Reply-To: <120833@nixpkgs.nixlore.dev>
+References: <120833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120871#discussion_r621296756
-X-GitHub-Login: French-isotope
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120833#issuecomment-827678429
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fbtftp/default.nix b/pkgs/development/python-modules/fbtftp/default.nix
-> @@ -0,0 +1,19 @@
-> [...]
-> +    sha256 = "0qbfwk2qbbv8z0mf3hyykkp32lisv7g64w26ki7rf8nifj2lgnn6";
-> +  };
-> +  
-> +  meta = {
-> +    description = "Facebook's implementation of a dynamic TFTP server framework";
-> +    homepage = "https://github.com/facebook/fbtftp";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ guibou french-isotope ];
+@balsoft Sure, I'm fine either way :)
 
-Ok I see the problem, I will see how to fix my mistake, thank you
+@jansol I'm not really sure what you mean by that - since the keys are set by the user directly, there isn't much we can do if the schema changes, right? Am I missing something?
