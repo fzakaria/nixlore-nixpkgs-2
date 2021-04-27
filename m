@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: 90.0.4430.85 -> 90.0.4430.93
-Date: Tue, 27 Apr 2021 13:47:02 +0000
-Message-ID: <120867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: 90.0.4430.85 -> 90.0.4430.93
+Date: Tue, 27 Apr 2021 13:47:03 +0000
+Message-ID: <120867.patch.d6bd81637076@nixpkgs.nixlore.dev>
+In-Reply-To: <120867@nixpkgs.nixlore.dev>
+References: <120867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120867/commits/d6bd81637076f14e19d7851b9b95b58e61c17404
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +19,23 @@ This update includes 9 security fixes.
 CVEs:
 CVE-2021-21227 CVE-2021-21232 CVE-2021-21233 CVE-2021-21228
 CVE-2021-21229 CVE-2021-21230 CVE-2021-21231
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120867
-base-commit: bb80d578e8ad3cb5a607f468ac00cc546d0396dc
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 21d54f7733d9..c9ec1931c546 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -1,8 +1,8 @@
+ {
+   "stable": {
+-    "version": "90.0.4430.85",
+-    "sha256": "08j9shrc6p0vpa3x7av7fj8wapnkr7h6m8ag1gh6gaky9d6mki81",
+-    "sha256bin64": "0li9w6zfsmx5r90jm5v5gfv3l2a76jndg6z5jvb9yx9xvrp9gpir",
++    "version": "90.0.4430.93",
++    "sha256": "0zimr975vp0v12zz1nqjwag3f0q147wrmdhpzgi4yf089rgwfbjk",
++    "sha256bin64": "1vifcrrfv69i0q7qnnml43xr0c20bi22hfw6lygq3k2x70zdzgl6",
+     "deps": {
+       "gn": {
+         "version": "2021-02-09",
