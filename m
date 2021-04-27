@@ -1,29 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastd: fix build on aarch64
-Date: Tue, 27 Apr 2021 19:43:55 +0000
-Message-ID: <120859.rc621547383@nixpkgs.nixlore.dev>
-In-Reply-To: <120859.patch.f2a5083dc7f9@nixpkgs.nixlore.dev>
-References: <120859@nixpkgs.nixlore.dev> <120859.patch.f2a5083dc7f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] rt: 4.4.4 -> 5.0.1
+Date: Tue, 27 Apr 2021 19:44:39 +0000
+Message-ID: <120926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120859#discussion_r621547383
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120926
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/fastd/default.nix b/pkgs/tools/networking/fastd/default.nix
-> @@ -12,8 +23,27 @@ stdenv.mkDerivation rec {
-> [...]
-> +    libcap
-> +    libsodium
-> +    libuecc
-> +    openssl
-> +  ];
-> +
-> +  # some options are only available on x86
-> +  mesonFlags = lib.optionals (!stdenv.isx86_64 && !stdenv.isi686) [
+###### Motivation for this change
 
-```suggestion
-  mesonFlags = lib.optionals (!stdenv.isx86) [
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120926
+base-commit: d9f8fa15602f9cfb31e0d69dff7d0101c0112d10
