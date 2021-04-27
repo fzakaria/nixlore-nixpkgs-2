@@ -1,17 +1,17 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kustomize: 4.0.5 -> 4.1.2
-Date: Tue, 27 Apr 2021 09:26:28 +0000
-Message-ID: <120818.r645638115@nixpkgs.nixlore.dev>
-In-Reply-To: <120818@nixpkgs.nixlore.dev>
-References: <120818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Deterministic stdenv
+Date: Tue, 27 Apr 2021 09:28:13 +0000
+Message-ID: <120775.r645639830@nixpkgs.nixlore.dev>
+In-Reply-To: <120775@nixpkgs.nixlore.dev>
+References: <120775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120818#pullrequestreview-645638115
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120775#pullrequestreview-645639830
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: zaninime <zaninime@users.noreply.github.com>
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
