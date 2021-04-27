@@ -1,17 +1,27 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pipewire: 0.3.25 -> 0.3.26
-Date: Tue, 27 Apr 2021 11:39:30 +0000
-Message-ID: <120833.c827539932@nixpkgs.nixlore.dev>
-In-Reply-To: <120833@nixpkgs.nixlore.dev>
-References: <120833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.meshtastic: init at 1.2.30
+Date: Tue, 27 Apr 2021 11:40:19 +0000
+Message-ID: <120766.rc621126416@nixpkgs.nixlore.dev>
+In-Reply-To: <120766.patch.92d26e18f4ea@nixpkgs.nixlore.dev>
+References: <120766@nixpkgs.nixlore.dev> <120766.patch.92d26e18f4ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120833#issuecomment-827539932
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120766#discussion_r621126416
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would be OK with any way to get 0.3.26 in nixpkgs, I just really wanted hardware volume to work :)
+> diff --git a/pkgs/development/python-modules/pygatt/default.nix b/pkgs/development/python-modules/pygatt/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    mock
+> +    nose
+> +    pytestCheckHook
+> +  ];
+> +
+> +  postPatch = ''
+> +    # Not support for Python < 3.4
+> +    substituteInPlace setup.py --replace "'enum-compat'" ""
 
-If you want to, I can close my PR and just merge yours.
+Can you fill an upstream PR to include a python version constraint?
