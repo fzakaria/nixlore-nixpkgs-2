@@ -1,42 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitui: 0.14.0 -> 0.15.0
-Date: Tue, 27 Apr 2021 22:35:28 +0000
-Message-ID: <120946.patch.ecdb56b7b2b6@nixpkgs.nixlore.dev>
-In-Reply-To: <120946@nixpkgs.nixlore.dev>
-References: <120946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcsfuse: 0.34.1 -> 0.35.0
+Date: Tue, 27 Apr 2021 22:36:41 +0000
+Message-ID: <120945.c827990204@nixpkgs.nixlore.dev>
+In-Reply-To: <120945@nixpkgs.nixlore.dev>
+References: <120945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120946/commits/ecdb56b7b2b633f1af7d39fc1809d3e07fb33e94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120945#issuecomment-827990204
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/gitui/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 120945` at 91b89c33 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gitui/default.nix b/pkgs/applications/version-management/git-and-tools/gitui/default.nix
-index 551db33b0108..09587daf3944 100644
---- a/pkgs/applications/version-management/git-and-tools/gitui/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gitui/default.nix
-@@ -1,16 +1,16 @@
- { lib, stdenv, rustPlatform, fetchFromGitHub, libiconv, perl, python3, Security, AppKit, openssl, xclip }:
- rustPlatform.buildRustPackage rec {
-   pname = "gitui";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "extrawurst";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1ymvvmryzv5is535bjg8h9p7gsxygyawnpyd0hicdrdiwml5mgsq";
-+    sha256 = "sha256-KJXYkOHR50Zap0Ou+jVi09opHuZBfHN/ToZbasZ3IE4=";
-   };
- 
--  cargoSha256 = "14hf3xkdvk2mgag5pzai5382h3g79fq76s0p9pj8q9v8q21wg6pr";
-+  cargoSha256 = "sha256-N6Yr+TqxWwl/6SgjizIyZJoVsjn/R9yjxUKCqwt8UJg=";
- 
-   nativeBuildInputs = [ python3 perl ];
-   buildInputs = [ openssl ]
+  1 package built successfully:
+
+- gcsfuse
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/filesystems/gcsfuse/default.nix:30:5:
+```
+   |
+30 |     maintainers = [];
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 120945` at 91b89c33 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- gcsfuse
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/filesystems/gcsfuse/default.nix:30:5:
+```
+   |
+30 |     maintainers = [];
+   |     ^
+```
