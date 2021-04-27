@@ -1,43 +1,44 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] perlPackages.ShellGuess: init at 0.09
-Date: Tue, 27 Apr 2021 19:44:49 +0000
-Message-ID: <120926.patch.f5ca6ee3b781@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] perlPackages.TextWordDiff: init at 0.09
+Date: Tue, 27 Apr 2021 19:44:50 +0000
+Message-ID: <120926.patch.ea394426df55@nixpkgs.nixlore.dev>
 In-Reply-To: <120926@nixpkgs.nixlore.dev>
 References: <120926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120926/commits/f5ca6ee3b781454a53487b8576087e363a10d278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120926/commits/ea394426df55e74745292eb44d6ed44fbe33c899
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index ce5d4c69027b..db75fd03e0e7 100644
+index db75fd03e0e7..2cee53ef5093 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -19199,6 +19199,20 @@ let
-     };
+@@ -22364,6 +22364,21 @@ let
+     propagatedBuildInputs = [ URI ];
    };
  
-+  ShellGuess = buildPerlPackage {
-+    pname = "Shell-Guess";
++  TextWordDiff = buildPerlPackage {
++    pname = "Text-WordDiff";
 +    version = "0.09";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/P/PL/PLICEASE/Shell-Guess-0.09.tar.gz";
-+      sha256 = "4069fa2637e443118ed956d710231d166823d23b2a64eb87b8a46872e865a12b";
++      url = "mirror://cpan/authors/id/T/TI/TIMK/Text-WordDiff-0.09.tar.gz";
++      sha256 = "fee699ca763adca2f4e18f4a8a836fd2102bc2820af708f8eb43356d5ae0d50e";
 +    };
++    propagatedBuildInputs = [ AlgorithmDiff HTMLParser ];
 +    meta = {
-+      homepage = https://metacpan.org/pod/Shell::Guess;
-+      description = "Make an educated guess about the shell in use";
++      homepage = https://metacpan.org/release/Text-WordDiff;
++      description = "Track changes between documents";
 +      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   StringToIdentifierEN = buildPerlPackage {
-     pname = "String-ToIdentifier-EN";
-     version = "0.12";
+   TextWrapI18N = buildPerlPackage {
+     pname = "Text-WrapI18N";
+     version = "0.06";
