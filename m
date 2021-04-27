@@ -1,27 +1,35 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restream: init at 1.1
-Date: Tue, 27 Apr 2021 20:41:50 +0000
-Message-ID: <120596.rc621585246@nixpkgs.nixlore.dev>
-In-Reply-To: <120596.rc619865697@nixpkgs.nixlore.dev>
-References: <120596@nixpkgs.nixlore.dev> <120596.rc619865697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] undistract-me: init at unstable-2020-08-09
+Date: Tue, 27 Apr 2021 20:42:56 +0000
+Message-ID: <120800.rc621585984@nixpkgs.nixlore.dev>
+In-Reply-To: <120800.patch.62a78fc36134@nixpkgs.nixlore.dev>
+References: <120800@nixpkgs.nixlore.dev> <120800.patch.62a78fc36134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120596#discussion_r621585246
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120800#discussion_r621585984
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/remarkable/reStream/default.nix b/pkgs/applications/misc/remarkable/reStream/default.nix
-> @@ -0,0 +1,50 @@
+> diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
+> @@ -123,20 +129,24 @@ in
 > [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    # make the output directory
-> +    mkdir -p $out/bin
-> +
-> +    # copy the reMarkable ARM binary to the output directory
-> +    cp ${src}/restream.arm.static $out/bin
+> -      enableCompletion = mkOption {
+> -        default = true;
+> -        description = ''
+> -          Enable Bash completion for all interactive bash shells.
+> -        '';
+> -        type = types.bool;
+> -      };
+> +      enableCompletion = mkEnableOption "Bash completion for all interactive bash shells";
 
-I do not know.
+This was default `true`, so you are going to have to something like:
+
+```suggestion
+      enableCompletion = mkEnableOption "Bash completion for all interactive bash shells" // {
+        default = true;
+      };
+```
+
+to preserve backwards compatibility
