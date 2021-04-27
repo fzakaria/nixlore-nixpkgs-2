@@ -1,29 +1,33 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyu2f: 0.1.4 -> 0.1.5a
-Date: Tue, 27 Apr 2021 19:03:12 +0000
-Message-ID: <120904.rc621512711@nixpkgs.nixlore.dev>
-In-Reply-To: <120904.patch.16c8941c1325@nixpkgs.nixlore.dev>
-References: <120904@nixpkgs.nixlore.dev> <120904.patch.16c8941c1325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openmpi: 4.1.0 -> 4.1.1
+Date: Tue, 27 Apr 2021 19:06:02 +0000
+Message-ID: <120919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120904#discussion_r621512711
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120919
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyu2f/default.nix b/pkgs/development/python-modules/pyu2f/default.nix
-> @@ -1,34 +1,35 @@
-> [...]
-> -  postPatch = lib.optionalString stdenv.isLinux ''
-> -    rm pyu2f/tests/hid/macos_test.py
-> -  '';
-> -
->    propagatedBuildInputs = [ six ];
->  
-> -  checkInputs = [ pytest mock pyfakefs unittest2 ];
-> +  checkInputs = [ mock pyfakefs pytest unittest2 ];
+###### Motivation for this change
+Bugfix release: https://raw.githubusercontent.com/open-mpi/ompi/v4.1.x/NEWS
 
-Could this be reduced to ``checkInputs = [ pytestCheckHook pyfakefs mock ];``? Could also remove the custom ``checkPhase``.
+###### Things done
+Build some direct depencies.
 
-Unittest2 is only needed for python < 2.7, and mock is only needed for python < 3.3.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120919
+base-commit: a062505e10e3b65bcdc8638e4e4a379f49541ab0
