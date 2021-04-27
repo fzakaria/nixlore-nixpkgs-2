@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform_0_15: 0.15.0 -> 0.15.1
-Date: Tue, 27 Apr 2021 08:06:32 +0000
-Message-ID: <120786.c827406640@nixpkgs.nixlore.dev>
-In-Reply-To: <120786@nixpkgs.nixlore.dev>
-References: <120786@nixpkgs.nixlore.dev>
+Subject: Re: Automatically formatting nixpkgs
+Date: Tue, 27 Apr 2021 08:08:05 +0000
+Message-ID: <120832.c827407758@nixpkgs.nixlore.dev>
+In-Reply-To: <120832@nixpkgs.nixlore.dev>
+References: <120832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120786#issuecomment-827406640
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120832#issuecomment-827407758
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can I trouble @Chili-Man to remove me as a maintainer for terraform while at it?
+Discourse topic https://discourse.nixos.org/t/formatting-rules-for-nixpkgs/2233.
