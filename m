@@ -1,31 +1,36 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] khal: 0.10.2 -> 0.10.3
-Date: Tue, 27 Apr 2021 19:07:44 +0000
-Message-ID: <120920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] khal: 0.10.2 -> 0.10.3
+Date: Tue, 27 Apr 2021 19:07:45 +0000
+Message-ID: <120920.patch.7e47f02dcc8e@nixpkgs.nixlore.dev>
+In-Reply-To: <120920@nixpkgs.nixlore.dev>
+References: <120920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120920/commits/7e47f02dcc8e761f486a748b2788d626e4dd9588
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120920
-base-commit: cf9bf19bf32f8866b19fca02705e02be204a601d
+ pkgs/applications/misc/khal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
+index 7bd4a3bbf7f5..97d01a1e1b5f 100644
+--- a/pkgs/applications/misc/khal/default.nix
++++ b/pkgs/applications/misc/khal/default.nix
+@@ -2,11 +2,11 @@
+ 
+ with python3.pkgs; buildPythonApplication rec {
+   pname = "khal";
+-  version = "0.10.2";
++  version = "0.10.3";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "11qhrga44knlnp88py9p547d4nr5kn041d2nszwa3dqw7mf22ks9";
++    sha256 = "sha256-L92PwU/ll+Wn1unGPHho2WC07QIbVjxoSnHwcJDtpDI=";
+   };
+ 
+   patches = [
