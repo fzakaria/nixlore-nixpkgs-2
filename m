@@ -1,24 +1,34 @@
-From: "evalexpr" <evalexpr@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsh-z: init at unstable-2021-02-15
-Date: Tue, 27 Apr 2021 13:55:42 +0000
-Message-ID: <120733.rc621233388@nixpkgs.nixlore.dev>
-In-Reply-To: <120733.rc621180345@nixpkgs.nixlore.dev>
-References: <120733@nixpkgs.nixlore.dev> <120733.rc621180345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.09] phpPackages.composer: 1.10.8 -> 1.10.22, 2.0.12 -> 2.0.13
+Date: Tue, 27 Apr 2021 13:58:49 +0000
+Message-ID: <120869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120733#discussion_r621233388
-X-GitHub-Login: evalexpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120869
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -11378,4 +11378,14 @@
->      github = "zupo";
->      githubId = 311580;
->    };
-> +  evalexpr = {
+###### Motivation for this change
 
-This is already in a separate commit, do you mean a separate PR?
+A security issue has been identified: https://blog.packagist.com/composer-command-injection-vulnerability/
+20.09 version of #120855
 
-None of the maintainers above my one are in alphabetical order FWIW but I have put my one where it belongs.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120869
+base-commit: 12896610990a47fa6e4c94f40eaa3bd893afbd18
