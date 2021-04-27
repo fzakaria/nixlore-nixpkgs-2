@@ -1,31 +1,17 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.poetry: unbreak
-Date: Tue, 27 Apr 2021 15:14:00 +0000
-Message-ID: <120876.patch.29a5f2e27b97@nixpkgs.nixlore.dev>
-In-Reply-To: <120876@nixpkgs.nixlore.dev>
-References: <120876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spyder: mark as broken
+Date: Tue, 27 Apr 2021 15:14:30 +0000
+Message-ID: <120868.c827689263@nixpkgs.nixlore.dev>
+In-Reply-To: <120868@nixpkgs.nixlore.dev>
+References: <120868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120876/commits/29a5f2e27b97f8e9faf1cc3016b02557a8e34e09
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120868#issuecomment-827689263
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/poetry/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+So spyder has been updated twice with a missing dependency that we don't even have in nixpkgs yet (the textdistance dependency was introduced in 4.2.1)?  These mass-updates are getting a bit out of hand..
 
-diff --git a/pkgs/development/python-modules/poetry/default.nix b/pkgs/development/python-modules/poetry/default.nix
-index 51e95efbee50..ad043e9f59e0 100644
---- a/pkgs/development/python-modules/poetry/default.nix
-+++ b/pkgs/development/python-modules/poetry/default.nix
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-      --replace 'importlib-metadata = {version = "^1.6.0", python = "<3.8"}' \
--       'importlib-metadata = {version = ">=1.6,<2", python = "<3.8"}' \
-+       'importlib-metadata = {version = ">=1.6", python = "<3.8"}' \
-      --replace 'version = "^21.2.0"' 'version = ">=21.2"'
-   '';
- 
+Could you package textdistance instead of marking spyder broken?
