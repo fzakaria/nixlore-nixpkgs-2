@@ -1,27 +1,34 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tela-icon-theme: init at 2021-01-21
-Date: Tue, 27 Apr 2021 12:50:30 +0000
-Message-ID: <120660.rc621176639@nixpkgs.nixlore.dev>
-In-Reply-To: <120660.patch.1975e5a3262e@nixpkgs.nixlore.dev>
-References: <120660@nixpkgs.nixlore.dev> <120660.patch.1975e5a3262e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arrow-cpp: 3.0.0 -> 4.0.0
+Date: Tue, 27 Apr 2021 12:50:45 +0000
+Message-ID: <120854.rc621176828@nixpkgs.nixlore.dev>
+In-Reply-To: <120854.patch.f5704c862d31@nixpkgs.nixlore.dev>
+References: <120854@nixpkgs.nixlore.dev> <120854.patch.f5704c862d31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120660#discussion_r621176639
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120854#discussion_r621176828
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/tela-icon-theme/default.nix b/pkgs/data/icons/tela-icon-theme/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/development/libraries/xsimd/default.nix b/pkgs/development/libraries/xsimd/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +    runHook postInstall
-> +  '';
 > +
-> +  meta = with lib; {
-> +    description = "A flat colorful Design icon theme";
-> +    homepage = "https://github.com/vinceliuice/tela-icon-theme";
-> +    license = licenses.gpl3Plus;
-> +    maintainers = with maintainers; [ figsoda ];
+> +stdenv.mkDerivation rec {
+> +  pname = "xsimd";
+> +  version = "7.5.0";
+> +  src = fetchFromGitHub {
+> +    owner  = "xtensor-stack";
+> +    repo   = "xsimd";
+> +    rev    = "${version}";
 
-Platform is missing.
+```suggestion
+  version = "7.5.0";
+
+  src = fetchFromGitHub {
+    owner = "xtensor-stack";
+    repo = "xsimd";
+    rev = version;
+```
