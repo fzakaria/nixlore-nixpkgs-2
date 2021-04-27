@@ -1,32 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python3Packages.angr: 9.0.6852 -> 9.0.6885 and dependencies
-Date: Tue, 27 Apr 2021 20:22:19 +0000
-Message-ID: <120931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.archinfo: 9.0.6852 -> 9.0.6885
+Date: Tue, 27 Apr 2021 20:22:20 +0000
+Message-ID: <120931.patch.3c6aaded1e90@nixpkgs.nixlore.dev>
+In-Reply-To: <120931@nixpkgs.nixlore.dev>
+References: <120931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120931/commits/3c6aaded1e900a567371d7709ad158eea0dabe35
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 9.0.6885
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120931
-base-commit: 093c7395732496848b7c89eb0210151a8744ed92
+ pkgs/development/python-modules/archinfo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
+index 7802df99ebed..3a5db77cd476 100644
+--- a/pkgs/development/python-modules/archinfo/default.nix
++++ b/pkgs/development/python-modules/archinfo/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "archinfo";
+-  version = "9.0.6852";
++  version = "9.0.6885";
+ 
+   src = fetchFromGitHub {
+     owner = "angr";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-NlL/uRI568HYkt8T2kuzyHNXpWybOLbFduE+1dzm4Qo=";
++    sha256 = "sha256-j0Hxao04ctcV8xCjQjzyQEM4Y3VCFRPuEc9NIhDRut0=";
+   };
+ 
+   checkInputs = [
