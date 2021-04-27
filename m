@@ -1,35 +1,30 @@
 From: "French-isotope" <83166352+French-isotope@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] Add *French-isotope* to maintainer-list
-Date: Tue, 27 Apr 2021 14:04:12 +0000
-Message-ID: <120871.patch.ee4ed0816cb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] Correcting username French-isotope
+Date: Tue, 27 Apr 2021 14:04:13 +0000
+Message-ID: <120871.patch.703cc6f7d0ec@nixpkgs.nixlore.dev>
 In-Reply-To: <120871@nixpkgs.nixlore.dev>
 References: <120871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120871/commits/ee4ed0816cb7ea53821c0d59fe560347166c349d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120871/commits/703cc6f7d0ecee3c25d4ca75aea9187e6099d46a
 X-GitHub-Login: French-isotope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/fbtftp/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ee12b1a24db3..f4a472a53f81 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3447,6 +3447,12 @@
-     githubId = 13279982;
-     name = "freezeboy";
+diff --git a/pkgs/development/python-modules/fbtftp/default.nix b/pkgs/development/python-modules/fbtftp/default.nix
+index 17e3fd3ed104..67c961595c62 100644
+--- a/pkgs/development/python-modules/fbtftp/default.nix
++++ b/pkgs/development/python-modules/fbtftp/default.nix
+@@ -14,6 +14,6 @@ buildPythonPackage rec {
+     description = "Facebook's implementation of a dynamic TFTP server framework";
+     homepage = "https://github.com/facebook/fbtftp";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ guibou french-isotope ];
++    maintainers = with lib.maintainers; [ guibou French-isotope ];
    };
-+  French-isotope = {
-+    email = "french.isotope@gmail.com";
-+    github = "French-isotope";
-+    githubId = 83166352;
-+    name = "French Isotope";
-+  };  
-   Fresheyeball = {
-     email = "fresheyeball@gmail.com";
-     github = "Fresheyeball";
+ }
