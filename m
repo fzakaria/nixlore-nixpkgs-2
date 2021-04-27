@@ -1,33 +1,46 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openmpi: 4.1.0 -> 4.1.1
-Date: Tue, 27 Apr 2021 19:06:02 +0000
-Message-ID: <120919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openmpi: 4.1.0 -> 4.1.1
+Date: Tue, 27 Apr 2021 19:06:03 +0000
+Message-ID: <120919.patch.a48b4f408872@nixpkgs.nixlore.dev>
+In-Reply-To: <120919@nixpkgs.nixlore.dev>
+References: <120919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120919/commits/a48b4f4088726c09978aa04d08a1252a09766167
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bugfix release: https://raw.githubusercontent.com/open-mpi/ompi/v4.1.x/NEWS
-
-###### Things done
-Build some direct depencies.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120919
-base-commit: a062505e10e3b65bcdc8638e4e4a379f49541ab0
+ pkgs/development/libraries/openmpi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
+index 46b2748cad98..2df08426368d 100644
+--- a/pkgs/development/libraries/openmpi/default.nix
++++ b/pkgs/development/libraries/openmpi/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchpatch, gfortran, perl, libnl
++{ lib, stdenv, fetchurl, gfortran, perl, libnl
+ , rdma-core, zlib, numactl, libevent, hwloc, targetPackages, symlinkJoin
+ , libpsm2, libfabric, pmix, ucx
+ 
+@@ -18,7 +18,7 @@
+ assert !cudaSupport || cudatoolkit != null;
+ 
+ let
+-  version = "4.1.0";
++  version = "4.1.1";
+ 
+   cudatoolkit_joined = symlinkJoin {
+     name = "${cudatoolkit.name}-unsplit";
+@@ -30,7 +30,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = with lib.versions; fetchurl {
+     url = "https://www.open-mpi.org/software/ompi/v${major version}.${minor version}/downloads/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-c4Zvt3CQgZtqjIXLhTljjTfWh3RVglt04onWR6Of1bU=";
++    sha256 = "1nkwq123vvmggcay48snm9qqmrh0bdzpln0l1jnp26niidvplkz2";
+   };
+ 
+   postPatch = ''
