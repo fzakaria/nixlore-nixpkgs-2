@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_12: Finalize reorganizing the files
-Date: Tue, 27 Apr 2021 20:09:39 +0000
-Message-ID: <120506.c827896657@nixpkgs.nixlore.dev>
-In-Reply-To: <120506@nixpkgs.nixlore.dev>
-References: <120506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elan: 0.11.0 -> 1.0.0
+Date: Tue, 27 Apr 2021 20:52:13 +0000
+Message-ID: <120177.merged.1619556733@nixpkgs.nixlore.dev>
+In-Reply-To: <120177@nixpkgs.nixlore.dev>
+References: <120177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120506#issuecomment-827896657
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120177
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos I have a rather large cleanup I'm doing in https://github.com/NixOS/nixpkgs/pull/111487. I have normalized many things already. I just would rather this be normalized separately than make that one even bigger.
+Merged into master as a062505e10e3b65bcdc8638e4e4a379f49541ab0.
