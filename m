@@ -1,41 +1,17 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 90.0.4430.85 -> 90.0.4430.93
-Date: Tue, 27 Apr 2021 13:47:03 +0000
-Message-ID: <120867.patch.d6bd81637076@nixpkgs.nixlore.dev>
-In-Reply-To: <120867@nixpkgs.nixlore.dev>
-References: <120867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protontricks: 1.4.4 -> 1.5.0
+Date: Tue, 27 Apr 2021 13:50:06 +0000
+Message-ID: <120612.c827622122@nixpkgs.nixlore.dev>
+In-Reply-To: <120612@nixpkgs.nixlore.dev>
+References: <120612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120867/commits/d6bd81637076f14e19d7851b9b95b58e61c17404
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120612#issuecomment-827622122
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2021/04/stable-channel-update-for-desktop_26.html
+@SuperSandro2000 Hmm, the only changes that are unnecessary are the unused legacy runtime functions that I removed (their purpose is replaced by the fhs environment setup by `steam-run`). Although, I removed those functions in the previous patch, so keeping them in would make the diff bigger.
 
-This update includes 9 security fixes.
-
-CVEs:
-CVE-2021-21227 CVE-2021-21232 CVE-2021-21233 CVE-2021-21228
-CVE-2021-21229 CVE-2021-21230 CVE-2021-21231
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 21d54f7733d9..c9ec1931c546 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "90.0.4430.85",
--    "sha256": "08j9shrc6p0vpa3x7av7fj8wapnkr7h6m8ag1gh6gaky9d6mki81",
--    "sha256bin64": "0li9w6zfsmx5r90jm5v5gfv3l2a76jndg6z5jvb9yx9xvrp9gpir",
-+    "version": "90.0.4430.93",
-+    "sha256": "0zimr975vp0v12zz1nqjwag3f0q147wrmdhpzgi4yf089rgwfbjk",
-+    "sha256bin64": "1vifcrrfv69i0q7qnnml43xr0c20bi22hfw6lygq3k2x70zdzgl6",
-     "deps": {
-       "gn": {
-         "version": "2021-02-09",
+The diff probably looks so big because upstream changed so much in 1.5.0. Maybe it would be easier to just look through just the patch file instead of the diff between the old and new patch file?
