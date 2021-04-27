@@ -1,15 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonarr: 3.0.5.1144 -> 3.0.6.1196
-Date: Tue, 27 Apr 2021 13:37:40 +0000
-Message-ID: <120632.merged.1619530660@nixpkgs.nixlore.dev>
-In-Reply-To: <120632@nixpkgs.nixlore.dev>
-References: <120632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [20.09] strace: 5.8 -> 5.12
+Date: Tue, 27 Apr 2021 13:38:23 +0000
+Message-ID: <120864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120632
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120864
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00b2194c832efe7f0503b71231068cb5b5903831.
+###### Motivation for this change
+
+Backports strace updates up to #120769
+
+> Added a 9.needs: port to stable label because new kernel minors get backported to stable and each strace release (including this one) adds support for e.g. newly added syscalls, so a new strace may be useful there as well.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+(cherry picked from commit 3f01bf51e78efc59d445bf792d29b2dd535c2acf)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120864
+base-commit: d4e7af972158a14ebdd9c828b1c2e07e2ce7ef1c
