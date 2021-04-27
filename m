@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bisq: init at 1.7.0
-Date: Tue, 27 Apr 2021 09:47:02 +0000
-Message-ID: <119038.rc621049291@nixpkgs.nixlore.dev>
+Date: Tue, 27 Apr 2021 13:02:22 +0000
+Message-ID: <119038.c827589040@nixpkgs.nixlore.dev>
 In-Reply-To: <119038@nixpkgs.nixlore.dev>
 References: <119038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119038#discussion_r621049291
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119038#issuecomment-827589040
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/bisq-desktop/grpc-java.nix b/pkgs/applications/blockchains/bisq-desktop/grpc-java.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenv, lib, fetchurl, autoPatchelfHook }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "protoc-gen-grpc-java";
-
-```suggestion
-  pname = "protoc-gen-grpc-java";
-```
+When using `fetchFromGithub`, does the option `fetchLFS` affect the SHA256 of the derivation? If so, that's going to be a problem because the content pulled using Git LFS can change independently from the source code. I'm facing a hash mismatch out of the blue, and I suspect it's because the P2P data that's pulled in using Git LFS has changed.
