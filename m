@@ -1,67 +1,31 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "netcrns" <netcrns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: 1.8.6 -> 2.0.1
-Date: Tue, 27 Apr 2021 12:33:03 +0000
-Message-ID: <120049.rc621162980@nixpkgs.nixlore.dev>
-In-Reply-To: <120049.rc619910250@nixpkgs.nixlore.dev>
-References: <120049@nixpkgs.nixlore.dev> <120049.rc619910250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sozu: 0.11.56 -> 0.12.0, nixos/sozu: init
+Date: Tue, 27 Apr 2021 12:50:02 +0000
+Message-ID: <120010.rc621176231@nixpkgs.nixlore.dev>
+In-Reply-To: <120010.rc621162317@nixpkgs.nixlore.dev>
+References: <120010@nixpkgs.nixlore.dev> <120010.rc621162317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120049#discussion_r621162980
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120010#discussion_r621176231
+X-GitHub-Login: netcrns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
-> @@ -1,40 +1,67 @@
+> diff --git a/nixos/modules/services/networking/sozu.nix b/nixos/modules/services/networking/sozu.nix
+> @@ -0,0 +1,304 @@
 > [...]
-> +      "-X ${package_url}.version=${version}"
-> +      "-X ${package_url}.buildDate=unknown"
-> +      "-X ${package_url}.gitCommit=${commit}"
-> +      "-X ${package_url}.gitTag=${tag}"
-> +      "-X ${package_url}.gitTreeState=clean"
-> +    ];
+> +      description = "Sozu Daemon User";
+> +      isSystemUser = true;
+> +    };
 > +
-> +  doCheck = false; # If enabled errors as: https://gist.github.com/superherointj/fe06eeba58ed19b5569cef495b18697c
+> +  };
+> +
+> +  meta = with lib; {
+> +    maintainers = with maintainer; [ netcrns ];
 
-It worked until new error: `missing "ks" executable file not found in $PATH`
-Ksonnet (https://github.com/ksonnet/ksonnet) is missing in nixpkgs.
-https://termbin.com/0lrq
+> https://github.com/NixOS/nixpkgs/pull/120010#issuecomment-827008692
+I've also removed myself from the maintainers-list, in favour of doing that [here](https://github.com/NixOS/nixpkgs/pull/120754), seeing as that PR will probably be merged before this one.
 
-My attempt to package Ksonnet:
-```
-{ lib, buildGoModule, fetchFromGitHub }:
-
-buildGoModule rec {
-  pname = "ksonnet";
-  version = "0.13.1";
-
-  src = fetchFromGitHub {
-    owner = "ksonnet";
-    repo = "ksonnet";
-    rev = "v${version}";
-    sha256 = "sha256-Y1/4FKrFlAty7jelXeiAZnbcb6/7PhE7iXfDn3SCeZE=";
-  };
-
-  vendorSha256 = null;
-
-  buildFlagsArray =
-    [
-      "-ldflags="
-      "-s -w"
-      "-X main.version=${version}"
-    ];
-}
-
-```
-Failed with:
-```
-Building subPackage .
-go: cannot find main module, but found Gopkg.lock in /build/source
-        to create a module there, run:
-        go mod init
-
-```
-Tried: `dep2nix -i Gopkg.lock -o deps.nix` but it failed on unavailable dependency: https://github.com/heptio/validate
-
-Maintaining a deprecated package is tricky. I suggest we keep the tests disabled until upstream moves on from deprecated dependencies for test.
+> https://github.com/NixOS/nixpkgs/pull/120754#issuecomment-826974445
+Seeing as this PR should presumably be merged before the aforementioned one (we're waiting for sozu v0.12.0 to be released), I'll remove the commit from that and move it here. Would that be alright?
