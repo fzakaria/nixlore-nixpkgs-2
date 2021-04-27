@@ -1,30 +1,32 @@
-From: "Taeer Bar-Yam" <taeer@bar-yam.me>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssl: fix static compilation on windows
-Date: Tue, 27 Apr 2021 17:33:22 +0000
-Message-ID: <120900.patch.f8142c339ade@nixpkgs.nixlore.dev>
-In-Reply-To: <120900@nixpkgs.nixlore.dev>
-References: <120900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] azure-cli: fix shell completion
+Date: Tue, 27 Apr 2021 17:34:50 +0000
+Message-ID: <120901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120900/commits/f8142c339adea7bdb792ba8fff40a95636b22539
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120901
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openssl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+wrapProgram isn't appropriate for these completion scripts since they are sourced instead of executed.  They also don't need the entire PYTHONPATH, just the locations of `register-python-argcomplete` and the `az` executable.
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 13cac47793ef..f2a2a6d72797 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -102,6 +102,7 @@ let
-     ] ++ lib.optional enableSSL2 "enable-ssl2"
-       ++ lib.optional enableSSL3 "enable-ssl3"
-       ++ lib.optional (versionAtLeast version "1.1.0" && stdenv.hostPlatform.isAarch64) "no-afalgeng"
-+      ++ lib.optional (versionAtLeast version "1.1.0" && static && stdenv.hostPlatform.isWindows) "no-tests"
-       # OpenSSL needs a specific `no-shared` configure flag.
-       # See https://wiki.openssl.org/index.php/Compilation_and_Installation#Configure_Options
-       # for a comprehensive list of configuration options.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120901
+base-commit: d06818e5a4d34acc9235a7f1e32a34d10e6cd4a4
