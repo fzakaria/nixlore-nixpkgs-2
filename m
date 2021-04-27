@@ -1,97 +1,25 @@
 From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: Orbit
-Date: Sun, 25 Apr 2021 16:28:32 +0000
-Message-ID: <94555.c826351260@nixpkgs.nixlore.dev>
+Date: Tue, 27 Apr 2021 13:49:02 +0000
+Message-ID: <94555.c827621371@nixpkgs.nixlore.dev>
 In-Reply-To: <94555@nixpkgs.nixlore.dev>
 References: <94555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94555#issuecomment-826351260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94555#issuecomment-827621371
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-problem is: conan's binary cache (obviously) provides only recent binary packages
-and all outdated packages must be built from source ...
+its probably better to (mostly) replace conan with nix
 
-building a conan package from source means running a python script like
-`~/.conan/data/freetype-gl/79b03d9/orbitdeps/stable/export/conanfile.py`
-```py
-from conans import ConanFile, CMake, tools
-import shutil, os
+try to satisfy orbit's dependencies with nix packages
+patch orbit's CMakeLists.txt to replace `conan_basic_setup(TARGETS)` etc.
 
+if orbit requires a specific version of a package,
+use [overrideAttrs](https://nixos.wiki/wiki/Overlays#Overriding_a_version) to get that version, or use an older nix file (e.g. via the [lazamar tool](https://lazamar.co.uk/nix-versions/))
 
-class FreetypeglConan(ConanFile):
-    name = "freetype-gl"
-    version = "79b03d9"
-    license = "BSD-2-Clause"
-    description = "freetype-gl is a small library for displaying Unicode in OpenGL"
-    topics = ("freetype", "opengl", "unicode", "fonts")
-    settings = "os", "compiler", "build_type", "arch"
-    options = {"shared": [True, False], "fPIC" : [True, False]}
-    default_options = {"shared": False, "fPIC": True}
-    generators = "cmake", "cmake_find_package_multi"
-    requires = "glad/0.1.34", "freetype/2.10.4", "zlib/1.2.11"
-    exports_sources = "patches/*"
-    _cmake = None
-
-    def config_options(self):
-        if self.settings.os == "Windows":
-            del self.options.fPIC
-
-
-    def source(self):
-        self.run("git clone https://github.com/rougier/freetype-gl.git")
-        self.run("git checkout {}".format(self.version), cwd="freetype-gl/")
-        tools.patch(base_path="freetype-gl/", patch_file="patches/001-patch.diff")
-
-    def _get_cmake(self):
-        if self._cmake:
-            return self._cmake
-
-        cmake = CMake(self)
-        cmake.definitions["freetype-gl_WITH_GLAD"] = True
-        cmake.definitions["freetype-gl_WITH_GLEW"] = False
-        cmake.definitions["freetype-gl_USE_VAO"] = False
-        cmake.definitions["freetype-gl_BUILD_DEMOS"] = False
-        cmake.definitions["freetype-gl_BUILD_APIDOC"] = False
-        cmake.definitions["freetype-gl_BUILD_HARFBUZZ"] = False
-        cmake.definitions["freetype-gl_BUILD_MAKEFONT"] = False
-        cmake.definitions["freetype-gl_BUILD_TESTS"] = False
-        cmake.configure(source_folder="freetype-gl")
-        self._cmake = cmake
-        return cmake
-
-    def build(self):
-        if "mesa" in self.deps_cpp_info.deps:
-            mesa_path = self.deps_cpp_info["mesa"].rootpath
-            shutil.copyfile(os.path.join(mesa_path, "lib", "pkgconfig", "gl.pc"), "gl.pc")
-            tools.replace_prefix_in_pc_file("gl.pc", mesa_path)
-
-        with tools.environment_append({"PKG_CONFIG_PATH": os.getcwd()}):
-            cmake = self._get_cmake()
-            cmake.build()
-
-    def package(self):
-        cmake = self._get_cmake()
-        cmake.install()
-        self.copy("*", src="freetype-gl/fonts/", dst="fonts/")
-        self.copy("*", src="freetype-gl/shaders/", dst="shaders/")
-
-    def package_info(self):
-        if self.settings.os == "Windows":
-            self.cpp_info.libs = ["freetype-gl.lib"]
-        else:
-            self.cpp_info.libs = ["libfreetype-gl.a"]
-        self.cpp_info.includedirs = ["include"]
-        self.cpp_info.resdirs = ["fonts", "shaders"]
-        self.cpp_info.defines = ["GL_WITH_GLAD"]
-
-```
-... which we would have to translate to a `stdenv.mkDerivation`
-at least the part where sources are downloaded
-
-(patches are provided by conan servers)
-
--> [conanfile-analyze.py](https://github.com/milahu/conan2nix/blob/master/conanfile-analyze.py)
+if a package is not yet provided by nix, use conan's build declaration to generate a nix package
+this `conan2nix` process can be automated with my `conanfile-analyze.py` tool
+to prefetch source files and call `conan install` and `conan build` with the conanfile.py
