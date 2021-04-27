@@ -1,31 +1,15 @@
 From: "French-isotope" <French-isotope@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] pythonPackages.fbtftp: init at 0.4
-Date: Tue, 27 Apr 2021 14:04:08 +0000
-Message-ID: <120871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] Merge pull request #1 from NixOS/master
+Date: Tue, 27 Apr 2021 14:04:09 +0000
+Message-ID: <120871.patch.cfae4f91bae1@nixpkgs.nixlore.dev>
+In-Reply-To: <120871@nixpkgs.nixlore.dev>
+References: <120871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120871/commits/cfae4f91bae1f34a0258f45fe32f8720c87bd761
 X-GitHub-Login: French-isotope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/120871
-base-commit: bb80d578e8ad3cb5a607f468ac00cc546d0396dc
+[nixlore: commit cfae4f91bae1f34a0258f45fe32f8720c87bd761 is a merge and has no patch of its own.]
