@@ -1,34 +1,29 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ripgrep[-all]: add meta.mainProgram
-Date: Tue, 27 Apr 2021 16:56:21 +0000
-Message-ID: <120893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ripgrep: add meta.mainProgram
+Date: Tue, 27 Apr 2021 16:56:22 +0000
+Message-ID: <120893.patch.bed71fac1098@nixpkgs.nixlore.dev>
+In-Reply-To: <120893@nixpkgs.nixlore.dev>
+References: <120893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120893/commits/bed71fac1098827852ec94e684f1398fd6f03ddc
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-```
-> nix run nixpkgs#ripgrep
-error: unable to execute '/nix/store/i094a0w94rw7ygwiccpp19fdgm6ixbx2-ripgrep-12.1.1/bin/ripgrep': No such file or directory
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120893
-base-commit: 24063d067f434de0d03e8a0f15437ae08b9dc1be
+ pkgs/tools/text/ripgrep/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/text/ripgrep/default.nix b/pkgs/tools/text/ripgrep/default.nix
+index 8c9eef9cc3dd..6417fb0f93bc 100644
+--- a/pkgs/tools/text/ripgrep/default.nix
++++ b/pkgs/tools/text/ripgrep/default.nix
+@@ -51,5 +51,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/BurntSushi/ripgrep";
+     license = with licenses; [ unlicense /* or */ mit ];
+     maintainers = with maintainers; [ tailhook globin ma27 zowoq ];
++    mainProgram = "rg";
+   };
+ }
