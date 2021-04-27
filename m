@@ -1,72 +1,33 @@
 From: "Markus Schneider" <mschneider@linkdot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] uxplay: init at 2021-04-27
-Date: Tue, 27 Apr 2021 18:59:48 +0000
-Message-ID: <120918.patch.8c3e9afc8402@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] added uxplay to all-packages
+Date: Tue, 27 Apr 2021 18:59:49 +0000
+Message-ID: <120918.patch.0844679315d3@nixpkgs.nixlore.dev>
 In-Reply-To: <120918@nixpkgs.nixlore.dev>
 References: <120918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120918/commits/8c3e9afc840272ec4ba8a91669f4cfb88962eae9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120918/commits/0844679315d3ba928f16dd321e157c21aa514228
 X-GitHub-Login: feijoas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/uxplay/default.nix | 47 +++++++++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/servers/uxplay/default.nix
+ pkgs/top-level/all-packages.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/servers/uxplay/default.nix b/pkgs/servers/uxplay/default.nix
-new file mode 100644
-index 000000000000..f249ecc698dc
---- /dev/null
-+++ b/pkgs/servers/uxplay/default.nix
-@@ -0,0 +1,47 @@
-+{ lib, stdenv, pkg-config, fetchFromGitHub, cmake, openssl, gstreamer, gst-plugins-base, gst-plugins-good, gst-plugins-bad, gst-plugins-ugly, avahi, avahi-compat, libplist }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "uxplay";
-+  version = "2021-04-27";
-+
-+  src = fetchFromGitHub {
-+    owner = "antimof";
-+    repo = "UxPlay";
-+    rev = "6a473d6026480c47b6d9f1b2d619039da3cd36ba";
-+    sha256 = "1qvknydshqivdnljckciiav0lws896nzwyhn852fqwvp1v2h59pb";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9fe55d433d1a..fa91eed50a4d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19392,6 +19392,10 @@ in
+ 
+   urserver = callPackage ../servers/urserver { };
+ 
++  uxplay = callPackage ../servers/uxplay {
++    inherit (gst_all_1) gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly;
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    openssl
-+    libplist
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    avahi
-+    avahi-compat
-+    gstreamer
-+    gst-plugins-base
-+    gst-plugins-good
-+    gst-plugins-bad
-+    gst-plugins-ugly
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    mv uxplay $out/bin
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    inherit (src.meta) homepage;
-+    description = "An open-source AirPlay mirroring service";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ mschneider ];
-+    platforms = platforms.unix;
-+  };
-+}
+   victoriametrics = callPackage ../servers/nosql/victoriametrics { };
+ 
+   virtlyst = libsForQt5.callPackage ../servers/web-apps/virtlyst { };
