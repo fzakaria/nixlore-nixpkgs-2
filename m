@@ -1,12 +1,12 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] perlPackages.LaTeXML: make into a texlive package
-Date: Tue, 27 Apr 2021 14:59:54 +0000
-Message-ID: <118743.rc621294845@nixpkgs.nixlore.dev>
-In-Reply-To: <118743.patch.da77923caa25@nixpkgs.nixlore.dev>
-References: <118743@nixpkgs.nixlore.dev> <118743.patch.da77923caa25@nixpkgs.nixlore.dev>
+Date: Tue, 27 Apr 2021 15:02:30 +0000
+Message-ID: <118743.rc621297320@nixpkgs.nixlore.dev>
+In-Reply-To: <118743.rc621294845@nixpkgs.nixlore.dev>
+References: <118743@nixpkgs.nixlore.dev> <118743.rc621294845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118743#discussion_r621294845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118743#discussion_r621297320
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      };
 > +    outputs = [ "out" "tex" ];
 
-Is there an actual benefit to using multiple outputs here?
+Will answer this myself: It's to split bin from run, I guess.
