@@ -1,41 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: 10.3.0 -> 10.4.1
-Date: Tue, 27 Apr 2021 17:55:09 +0000
-Message-ID: <120885.c827798869@nixpkgs.nixlore.dev>
-In-Reply-To: <120885@nixpkgs.nixlore.dev>
-References: <120885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] bpython: fix build
+Date: Tue, 27 Apr 2021 17:55:58 +0000
+Message-ID: <120909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120885#issuecomment-827798869
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120909
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120885` at 311dd4dc run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages built successfully:
+###### Things done
 
-- armadillo
-- gnss-sdr
-- openmolcas
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/libraries/armadillo/default.nix:20:15:
-```
-   |
-20 |   patches = [ ./use-unix-config-on-OS-X.patch ];
-   |               ^
-```
---------
-
-Result of `nixpkgs-review pr 120885` at 311dd4dc run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- armadillo
-- gnss-sdr
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120909
+base-commit: 5f6dd3dd1ecf24eb7776e214640eeda9a01b5dba
