@@ -1,17 +1,17 @@
-From: "AluisioASG" <AluisioASG@users.noreply.github.com>
+From: "French-isotope" <French-isotope@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.openapi-spec-validator: add missing dependency on openapi-schema-validator
-Date: Tue, 27 Apr 2021 02:19:04 +0000
-Message-ID: <120793.c827264301@nixpkgs.nixlore.dev>
-In-Reply-To: <120793@nixpkgs.nixlore.dev>
-References: <120793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update maintainer-list.nix
+Date: Tue, 27 Apr 2021 02:23:15 +0000
+Message-ID: <120805.c827265612@nixpkgs.nixlore.dev>
+In-Reply-To: <120805@nixpkgs.nixlore.dev>
+References: <120805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120793#issuecomment-827264301
-X-GitHub-Login: AluisioASG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120805#issuecomment-827265612
+X-GitHub-Login: French-isotope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `connexion` is incompatible with `openapi-spec-validator` 0.3.x: https://github.com/zalando/connexion/issues/1343
-- `flask-appbuilder` seems to be missing a matching version of `flask-jwt-extended`, ~~which from what I'm seeing we already provide~~ actually we don't (since #117452) but [search.nixos.org](https://search.nixos.org) doesn't show it was updated; https://github.com/dpgaspar/Flask-AppBuilder/pull/1610 should make it work again
-- `apache-airflow` depends on `flask-appbuilder`
+> Are you maintaining a package? I believe that normally a commit like this would be included in the same PR as the first package for which you add yourself as a maintainer.
+
+Hi, i'm not a maintainer already, I wish to help with maintaining, I understand your point nonetheless. I'm a little new in github should I delete this PR ? Thanks by advance.
