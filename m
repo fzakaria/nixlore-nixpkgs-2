@@ -1,17 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solr: 8.6.3 -> 8.9.0
-Date: Tue, 27 Apr 2021 10:44:57 +0000
-Message-ID: <120556.c827507199@nixpkgs.nixlore.dev>
-In-Reply-To: <120556@nixpkgs.nixlore.dev>
-References: <120556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soldat-unstable: unstable-2021-02-09 -> unstable-2021-04-27
+Date: Tue, 27 Apr 2021 10:46:00 +0000
+Message-ID: <120838.c827507719@nixpkgs.nixlore.dev>
+In-Reply-To: <120838@nixpkgs.nixlore.dev>
+References: <120838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120556#issuecomment-827507199
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120838#issuecomment-827507719
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does anyone have time to dig into the NixOS test and figure it out? Currently I do not.
+Result of `nixpkgs-review pr 120838` at 88b7b5b3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Sorry 😔
+  1 package built successfully:
+
+- soldat-unstable
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/games/soldat-unstable/default.nix:1:33:
+```
+  |
+1 | { lib, stdenv, fetchFromGitHub, fetchpatch, fpc, zip, makeWrapper
+  |                                 ^
+```
