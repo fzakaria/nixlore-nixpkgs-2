@@ -1,15 +1,19 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] undistract-me: init at unstable-2020-08-09
-Date: Tue, 27 Apr 2021 03:02:40 +0000
-Message-ID: <120800.r645299486@nixpkgs.nixlore.dev>
-In-Reply-To: <120800@nixpkgs.nixlore.dev>
-References: <120800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Teleport 6.1.2 -> 6.1.3 + patch
+Date: Tue, 27 Apr 2021 03:10:51 +0000
+Message-ID: <120740.r645309601@nixpkgs.nixlore.dev>
+In-Reply-To: <120740@nixpkgs.nixlore.dev>
+References: <120740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120800#pullrequestreview-645299486
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120740#pullrequestreview-645309601
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+LGTM
+
+Reviewed-by: freezeboy <freezeboy@users.noreply.github.com>
