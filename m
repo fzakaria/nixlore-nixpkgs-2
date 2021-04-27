@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pipewire: 0.3.25 -> 0.3.26
-Date: Tue, 27 Apr 2021 15:23:37 +0000
-Message-ID: <120833.c827696032@nixpkgs.nixlore.dev>
-In-Reply-To: <120833@nixpkgs.nixlore.dev>
-References: <120833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] phpPackages.composer: 1.10.8 -> 1.10.22, 2.0.12 -> 2.0.13
+Date: Tue, 27 Apr 2021 15:23:49 +0000
+Message-ID: <120869.merged.1619537029@nixpkgs.nixlore.dev>
+In-Reply-To: <120869@nixpkgs.nixlore.dev>
+References: <120869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120833#issuecomment-827696032
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120869
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has renamed config keys that are present in the default config files and will likely do that again in the future. This would make an old unmodified default config no longer work the intended way so it's something I'd like to detect. Users' customized configs are their own problem and the tests aren't concerned with those.
+Merged into release-20.09 as 7dc69988c05bc3cb9eecd8e50e73f19387de0867.
