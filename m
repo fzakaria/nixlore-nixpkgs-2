@@ -1,32 +1,62 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.astropy: unbreak multiple modules
-Date: Tue, 27 Apr 2021 14:12:48 +0000
-Message-ID: <120874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.pytest-doctestplus: unbreak
+Date: Tue, 27 Apr 2021 14:12:49 +0000
+Message-ID: <120874.patch.928d3fc2fb2c@nixpkgs.nixlore.dev>
+In-Reply-To: <120874@nixpkgs.nixlore.dev>
+References: <120874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120874/commits/928d3fc2fb2c62d574352a9885bf1a88c6699e1b
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I noticed that a few astropy packages were broken since a recent mass update: https://rmcgibbo.github.io/mydra/post/nixpkgs-fdce3b59/
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120874
-base-commit: 39e6bf76474ce742eb027a88c4da6331f0a1526f
+ .../pytest-doctestplus/default.nix               | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-doctestplus/default.nix b/pkgs/development/python-modules/pytest-doctestplus/default.nix
+index 335846fc3425..2b1ab664a139 100644
+--- a/pkgs/development/python-modules/pytest-doctestplus/default.nix
++++ b/pkgs/development/python-modules/pytest-doctestplus/default.nix
+@@ -4,7 +4,9 @@
+ , isPy27
+ , six
+ , pytest
++, pytestCheckHook
+ , numpy
++, setuptools_scm
+ }:
+ 
+ buildPythonPackage rec {
+@@ -17,7 +19,12 @@ buildPythonPackage rec {
+     sha256 = "6fe747418461d7b202824a3486ba8f4fa17a9bd0b1eddc743ba1d6d87f03391a";
+   };
+ 
+-  buildInputs = [ pytest ];
++  nativeBuildInputs = [
++    setuptools_scm
++  ];
++  buildInputs = [
++    pytest
++  ];
+ 
+   propagatedBuildInputs = [
+     six
+@@ -25,14 +32,9 @@ buildPythonPackage rec {
+   ];
+ 
+   checkInputs = [
+-    pytest
++    pytestCheckHook
+   ];
+ 
+-  # check_distribution incorrectly pulls pytest version
+-  checkPhase = ''
+-    pytest -k 'not check_distribution'
+-  '';
+-
+   meta = with lib; {
+     description = "Pytest plugin with advanced doctest features";
+     homepage = "https://astropy.org";
