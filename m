@@ -1,31 +1,27 @@
-From: "netcrns" <netcrns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] sozu: 0.11.56 -> 0.12.0, nixos/sozu: init
-Date: Tue, 27 Apr 2021 12:50:02 +0000
-Message-ID: <120010.rc621176231@nixpkgs.nixlore.dev>
-In-Reply-To: <120010.rc621162317@nixpkgs.nixlore.dev>
-References: <120010@nixpkgs.nixlore.dev> <120010.rc621162317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] matrix-commander: init at unstable-2021-04-18
+Date: Tue, 27 Apr 2021 13:10:34 +0000
+Message-ID: <119895.rc621192778@nixpkgs.nixlore.dev>
+In-Reply-To: <119895.patch.45696ca73c8c@nixpkgs.nixlore.dev>
+References: <119895@nixpkgs.nixlore.dev> <119895.patch.45696ca73c8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120010#discussion_r621176231
-X-GitHub-Login: netcrns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119895#discussion_r621192778
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/sozu.nix b/nixos/modules/services/networking/sozu.nix
-> @@ -0,0 +1,304 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix b/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +      description = "Sozu Daemon User";
-> +      isSystemUser = true;
-> +    };
-> +
-> +  };
+> +    cp $src/matrix-commander.py $out/bin/matrix-commander
+> +    chmod +x $out/bin/matrix-commander
+> +  '';
 > +
 > +  meta = with lib; {
-> +    maintainers = with maintainer; [ netcrns ];
+> +    description = "Simple but convenient CLI-based Matrix client app for sending and receiving";
+> +    homepage = "https://github.com/8go/matrix-commander";
+> +    license = licenses.gpl3;
 
-> https://github.com/NixOS/nixpkgs/pull/120010#issuecomment-827008692
-I've also removed myself from the maintainers-list, in favour of doing that [here](https://github.com/NixOS/nixpkgs/pull/120754), seeing as that PR will probably be merged before this one.
-
-> https://github.com/NixOS/nixpkgs/pull/120754#issuecomment-826974445
-Seeing as this PR should presumably be merged before the aforementioned one (we're waiting for sozu v0.12.0 to be released), I'll remove the commit from that and move it here. Would that be alright?
+gpl3Plus or gpl3Only?
