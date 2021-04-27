@@ -1,79 +1,60 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bpython: fix build
-Date: Tue, 27 Apr 2021 18:28:01 +0000
-Message-ID: <120909.c827823005@nixpkgs.nixlore.dev>
-In-Reply-To: <120909@nixpkgs.nixlore.dev>
-References: <120909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] createrepo_c: 0.11.1 -> 0.17.1
+Date: Tue, 27 Apr 2021 18:28:50 +0000
+Message-ID: <120906.c827823542@nixpkgs.nixlore.dev>
+In-Reply-To: <120906@nixpkgs.nixlore.dev>
+References: <120906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120909#issuecomment-827823005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120906#issuecomment-827823542
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120909` at acc297bb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 120906` at a75cb32f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages built successfully:
+  1 package built successfully:
 
-- python38Packages.bpython
-- python38Packages.curtsies
-- python38Packages.cwcwidth
-- python39Packages.bpython
-- python39Packages.curtsies
-- python39Packages.cwcwidth
+- createrepo_c
 
-  3 suggestions:
+  4 suggestions:
 
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
 
-Near pkgs/development/python-modules/bpython/default.nix:42:0:
+Near pkgs/tools/package-management/createrepo_c/default.nix:33:5:
 ```
    |
-42 |     description = "A fancy curses interface to the Python interactive interpreter";
-   | ^
+33 |     license     = licenses.gpl2;
+   |     ^
 ```
-- warning: unused-argument
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
 
-Unused argument: `fetchpatch`.
-Near pkgs/development/python-modules/curtsies/default.nix:1:39:
+rpm is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/tools/package-management/createrepo_c/default.nix:28:3:
 ```
-  |
-1 | { lib, buildPythonPackage, fetchPypi, fetchpatch, pythonOlder, blessings, mock, nose, pyte, cwcwidth, typing ? null}:
-  |                                       ^
+   |
+28 |   buildInputs = [ bzip2 expat glib curl libxml2 python3 rpm openssl sqlite file xz pcre bash-completion zstd zchunk libmodulemd ];
+   |   ^
 ```
 - warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
 
 Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/python-modules/bpython/default.nix:24:15:
+Near pkgs/tools/package-management/createrepo_c/default.nix:15:5:
 ```
    |
-24 |   patches = [ (substituteAll {
-   |               ^
+15 |     ./fix-bash-completion-path.patch
+   |     ^
 ```
---------
-
-Result of `nixpkgs-review pr 120909` at 1524b3dd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built successfully:
-
-- python38Packages.bpython
-- python38Packages.curtsies
-- python38Packages.cwcwidth
-- python39Packages.bpython
-- python39Packages.curtsies
-- python39Packages.cwcwidth
-
-  1 suggestion:
-
 - warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
 
 Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/python-modules/bpython/default.nix:24:15:
+Near pkgs/tools/package-management/createrepo_c/default.nix:16:5:
 ```
    |
-24 |   patches = [ (substituteAll {
-   |               ^
+16 |     ./fix-python-install-path.patch
+   |     ^
 ```
