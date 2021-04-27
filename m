@@ -1,32 +1,27 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add roswell.
-Date: Tue, 27 Apr 2021 19:34:37 +0000
-Message-ID: <120763.rc621537422@nixpkgs.nixlore.dev>
-In-Reply-To: <120763@nixpkgs.nixlore.dev>
-References: <120763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] undistract-me: init at unstable-2020-08-09
+Date: Tue, 27 Apr 2021 19:37:45 +0000
+Message-ID: <120800.rc621542027@nixpkgs.nixlore.dev>
+In-Reply-To: <120800.rc620810294@nixpkgs.nixlore.dev>
+References: <120800@nixpkgs.nixlore.dev> <120800.rc620810294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120763#discussion_r621537422
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120800#discussion_r621542027
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/roswell/default.nix b/pkgs/development/roswell/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
+> @@ -139,6 +145,34 @@ in
 > [...]
 > +
-> +  meta = with lib; {
-> +    description = "Roswell is a Lisp implementation installer/manager, launcher, and much more!";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ hiro98 ];
-> +    platforms = platforms.linux;
-> +    homepage = "https://github.com/roswell/roswell";
-> +  };
+> +        enable = mkOption {
+> +          default = false;
+> +          description = ''
+> +            Enable notifications when long-running terminal commands complete.
+> +          '';
+> +          type = types.bool;
+> +        };
 
-```suggestion
-    homepage = "https://github.com/roswell/roswell";
-    mainProgram = "ros";
-  };
-```
-Because the main binary doesn't have the same name as the derivation
+Thanks, that's a good idea, I will update all the "enable" options in this file.
