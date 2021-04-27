@@ -1,104 +1,52 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] xine-ui: xineLib -> xine-lib
-Date: Tue, 27 Apr 2021 00:38:28 +0000
-Message-ID: <120802.patch.bc5a164ccfe9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] xineliboutput: xineLib -> xine-lib
+Date: Tue, 27 Apr 2021 00:38:29 +0000
+Message-ID: <120802.patch.06dadfa1a1f7@nixpkgs.nixlore.dev>
 In-Reply-To: <120802@nixpkgs.nixlore.dev>
 References: <120802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120802/commits/bc5a164ccfe9e1353e8d93639b299e7c386cb82e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120802/commits/06dadfa1a1f7fa08f50b2a9f4c67f8eb4cb7da84
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And refactor.
 ---
- pkgs/applications/video/xine-ui/default.nix | 63 +++++++++++++++------
- 1 file changed, 46 insertions(+), 17 deletions(-)
+ pkgs/applications/video/vdr/xineliboutput/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/video/xine-ui/default.nix b/pkgs/applications/video/xine-ui/default.nix
-index 651597b3a480..0a206befaf10 100644
---- a/pkgs/applications/video/xine-ui/default.nix
-+++ b/pkgs/applications/video/xine-ui/default.nix
-@@ -1,34 +1,63 @@
--{lib, stdenv, fetchurl, pkg-config, xorg, libpng, xineLib, readline, ncurses, curl
--, lirc, shared-mime-info, libjpeg }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, curl
-+, libjpeg
-+, libpng
-+, lirc
-+, ncurses
-+, pkg-config
-+, readline
-+, shared-mime-info
-+, xine-lib
-+, xorg
-+}:
+diff --git a/pkgs/applications/video/vdr/xineliboutput/default.nix b/pkgs/applications/video/vdr/xineliboutput/default.nix
+index 950cb253c129..7660b4eae3d2 100644
+--- a/pkgs/applications/video/vdr/xineliboutput/default.nix
++++ b/pkgs/applications/video/vdr/xineliboutput/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, lib, vdr
+ , libav, libcap, libvdpau
+-, xineLib, libjpeg, libextractor, libglvnd, libGLU
++, xine-lib, libjpeg, libextractor, libglvnd, libGLU
+ , libX11, libXext, libXrender, libXrandr
+ , makeWrapper
+ }: let
+@@ -34,7 +34,7 @@
+     postFixup = ''
+       for f in $out/bin/*; do
+         wrapProgram $f \
+-          --prefix XINE_PLUGIN_PATH ":" "${makeXinePluginPath [ "$out" xineLib ]}"
++          --prefix XINE_PLUGIN_PATH ":" "${makeXinePluginPath [ "$out" xine-lib ]}"
+       done
+     '';
  
- stdenv.mkDerivation rec {
--  name = "xine-ui-0.99.12";
-+  pname = "xine-ui";
-+  version = "0.99.12";
+@@ -53,10 +53,10 @@
+       libXrender
+       libX11
+       vdr
+-      xineLib
++      xine-lib
+     ];
  
-   src = fetchurl {
--    url = "mirror://sourceforge/xine/${name}.tar.xz";
-+    url = "mirror://sourceforge/xine/${pname}-${version}.tar.xz";
-     sha256 = "10zmmss3hm8gjjyra20qhdc0lb1m6sym2nb2w62bmfk8isfw9gsl";
-   };
+-    passthru.requiredXinePlugins = [ xineLib self ];
++    passthru.requiredXinePlugins = [ xine-lib self ];
  
--  nativeBuildInputs = [ pkg-config shared-mime-info ];
--
--  buildInputs =
--    [ xineLib libpng readline ncurses curl lirc libjpeg
--      xorg.xlibsWrapper xorg.libXext xorg.libXv xorg.libXxf86vm xorg.libXtst xorg.xorgproto
--      xorg.libXinerama xorg.libXi xorg.libXft
--    ];
--
--  patchPhase = ''sed -e '/curl\/types\.h/d' -i src/xitk/download.c'';
-+  nativeBuildInputs = [
-+    pkg-config
-+    shared-mime-info
-+  ];
-+  buildInputs = [
-+    curl
-+    libjpeg
-+    libpng
-+    lirc
-+    ncurses
-+    readline
-+    xine-lib
-+  ] ++ (with xorg; [
-+    libXext
-+    libXft
-+    libXi
-+    libXinerama
-+    libXtst
-+    libXv
-+    libXxf86vm
-+    xlibsWrapper
-+    xorgproto
-+  ]);
-+
-+  postPatch = "sed -e '/curl\/types\.h/d' -i src/xitk/download.c";
- 
-   configureFlags = [ "--with-readline=${readline.dev}" ];
- 
-   LIRC_CFLAGS="-I${lirc}/include";
-   LIRC_LIBS="-L ${lirc}/lib -llirc_client";
--#NIX_LDFLAGS = "-lXext -lgcc_s";
- 
-   meta = with lib; {
--    homepage = "http://www.xine-project.org/";
--    description = "Xlib-based interface to Xine, a video player";
-+    homepage = "http://xinehq.de/";
-+    description = "Xlib-based frontend for Xine video player";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ AndersonTorres ];
-     platforms = platforms.linux;
--    license = licenses.gpl2;
-   };
- }
+     meta = with lib;{
+       homepage = "https://sourceforge.net/projects/xineliboutput/";
