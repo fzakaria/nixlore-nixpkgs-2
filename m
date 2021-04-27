@@ -1,25 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.gruvbox-nvim: init at 2021-04-23
-Date: Tue, 27 Apr 2021 12:47:01 +0000
-Message-ID: <120629.rc621173807@nixpkgs.nixlore.dev>
-In-Reply-To: <120629.patch.d61fc4c2a3ce@nixpkgs.nixlore.dev>
-References: <120629@nixpkgs.nixlore.dev> <120629.patch.d61fc4c2a3ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Unbreak haskellPackages.HTF
+Date: Tue, 27 Apr 2021 12:47:02 +0000
+Message-ID: <120849.rc621173815@nixpkgs.nixlore.dev>
+In-Reply-To: <120849.rc621109907@nixpkgs.nixlore.dev>
+References: <120849@nixpkgs.nixlore.dev> <120849.rc621109907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120629#discussion_r621173807
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120849#discussion_r621173815
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -273,6 +273,10 @@ self: super: {
->      dependencies = with self; [ plenary-nvim ];
->    });
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -3486,6 +3486,28 @@ self: {
+>         broken = true;
+>       }) {};
 >  
-> +  gruvbox-nvim = super.gruvbox-nvim.overrideAttrs (old: {
-> +    dependencies = with super; [ lush-nvim ];
+> +  "ConClusion" = callPackage
 
-```suggestion
-    dependencies = with self; [ lush-nvim ];
-```
+Done.
