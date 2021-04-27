@@ -1,27 +1,23 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] undistract-me: init at unstable-2020-08-09
-Date: Tue, 27 Apr 2021 20:47:15 +0000
-Message-ID: <120800.rc621588731@nixpkgs.nixlore.dev>
-In-Reply-To: <120800.rc621585984@nixpkgs.nixlore.dev>
-References: <120800@nixpkgs.nixlore.dev> <120800.rc621585984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bpython: fix build
+Date: Tue, 27 Apr 2021 20:47:28 +0000
+Message-ID: <120909.rc621588843@nixpkgs.nixlore.dev>
+In-Reply-To: <120909.rc621504652@nixpkgs.nixlore.dev>
+References: <120909@nixpkgs.nixlore.dev> <120909.rc621504652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120800#discussion_r621588731
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120909#discussion_r621588843
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
-> @@ -123,20 +129,24 @@ in
-> [...]
-> -      enableCompletion = mkOption {
-> -        default = true;
-> -        description = ''
-> -          Enable Bash completion for all interactive bash shells.
-> -        '';
-> -        type = types.bool;
-> -      };
-> +      enableCompletion = mkEnableOption "Bash completion for all interactive bash shells";
+> diff --git a/pkgs/development/python-modules/cwcwidth/default.nix b/pkgs/development/python-modules/cwcwidth/default.nix
+> @@ -0,0 +1,20 @@
+> +{ lib, buildPythonPackage, fetchPypi, cython }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "cwcwidth";
+> +  version = "0.1.4";
 
-@MetaDark no worries. Thanks for contributing!
+What's the advantage over setuptools?
