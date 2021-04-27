@@ -1,29 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] gurobi: 8.1.0 -> 9.1.2
-Date: Tue, 27 Apr 2021 12:40:42 +0000
-Message-ID: <120525.rc621168870@nixpkgs.nixlore.dev>
-In-Reply-To: <120525.patch.e76cb06a99d2@nixpkgs.nixlore.dev>
-References: <120525@nixpkgs.nixlore.dev> <120525.patch.e76cb06a99d2@nixpkgs.nixlore.dev>
+Date: Tue, 27 Apr 2021 12:41:20 +0000
+Message-ID: <120525.rc621169335@nixpkgs.nixlore.dev>
+In-Reply-To: <120525.patch.78cc1216bf1c@nixpkgs.nixlore.dev>
+References: <120525@nixpkgs.nixlore.dev> <120525.patch.78cc1216bf1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120525#discussion_r621168870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120525#discussion_r621169335
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/gurobi/default.nix b/pkgs/applications/science/math/gurobi/default.nix
-> @@ -1,13 +1,11 @@
-> [...]
-> +stdenv.mkDerivation rec {
->    pname = "gurobi";
-> -  version = "${majorVersion}.2";
-> +  version = "9.1.2";
->  
->    src = with lib; fetchurl {
-> -    url = "http://packages.gurobi.com/${versions.majorMinor version}/gurobi${version}_linux64.tar.gz";
-> +    url = "https://packages.gurobi.com/${versions.majorMinor version}/gurobi${version}_linux64.tar.gz";
+> diff --git a/pkgs/development/python-modules/gurobipy/linux.nix b/pkgs/development/python-modules/gurobipy/linux.nix
+> @@ -1,19 +1,19 @@
+> -{ fetchurl, python }:
+> +{ lib, fetchurl, python }:
+>  assert with python.pkgs; isPy27 || isPy36 || isPy37 || isPy38 || isPy39;
 
-```suggestion
-    url = "https://packages.gurobi.com/${lib.versions.majorMinor version}/gurobi${version}_linux64.tar.gz";
-```
+For what do we need this line?
