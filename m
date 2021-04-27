@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] googleearth-pro: fix xkb keyboard and use nixpkgs libs
-Date: Tue, 27 Apr 2021 11:20:20 +0000
-Message-ID: <120449.reopened.1619522420@nixpkgs.nixlore.dev>
-In-Reply-To: <120449@nixpkgs.nixlore.dev>
-References: <120449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] manim: remove old manim(lib) package and init at 0.15.2
+Date: Tue, 27 Apr 2021 11:56:56 +0000
+Message-ID: <120479.rc621137426@nixpkgs.nixlore.dev>
+In-Reply-To: <120479@nixpkgs.nixlore.dev>
+References: <120479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120479#discussion_r621137426
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/applications/video/manim-community/default.nix b/pkgs/applications/video/manim-community/default.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +    ffmpeg_3
+> +    xdg-utils
+> +    # TODO: figure out which packages are exactly required
+> +    texlive.combined.scheme-basic
+> +  ];
+> +
+> +  doCheck = false;
+> +  checkInputs = [ pytestCheckHook ];
+
+Why are tests disabled?
