@@ -1,64 +1,76 @@
 From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.radio_beam: unbreak
-Date: Tue, 27 Apr 2021 14:12:51 +0000
-Message-ID: <120874.patch.df52f5afb104@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.glymur: 0.8.18 -> 0.9.3
+Date: Tue, 27 Apr 2021 14:12:52 +0000
+Message-ID: <120874.patch.3a349a7ad395@nixpkgs.nixlore.dev>
 In-Reply-To: <120874@nixpkgs.nixlore.dev>
 References: <120874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120874/commits/df52f5afb104b107d14413cc0ca92eb774d7d284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120874/commits/3a349a7ad395969bc6500f5fe849374867c03137
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/radio_beam/default.nix     | 20 ++++++-------------
- 1 file changed, 6 insertions(+), 14 deletions(-)
+ .../python-modules/glymur/default.nix         | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/radio_beam/default.nix b/pkgs/development/python-modules/radio_beam/default.nix
-index f1f3200bb7b0..58137e3adbdb 100644
---- a/pkgs/development/python-modules/radio_beam/default.nix
-+++ b/pkgs/development/python-modules/radio_beam/default.nix
-@@ -2,9 +2,8 @@
- , fetchPypi
+diff --git a/pkgs/development/python-modules/glymur/default.nix b/pkgs/development/python-modules/glymur/default.nix
+index 9a0b1b09db68..f14245865f59 100644
+--- a/pkgs/development/python-modules/glymur/default.nix
++++ b/pkgs/development/python-modules/glymur/default.nix
+@@ -2,10 +2,10 @@
  , buildPythonPackage
- , astropy
--, pytest
--, pytest-astropy
--, astropy-helpers
+ , fetchFromGitHub
+ , numpy
+-, python
+ , scikitimage
+ , openjpeg
+ , procps
 +, pytestCheckHook
-+, pytest-doctestplus
- , scipy
- }:
+ , contextlib2
+ , mock
+ , importlib-resources
+@@ -14,13 +14,13 @@
  
-@@ -13,25 +12,18 @@ buildPythonPackage rec {
-   version = "0.3.3";
+ buildPythonPackage rec {
+   pname = "glymur";
+-  version = "0.8.18";
++  version = "0.9.3";
  
-   src = fetchPypi {
--    inherit pname version;
-+    inherit version;
-+    pname = "radio-beam";
-     sha256 = "e34902d91713ccab9f450b9d3e82317e292cf46a30bd42f9ad3c9a0519fcddcd";
+   src = fetchFromGitHub {
+     owner = "quintusdias";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1zbghzw1q4fljb019lsrhka9xrnn4425qnxrjbmbv7dssgkkywd7";
++    sha256 = "1xlpax56qg5qqh0s19xidgvv2483sc684zj7rh6zw1m1z9m37drr";
    };
  
-   propagatedBuildInputs = [ astropy ];
+   propagatedBuildInputs = [
+@@ -30,16 +30,21 @@ buildPythonPackage rec {
+   checkInputs = [
+     scikitimage
+     procps
++    pytestCheckHook
+   ];
  
--  nativeBuildInputs = [ astropy-helpers ];
--
--  # Disable automatic update of the astropy-helper module
--  postPatch = ''
--    substituteInPlace setup.cfg --replace "auto_use = True" "auto_use = False"
--  '';
--
--  checkInputs = [ pytest pytest-astropy scipy ];
-+  checkInputs = [ pytestCheckHook pytest-doctestplus scipy ];
- 
-   # Tests must be run in the build directory
--  checkPhase = ''
-+  preCheck = ''
-     cd build/lib
--    pytest
+   postConfigure = ''
+     substituteInPlace glymur/config.py \
+-    --replace "path = read_config_file(libname)" "path = '${openjpeg}/lib' + libname + ${if stdenv.isDarwin then "'.dylib'" else "'.so'"}"
++    --replace "path = read_config_file(libname)" "path = '${openjpeg}/lib/lib' + libname + ${if stdenv.isDarwin then "'.dylib'" else "'.so'"}"
    '';
  
-   meta = {
+-  checkPhase = ''
+-    ${python.interpreter} -m unittest discover
+-  '';
++  disabledTestPaths = [
++    # this test involves glymur's different ways of finding the openjpeg path on
++    # fsh systems by reading an .rc file and such, and is obviated by the patch
++    # in postConfigure
++    "tests/test_config.py"
++  ];
++
+ 
+   meta = with lib; {
+     description = "Tools for accessing JPEG2000 files";
