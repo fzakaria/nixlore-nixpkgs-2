@@ -1,22 +1,27 @@
-From: "vale981" <vale981@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add roswell.
-Date: Tue, 27 Apr 2021 11:02:47 +0000
-Message-ID: <120763.rc621101651@nixpkgs.nixlore.dev>
-In-Reply-To: <120763.rc621052013@nixpkgs.nixlore.dev>
-References: <120763@nixpkgs.nixlore.dev> <120763.rc621052013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.poppler-qt5: 0.24.2 -> 21.1.0
+Date: Tue, 27 Apr 2021 11:02:59 +0000
+Message-ID: <120798.rc621101752@nixpkgs.nixlore.dev>
+In-Reply-To: <120798.rc621083040@nixpkgs.nixlore.dev>
+References: <120798@nixpkgs.nixlore.dev> <120798.rc621083040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120763#discussion_r621101651
-X-GitHub-Login: vale981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120798#discussion_r621101752
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11496,6 +11496,8 @@ in
->    sbcl_2_1_2 = callPackage ../development/compilers/sbcl/2.1.2.nix {};
->    sbcl = sbcl_2_1_2;
->  
-> +  roswell = callPackage ../development/roswell/default.nix {};
+> diff --git a/pkgs/development/python-modules/poppler-qt5/default.nix b/pkgs/development/python-modules/poppler-qt5/default.nix
+> @@ -1,44 +1,87 @@
+> [...]
+> -      src = ./poppler-include-dir.patch;
+> -      poppler_include_dir = "${poppler.dev}/include/poppler";
+> -    })
+> +    # Fix for https://github.com/frescobaldi/python-poppler-qt5/issues/43
+>      (fetchpatch {
+> -      url = "https://github.com/wbsoft/python-poppler-qt5/commit/faf4d1308f89560b0d849671226e3080dfc72e79.patch";
+> -      sha256 = "18krhh6wzsnpxzlzv02nginb1vralla8ai24zqk10nc4mj6fkj86";
+> +      url = "https://patch-diff.githubusercontent.com/raw/frescobaldi/python-poppler-qt5/pull/45.patch";
 
-why that?
+Fixed
