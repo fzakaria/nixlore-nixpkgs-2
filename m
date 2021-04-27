@@ -1,42 +1,68 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opera: add libdrm and mesa dependencies
+Subject: [PATCH 3/3] pythonPackages.bpython: fix build
 Date: Tue, 27 Apr 2021 17:56:01 +0000
-Message-ID: <120891.c827799439@nixpkgs.nixlore.dev>
-In-Reply-To: <120891@nixpkgs.nixlore.dev>
-References: <120891@nixpkgs.nixlore.dev>
+Message-ID: <120909.patch.70aebf32b171@nixpkgs.nixlore.dev>
+In-Reply-To: <120909@nixpkgs.nixlore.dev>
+References: <120909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120891#issuecomment-827799439
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120909/commits/70aebf32b1715a64584ab1db48fa72a29e5d09af
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120891` at f3709c80 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+---
+ .../python-modules/bpython/default.nix        | 22 +++++++++++++------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-  1 package built successfully:
-
-- opera
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/networking/browsers/opera/default.nix:114:3:
-```
-    |
-114 |   installPhase = ''
-    |   ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/networking/browsers/opera/default.nix:120:3:
-```
-    |
-120 |   meta = with lib; {
-    |   ^
-```
+diff --git a/pkgs/development/python-modules/bpython/default.nix b/pkgs/development/python-modules/bpython/default.nix
+index 55e66545538f..64fe3c455ee5 100644
+--- a/pkgs/development/python-modules/bpython/default.nix
++++ b/pkgs/development/python-modules/bpython/default.nix
+@@ -3,12 +3,15 @@
+ , fetchPypi
+ , curtsies
+ , greenlet
+-, mock
++, jedi
+ , pygments
++, pyxdg
+ , requests
+ , substituteAll
+ , urwid
+-, which }:
++, watchdog
++, which
++}:
+ 
+ buildPythonPackage rec {
+   pname = "bpython";
+@@ -24,17 +27,22 @@ buildPythonPackage rec {
+     which = "${which}/bin/which";
+   })];
+ 
+-  propagatedBuildInputs = [ curtsies greenlet pygments requests urwid ];
++  propagatedBuildInputs = [
++    curtsies
++    greenlet
++    pygments
++    pyxdg
++    requests
++    urwid
++  ];
+ 
+   postInstall = ''
+     substituteInPlace "$out/share/applications/org.bpython-interpreter.bpython.desktop" \
+       --replace "Exec=/usr/bin/bpython" "Exec=$out/bin/bpython"
+   '';
+ 
+-  checkInputs = [ mock ];
+-
+-  # tests fail: https://github.com/bpython/bpython/issues/712
+-  doCheck = false;
++  checkInputs = [ jedi watchdog ];
++  pythonImportsCheck = [ "bpython" ];
+ 
+   meta = with lib; {
+     description = "A fancy curses interface to the Python interactive interpreter";
