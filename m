@@ -1,28 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nsis: enable builds on darwin.
-Date: Tue, 27 Apr 2021 18:23:55 +0000
-Message-ID: <120903.rc621485078@nixpkgs.nixlore.dev>
-In-Reply-To: <120903.patch.97c3b52ec16b@nixpkgs.nixlore.dev>
-References: <120903@nixpkgs.nixlore.dev> <120903.patch.97c3b52ec16b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdnf: 0.60.0 -> 0.61.1
+Date: Tue, 27 Apr 2021 18:24:49 +0000
+Message-ID: <120825.c827821002@nixpkgs.nixlore.dev>
+In-Reply-To: <120825@nixpkgs.nixlore.dev>
+References: <120825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120903#discussion_r621485078
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120825#issuecomment-827821002
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/nsis/default.nix b/pkgs/development/tools/nsis/default.nix
-> @@ -28,30 +29,34 @@ stdenv.mkDerivation rec {
->    '';
->  
->    nativeBuildInputs = [ sconsPackages.scons_3_1_2 ];
-> -  buildInputs = [ zlib ];
-> +  buildInputs = [ zlib libiconv ];
-> +
-> +  preBuild = (if stdenv.isLinux then ''
-
-You could use `lib.optionalString` here like so:
-```suggestion
-  preBuild = lib.optionalString stdenv.isLinux ''
-```
+I updated it with the patch removed in https://github.com/NixOS/nixpkgs/pull/120899
