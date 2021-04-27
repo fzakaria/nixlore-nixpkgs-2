@@ -1,27 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfido2: 1.5.0 -> 1.7.0
-Date: Tue, 27 Apr 2021 12:03:11 +0000
-Message-ID: <120652.rc621141788@nixpkgs.nixlore.dev>
-In-Reply-To: <120652.rc621122437@nixpkgs.nixlore.dev>
-References: <120652@nixpkgs.nixlore.dev> <120652.rc621122437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exaile: init at 4.1.1
+Date: Tue, 27 Apr 2021 12:04:11 +0000
+Message-ID: <120761.rc621142413@nixpkgs.nixlore.dev>
+In-Reply-To: <120761.rc621105073@nixpkgs.nixlore.dev>
+References: <120761@nixpkgs.nixlore.dev> <120761.rc621105073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120652#discussion_r621141788
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120761#discussion_r621142413
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libfido2/default.nix b/pkgs/development/libraries/libfido2/default.nix
-> @@ -7,30 +8,45 @@
+> diff --git a/pkgs/applications/audio/exaile/default.nix b/pkgs/applications/audio/exaile/default.nix
+> @@ -0,0 +1,110 @@
 > [...]
->  }:
->  
->  stdenv.mkDerivation rec {
->    pname = "libfido2";
-> -  version = "1.5.0";
-> +  version = "1.7.0";
->    src = fetchurl {
->      url = "https://developers.yubico.com/${pname}/Releases/${pname}-${version}.tar.gz";
+> +  ++ optional multimediaKeySupport keybinder3
+> +  ++ optional musicBrainzSupport python3.pkgs.musicbrainzngs
+> +  ++ optional podcastSupport python3.pkgs.feedparser
+> +  ++ optional wikipediaSupport webkitgtk;
+> +
+> +  checkInputs = with python3.pkgs; [
+> +    mox3
+> +    pytest
 
-Are we checking that?
+When I do this `make test` gets run instead of pytest. Does pytestCheckHook actually work on non-python builders?
+
+Would it be an improvement over what I currently have to do:
+
+```nix
+checkPhase = ''
+  runHook preCheck
+  runHook pytestCheckHook
+  runHook postCheck
+''
+```
+?
