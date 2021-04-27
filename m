@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: go: inherit platforms instead of using platforms.all
-Date: Tue, 27 Apr 2021 12:58:17 +0000
-Message-ID: <120697.merged.1619528297@nixpkgs.nixlore.dev>
-In-Reply-To: <120697@nixpkgs.nixlore.dev>
-References: <120697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strace: 5.11 -> 5.12
+Date: Tue, 27 Apr 2021 13:10:01 +0000
+Message-ID: <120769.c827594291@nixpkgs.nixlore.dev>
+In-Reply-To: <120769@nixpkgs.nixlore.dev>
+References: <120769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120697
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120769#issuecomment-827594291
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cf28a9f3bf55557bd8d0905556c288a95e885aa.
+@mweinelt would you mind taking care of the backport :)
