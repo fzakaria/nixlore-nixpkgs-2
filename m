@@ -1,12 +1,12 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] xine-lib: ffmpeg_3 -> ffmpeg
-Date: Tue, 27 Apr 2021 00:38:27 +0000
-Message-ID: <120802.patch.f223a67c651a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] xine-ui: xineLib -> xine-lib
+Date: Tue, 27 Apr 2021 00:38:28 +0000
+Message-ID: <120802.patch.bc5a164ccfe9@nixpkgs.nixlore.dev>
 In-Reply-To: <120802@nixpkgs.nixlore.dev>
 References: <120802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120802/commits/f223a67c651a366d382b00a8392010ce92dbd5e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120802/commits/bc5a164ccfe9e1353e8d93639b299e7c386cb82e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,111 +14,91 @@ Content-Transfer-Encoding: 8bit
 
 And refactor.
 ---
- .../libraries/xine-lib/default.nix            | 79 +++++++++++++++----
- 1 file changed, 65 insertions(+), 14 deletions(-)
+ pkgs/applications/video/xine-ui/default.nix | 63 +++++++++++++++------
+ 1 file changed, 46 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/libraries/xine-lib/default.nix b/pkgs/development/libraries/xine-lib/default.nix
-index 97fb83e4e2a1..d84023bf9e9c 100644
---- a/pkgs/development/libraries/xine-lib/default.nix
-+++ b/pkgs/development/libraries/xine-lib/default.nix
-@@ -1,7 +1,27 @@
--{ lib, stdenv, fetchurl, pkg-config, xorg, alsaLib, libGLU, libGL, aalib
--, libvorbis, libtheora, speex, zlib, perl, ffmpeg_3
--, flac, libcaca, libpulseaudio, libmng, libcdio, libv4l, vcdimager
--, libmpcdec, ncurses
+diff --git a/pkgs/applications/video/xine-ui/default.nix b/pkgs/applications/video/xine-ui/default.nix
+index 651597b3a480..0a206befaf10 100644
+--- a/pkgs/applications/video/xine-ui/default.nix
++++ b/pkgs/applications/video/xine-ui/default.nix
+@@ -1,34 +1,63 @@
+-{lib, stdenv, fetchurl, pkg-config, xorg, libpng, xineLib, readline, ncurses, curl
+-, lirc, shared-mime-info, libjpeg }:
 +{ lib
 +, stdenv
 +, fetchurl
-+, fetchpatch
-+, aalib
-+, alsaLib
-+, ffmpeg
-+, flac
-+, libGL
-+, libGLU
-+, libcaca
-+, libcdio
-+, libmng
-+, libmpcdec
-+, libpulseaudio
-+, libtheora
-+, libv4l
-+, libvorbis
-+, perl
++, curl
++, libjpeg
++, libpng
++, lirc
++, ncurses
 +, pkg-config
-+, speex
-+, vcdimager
++, readline
++, shared-mime-info
++, xine-lib
 +, xorg
-+, zlib
- }:
++}:
  
  stdenv.mkDerivation rec {
-@@ -10,27 +30,58 @@ stdenv.mkDerivation rec {
+-  name = "xine-ui-0.99.12";
++  pname = "xine-ui";
++  version = "0.99.12";
  
    src = fetchurl {
-     url = "mirror://sourceforge/xine/xine-lib-${version}.tar.xz";
--    sha256 = "01bhq27g5zbgy6y36hl7lajz1nngf68vs4fplxgh98fx20fv4lgg";
-+    sha256 = "sha256-71GyHRDdoQRfp9cRvZFxz9rwpaKHQjO88W/98o7AcAU=";
+-    url = "mirror://sourceforge/xine/${name}.tar.xz";
++    url = "mirror://sourceforge/xine/${pname}-${version}.tar.xz";
+     sha256 = "10zmmss3hm8gjjyra20qhdc0lb1m6sym2nb2w62bmfk8isfw9gsl";
    };
  
--  nativeBuildInputs = [ pkg-config perl ];
+-  nativeBuildInputs = [ pkg-config shared-mime-info ];
 -
+-  buildInputs =
+-    [ xineLib libpng readline ncurses curl lirc libjpeg
+-      xorg.xlibsWrapper xorg.libXext xorg.libXv xorg.libXxf86vm xorg.libXtst xorg.xorgproto
+-      xorg.libXinerama xorg.libXi xorg.libXft
+-    ];
+-
+-  patchPhase = ''sed -e '/curl\/types\.h/d' -i src/xitk/download.c'';
 +  nativeBuildInputs = [
 +    pkg-config
-+    perl
++    shared-mime-info
 +  ];
-   buildInputs = [
--    xorg.libX11 xorg.libXv xorg.libXinerama xorg.libxcb xorg.libXext
--    alsaLib libGLU libGL aalib libvorbis libtheora speex perl ffmpeg_3 flac
--    libcaca libpulseaudio libmng libcdio libv4l vcdimager libmpcdec ncurses
-+    aalib
-+    alsaLib
-+    ffmpeg
-+    flac
-+    libGL
-+    libGLU
-+    libcaca
-+    libcdio
-+    libmng
-+    libmpcdec
-+    libpulseaudio
-+    libtheora
-+    libv4l
-+    libvorbis
-+    perl
-+    speex
-+    vcdimager
-+    zlib
++  buildInputs = [
++    curl
++    libjpeg
++    libpng
++    lirc
++    ncurses
++    readline
++    xine-lib
 +  ] ++ (with xorg; [
-+    libX11
 +    libXext
++    libXft
++    libXi
 +    libXinerama
++    libXtst
 +    libXv
-+    libxcb
++    libXxf86vm
++    xlibsWrapper
++    xorgproto
 +  ]);
 +
-+  patches = [
-+    # splitting path plugin
-+    (fetchpatch {
-+      name = "0001-fix-XINE_PLUGIN_PATH-splitting.patch";
-+      url = "https://sourceforge.net/p/xine/mailman/attachment/32394053-5e27-6558-f0c9-49e0da0bc3cc%40gmx.de/1/";
-+      sha256 = "sha256-LJedxrD8JWITDo9pnS9BCmy7wiPTyJyoQ1puX49tOls=";
-+    })
-   ];
++  postPatch = "sed -e '/curl\/types\.h/d' -i src/xitk/download.c";
  
-   NIX_LDFLAGS = "-lxcb-shm";
+   configureFlags = [ "--with-readline=${readline.dev}" ];
  
--  propagatedBuildInputs = [zlib];
--
-   enableParallelBuilding = true;
+   LIRC_CFLAGS="-I${lirc}/include";
+   LIRC_LIBS="-L ${lirc}/lib -llirc_client";
+-#NIX_LDFLAGS = "-lXext -lgcc_s";
  
    meta = with lib; {
--    homepage = "http://xine.sourceforge.net/home";
-+    homepage = "http://www.xinehq.de/";
-     description = "A high-performance, portable and reusable multimedia playback engine";
--    platforms = platforms.linux;
-     license = with licenses; [ gpl2Plus lgpl2Plus ];
+-    homepage = "http://www.xine-project.org/";
+-    description = "Xlib-based interface to Xine, a video player";
++    homepage = "http://xinehq.de/";
++    description = "Xlib-based frontend for Xine video player";
++    license = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = platforms.linux;
+     platforms = platforms.linux;
+-    license = licenses.gpl2;
    };
  }
