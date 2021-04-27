@@ -1,40 +1,34 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kitty: 0.19.3 -> 0.20.2
-Date: Tue, 27 Apr 2021 22:11:19 +0000
-Message-ID: <120943.patch.47f4780fc3a7@nixpkgs.nixlore.dev>
-In-Reply-To: <120943@nixpkgs.nixlore.dev>
-References: <120943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.graphql-core: 3.1.3 -> 3.1.4
+Date: Tue, 27 Apr 2021 22:18:53 +0000
+Message-ID: <120944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120943/commits/47f4780fc3a73372971af7c09049c46769738a57
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120944
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kovidgoyal/kitty/releases/tag/v0.20.2
----
- pkgs/applications/terminal-emulators/kitty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 3.1.4
 
-diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
-index 463998c2f68f..5324dc8a10be 100644
---- a/pkgs/applications/terminal-emulators/kitty/default.nix
-+++ b/pkgs/applications/terminal-emulators/kitty/default.nix
-@@ -21,14 +21,14 @@
- with python3Packages;
- buildPythonApplication rec {
-   pname = "kitty";
--  version = "0.19.3";
-+  version = "0.20.2";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "kovidgoyal";
-     repo = "kitty";
-     rev = "v${version}";
--    sha256 = "0r49bybqy6c0n1lz6yc85py80wb40w757m60f5rszjf200wnyl6s";
-+    sha256 = "sha256-FquvC3tL565711OQmq2ddNwpyJQGgn4dhG/TYZdCRU0=";
-   };
- 
-   buildInputs = [
+Change log: https://github.com/graphql-python/graphql-core/releases/tag/v3.1.4
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120944
+base-commit: 0f1d6d9b985df1ba61af9080988a770dca183e29
