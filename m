@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ffmpeg-normalize: 1.19.0 -> 1.22.1
-Date: Tue, 27 Apr 2021 12:17:02 +0000
-Message-ID: <120848.r645782283@nixpkgs.nixlore.dev>
-In-Reply-To: <120848@nixpkgs.nixlore.dev>
-References: <120848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfido2: 1.5.0 -> 1.7.0
+Date: Tue, 27 Apr 2021 12:17:24 +0000
+Message-ID: <120652.rc621151453@nixpkgs.nixlore.dev>
+In-Reply-To: <120652.rc621122437@nixpkgs.nixlore.dev>
+References: <120652@nixpkgs.nixlore.dev> <120652.rc621122437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120848#pullrequestreview-645782283
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120652#discussion_r621151453
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libfido2/default.nix b/pkgs/development/libraries/libfido2/default.nix
+> @@ -7,30 +8,45 @@
+> [...]
+>  }:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "libfido2";
+> -  version = "1.5.0";
+> +  version = "1.7.0";
+>    src = fetchurl {
+>      url = "https://developers.yubico.com/${pname}/Releases/${pname}-${version}.tar.gz";
 
-diff LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+not automatically, but I do that manually
