@@ -1,23 +1,15 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bpython: fix build
-Date: Tue, 27 Apr 2021 20:47:28 +0000
-Message-ID: <120909.rc621588843@nixpkgs.nixlore.dev>
-In-Reply-To: <120909.rc621504652@nixpkgs.nixlore.dev>
-References: <120909@nixpkgs.nixlore.dev> <120909.rc621504652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.btrfs: 12 -> 13
+Date: Tue, 27 Apr 2021 20:48:08 +0000
+Message-ID: <120638.c827919730@nixpkgs.nixlore.dev>
+In-Reply-To: <120638@nixpkgs.nixlore.dev>
+References: <120638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120909#discussion_r621588843
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120638#issuecomment-827919730
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cwcwidth/default.nix b/pkgs/development/python-modules/cwcwidth/default.nix
-> @@ -0,0 +1,20 @@
-> +{ lib, buildPythonPackage, fetchPypi, cython }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "cwcwidth";
-> +  version = "0.1.4";
-
-What's the advantage over setuptools?
+We can update to v13 in a separate PR.
