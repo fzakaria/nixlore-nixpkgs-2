@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] manim: remove old manim(lib) package and init at 0.15.2
-Date: Tue, 27 Apr 2021 11:59:14 +0000
-Message-ID: <120479.rc621139081@nixpkgs.nixlore.dev>
-In-Reply-To: <120479.rc619639902@nixpkgs.nixlore.dev>
-References: <120479@nixpkgs.nixlore.dev> <120479.rc619639902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/home-assistant: harden systemd service
+Date: Tue, 27 Apr 2021 12:15:28 +0000
+Message-ID: <120526.c827559430@nixpkgs.nixlore.dev>
+In-Reply-To: <120526@nixpkgs.nixlore.dev>
+References: <120526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120479#discussion_r621139081
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120526#issuecomment-827559430
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mapbox-earcut/default.nix b/pkgs/development/python-modules/mapbox-earcut/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "mapbox-earcut";
-> +  version = "2.2.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "skogler";
-> +    repo = "mapbox_earcut_python";
-> +    rev = "257c2c82819acf72b2b757f200c160e55b9427fc";
+> > I also gave PrivateUsers a shot, though I could imagine that to be breaking things, like file permissions here and there.
+> 
+> Yeah, so this broke privilege elevation through capabilities. Let's leave this out for now.
 
-Then we need to change the version number to unstable-XXXX-XX-XX where the XXXX-XX-XX is the date of the commit.
+I also don't really consider this a security feature to be honest.
