@@ -1,15 +1,17 @@
-From: "AtkinsChang" <AtkinsChang@users.noreply.github.com>
+From: "maxhille" <maxhille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: minikube: kvm2 plugin fails due to shared library issue
-Date: Tue, 27 Apr 2021 02:04:01 +0000
-Message-ID: <115878.c827256649@nixpkgs.nixlore.dev>
-In-Reply-To: <115878@nixpkgs.nixlore.dev>
-References: <115878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: add pipewire client library
+Date: Tue, 27 Apr 2021 15:02:51 +0000
+Message-ID: <115959.c827677218@nixpkgs.nixlore.dev>
+In-Reply-To: <115959@nixpkgs.nixlore.dev>
+References: <115959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115878#issuecomment-827256649
-X-GitHub-Login: AtkinsChang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115959#issuecomment-827677218
+X-GitHub-Login: maxhille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should install `pkgs.docker-machine-kvm2`, minikube will use system binary instead of download it.
+> Answering my own question: Probably not until Brave is based on Chromium 90, since Chromium 89 can use PipeWire 0.3 but does not use it by default yet.
+
+We seem to be at Chromium 90+ by now. I changed the lib import to just `pipewire` (vs `pipewire_0_2`) and it worked. Unfortunately stuff outside this scope is broken at the moment so your mileage may vary (see https://github.com/NixOS/nixpkgs/issues/91218).
