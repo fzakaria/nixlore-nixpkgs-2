@@ -1,23 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cointop: 1.6.3 -> 1.6.5
-Date: Tue, 27 Apr 2021 21:07:40 +0000
-Message-ID: <120929.r646360349@nixpkgs.nixlore.dev>
-In-Reply-To: <120929@nixpkgs.nixlore.dev>
-References: <120929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] file-roller: fixed fatal error occuring when extracting zip files
+Date: Tue, 27 Apr 2021 21:10:46 +0000
+Message-ID: <120934.c827933466@nixpkgs.nixlore.dev>
+In-Reply-To: <120934@nixpkgs.nixlore.dev>
+References: <120934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120929#pullrequestreview-646360349
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120934#issuecomment-827933466
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 120934` at 44d004d7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/120929#issuecomment-827914377)
-- [ ] all depending packages build
-- [x] tested on x86_64
+  2 packages built successfully:
 
-Change looks good to me. TUI works.
+- gnome3.file-roller
+- pantheon.extra-elementary-contracts
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+--------
+
+Result of `nixpkgs-review pr 120934` at 44d004d7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- gnome3.file-roller
+- pantheon.extra-elementary-contracts
