@@ -1,36 +1,33 @@
-From: "Milan" <me@pbb.lc>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] qemu: fix build when desktop file does not exist (#110721)
-Date: Tue, 27 Apr 2021 21:00:35 +0000
-Message-ID: <120935.patch.9957e6df8691@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] qemu: set sysconfdir
+Date: Tue, 27 Apr 2021 21:00:36 +0000
+Message-ID: <120935.patch.4d32d4775161@nixpkgs.nixlore.dev>
 In-Reply-To: <120935@nixpkgs.nixlore.dev>
 References: <120935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120935/commits/9957e6df869168197fa7eb42a66f63cf39e19d44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120935/commits/4d32d47751619954763c8b8d97cd948c5f3cd136
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The qemu-user variants as used by binfmt emulation through
-`(lib.systems.elaborate lib.systems.examples.aarch64-multiplatform).emulator pkgs`
-does not install a .desktop file since qemu 5.2.0. This change allows
-the build to continue if deletion of the desktop file fails.
-(cherry picked from commit b7871c3f2da1a38bccd839401f6113f734f62e43)
+Fixes https://github.com/NixOS/nixpkgs/issues/111675 and https://github.com/NixOS/nixpkgs/issues/110142.
+
+(cherry picked from commit dd441204f66039f0ee23cf134ece6423f749dd1e)
 ---
- pkgs/applications/virtualization/qemu/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/virtualization/qemu/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index fe334f0b5a0c..3de4e866b468 100644
+index 3de4e866b468..7cc009f99d8a 100644
 --- a/pkgs/applications/virtualization/qemu/default.nix
 +++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -137,7 +137,7 @@ stdenv.mkDerivation rec {
- 
-   postFixup = ''
-     # the .desktop is both invalid and pointless
--    rm $out/share/applications/qemu.desktop
-+    rm -f $out/share/applications/qemu.desktop
- 
-     # copy qemu-ga (guest agent) to separate output
-     mkdir -p $ga/bin
+@@ -112,6 +112,7 @@ stdenv.mkDerivation rec {
+       "--enable-docs"
+       "--enable-tools"
+       "--enable-guest-agent"
++      "--sysconfdir=/etc"
+     ]
+     # disable sysctl check on darwin.
+     ++ optional stdenv.isDarwin "--cpu=x86_64"
