@@ -1,27 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-pass: init at 1.2.0
-Date: Tue, 27 Apr 2021 11:23:16 +0000
-Message-ID: <120770.rc621114931@nixpkgs.nixlore.dev>
-In-Reply-To: <120770.patch.0db1ac4ec26f@nixpkgs.nixlore.dev>
-References: <120770@nixpkgs.nixlore.dev> <120770.patch.0db1ac4ec26f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] last-resort: init at 13.001
+Date: Tue, 27 Apr 2021 11:24:47 +0000
+Message-ID: <120729.rc621116027@nixpkgs.nixlore.dev>
+In-Reply-To: <120729.patch.3c5ac7b7be64@nixpkgs.nixlore.dev>
+References: <120729@nixpkgs.nixlore.dev> <120729.patch.3c5ac7b7be64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120770#discussion_r621114931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120729#discussion_r621116027
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/plasma-pass/default.nix b/pkgs/tools/security/plasma-pass/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ cmake extra-cmake-modules ];
-> +
-> +  meta = with lib; {
-> +    description = "A Plasma applet to access passwords from pass, the standard UNIX password manager";
-> +    homepage = "https://github.com/KDE/plasma-pass";
-> +    license = licenses.lgpl21Plus;
-> +    maintainers = with maintainers; [ matthiasbeyer ];
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10299,6 +10299,12 @@
+>      githubId = 2212422;
+>      name = "uwap";
+>    };
+> +  V = {
 
-Please do not add other people.
+Can you please use deviant?
