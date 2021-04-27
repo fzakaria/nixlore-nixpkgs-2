@@ -1,24 +1,29 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] ffmpeg_3 -> ffmpeg patches
-Date: Tue, 27 Apr 2021 07:17:03 +0000
-Message-ID: <120802.rc620930104@nixpkgs.nixlore.dev>
-In-Reply-To: <120802.patch.5495d6d2b2a4@nixpkgs.nixlore.dev>
-References: <120802@nixpkgs.nixlore.dev> <120802.patch.5495d6d2b2a4@nixpkgs.nixlore.dev>
+Date: Tue, 27 Apr 2021 07:18:11 +0000
+Message-ID: <120802.rc620930842@nixpkgs.nixlore.dev>
+In-Reply-To: <120802.patch.5eefe24c94d4@nixpkgs.nixlore.dev>
+References: <120802@nixpkgs.nixlore.dev> <120802.patch.5eefe24c94d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120802#discussion_r620930104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120802#discussion_r620930842
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/ppsspp/default.nix b/pkgs/misc/emulators/ppsspp/default.nix
-> @@ -54,14 +54,16 @@ mkDerivation rec {
->    ];
+> diff --git a/pkgs/development/libraries/wxSVG/default.nix b/pkgs/development/libraries/wxSVG/default.nix
+> @@ -1,34 +1,44 @@
+> [...]
+>  stdenv.mkDerivation rec {
+> -
+>    pname = "wxSVG";
+>    srcName = "wxsvg-${version}";
+>    version = "1.5.22";
 >  
->    installPhase = ''
-> +    runHook postInstall
+>    src = fetchurl {
+>      url = "mirror://sourceforge/project/wxsvg/wxsvg/${version}/${srcName}.tar.bz2";
 
 ```suggestion
-    runHook preInstall
+    url = "mirror://sourceforge/project/wxsvg/wxsvg/${version}/wxsvg-${version}.tar.bz2";
 ```
