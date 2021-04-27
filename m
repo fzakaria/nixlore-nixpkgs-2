@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Maintainers: please don't push directly to master/release branches
-Date: Tue, 27 Apr 2021 08:05:58 +0000
-Message-ID: <118661.c827406247@nixpkgs.nixlore.dev>
+Date: Tue, 27 Apr 2021 08:19:07 +0000
+Message-ID: <118661.c827415010@nixpkgs.nixlore.dev>
 In-Reply-To: <118661@nixpkgs.nixlore.dev>
 References: <118661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-827406247
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118661#issuecomment-827415010
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've moved the discussion about formatting to https://github.com/NixOS/nixpkgs/issues/120832
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/disable-making-changes-directly-on-master/12718/2
