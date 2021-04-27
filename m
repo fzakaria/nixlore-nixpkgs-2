@@ -1,19 +1,33 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11.legacy_390: 390.138 -> 390.143
-Date: Tue, 27 Apr 2021 12:21:29 +0000
-Message-ID: <120857.r645786163@nixpkgs.nixlore.dev>
-In-Reply-To: <120857@nixpkgs.nixlore.dev>
-References: <120857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fastd: fix build on aarch64
+Date: Tue, 27 Apr 2021 12:23:22 +0000
+Message-ID: <120859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120857#pullrequestreview-645786163
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120859
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-I can not with my card, but don't see any problems from minor version bump
+https://nix-cache.s3.amazonaws.com/log/8n7ap217w110lzh4wa82m0i89b9vzcsz-fastd-21.drv
 
-Reviewed-by: baracoder <baracoder@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120859
+base-commit: 1f4dedfa64cef880c30b4818574778f167dcef00
