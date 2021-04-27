@@ -1,52 +1,55 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediaelch: 2.8.6 -> 2.8.8
-Date: Tue, 27 Apr 2021 11:46:20 +0000
-Message-ID: <120853.patch.47a330d01f57@nixpkgs.nixlore.dev>
-In-Reply-To: <120853@nixpkgs.nixlore.dev>
-References: <120853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffms: 2.23 -> 2.40
+Date: Tue, 27 Apr 2021 11:46:30 +0000
+Message-ID: <120846.c827543553@nixpkgs.nixlore.dev>
+In-Reply-To: <120846@nixpkgs.nixlore.dev>
+References: <120846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120853/commits/47a330d01f576f181735791e7c38cfdd5b5680db
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120846#issuecomment-827543553
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mediaelch/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 120846` at e670d0d3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/mediaelch/default.nix b/pkgs/applications/misc/mediaelch/default.nix
-index 4adfe0f65262..de145efd4440 100644
---- a/pkgs/applications/misc/mediaelch/default.nix
-+++ b/pkgs/applications/misc/mediaelch/default.nix
-@@ -9,23 +9,25 @@
- , qtbase
- , qtdeclarative
- , qtmultimedia
-+, qtsvg
-+, qttools
- }:
- 
- mkDerivation rec {
-   pname = "mediaelch";
--  version = "2.8.6";
-+  version = "2.8.8";
- 
-   src = fetchFromGitHub {
-     owner = "Komet";
-     repo = "MediaElch";
-     rev = "v${version}";
--    sha256 = "1134vw7hr0mpqcsxjq4bqmg5760dngz17bzj97ypfc5cvzcxjh43";
-+    sha256 = "0yif0ibmlj0bhl7fnhg9yclxg2iyjygmjhffinp5kgqy0vaabkzw";
-     fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ qmake ];
-+  nativeBuildInputs = [ qmake qttools ];
- 
--  buildInputs = [ curl libmediainfo libzen ffmpeg qtbase qtdeclarative qtmultimedia ];
-+  buildInputs = [ curl libmediainfo libzen ffmpeg qtbase qtdeclarative qtmultimedia qtsvg ];
- 
-   prePatch = ''
-     substituteInPlace MediaElch.pro --replace "/usr" "$out"
+  1 package marked as broken and skipped:
+
+- avxsynth
+
+  1 package failed to build:
+
+- aegisub <https://gist.github.com/d1be3a69666d19a241d9e9045e6f4f1f>
+
+  2 packages built successfully:
+
+- ffms
+- siril
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/libraries/ffms/default.nix:50:5:
+```
+   |
+50 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 120846` at e670d0d3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- avxsynth
+
+  1 package built successfully:
+
+- ffms
