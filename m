@@ -1,24 +1,26 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bpython: fix build
-Date: Tue, 27 Apr 2021 17:57:39 +0000
-Message-ID: <120909.c827800480@nixpkgs.nixlore.dev>
-In-Reply-To: <120909@nixpkgs.nixlore.dev>
-References: <120909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamPackages.fhs: load vendored steam libraries
+Date: Tue, 27 Apr 2021 17:58:04 +0000
+Message-ID: <120829.rc621460987@nixpkgs.nixlore.dev>
+In-Reply-To: <120829.rc621074372@nixpkgs.nixlore.dev>
+References: <120829@nixpkgs.nixlore.dev> <120829.rc621074372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120909#issuecomment-827800480
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120829#discussion_r621460987
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120909` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+> @@ -47,7 +47,10 @@ let
+>    ldPath = lib.optionals stdenv.is64bit [ "/lib64" ]
+>    ++ [ "/lib32" ]
+>    ++ map (x: "/steamrt/${steam-runtime-wrapped.arch}/" + x) steam-runtime-wrapped.libs
+> -  ++ lib.optionals (steam-runtime-wrapped-i686 != null) (map (x: "/steamrt/${steam-runtime-wrapped-i686.arch}/" + x) steam-runtime-wrapped-i686.libs);
+> +  ++ lib.optionals (steam-runtime-wrapped-i686 != null) (map (x: "/steamrt/${steam-runtime-wrapped-i686.arch}/" + x) steam-runtime-wrapped-i686.libs)
+> +  # allows for steam play and other valve utilities to work
+> +  ++ lib.optionals stdenv.is64bit [ "\${HOME}/.steam/steam/ubuntu12_64" ]
+> +  ++ [ "\${HOME}/.steam/steam/ubuntu12_32" ];
 
-  6 packages built:
-
-- python38Packages.bpython
-- python38Packages.curtsies
-- python38Packages.cwcwidth
-- python39Packages.bpython
-- python39Packages.curtsies
-- python39Packages.cwcwidth
+I had this originally, but whitespace will break the path
