@@ -1,31 +1,36 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] qemu: remove not require enableParallelBuild
-Date: Tue, 27 Apr 2021 21:00:38 +0000
-Message-ID: <120935.patch.52a2d75aa7ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] qemu: re-enable stack protection
+Date: Tue, 27 Apr 2021 21:00:39 +0000
+Message-ID: <120935.patch.2c36bd6eed5b@nixpkgs.nixlore.dev>
 In-Reply-To: <120935@nixpkgs.nixlore.dev>
 References: <120935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120935/commits/52a2d75aa7ca7850cd8331d0429e0ec3e59d7169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120935/commits/2c36bd6eed5bde3ed62965c8e4e7c499fffa411b
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 993fb95e7832e62e8de93735ffcd2006bc693fc5)
+5e259952953 ("qemu: 2.6.1 -> 2.7.0") added this, because the QEMU
+build failed without it.  That's no longer the case, so we can bring
+back stack protection.
+
+(cherry picked from commit 8f0bd879da6142aed53c544b9354c090206e07be)
 ---
- pkgs/applications/virtualization/qemu/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/applications/virtualization/qemu/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index df1d51d1cc48..897e521c2837 100644
+index 897e521c2837..b349251554cc 100644
 --- a/pkgs/applications/virtualization/qemu/default.nix
 +++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -72,7 +72,6 @@ stdenv.mkDerivation rec {
-     ++ optionals virglSupport [ virglrenderer ]
-     ++ optionals smbdSupport [ samba ];
+@@ -96,8 +96,6 @@ stdenv.mkDerivation rec {
+     })
+   ];
  
--  enableParallelBuilding = true;
-   dontUseMesonConfigure = true; # meson's configurePhase isn't compatible with qemu build
- 
-   outputs = [ "out" "ga" ];
+-  hardeningDisable = [ "stackprotector" ];
+-
+   preConfigure = ''
+     unset CPP # intereferes with dependency calculation
+     # this script isn't marked as executable b/c it's indirectly used by meson. Needed to patch its shebang
