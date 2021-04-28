@@ -1,45 +1,74 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] darwin: Backport tbd stdenv (Big Sur support) to 20.09
-Date: Wed, 28 Apr 2021 14:57:35 +0000
-Message-ID: <121040@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] libtapi: fix build, install phase and install name
+Date: Wed, 28 Apr 2021 14:57:36 +0000
+Message-ID: <121040.patch.ee1543a3801e@nixpkgs.nixlore.dev>
+In-Reply-To: <121040@nixpkgs.nixlore.dev>
+References: <121040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121040/commits/ee1543a3801efc79d095bc1f201198eb5c450789
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/118103
+installTarget looks like a typo for installTargets. This causes a lot
+of llvm and clang to be built and installed.
 
-This backport cherrypicks the commits from these three pull requests, in order:
-
-* https://github.com/NixOS/nixpkgs/pull/93912
-* https://github.com/NixOS/nixpkgs/pull/98541
-* https://github.com/NixOS/nixpkgs/pull/107013
-
-###### Motivation for this change
-
-Currently Big Sur is only supported on `master`, but not in any of the stable releases (e.g. 20.09), so this backports Big Sur support to 20.09 so people don't have to switch to the `nixpkgs-unstable` release in order to support Mac.
-
-###### Things done
-
-```bash
-$ nix build --file ./default.nix hello  # On Big Sur, which succeeded
-```
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Clang is not intended to be an external dependency. The source bundle
+includes llvm and clang. Adding include paths and building clangBasic
+first is sufficient to use the internal clang components.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121040
-base-commit: 17b101e29dfff7ae02cdd00e8cde243d2a56472d
+ pkgs/os-specific/darwin/libtapi/default.nix | 24 +++++++++++++++------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/libtapi/default.nix b/pkgs/os-specific/darwin/libtapi/default.nix
+index dcc253d17796..e695658584d7 100644
+--- a/pkgs/os-specific/darwin/libtapi/default.nix
++++ b/pkgs/os-specific/darwin/libtapi/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, python3, clang_6 }:
++{ lib, stdenv, fetchFromGitHub, cmake, python3 }:
+ 
+ stdenv.mkDerivation {
+   name = "libtapi-1000.10.8";
+@@ -9,23 +9,33 @@ stdenv.mkDerivation {
+     sha256 = "1a19h39a48agvnmal99n9j1fjadiqwib7hfzmn342wmgh9z3vk0g";
+   };
+ 
++  sourceRoot = "source/src/llvm";
++
+   nativeBuildInputs = [ cmake python3 ];
+-  buildInputs = [ clang_6.cc ];
+ 
++  cmakeFlags = [ "-DLLVM_INCLUDE_TESTS=OFF" ];
++
++  # fixes: fatal error: 'clang/Basic/Diagnostic.h' file not found
++  # adapted from upstream
++  # https://github.com/tpoechtrager/apple-libtapi/blob/3cb307764cc5f1856c8a23bbdf3eb49dfc6bea48/build.sh#L58-L60
+   preConfigure = ''
+-    cd src/llvm
++    INCLUDE_FIX="-I $PWD/projects/clang/include"
++    INCLUDE_FIX+=" -I $PWD/build/projects/clang/include"
++
++    cmakeFlagsArray+=(-DCMAKE_CXX_FLAGS="$INCLUDE_FIX")
+   '';
+ 
+-  cmakeFlags = [ "-DLLVM_INCLUDE_TESTS=OFF" ];
++  buildFlags = [ "clangBasic" "libtapi" ];
+ 
+-  buildFlags = [ "libtapi" ];
++  installTargets = [ "install-libtapi" "install-tapi-headers" ];
+ 
+-  installTarget = "install-libtapi";
++  postInstall = ''
++    install_name_tool -id $out/lib/libtapi.dylib $out/lib/libtapi.dylib
++  '';
+ 
+   meta = with lib; {
+     license = licenses.apsl20;
+     maintainers = with maintainers; [ matthewbauer ];
+     broken = stdenv.isLinux;
+   };
+-
+ }
