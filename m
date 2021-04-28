@@ -1,17 +1,17 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-wlr: add grim to PATH
-Date: Wed, 28 Apr 2021 19:13:26 +0000
-Message-ID: <120879.c828711944@nixpkgs.nixlore.dev>
-In-Reply-To: <120879@nixpkgs.nixlore.dev>
-References: <120879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.trivial.warnIf: init
+Date: Wed, 28 Apr 2021 19:15:45 +0000
+Message-ID: <120865.r647429885@nixpkgs.nixlore.dev>
+In-Reply-To: <120865@nixpkgs.nixlore.dev>
+References: <120865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120879#issuecomment-828711944
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120865#pullrequestreview-647429885
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that we also have #120996 in parallel, so you might have to rebase your changes depending on which PR gets merged first.
+Approved.
 
-I'm interested in having automated tests for this, I personally used the [D-Bus API](https://docs.flatpak.org/en/latest/portal-api-reference.html#gdbus-method-org-freedesktop-portal-Screenshot.Screenshot) directly, which we could automate, maybe even compare with a qemu screenshot, if possible.
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
