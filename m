@@ -1,17 +1,26 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kooha: 1.1.1 -> 1.1.2
-Date: Wed, 28 Apr 2021 01:19:44 +0000
-Message-ID: <120815.r646518464@nixpkgs.nixlore.dev>
-In-Reply-To: <120815@nixpkgs.nixlore.dev>
-References: <120815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgit-fish: init 0.0.0
+Date: Wed, 28 Apr 2021 01:20:13 +0000
+Message-ID: <120673.rc621738042@nixpkgs.nixlore.dev>
+In-Reply-To: <120673.rc620205351@nixpkgs.nixlore.dev>
+References: <120673@nixpkgs.nixlore.dev> <120673.rc620205351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120815#pullrequestreview-646518464
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120673#discussion_r621738042
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/shells/fish/plugins/forgit.nix b/pkgs/shells/fish/plugins/forgit.nix
+> @@ -0,0 +1,22 @@
+> +{ lib, buildFishPlugin, fetchFromGitHub, git, fzf }:
+> +
+> +buildFishPlugin rec {
+> +  pname = "forgit";
+> +  version = "unstable-2021-04-09";
+> +
+> +  buildInputs = [ git fzf ];
 
-Reviewed-by: austinbutler <austinbutler@users.noreply.github.com>
+Well you were right!
+env: fzf: No such file or directory
