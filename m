@@ -1,18 +1,15 @@
-From: "mikesperber" <mikesperber@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow-haskell: Unbreak / update to Tensorflow 2.4
-Date: Wed, 28 Apr 2021 14:02:32 +0000
-Message-ID: <119411.c828481725@nixpkgs.nixlore.dev>
-In-Reply-To: <119411@nixpkgs.nixlore.dev>
-References: <119411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tables: fix usage, add tests
+Date: Wed, 28 Apr 2021 14:56:38 +0000
+Message-ID: <119258.c828524409@nixpkgs.nixlore.dev>
+In-Reply-To: <119258@nixpkgs.nixlore.dev>
+References: <119258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119411#issuecomment-828481725
-X-GitHub-Login: mikesperber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119258#issuecomment-828524409
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just logging some debugging work:
-
-- the problem is in decoding bytestrings, the general queue functionality seems to work
-- building from source in Stack, using `nightly-2021-04-06` (same version as the Nix branch is using), does not exhibit this problem
+@bcdarwin gave consent for rolling back hdf5 by a patch-version in https://github.com/NixOS/nixpkgs/pull/119572#issuecomment-828040669. ``libminc`` builds fine locally.
