@@ -1,12 +1,12 @@
 From: "rpearce" <rpearce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-watch: from 7.6.1 to 7.8.0 + fix builds
-Date: Wed, 28 Apr 2021 01:04:14 +0000
-Message-ID: <120953.rc621732292@nixpkgs.nixlore.dev>
-In-Reply-To: <120953.patch.4004a246c016@nixpkgs.nixlore.dev>
-References: <120953@nixpkgs.nixlore.dev> <120953.patch.4004a246c016@nixpkgs.nixlore.dev>
+Date: Wed, 28 Apr 2021 01:07:30 +0000
+Message-ID: <120953.rc621733429@nixpkgs.nixlore.dev>
+In-Reply-To: <120953.rc621732292@nixpkgs.nixlore.dev>
+References: <120953@nixpkgs.nixlore.dev> <120953.rc621732292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120953#discussion_r621732292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120953#discussion_r621733429
 X-GitHub-Login: rpearce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = lib.optional stdenv.isDarwin CoreServices;
 > +  buildInputs = lib.optional stdenv.isDarwin [
 
-Does this not need to be `lib.optionals`?
-
-```nix
-buildInputs = lib.optionals stdenv.isDarwin [
-  CoreServices
-  libiconv
-];
-```
+Whelp, looks like it works!
