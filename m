@@ -1,19 +1,16 @@
-From: "NomisIV" <NomisIV@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gruvbox-dark-gtk: 1.0.1 -> 1.0.2
-Date: Wed, 28 Apr 2021 09:40:35 +0000
-Message-ID: <120677.r646846616@nixpkgs.nixlore.dev>
-In-Reply-To: <120677@nixpkgs.nixlore.dev>
-References: <120677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.astropy: unbreak multiple modules
+Date: Wed, 28 Apr 2021 09:44:06 +0000
+Message-ID: <120874.c828315727@nixpkgs.nixlore.dev>
+In-Reply-To: <120874@nixpkgs.nixlore.dev>
+References: <120874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120677#pullrequestreview-646846616
-X-GitHub-Login: NomisIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120874#issuecomment-828315727
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works on my machine
-
-Reviewed-by: NomisIV <NomisIV@users.noreply.github.com>
+Built and tested on macOS. It looks go to me.
+Thanks for the fix!
