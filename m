@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ethminer: provide a CUDA-free version
-Date: Wed, 28 Apr 2021 06:58:17 +0000
-Message-ID: <120588.merged.1619593097@nixpkgs.nixlore.dev>
-In-Reply-To: <120588@nixpkgs.nixlore.dev>
-References: <120588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dar: 2.6.14 -> 2.7.0
+Date: Wed, 28 Apr 2021 06:59:07 +0000
+Message-ID: <120984.c828199134@nixpkgs.nixlore.dev>
+In-Reply-To: <120984@nixpkgs.nixlore.dev>
+References: <120984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120588
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120984#issuecomment-828199134
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9f094e690710057fca8a7100a4782d310ec6868.
+`libthreadar` updated to `1.3.2`. You can add to the current PR?
