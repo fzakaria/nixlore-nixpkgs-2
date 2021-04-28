@@ -1,21 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] movine: init at 0.11.0
-Date: Wed, 28 Apr 2021 16:52:40 +0000
-Message-ID: <120754.r647299572@nixpkgs.nixlore.dev>
-In-Reply-To: <120754@nixpkgs.nixlore.dev>
-References: <120754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: Allow setting DYNAMIC_ARCH
+Date: Wed, 28 Apr 2021 16:56:29 +0000
+Message-ID: <120983.r647307998@nixpkgs.nixlore.dev>
+In-Reply-To: <120983@nixpkgs.nixlore.dev>
+References: <120983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120754#pullrequestreview-647299572
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120983#pullrequestreview-647307998
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Fails to build on Darwin.
-
-> ```
-> ld: library not found for -liconv
-> ```
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
