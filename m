@@ -1,182 +1,61 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libconfig: fix static windows build
-Date: Wed, 28 Apr 2021 05:34:09 +0000
-Message-ID: <120973.c828157053@nixpkgs.nixlore.dev>
-In-Reply-To: <120973@nixpkgs.nixlore.dev>
-References: <120973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] nvidia-x11: 455.38 -> 455.45.01 and stable marked broken with kernel >= 5.11
+Date: Wed, 28 Apr 2021 05:37:10 +0000
+Message-ID: <120972.c828158316@nixpkgs.nixlore.dev>
+In-Reply-To: <120972@nixpkgs.nixlore.dev>
+References: <120972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120973#issuecomment-828157053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120972#issuecomment-828158316
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120973` at a204e5fe run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 120972` at 25458ec1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages marked as broken and skipped:
+  16 packages marked as broken and skipped:
 
-- giada
-- pulseeffects-legacy
-- pulseeffects-pw
-- sonic-pi
-
-  4 packages skipped due to time constraints:
-
-- audiality2
-- koboredux
-- koboredux-free
-- lsp-plugins
-
-  45 packages built successfully:
-
-- ahoviewer
-- aj-snapshot
-- carla
-- clight
-- faust2jack
-- faust2jaqt
-- ffado (libffado)
-- jack1
-- jack2
-- jackmix_jack1
-- libconfig
-- libguestfs
-- libtoxcore (libtoxcore_0_2)
-- libtoxcore-new
-- libtoxcore_0_1
-- odp-dpdk (linuxPackages.odp-dpdk)
-- littlegptracker
-- ltc-tools
-- luppp
-- lxqt.compton-conf
-- mar1d
-- neocomp
-- nntp-proxy
-- octavePackages.audio
-- picom
-- python38Packages.guestfs
-- python39Packages.guestfs
-- qradiolink
-- qtox
-- ratox
-- shairport-sync
-- shotcut
-- soundtracker
-- sslh
-- tetraproc
-- toxic
-- toxprpl
-- toxvpn
-- umurmur
-- utox
-- vagrant
-- webcamoid
-- xob
-- yabar
-- yabar-unstable
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/libraries/libconfig/default.nix:34:5:
-```
-   |
-34 |     license = licenses.lgpl3;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 120973` at a204e5fe run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages marked as broken and skipped:
-
-- fileshelter
-- ofp
-- webbrowser
-
-  14 packages skipped due to time constraints:
-
-- carla
-- koboredux
-- koboredux-free
-- odp-dpdk (linuxPackages.odp-dpdk)
-- magnetophonDSP.CompBus
-- magnetophonDSP.VoiceOfFaust
-- magnetophonDSP.faustCompressors
-- pulseeffects-legacy
-- pulseeffects-pw
-- qtox
+- linuxPackages_5_11.nvidia_x11
+- linuxPackages_5_11.nvidia_x11_beta
+- linuxPackages_hardkernel_4_14.nvidia_x11
+- linuxPackages_hardkernel_4_14.nvidia_x11_beta
+- linuxPackages_hardkernel_latest.nvidia_x11
+- linuxPackages_hardkernel_latest.nvidia_x11_beta
+- linuxPackages_latest-libre.nvidia_x11
+- linuxPackages_latest-libre.nvidia_x11_beta
+- linuxPackages_latest.nvidia_x11
+- linuxPackages_latest.nvidia_x11_beta
 - ...
 
-  53 packages built successfully:
+  10 packages skipped due to time constraints:
 
-- ahoviewer
-- aj-snapshot
-- audiality2
-- clight
-- faust2jack
-- faust2jaqt
-- ffado (libffado)
-- giada
-- jack1
-- jack2
-- jackmix_jack1
-- libconfig
-- libguestfs
-- libtoxcore (libtoxcore_0_2)
-- libtoxcore-new
-- libtoxcore_0_1
-- littlegptracker
-- lsp-plugins
-- ltc-tools
-- luppp
-- lxqt.compton-conf
-- magnetophonDSP.CharacterCompressor
-- magnetophonDSP.ConstantDetuneChorus
-- magnetophonDSP.LazyLimiter
-- magnetophonDSP.MBdistortion
-- magnetophonDSP.RhythmDelay
-- magnetophonDSP.pluginUtils
-- magnetophonDSP.shelfMultiBand
-- mar1d
-- mooSpace
-- neocomp
-- nntp-proxy
-- octavePackages.audio
-- picom
-- python38Packages.guestfs
-- python39Packages.guestfs
-- qradiolink
-- ratox
-- shairport-sync
-- soundtracker
-- sslh
-- tambura
-- tetraproc
-- toxic
-- toxprpl
-- toxvpn
-- tuxguitar
-- umurmur
-- utox
-- vagrant
-- xob
-- yabar
-- yabar-unstable
+- nvtop
+- python27Packages.TheanoWithCuda
+- python27Packages.cupy
+- python37Packages.TheanoWithCuda
+- python37Packages.cupy
+- python37Packages.pytorch-bin
+- python37Packages.tensorflowWithCuda
+- python38Packages.TheanoWithCuda
+- python38Packages.cupy
+- python38Packages.pytorch-bin
 
-  1 suggestion:
+  16 packages built successfully:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/libraries/libconfig/default.nix:34:5:
-```
-   |
-34 |     license = licenses.lgpl3;
-   |     ^
-```
+- bumblebee
+- geekbench
+- linuxPackages-libre.nvidia_x11 (linuxPackages-libre.nvidia_x11_beta)
+- linuxPackages.nvidia_x11 (linuxPackages.nvidia_x11_beta ,linuxPackages_5_4.nvidia_x11 ,linuxPackages_5_4.nvidia_x11_beta)
+- linuxPackages_4_14.nvidia_x11 (linuxPackages_4_14.nvidia_x11_beta)
+- linuxPackages_4_19.nvidia_x11 (linuxPackages_4_19.nvidia_x11_beta)
+- linuxPackages_4_4.nvidia_x11 (linuxPackages_4_4.nvidia_x11_beta)
+- linuxPackages_4_9.nvidia_x11 (linuxPackages_4_9.nvidia_x11_beta)
+- linuxPackages_5_10.nvidia_x11 (linuxPackages_5_10.nvidia_x11_beta)
+- linuxPackages_hardened.nvidia_x11 (linuxPackages_hardened.nvidia_x11_beta)
+- linuxPackages_testing_bcachefs.nvidia_x11 (linuxPackages_testing_bcachefs.nvidia_x11_beta)
+- linuxPackages_xen_dom0.nvidia_x11 (linuxPackages_xen_dom0.nvidia_x11_beta)
+- linuxPackages_xen_dom0_hardened.nvidia_x11 (linuxPackages_xen_dom0_hardened.nvidia_x11_beta)
+- linuxPackages_zen.nvidia_x11 (linuxPackages_zen.nvidia_x11_beta)
+- primus
+- psensor
