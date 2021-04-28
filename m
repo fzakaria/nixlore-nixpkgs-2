@@ -1,31 +1,31 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] linux: 4.14.231 -> 4.14.232
-Date: Wed, 28 Apr 2021 15:26:30 +0000
-Message-ID: <121045.patch.3ca644d28f32@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] linux: 4.19.188 -> 4.19.189
+Date: Wed, 28 Apr 2021 15:26:31 +0000
+Message-ID: <121045.patch.f283d78c5b9f@nixpkgs.nixlore.dev>
 In-Reply-To: <121045@nixpkgs.nixlore.dev>
 References: <121045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121045/commits/3ca644d28f327118c0707a44648d5132478f981a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121045/commits/f283d78c5b9f2f6bb6c7ed4ecd3753ce43d67535
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
-index 9ec576a1aa69..431180c34bba 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+index b1140311b60f..7b4ef38841a5 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
 @@ -3,7 +3,7 @@
  with lib;
  
  buildLinux (args // rec {
--  version = "4.14.231";
-+  version = "4.14.232";
+-  version = "4.19.188";
++  version = "4.19.189";
  
    # modDirVersion needs to be x.y.z, will automatically add .0 if needed
    modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
@@ -33,8 +33,8 @@ index 9ec576a1aa69..431180c34bba 100644
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "10k63vwibygdd6gzs4r6rncqqa0qf8cbnqznhbfsi41lxsnpjfsp";
-+    sha256 = "0sa3sz7bznlhijd0iwv37nyrrnw34iq6dq1bqr6cj2wpyrhr7h8x";
+-    sha256 = "0xq00mwgclk89bk5jpmncjnz7vsq353qrnc0cjp0n9mi4vqg375h";
++    sha256 = "12a3qn5s66rrbrq5p8dsf7kn0l74q0ahqkl3bmbw1fvyy1fhwyvi";
    };
  
-   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_4_14 ];
+   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_4_19 ];
