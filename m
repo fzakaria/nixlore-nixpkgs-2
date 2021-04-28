@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mx-puppet-discord: init at 2021-01-22
-Date: Tue, 27 Apr 2021 20:32:53 +0000
-Message-ID: <119510.rc621579566@nixpkgs.nixlore.dev>
-In-Reply-To: <119510.patch.e14e57fb1989@nixpkgs.nixlore.dev>
-References: <119510@nixpkgs.nixlore.dev> <119510.patch.e14e57fb1989@nixpkgs.nixlore.dev>
+Date: Wed, 28 Apr 2021 04:12:48 +0000
+Message-ID: <119510.rc621798642@nixpkgs.nixlore.dev>
+In-Reply-To: <119510.rc621579566@nixpkgs.nixlore.dev>
+References: <119510@nixpkgs.nixlore.dev> <119510.rc621579566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119510#discussion_r621579566
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119510#discussion_r621798642
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +{pkgs ? import <nixpkgs> {
 
-That maybe needs to be relative.
+Good spot, this is the same with all the `node-composition.nix` files I checked. I've fixed it here
