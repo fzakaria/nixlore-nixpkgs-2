@@ -1,25 +1,56 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "aij" <aij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hunter: init at 1.3.5
-Date: Wed, 28 Apr 2021 11:28:42 +0000
-Message-ID: <120084.r646931243@nixpkgs.nixlore.dev>
-In-Reply-To: <120084@nixpkgs.nixlore.dev>
-References: <120084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: 15.2.10 -> 16.2.1
+Date: Wed, 28 Apr 2021 11:52:44 +0000
+Message-ID: <120071.rc622100984@nixpkgs.nixlore.dev>
+In-Reply-To: <120071.rc617985680@nixpkgs.nixlore.dev>
+References: <120071@nixpkgs.nixlore.dev> <120071.rc617985680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120084#pullrequestreview-646931243
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120071#discussion_r622100984
+X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+> @@ -182,6 +196,8 @@ in rec {
+>        "-DWITH_TESTS=OFF"
+>        # TODO breaks with sandbox, tries to download stuff with npm
+>        "-DWITH_MGR_DASHBOARD_FRONTEND=OFF"
+> +      # WITH_XFS has been set default ON from Ceph 16, keeping it optional in nixpkgs for now
+> +      ''-DWITH_XFS=${if optLibxfs != null then "ON" else "OFF"}''
 
-Result of `nixpkgs-review pr 120084` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I'm not sure how this is an instance of "Overriding packages with null". 
 
-  1 package built:
+`optLibxfs` is defined above as
 
-- hunter
+```
+let
+  shouldUsePkg = pkg: if pkg != null && pkg.meta.available then pkg else null;
+  # ...
+  optLibxfs = shouldUsePkg libxfs;
+```
 
----
+`libxfs` is defined in `all-packages.nix` as:
+```
+  xfsprogs = callPackage ../tools/filesystems/xfsprogs { };
+  libxfs = xfsprogs.dev;
+```
 
-Binary launches but I have no clue how to navigate it.
+`xfsprogs/default.nix` in turn has:
+
+```
+stdenv.mkDerivation rec {
+#...
+  outputs = [ "bin" "dev" "out" "doc" ];
+# ...
+  meta = with lib; {
+#...
+    platforms = platforms.linux;
+```
+
+I don't have a non-Linux system to test on, but I'm guessing `libxfs.meta.available` would be false on non-Linux rather than `libxfs` being null.
+
+I don't see any relevant overriding happening.
+
+@SuperSandro2000 Could you elaborate further on what the anti-pattern is? (especially if you consider this a blocker) Is defining a separate variable that can be `null` a problem?
