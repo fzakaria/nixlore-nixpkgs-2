@@ -1,31 +1,16 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dbus-glib: update license
-Date: Wed, 28 Apr 2021 05:54:50 +0000
-Message-ID: <120982.patch.4177bbad48a7@nixpkgs.nixlore.dev>
-In-Reply-To: <120982@nixpkgs.nixlore.dev>
-References: <120982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fishplugins: forgit fix dependency linking
+Date: Wed, 28 Apr 2021 05:55:44 +0000
+Message-ID: <120962.c828166054@nixpkgs.nixlore.dev>
+In-Reply-To: <120962@nixpkgs.nixlore.dev>
+References: <120962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120982/commits/4177bbad48a7b9e8dac2705ed072ab8efc743a6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120962#issuecomment-828166054
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/dbus-glib/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/dbus-glib/default.nix b/pkgs/development/libraries/dbus-glib/default.nix
-index 4f22e178cf05..0bab4eb1949e 100644
---- a/pkgs/development/libraries/dbus-glib/default.nix
-+++ b/pkgs/development/libraries/dbus-glib/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     homepage = "https://dbus.freedesktop.org";
--    license = with lib.licenses; [ afl21 gpl2 ];
-+    license = with lib.licenses; [ afl21 gpl2Plus ];
-     description = "Obsolete glib bindings for D-Bus lightweight IPC mechanism";
-     maintainers = [ ];
-     platforms = lib.platforms.unix;
+Before i give my thumbs up on this, how can i test this? 
+Adding it to the home-manager option `programs.fish.plugins` doesn't work, as it only expects a set.
