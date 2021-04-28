@@ -1,15 +1,17 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: n8n: fails to start on aarch64
-Date: Wed, 28 Apr 2021 03:18:02 +0000
-Message-ID: <119687.c828111123@nixpkgs.nixlore.dev>
-In-Reply-To: <119687@nixpkgs.nixlore.dev>
-References: <119687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: always compile with a gcc stdenv
+Date: Wed, 28 Apr 2021 04:09:17 +0000
+Message-ID: <119786.r646578486@nixpkgs.nixlore.dev>
+In-Reply-To: <119786@nixpkgs.nixlore.dev>
+References: <119786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119687#issuecomment-828111123
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119786#pullrequestreview-646578486
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Scratch that, I think the error message for that issue is a bit different. There's talk [here](https://help.dreamhost.com/hc/en-us/articles/360029083351-Installing-a-custom-version-of-NVM-and-Node-js) of fixing this specific error via the attributes of the node executable, e.g. `setfattr -n user.pax.flags -v "mr" $(find $NVM_DIR -type f -iname "node" -o -iname "npm" -o -iname "npx")`.
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
