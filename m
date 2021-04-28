@@ -1,15 +1,61 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [20.09] strace: 5.8 -> 5.12
-Date: Wed, 28 Apr 2021 19:17:32 +0000
-Message-ID: <120864.merged.1619637452@nixpkgs.nixlore.dev>
-In-Reply-To: <120864@nixpkgs.nixlore.dev>
-References: <120864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nsis: enable builds on darwin.
+Date: Wed, 28 Apr 2021 19:18:17 +0000
+Message-ID: <120903.c828714831@nixpkgs.nixlore.dev>
+In-Reply-To: <120903@nixpkgs.nixlore.dev>
+References: <120903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120864
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120903#issuecomment-828714831
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 7482d1b568e6eb1a9b0bf44842e0c4453ba8eb47.
+Here is a fix:
+```diff
+diff --git a/pkgs/development/tools/nsis/default.nix b/pkgs/development/tools/nsis/default.nix
+index 828bd43f847..052dc5bbd00 100644
+--- a/pkgs/development/tools/nsis/default.nix
++++ b/pkgs/development/tools/nsis/default.nix
+@@ -33,23 +33,32 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ sconsPackages.scons_3_1_2 ];
+   buildInputs = [ zlib ] ++ lib.optionals stdenv.isDarwin [ libiconv ];
+ 
+-  nsisIncludes = symlinkJoin {
+-    name = "includes";
++  CPPPATH = symlinkJoin {
++    name = "nsis-includes";
+     paths = [ zlib.dev ] ++ lib.optionals stdenv.isDarwin [ libiconv ];
+   };
+ 
++  LIBPATH = symlinkJoin {
++    name = "nsis-libs";
++    paths = [ zlib ] ++ lib.optionals stdenv.isDarwin [ libiconv ];
++  };
++
+   sconsFlags = [
+     "SKIPSTUBS=all"
+     "SKIPPLUGINS=all"
+     "SKIPUTILS=all"
+     "SKIPMISC=all"
+-    "APPEND_CPPPATH=${nsisIncludes}/include"
+-    "APPEND_LIBPATH=${zlib}/lib"
+     "NSIS_CONFIG_CONST_DATA=no"
+-  ];
++  ] ++ lib.optional stdenv.isDarwin "APPEND_LINKFLAGS=-liconv";
+ 
+-  preBuild = lib.optionalString stdenv.isLinux ''
+-    sconsFlagsArray+=("PATH=$PATH")
++  preBuild = ''
++    sconsFlagsArray+=(
++      "PATH=$PATH"
++      "CC=$CC"
++      "CXX=$CXX"
++      "APPEND_CPPPATH=$CPPPATH/include"
++      "APPEND_LIBPATH=$LIBPATH/lib"
++    )
+   '';
+ 
+   prefixKey = "PREFIX=";
+```
