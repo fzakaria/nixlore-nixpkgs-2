@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openldap: Enable argon2 hash support by default
+Subject: Re: [PATCH 0/1] nixos/hardware/gnupg-ccid: init udev rules
 Date: Wed, 28 Apr 2021 21:24:28 +0000
-Message-ID: <121082.c828789886@nixpkgs.nixlore.dev>
-In-Reply-To: <121082@nixpkgs.nixlore.dev>
-References: <121082@nixpkgs.nixlore.dev>
+Message-ID: <121085.c828789895@nixpkgs.nixlore.dev>
+In-Reply-To: <121085@nixpkgs.nixlore.dev>
+References: <121085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121082#issuecomment-828789886
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121085#issuecomment-828789895
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed IRL, I pushed a fix for the initial build failure.
+Ah nice, to make things more confusing, the gnupg pointed me at debians' rules, which are much more expansive, and go-figure, include yubikey's identifiers too...
+
+... so... maybe I'll update these rules to include the full debian list. And I guess users who activate this AND manually link the yk package in `serivces.udev.packages` will be doubly-covered.
