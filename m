@@ -1,26 +1,17 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2 and python3: build unoptimized bytecode again
-Date: Wed, 28 Apr 2021 19:25:57 +0000
-Message-ID: <120858.rc622474000@nixpkgs.nixlore.dev>
-In-Reply-To: <120858.rc622400175@nixpkgs.nixlore.dev>
-References: <120858@nixpkgs.nixlore.dev> <120858.rc622400175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add roswell.
+Date: Wed, 28 Apr 2021 19:36:02 +0000
+Message-ID: <120763.r647445455@nixpkgs.nixlore.dev>
+In-Reply-To: <120763@nixpkgs.nixlore.dev>
+References: <120763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120858#discussion_r622474000
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120763#pullrequestreview-647445455
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-> @@ -296,8 +298,10 @@ in with passthru; stdenv.mkDerivation ({
->          # First we delete all old bytecode.
->          find $out -name "*.pyc" -delete
->          '' + optionalString rebuildBytecode ''
-> -        # Then, we build for the two optimization levels.
-> -        # We do not build unoptimized bytecode, because its not entirely deterministic yet.
-> +        # We build 3 levels of optimized bytecode. Note the default level, without optimizations,
-> +        # is not reproducible yet. https://bugs.python.org/issue29708
-> +        # Not creating bytecode will result in a large performance loss however, so we do build it.
+Approved.
 
-tried it, does not work.
+Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
