@@ -1,19 +1,19 @@
-From: "rb2k" <rb2k@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eternal-terminal: 6.0.13 -> 6.1.7
-Date: Wed, 28 Apr 2021 12:49:32 +0000
-Message-ID: <120801.c828428023@nixpkgs.nixlore.dev>
-In-Reply-To: <120801@nixpkgs.nixlore.dev>
-References: <120801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmtpd: set --with-path-pidfile
+Date: Wed, 28 Apr 2021 12:50:02 +0000
+Message-ID: <121005.r647020100@nixpkgs.nixlore.dev>
+In-Reply-To: <121005@nixpkgs.nixlore.dev>
+References: <121005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120801#issuecomment-828428023
-X-GitHub-Login: rb2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121005#pullrequestreview-647020100
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120801` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM
 
-- eternal-terminal
+Reviewed-by: picnoir <picnoir@users.noreply.github.com>
