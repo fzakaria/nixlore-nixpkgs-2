@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: Add withPlugins
-Date: Thu, 22 Apr 2021 12:12:42 +0000
-Message-ID: <116547.c824785340@nixpkgs.nixlore.dev>
-In-Reply-To: <116547@nixpkgs.nixlore.dev>
-References: <116547@nixpkgs.nixlore.dev>
+Subject: Re: supercollider: Another instance of "Could not load the Qt platform plugin"
+Date: Wed, 28 Apr 2021 12:25:23 +0000
+Message-ID: <116548.c828411766@nixpkgs.nixlore.dev>
+In-Reply-To: <116548@nixpkgs.nixlore.dev>
+References: <116548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116547#issuecomment-824785340
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116548#issuecomment-828411766
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks @teto
+Should be fixed by #117333, closing.
