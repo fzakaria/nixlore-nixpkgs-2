@@ -1,38 +1,45 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsproxy: 0.37.2 -> 0.37.3
-Date: Wed, 28 Apr 2021 20:54:22 +0000
-Message-ID: <121079.patch.bc0b50087aa8@nixpkgs.nixlore.dev>
-In-Reply-To: <121079@nixpkgs.nixlore.dev>
-References: <121079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jp2a: 1.0.7 -> 1.1.0
+Date: Wed, 28 Apr 2021 21:03:11 +0000
+Message-ID: <121080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121079/commits/bc0b50087aa89dade6f43737a48fd53bdf8cd638
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121080
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dnsproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/dnsproxy/default.nix b/pkgs/tools/networking/dnsproxy/default.nix
-index a6e767c6bf6f..9b715f4bb147 100644
---- a/pkgs/tools/networking/dnsproxy/default.nix
-+++ b/pkgs/tools/networking/dnsproxy/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "dnsproxy";
--  version = "0.37.2";
-+  version = "0.37.3";
- 
-   src = fetchFromGitHub {
-     owner = "AdguardTeam";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-pzE0nhL6Dqa9AfB2EGxETOo+BnTzzPnu8ANfbu1vfyI=";
-+    sha256 = "sha256-8lZDWvd5Lq8uHBt47gRhg0MLeJ5iRheMBUjkfaJueDI=";
-   };
- 
-   vendorSha256 = null;
+Updates package to latest release from fork (Debian does the same) as well as includes ncurse for libterm functionality (e,g. `--term-fit` flag).
+
+__CHANGES SINCE 1.1.0__
+- support for PNG images
+- support for HTML (Living Standard) additionally to XHTML
+- (optional) support for other character encodings than ASCII
+
+__CHANGES SINCE 1.0.9__
+- support for true color and 256 color palette output for terminals
+- support for bash completion
+
+__CHANGES SINCE 1.0.8__
+- Fix images with very small height
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121080
+base-commit: addfd8811776586356e6805d00e30d1f20fb4e5d
