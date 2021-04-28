@@ -1,39 +1,42 @@
-From: "kinnison" <kinnison@users.noreply.github.com>
+From: "Daniel Silverstone" <dsilvers@digital-scurf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update vscode python
-Date: Wed, 28 Apr 2021 20:07:53 +0000
-Message-ID: <121072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vscode-extensions.ms-python.python: 2020.9.114305 -> 2021.4.765268190
+Date: Wed, 28 Apr 2021 20:07:54 +0000
+Message-ID: <121072.patch.a599c1976138@nixpkgs.nixlore.dev>
+In-Reply-To: <121072@nixpkgs.nixlore.dev>
+References: <121072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121072/commits/a599c197613822a76b6272fb30593a9b74a24fbe
 X-GitHub-Login: kinnison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This splits off part of the Python extension into Microsoft's jupyter
+extension, so this is necessary but not sufficient.
 
-Microsoft updated their Python extension for vscode in April 2021.  This isn't a straightforward upgrade since it splits some of the functionality out into their Jupyter extension (which is also unfree :( )
-
-However if we don't update then anyone installing their vscode extensions via nix will suffer with vscode bugging them about the extension being updatable until they eventually crack and end up with an extension installed in their homedir rather than declaratively.
-
-I tested this via swapping out my "unstable" nixpkgs flake in my system configuration and rebuilding to confirm the new python extension was installed along with the Jupyter one automatically.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- Before: 651M
-- After 660M
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Daniel Silverstone <dsilvers@digital-scurf.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121072
-base-commit: e3ad419b87019f7a3cbfd8c8cda88b104a0c7c9b
+ pkgs/misc/vscode-extensions/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
+index 1d86f82d278f..e9e4b9f0cfc3 100644
+--- a/pkgs/misc/vscode-extensions/python/default.nix
++++ b/pkgs/misc/vscode-extensions/python/default.nix
+@@ -41,13 +41,13 @@ in vscode-utils.buildVscodeMarketplaceExtension rec {
+   mktplcRef = {
+     name = "python";
+     publisher = "ms-python";
+-    version = "2020.9.114305";
++    version = "2021.4.765268190";
+   };
+ 
+   vsix = fetchurl {
+     name = "${mktplcRef.publisher}-${mktplcRef.name}.zip";
+     url = "https://github.com/microsoft/vscode-python/releases/download/${mktplcRef.version}/ms-python-release.vsix";
+-    sha256 = "1vh0wvfvzszc58lw7dbl60knpm5l6rrsghfchhn5dvwyadx4a33h";
++    sha256 = "0x7dn3vc83mph2gaxgx26bn7g71hqdpp1mpizmd4jqcrknc4d7ci";
+   };
+ 
+   buildInputs = [
