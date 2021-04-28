@@ -1,17 +1,41 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "mattchrist" <mattchrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.sphinx-markdown-parser: init at 0.2.4
-Date: Wed, 28 Apr 2021 21:10:43 +0000
-Message-ID: <120115.c828782604@nixpkgs.nixlore.dev>
-In-Reply-To: <120115@nixpkgs.nixlore.dev>
-References: <120115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update emacs2nix and update-melpa.el
+Date: Wed, 28 Apr 2021 22:48:05 +0000
+Message-ID: <120354.c828830609@nixpkgs.nixlore.dev>
+In-Reply-To: <120354@nixpkgs.nixlore.dev>
+References: <120354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120115#issuecomment-828782604
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120354#issuecomment-828830609
+X-GitHub-Login: mattchrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> and please rebase
+For context, the issue this PR fixes affects the following Emacs packages:
+```
+fennel-mode
+geiser
+geiser-chez
+geiser-chibi
+geiser-chicken
+geiser-gambit
+geiser-guile
+geiser-mit
+geiser-racket
+gif-screencast
+ligo-mode
+mixed-pitch
+modus-themes
+oer-reveal
+org-re-reveal
+python-mode
+recomplete
+spell-fu
+undo-fu
+undo-fu-session
+xref-rst
+zotero
+```
 
-@SuperSandro2000 Done and ready to be merged.
+Once this is merged, re-running the 'update-melpa' script and merging a PR with the updated 'recipes-archive-melpa.json' will make these packages accessible again.
