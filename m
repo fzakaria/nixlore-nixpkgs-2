@@ -1,42 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cvs_fast_export: 1.55 -> 1.56
-Date: Wed, 28 Apr 2021 07:22:02 +0000
-Message-ID: <120989.patch.b6cbf005d712@nixpkgs.nixlore.dev>
-In-Reply-To: <120989@nixpkgs.nixlore.dev>
-References: <120989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] last-resort: init at 13.001
+Date: Wed, 28 Apr 2021 07:23:50 +0000
+Message-ID: <120729.rc621885348@nixpkgs.nixlore.dev>
+In-Reply-To: <120729.rc621116027@nixpkgs.nixlore.dev>
+References: <120729@nixpkgs.nixlore.dev> <120729.rc621116027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120989/commits/b6cbf005d7126580884a12b8540bb4c5f56e5c8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120729#discussion_r621885348
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/cvs-fast-export/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10299,6 +10299,12 @@
+>      githubId = 2212422;
+>      name = "uwap";
+>    };
+> +  V = {
 
-diff --git a/pkgs/applications/version-management/cvs-fast-export/default.nix b/pkgs/applications/version-management/cvs-fast-export/default.nix
-index f4957a82d445..ffd583585c0f 100644
---- a/pkgs/applications/version-management/cvs-fast-export/default.nix
-+++ b/pkgs/applications/version-management/cvs-fast-export/default.nix
-@@ -7,7 +7,7 @@ with stdenv; with lib;
- mkDerivation rec {
-   name = "cvs-fast-export-${meta.version}";
-   meta = {
--    version = "1.55";
-+    version = "1.56";
-     description = "Export an RCS or CVS history as a fast-import stream";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ dfoxfranke ];
-@@ -16,8 +16,8 @@ mkDerivation rec {
-   };
- 
-   src = fetchurl {
--    url = "http://www.catb.org/~esr/cvs-fast-export/cvs-fast-export-1.55.tar.gz";
--    sha256 = "06y2myhhv2ap08bq7d7shq0b7lq6wgznwrpz6622xq66cxkf2n5g";
-+    url = "http://www.catb.org/~esr/cvs-fast-export/cvs-fast-export-1.56.tar.gz";
-+    sha256 = "sha256-TB/m7kd91+PyAkGdFCCgeb9pQh0kacq0QuTZa8f9CxU=";
-   };
- 
-   buildInputs = [
+@dschrempf I'm not interested in having this conversation, sorry. Please try to avoid engaging in backseat moderation/tone policing in future. [Willfully ignoring](https://github.com/NixOS/nixpkgs/pull/118712#issuecomment-817898639) being blocked by *multiple people* and choosing to continue to interact with them regardless is harassment *by definition*, not a "harsh" accusation. You didn't *need* to know, as we'd not be conversing presently had you not chosen to jump in earlier. If you think people haven't *repeatedly* tried to talk to him about his behaviour, you're sorely mistaken. There's no fight desired here, just someone lacking in social skills who's being a persistent nuisance and draining whatever motivation I have for interacting with this project. Seriously. Do not push this any further.
