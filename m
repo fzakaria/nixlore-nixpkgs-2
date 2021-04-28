@@ -1,15 +1,25 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: migrate away from ffmpeg_3
-Date: Wed, 28 Apr 2021 19:44:58 +0000
-Message-ID: <120705.c828729952@nixpkgs.nixlore.dev>
-In-Reply-To: <120705@nixpkgs.nixlore.dev>
-References: <120705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Unbreak haskellPackages.HTF
+Date: Wed, 28 Apr 2021 19:46:47 +0000
+Message-ID: <120849.rc622487135@nixpkgs.nixlore.dev>
+In-Reply-To: <120849.rc621110878@nixpkgs.nixlore.dev>
+References: <120849@nixpkgs.nixlore.dev> <120849.rc621110878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120705#issuecomment-828729952
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120849#discussion_r622487135
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened an issue for Carla here: https://github.com/falkTX/Carla/issues/1403
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -284,7 +284,11 @@ self: super: {
+>    hsbencher = dontCheck super.hsbencher;
+>    hsexif = dontCheck super.hsexif;
+>    hspec-server = dontCheck super.hspec-server;
+> -  HTF = dontCheck super.HTF;
+> +  HTF = overrideCabal super.HTF (orig: {
+> +    preBuild = ''
+> +      patchShebangs --build scripts
+
+Last I checked /usr/bin/env isn't in the sandbox?
