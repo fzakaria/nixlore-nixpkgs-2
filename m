@@ -1,21 +1,22 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/editorconfig.yml: switch to pull_request_target
-Date: Wed, 28 Apr 2021 08:36:27 +0000
-Message-ID: <120959.c828266170@nixpkgs.nixlore.dev>
-In-Reply-To: <120959@nixpkgs.nixlore.dev>
-References: <120959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] last-resort: init at 13.001
+Date: Wed, 28 Apr 2021 08:37:39 +0000
+Message-ID: <120729.rc621942852@nixpkgs.nixlore.dev>
+In-Reply-To: <120729.rc621116027@nixpkgs.nixlore.dev>
+References: <120729@nixpkgs.nixlore.dev> <120729.rc621116027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120959#issuecomment-828266170
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120729#discussion_r621942852
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was thinking to get rid of editorconfig as it provides no benefit while requiring work from the contributors.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10299,6 +10299,12 @@
+>      githubId = 2212422;
+>      name = "uwap";
+>    };
+> +  V = {
 
-> Spending time on whitespace could have been spent on something else.
-
-Well almost all of the work is already done so I don't think we should throw it away.
-
-I don't think it takes much effort from contributors to _**not**_ introduce tabs and whitespace.
+@deviant I do feel sorry for you and the situation. I do have to express though that I feel attacked by you. I think both, @SuperSandro2000 and you, are doing a great job by supporting the community.
