@@ -1,33 +1,49 @@
-From: "georgyo" <georgyo@users.noreply.github.com>
+From: "George Shammas" <george@shamm.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresql: enable gssapi/kerberos support
-Date: Wed, 28 Apr 2021 19:47:30 +0000
-Message-ID: <121071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresql: enable gssapi/kerberos support
+Date: Wed, 28 Apr 2021 19:47:31 +0000
+Message-ID: <121071.patch.81c3f7b8ff75@nixpkgs.nixlore.dev>
+In-Reply-To: <121071@nixpkgs.nixlore.dev>
+References: <121071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121071/commits/81c3f7b8ff75572939ff8ad5781cb9f9a7906be5
 X-GitHub-Login: georgyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In a kerberized environment, both psql and the server need to be able to support gssapi authentication.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121071
-base-commit: cf324a7f11d925ad8cfd4b381c3a50046a9591c3
+ pkgs/servers/sql/postgresql/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 35b46c673f83..63446a684b25 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -8,6 +8,8 @@ let
+ 
+       # This is important to obtain a version of `libpq` that does not depend on systemd.
+       , enableSystemd ? (lib.versionAtLeast version "9.6" && !stdenv.isDarwin)
++      , gssSupport ? with stdenv.hostPlatform; !isWindows && !isStatic, libkrb5
++
+ 
+       # for postgreql.pkgs
+       , this, self, newScope, buildEnv
+@@ -38,6 +40,7 @@ let
+       [ zlib readline openssl libxml2 ]
+       ++ lib.optionals icuEnabled [ icu ]
+       ++ lib.optionals enableSystemd [ systemd ]
++      ++ lib.optionals gssSupport [ libkrb5 ]
+       ++ lib.optionals (!stdenv.isDarwin) [ libossp_uuid ];
+ 
+     nativeBuildInputs = [ makeWrapper ] ++ lib.optionals icuEnabled [ pkg-config ];
+@@ -62,7 +65,8 @@ let
+       "--enable-debug"
+       (lib.optionalString enableSystemd "--with-systemd")
+       (if stdenv.isDarwin then "--with-uuid=e2fs" else "--with-ossp-uuid")
+-    ] ++ lib.optionals icuEnabled [ "--with-icu" ];
++    ] ++ lib.optionals icuEnabled [ "--with-icu" ]
++      ++ lib.optionals gssSupport [ "--with-gssapi" ];
+ 
+     patches =
+       [ (if atLeast "9.4" then ./patches/disable-resolve_symlinks-94.patch else ./patches/disable-resolve_symlinks.patch)
