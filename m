@@ -1,15 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove wlroots_0_12 (tracking issue)
-Date: Wed, 28 Apr 2021 07:05:11 +0000
-Message-ID: <118838.c828202751@nixpkgs.nixlore.dev>
-In-Reply-To: <118838@nixpkgs.nixlore.dev>
-References: <118838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gitlab: Add options to tame GitLab's memory usage somewhat
+Date: Wed, 28 Apr 2021 12:43:04 +0000
+Message-ID: <118898.c828423728@nixpkgs.nixlore.dev>
+In-Reply-To: <118898@nixpkgs.nixlore.dev>
+References: <118898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118838#issuecomment-828202751
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118898#issuecomment-828423728
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/120985
+I've been using this in production for more than two weeks without issues. I aim to merge this on Friday unless there are objections.
