@@ -1,47 +1,30 @@
-From: "Enno Richter" <enno@nerdworks.de>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-desktop-portal-wlr: 0.2.0 -> 0.3.0
-Date: Wed, 28 Apr 2021 09:22:35 +0000
-Message-ID: <120996.patch.e6ce32f74347@nixpkgs.nixlore.dev>
-In-Reply-To: <120996@nixpkgs.nixlore.dev>
-References: <120996@nixpkgs.nixlore.dev>
+Subject: Re: Nix depends on openssl.bin
+Date: Wed, 28 Apr 2021 09:25:10 +0000
+Message-ID: <120948.c828302219@nixpkgs.nixlore.dev>
+In-Reply-To: <120948@nixpkgs.nixlore.dev>
+References: <120948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120996/commits/e6ce32f74347065c1c043be641236478bd805b84
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120948#issuecomment-828302219
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/xdg-desktop-portal-wlr/default.nix          | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix b/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix
-index da60f2b27fcc..b51d179f95cf 100644
---- a/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix
-+++ b/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix
-@@ -1,20 +1,20 @@
- { lib, stdenv, fetchFromGitHub
- , meson, ninja, pkg-config, wayland-protocols
--, pipewire, wayland, systemd, libdrm }:
-+, pipewire, wayland, systemd, libdrm, iniparser, scdoc }:
+This should fix it (untested)
+```patch
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 13cac47793e..8dc0c36dc00 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -153,6 +153,8 @@ let
+       rmdir $out/etc/ssl/{certs,private}
+     '';
  
- stdenv.mkDerivation rec {
-   pname = "xdg-desktop-portal-wlr";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "emersion";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1vjz0y3ib1xw25z8hl679l2p6g4zcg7b8fcd502bhmnqgwgdcsfx";
-+    sha256 = "sha256-6ArUQfWx5rNdpsd8Q22MqlpxLT8GTSsymAf21zGe1KI=";
-   };
- 
-   nativeBuildInputs = [ meson ninja pkg-config wayland-protocols ];
--  buildInputs = [ pipewire wayland systemd libdrm ];
-+  buildInputs = [ pipewire wayland systemd libdrm iniparser scdoc ];
- 
-   mesonFlags = [
-     "-Dsd-bus-provider=libsystemd"
++    propagatedBuildOutputs = [ "out" ];
++
+     postFixup = lib.optionalString (!stdenv.hostPlatform.isWindows) ''
+       # Check to make sure the main output doesn't depend on perl
+       if grep -r '${buildPackages.perl}' $out; then
+```
