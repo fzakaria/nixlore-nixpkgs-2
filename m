@@ -1,17 +1,15 @@
-From: "Gonzih" <Gonzih@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] air: 1.27.2 -> 1.27.3
-Date: Wed, 28 Apr 2021 13:43:54 +0000
-Message-ID: <120916.r647081285@nixpkgs.nixlore.dev>
-In-Reply-To: <120916@nixpkgs.nixlore.dev>
-References: <120916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/editorconfig.yml: switch to pull_request_target
+Date: Wed, 28 Apr 2021 13:49:13 +0000
+Message-ID: <120959.c828471124@nixpkgs.nixlore.dev>
+In-Reply-To: <120959@nixpkgs.nixlore.dev>
+References: <120959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120916#pullrequestreview-647081285
-X-GitHub-Login: Gonzih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120959#issuecomment-828471124
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Gonzih <Gonzih@users.noreply.github.com>
+@zowoq you didn't address the comment from @grahamc
