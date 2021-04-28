@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nimbo: init at 0.2.1
-Date: Wed, 28 Apr 2021 18:38:26 +0000
-Message-ID: <121061.rc622442846@nixpkgs.nixlore.dev>
+Date: Wed, 28 Apr 2021 18:42:06 +0000
+Message-ID: <121061.rc622445346@nixpkgs.nixlore.dev>
 In-Reply-To: <121061@nixpkgs.nixlore.dev>
 References: <121061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121061#discussion_r622442846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121061#discussion_r622445346
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/nimbo/default.nix b/pkgs/development/python-modules/nimbo/default.nix
 > @@ -0,0 +1,29 @@
-> [...]
-> +  pname = "nimbo";
-> +  version = "0.2.2";
+> +{ lib, python3Packages, fetchFromGitHub, awscli }:
 > +
-> +  disabled = pythonOlder "3.6";
+> +with python3Packages;
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "nimbo-sh";
-> +    repo = "nimbo";
+> +buildPythonApplication rec {
 
-Opinionated change...
+This is a often used pattern for Python application (at least recently but there are others):
 
-```suggestion
-    repo = pname;
+```bash
+{ lib
+, fetchFromGitHub
+, python3
+}:
+
+python3.pkgs.buildPythonApplication rec {
+  pname = "xyz";
+  version = "5.0.0";
+  disabled = python3.pythonOlder "3.6";
+[...]
+  propagatedBuildInputs = with python3.pkgs; [
+    beautifulsoup4
+  ];
 ```
