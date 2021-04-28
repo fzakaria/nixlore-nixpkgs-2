@@ -1,30 +1,26 @@
-From: "Reed" <mrnitsuj1@gmail.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] shticker-book-unwritten: add libXcursor runtime dependency
-Date: Wed, 28 Apr 2021 03:13:42 +0000
-Message-ID: <120968.patch.8db3f963e1dc@nixpkgs.nixlore.dev>
-In-Reply-To: <120968@nixpkgs.nixlore.dev>
-References: <120968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] better lxd support
+Date: Wed, 28 Apr 2021 03:25:03 +0000
+Message-ID: <120965.c828113362@nixpkgs.nixlore.dev>
+In-Reply-To: <120965@nixpkgs.nixlore.dev>
+References: <120965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120968/commits/8db3f963e1dcf6f7d160c5f2c537570a3f266256
-X-GitHub-Login: reedrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120965#issuecomment-828113362
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/shticker-book-unwritten/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+What is the equivalent to adding this in nixOS?
 
-diff --git a/pkgs/games/shticker-book-unwritten/default.nix b/pkgs/games/shticker-book-unwritten/default.nix
-index dd286ce09415..0179c7c86e87 100644
---- a/pkgs/games/shticker-book-unwritten/default.nix
-+++ b/pkgs/games/shticker-book-unwritten/default.nix
-@@ -8,6 +8,7 @@ in buildFHSUserEnv {
-   targetPkgs = pkgs: with pkgs; [
-       alsaLib
-       xorg.libX11
-+      xorg.libXcursor
-       xorg.libXext
-       libglvnd
-       shticker-book-unwritten-unwrapped
+systemd.extraConfig doesn't seem to be right (still getting errors in unprivileged). I can't use environment.etc because systemd/service is managed by the generateUnits function (and adding it there results in a build error as it's .source to a read-only path)
+
+```
+/etc/systemd/system/service.d/lxc.conf
+
+[Service]
+ProtectProc=default
+ProtectControlGroups=no
+ProtectKernelTunables=no
+```
