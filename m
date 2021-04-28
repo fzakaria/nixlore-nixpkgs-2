@@ -1,33 +1,37 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minidlna: switch from ffmpeg_3 to ffmpeg
-Date: Wed, 28 Apr 2021 21:48:37 +0000
-Message-ID: <121089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minidlna: switch from ffmpeg_3 to ffmpeg
+Date: Wed, 28 Apr 2021 21:48:38 +0000
+Message-ID: <121089.patch.5e8b652a00f7@nixpkgs.nixlore.dev>
+In-Reply-To: <121089@nixpkgs.nixlore.dev>
+References: <121089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121089/commits/5e8b652a00f752c4ed50573bff5b728a97815356
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/issues/120705
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121089
-base-commit: 349cb2f5c2bbca93900a16569592964adc55c7f3
+ pkgs/tools/networking/minidlna/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/minidlna/default.nix b/pkgs/tools/networking/minidlna/default.nix
+index df194ccaaaa9..c14b8c68479b 100644
+--- a/pkgs/tools/networking/minidlna/default.nix
++++ b/pkgs/tools/networking/minidlna/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, ffmpeg_3, flac, libvorbis, libogg, libid3tag, libexif, libjpeg, sqlite, gettext }:
++{ lib, stdenv, fetchurl, ffmpeg, flac, libvorbis, libogg, libid3tag, libexif, libjpeg, sqlite, gettext }:
+ 
+ let version = "1.3.0"; in
+ 
+@@ -15,7 +15,7 @@ stdenv.mkDerivation {
+     export makeFlags="INSTALLPREFIX=$out"
+   '';
+ 
+-  buildInputs = [ ffmpeg_3 flac libvorbis libogg libid3tag libexif libjpeg sqlite gettext ];
++  buildInputs = [ ffmpeg flac libvorbis libogg libid3tag libexif libjpeg sqlite gettext ];
+ 
+   postInstall = ''
+     mkdir -p $out/share/man/man{5,8}
