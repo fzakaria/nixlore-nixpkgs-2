@@ -1,23 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] file-roller: fixed fatal error occuring when extracting zip files
-Date: Wed, 28 Apr 2021 09:10:55 +0000
-Message-ID: <120934.rc621975396@nixpkgs.nixlore.dev>
-In-Reply-To: <120934.rc621629623@nixpkgs.nixlore.dev>
-References: <120934@nixpkgs.nixlore.dev> <120934.rc621629623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang: 23.3.1 -> 23.3.2
+Date: Wed, 28 Apr 2021 09:12:18 +0000
+Message-ID: <120939.c828292985@nixpkgs.nixlore.dev>
+In-Reply-To: <120939@nixpkgs.nixlore.dev>
+References: <120939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120934#discussion_r621975396
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120939#issuecomment-828292985
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/apps/file-roller/default.nix b/pkgs/desktops/gnome-3/apps/file-roller/default.nix
-> @@ -24,6 +24,11 @@ stdenv.mkDerivation rec {
->      patchShebangs data/set-mime-type-entry.py
->    '';
->  
-> +  postFixup = ''
-> +    wrapProgram "$out/bin/file-roller" \
+Result of `nixpkgs-review pr 120939` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Looks like cpio is not necessary here if we use the patch I accidentally pushed https://gitlab.gnome.org/GNOME/file-roller/-/commit/af27465a3ef07622e89890ef4b1aacbb754b6fb9
+  17 packages built:
+
+- elixir (elixir_1_11)
+- elixir_1_10
+- elixir_1_7
+- elixir_1_8
+- elixir_1_9
+- elixir_ls
+- erlang (erlangR23)
+- erlang_javac
+- erlang_nox
+- erlang_odbc
+- erlang_odbc_javac
+- mercury
+- rabbitmq-server
+- rebar
+- rebar3
+- relxExe
+- tsung
