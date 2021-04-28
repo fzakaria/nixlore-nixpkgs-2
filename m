@@ -1,25 +1,32 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: editorconfig enforcement for PR is counterproductive
-Date: Wed, 28 Apr 2021 14:09:16 +0000
-Message-ID: <121027.c828486809@nixpkgs.nixlore.dev>
-In-Reply-To: <121027@nixpkgs.nixlore.dev>
-References: <121027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libgnurx: output libgnurx.a when static
+Date: Wed, 28 Apr 2021 14:18:53 +0000
+Message-ID: <121033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121027#issuecomment-828486809
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121033
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes?
+###### Motivation for this change
+When building statically, `file` looks for `libgnurx.a`, but we only output `libgnurx.dll.a` and `libregex.a`. I arbitrarily chose to link `libgnurx.dll.a` to `libgnurx.a` and it seems to have worked. I didn't try it with `libregex.a`
 
-We expect people to format commit messages a certain way, we expect ofborg to pass eval, we (usually) expect builds to pass.
+###### Things done
 
-Why is not introducing whitespace, trailing newlines and tabs such an inconvenience?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-With the action it is at least consistent, we have rules and they are followed. 
-
-Without the action it's a free for all, sporadically enforced by reviewers and contributors.
-
-Is that a better experience for contributors, having some people asking for fixes and others ignoring it?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121033
+base-commit: 5ba2e4e9c65d32ea3d7def475655227a3835d2dc
