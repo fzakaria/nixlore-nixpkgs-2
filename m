@@ -1,31 +1,43 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pyface: fix build
-Date: Wed, 28 Apr 2021 11:54:00 +0000
-Message-ID: <121013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyface: fix build
+Date: Wed, 28 Apr 2021 11:54:01 +0000
+Message-ID: <121013.patch.d0fec23e2c2a@nixpkgs.nixlore.dev>
+In-Reply-To: <121013@nixpkgs.nixlore.dev>
+References: <121013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121013/commits/d0fec23e2c2ab3c155be231c549947b7651c7f55
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121013
-base-commit: e7e72e070b9a82730e97134bf33d6a7e608a6bf3
+ pkgs/development/python-modules/pyface/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyface/default.nix b/pkgs/development/python-modules/pyface/default.nix
+index 7ad1fb41526d..3a29fd79f779 100644
+--- a/pkgs/development/python-modules/pyface/default.nix
++++ b/pkgs/development/python-modules/pyface/default.nix
+@@ -1,5 +1,5 @@
+ { lib, fetchPypi, buildPythonPackage
+-, setuptools, six, traits
++, importlib-metadata, importlib-resources, six, traits
+ }:
+ 
+ buildPythonPackage rec {
+@@ -11,10 +11,12 @@ buildPythonPackage rec {
+     sha256 = "a7031ec4cfff034affc822e47ff5e6c1a0272e576d79465cdbbe25f721740322";
+   };
+ 
+-  propagatedBuildInputs = [ setuptools six traits ];
++  propagatedBuildInputs = [ importlib-metadata importlib-resources six traits ];
+ 
+   doCheck = false; # Needs X server
+ 
++  pythonImportsCheck = [ "pyface" ];
++
+   meta = with lib; {
+     description = "Traits-capable windowing framework";
+     homepage = "https://github.com/enthought/pyface";
