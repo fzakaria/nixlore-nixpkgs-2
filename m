@@ -1,39 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_josm:_17702_=E2=86=92_17833?=
-Date: Wed, 28 Apr 2021 15:37:38 +0000
-Message-ID: <121038.c828557247@nixpkgs.nixlore.dev>
-In-Reply-To: <121038@nixpkgs.nixlore.dev>
-References: <121038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] xfce: does not explicitly require a gvfs package
+Date: Wed, 28 Apr 2021 15:48:17 +0000
+Message-ID: <121046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121038#issuecomment-828557247
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121046
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121038` at 8afd4951 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+- In order to use GIO/GVFS it is enough to enable the `gvfs` service.
 
-- josm
+- The module option `services.gvfs.package` can be used to choose a  variation of the `gvfs` package, if desired.
 
-  1 suggestion:
+Related to https://github.com/NixOS/nixpkgs/issues/69208.
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+###### Things done
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Near pkgs/applications/misc/josm/default.nix:29:3:
-```
-   |
-29 |   installPhase =
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 121038` at 8afd4951 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- josm
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121046
+base-commit: 9775b39fd45a61c2a53aa6a90485fac8f87ce7c6
