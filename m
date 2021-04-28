@@ -1,25 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esbuild: 0.11.15 -> 0.11.19
-Date: Wed, 28 Apr 2021 12:36:53 +0000
-Message-ID: <121016.c828419633@nixpkgs.nixlore.dev>
-In-Reply-To: <121016@nixpkgs.nixlore.dev>
-References: <121016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eternal-terminal: 6.0.13 -> 6.1.7
+Date: Wed, 28 Apr 2021 12:37:05 +0000
+Message-ID: <120801.c828419751@nixpkgs.nixlore.dev>
+In-Reply-To: <120801@nixpkgs.nixlore.dev>
+References: <120801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121016#issuecomment-828419633
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120801#issuecomment-828419751
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can replace your custom update.sh by doing
-```nix
-{ buildGoModule, fetchFromGitHub, lib, nix-update-script }:
-```
-and
-```nix
-  passthru.updateScript = nix-update-script {
-    attrPath = pname;
-  };
-```
-in the derivation instead.
+Result of `nixpkgs-review pr 120801` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- eternal-terminal
