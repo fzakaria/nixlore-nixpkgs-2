@@ -1,80 +1,35 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-msrv: init at 0.4.0
-Date: Wed, 28 Apr 2021 01:53:38 +0000
-Message-ID: <120961.patch.f2523614c103@nixpkgs.nixlore.dev>
-In-Reply-To: <120961@nixpkgs.nixlore.dev>
-References: <120961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fishplugins: forgit fix dependency linking
+Date: Wed, 28 Apr 2021 01:54:18 +0000
+Message-ID: <120962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120961/commits/f2523614c1037d94bffa26548c3db74e8dbb3776
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120962
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- .../tools/rust/cargo-msrv/default.nix         | 41 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/tools/rust/cargo-msrv/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/rust/cargo-msrv/default.nix b/pkgs/development/tools/rust/cargo-msrv/default.nix
-new file mode 100644
-index 000000000000..32ce1464f82b
---- /dev/null
-+++ b/pkgs/development/tools/rust/cargo-msrv/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, nix-update-script
-+, pkg-config
-+, openssl
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "cargo-msrv";
-+  version = "0.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "foresterre";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1ynv5d2rxlc1gzq93v8qjyl5063w7q42g9m95250yh2lmf9hdj5i";
-+  };
-+
-+  cargoSha256 = "03rphdps17gzcmf8n5w14x5i5rjnfznsl150s3cz5vzhbmnlpszf";
-+
-+  passthru = {
-+    updateScript = nix-update-script {
-+      attrPath = pname;
-+    };
-+  };
-+
-+  # Integration tests fail
-+  doCheck = false;
-+
-+  buildInputs = [ openssl ];
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  meta = with lib; {
-+    description = "Cargo subcommand \"msrv\": assists with finding your minimum supported Rust version (MSRV)";
-+    homepage = "https://github.com/foresterre/cargo-msrv";
-+    license = with licenses; [ asl20 /* or */ mit ];
-+    maintainers = with maintainers; [ otavio ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2d6636416eeb..94fe1523868f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11433,6 +11433,7 @@ in
-   cargo-make = callPackage ../development/tools/rust/cargo-make {
-     inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
-   };
-+  cargo-msrv = callPackage ../development/tools/rust/cargo-msrv { };
-   cargo-play = callPackage ../development/tools/rust/cargo-play { };
-   cargo-raze = callPackage ../development/tools/rust/cargo-raze {
-     inherit (darwin.apple_sdk.frameworks) Security;
+dependency linking is currently broken. The plugin depends on fzf and git
+
+I've tested building and I've briefly checked that the resulting file doesn't seem broken, but I'm not sure if that is the right way to proceed.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120962
+base-commit: cc5d41cd97e29ceed2e0c2c441d5b0b7af5e2081
