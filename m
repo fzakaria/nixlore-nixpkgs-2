@@ -1,19 +1,25 @@
-From: "LEXUGE" <LEXUGE@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_3.38_=E2=86=92_40?=
-Date: Wed, 28 Apr 2021 10:38:36 +0000
-Message-ID: <117081.c828351097@nixpkgs.nixlore.dev>
+Date: Wed, 28 Apr 2021 10:48:45 +0000
+Message-ID: <117081.c828356484@nixpkgs.nixlore.dev>
 In-Reply-To: <117081@nixpkgs.nixlore.dev>
 References: <117081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081#issuecomment-828351097
-X-GitHub-Login: LEXUGE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081#issuecomment-828356484
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > If I type a few words in the password box, the box "shaked" with prompt like "Fingerprind didn't match, please try again".
-> 
-> @LEXUGE Do you mean that neither fingerprint nor regular password worked?
+That is quite serious. Could you please try enabling debugging with
 
-Yes, in other words, I have to rollback to login in.
+```nix
+services.xserver.displayManager.gdm.debug = true;
+services.xserver.desktopManager.gnome3.debug = true;
+systemd.services.fprintd.environment.G_MESSAGES_DEBUG = "all";
+```
+
+You will probably need to restart tne computer or at least `systemctl restart display-manager.service fprintd.service`
+
+and check the systemd journal (e.g. in TTY or over SSH)?
