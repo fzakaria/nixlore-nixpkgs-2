@@ -1,38 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-media-sdk: 20.5.1 -> 21.2.0
-Date: Wed, 28 Apr 2021 17:59:58 +0000
-Message-ID: <121064.patch.8f69ed24ffc2@nixpkgs.nixlore.dev>
-In-Reply-To: <121064@nixpkgs.nixlore.dev>
-References: <121064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] editorconfig check: instruct user what to do
+Date: Wed, 28 Apr 2021 18:04:20 +0000
+Message-ID: <121063.rc622419180@nixpkgs.nixlore.dev>
+In-Reply-To: <121063.patch.77215825ded5@nixpkgs.nixlore.dev>
+References: <121063@nixpkgs.nixlore.dev> <121063.patch.77215825ded5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121064/commits/8f69ed24ffc2e14f75ae49ae4235b05995138aea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121063#discussion_r622419180
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/intel-media-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
+> @@ -39,3 +39,8 @@ jobs:
+>        if: env.PR_DIFF
+>        run: |
+>          echo "$PR_DIFF" | xargs editorconfig-checker -disable-indent-size
+> +    - if: ${{ failure() }}
+> +      run: |
+> +        echo "::error :: Hey! It looks like your changes do not respect editorconfig settings. Read https://editorconfig.org/#download to configure your editor."
 
-diff --git a/pkgs/development/libraries/intel-media-sdk/default.nix b/pkgs/development/libraries/intel-media-sdk/default.nix
-index 715e5621458e..78e2ebae96ac 100644
---- a/pkgs/development/libraries/intel-media-sdk/default.nix
-+++ b/pkgs/development/libraries/intel-media-sdk/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-media-sdk";
--  version = "20.5.1";
-+  version = "21.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "Intel-Media-SDK";
-     repo = "MediaSDK";
-     rev = "intel-mediasdk-${version}";
--    sha256 = "0l5m7r8585ycifbbi5i0bs63c9sb8rsmk43ik97mhfl1ivswf1mv";
-+    sha256 = "sha256-LusgmvlWOMEQjy47IpA9IYcl/cUTSMmvxSwvV/ihs2g=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+```suggestion
+        echo "::error :: Hey! It looks like your changes don't follow our editorconfig settings. Read https://editorconfig.org/#download to configure your editor so you never see this error again."
+```
+
+maybe?
