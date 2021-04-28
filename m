@@ -1,35 +1,46 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxqt: does not explicitly require gvfs package
-Date: Wed, 28 Apr 2021 14:03:55 +0000
-Message-ID: <121031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxqt: does not explicitly require gvfs package
+Date: Wed, 28 Apr 2021 14:03:56 +0000
+Message-ID: <121031.patch.65db92f1d2a9@nixpkgs.nixlore.dev>
+In-Reply-To: <121031@nixpkgs.nixlore.dev>
+References: <121031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121031/commits/65db92f1d2a92fe50460fb4e0d1f60b3e62619d2
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It is enough to enable the `gvfs` service.
-
-Related to https://github.com/NixOS/nixpkgs/issues/69208.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+It is enough to enable the gvfs service.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121031
-base-commit: 5ba2e4e9c65d32ea3d7def475655227a3835d2dc
+ nixos/modules/services/x11/desktop-managers/lxqt.nix | 2 +-
+ pkgs/desktops/lxqt/default.nix                       | 1 -
+ 2 files changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/lxqt.nix b/nixos/modules/services/x11/desktop-managers/lxqt.nix
+index bf53082b267d..fdcf27564c66 100644
+--- a/nixos/modules/services/x11/desktop-managers/lxqt.nix
++++ b/nixos/modules/services/x11/desktop-managers/lxqt.nix
+@@ -58,8 +58,8 @@ in
+     # Link some extra directories in /run/current-system/software/share
+     environment.pathsToLink = [ "/share" ];
+ 
++    # virtual file systems support for PCManFM-QT
+     services.gvfs.enable = true;
+-    services.gvfs.package = pkgs.gvfs;
+ 
+     services.upower.enable = config.powerManagement.enable;
+   };
+diff --git a/pkgs/desktops/lxqt/default.nix b/pkgs/desktops/lxqt/default.nix
+index 9e302ebbbd6b..062ca4abfe86 100644
+--- a/pkgs/desktops/lxqt/default.nix
++++ b/pkgs/desktops/lxqt/default.nix
+@@ -52,7 +52,6 @@ let
+     lxqt-archiver = callPackage ./lxqt-archiver {};
+ 
+     preRequisitePackages = [
+-      pkgs.gvfs # virtual file systems support for PCManFM-QT
+       libsForQt5.kwindowsystem # provides some QT5 plugins needed by lxqt-panel
+       libsForQt5.libkscreen # provides plugins for screen management software
+       pkgs.libfm
