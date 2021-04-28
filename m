@@ -1,32 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.m17n: 1.4.4 -> 1.4.5
-Date: Wed, 28 Apr 2021 18:28:44 +0000
-Message-ID: <121056.c828681905@nixpkgs.nixlore.dev>
-In-Reply-To: <121056@nixpkgs.nixlore.dev>
-References: <121056@nixpkgs.nixlore.dev>
+Subject: black nixos test linting
+Date: Wed, 28 Apr 2021 18:29:14 +0000
+Message-ID: <121066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121056#issuecomment-828681905
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121066
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121056` at d8a8596b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://github.com/NixOS/nixpkgs/blob/f93ecc4f6bc60414d8b73dbdf615ceb6a2c604df/nixos/lib/testing-python.nix#L152
 
-  1 package built successfully:
+This linting is good but it should ignore line length as there might be unpredictable valuables (e.g. nix store paths) rendered into the scripts that break in arbitrary instances.
 
-- ibus-engines.m17n
+eg:
 
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix:51:5:
+```python
+      kube.wait_until_succeeds(
+          "kubectl apply -f ${config.kubernetes.result}"
+      )
 ```
-   |
-51 |     license = licenses.gpl2;
-   |     ^
+
+or
+
+```python
+      kube.wait_until_succeeds("kubectl apply -f ${config.kubernetes.result}")
 ```
+
+depends solely on the length of the actual `config.kubernetes.result` string.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/121066
