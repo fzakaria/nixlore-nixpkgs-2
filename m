@@ -1,19 +1,52 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carla: remove ffmpeg as dependency
-Date: Wed, 28 Apr 2021 21:34:43 +0000
-Message-ID: <121076.r647657798@nixpkgs.nixlore.dev>
-In-Reply-To: <121076@nixpkgs.nixlore.dev>
-References: <121076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.37.2 -> 0.37.3
+Date: Wed, 28 Apr 2021 21:35:05 +0000
+Message-ID: <121079.c828795283@nixpkgs.nixlore.dev>
+In-Reply-To: <121079@nixpkgs.nixlore.dev>
+References: <121079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121076#pullrequestreview-647657798
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121079#issuecomment-828795283
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 121079` at bc0b5008 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`nix-shell -p nixpkgs-review --run "nixpkgs-review pr 121076"` was successful and the linked comments also support this change
+  1 package built successfully:
 
-Reviewed-by: wamserma <wamserma@users.noreply.github.com>
+- dnsproxy
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/networking/dnsproxy/default.nix:21:5:
+```
+   |
+21 |     license = licenses.gpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 121079` at bc0b5008 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- dnsproxy
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/networking/dnsproxy/default.nix:21:5:
+```
+   |
+21 |     license = licenses.gpl3;
+   |     ^
+```
