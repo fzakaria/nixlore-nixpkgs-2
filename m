@@ -1,32 +1,31 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "Taeer Bar-Yam" <taeer@bar-yam.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zlib: fix windows static compile
-Date: Wed, 28 Apr 2021 14:08:20 +0000
-Message-ID: <121032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zlib: fix windows static compile
+Date: Wed, 28 Apr 2021 14:08:21 +0000
+Message-ID: <121032.patch.9c662a39b2fe@nixpkgs.nixlore.dev>
+In-Reply-To: <121032@nixpkgs.nixlore.dev>
+References: <121032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121032/commits/9c662a39b2fe2cda5931b709c5eb8e736b03f4e2
 X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-when statically compiling for windows, `shared` is false, `zlib1.dll` never gets created, so the `ln` command fails
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121032
-base-commit: 5ba2e4e9c65d32ea3d7def475655227a3835d2dc
+ pkgs/development/libraries/zlib/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+index da8aac5229b6..998550d1fee6 100644
+--- a/pkgs/development/libraries/zlib/default.nix
++++ b/pkgs/development/libraries/zlib/default.nix
+@@ -84,7 +84,7 @@ stdenv.mkDerivation (rec {
+   ''
+     # Non-typical naming confuses libtool which then refuses to use zlib's DLL
+     # in some cases, e.g. when compiling libpng.
+-  + lib.optionalString (stdenv.hostPlatform.libc == "msvcrt") ''
++  + lib.optionalString (stdenv.hostPlatform.libc == "msvcrt" && shared) ''
+     ln -s zlib1.dll $out/bin/libz.dll
+   '';
+ 
