@@ -1,17 +1,31 @@
-From: "sveitser" <sveitser@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.black: 20.8b1 -> 21.4b2
-Date: Wed, 28 Apr 2021 13:58:05 +0000
-Message-ID: <120684.c828477990@nixpkgs.nixlore.dev>
-In-Reply-To: <120684@nixpkgs.nixlore.dev>
-References: <120684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Test backport
+Date: Wed, 28 Apr 2021 13:59:42 +0000
+Message-ID: <121029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120684#issuecomment-828477990
-X-GitHub-Login: sveitser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121029
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could it be that they are writting into a write only directory?
+###### Motivation for this change
 
-Yes. I think the problem is that the `get_sources` function here https://github.com/psf/black/blob/04fd4432f6c6007e419d7174930569a75ea60fed/src/black/__init__.py#L618 doesn't return any paths for these two test cases. As a result black just exits with "nothing to do" and the lock method of the manager is also never called.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121029
+base-commit: 5ba2e4e9c65d32ea3d7def475655227a3835d2dc
