@@ -1,15 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tables: fix usage, add tests
-Date: Wed, 28 Apr 2021 14:56:38 +0000
-Message-ID: <119258.c828524409@nixpkgs.nixlore.dev>
-In-Reply-To: <119258@nixpkgs.nixlore.dev>
-References: <119258@nixpkgs.nixlore.dev>
+Subject: Re: gupnp-igd build flaky
+Date: Wed, 28 Apr 2021 16:16:28 +0000
+Message-ID: <119288.c828586850@nixpkgs.nixlore.dev>
+In-Reply-To: <119288@nixpkgs.nixlore.dev>
+References: <119288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119258#issuecomment-828524409
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119288#issuecomment-828586850
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bcdarwin gave consent for rolling back hdf5 by a patch-version in https://github.com/NixOS/nixpkgs/pull/119572#issuecomment-828040669. ``libminc`` builds fine locally.
+If (for example) the test takes 25-35 seconds, and the timeout is 30 seconds, increasing the timeout to 300 seconds would be a perfectly reasonable long-term fix IMO.  Why wouldn't it be?  TImeouts are there to catch things that have got stuck, not to test that something is fast, so they don't need to be anywhere close to how long something actually takes, as long as they're short enough that they'll catch stuck processes promptly.
