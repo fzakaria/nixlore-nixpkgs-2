@@ -1,23 +1,19 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] init: lib/flake
-Date: Wed, 28 Apr 2021 19:21:41 +0000
-Message-ID: <119967.rc622471374@nixpkgs.nixlore.dev>
-In-Reply-To: <119967.rc619688473@nixpkgs.nixlore.dev>
-References: <119967@nixpkgs.nixlore.dev> <119967.rc619688473@nixpkgs.nixlore.dev>
+Date: Wed, 28 Apr 2021 19:38:12 +0000
+Message-ID: <119967.r647447098@nixpkgs.nixlore.dev>
+In-Reply-To: <119967@nixpkgs.nixlore.dev>
+References: <119967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119967#discussion_r622471374
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119967#pullrequestreview-647447098
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/flake.nix b/flake.nix
-> @@ -3,14 +3,14 @@
->  {
->    description = "A collection of packages for the Nix package manager";
->  
-> -  outputs = { self }:
-> +  inputs.lib = "path:./lib";
+Approved.
 
-Addressed again, Thanks!
+LGTM this would be a really cool addition for nixpkgs flake support
+
+Reviewed-by: Pacman99 <Pacman99@users.noreply.github.com>
