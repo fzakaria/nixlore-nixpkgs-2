@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haproxy: 2.3.7 -> 2.3.10
-Date: Wed, 28 Apr 2021 19:04:42 +0000
-Message-ID: <121054.merged.1619636682@nixpkgs.nixlore.dev>
-In-Reply-To: <121054@nixpkgs.nixlore.dev>
-References: <121054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jre_minimal: add basic test
+Date: Wed, 28 Apr 2021 19:05:34 +0000
+Message-ID: <121043.r647421741@nixpkgs.nixlore.dev>
+In-Reply-To: <121043@nixpkgs.nixlore.dev>
+References: <121043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121054
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121043#pullrequestreview-647421741
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c801abd837ce36bbf2785af23a4115fb4adb36cd.
+Approved.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
