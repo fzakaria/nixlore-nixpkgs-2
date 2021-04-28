@@ -1,19 +1,17 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/home-assistant: harden systemd service
-Date: Wed, 28 Apr 2021 12:58:17 +0000
-Message-ID: <120526.r647028973@nixpkgs.nixlore.dev>
-In-Reply-To: <120526@nixpkgs.nixlore.dev>
-References: <120526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xdg/mime: add config for associations between mimetypes and applications
+Date: Wed, 28 Apr 2021 13:09:11 +0000
+Message-ID: <120087.c828441943@nixpkgs.nixlore.dev>
+In-Reply-To: <120087@nixpkgs.nixlore.dev>
+References: <120087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120526#pullrequestreview-647028973
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120087#issuecomment-828441943
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Works for me, but is there a way to warn that new settings might be needed for certain configurations? Should something like DeviceAllow be added to an explicit option in `services.home-assistant`?
-
-Reviewed-by: mvnetbiz <mvnetbiz@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/369
