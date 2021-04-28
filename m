@@ -1,50 +1,48 @@
 From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonpackages.pynvim: disble for python older 3.4
-Date: Wed, 28 Apr 2021 22:24:58 +0000
-Message-ID: <121094.patch.2a00e53bdae8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pythonPackages.aiodns: diable for Python older than 3.5
+Date: Wed, 28 Apr 2021 22:24:59 +0000
+Message-ID: <121094.patch.8192beda59e6@nixpkgs.nixlore.dev>
 In-Reply-To: <121094@nixpkgs.nixlore.dev>
 References: <121094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121094/commits/2a00e53bdae84e2aa371384347586c13bf3ed10c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121094/commits/8192beda59e6fe5f326109dea4b8e617a1145e8a
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These python version are all end-of-life and the depndency on trollius
-can be dropped.
+Upstream explicitly states that minimum required version is 3.5.
+Compatibility dependencies can thus be removed.
 ---
- pkgs/development/python-modules/pynvim/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aiodns/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pynvim/default.nix b/pkgs/development/python-modules/pynvim/default.nix
-index 0910f601dc22..244b366081c0 100644
---- a/pkgs/development/python-modules/pynvim/default.nix
-+++ b/pkgs/development/python-modules/pynvim/default.nix
-@@ -4,7 +4,6 @@
- , nose
- , msgpack
- , greenlet
+diff --git a/pkgs/development/python-modules/aiodns/default.nix b/pkgs/development/python-modules/aiodns/default.nix
+index 05e17ec12f43..b2d725e8378c 100644
+--- a/pkgs/development/python-modules/aiodns/default.nix
++++ b/pkgs/development/python-modules/aiodns/default.nix
+@@ -1,11 +1,11 @@
+ { lib, buildPythonPackage, fetchPypi, pythonOlder
+-, isPy27, isPyPy, python, pycares, typing ? null
 -, trollius ? null
- , pythonOlder
- , isPyPy
- , pytestrunner
-@@ -13,6 +12,7 @@
++, python, pycares, typing ? null
+ }:
+ 
  buildPythonPackage rec {
-   pname = "pynvim";
-   version = "0.4.3";
-+  disabled = pythonOlder "3.4";
+   pname = "aiodns";
+   version = "2.0.0";
++  disabled = pythonOlder "3.5";
  
    src = fetchPypi {
      inherit pname version;
-@@ -28,8 +28,7 @@ buildPythonPackage rec {
-   doCheck = false;
+@@ -13,8 +13,7 @@ buildPythonPackage rec {
+   };
  
-   propagatedBuildInputs = [ msgpack ]
--    ++ lib.optional (!isPyPy) greenlet
--    ++ lib.optional (pythonOlder "3.4") trollius;
-+    ++ lib.optional (!isPyPy) greenlet;
+   propagatedBuildInputs = [ pycares ]
+-    ++ lib.optional (pythonOlder "3.7") typing
+-    ++ lib.optional (isPy27 || isPyPy) trollius;
++    ++ lib.optional (pythonOlder "3.7") typing;
  
-   meta = {
-     description = "Python client for Neovim";
+   checkPhase = ''
+     ${python.interpreter} tests.py
