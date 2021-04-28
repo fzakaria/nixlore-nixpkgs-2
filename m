@@ -1,42 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gifski: 1.4.0 -> 1.4.3
-Date: Wed, 28 Apr 2021 11:02:35 +0000
-Message-ID: <121004.patch.88c065823681@nixpkgs.nixlore.dev>
-In-Reply-To: <121004@nixpkgs.nixlore.dev>
-References: <121004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opensmtpd: set --with-path-pidfile
+Date: Wed, 28 Apr 2021 11:08:56 +0000
+Message-ID: <121005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121004/commits/88c065823681aefb43c934bab9981f0441a0444b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121005
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/gifski/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Set this to `/run`, like we also do with `--with-path-socket`, so
+opensmtp doesn't try to use /var/run for pidfiles.
 
-diff --git a/pkgs/tools/graphics/gifski/default.nix b/pkgs/tools/graphics/gifski/default.nix
-index da24627d7c45..f79b15a9890a 100644
---- a/pkgs/tools/graphics/gifski/default.nix
-+++ b/pkgs/tools/graphics/gifski/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gifski";
--  version = "1.4.0";
-+  version = "1.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "ImageOptim";
-     repo = "gifski";
-     rev = version;
--    sha256 = "sha256-Cm/w0bwDMu5REsQpkwMBgnROxpI+nMQwC16dY/VdOFU=";
-+    sha256 = "034csv43vc0q2ycwjfskv1zx08c40ykf1m22fh9wvms0860k2ysn";
-   };
- 
--  cargoSha256 = "sha256-oj6ZuhdKSj6OFSICG977qEY9QWP40FEXwiHXpirsILI=";
-+  cargoSha256 = "0jgwf30gqwwpaf2g5zbsglcmsa00vixrnlizvcd41afi1wkjgiyd";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+###### Motivation for this change
+Run opensmtpd in a container without `/var/run` being a symlink to `/run`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121005
+base-commit: e7e72e070b9a82730e97134bf33d6a7e608a6bf3
