@@ -1,33 +1,38 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "critbase" <critbase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-watch: from 7.6.1 to 7.8.0 + fix builds
-Date: Wed, 28 Apr 2021 00:00:50 +0000
-Message-ID: <120953.c828039635@nixpkgs.nixlore.dev>
-In-Reply-To: <120953@nixpkgs.nixlore.dev>
-References: <120953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] djangorestframework-jwt: fix build error
+Date: Wed, 28 Apr 2021 00:01:15 +0000
+Message-ID: <120957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120953#issuecomment-828039635
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120957
+X-GitHub-Login: critbase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120953` at 4400fc70 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This package depends on an older version of 'pyjwt' than is packaged in
+nixpkgs.
 
-  1 package failed to build:
+###### Motivation for this change
+Currently, building djangorestframework-jwt errors out:
+```
+ERROR: Could not find a version that satisfies the requirement PyJWT<2.0.0,>=1.5.2 (from djangorestframework-jwt)
+ERROR: No matching distribution found for PyJWT<2.0.0,>=1.5.2
+```
+###### Things done
 
-- cargo-watch <https://gist.github.com/9a401e49782fdf474e5e4a41f0cadd4f>
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
-
---------
-
-Result of `nixpkgs-review pr 120953` at 4400fc70 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- cargo-watch <https://gist.github.com/964c676532e7f662ea80e9bcd64edb52>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120957
+base-commit: 1f4dedfa64cef880c30b4818574778f167dcef00
