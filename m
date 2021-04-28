@@ -1,54 +1,38 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gifski: 1.4.0 -> 1.4.3
-Date: Wed, 28 Apr 2021 11:34:51 +0000
-Message-ID: <121004.c828381932@nixpkgs.nixlore.dev>
-In-Reply-To: <121004@nixpkgs.nixlore.dev>
-References: <121004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] solana: init at 1.5.19
+Date: Wed, 28 Apr 2021 11:37:18 +0000
+Message-ID: <121009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121004#issuecomment-828381932
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121009
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121004` at eaf642c3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This adds [Solana](https://solana.com/), a performance-oriented blockchain. The source is the Solana monorepo, which includes the development tools and tools needed to interact with the network.
 
-  2 packages built successfully:
+Version 1.5.19 is not the latest release at the time of writing, but it is the latest one intended for use with the mainnet.
 
-- gifski
-- peek
+###### Motivation for this change
 
-  1 suggestion:
+* Having the Solana devtools available in Nixpkgs makes it easy to manage development environments with Nix.
+* Solana users who also use Nix don’t need to download a binary / manually build from source any more.
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+###### Things done
 
-`agpl3` is a deprecated license, please check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Near pkgs/tools/graphics/gifski/default.nix:21:5:
-```
-   |
-21 |     license = licenses.agpl3;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 121004` at eaf642c3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- gifski
-- peek
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`agpl3` is a deprecated license, please check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/graphics/gifski/default.nix:21:5:
-```
-   |
-21 |     license = licenses.agpl3;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121009
+base-commit: 16093daaf21153d25d8e7f7f4605adb5d1c13f06
