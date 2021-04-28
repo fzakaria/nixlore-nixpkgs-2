@@ -1,21 +1,25 @@
-From: "vale981" <vale981@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add roswell.
-Date: Wed, 28 Apr 2021 12:36:12 +0000
-Message-ID: <120763.c828419137@nixpkgs.nixlore.dev>
-In-Reply-To: <120763@nixpkgs.nixlore.dev>
-References: <120763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esbuild: 0.11.15 -> 0.11.19
+Date: Wed, 28 Apr 2021 12:36:53 +0000
+Message-ID: <121016.c828419633@nixpkgs.nixlore.dev>
+In-Reply-To: <121016@nixpkgs.nixlore.dev>
+References: <121016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120763#issuecomment-828419137
-X-GitHub-Login: vale981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121016#issuecomment-828419633
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And please squash everything into 2 commits once you're done:
-> 
->     * `maintainers: add Valentin Boettcher`
-> 
->     * `roswell: init at 21.01.14.108`
-
-done, and thank you very much for reviewing and improving :]
+You can replace your custom update.sh by doing
+```nix
+{ buildGoModule, fetchFromGitHub, lib, nix-update-script }:
+```
+and
+```nix
+  passthru.updateScript = nix-update-script {
+    attrPath = pname;
+  };
+```
+in the derivation instead.
