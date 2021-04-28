@@ -1,17 +1,19 @@
-From: "maxhille" <maxhille@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: add pipewire client library
-Date: Tue, 27 Apr 2021 15:02:51 +0000
-Message-ID: <115959.c827677218@nixpkgs.nixlore.dev>
-In-Reply-To: <115959@nixpkgs.nixlore.dev>
-References: <115959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gpaste: 3.38.5 -> 3.38.6
+Date: Wed, 28 Apr 2021 08:26:43 +0000
+Message-ID: <115942.r646740314@nixpkgs.nixlore.dev>
+In-Reply-To: <115942@nixpkgs.nixlore.dev>
+References: <115942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115959#issuecomment-827677218
-X-GitHub-Login: maxhille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115942#pullrequestreview-646740314
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Answering my own question: Probably not until Brave is based on Chromium 90, since Chromium 89 can use PipeWire 0.3 but does not use it by default yet.
+Approved.
 
-We seem to be at Chromium 90+ by now. I changed the lib import to just `pipewire` (vs `pipewire_0_2`) and it worked. Unfortunately stuff outside this scope is broken at the moment so your mileage may vary (see https://github.com/NixOS/nixpkgs/issues/91218).
+Looks good
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
