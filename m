@@ -1,42 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gitlab-pages: 1.35.0 -> 1.38.0
-Date: Wed, 28 Apr 2021 12:40:24 +0000
-Message-ID: <121019.patch.d4c9e08bfed4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gitlab-pages: enable tests
+Date: Wed, 28 Apr 2021 12:40:25 +0000
+Message-ID: <121019.patch.ae241196390e@nixpkgs.nixlore.dev>
 In-Reply-To: <121019@nixpkgs.nixlore.dev>
 References: <121019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121019/commits/d4c9e08bfed47c13e97f3ad41a25385ec063fe63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121019/commits/ae241196390e8a96de4b52d8734e892f6269c004
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/gitlab-pages/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/http/gitlab-pages/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/servers/http/gitlab-pages/default.nix b/pkgs/servers/http/gitlab-pages/default.nix
-index 920a32999296..0f1372742bc0 100644
+index 0f1372742bc0..bd8d21fc1ef9 100644
 --- a/pkgs/servers/http/gitlab-pages/default.nix
 +++ b/pkgs/servers/http/gitlab-pages/default.nix
-@@ -2,16 +2,16 @@
+@@ -13,7 +13,6 @@ buildGoModule rec {
  
- buildGoModule rec {
-   pname = "gitlab-pages";
--  version = "1.35.0";
-+  version = "1.38.0";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-pages";
-     rev = "v${version}";
--    sha256 = "sha256-5AkzbOutBXy59XvMwfyH6A8ETwjP2QokG/Rz31/nCpk=";
-+    sha256 = "sha256-QaqZGTkNAzQEqlwccAWPDP91BSc9vRDEsCBca/lEXW4=";
-   };
- 
--  vendorSha256 = "sha256-g8FDWpZmbZSkJAzoEiI8/JZLTTgG7uJ4sS35axaEXLY=";
-+  vendorSha256 = "sha256-uuwuiGQWLIQ5UJuCKDBEvCPo2+AXtJ54ARK431qiakc=";
+   vendorSha256 = "sha256-uuwuiGQWLIQ5UJuCKDBEvCPo2+AXtJ54ARK431qiakc=";
    subPackages = [ "." ];
-   doCheck = false; # Broken
+-  doCheck = false; # Broken
  
+   meta = with lib; {
+     description = "Daemon used to serve static websites for GitLab users";
