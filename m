@@ -1,19 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minidlna: switch from ffmpeg_3 to ffmpeg
-Date: Wed, 28 Apr 2021 22:47:43 +0000
-Message-ID: <121089.r647700228@nixpkgs.nixlore.dev>
-In-Reply-To: <121089@nixpkgs.nixlore.dev>
-References: <121089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdu: 4.11.0 -> 4.11.1
+Date: Wed, 28 Apr 2021 22:48:10 +0000
+Message-ID: <121091.r647700464@nixpkgs.nixlore.dev>
+In-Reply-To: <121091@nixpkgs.nixlore.dev>
+References: <121091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121089#pullrequestreview-647700228
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121091#pullrequestreview-647700464
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-diff LGTM
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/121091#issuecomment-828830046)
+- [ ] all depending packages build
+- [x] tested on x86_64
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Change looks good to me. TUI works.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
