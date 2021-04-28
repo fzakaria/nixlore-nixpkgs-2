@@ -1,15 +1,17 @@
-From: "French-isotope" <French-isotope@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.fbtftp: init at 0.4
-Date: Wed, 28 Apr 2021 19:48:47 +0000
-Message-ID: <120871.c828732050@nixpkgs.nixlore.dev>
-In-Reply-To: <120871@nixpkgs.nixlore.dev>
-References: <120871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-wlr: add grim to PATH
+Date: Wed, 28 Apr 2021 19:49:13 +0000
+Message-ID: <120879.r647455530@nixpkgs.nixlore.dev>
+In-Reply-To: <120879@nixpkgs.nixlore.dev>
+References: <120879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120871#issuecomment-828732050
-X-GitHub-Login: French-isotope
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120879#pullrequestreview-647455530
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I am a beginner in this and I don't know if I have something else to do, could you tell me if it is the case ? @FRidh @jonringer @guibou thanks
+Approved.
+
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>
