@@ -1,122 +1,21 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inetutils: 1.9.4 -> 2.0
-Date: Wed, 28 Apr 2021 15:51:16 +0000
-Message-ID: <120576.c828567514@nixpkgs.nixlore.dev>
-In-Reply-To: <120576@nixpkgs.nixlore.dev>
-References: <120576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sip_5: add `platform_tag` attribute
+Date: Wed, 28 Apr 2021 15:51:26 +0000
+Message-ID: <121036.c828567666@nixpkgs.nixlore.dev>
+In-Reply-To: <121036@nixpkgs.nixlore.dev>
+References: <121036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120576#issuecomment-828567514
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121036#issuecomment-828567666
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120576` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 2 packages failed to build:
+> 
+>    * [python38Packages.mayavi](https://gist.github.com/c63768c6c67b8a0d30e3b31200b4682b)
+> 
+>    * [retext](https://gist.github.com/c326dbca6a44dc800e89f1e6d1491148)
 
-  16 packages marked as broken and skipped:
-
-- bareos
-- libvirt_5_9_0
-- linuxPackages-libre.zfs
-- linuxPackages-libre.zfsStable
-- linuxPackages-libre.zfsUnstable
-- linuxPackages_hardkernel_4_14.zfs
-- linuxPackages_hardkernel_4_14.zfsStable
-- linuxPackages_hardkernel_4_14.zfsUnstable
-- linuxPackages_hardkernel_latest.zfs
-- linuxPackages_hardkernel_latest.zfsStable
-- linuxPackages_hardkernel_latest.zfsUnstable
-- linuxPackages_latest-libre.zfs
-- linuxPackages_latest-libre.zfsStable
-- linuxPackages_latest-libre.zfsUnstable
-- samba4Full
-- sambaFull
-
-  8 packages failed to build:
-
-- libvmi
-- qemu_xen (qemu_xen_4_10)
-- qemu_xen-light (qemu_xen_4_10-light)
-- qubes-core-vchan-xen
-- rubyPackages_3_0.ruby-libvirt
-- xen (xenPackages.xen-vanilla ,xenPackages.xen_4_10-vanilla ,xen_4_10)
-- xen-light (xenPackages.xen-light ,xenPackages.xen_4_10-light ,xen_4_10-light)
-- xen-slim (xenPackages.xen-slim ,xenPackages.xen_4_10-slim ,xen_4_10-slim)
-
-  74 packages built:
-
-- ceph (ceph-dev)
-- ceph-client
-- collectd
-- collectd-data
-- dnstwist
-- docker-machine-kvm
-- docker-machine-kvm2
-- easysnap
-- gnome3.gnome-boxes
-- gnome3.gnome-nettool
-- grml-zsh-config
-- gsmartcontrol
-- haskellPackages.libvirt-hs
-- haskellPackages.libzfs
-- inetutils
-- libceph
-- libguestfs
-- libvirt
-- libvirt-glib
-- linuxPackages.zfs (linuxPackages.zfsStable ,linuxPackages_5_10.zfs ,linuxPackages_5_10.zfsStable ,linuxPackages_xen_dom0.zfs ,linuxPackages_xen_dom0.zfsStable)
-- linuxPackages.zfsUnstable (linuxPackages_5_10.zfsUnstable ,linuxPackages_xen_dom0.zfsUnstable)
-- linuxPackages_4_14.zfs (linuxPackages_4_14.zfsStable)
-- linuxPackages_4_14.zfsUnstable
-- linuxPackages_4_19.zfs (linuxPackages_4_19.zfsStable)
-- linuxPackages_4_19.zfsUnstable
-- linuxPackages_4_4.zfs (linuxPackages_4_4.zfsStable)
-- linuxPackages_4_4.zfsUnstable
-- linuxPackages_4_9.zfs (linuxPackages_4_9.zfsStable)
-- linuxPackages_4_9.zfsUnstable
-- linuxPackages_5_11.zfs (linuxPackages_5_11.zfsStable ,linuxPackages_latest.zfs ,linuxPackages_latest.zfsStable ,linuxPackages_latest_xen_dom0.zfs ,linuxPackages_latest_xen_dom0.zfsStable)
-- linuxPackages_5_11.zfsUnstable (linuxPackages_latest.zfsUnstable ,linuxPackages_latest_xen_dom0.zfsUnstable)
-- linuxPackages_5_4.zfs (linuxPackages_5_4.zfsStable)
-- linuxPackages_5_4.zfsUnstable
-- linuxPackages_hardened.zfs (linuxPackages_hardened.zfsStable ,linuxPackages_xen_dom0_hardened.zfs ,linuxPackages_xen_dom0_hardened.zfsStable)
-- linuxPackages_hardened.zfsUnstable (linuxPackages_xen_dom0_hardened.zfsUnstable)
-- linuxPackages_latest_hardened.zfs (linuxPackages_latest_hardened.zfsStable ,linuxPackages_latest_xen_dom0_hardened.zfs ,linuxPackages_latest_xen_dom0_hardened.zfsStable)
-- linuxPackages_latest_hardened.zfsUnstable (linuxPackages_latest_xen_dom0_hardened.zfsUnstable)
-- linuxPackages_lqx.zfs (linuxPackages_lqx.zfsStable)
-- linuxPackages_lqx.zfsUnstable
-- linuxPackages_testing_bcachefs.zfs (linuxPackages_testing_bcachefs.zfsStable)
-- linuxPackages_testing_bcachefs.zfsUnstable
-- linuxPackages_xanmod.zfs (linuxPackages_xanmod.zfsStable)
-- linuxPackages_xanmod.zfsUnstable
-- linuxPackages_zen.zfs (linuxPackages_zen.zfsStable)
-- linuxPackages_zen.zfsUnstable
-- minikube
-- minishift
-- nixopsUnstable
-- partition-manager
-- perl530Packages.SysVirt
-- perl532Packages.SysVirt
-- python38Packages.guestfs
-- python38Packages.libvirt
-- python38Packages.whois
-- python39Packages.guestfs
-- python39Packages.libvirt
-- python39Packages.whois
-- qemu_full
-- rubyPackages.ruby-libvirt (rubyPackages_2_6.ruby-libvirt)
-- rubyPackages_2_7.ruby-libvirt
-- sanoid
-- smartmontools
-- terraform-full
-- terraform-providers.libvirt
-- tlp
-- vagrant
-- virt-manager
-- virt-manager-qt
-- virt-top
-- virt-viewer
-- virtlyst
-- zfs (zfsStable)
-- zfsUnstable
-- zfstools
+These are already broken on master
