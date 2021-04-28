@@ -1,20 +1,20 @@
-From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
+From: "Timothy Klim" <git@timothyklim.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.09] nvidia-x11: 455.38 -> 455.45.01 and stable marked broken with kernel >= 5.11
-Date: Wed, 28 Apr 2021 04:06:01 +0000
-Message-ID: <120972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nvidia-x11: 455.38 -> 455.45.01
+Date: Wed, 28 Apr 2021 04:06:02 +0000
+Message-ID: <120972.patch.4a5cab9fe659@nixpkgs.nixlore.dev>
+In-Reply-To: <120972@nixpkgs.nixlore.dev>
+References: <120972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120972/commits/4a5cab9fe65924ec93f6825cacebaa9f77799b91
 X-GitHub-Login: Binary-Eater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Resolves #114075
 
-(cherry picked from commit a68a0bc)
+(cherry picked from commit a68a0bcc9185303db001ac8336197ac4cf6ad060)
 
 Reason: compiling with linuxPackages_5_10 package fails with nvidia
 455.38 driver.
@@ -26,23 +26,26 @@ Reason: compiling with linuxPackages_5_10 package fails with nvidia
         * "get_dma_ops" in kernel 5.10 tree: https://elixir.bootlin.com/linux/v5.10/A/ident/get_dma_ops
     * Relevant Gentoo issue: https://bugs.gentoo.org/755722#c2
     * Release Highlights: https://www.nvidia.com/Download/driverResults.aspx/166883/en-us
-
-Additionally, marks `stable` as broken if kernel package version selected is >= 5.11 due to lack of support for the 5.11 kernel tree in the nvidia 455.XX driver releases
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 120972"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120972
-base-commit: 7482d1b568e6eb1a9b0bf44842e0c4453ba8eb47
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index 96f600d211bb..eed8d6ea30d6 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -22,10 +22,10 @@ rec {
+   # Policy: use the highest stable version as the default (on our master).
+   stable = if stdenv.hostPlatform.system == "x86_64-linux"
+     then generic {
+-      version = "455.38";
+-      sha256_64bit = "0x6w2kcjm5q9z9l6rkxqabway4qq4h3ynngn36i8ky2dpxc1wzfq";
+-      settingsSha256 = "1hk4yvbb7xhfwm8jiwq6fj5m7vg3w7yvgglhfyhq7bbrlklfb4hm";
+-      persistencedSha256 = "00mmazv8sy93jvp60v7p954n250f4q3kxc13l4f8fmi28lgv0844";
++      version = "455.45.01";
++      sha256_64bit = "6tyMfggvZVQPp/aiSdgwn7VG/mIGb0lUcnAdyMEDoVM=";
++      settingsSha256 = "70ABqnO/heCp/5IztpU0Lo7eZd4n4wUoTlp1xIQ3aCc=";
++      persistencedSha256 = "36sM+djZvm77Gle7dcZ5tppgzQkD4IA0FJgCGsdZRI8=";
+     }
+     else legacy_390;
+ 
