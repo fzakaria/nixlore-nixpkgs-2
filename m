@@ -1,35 +1,31 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fishplugins: forgit fix dependency linking
-Date: Wed, 28 Apr 2021 01:54:18 +0000
-Message-ID: <120962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fishplugins.forgit-fish: rename fishplugins.forgit
+Date: Wed, 28 Apr 2021 01:54:19 +0000
+Message-ID: <120962.patch.0b17e1ac7be1@nixpkgs.nixlore.dev>
+In-Reply-To: <120962@nixpkgs.nixlore.dev>
+References: <120962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120962/commits/0b17e1ac7be1719bdc3d5ce88d79696f932fc801
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-dependency linking is currently broken. The plugin depends on fzf and git
-
-I've tested building and I've briefly checked that the resulting file doesn't seem broken, but I'm not sure if that is the right way to proceed.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120962
-base-commit: cc5d41cd97e29ceed2e0c2c441d5b0b7af5e2081
+ pkgs/shells/fish/plugins/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
+index 42252ccbe38c..0ce172ec489a 100644
+--- a/pkgs/shells/fish/plugins/default.nix
++++ b/pkgs/shells/fish/plugins/default.nix
+@@ -15,7 +15,7 @@ lib.makeScope newScope (self: with self; {
+ 
+   foreign-env = callPackage ./foreign-env { };
+ 
+-  forgit-fish = callPackage ./forgit.nix { };
++  forgit = callPackage ./forgit.nix { };
+ 
+   fzf-fish = callPackage ./fzf-fish.nix { };
+ 
