@@ -1,16 +1,15 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kicad: 5.1.9 -> 5.1.10; plus bunch of cleanup
-Date: Wed, 28 Apr 2021 03:09:53 +0000
-Message-ID: <119986.c828108523@nixpkgs.nixlore.dev>
-In-Reply-To: <119986@nixpkgs.nixlore.dev>
-References: <119986@nixpkgs.nixlore.dev>
+Subject: Re: n8n: fails to start on aarch64
+Date: Wed, 28 Apr 2021 03:18:02 +0000
+Message-ID: <119687.c828111123@nixpkgs.nixlore.dev>
+In-Reply-To: <119687@nixpkgs.nixlore.dev>
+References: <119687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119986#issuecomment-828108523
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119687#issuecomment-828111123
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added some more cleanup, on cmakeFlags formatting
-moved the sanitation options to base.nix and added one for the stable build (the sanitize build options are useless there)
+Scratch that, I think the error message for that issue is a bit different. There's talk [here](https://help.dreamhost.com/hc/en-us/articles/360029083351-Installing-a-custom-version-of-NVM-and-Node-js) of fixing this specific error via the attributes of the node executable, e.g. `setfattr -n user.pax.flags -v "mr" $(find $NVM_DIR -type f -iname "node" -o -iname "npm" -o -iname "npx")`.
