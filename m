@@ -1,70 +1,38 @@
-From: "Vincent Ambo" <mail@tazj.in>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openldap: Enable argon2 hash support by default
-Date: Wed, 28 Apr 2021 21:14:51 +0000
-Message-ID: <121082.patch.3466530d666b@nixpkgs.nixlore.dev>
-In-Reply-To: <121082@nixpkgs.nixlore.dev>
-References: <121082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gnupg23: add variant for beta 2.3.3
+Date: Wed, 28 Apr 2021 21:18:46 +0000
+Message-ID: <121083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121082/commits/3466530d666b699171f78e437576d0903be5431b
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121083
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-argon2 is the recommended password hashing function, and the module is
-included with OpenLDAP contrib.
+###### Motivation for this change
 
-This change enables argon2 hashes by default in our OpenLDAP package.
+gnupg-2.3 changes how gnupg handles smartcards, and some fallback behavior. I'm suspicious it's might affect NixOS GPG users, so I'm sending this in so that we can make it easy for folks to **optionally** try out gpg-2.3.
 
-The install command for argon2 needs to be install-lib, as it otherwise
-tries to install manpages to /usr, which fails.
+Note that this change will not affect any current NixOS users. It does not change the gpg that (virtually all) system components are built with.
+
+It is expected that users using this, are using Home-Manager and the options I've recently added for managing the package used for both gpg-agent and gpg.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+g
+
 ---
- pkgs/development/libraries/openldap/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
-index 39831a3baf08..fe4704341ef5 100644
---- a/pkgs/development/libraries/openldap/default.nix
-+++ b/pkgs/development/libraries/openldap/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, openssl, db, groff, libtool
-+{ lib, stdenv, fetchurl, openssl, db, groff, libtool, libsodium
- , withCyrusSasl ? true
- , cyrus_sasl
- }:
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ groff ];
- 
--  buildInputs = [ openssl cyrus_sasl db libtool ];
-+  buildInputs = [ openssl cyrus_sasl db libsodium libtool ];
- 
-   # Disable install stripping as it breaks cross-compiling.
-   # We strip binaries anyway in fixupPhase.
-@@ -46,6 +46,7 @@ stdenv.mkDerivation rec {
-   postBuild = ''
-     make $makeFlags CC=$CC -C contrib/slapd-modules/passwd/sha2
-     make $makeFlags CC=$CC -C contrib/slapd-modules/passwd/pbkdf2
-+    make $makeFlags CC=$CC -C contrib/slapd-modules/passwd/argon2
-   '';
- 
-   doCheck = false; # needs a running LDAP server
-@@ -54,6 +55,9 @@ stdenv.mkDerivation rec {
-     "sysconfdir=$(out)/etc"
-     "localstatedir=$(out)/var"
-     "moduledir=$(out)/lib/modules"
-+    # The argon2 module hardcodes /usr/bin/install as the path for the
-+    # `install` binary, which is overridden here.
-+    "INSTALL=install"
-   ];
- 
-   # 1. Libraries left in the build location confuse `patchelf --shrink-rpath`
-@@ -76,6 +80,7 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-     make $installFlags install -C contrib/slapd-modules/passwd/sha2
-     make $installFlags install -C contrib/slapd-modules/passwd/pbkdf2
-+    make $installFlags install-lib -C contrib/slapd-modules/passwd/argon2
-     chmod +x "$out"/lib/*.{so,dylib}
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/121083
+base-commit: 7b90eb5d8f33ab266b3384894fefe0d0dcda1c18
