@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwayland: 1.20.10 -> 21.1.1
-Date: Tue, 27 Apr 2021 11:31:08 +0000
-Message-ID: <115552.merged.1619523068@nixpkgs.nixlore.dev>
-In-Reply-To: <115552@nixpkgs.nixlore.dev>
-References: <115552@nixpkgs.nixlore.dev>
+Subject: Re: nixos/kubernetes: extract module from nixpkgs into out-of-tree flake
+Date: Wed, 28 Apr 2021 12:04:18 +0000
+Message-ID: <115179.c828398657@nixpkgs.nixlore.dev>
+In-Reply-To: <115179@nixpkgs.nixlore.dev>
+References: <115179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115552
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115179#issuecomment-828398657
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b3e8d917df729b5928405c216c30e8fe115b3c3.
+Commenting here to say I use kubernetes on NixOS in my homelab nd would be happy to test the flake. My setup is pretty standard, but more testing can't hurt!
