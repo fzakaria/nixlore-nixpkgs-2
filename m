@@ -1,38 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdogs-sdl: 0.11.0 -> 0.11.1
-Date: Wed, 28 Apr 2021 04:58:54 +0000
-Message-ID: <120976.patch.f669f72a56e2@nixpkgs.nixlore.dev>
-In-Reply-To: <120976@nixpkgs.nixlore.dev>
-References: <120976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joker: 0.16.0 -> 0.17.1
+Date: Wed, 28 Apr 2021 05:00:47 +0000
+Message-ID: <120812.c828144614@nixpkgs.nixlore.dev>
+In-Reply-To: <120812@nixpkgs.nixlore.dev>
+References: <120812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120976/commits/f669f72a56e265ddf750fa87485151f03ef377cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120812#issuecomment-828144614
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/cdogs-sdl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 120812` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/cdogs-sdl/default.nix b/pkgs/games/cdogs-sdl/default.nix
-index 1c35e1e86e70..08af6bd74a80 100644
---- a/pkgs/games/cdogs-sdl/default.nix
-+++ b/pkgs/games/cdogs-sdl/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cdogs";
--  version = "0.11.0";
-+  version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     repo = "cdogs-sdl";
-     owner = "cxong";
-     rev = version;
--    sha256 = "sha256-zWwlcEM2KsYiB48cmRTjou0C86SqeoOLrbacCR0SfIA=";
-+    sha256 = "sha256-POioDqmbWj+lYATp/3v14FoKZfR9GjLQyHq3nwDOywA=";
-   };
- 
-   postPatch = ''
+  1 package built:
+
+- joker
