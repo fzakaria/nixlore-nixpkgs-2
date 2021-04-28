@@ -1,19 +1,15 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Backport Darwin TBD Fixes to 20.09
-Date: Tue, 27 Apr 2021 18:30:33 +0000
-Message-ID: <118103.c827824648@nixpkgs.nixlore.dev>
-In-Reply-To: <118103@nixpkgs.nixlore.dev>
-References: <118103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic: apply stdenvAdapters to all llvm stdenvs
+Date: Wed, 28 Apr 2021 04:22:20 +0000
+Message-ID: <118313.c828132561@nixpkgs.nixlore.dev>
+In-Reply-To: <118313@nixpkgs.nixlore.dev>
+References: <118313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118103#issuecomment-827824648
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118313#issuecomment-828132561
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My understanding is that the key pull request that needs to be backported is this one:
-
-https://github.com/NixOS/nixpkgs/pull/98541
-
-However, that pull request cannot be easily backported to 20.09 because it depends on a few other changes that were made post-20.09
+Yeah this is good. I do want to get rid of the overlay but this is no worse for now.
