@@ -1,38 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jove: 4.17.3.6 -> 4.17.3.7
-Date: Wed, 28 Apr 2021 14:25:03 +0000
-Message-ID: <121034.patch.0bfa1a65384b@nixpkgs.nixlore.dev>
-In-Reply-To: <121034@nixpkgs.nixlore.dev>
-References: <121034@nixpkgs.nixlore.dev>
+Subject: Re: editorconfig enforcement for PR is counterproductive
+Date: Wed, 28 Apr 2021 14:27:44 +0000
+Message-ID: <121027.c828501345@nixpkgs.nixlore.dev>
+In-Reply-To: <121027@nixpkgs.nixlore.dev>
+References: <121027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121034/commits/0bfa1a65384b7dfd7968aabb03f8be681750cc86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121027#issuecomment-828501345
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/jove/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> We expect people to format commit messages a certain way, we expect ofborg to pass eval, we (usually) expect builds to pass.
+> 
+> Why is not introducing whitespace, trailing newlines and tabs such an inconvenience?
 
-diff --git a/pkgs/applications/editors/jove/default.nix b/pkgs/applications/editors/jove/default.nix
-index 0b60b9474bd6..c2625271665f 100644
---- a/pkgs/applications/editors/jove/default.nix
-+++ b/pkgs/applications/editors/jove/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jove";
--  version = "4.17.3.6";
-+  version = "4.17.3.7";
- 
-   src = fetchFromGitHub {
-     owner = "jonmacs";
-     repo = "jove";
-     rev = version;
--    sha256 = "sha256-uQRNKV06ipOHrOsvsceqIFGGlRv5qOQy18q0tFkR6Kg=";
-+    sha256 = "sha256-fD87FIWZlfJE2tVX+0QaiGGqu+tJFHheXe1guJR/Hxg=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Good question. We already specify too many rules, so adding extra ones means we have to be conscious that each rule adds cognitive and work overhead to each contribution.
+
+Having extra whitespace has absolutely no downsides development-wise. If it disturbs people where the editor highlights trailing whitespace, disable that and you're done.
+
+> Is that a better experience for contributors, having some people asking for fixes and others ignoring it?
+
+Reviewers shouldn't nitpick.
