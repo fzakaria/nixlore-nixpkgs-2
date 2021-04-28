@@ -1,31 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmtpd: set --with-path-pidfile
-Date: Wed, 28 Apr 2021 12:04:11 +0000
-Message-ID: <121005.c828398589@nixpkgs.nixlore.dev>
-In-Reply-To: <121005@nixpkgs.nixlore.dev>
-References: <121005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add roswell.
+Date: Wed, 28 Apr 2021 12:08:27 +0000
+Message-ID: <120763.rc622111906@nixpkgs.nixlore.dev>
+In-Reply-To: <120763.r646964941@nixpkgs.nixlore.dev>
+References: <120763@nixpkgs.nixlore.dev> <120763.r646964941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121005#issuecomment-828398589
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120763#discussion_r622111906
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121005` at 6b14de16 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/roswell/default.nix b/pkgs/development/roswell/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +      --prefix PATH : ${lib.makeBinPath [ sbcl ]} --argv0 ros
+> +  '';
+> +
+> +  nativeBuildInputs = [ autoreconfHook makeWrapper ];
+> +  buildInputs = [ sbcl curl ];
+> +
+> +  meta = with lib; {
+> +    description = "Roswell is a Lisp implementation installer/manager, launcher, and much more!";
 
-  1 package built successfully:
+[CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/e7e72e070b9a82730e97134bf33d6a7e608a6bf3/.github/CONTRIBUTING.md):
 
-- opensmtpd
+> `meta.description` should:
+>   - […]
+>   - Not have a period at the end.
 
-  1 suggestion:
+It's an exclamation mark in your case but I'd extend that guideline to punctuation marks in general.
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/servers/mail/opensmtpd/default.nix:18:5:
-```
-   |
-18 |     ./proc_path.diff # TODO: upstream to OpenSMTPD, see https://github.com/NixOS/nixpkgs/issues/54045
-   |     ^
+```suggestion
+    description = "Roswell is a Lisp implementation installer/manager, launcher, and much more";
 ```
