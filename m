@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdparm: 9.60 -> 9.61
-Date: Wed, 28 Apr 2021 15:23:07 +0000
-Message-ID: <121044.patch.86bd136d24f3@nixpkgs.nixlore.dev>
-In-Reply-To: <121044@nixpkgs.nixlore.dev>
-References: <121044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Kernels 2021-04-28
+Date: Wed, 28 Apr 2021 15:26:29 +0000
+Message-ID: <121045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121044/commits/86bd136d24f37ba5799532e090a1edfe69d87232
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121045
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/hdparm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Updates
 
-diff --git a/pkgs/os-specific/linux/hdparm/default.nix b/pkgs/os-specific/linux/hdparm/default.nix
-index ada0ddef2330..e925b989028d 100644
---- a/pkgs/os-specific/linux/hdparm/default.nix
-+++ b/pkgs/os-specific/linux/hdparm/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hdparm";
--  version = "9.60";
-+  version = "9.61";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/hdparm/hdparm-${version}.tar.gz";
--    sha256 = "1k1mcv7naiacw1y6bdd1adnjfiq1kkx2ivsadjwmlkg4fff775w3";
-+    sha256 = "sha256-2hocOIfxC4OX6OAgE8qmEULg5yyw1zmXQhyi8vTfU0M=";
-   };
- 
-   preBuild = ''
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121045
+base-commit: 5ba2e4e9c65d32ea3d7def475655227a3835d2dc
