@@ -1,36 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iproute2: 5.11.0 -> 5.12.0
-Date: Wed, 28 Apr 2021 18:06:53 +0000
-Message-ID: <121065.patch.40f2138e291e@nixpkgs.nixlore.dev>
-In-Reply-To: <121065@nixpkgs.nixlore.dev>
-References: <121065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] editorconfig check: instruct user what to do
+Date: Wed, 28 Apr 2021 18:11:15 +0000
+Message-ID: <121063.rc622423950@nixpkgs.nixlore.dev>
+In-Reply-To: <121063.patch.77215825ded5@nixpkgs.nixlore.dev>
+References: <121063@nixpkgs.nixlore.dev> <121063.patch.77215825ded5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121065/commits/40f2138e291e0a1b8ad79cb3aad66b2802ed934f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121063#discussion_r622423950
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/iproute/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
+> @@ -3,7 +3,7 @@ name: "Checking EditorConfig"
+>  permissions: read-all
+>  
+>  on:
+> -  pull_request_target:
+> +  pull_request:
 
-diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
-index affc18e8f37d..638983d6c17e 100644
---- a/pkgs/os-specific/linux/iproute/default.nix
-+++ b/pkgs/os-specific/linux/iproute/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iproute2";
--  version = "5.11.0";
-+  version = "5.12.0";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0m2wa14rhmdb6k07minmw5lk97vz4vn56ndka5849cqjh88fmqn5";
-+    sha256 = "sha256-nSaNuYo27ioOP/O5Ky7/9m/BE4pR5Am972qzz+FfMm8=";
-   };
- 
-   preConfigure = ''
+Why revert the change that we just merged in https://github.com/NixOS/nixpkgs/pull/120959?
