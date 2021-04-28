@@ -1,34 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.twitterapi: 2.7.2 -> 2.7.3
-Date: Wed, 28 Apr 2021 22:40:20 +0000
-Message-ID: <121095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.twitterapi: 2.7.2 -> 2.7.3
+Date: Wed, 28 Apr 2021 22:40:21 +0000
+Message-ID: <121095.patch.71b18809a4e4@nixpkgs.nixlore.dev>
+In-Reply-To: <121095@nixpkgs.nixlore.dev>
+References: <121095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121095/commits/71b18809a4e4ac73f39a9b96278a5fd12e85ae37
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.7.3
-
-Change log: https://github.com/geduldig/TwitterAPI/blob/master/CHANGE.log
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121095
-base-commit: 0fe6b1ccde4f80ff7a3c969dffb57a811932dc38
+ pkgs/development/python-modules/twitterapi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/twitterapi/default.nix b/pkgs/development/python-modules/twitterapi/default.nix
+index 316709c20413..b45218219c53 100644
+--- a/pkgs/development/python-modules/twitterapi/default.nix
++++ b/pkgs/development/python-modules/twitterapi/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "twitterapi";
+-  version = "2.7.2";
++  version = "2.7.3";
+ 
+   src = fetchFromGitHub {
+     owner = "geduldig";
+     repo = "TwitterAPI";
+     rev = "v${version}";
+-    sha256 = "sha256-kSL+zAWn/6itBu4T1OcIbg4k5Asatgz/dqzbnlcsqkg=";
++    sha256 = "sha256-82TOVrC7wX7E9lKsx3iGxaEEjHSzf5uZwePBvAw3hDk=";
+   };
+ 
+   propagatedBuildInputs = [
