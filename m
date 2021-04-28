@@ -1,56 +1,15 @@
-From: "Taeer Bar-Yam" <taeer@bar-yam.me>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libconfig: fix static windows build
-Date: Wed, 28 Apr 2021 04:08:17 +0000
-Message-ID: <120973.patch.3af06f553150@nixpkgs.nixlore.dev>
-In-Reply-To: <120973@nixpkgs.nixlore.dev>
-References: <120973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3wsr: 2.0.0 -> 2.0.1
+Date: Wed, 28 Apr 2021 04:12:00 +0000
+Message-ID: <120685.merged.1619583120@nixpkgs.nixlore.dev>
+In-Reply-To: <120685@nixpkgs.nixlore.dev>
+References: <120685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120973/commits/3af06f553150512b3b3b37627eb135e7cdcd4527
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120685
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/libconfig/default.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/libraries/libconfig/default.nix b/pkgs/development/libraries/libconfig/default.nix
-index d94a0e1d78bd..5c06808f67c3 100644
---- a/pkgs/development/libraries/libconfig/default.nix
-+++ b/pkgs/development/libraries/libconfig/default.nix
-@@ -1,4 +1,10 @@
--{ lib, stdenv, fetchurl }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, # this also disables building tests.
-+  # on static windows cross-compile they fail to build
-+  doCheck ? with stdenv.hostPlatform; !(isWindows && isStatic)
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "libconfig";
-@@ -9,15 +15,18 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-VFFm1srAN3RDgdHpzFpUBQlOe/rRakEWmbz/QLuzHuc=";
-   };
- 
--  doCheck = true;
-+  inherit doCheck;
- 
--  configureFlags = lib.optional (stdenv.targetPlatform.isWindows || stdenv.hostPlatform.isStatic) "--disable-examples";
-+  configureFlags = lib.optional (stdenv.hostPlatform.isWindows || stdenv.hostPlatform.isStatic) "--disable-examples"
-+    ++ lib.optional (!doCheck) "--disable-tests";
-+
-+  cmakeFlags = lib.optionals (!doCheck) [ "-DBUILD_TESTS:BOOL=OFF" ];
- 
-   meta = with lib; {
-     homepage = "http://www.hyperrealm.com/libconfig";
-     description = "A simple library for processing structured configuration files";
-     license = licenses.lgpl3;
-     maintainers = [ maintainers.goibhniu ];
--    platforms = with platforms; linux ++ darwin ++ windows;
-+    platforms = platforms.all;
-   };
- }
+Merged into master as 7566f5ed5ff5d2c7d31fd9ef754aa1010c1dca5b.
