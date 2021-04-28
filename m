@@ -1,12 +1,12 @@
 From: "evanrelf" <evanrelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/self-deploy: init
-Date: Wed, 28 Apr 2021 06:26:15 +0000
-Message-ID: <120940.rc621850636@nixpkgs.nixlore.dev>
+Date: Wed, 28 Apr 2021 06:28:01 +0000
+Message-ID: <120940.rc621851591@nixpkgs.nixlore.dev>
 In-Reply-To: <120940.patch.422f3a4ef34e@nixpkgs.nixlore.dev>
 References: <120940@nixpkgs.nixlore.dev> <120940.patch.422f3a4ef34e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120940#discussion_r621850636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120940#discussion_r621851591
 X-GitHub-Login: evanrelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,11 +17,11 @@ Content-Transfer-Encoding: 8bit
 > [...]
 > +
 > +      description = ''
-> +      Branch to track
+> +      The schedule on which to run the `self-deploy` service. Format
+> +      specified by `systemd.time 7`.
 > +
-> +      You can also specify a revision or tag, too, if you want to pin this
-> +      machine to a specific commit.
-> +      '';
-> +    };
+> +      This value can also be a list of `systemd.time 7` formatted
+> +      strings, in which case the service will be started on multiple
+> +      schedules.
 
-This `branch` value is used in a `git fetch` command, but `git fetch` requires a ref, not a rev. So I wouldn't say you can specify a revision.
+I think `systemd.time(7)` with the parenthesis is more correct, or you could say `man 7 systemd.time` if you want to be more helpful.
