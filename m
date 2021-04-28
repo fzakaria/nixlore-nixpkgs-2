@@ -1,62 +1,35 @@
-From: "Thelta" <Thelta@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenCV with enableCuda and enableUnfree options doesn't build
-Date: Wed, 28 Apr 2021 16:32:59 +0000
-Message-ID: <121050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gupnp-igd: disable tests
+Date: Wed, 28 Apr 2021 16:35:11 +0000
+Message-ID: <121051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121050
-X-GitHub-Login: Thelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121051
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-On current unstable branch, when enableCuda and enableUnfree options are true, openCV build fails. There are two reasons why:
-1. Current opencv-cuda_opt_flow.patch is for 4.3.0 however since then opencv_contrib/cudaoptflow/CMakeLists.txt has been changed. 
-2. In 4.5.2 opencv upped version of optical-flow-sdk to 2.0 which is a breaking change. Current optical-flow-sdk on nixpkgs is 1.0.
+###### Motivation for this change
 
-**To Reproduce**
-1. You can use config below.
-``` nix
-{
-    allowUnfree = true;
-    packageOverrides = pkgs: 
-    {
-        opencv = pkgs.opencv.override {
-                enableCuda = true;
-                cudatoolkit = pkgs.cudaPackages.cudatoolkit_11_1;
-                enableGStreamer = false;
-                enableFfmpeg = false;
-                enableGtk2 = false;
-                enableGtk3 = false;
-                enableUnfree = true;
-            };
-    };
-}
-```
+Only runs one test, and that test seems to get stuck sometimes.
 
-**Notify maintainers**
+Related issue https://github.com/NixOS/nixpkgs/issues/119288
 
-@mdaiter @basvandijk
+###### Things done
 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.32-1-MANJARO, Manjaro Linux, noversion`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(ati): `"nixgl, nixpkgs-21.05pre283529.8389dcb67d9, nixpkgs-2009-20.09.3866.9a1672105db, nixpkgs-unstable-21.05pre283529.8389dcb67d9"`
- - nixpkgs: `/home/ati/.nix-defexpr/channels/nixpkgs`
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: [ "enableCuda",  "enableUnfree"]
-# a list of nixos modules affected by the problem
-module: "opencv"
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/121050
+GitHub: https://github.com/NixOS/nixpkgs/pull/121051
+base-commit: 0fe6b1ccde4f80ff7a3c969dffb57a811932dc38
