@@ -1,34 +1,27 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: black nixos test linting
-Date: Wed, 28 Apr 2021 18:29:14 +0000
-Message-ID: <121066@nixpkgs.nixlore.dev>
+Subject: Package RecApp
+Date: Wed, 28 Apr 2021 18:29:59 +0000
+Message-ID: <121067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121066
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121067
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/f93ecc4f6bc60414d8b73dbdf615ceb6a2c604df/nixos/lib/testing-python.nix#L152
+**Project description**
 
-This linting is good but it should ignore line length as there might be unpredictable valuables (e.g. nix store paths) rendered into the scripts that break in arbitrary instances.
+> User friendly Open Source screencaster for Linux written in GTK. Using free GStreamer modules and not depend on FFmpeg.
 
-eg:
+simplescreenrecorder is not that user-friendly and has problems (https://github.com/NixOS/nixpkgs/issues/43434). right now i use OBS, but it's overkill for the task. maybe this is a good alternative
 
-```python
-      kube.wait_until_succeeds(
-          "kubectl apply -f ${config.kubernetes.result}"
-      )
-```
+**Metadata**
 
-or
-
-```python
-      kube.wait_until_succeeds("kubectl apply -f ${config.kubernetes.result}")
-```
-
-depends solely on the length of the actual `config.kubernetes.result` string.
+* homepage URL: https://github.com/amikha1lov/RecApp
+* source URL: https://github.com/amikha1lov/RecApp
+* license: GPL-3.0-or-later ([source](https://github.com/amikha1lov/RecApp/blob/master/rpm/recapp.spec#L10))
+* platforms: linux, more?
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/121066
+GitHub: https://github.com/NixOS/nixpkgs/issues/121067
