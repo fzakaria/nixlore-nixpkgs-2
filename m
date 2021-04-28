@@ -1,31 +1,31 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vimPlugins: fix which-key-nvim branch, add friendly-snippets, vim-code-dark
-Date: Wed, 28 Apr 2021 11:17:35 +0000
-Message-ID: <121006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vimPlugins.which-key-nvim: fix branch
+Date: Wed, 28 Apr 2021 11:17:36 +0000
+Message-ID: <121006.patch.3c3f328bc1f8@nixpkgs.nixlore.dev>
+In-Reply-To: <121006@nixpkgs.nixlore.dev>
+References: <121006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121006/commits/3c3f328bc1f805dd1d63114ee7b16a3b016c377b
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121006
-base-commit: 3b6d4169602189838ebf938daf49d86506f62e04
+ pkgs/misc/vim-plugins/vim-plugin-names | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 56a62d7fa1d6..dc035830bb9b 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -132,7 +132,7 @@ fisadev/vim-isort
+ flazz/vim-colorschemes
+ floobits/floobits-neovim
+ folke/lsp-colors.nvim@main
+-folke/which-key.nvim
++folke/which-key.nvim@main
+ freitass/todo.txt-vim
+ frigoeu/psc-ide-vim
+ fruit-in/brainfuck-vim
