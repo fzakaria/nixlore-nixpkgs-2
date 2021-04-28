@@ -1,36 +1,138 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gupnp-igd: disable tests
-Date: Wed, 28 Apr 2021 16:35:12 +0000
-Message-ID: <121051.patch.de5f4c6bae88@nixpkgs.nixlore.dev>
-In-Reply-To: <121051@nixpkgs.nixlore.dev>
-References: <121051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] darwin: Backport tbd stdenv (Big Sur support) to 20.09
+Date: Wed, 28 Apr 2021 16:40:13 +0000
+Message-ID: <121040.c828604463@nixpkgs.nixlore.dev>
+In-Reply-To: <121040@nixpkgs.nixlore.dev>
+References: <121040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121051/commits/de5f4c6bae884676ab950e62510d57a472ce6dc8
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121040#issuecomment-828604463
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only runs one test, and that test seems to get stuck sometimes.
+Result of `nixpkgs-review pr 121040` at a18f34f2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixes: https://github.com/NixOS/nixpkgs/issues/119288
----
- pkgs/development/libraries/gupnp-igd/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+  30 packages marked as broken and skipped:
 
-diff --git a/pkgs/development/libraries/gupnp-igd/default.nix b/pkgs/development/libraries/gupnp-igd/default.nix
-index 09fae015b503..233eb7e3c85f 100644
---- a/pkgs/development/libraries/gupnp-igd/default.nix
-+++ b/pkgs/development/libraries/gupnp-igd/default.nix
-@@ -44,7 +44,9 @@ stdenv.mkDerivation rec {
-     "-Dgtk_doc=true"
-   ];
- 
--  doCheck = true;
-+  # Seems to get stuck sometimes.
-+  # https://github.com/NixOS/nixpkgs/issues/119288
-+  #doCheck = true;
- 
-   passthru = {
-     updateScript = gnome3.updateScript {
+- clang-sierraHack
+- clang-sierraHack-stdenv
+- darwin.CF
+- darwin.binutils
+- darwin.binutils-unwrapped
+- darwin.cctools
+- darwin.configd
+- darwin.libtapi
+- libsForQt512.akonadi
+- libsForQt512.akonadi-calendar
+- ...
+
+  279 packages skipped due to time constraints:
+
+- boomerang
+- colord-kde
+- golden-cheetah
+- libsForQt512.accounts-qt
+- libsForQt512.alkimia
+- libsForQt512.appstream-qt
+- libsForQt512.ark
+- libsForQt512.attica
+- libsForQt512.baloo
+- libsForQt512.bluedevil
+- ...
+
+  14 packages built successfully:
+
+- darwin.darwin-stubs
+- darwin.print-reexports
+- libsForQt512.libdbusmenu
+- libsForQt512.phonon
+- libsForQt512.polkit-qt
+- qt512.qmake
+- qt512.qtbase
+- qt512.qtdeclarative
+- qt512.qtgraphicaleffects
+- qt512.qtsvg
+- qt512.qttools
+- qt512.qttranslations
+- qt512.qtwebchannel
+- qt512.qtx11extras
+
+  3 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/os-specific/darwin/darwin-stubs/default.nix:14:3:
+```
+   |
+14 |   installPhase = ''
+   |   ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/os-specific/darwin/darwin-stubs/default.nix:12:3:
+```
+   |
+12 |   dontBuild = true;
+   |   ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/os-specific/darwin/darwin-stubs/default.nix:12:3:
+```
+   |
+12 |   dontBuild = true;
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 121040` at a18f34f2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  23 packages marked as broken and skipped:
+
+- clang-sierraHack
+- clang-sierraHack-stdenv
+- libsForQt512.akonadi
+- libsForQt512.akonadi-calendar
+- libsForQt512.akonadi-contacts
+- libsForQt512.akonadi-notes
+- libsForQt512.akonadi-search
+- libsForQt512.akregator
+- libsForQt512.elisa
+- libsForQt512.kaddressbook
+- ...
+
+  267 packages skipped due to time constraints:
+
+- golden-cheetah
+- libsForQt512.accounts-qt
+- libsForQt512.alkimia
+- libsForQt512.appstream-qt
+- libsForQt512.ark
+- libsForQt512.attica
+- libsForQt512.baloo
+- libsForQt512.bluedevil
+- libsForQt512.bluez-qt
+- libsForQt512.bomber
+- ...
+
+  11 packages built successfully:
+
+- libsForQt512.libdbusmenu
+- libsForQt512.phonon
+- libsForQt512.polkit-qt
+- qt512.qtbase
+- qt512.qtdeclarative
+- qt512.qtgraphicaleffects
+- qt512.qtsvg
+- qt512.qttools
+- qt512.qttranslations
+- qt512.qtwebchannel
+- qt512.qtx11extras
