@@ -1,49 +1,38 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/21] darwin/IOKit: use darwin-stubs
-Date: Wed, 28 Apr 2021 14:57:46 +0000
-Message-ID: <121040.patch.23ec6c0a1875@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/21] darwin/objc4: use darwin-stubs
+Date: Wed, 28 Apr 2021 14:57:47 +0000
+Message-ID: <121040.patch.5251fb21e88d@nixpkgs.nixlore.dev>
 In-Reply-To: <121040@nixpkgs.nixlore.dev>
 References: <121040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121040/commits/23ec6c0a1875f69aa0e6a85a63a3aaac17f9bb3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121040/commits/5251fb21e88da971e01eccb708424510d7183f7f
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../apple-source-releases/IOKit/default.nix       | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ .../darwin/apple-source-releases/objc4/default.nix           | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/IOKit/default.nix b/pkgs/os-specific/darwin/apple-source-releases/IOKit/default.nix
-index 4b82209f176c..a945409ed7a0 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/IOKit/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/IOKit/default.nix
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/objc4/default.nix b/pkgs/os-specific/darwin/apple-source-releases/objc4/default.nix
+index a7cedaaea114..2fc4afa77d9f 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/objc4/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/objc4/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, appleDerivation, IOKitSrcs, xnu }:
-+{ stdenv, appleDerivation, IOKitSrcs, xnu, darwin-stubs }:
+-{ appleDerivation }:
++{ appleDerivation, darwin-stubs }:
  
- # Someday it'll make sense to split these out into their own packages, but today is not that day.
  appleDerivation {
-@@ -14,12 +14,15 @@ appleDerivation {
-   ];
+   phases = [ "unpackPhase" "installPhase" ];
+@@ -14,7 +14,8 @@ appleDerivation {
  
    installPhase = ''
--    ###### IMPURITIES
-     mkdir -p $out/Library/Frameworks/IOKit.framework
--    pushd $out/Library/Frameworks/IOKit.framework
--    ln -s /System/Library/Frameworks/IOKit.framework/IOKit
--    ln -s /System/Library/Frameworks/IOKit.framework/Resources
--    popd
-+
-+    ###### IMPURITIES
-+    ln -s /System/Library/Frameworks/IOKit.framework/Resources \
-+      $out/Library/Frameworks/IOKit.framework
-+
-+    ###### STUBS
-+    cp ${darwin-stubs}/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit.tbd \
-+      $out/Library/Frameworks/IOKit.framework
- 
-     ###### HEADERS
- 
+     mkdir -p $out/include/objc $out/lib
+-    ln -s /usr/lib/libobjc.dylib $out/lib/libobjc.dylib
++    cp ${darwin-stubs}/usr/lib/libobjc.A.tbd $out/lib/libobjc.A.tbd
++    ln -s libobjc.A.tbd $out/lib/libobjc.tbd
+     cp runtime/OldClasses.subproj/List.h $out/include/objc/List.h
+     cp runtime/NSObjCRuntime.h $out/include/objc/NSObjCRuntime.h
+     cp runtime/NSObject.h $out/include/objc/NSObject.h
