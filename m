@@ -1,37 +1,40 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] linux: 4.9.266 -> 4.9.267
-Date: Wed, 28 Apr 2021 13:38:46 +0000
-Message-ID: <121026.patch.461428d65707@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] linux: 5.10.30 -> 5.10.32
+Date: Wed, 28 Apr 2021 13:38:47 +0000
+Message-ID: <121026.patch.68aecbfde948@nixpkgs.nixlore.dev>
 In-Reply-To: <121026@nixpkgs.nixlore.dev>
 References: <121026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121026/commits/461428d657078eaf1dffc33dbb33be8553490028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121026/commits/68aecbfde9480075ef1969ff9a77bfab295e9c6c
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1904447d73c95719f216a673b248cb763a04ade0)
+(cherry picked from commit e77d44c103e88ade78e198dfa86ecba0a28c16d7)
 ---
- pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-5.10.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-index 004f07887931..001cb9f85aeb 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-@@ -1,11 +1,11 @@
- { stdenv, buildPackages, fetchurl, perl, buildLinux, ... } @ args:
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.10.nix b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+index 2da89cd3ce9d..7cd0a3ebc242 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.10.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
  
  buildLinux (args // rec {
--  version = "4.9.266";
-+  version = "4.9.267";
-   extraMeta.branch = "4.9";
+-  version = "5.10.30";
++  version = "5.10.32";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
  
    src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0qzigcslfp714vaswwlw93xj0h2f8laikppw6krrhfnh5wwrp5dr";
-+    sha256 = "0q0a49b3wsxk9mqyy8b55lr1gmiqxjpqh2nlhj4xwcfzd7z9lfwq";
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "0h06lavcbbj9a4dfzca9sprghiq9z33q8i4gh3n2912wmjsnj0nl";
++    sha256 = "1fnp0wyiswg8q4w89ssm1fz1ryfc1567fx08bz3fmf2cdqr8wkv4";
    };
  } // (args.argsOverride or {}))
