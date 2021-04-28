@@ -1,25 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "French-isotope" <French-isotope@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Unbreak haskellPackages.HTF
-Date: Wed, 28 Apr 2021 19:46:47 +0000
-Message-ID: <120849.rc622487135@nixpkgs.nixlore.dev>
-In-Reply-To: <120849.rc621110878@nixpkgs.nixlore.dev>
-References: <120849@nixpkgs.nixlore.dev> <120849.rc621110878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages.fbtftp: init at 0.4
+Date: Wed, 28 Apr 2021 19:48:47 +0000
+Message-ID: <120871.c828732050@nixpkgs.nixlore.dev>
+In-Reply-To: <120871@nixpkgs.nixlore.dev>
+References: <120871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120849#discussion_r622487135
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120871#issuecomment-828732050
+X-GitHub-Login: French-isotope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -284,7 +284,11 @@ self: super: {
->    hsbencher = dontCheck super.hsbencher;
->    hsexif = dontCheck super.hsexif;
->    hspec-server = dontCheck super.hspec-server;
-> -  HTF = dontCheck super.HTF;
-> +  HTF = overrideCabal super.HTF (orig: {
-> +    preBuild = ''
-> +      patchShebangs --build scripts
-
-Last I checked /usr/bin/env isn't in the sandbox?
+Hi, I am a beginner in this and I don't know if I have something else to do, could you tell me if it is the case ? @FRidh @jonringer @guibou thanks
