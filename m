@@ -1,33 +1,37 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.Markups: 3.1.1 -> 3.0.0
-Date: Wed, 28 Apr 2021 12:30:39 +0000
-Message-ID: <121017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.Markups: 3.1.1 -> 3.0.0
+Date: Wed, 28 Apr 2021 12:30:40 +0000
+Message-ID: <121017.patch.b4b45f31be50@nixpkgs.nixlore.dev>
+In-Reply-To: <121017@nixpkgs.nixlore.dev>
+References: <121017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121017/commits/b4b45f31be50d1002416859f0b75ff0706fb8187
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Tests fail on 3.1.0 and 3.1.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121017
-base-commit: e7e72e070b9a82730e97134bf33d6a7e608a6bf3
+ pkgs/development/python-modules/Markups/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/Markups/default.nix b/pkgs/development/python-modules/Markups/default.nix
+index 012f31c266b2..a3173b45c23e 100644
+--- a/pkgs/development/python-modules/Markups/default.nix
++++ b/pkgs/development/python-modules/Markups/default.nix
+@@ -9,11 +9,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "Markups";
+-  version = "3.1.1";
++  version = "3.0.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "e309d79dde0935576ce1def6752f2127a12e2c2ea2ae8b0c69f99ff8bc12181d";
++    sha256 = "0fcd9yh8j3r6xn4mclzwb73a12c0d6l1lw2f0ii4asnavxc9988y";
+   };
+ 
+   checkInputs = [ markdown docutils pygments ];
