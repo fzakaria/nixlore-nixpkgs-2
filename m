@@ -1,31 +1,39 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginxQuic: 47a43b011dec -> 12f18e0bca09
-Date: Wed, 28 Apr 2021 05:37:38 +0000
-Message-ID: <120981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginxQuic: 47a43b011dec -> 12f18e0bca09
+Date: Wed, 28 Apr 2021 05:37:39 +0000
+Message-ID: <120981.patch.98b372b86020@nixpkgs.nixlore.dev>
+In-Reply-To: <120981@nixpkgs.nixlore.dev>
+References: <120981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120981/commits/98b372b860203e15b8f51cf5bfe24754da147e81
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120981
-base-commit: 19916afe1d3f68fe9d35637c84b9363ef2493f1b
+ pkgs/servers/http/nginx/quic.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/http/nginx/quic.nix b/pkgs/servers/http/nginx/quic.nix
+index 062520a3d13e..38a4bd9cdf44 100644
+--- a/pkgs/servers/http/nginx/quic.nix
++++ b/pkgs/servers/http/nginx/quic.nix
+@@ -1,10 +1,13 @@
+-{ callPackage, fetchhg, boringssl, ... } @ args:
++{ callPackage
++, fetchhg
++, ...
++} @ args:
+ 
+ callPackage ./generic.nix args {
+   src = fetchhg {
+     url = "https://hg.nginx.org/nginx-quic";
+-    rev = "47a43b011dec"; # branch=quic
+-    sha256 = "1d4d1v4zbnf5qlfl79pi7sficn1h7zm6kk7llm24yyhlsvssz10x";
++    rev = "12f18e0bca09"; # branch=quic
++    sha256 = "1lr6zlny26kamczgk8ddscmy5fp5mzxqcppwhjhvq1a029a0r4b7";
+   };
+ 
+   preConfigure = ''
