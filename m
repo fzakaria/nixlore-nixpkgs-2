@@ -1,12 +1,12 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/adguardhome: init
-Date: Wed, 28 Apr 2021 01:02:53 +0000
-Message-ID: <120568.rc621731828@nixpkgs.nixlore.dev>
+Date: Wed, 28 Apr 2021 01:03:23 +0000
+Message-ID: <120568.rc621732020@nixpkgs.nixlore.dev>
 In-Reply-To: <120568.patch.a2e0d1c81b03@nixpkgs.nixlore.dev>
 References: <120568@nixpkgs.nixlore.dev> <120568.patch.a2e0d1c81b03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120568#discussion_r621731828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120568#discussion_r621732020
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,13 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
 > @@ -0,0 +1,97 @@
-> +{ config, lib, pkgs, ... }:
+> [...]
+> +  ++ optional cfg.verbose "--verbose");
 > +
-> +with lib;
+> +in
+> +{
+> +  options.services.adguardhome = with types; {
+> +    enable = mkEnableOption "AdGuard Home network-wide ad blocker";
 > +
-> +let
-> +  cfg = config.services.adguardhome;
-> +
-> +  args = concatStringsSep " " ([
+> +    confFile = mkOption {
 
-Are these options not permitted in the configuration file?
+Is this intended to be mutable? Who manages this file?
