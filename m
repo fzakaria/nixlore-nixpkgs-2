@@ -1,21 +1,24 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-capacity: 0.5.1 -> 0.6.0
-Date: Wed, 28 Apr 2021 13:39:01 +0000
-Message-ID: <120960.r647075306@nixpkgs.nixlore.dev>
-In-Reply-To: <120960@nixpkgs.nixlore.dev>
-References: <120960@nixpkgs.nixlore.dev>
+Subject: editorconfig enforcement for PR is counterproductive
+Date: Wed, 28 Apr 2021 13:39:32 +0000
+Message-ID: <121027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120960#pullrequestreview-647075306
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121027
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Continuing discussion from https://github.com/NixOS/nixpkgs/pull/120959
 
-Just tested, LGTM.
+> > I think this lacks empathy to contributors
+> 
+> Editors support `.editorconfig` via plugins and some will strip whitespace/newlines/etc unless disabled. I don't see the need for much empathy really, it's trivially handled once in the editor and forgotten about.
+> 
+> Can we merge this PR to deal with the immediate problem and do the `editorconfig` good/bad discussion elsewhere?
 
-Good bot!
+I'd like to ask in that case, why enforce it then? If it's automatically handled, there's no need to enforce it. If it's not automatically handled, then we're wasting time from people wanting to contribute.
 
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/121027
