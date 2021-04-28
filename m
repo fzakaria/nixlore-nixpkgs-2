@@ -1,17 +1,27 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "blargg" <blargg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: n8n: fails to start on aarch64
-Date: Wed, 28 Apr 2021 01:55:20 +0000
-Message-ID: <119687.c828081449@nixpkgs.nixlore.dev>
-In-Reply-To: <119687@nixpkgs.nixlore.dev>
-References: <119687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yadm: 2.5.0 -> 3.1.0
+Date: Wed, 28 Apr 2021 02:18:23 +0000
+Message-ID: <120018.rc621758858@nixpkgs.nixlore.dev>
+In-Reply-To: <120018.rc620135483@nixpkgs.nixlore.dev>
+References: <120018@nixpkgs.nixlore.dev> <120018.rc620135483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119687#issuecomment-828081449
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120018#discussion_r621758858
+X-GitHub-Login: blargg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A guess is that [this folder](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/misc/n8n.nix#L45) is owned by the wrong user.
+> diff --git a/pkgs/applications/version-management/yadm/default.nix b/pkgs/applications/version-management/yadm/default.nix
+> @@ -20,12 +22,15 @@ stdenv.mkDerivation {
+> [...]
+> -    install -D completion/yadm.bash_completion $out/share/bash-completion/completions/yadm.bash
+>      runHook postInstall
+>    '';
+>  
+> +  postInstall = ''
+> +    installManPage yadm.1
+> +    installShellCompletion --zsh --name _yadm completion/zsh/_yadm
+> +    installShellCompletion --bash --name yadm.bash completion/bash/yadm
 
-It's owned by `root`. Does that count as the wrong user?
+Done.
