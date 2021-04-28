@@ -1,16 +1,33 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fishplugins: forgit fix dependency linking
-Date: Wed, 28 Apr 2021 13:53:08 +0000
-Message-ID: <120962.c828474194@nixpkgs.nixlore.dev>
-In-Reply-To: <120962@nixpkgs.nixlore.dev>
-References: <120962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rofi-power-menu: init at 3.0.2
+Date: Wed, 28 Apr 2021 13:55:05 +0000
+Message-ID: <121028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120962#issuecomment-828474194
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121028
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It also works without this patch 🤔 
-Because I already have them installed?
+###### Motivation for this change
+New package
+
+###### Things done
+using this for month with xmonad+rofi, no problems encountered
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121028
+base-commit: 5ba2e4e9c65d32ea3d7def475655227a3835d2dc
