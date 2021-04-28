@@ -1,12 +1,12 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] editorconfig check: instruct user what to do
-Date: Wed, 28 Apr 2021 18:20:13 +0000
-Message-ID: <121063.rc622430142@nixpkgs.nixlore.dev>
+Date: Wed, 28 Apr 2021 18:21:08 +0000
+Message-ID: <121063.rc622430786@nixpkgs.nixlore.dev>
 In-Reply-To: <121063.rc622423950@nixpkgs.nixlore.dev>
 References: <121063@nixpkgs.nixlore.dev> <121063.rc622423950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121063#discussion_r622430142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121063#discussion_r622430786
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  pull_request_target:
 > +  pull_request:
 
-It isn't for the metadata, it's to avoid need to manually approve the action.
+https://github.blog/2021-04-22-github-actions-update-helping-maintainers-combat-bad-actors/
