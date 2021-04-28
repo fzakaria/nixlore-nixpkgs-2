@@ -1,23 +1,35 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pgspecial: add configobj to checkInputs
-Date: Wed, 28 Apr 2021 02:02:26 +0000
-Message-ID: <120949.rc621753466@nixpkgs.nixlore.dev>
-In-Reply-To: <120949.rc621711517@nixpkgs.nixlore.dev>
-References: <120949@nixpkgs.nixlore.dev> <120949.rc621711517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.anyio: 2.2.0 -> 3.1.0
+Date: Wed, 28 Apr 2021 02:13:36 +0000
+Message-ID: <120964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120949#discussion_r621753466
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120964
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pgspecial/default.nix b/pkgs/development/python-modules/pgspecial/default.nix
-> @@ -1,4 +1,11 @@
-> -{ lib, buildPythonPackage, fetchPypi, pytest, psycopg2, click, sqlparse }:
-> +{ lib
-> +, buildPythonPackage
-> +, fetchPypi
-> +, pytest
+###### Motivation for this change
 
-There are no pyc files there during the check phase, and there shouldn't be anyway with Python >= 3.8 so I'm dropping that bit
+https://github.com/agronholm/anyio/blob/3.0.0/docs/versionhistory.rst
+
+Anyio uses semver 2.0, so this is a breaking change, any boy does it break jupyter_server. @elohmeier
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120964
+base-commit: 3cf17240f014282a1f40bc27e5fc7b21868f517a
