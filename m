@@ -1,37 +1,32 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add roswell.
-Date: Wed, 28 Apr 2021 12:02:46 +0000
-Message-ID: <120763.rc622107918@nixpkgs.nixlore.dev>
-In-Reply-To: <120763.r646964941@nixpkgs.nixlore.dev>
-References: <120763@nixpkgs.nixlore.dev> <120763.r646964941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnucash: 4.4 -> 4.5
+Date: Wed, 28 Apr 2021 12:03:10 +0000
+Message-ID: <121008.c828398004@nixpkgs.nixlore.dev>
+In-Reply-To: <121008@nixpkgs.nixlore.dev>
+References: <121008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120763#discussion_r622107918
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121008#issuecomment-828398004
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/roswell/default.nix b/pkgs/development/roswell/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    sha256 = "1hj9q3ig7naky3pb3jkl9yjc9xkg0k7js3glxicv0aqffx9hkp3p";
-> +  };
-> +
-> +  configurePhase = ''
-> +    runHook preConfigure
-> +    sh bootstrap && ./configure --prefix $out
-> +    runHook postConfigure
-> +  '';
+Result of `nixpkgs-review pr 121008` at 8ec9cdec run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  preConfigure = ''
-    sh bootstrap
-  '';
+  1 package built successfully:
 
-  configureFlags = [ "--prefix=${placeholder "out"}" ];
+- gnucash
+
+  1 suggestion:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+swig is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/office/gnucash/default.nix:37:3:
 ```
-
-@SuperSandro2000 `$out` -> `${placeholder "out"}` in flags, otherwise you get garbage results.
-
-> `/nix/store/dyikz835agazxvxm9fj7xqlsz0k34iwj-coreutils-8.32/bin/mkdir -p 'ut/bin'`
+   |
+37 |   buildInputs = [
+   |   ^
+```
