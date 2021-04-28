@@ -1,49 +1,25 @@
-From: "George Shammas" <george@shamm.as>
+From: "jozuas" <jozuas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql: enable gssapi/kerberos support
-Date: Wed, 28 Apr 2021 19:47:31 +0000
-Message-ID: <121071.patch.81c3f7b8ff75@nixpkgs.nixlore.dev>
-In-Reply-To: <121071@nixpkgs.nixlore.dev>
-References: <121071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nimbo: init at 0.2.1
+Date: Wed, 28 Apr 2021 19:53:19 +0000
+Message-ID: <121061.rc622491470@nixpkgs.nixlore.dev>
+In-Reply-To: <121061@nixpkgs.nixlore.dev>
+References: <121061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121071/commits/81c3f7b8ff75572939ff8ad5781cb9f9a7906be5
-X-GitHub-Login: georgyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121061#discussion_r622491470
+X-GitHub-Login: jozuas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/nimbo/default.nix b/pkgs/development/python-modules/nimbo/default.nix
+> @@ -0,0 +1,29 @@
+> +{ lib, python3Packages, fetchFromGitHub, awscli }:
+> +
+> +with python3Packages;
+> +
+> +buildPythonApplication rec {
+> +  pname = "nimbo";
+> +  version = "0.2.2";
 
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 35b46c673f83..63446a684b25 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -8,6 +8,8 @@ let
- 
-       # This is important to obtain a version of `libpq` that does not depend on systemd.
-       , enableSystemd ? (lib.versionAtLeast version "9.6" && !stdenv.isDarwin)
-+      , gssSupport ? with stdenv.hostPlatform; !isWindows && !isStatic, libkrb5
-+
- 
-       # for postgreql.pkgs
-       , this, self, newScope, buildEnv
-@@ -38,6 +40,7 @@ let
-       [ zlib readline openssl libxml2 ]
-       ++ lib.optionals icuEnabled [ icu ]
-       ++ lib.optionals enableSystemd [ systemd ]
-+      ++ lib.optionals gssSupport [ libkrb5 ]
-       ++ lib.optionals (!stdenv.isDarwin) [ libossp_uuid ];
- 
-     nativeBuildInputs = [ makeWrapper ] ++ lib.optionals icuEnabled [ pkg-config ];
-@@ -62,7 +65,8 @@ let
-       "--enable-debug"
-       (lib.optionalString enableSystemd "--with-systemd")
-       (if stdenv.isDarwin then "--with-uuid=e2fs" else "--with-ossp-uuid")
--    ] ++ lib.optionals icuEnabled [ "--with-icu" ];
-+    ] ++ lib.optionals icuEnabled [ "--with-icu" ]
-+      ++ lib.optionals gssSupport [ "--with-gssapi" ];
- 
-     patches =
-       [ (if atLeast "9.4" then ./patches/disable-resolve_symlinks-94.patch else ./patches/disable-resolve_symlinks.patch)
+Use version "0.2.1" for now
