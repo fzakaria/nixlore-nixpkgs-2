@@ -1,23 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tektoncd-cli: 0.17.2 -> 0.18.0
-Date: Wed, 28 Apr 2021 10:02:59 +0000
-Message-ID: <120890.rc622024050@nixpkgs.nixlore.dev>
-In-Reply-To: <120890.rc622015585@nixpkgs.nixlore.dev>
-References: <120890@nixpkgs.nixlore.dev> <120890.rc622015585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] last-resort: init at 13.001
+Date: Wed, 28 Apr 2021 10:10:21 +0000
+Message-ID: <120729.c828333683@nixpkgs.nixlore.dev>
+In-Reply-To: <120729@nixpkgs.nixlore.dev>
+References: <120729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120890#discussion_r622024050
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120729#issuecomment-828333683
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
-> @@ -24,6 +24,8 @@ buildGoModule rec {
->    excludedPackages = "\\(third_party\\|cmd/docs\\)";
->  
->    preCheck = ''
-> +    # Some tests try to write to the home dir
-> +    export HOME="$TMPDIR"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yeah can do. Ill get a full error log with the readonly home dir and post an issue
+https://discourse.nixos.org/t/nursing-a-thriving-community/12742/1
