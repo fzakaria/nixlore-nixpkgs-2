@@ -1,40 +1,21 @@
-From: "critbase" <12738442+critbase@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] requests-http-signature: fix error in tests
-Date: Wed, 28 Apr 2021 06:50:46 +0000
-Message-ID: <120987.patch.2fb0413bd085@nixpkgs.nixlore.dev>
-In-Reply-To: <120987@nixpkgs.nixlore.dev>
-References: <120987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] movine: init at 0.11.0
+Date: Wed, 28 Apr 2021 06:51:30 +0000
+Message-ID: <120754.c828194761@nixpkgs.nixlore.dev>
+In-Reply-To: <120754@nixpkgs.nixlore.dev>
+References: <120754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120987/commits/2fb0413bd0856b41d8149100490597880dd7f4a5
-X-GitHub-Login: critbase
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120754#issuecomment-828194761
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the tests depend on the python package 'cryptography' being present as a dependency. Additionally, cryptography is necessary for some functionality.
----
- .../python-modules/requests-http-signature/default.nix         | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 120754` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/requests-http-signature/default.nix b/pkgs/development/python-modules/requests-http-signature/default.nix
-index 225a8f149e47..f4b2efbc2ba1 100644
---- a/pkgs/development/python-modules/requests-http-signature/default.nix
-+++ b/pkgs/development/python-modules/requests-http-signature/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchFromGitHub
- , requests
-+, cryptography
- , python
- }:
- 
-@@ -17,7 +18,7 @@ buildPythonPackage rec {
-     sha256 = "0y96wsbci296m1rcxx0ybx8r44rdvyb59p1jl27p7rgz7isr3kx1";
-   };
- 
--  propagatedBuildInputs = [ requests ];
-+  propagatedBuildInputs = [ requests cryptography ];
- 
-   checkPhase = ''
-     ${python.interpreter} test/test.py
+  1 package built:
+
+- movine
+
+I'll try to run a `nixpkgs-review` on my Darwin machine this evening. If that passes too, LGTM.
