@@ -1,26 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sveitser" <sveitser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] last-resort: init at 13.001
-Date: Wed, 28 Apr 2021 13:57:48 +0000
-Message-ID: <120729.rc622206462@nixpkgs.nixlore.dev>
-In-Reply-To: <120729.rc622122215@nixpkgs.nixlore.dev>
-References: <120729@nixpkgs.nixlore.dev> <120729.rc622122215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.black: 20.8b1 -> 21.4b2
+Date: Wed, 28 Apr 2021 13:58:05 +0000
+Message-ID: <120684.c828477990@nixpkgs.nixlore.dev>
+In-Reply-To: <120684@nixpkgs.nixlore.dev>
+References: <120684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120729#discussion_r622206462
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120684#issuecomment-828477990
+X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/last-resort/default.nix b/pkgs/data/fonts/last-resort/default.nix
-> @@ -0,0 +1,24 @@
-> +{ lib, fetchurl }:
-> +
-> +let
-> +  version = "13.001";
-> +in fetchurl {
-> +  name = "last-resort-${version}";
+> Could it be that they are writting into a write only directory?
 
-> I'm not opposed to changing this, but do you have any kind of consistent pattern to propose?
-
-No, it's fine either way, I'd say.
+Yes. I think the problem is that the `get_sources` function here https://github.com/psf/black/blob/04fd4432f6c6007e419d7174930569a75ea60fed/src/black/__init__.py#L618 doesn't return any paths for these two test cases. As a result black just exits with "nothing to do" and the lock method of the manager is also never called.
