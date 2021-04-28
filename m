@@ -1,108 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnupg23: add variant for beta 2.3.3
-Date: Wed, 28 Apr 2021 21:47:08 +0000
-Message-ID: <121083.c828801688@nixpkgs.nixlore.dev>
-In-Reply-To: <121083@nixpkgs.nixlore.dev>
-References: <121083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minidlna: switch from ffmpeg_3 to ffmpeg
+Date: Wed, 28 Apr 2021 21:48:37 +0000
+Message-ID: <121089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121083#issuecomment-828801688
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121089
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121083` at fbf98532 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+https://github.com/NixOS/nixpkgs/issues/120705
 
-- gnupg23
+###### Things done
 
-  9 suggestions:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/usr/bin' doesn't match anything in file 'doc/examples/systemd-user/gpg-agent-browser.socket'
-Near pkgs/tools/security/gnupg/23.nix:86:0:
-```
-   |
-86 |     description = "Modern (2.1) release of the GNU Privacy Guard, a GPL OpenPGP implementation";
-   | ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/security/gnupg/23.nix:35:5:
-```
-   |
-35 |     ./0001-dirmngr-Only-use-SKS-pool-CA-for-SKS-pool.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/security/gnupg/23.nix:36:5:
-```
-   |
-36 |     ./tests-add-test-cases-for-import-without-uid.patch
-   |     ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/usr/bin' doesn't match anything in file 'doc/examples/systemd-user/gpg-agent-extra.socket'
-Near pkgs/tools/security/gnupg/23.nix:86:0:
-```
-   |
-86 |     description = "Modern (2.1) release of the GNU Privacy Guard, a GPL OpenPGP implementation";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/usr/bin' doesn't match anything in file 'doc/examples/systemd-user/gpg-agent-ssh.socket'
-Near pkgs/tools/security/gnupg/23.nix:86:0:
-```
-   |
-86 |     description = "Modern (2.1) release of the GNU Privacy Guard, a GPL OpenPGP implementation";
-   | ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/usr/bin' doesn't match anything in file 'doc/examples/systemd-user/dirmngr.socket'
-Near pkgs/tools/security/gnupg/23.nix:86:0:
-```
-   |
-86 |     description = "Modern (2.1) release of the GNU Privacy Guard, a GPL OpenPGP implementation";
-   | ^
-```
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/tools/security/gnupg/23.nix:1:13:
-```
-  |
-1 | { fetchurl, fetchpatch, lib, stdenv, pkg-config, libgcrypt, libassuan, libksba
-  |             ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/security/gnupg/23.nix:34:5:
-```
-   |
-34 |     ./gnupg23-fix-libusb-include-path.patch
-   |     ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '/usr/bin' doesn't match anything in file 'doc/examples/systemd-user/gpg-agent.socket'
-Near pkgs/tools/security/gnupg/23.nix:86:0:
-```
-   |
-86 |     description = "Modern (2.1) release of the GNU Privacy Guard, a GPL OpenPGP implementation";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121089
+base-commit: 349cb2f5c2bbca93900a16569592964adc55c7f3
