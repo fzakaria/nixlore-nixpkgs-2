@@ -1,34 +1,40 @@
-From: "critbase" <critbase@users.noreply.github.com>
+From: "critbase" <12738442+critbase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.requests-http-signature: fix error in tests
-Date: Wed, 28 Apr 2021 06:50:45 +0000
-Message-ID: <120987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] requests-http-signature: fix error in tests
+Date: Wed, 28 Apr 2021 06:50:46 +0000
+Message-ID: <120987.patch.2fb0413bd085@nixpkgs.nixlore.dev>
+In-Reply-To: <120987@nixpkgs.nixlore.dev>
+References: <120987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120987/commits/2fb0413bd0856b41d8149100490597880dd7f4a5
 X-GitHub-Login: critbase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 the tests depend on the python package 'cryptography' being present as a dependency. Additionally, cryptography is necessary for some functionality.
-
-###### Motivation for this change
-personal use in a project.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120987
-base-commit: e1ce68683f67050af23c3626ced1198d3289e40c
+ .../python-modules/requests-http-signature/default.nix         | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/requests-http-signature/default.nix b/pkgs/development/python-modules/requests-http-signature/default.nix
+index 225a8f149e47..f4b2efbc2ba1 100644
+--- a/pkgs/development/python-modules/requests-http-signature/default.nix
++++ b/pkgs/development/python-modules/requests-http-signature/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , requests
++, cryptography
+ , python
+ }:
+ 
+@@ -17,7 +18,7 @@ buildPythonPackage rec {
+     sha256 = "0y96wsbci296m1rcxx0ybx8r44rdvyb59p1jl27p7rgz7isr3kx1";
+   };
+ 
+-  propagatedBuildInputs = [ requests ];
++  propagatedBuildInputs = [ requests cryptography ];
+ 
+   checkPhase = ''
+     ${python.interpreter} test/test.py
