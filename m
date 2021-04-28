@@ -1,27 +1,32 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/adguardhome: init
-Date: Wed, 28 Apr 2021 01:50:34 +0000
-Message-ID: <120568.rc621748851@nixpkgs.nixlore.dev>
-In-Reply-To: <120568.rc621732149@nixpkgs.nixlore.dev>
-References: <120568@nixpkgs.nixlore.dev> <120568.rc621732149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-msrv: init at 0.4.0
+Date: Wed, 28 Apr 2021 01:53:37 +0000
+Message-ID: <120961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120568#discussion_r621748851
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120961
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +      default = "/etc/AdGuardHome/AdGuardHome.yaml";
-> +      type = path;
-> +      description = ''
-> +        Path to the config file.
-> +      '';
-> +    };
-> +
-> +    workDir = mkOption {
 
-This is where AdGuard Home stores filter lists / it's internal database. I was just copying AdGuard Home's terminology for `workDir` (which I saw used in a few other modules). But `stateDir` is more appropriate, I'll change it (in the morning 😴).
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/120961
+base-commit: dc68eb58bb8d4dc3cfb8896932e6146c45579932
