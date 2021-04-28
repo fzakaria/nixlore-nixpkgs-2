@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gstreamer: 1.18.2 -> 1.18.4
-Date: Wed, 28 Apr 2021 23:27:05 +0000
-Message-ID: <121097.c828844382@nixpkgs.nixlore.dev>
-In-Reply-To: <121097@nixpkgs.nixlore.dev>
-References: <121097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] steam: fix readonly boostrap.tar.xz
+Date: Wed, 28 Apr 2021 23:28:48 +0000
+Message-ID: <121090.r647718855@nixpkgs.nixlore.dev>
+In-Reply-To: <121090@nixpkgs.nixlore.dev>
+References: <121090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121097#issuecomment-828844382
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121090#pullrequestreview-647718855
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Port to stable in #121099
+Approved.
+
+LGTM
+
+was able to launch steam
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
