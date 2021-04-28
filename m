@@ -1,30 +1,47 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xdg-desktop-portal-wlr: 0.2.0 -> 0.3.0
-Date: Wed, 28 Apr 2021 09:22:34 +0000
-Message-ID: <120996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xdg-desktop-portal-wlr: 0.2.0 -> 0.3.0
+Date: Wed, 28 Apr 2021 09:22:35 +0000
+Message-ID: <120996.patch.e6ce32f74347@nixpkgs.nixlore.dev>
+In-Reply-To: <120996@nixpkgs.nixlore.dev>
+References: <120996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120996/commits/e6ce32f74347065c1c043be641236478bd805b84
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-Updated to the latest version.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/120996
-base-commit: 377bda4b7527cb941648ad8b5735c91704e82493
+ .../libraries/xdg-desktop-portal-wlr/default.nix          | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix b/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix
+index da60f2b27fcc..b51d179f95cf 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix
+@@ -1,20 +1,20 @@
+ { lib, stdenv, fetchFromGitHub
+ , meson, ninja, pkg-config, wayland-protocols
+-, pipewire, wayland, systemd, libdrm }:
++, pipewire, wayland, systemd, libdrm, iniparser, scdoc }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "xdg-desktop-portal-wlr";
+-  version = "0.2.0";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "emersion";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1vjz0y3ib1xw25z8hl679l2p6g4zcg7b8fcd502bhmnqgwgdcsfx";
++    sha256 = "sha256-6ArUQfWx5rNdpsd8Q22MqlpxLT8GTSsymAf21zGe1KI=";
+   };
+ 
+   nativeBuildInputs = [ meson ninja pkg-config wayland-protocols ];
+-  buildInputs = [ pipewire wayland systemd libdrm ];
++  buildInputs = [ pipewire wayland systemd libdrm iniparser scdoc ];
+ 
+   mesonFlags = [
+     "-Dsd-bus-provider=libsystemd"
