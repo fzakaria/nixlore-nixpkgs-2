@@ -1,45 +1,55 @@
 From: "Daniel Silverstone" <dsilvers@digital-scurf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vscode-extensions.ms-toolsai.jupyter: init at 2021.5.745244803
-Date: Wed, 28 Apr 2021 20:07:55 +0000
-Message-ID: <121072.patch.5903b963f40a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vscode-extensions.ms-python.python: refactor
+Date: Wed, 28 Apr 2021 20:07:56 +0000
+Message-ID: <121072.patch.b71773ee0762@nixpkgs.nixlore.dev>
 In-Reply-To: <121072@nixpkgs.nixlore.dev>
 References: <121072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121072/commits/5903b963f40aa1079385ce12337db8355bdb1f9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121072/commits/b71773ee0762dd3b4b6a946d670c7d72cfd0e3cd
 X-GitHub-Login: kinnison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a necessary dependency of the new Python extension for
-VSCode.
+In order for the ms-python.python extension to work these days,
+we also need the ms-toolsai.jupyter extension.  To permit easy
+upgrades and to honour the principle of least surprise, we
+wrapper the Python extension to include the Jupyter one.  The
+reverse is not true, you *can* have the Jupyter extension without
+the Python one, so the reverse is not also done.
 
 Signed-off-by: Daniel Silverstone <dsilvers@digital-scurf.org>
 ---
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/misc/vscode-extensions/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 15d280c07501..a3a2e8dbd068 100644
+index a3a2e8dbd068..204da6563109 100644
 --- a/pkgs/misc/vscode-extensions/default.nix
 +++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -718,6 +718,18 @@ let
-         };
-       };
+@@ -1,4 +1,4 @@
+-{ config, lib, callPackage, vscode-utils, nodePackages, jdk, llvmPackages_8 }:
++{ config, lib, buildEnv, callPackage, vscode-utils, nodePackages, jdk, llvmPackages_8 }:
  
-+      ms-toolsai.jupyter = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "jupyter";
-+          publisher = "ms-toolsai";
-+          version = "2021.5.745244803";
-+          sha256 = "0gjpsp61l8daqa87mpmxcrvsvb0pc2vwg7xbkvwn0f13c1739w9p";
+ let
+   inherit (vscode-utils) buildVscodeMarketplaceExtension;
+@@ -702,9 +702,15 @@ let
+ 
+       ms-vscode-remote.remote-ssh = callPackage ./remote-ssh {};
+ 
+-      ms-python.python = callPackage ./python {
+-        extractNuGet = callPackage ./python/extract-nuget.nix { };
+-      };
++      ms-python.python = let
++        raw-package = callPackage ./python {
++          extractNuGet = callPackage ./python/extract-nuget.nix { };
 +        };
-+        meta = {
-+          license = lib.licenses.unfree;
++      in
++        buildEnv {
++          name = "vscode-extension-ms-python-python-full";
++          paths = [ raw-package self.ms-toolsai.jupyter ];
 +        };
-+      };
-+
-       naumovs.color-highlight = buildVscodeMarketplaceExtension {
+ 
+       msjsdiag.debugger-for-chrome = buildVscodeMarketplaceExtension {
          mktplcRef = {
-           name = "color-highlight";
