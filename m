@@ -1,12 +1,12 @@
 From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Thu, 29 Apr 2021 23:01:35 +0000
-Message-ID: <119719.rc623455919@nixpkgs.nixlore.dev>
-In-Reply-To: <119719.rc619721188@nixpkgs.nixlore.dev>
-References: <119719@nixpkgs.nixlore.dev> <119719.rc619721188@nixpkgs.nixlore.dev>
+Date: Thu, 29 Apr 2021 23:05:10 +0000
+Message-ID: <119719.rc623457593@nixpkgs.nixlore.dev>
+In-Reply-To: <119719.rc619719617@nixpkgs.nixlore.dev>
+References: <119719@nixpkgs.nixlore.dev> <119719.rc619719617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r623455919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r623457593
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,276 @@
 > [...]
 > +    };
+> +  };
 > +
-> +    initialAdminPassword = mkOption {
-> +      example = "someStrongPass";
-> +      type = types.str;
-> +      description = ''
-> +        Seafile Seahub Admin Account initial password.
-> +        Should be change via Seahub web front-end.
+> +  ###### Implementation
+> +
+> +  config = mkIf cfg.enable {
+> +
+> +    environment.etc."seafile/ccnet.conf".source = ccnetConf;
 
-Yes, I actually had planned to always execute a custom SQL statement at each preExec, always replacing the password hash with the configured one.
-As some other NixOS modules are taking your approach of initial password setting as well, it is not wrong what you're doing. I am okay with both variants, but would've preferred the one that always stays in sync with the admin user state myself.
+My approach has been to write the generated configs via`pkgs.writeText`, and copy them over (caution: permissions) to a common seafile state directory at each preExec, see https://git.orlives.de/schmittlauch/nixos-seafile-overlay/src/branch/mainline/mod-seafile-server.nix#L302
