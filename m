@@ -1,24 +1,27 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] last-resort: init at 13.001
-Date: Thu, 29 Apr 2021 05:41:36 +0000
-Message-ID: <120729.rc622747191@nixpkgs.nixlore.dev>
-In-Reply-To: <120729.rc621116027@nixpkgs.nixlore.dev>
-References: <120729@nixpkgs.nixlore.dev> <120729.rc621116027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon: 29.1.1 -> 29.2.0
+Date: Thu, 29 Apr 2021 05:51:37 +0000
+Message-ID: <120930.rc622750857@nixpkgs.nixlore.dev>
+In-Reply-To: <120930.rc622674905@nixpkgs.nixlore.dev>
+References: <120930@nixpkgs.nixlore.dev> <120930.rc622674905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120729#discussion_r622747191
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120930#discussion_r622750857
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -10299,6 +10299,12 @@
->      githubId = 2212422;
->      name = "uwap";
->    };
-> +  V = {
+> diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+> @@ -1,29 +1,57 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      githubBase = "repo.palemoon.org";
+>      owner = "MoonchildProductions";
+>      repo = "Pale-Moon";
+>      rev = "${version}_Release";
+> -    sha256 = "1ppdmj816zwccb0l0mgpq14ckdwg785wmqz41wran0nl63fg6i1x";
+> +    sha256 = "0pa9j41bbfarwi60a6hxi5vpn52mwgr4p05l98acv4fcs1ccb427";
 
-> I've had some of your reviews, and they are exactly as you advertise here. I appreciate _speakers_ being short and _listeners_ being kind. Not the other way round. After all, it's our all _time_ and _effectiveness_, that you seem to hold deer.
-
-Then it's fine for V to reply with a simple “no”, right?  They are being short, effective, and mindful of their time.
+My nix & associated tools don't generate those new fancy `sha256-` hashes, so I don't know how. :man_shrugging:
