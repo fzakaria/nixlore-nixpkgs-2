@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] natron: 2.3.15 -> 2.4.0
-Date: Thu, 29 Apr 2021 23:04:26 +0000
-Message-ID: <121212.r648726600@nixpkgs.nixlore.dev>
-In-Reply-To: <121212@nixpkgs.nixlore.dev>
-References: <121212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visualvm: 2.0.6 -> 2.0.7
+Date: Thu, 29 Apr 2021 23:05:05 +0000
+Message-ID: <121068.c829652050@nixpkgs.nixlore.dev>
+In-Reply-To: <121068@nixpkgs.nixlore.dev>
+References: <121068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121212#pullrequestreview-648726600
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121068#issuecomment-829652050
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can just cherry-pick the maintainer commit into this PR if you want.
+validated this still works. Approved by maintainer :)
