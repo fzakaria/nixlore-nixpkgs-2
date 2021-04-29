@@ -1,17 +1,21 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/adguardhome: init
-Date: Thu, 29 Apr 2021 15:35:03 +0000
-Message-ID: <120568.c829341866@nixpkgs.nixlore.dev>
-In-Reply-To: <120568@nixpkgs.nixlore.dev>
-References: <120568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] last-resort: init at 13.001
+Date: Thu, 29 Apr 2021 15:41:09 +0000
+Message-ID: <120729.c829347078@nixpkgs.nixlore.dev>
+In-Reply-To: <120729@nixpkgs.nixlore.dev>
+References: <120729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120568#issuecomment-829341866
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120729#issuecomment-829347078
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed a commit that uses `DynamicUser`, remove options with no clear use case, and adds an `openFirewall` option for the webui.
+> Okay, here's proof of deliberate block evasion:
+> 
+>     * [#118712 (comment)](https://github.com/NixOS/nixpkgs/pull/118712#issuecomment-817898639)
+> 
+>     * https://logs.nix.samueldr.com/nixos-dev/2021-04-04#4817600;
 
-Probably should all be squashed on merge.
+Sorry, but he just wanted to explain the semantics of the rebase action here... I fail to see the problem here.
