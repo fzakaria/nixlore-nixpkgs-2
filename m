@@ -1,69 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiorecollect: 1.0.3 -> 1.0.4
-Date: Thu, 29 Apr 2021 07:06:00 +0000
-Message-ID: <121126.patch.c809b48b2f6c@nixpkgs.nixlore.dev>
-In-Reply-To: <121126@nixpkgs.nixlore.dev>
-References: <121126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.hatasmota: 0.2.10 -> 0.2.11
+Date: Thu, 29 Apr 2021 07:08:18 +0000
+Message-ID: <121127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121126/commits/c809b48b2f6cdfadf02a327aaacd9afb8452c2e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121127
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aiorecollect/default.nix     | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.2.11
 
-diff --git a/pkgs/development/python-modules/aiorecollect/default.nix b/pkgs/development/python-modules/aiorecollect/default.nix
-index 53daf1f22696..1bce60ce6af9 100644
---- a/pkgs/development/python-modules/aiorecollect/default.nix
-+++ b/pkgs/development/python-modules/aiorecollect/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , aiohttp
- , aresponses
--, async-timeout
- , buildPythonPackage
- , fetchFromGitHub
- , freezegun
-@@ -13,19 +12,23 @@
- 
- buildPythonPackage rec {
-   pname = "aiorecollect";
--  version = "1.0.3";
-+  version = "1.0.4";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "bachya";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-S4HL8vJS/dTKsR5egKRSHqZYPClcET5Le06euHPyIkU=";
-+    sha256 = "sha256-A4qk7eo4maCRP4UmtWrRCPvG6YrLVSOiOcfN8pEj5Po=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
- 
--  propagatedBuildInputs = [ aiohttp ];
-+  propagatedBuildInputs = [
-+    aiohttp
-+  ];
- 
-   checkInputs = [
-     aresponses
-@@ -35,8 +38,8 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  # Ignore the examples as they are prefixed with test_
--  pytestFlagsArray = [ "--ignore examples/" ];
-+  disabledTestPaths = [ "examples/" ];
-+
-   pythonImportsCheck = [ "aiorecollect" ];
- 
-   meta = with lib; {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121127
+base-commit: 3f98c6e86cde29d54d9bbffa18a94771236708de
