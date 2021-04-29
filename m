@@ -1,28 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: 1.8.6 -> 2.0.1
-Date: Thu, 29 Apr 2021 02:56:11 +0000
-Message-ID: <120049.rc622700181@nixpkgs.nixlore.dev>
-In-Reply-To: <120049.patch.2bab1bfc5ba2@nixpkgs.nixlore.dev>
-References: <120049@nixpkgs.nixlore.dev> <120049.patch.2bab1bfc5ba2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appdaemon: 4.0.5 -> 4.0.8
+Date: Thu, 29 Apr 2021 03:18:38 +0000
+Message-ID: <119765.merged.1619666318@nixpkgs.nixlore.dev>
+In-Reply-To: <119765@nixpkgs.nixlore.dev>
+References: <119765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120049#discussion_r622700181
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119765
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
-> @@ -1,40 +1,74 @@
-> [...]
-> +
-> +  # Test is disabled because ksonnet is missing from nixpkgs.
-> +  # Log: https://gist.github.com/superherointj/79cbdc869dfd44d28a10dc6746ecb3f9
->    doCheck = false;
-> +  checkInputs = [
-> +    helm
-> +    kustomize
-> +    #ksonnet
-
-```suggestion
-```
+Merged into master as f4b036d5bd2e81f857b23d70fda06d60cbeea3ab.
