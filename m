@@ -1,31 +1,32 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sof-firmware: add hmenke as maintainer
-Date: Thu, 29 Apr 2021 18:04:30 +0000
-Message-ID: <121181.patch.d8585d1b703d@nixpkgs.nixlore.dev>
-In-Reply-To: <121181@nixpkgs.nixlore.dev>
-References: <121181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] recapp: init at 1.1.1
+Date: Thu, 29 Apr 2021 18:05:01 +0000
+Message-ID: <121182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121181/commits/d8585d1b703deb2d2f9e367a99fb87804031edcb
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121182
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/firmware/sof-firmware/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/121067
 
-diff --git a/pkgs/os-specific/linux/firmware/sof-firmware/default.nix b/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
-index 925801e454b7..5ee39c5bf331 100644
---- a/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
-+++ b/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     description = "Sound Open Firmware";
-     homepage = "https://www.sofproject.org/";
-     license = with licenses; [ bsd3 isc ];
--    maintainers = with maintainers; [ lblasc evenbrenden ];
-+    maintainers = with maintainers; [ lblasc evenbrenden hmenke ];
-     platforms = with platforms; linux;
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121182
+base-commit: 745a8ea5034da9c45ef289c608112868b934317d
