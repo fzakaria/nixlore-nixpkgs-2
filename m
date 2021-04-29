@@ -1,38 +1,81 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] man-db: add support for zstd + fix undeclared runtime deps
-Date: Thu, 29 Apr 2021 10:32:00 +0000
-Message-ID: <121147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] man-db: add support for zstd
+Date: Thu, 29 Apr 2021 10:32:01 +0000
+Message-ID: <121147.patch.52465383e3b6@nixpkgs.nixlore.dev>
+In-Reply-To: <121147@nixpkgs.nixlore.dev>
+References: <121147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121147/commits/52465383e3b6824cdb9408d70dd21040f88606a9
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-man-db supports zstd since 2.9.2 (1 June 2020).
-There might be man pages out there which are compressed with this format.
-Also this opens up the possibility to compress with zstd instead of gzip in nixpkgs to benefit from faster builds and lower closure sizes.
-
-###### Things done
-- Add zstd to nativeBuildInputs
-- patch configure.ac to properly reference runtime dependencies via absolute paths
-
-The package previously had undeclared runtime deps like gnugrep or gzip.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121147
-base-commit: 7408ce3c7074ac10ce4daf4870c0389de97a31e5
+ pkgs/tools/misc/man-db/default.nix         | 16 +++++++++++++++-
+ pkgs/tools/misc/man-db/fix-configure.patch | 13 +++++++++++++
+ 2 files changed, 28 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/misc/man-db/fix-configure.patch
+
+diff --git a/pkgs/tools/misc/man-db/default.nix b/pkgs/tools/misc/man-db/default.nix
+index 6a3bca404712..e5364ab4f576 100644
+--- a/pkgs/tools/misc/man-db/default.nix
++++ b/pkgs/tools/misc/man-db/default.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "doc" ];
+   outputMan = "out"; # users will want `man man` to work
+ 
+-  nativeBuildInputs = [ pkg-config makeWrapper groff ];
++  nativeBuildInputs = [ autoconf automake gettext groff libtool makeWrapper pkg-config zstd ];
+   buildInputs = [ libpipeline db groff ]; # (Yes, 'groff' is both native and build input)
+   checkInputs = [ libiconv /* for 'iconv' binary */ ];
+ 
+@@ -28,6 +28,12 @@ stdenv.mkDerivation rec {
+ 
+     # Add mandb locations for the above
+     echo "MANDB_MAP	/nix/var/nix/profiles/default/share/man	/var/cache/man/nixpkgs" >> src/man_db.conf.in
++
++    # use absolute paths to reference programs, otherwise artifacts will have undeclared dependencies
++    for f in configure.ac m4/man-check-progs.m4 m4/man-po4a.m4; do
++      substituteInPlace $f \
++        --replace AC_CHECK_PROGS AC_PATH_PROGS
++    done
+   '';
+ 
+   configureFlags = [
+@@ -44,7 +50,15 @@ stdenv.mkDerivation rec {
+     "ac_cv_func_mempcpy=no"
+   ];
+ 
++
+   preConfigure = ''
++    # need to recreate configure script due to substitutions in postPatch
++    ./bootstrap --gnulib-srcdir=${gnulib.src} --no-git
++
++    # deal with autoconf 2.70 bug: https://lists.gnu.org/archive/html/bug-autoconf/2020-12/msg00036.html
++    # can be removed once autoconf 2.71 is merged
++    patch < ${./fix-configure.patch}
++
+     configureFlagsArray+=("--with-sections=1 n l 8 3 0 2 5 4 9 6 7")
+   '';
+ 
+diff --git a/pkgs/tools/misc/man-db/fix-configure.patch b/pkgs/tools/misc/man-db/fix-configure.patch
+new file mode 100644
+index 000000000000..5c528de9f04d
+--- /dev/null
++++ b/pkgs/tools/misc/man-db/fix-configure.patch
+@@ -0,0 +1,13 @@
++--- configure	2021-04-29 09:58:14.430422095 +0000
+++++ configure	2021-04-29 09:58:46.783454349 +0000
++@@ -6018,8 +6018,9 @@
++   return 0;
++ }
++ _ACEOF
+++
+++ac_cv_prog_cc_stdc=$ac_cv_prog_cc_c89
++ for ac_arg in '' ac_prog_cc_stdc=c89
++-		       ac_cv_prog_cc_stdc=$ac_cv_prog_cc_c89
++ do
++   CC="$ac_save_CC $ac_arg"
++   if ac_fn_c_try_compile "$LINENO"
