@@ -1,16 +1,17 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nextcloud: add option to set datadir and extensions
-Date: Thu, 29 Apr 2021 11:25:11 +0000
-Message-ID: <119638.c829149397@nixpkgs.nixlore.dev>
-In-Reply-To: <119638@nixpkgs.nixlore.dev>
-References: <119638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cage: 0.1.2.1 -> 0.1.3
+Date: Thu, 29 Apr 2021 15:57:38 +0000
+Message-ID: <119615.c829361187@nixpkgs.nixlore.dev>
+In-Reply-To: <119615@nixpkgs.nixlore.dev>
+References: <119615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119638#issuecomment-829149397
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119615#issuecomment-829361187
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I updated the calender app this morning and installed phonetrack last month.
-But it is true that I need to check how this behaves if there are migrations (if there even is such a thing).
+I gave up trying to bisect this - there was some other issues which made this pretty much impossible to bisect.
+
+It might be related to the `WAYLAND_DISPLAY` changes - see https://github.com/NixOS/nixpkgs/issues/119445#issuecomment-819766445 for context.
