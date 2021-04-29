@@ -1,27 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] stdenv.mkDerivation: overlay style overridable recursive attributes
-Date: Thu, 29 Apr 2021 10:28:39 +0000
-Message-ID: <119942.rc622923479@nixpkgs.nixlore.dev>
-In-Reply-To: <119942.rc620475519@nixpkgs.nixlore.dev>
-References: <119942@nixpkgs.nixlore.dev> <119942.rc620475519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 1.8.6 -> 2.0.1
+Date: Thu, 29 Apr 2021 10:57:21 +0000
+Message-ID: <120049.rc622941338@nixpkgs.nixlore.dev>
+In-Reply-To: <120049.rc622700181@nixpkgs.nixlore.dev>
+References: <120049@nixpkgs.nixlore.dev> <120049.rc622700181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#discussion_r622923479
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120049#discussion_r622941338
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -18,7 +18,16 @@ in rec {
+> diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
+> @@ -1,40 +1,74 @@
 > [...]
-> -  mkDerivation =
-> +  mkDerivation = fnOrAttrs:
-> +    let
-> +      fn =
-> +        if builtins.isFunction fnOrAttrs
-> +        then fnOrAttrs
-> +        else _: fnOrAttrs;
-> +      this = mkDerivation_ (transform: mkDerivation (transform fn)) (fn { inherit this; });
+> +
+> +  # Test is disabled because ksonnet is missing from nixpkgs.
+> +  # Log: https://gist.github.com/superherointj/79cbdc869dfd44d28a10dc6746ecb3f9
+>    doCheck = false;
+> +  checkInputs = [
+> +    helm
+> +    kustomize
+> +    #ksonnet
 
-Sounds about right. This context is outdated though, so I'll resolve this conversation.
+Today's tests require ksonnet, is relevant to be explicit about what is missing.
