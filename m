@@ -1,28 +1,15 @@
-From: "Abdillah" <Abdillah@users.noreply.github.com>
+From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Screensharing support in Wayland with Chromium/Chrome (tracking issue)
-Date: Sat, 24 Apr 2021 23:58:00 +0000
-Message-ID: <91218.c826168906@nixpkgs.nixlore.dev>
+Date: Thu, 29 Apr 2021 01:35:07 +0000
+Message-ID: <91218.c828885906@nixpkgs.nixlore.dev>
 In-Reply-To: <91218@nixpkgs.nixlore.dev>
 References: <91218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91218#issuecomment-826168906
-X-GitHub-Login: Abdillah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91218#issuecomment-828885906
+X-GitHub-Login: ulysses4ever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ulysses4ever Just import the file in your configuration.nix,
-
-`configuration.nix`
-```
-{ config, pkgs, ... }:
-
-{
-    imports = [ ./xdg.nix ];
-    
-    # ...
-}
-```
-
-Then rebuild..
+It appears to me that `systemctl --user restart xdg-desktop-portal-wlr` is enough. Still feels like a bug.
