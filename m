@@ -1,25 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix grab-site and python3Packages.lmdb
-Date: Thu, 29 Apr 2021 23:57:02 +0000
-Message-ID: <120785.rc623499723@nixpkgs.nixlore.dev>
-In-Reply-To: <120785.rc621082090@nixpkgs.nixlore.dev>
-References: <120785@nixpkgs.nixlore.dev> <120785.rc621082090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nsis: enable builds on darwin.
+Date: Thu, 29 Apr 2021 23:57:48 +0000
+Message-ID: <120903.rc623500013@nixpkgs.nixlore.dev>
+In-Reply-To: <120903.patch.97c3b52ec16b@nixpkgs.nixlore.dev>
+References: <120903@nixpkgs.nixlore.dev> <120903.patch.97c3b52ec16b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120785#discussion_r623499723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120903#discussion_r623500013
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/lmdb/default.nix b/pkgs/development/libraries/lmdb/default.nix
-> @@ -2,12 +2,12 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "lmdb";
-> -  version = "0.9.28";
-> +  version = "0.9.29";
->  
->    src = fetchgit {
+> diff --git a/pkgs/development/tools/nsis/default.nix b/pkgs/development/tools/nsis/default.nix
+> @@ -51,7 +68,7 @@ stdenv.mkDerivation rec {
+>      description = "A free scriptable win32 installer/uninstaller system that doesn't suck and isn't huge";
+>      homepage = "https://nsis.sourceforge.io/";
+>      license = licenses.zlib;
+> -    platforms = platforms.linux;
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-Also please update the homepage to https://symas.com/lmdb/technical/
+```suggestion
+    platforms = platforms.unix;
+```
