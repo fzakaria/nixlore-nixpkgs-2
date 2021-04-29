@@ -1,29 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gym: 0.18.0 -> 0.18.1
-Date: Thu, 29 Apr 2021 09:21:23 +0000
-Message-ID: <121143.c829077066@nixpkgs.nixlore.dev>
-In-Reply-To: <121143@nixpkgs.nixlore.dev>
-References: <121143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.caqti-*: 1.3.0 -> 1.5.1
+Date: Thu, 29 Apr 2021 09:49:00 +0000
+Message-ID: <121144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121143#issuecomment-829077066
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121144
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Get the latest sources to make it work with upcoming  web framework Dream.
 
-  2 packages marked as broken and skipped:
+###### Things done
 
-- python38Packages.rl-coach
-- python39Packages.rl-coach
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  6 packages built:
-
-- python38Packages.baselines
-- python38Packages.gym
-- python38Packages.roboschool
-- python39Packages.baselines
-- python39Packages.gym
-- python39Packages.roboschool
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121144
+base-commit: f7dccd8e25a867c530857639d1ceb9edd6472c98
