@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autoconf: 2:70 -> 2.71
-Date: Thu, 29 Apr 2021 09:01:04 +0000
-Message-ID: <121141.closed.1619686864@nixpkgs.nixlore.dev>
-In-Reply-To: <121141@nixpkgs.nixlore.dev>
-References: <121141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yalexs: 1.1.10 -> 1.1.11
+Date: Thu, 29 Apr 2021 09:01:33 +0000
+Message-ID: <121128.merged.1619686893@nixpkgs.nixlore.dev>
+In-Reply-To: <121128@nixpkgs.nixlore.dev>
+References: <121128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121141
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121128
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 36eb3ea3430e1794ff14db78fabbc509959121d9.
