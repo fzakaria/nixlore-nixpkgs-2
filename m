@@ -1,37 +1,77 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.denonavr: 0.9.10 -> 0.10.6
-Date: Thu, 29 Apr 2021 12:45:39 +0000
-Message-ID: <121153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.asyncstdlib: init at 3.9.1
+Date: Thu, 29 Apr 2021 12:45:40 +0000
+Message-ID: <121153.patch.a79ddca1b5de@nixpkgs.nixlore.dev>
+In-Reply-To: <121153@nixpkgs.nixlore.dev>
+References: <121153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121153/commits/a79ddca1b5deebf258c93bc78558f76a378024b4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.10.5
-
-Change log: https://github.com/scarface-4711/denonavr/releases/tag/0.10.6
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/49984
-- Target Home Assistant release: 2021.5.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121153
-base-commit: bd064d4d18dd8e025862512edc324ec86a875b47
+ .../python-modules/asyncstdlib/default.nix    | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/asyncstdlib/default.nix
+
+diff --git a/pkgs/development/python-modules/asyncstdlib/default.nix b/pkgs/development/python-modules/asyncstdlib/default.nix
+new file mode 100644
+index 000000000000..63e096bdc0f2
+--- /dev/null
++++ b/pkgs/development/python-modules/asyncstdlib/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, typing-extensions
++, pytestCheckHook
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "asyncstdlib";
++  version = "3.9.1";
++  disabled = pythonOlder "3.7";
++  format = "flit";
++
++  src = fetchFromGitHub {
++    owner = "maxfischer2781";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "13ranr7zi61w52vfrxwkf32bbhk88j0r5c5z2x2h5vw268001lk2";
++  };
++
++  propagatedBuildInputs = [
++    typing-extensions
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "asyncstdlib" ];
++
++  meta = with lib; {
++    description = "Python library that extends the Python asyncio standard library";
++    homepage = "https://asyncstdlib.readthedocs.io/";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 39c7940c6102..41f8748ce5c4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -557,6 +557,8 @@ in {
+ 
+   asyncssh = callPackage ../development/python-modules/asyncssh { };
+ 
++  asyncstdlib = callPackage ../development/python-modules/asyncstdlib { };
++
+   async_stagger = callPackage ../development/python-modules/async_stagger { };
+ 
+   asynctest = callPackage ../development/python-modules/asynctest { };
