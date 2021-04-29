@@ -1,32 +1,36 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autoconf: 2:70 -> 2.71
-Date: Thu, 29 Apr 2021 08:56:40 +0000
-Message-ID: <121141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autoconf: 2:70 -> 2.71
+Date: Thu, 29 Apr 2021 08:56:41 +0000
+Message-ID: <121141.patch.c40ccec77264@nixpkgs.nixlore.dev>
+In-Reply-To: <121141@nixpkgs.nixlore.dev>
+References: <121141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121141/commits/c40ccec7726435e1a1200186587c6c328ee95e73
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I was running into [this bug](https://lists.gnu.org/archive/html/bug-autoconf/2020-12/msg00036.html) and updating autoconf fixes that
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121141
-base-commit: 674cea17a79fcf65a437fa33fecf7aeffebc2527
+ pkgs/development/tools/misc/autoconf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/autoconf/default.nix b/pkgs/development/tools/misc/autoconf/default.nix
+index ae8fc2d90619..6081d3e7c6e5 100644
+--- a/pkgs/development/tools/misc/autoconf/default.nix
++++ b/pkgs/development/tools/misc/autoconf/default.nix
+@@ -6,11 +6,11 @@
+ # files.
+ 
+ stdenv.mkDerivation rec {
+-  name = "autoconf-2.70";
++  name = "autoconf-2.71";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/autoconf/${name}.tar.xz";
+-    sha256 = "1ipckz0wr2mvhj9n3ys54fmf2aksin6bhqvzl304bn6rc1w257ps";
++    sha256 = "sha256-8UyDz+vMlCfyw86nJYvZDfly2S6yZ1LaTdrYHIeg+qQ=";
+   };
+ 
+   nativeBuildInputs = [ m4 perl ];
