@@ -1,34 +1,25 @@
 From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] sage: 9.2 -> 9.3
-Date: Thu, 29 Apr 2021 21:44:11 +0000
-Message-ID: <116365.rc623422989@nixpkgs.nixlore.dev>
-In-Reply-To: <116365.rc623369948@nixpkgs.nixlore.dev>
-References: <116365@nixpkgs.nixlore.dev> <116365.rc623369948@nixpkgs.nixlore.dev>
+Date: Thu, 29 Apr 2021 21:55:44 +0000
+Message-ID: <116365.rc623428696@nixpkgs.nixlore.dev>
+In-Reply-To: <116365.rc623384297@nixpkgs.nixlore.dev>
+References: <116365@nixpkgs.nixlore.dev> <116365.rc623384297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116365#discussion_r623422989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116365#discussion_r623428696
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/singular/default.nix b/pkgs/applications/science/math/singular/default.nix
-> @@ -1,57 +1,96 @@
-> [...]
-> +    # export-ignore" and "/doc/ export-ignore" so some directories are
-> +    # not included in the tarball downloaded by fetchzip. setting
-> +    # fetchSubmodules works around this by using fetchgit instead of
-> +    # fetchzip.
-> +    fetchSubmodules = true;
->    };
+> diff --git a/pkgs/development/libraries/eclib/default.nix b/pkgs/development/libraries/eclib/default.nix
+> @@ -14,7 +14,7 @@ assert withFlint -> flint != null;
 >  
-> +  patches = [
+>  stdenv.mkDerivation rec {
+>    pname = "eclib";
+> -  version = "20210223"; # upgrade might break the sage interface
+> +  version = "20190909"; # upgrade might break the sage interface
 
-Yes, agreed. Here are the things I need to do:
+Way ahead of you, see https://github.com/JohnCremona/eclib/issues/64 :)
 
-- [x] Ask Singular developers if aarch64 support is a goal. If so, file the vspace-related hang (https://github.com/nixos/nixpkgs/pull/116365#issuecomment-824500498). Filed issue https://github.com/Singular/Singular/issues/1117.
-- File an `autoconf-archive` bug for the misbehaving cross-compilation macros (https://github.com/nixos/nixpkgs/pull/116365#issuecomment-824422802). UPDATE: I decided not to do this because this is most likely a NixOS problem, see https://github.com/NixOS/nixpkgs/issues/21751#issuecomment-996302634.
-- [x] File an upstream Singular bug for docbuilding the manual without having all optional dependencies (https://github.com/nixos/nixpkgs/pull/116365#issuecomment-820814088). Filed issue https://github.com/Singular/Singular/issues/1118.
-- [x] File a Singular bug about replacing the weirdly-encoded character by `@cdot{}`. Filed issue https://github.com/Singular/Singular/issues/1087.
-
-I will tick those boxes as I do those items.
+When updating Sage 9.2 to eclib 20210226, I discovered that 20210223 was not an "actual" release (see above). Upstream just bumps versions sometimes, but that does not mean it is a new release unless it appears at https://github.com/JohnCremona/eclib/releases as a release and not just a tag. Although 20210223 is not a release, there are newer releases of eclib, so perhaps I should have updated to 20210415 (say). However, the required Sage patches (tracked at https://trac.sagemath.org/ticket/31443) introduce API changes, so I am basically waiting for them to land before updating eclib. This will happen after 9.3.
