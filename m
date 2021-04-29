@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: Update Cargo hash
-Date: Thu, 29 Apr 2021 21:30:58 +0000
-Message-ID: <119640.c829609550@nixpkgs.nixlore.dev>
-In-Reply-To: <119640@nixpkgs.nixlore.dev>
-References: <119640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocenaudio: 3.10.2 -> 3.10.6
+Date: Thu, 29 Apr 2021 22:22:59 +0000
+Message-ID: <119668.c829634180@nixpkgs.nixlore.dev>
+In-Reply-To: <119668@nixpkgs.nixlore.dev>
+References: <119668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119640#issuecomment-829609550
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119668#issuecomment-829634180
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Someone should do a treewide check of cargoSha256/cargoHash to see if other derivations are affected.
+>Perhaps dontWrapQtApps = true is not needed anymore since some release after .2?
 
-This is already a quite common issue when packaging new rust programs that people get different hashes from ofborg due to using an older rust version.
+that's totally possible. i just did a naive version bump without knowing anything about packaging Qt apps :D
