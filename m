@@ -1,25 +1,25 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] last-resort: init at 13.001
-Date: Thu, 29 Apr 2021 16:37:30 +0000
-Message-ID: <120729.c829409199@nixpkgs.nixlore.dev>
+Date: Thu, 29 Apr 2021 16:42:25 +0000
+Message-ID: <120729.c829420009@nixpkgs.nixlore.dev>
 In-Reply-To: <120729@nixpkgs.nixlore.dev>
 References: <120729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120729#issuecomment-829409199
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120729#issuecomment-829420009
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was asked to provide proof of block evasion.
+Hello. I just opened my mail client today and this is what I am faced with.
 
-I stated that you made _accusations_ and did not provide proof (haramment, rude).
+![why](https://user-images.githubusercontent.com/68829907/116586838-2cc0aa80-a91a-11eb-9816-e33f2da42d13.png)
 
-_block evasion_ is no accusation, it's not even inherently bad, if not done with malice, but for practical reasons (because of an objective need for communication).
+I specifically unsubscribed from this issue so I wouldn't have to get it pushed in my face again, but apparently someone tagged me again.
 
-This here is a public space, and figuratively speaking, _nobody_ can rightfulky ask for _anybody_ to leave the scene before they enter.
+This is why I find it exhausting to try to contribute to nixpkgs. To whomever wants to tell me otherwise, please take a long, hard look at yourself
 
-Block evasion is meant so that you can exclude people from entering your "home zone" / protected personal space.
+Should people be expected to deal with this shit when they're trying to add a package, contribute a fix, etc? Really?
 
-You might feel differently about this argument, if you could join me on the pledge to the fundamental and categorical assumption of good faith.
+And for the love of god, open a new issue
