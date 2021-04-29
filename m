@@ -1,18 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell infrastructure: moving forward without peti
-Date: Thu, 29 Apr 2021 19:44:28 +0000
-Message-ID: <121140.c829537451@nixpkgs.nixlore.dev>
-In-Reply-To: <121140@nixpkgs.nixlore.dev>
-References: <121140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.caqti-*: 1.3.0 -> 1.5.1
+Date: Thu, 29 Apr 2021 19:49:51 +0000
+Message-ID: <121144.merged.1619725791@nixpkgs.nixlore.dev>
+In-Reply-To: <121144@nixpkgs.nixlore.dev>
+References: <121144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121140#issuecomment-829537451
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121144
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- 
-> Sounds like a good idea having something for this in `maintainers/scripts` actually. Maybe something to work on in the next few weeks!
-
-Yeah, until now peti had a certain opposition against it because it touched his workflows. But we are free to make our own workflows now.
+Merged into master as 4d79ce4091900d814d64992ef58781045bb40d30.
