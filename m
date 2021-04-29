@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [20.09] Backport of displaylink 5.4.0
-Date: Thu, 29 Apr 2021 16:43:29 +0000
-Message-ID: <121176.rc623221405@nixpkgs.nixlore.dev>
-In-Reply-To: <121176.patch.ab1cac0e8856@nixpkgs.nixlore.dev>
-References: <121176@nixpkgs.nixlore.dev> <121176.patch.ab1cac0e8856@nixpkgs.nixlore.dev>
+Date: Thu, 29 Apr 2021 16:47:08 +0000
+Message-ID: <121176.rc623223976@nixpkgs.nixlore.dev>
+In-Reply-To: <121176.rc623221405@nixpkgs.nixlore.dev>
+References: <121176@nixpkgs.nixlore.dev> <121176.rc623221405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121176#discussion_r623221405
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121176#discussion_r623223976
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    broken = with kernel; kernelOlder "5" || stdenv.isAarch64;
 > +    broken = versionOlder kernel.version "4.19" || stdenv.isAarch64;
 
-This will break for older kernels. Would it be worth it to provide the old version for the old kernels?
+The number of people that I have found that run DisplayLink/evdi on NixOS can be counted on one hand :) I think that would be too much effort. :)
