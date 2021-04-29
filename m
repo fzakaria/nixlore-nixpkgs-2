@@ -1,27 +1,26 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] better lxd support
-Date: Thu, 29 Apr 2021 16:28:16 +0000
-Message-ID: <120965.rc623210140@nixpkgs.nixlore.dev>
-In-Reply-To: <120965.rc621838996@nixpkgs.nixlore.dev>
-References: <120965@nixpkgs.nixlore.dev> <120965.rc621838996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] last-resort: init at 13.001
+Date: Thu, 29 Apr 2021 16:28:23 +0000
+Message-ID: <120729.rc623210228@nixpkgs.nixlore.dev>
+In-Reply-To: <120729.rc621116027@nixpkgs.nixlore.dev>
+References: <120729@nixpkgs.nixlore.dev> <120729.rc621116027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120965#discussion_r623210140
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120729#discussion_r623210228
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/lxc-container.nix b/nixos/modules/virtualisation/lxc-container.nix
-> @@ -1,26 +1,137 @@
-> [...]
-> +        description = "Additional properties";
-> +        type = types.attrs;
-> +        default = {};
-> +      };
-> +    };
-> +  };
-> +
-> +  toYAML = name: attrs: pkgs.runCommandNoCC name {
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10299,6 +10299,12 @@
+>      githubId = 2212422;
+>      name = "uwap";
+>    };
+> +  V = {
 
-YAML is a superset of JSON, so if they support parsing yaml, giving json should be fine.
+> I am kind of dismayed by people seriously telling other people that they “can’t have a name”.
+
+I don't think that was the case at all, sandro suggested the github handle. Everyone agrees there's no technical reason to disallow a name like "V", just a subjective preference. Personally, I find it "easier" to mention someone to do `@<maintainer>` than `@$(nix eval .#lib.maintainers.<maintainer>.github)`, which is why personally I would prefer the github handle (Also, with a single letter, I'll probably have some additional cognitive dissonance about whether it's correct and have to verify). However, there's always the possibility of nixpkgs moving away from github, and trying to keep alignment with github would be irrelevant anyway.
+
+Anyway, from a largely third party perspective, there's is discontinuity between the suggestion to use the github handle and everything that followed.
