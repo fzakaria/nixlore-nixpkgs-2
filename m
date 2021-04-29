@@ -1,28 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.sanic: 21.3.2 -> 21.3.4; fix tests
-Date: Thu, 29 Apr 2021 23:33:58 +0000
-Message-ID: <120881.rc623490788@nixpkgs.nixlore.dev>
-In-Reply-To: <120881.patch.bd815d212198@nixpkgs.nixlore.dev>
-References: <120881@nixpkgs.nixlore.dev> <120881.patch.bd815d212198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix grab-site and python3Packages.lmdb
+Date: Thu, 29 Apr 2021 23:48:40 +0000
+Message-ID: <120785.rc623496880@nixpkgs.nixlore.dev>
+In-Reply-To: <120785.rc621082090@nixpkgs.nixlore.dev>
+References: <120785@nixpkgs.nixlore.dev> <120785.rc621082090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120881#discussion_r623490788
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120785#discussion_r623496880
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
-> @@ -45,8 +48,8 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/libraries/lmdb/default.nix b/pkgs/development/libraries/lmdb/default.nix
+> @@ -2,12 +2,12 @@
 >  
->    meta = with lib; {
->      description = "A microframework based on uvloop, httptools, and learnings of flask";
-> -    homepage = "https://github.com/channelcat/sanic/";
-> +    homepage = "https://github.com/sanic-org/sanic/";
->      license = licenses.mit;
-> -    maintainers = [ maintainers.costrouc ];
-> +    maintainers = [ maintainers.costrouc maintainers.AluisioASG ];
+>  stdenv.mkDerivation rec {
+>    pname = "lmdb";
+> -  version = "0.9.28";
+> +  version = "0.9.29";
+>  
+>    src = fetchgit {
 
-```suggestion
-    maintainers = with maintainers; [ costrouc AluisioASG ];
-```
+Sure, but I hope that doesn't need to hold this up
