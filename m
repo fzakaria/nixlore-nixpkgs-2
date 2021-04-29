@@ -1,32 +1,40 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.caqti-*: 1.3.0 -> 1.5.1
-Date: Thu, 29 Apr 2021 09:49:00 +0000
-Message-ID: <121144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.caqti-*: 1.3.0 -> 1.5.1
+Date: Thu, 29 Apr 2021 09:49:01 +0000
+Message-ID: <121144.patch.d3b936b14a38@nixpkgs.nixlore.dev>
+In-Reply-To: <121144@nixpkgs.nixlore.dev>
+References: <121144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121144/commits/d3b936b14a383455603152895a5dee4949a966b0
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Get the latest sources to make it work with upcoming  web framework Dream.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121144
-base-commit: f7dccd8e25a867c530857639d1ceb9edd6472c98
+ pkgs/development/ocaml-modules/caqti/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/caqti/default.nix b/pkgs/development/ocaml-modules/caqti/default.nix
+index 6df0af597c21..105a6a9dfe18 100644
+--- a/pkgs/development/ocaml-modules/caqti/default.nix
++++ b/pkgs/development/ocaml-modules/caqti/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildDunePackage rec {
+   pname = "caqti";
+-  version = "1.3.0";
++  version = "1.5.1";
+   useDune2 = true;
+ 
+   minimumOCamlVersion = "4.04";
+@@ -11,7 +11,7 @@ buildDunePackage rec {
+     owner = "paurkedal";
+     repo = "ocaml-${pname}";
+     rev = "v${version}";
+-    sha256 = "1ksjchfjnh059wvd95my1sv9b0ild0dfaiynbf2xsaz7zg1y4xmw";
++    sha256 = "1vl61kdyj89whc3mh4k9bis6rbj9x2scf6hnv9afyalp4j65sqx1";
+   };
+ 
+   buildInputs = [ cppo ];
