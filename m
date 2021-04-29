@@ -1,65 +1,33 @@
-From: "gentcys" <gentcys@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Failed to uninstall nixpkgs
-Date: Thu, 29 Apr 2021 02:58:59 +0000
-Message-ID: <121112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfsUnstable: mark compatible with 5.12 kernel
+Date: Thu, 29 Apr 2021 03:01:37 +0000
+Message-ID: <121113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121112
-X-GitHub-Login: gentcys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121113
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Try to uninstall `/nix` volume as described:
-```
-Note: a multi-user installation is possible. See https://nixos.org/nix/manual/#sect-multi-user-installation
-Creating volume and mountpoint /nix.
+###### Motivation for this change
 
-     ------------------------------------------------------------------
-    | This installer will create a volume for the nix store and        |
-    | configure it to mount at /nix.  Follow these steps to uninstall. |
-     ------------------------------------------------------------------
+Allows zfsUnstable to be used with linux_testing (5.12-rcX)
 
-  1. Remove the entry from fstab using 'sudo vifs'
-  2. Destroy the data volume using 'diskutil apfs deleteVolume'
-  3. Remove the 'nix' line from /etc/synthetic.conf or the file
-```
-and the error message is:
-```
-➜  ~ diskutil apfs deleteVolume disk1s7
-Started APFS operation
-Deleting APFS Volume from its APFS Container
-Unmounting disk1s7
-The volume "Nix Store" on disk1s7 couldn't be unmounted because it is in use by process 0 (kernel)
-Error: -69888: Couldn't unmount disk
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Remove the entry from fstab using 'sudo vifs'
-2. Destroy the data volume using 'diskutil apfs deleteVolume disk1s7'
+###### Things done
 
-**Expected behavior**
-Uninstall /nix as expected
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/121112
+GitHub: https://github.com/NixOS/nixpkgs/pull/121113
+base-commit: f9a4ee808351879b8dc9236f336228decb79ccd6
