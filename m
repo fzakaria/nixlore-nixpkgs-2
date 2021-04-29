@@ -1,41 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "heavyrain266" <heavyrain266@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-helm: 3.5.3 -> 3.5.4
-Date: Thu, 29 Apr 2021 20:15:15 +0000
-Message-ID: <121199.patch.b00ff610d567@nixpkgs.nixlore.dev>
-In-Reply-To: <121199@nixpkgs.nixlore.dev>
-References: <121199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] river: unstable 2021-04-08 -> unstable 2021-04-27
+Date: Thu, 29 Apr 2021 20:16:08 +0000
+Message-ID: <121200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121199/commits/b00ff610d5672f5c9a503dc51f02fb16d9f929a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121200
+X-GitHub-Login: heavyrain266
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/helm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update with bigger changes
 
-diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-index 501956ec9382..0508830918fd 100644
---- a/pkgs/applications/networking/cluster/helm/default.nix
-+++ b/pkgs/applications/networking/cluster/helm/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "helm";
--  version = "3.5.3";
-+  version = "3.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "helm";
-     repo = "helm";
-     rev = "v${version}";
--    sha256 = "sha256-7xO07JDy6ujWlDF+5Xd3myRQ8ajTppCXz9fNe4yizVw=";
-+    sha256 = "sha256-u8GJVOubPlIG88TFG5+OvbovMz4Q595wWo2YCwuTgG8=";
-   };
--  vendorSha256 = "sha256-lpEoUgABtJczwShNdvD+zYAPDFTJqILSei2YY6mQ2mw=";
-+  vendorSha256 = "sha256-zdZxGiwgx8c0zt9tQebJi7k/LNNYjhNInsVeBbxPsgE=";
- 
-   doCheck = false;
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121200
+base-commit: a44a3e1ff77d9af2ba346b0f6a6e2ec4ecd62484
