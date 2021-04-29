@@ -1,27 +1,27 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jove: 4.17.3.6 -> 4.17.3.7
-Date: Thu, 29 Apr 2021 01:05:41 +0000
-Message-ID: <121034.rc622668412@nixpkgs.nixlore.dev>
-In-Reply-To: <121034.patch.0bfa1a65384b@nixpkgs.nixlore.dev>
-References: <121034@nixpkgs.nixlore.dev> <121034.patch.0bfa1a65384b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] ffmpeg_3 -> ffmpeg patches
+Date: Thu, 29 Apr 2021 01:07:45 +0000
+Message-ID: <120802.rc622669032@nixpkgs.nixlore.dev>
+In-Reply-To: <120802.rc621072187@nixpkgs.nixlore.dev>
+References: <120802@nixpkgs.nixlore.dev> <120802.rc621072187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121034#discussion_r622668412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120802#discussion_r622669032
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jove/default.nix b/pkgs/applications/editors/jove/default.nix
-> @@ -6,13 +6,13 @@
+> diff --git a/pkgs/applications/video/aegisub/default.nix b/pkgs/applications/video/aegisub/default.nix
+> @@ -46,71 +46,76 @@ assert alsaSupport -> (alsaLib != null);
 > [...]
-> +  version = "4.17.3.7";
+> +    hardeningDisable = [
+> +      "bindnow"
+> +      "relro"
+> +    ];
 >  
->    src = fetchFromGitHub {
->      owner = "jonmacs";
->      repo = "jove";
->      rev = version;
-> -    sha256 = "sha256-uQRNKV06ipOHrOsvsceqIFGGlRv5qOQy18q0tFkR6Kg=";
-> +    sha256 = "sha256-fD87FIWZlfJE2tVX+0QaiGGqu+tJFHheXe1guJR/Hxg=";
+> -  # compat with icu61+ https://github.com/unicode-org/icu/blob/release-64-2/icu4c/readme.html#L554
+> +  # compat with icu61+
+> +  # https://github.com/unicode-org/icu/blob/release-64-2/icu4c/readme.html#L554
 
-Incurring in the risk of being pedantic, I want to change it to the format `hash = "sha256-<sri>;`. Can the bot be changed to treat this case?
+I think it is better to split this line.
