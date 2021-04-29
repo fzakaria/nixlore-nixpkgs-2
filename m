@@ -1,64 +1,21 @@
-From: "dnr" <dnr@users.noreply.github.com>
+From: "howdoicomputer" <howdoicomputer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: There isn't a clear canonical way to refer to a specific package version.
-Date: Thu, 29 Apr 2021 01:45:26 +0000
-Message-ID: <93327.c828888445@nixpkgs.nixlore.dev>
+Date: Thu, 29 Apr 2021 02:46:46 +0000
+Message-ID: <93327.c828905452@nixpkgs.nixlore.dev>
 In-Reply-To: <93327@nixpkgs.nixlore.dev>
 References: <93327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-828888445
-X-GitHub-Login: dnr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-828905452
+X-GitHub-Login: howdoicomputer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If I want to install Terraform 0.11.14 and Terraform 0.14.X and then switch between them... how do I do that?
+Thank you @dnr. Super helpful. I had a feeling that Nix would be able to accomplish this since the documentation literally yells it at you as a selling point but, boy howdy, I could not figure out how to do it. Like at all.
 
-This sounds like a perfect case for Nix (you don't need NixOS). Multiple versions of terraform are maintained in nixpkgs, except it looks like 0.11 was dropped recently, so you'll have to reach back for that.
+Now that I read your post I can see why this issue exists; this is not at all ergonomic or straightforward. Shouldn't this be in the documentation somewhere? I'm brand new to Nix so I don't know if documentation for this exists (maybe in a "piece it together from several sources" kind of way).
 
-Install nix, install direnv, and then put this in a `shell.nix` in the directory with your terraform 0.14:
+Oh, and I picked NixOS because the build tool chain for producing an artifact is literally fantastic. I was originally looking at `archiso` but the method for producing an OVA or an ISO was easy breezy. For example, the [generators](https://github.com/nix-community/nixos-generators) project is just amazing. It's like producing static binaries in Go. Sure, every language can do it but it felt really easy using the generator project.
 
-```
-{ pkgs ? import (fetchTarball {
-    # first commit with 0.14.11, but this could be any commit on nixpkgs-unstable
-    url = "https://github.com/NixOS/nixpkgs/archive/3dd11611cfb92fb24f9ec65b8c16927893e3a81b.tar.gz";
-    sha256 = "01xra6zv4lsjynv67cvwds9w4i1gbnvy9sab3yv1v0ip6zyc46mn";
-  }) { } }:
-with pkgs;
-mkShell {
-  buildInputs = [
-    (terraform_0_14.withPlugins (tp: [
-      tp.aws
-    ]))
-  ];
-}
-```
-
-(add whatever plugins you need). Also put `use nix` in `.envrc` for direnv.
-
-Then put this in your directory with terraform 0.11:
-
-```
-{ pkgs ? import (fetchTarball {
-    # last commit with 0.11
-    url = "https://github.com/NixOS/nixpkgs/archive/209bdc8ddf9693c1ce67a643da4075a3a12eb427.tar.gz";
-    sha256 = "0jirbavwdh4hq04bfw6fi7mx6fv4al27lksbmb16sq90dksk3wh0";
-  }) { } }:
-with pkgs;
-mkShell {
-  buildInputs = [
-    (terraform_0_11.withPlugins (tp: [
-      tp.aws
-    ]))
-  ];
-}
-```
-
-I found those commits by looking here: https://github.com/NixOS/nixpkgs/commits/nixpkgs-unstable/pkgs/applications/networking/cluster/terraform/default.nix
-(and then using nix-prefetch-url to get the hashes)
-
-When using `terraform_0_x.withPlugins`, that will provide a single packaged version of all the plugins you list (built as of the same commit as terraform itself), and terraform will use that one preferentially, as long as your provider version specifier in your terraform matches that one. If it doesn't, it'll try to download the provider and nix will no longer be able to provide any guarantees about reproducibility (but terraform may provide some).
-
----
-
-I haven't used asdf so I can't compare to that. It might be simpler for this case. I'd say the benefit of Nix is that you can manage literally anything on your system in the same way, once you learn how (which is admittedly not easy).
+One last question, when you say `Then put this in your directory with terraform 0.11:` do you mean in the same directory as a module/project? Or in your `configuration.nix`? This looks like build instructions but I'm more interested in "use this version globally but use this version locally when needed." That's a pretty common use case for programming languages. Especially pertinent in this use case because Terraform binary versions can be incompatible with the state that's created by other versions. Can I put both blocks in `configuration.nix`, have them installed into the OVA, and then use `nix-env` to load a specific version?
