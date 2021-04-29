@@ -1,32 +1,32 @@
-From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] wine*: add meta.mainProgram
-Date: Thu, 29 Apr 2021 15:46:44 +0000
-Message-ID: <121170.patch.1e7764255805@nixpkgs.nixlore.dev>
-In-Reply-To: <121170@nixpkgs.nixlore.dev>
-References: <121170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.unite: 52 -> 53
+Date: Thu, 29 Apr 2021 15:50:07 +0000
+Message-ID: <121171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121170/commits/1e7764255805ffacd1415a521128b8f6bc710ae4
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121171
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix running wine builds from `wineWowPackages` via `nix run`,
-this change makes it execute `bin/wine` instead of the non-existent
-`bin/wine-wow`.
----
- pkgs/misc/emulators/wine/base.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/emulators/wine/base.nix b/pkgs/misc/emulators/wine/base.nix
-index 6d7c2543d805..8553ab836455 100644
---- a/pkgs/misc/emulators/wine/base.nix
-+++ b/pkgs/misc/emulators/wine/base.nix
-@@ -151,5 +151,6 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
-     license = with lib.licenses; [ lgpl21Plus ];
-     description = "An Open Source implementation of the Windows API on top of X, OpenGL, and Unix";
-     maintainers = with lib.maintainers; [ avnik raskin bendlas ];
-+    mainProgram = "wine";
-   };
- })
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121171
+base-commit: 5ef56ad9f17993bda954e5c0527984b3d6fa570a
