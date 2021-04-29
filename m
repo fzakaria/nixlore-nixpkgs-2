@@ -1,29 +1,29 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "AluisioASG" <AluisioASG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] better lxd support
-Date: Thu, 29 Apr 2021 18:47:11 +0000
-Message-ID: <120965.rc623305617@nixpkgs.nixlore.dev>
-In-Reply-To: <120965.rc622078787@nixpkgs.nixlore.dev>
-References: <120965@nixpkgs.nixlore.dev> <120965.rc622078787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.sanic: 21.3.2 -> 21.3.4; fix tests
+Date: Thu, 29 Apr 2021 19:03:38 +0000
+Message-ID: <120881.rc623316147@nixpkgs.nixlore.dev>
+In-Reply-To: <120881.rc623239660@nixpkgs.nixlore.dev>
+References: <120881@nixpkgs.nixlore.dev> <120881.rc623239660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120965#discussion_r623305617
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120881#discussion_r623316147
+X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/maintainers/scripts/lxd/lxd-image.nix b/nixos/maintainers/scripts/lxd/lxd-image.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -7185,9 +7185,22 @@ in {
 > [...]
-> +  system.activationScripts.config = ''
-> +    if [ ! -e /etc/nixos/configuration.nix ]; then
-> +      mkdir -p /etc/nixos
-> +      cat ${./lxd-image-inner.nix} > /etc/nixos/configuration.nix
-> +    fi
-> +  '';
-> +
-> +  # Make lxc exec work properly
+> +    sanic-routing = self.sanic-routing.overridePythonAttrs (oldAttrs: {
+> +      doCheck = false;
+> +    });
+> +    sanic-testing = self.sanic-testing.overridePythonAttrs (oldAttrs: {
+> +      doCheck = false;
+> +      dontUsePythonImportsCheck = true;
+> +    });
+> +  };
 
-Without /bin/bash it fails with error 127 as it tries to launch /bin/bash.
+If I got this right, it'd the last option I proposed: 1) build `sanic-routing` and `sanic-testing` without tests; 2) use those as input to an intermediate `sanic`; 3) use it to build `sanic-routing` and `sanic-testing` with tests; and 4) use those as inputs to the final `sanic`.
 
-lxc exec CONTAINER sh succeeds, but I have no path, so I can't even launch any command.
+And the lines you highlighted go into the overrides for `sanic-routing` and `sanic-testing`, leaving the top-level `sanic` with no overrides.
