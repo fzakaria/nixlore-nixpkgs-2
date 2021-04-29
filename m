@@ -1,21 +1,25 @@
-From: "howdoicomputer" <howdoicomputer@users.noreply.github.com>
+From: "dnr" <dnr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: There isn't a clear canonical way to refer to a specific package version.
-Date: Thu, 29 Apr 2021 02:46:46 +0000
-Message-ID: <93327.c828905452@nixpkgs.nixlore.dev>
+Date: Thu, 29 Apr 2021 05:51:26 +0000
+Message-ID: <93327.c828957782@nixpkgs.nixlore.dev>
 In-Reply-To: <93327@nixpkgs.nixlore.dev>
 References: <93327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-828905452
-X-GitHub-Login: howdoicomputer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-828957782
+X-GitHub-Login: dnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @dnr. Super helpful. I had a feeling that Nix would be able to accomplish this since the documentation literally yells it at you as a selling point but, boy howdy, I could not figure out how to do it. Like at all.
+@howdoicomputer This is getting a little off-topic from this issue and I don't want to clutter it up, so we could take it to email? I'm happy to help though, I struggled through this stuff ~6 months ago myself.
 
-Now that I read your post I can see why this issue exists; this is not at all ergonomic or straightforward. Shouldn't this be in the documentation somewhere? I'm brand new to Nix so I don't know if documentation for this exists (maybe in a "piece it together from several sources" kind of way).
+Quick answers:
 
-Oh, and I picked NixOS because the build tool chain for producing an artifact is literally fantastic. I was originally looking at `archiso` but the method for producing an OVA or an ISO was easy breezy. For example, the [generators](https://github.com/nix-community/nixos-generators) project is just amazing. It's like producing static binaries in Go. Sure, every language can do it but it felt really easy using the generator project.
+The best documentation for stuff like this is https://nix.dev, specifically https://nix.dev/tutorials/declarative-and-reproducible-developer-environments.html
 
-One last question, when you say `Then put this in your directory with terraform 0.11:` do you mean in the same directory as a module/project? Or in your `configuration.nix`? This looks like build instructions but I'm more interested in "use this version globally but use this version locally when needed." That's a pretty common use case for programming languages. Especially pertinent in this use case because Terraform binary versions can be incompatible with the state that's created by other versions. Can I put both blocks in `configuration.nix`, have them installed into the OVA, and then use `nix-env` to load a specific version?
+Those snippets are intended for a `shell.nix` in the directory with your terraform module, so that it'll activate (with direnv) when you cd to that directory.
+
+Sure, you can put just the `(terraform_0_14.withPlugins ...)` bit in your `environment.systemPackages` to get a system-wide default. If you're doing that you might want to put them both in overlays and refer to the overlay packages in shell.nix. Then it's also easier to make sure they end up in the vm image instead of getting fetched on-demand.
+
+Don't use `nix-env` for anything.
