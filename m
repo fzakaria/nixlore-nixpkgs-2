@@ -1,17 +1,27 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] last-resort: init at 13.001
-Date: Thu, 29 Apr 2021 01:04:06 +0000
-Message-ID: <120729.c828877571@nixpkgs.nixlore.dev>
-In-Reply-To: <120729@nixpkgs.nixlore.dev>
-References: <120729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jove: 4.17.3.6 -> 4.17.3.7
+Date: Thu, 29 Apr 2021 01:05:41 +0000
+Message-ID: <121034.rc622668412@nixpkgs.nixlore.dev>
+In-Reply-To: <121034.patch.0bfa1a65384b@nixpkgs.nixlore.dev>
+References: <121034@nixpkgs.nixlore.dev> <121034.patch.0bfa1a65384b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120729#issuecomment-828877571
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121034#discussion_r622668412
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No need for a defense, here. :wink: We all can get hurt by one thing or another. :heart: That's (obviously) human and just fine.
+> diff --git a/pkgs/applications/editors/jove/default.nix b/pkgs/applications/editors/jove/default.nix
+> @@ -6,13 +6,13 @@
+> [...]
+> +  version = "4.17.3.7";
+>  
+>    src = fetchFromGitHub {
+>      owner = "jonmacs";
+>      repo = "jove";
+>      rev = version;
+> -    sha256 = "sha256-uQRNKV06ipOHrOsvsceqIFGGlRv5qOQy18q0tFkR6Kg=";
+> +    sha256 = "sha256-fD87FIWZlfJE2tVX+0QaiGGqu+tJFHheXe1guJR/Hxg=";
 
-I also want to say I can't see any [mens rea](https://en.wikipedia.org/wiki/Mens_rea) anywhere. We should acknowledge that, as well.
+Incurring in the risk of being pedantic, I want to change it to the format `hash = "sha256-<sri>;`. Can the bot be changed to treat this case?
