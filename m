@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wayfire: 0.7.0 -> 0.7.1
-Date: Thu, 29 Apr 2021 10:04:20 +0000
-Message-ID: <121110.merged.1619690660@nixpkgs.nixlore.dev>
-In-Reply-To: <121110@nixpkgs.nixlore.dev>
-References: <121110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: Don't fail to build when d3d isn't built
+Date: Thu, 29 Apr 2021 10:12:58 +0000
+Message-ID: <121139.r648032912@nixpkgs.nixlore.dev>
+In-Reply-To: <121139@nixpkgs.nixlore.dev>
+References: <121139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121110
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121139#pullrequestreview-648032912
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fb54f49c511f9cea7395cb118ad433dc4163625.
+Approved.
+
+Sounds good to me and the diff looks ok. Thanks!
+
+Reviewed-by: primeos <primeos@users.noreply.github.com>
