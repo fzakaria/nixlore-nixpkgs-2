@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update emacs2nix and update-melpa.el
-Date: Thu, 29 Apr 2021 01:18:04 +0000
-Message-ID: <120354.c828881704@nixpkgs.nixlore.dev>
-In-Reply-To: <120354@nixpkgs.nixlore.dev>
-References: <120354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mosquitto: harden systemd unit and fix deprecation warnings
+Date: Thu, 29 Apr 2021 02:01:01 +0000
+Message-ID: <120536.c828892689@nixpkgs.nixlore.dev>
+In-Reply-To: <120536@nixpkgs.nixlore.dev>
+References: <120536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120354#issuecomment-828881704
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120536#issuecomment-828892689
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/371
+I've added a commit that fixes two deprecation warnings, that we got since moving to mosquitto 2.0.
