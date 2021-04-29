@@ -1,31 +1,40 @@
-From: "Johannes Arnold" <johannes.arnold@stud.uni-hannover.de>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/xserver: fix a display-manager race condition
-Date: Thu, 29 Apr 2021 08:24:11 +0000
-Message-ID: <121138.patch.c3ceb382f561@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] libspf2: Fix CVE-2021-20314
+Date: Thu, 29 Apr 2021 08:24:12 +0000
+Message-ID: <121138.patch.141ed923f9b9@nixpkgs.nixlore.dev>
 In-Reply-To: <121138@nixpkgs.nixlore.dev>
 References: <121138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121138/commits/c3ceb382f561b1dc7f6b8beb67ca28defe3cc5da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121138/commits/141ed923f9b928c36240cb64903167c54e8aab51
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/xserver.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+There is no new release yet (see mailing list post on oss-security), so
+I'm picking the commit that fixes the CVE.
 
-diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-index bb50aa1d35ca..7316f6fcfe57 100644
---- a/nixos/modules/services/x11/xserver.nix
-+++ b/nixos/modules/services/x11/xserver.nix
-@@ -681,7 +681,7 @@ in
-     systemd.services.display-manager =
-       { description = "X11 Server";
+There is another security flaw (without a CVE number) that is also
+mentioned in the oss-security announcement but it is not explained which
+commit patches the problem.
+---
+ pkgs/development/libraries/libspf2/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/libspf2/default.nix b/pkgs/development/libraries/libspf2/default.nix
+index 6a9cb8b647cc..dc46e356e2c8 100644
+--- a/pkgs/development/libraries/libspf2/default.nix
++++ b/pkgs/development/libraries/libspf2/default.nix
+@@ -17,6 +17,11 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/shevek/libspf2/commit/5852828582f556e73751076ad092f72acf7fc8b6.patch";
+       sha256 = "1v6ashqzpr0xidxq0vpkjd8wd66cj8df01kyzj678ljzcrax35hk";
+     })
++    (fetchurl {
++      name = "0002-CVE-2021-20314.patch";
++      url = "https://github.com/shevek/libspf2/commit/c37b7c13c30e225183899364b9f2efdfa85552ef.patch";
++      sha256 = "190nnh7mlz6328829ba6jajad16s3md8kraspn81qnvhwh0nkiak";
++    })
+   ];
  
--        after = [ "acpid.service" "systemd-logind.service" ];
-+        after = [ "acpid.service" "systemd-logind.service" "systemd-user-sessions.service" ];
- 
-         restartIfChanged = false;
- 
+   postPatch = ''
