@@ -1,40 +1,36 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] libspf2: Fix CVE-2021-20314
-Date: Thu, 29 Apr 2021 08:24:12 +0000
-Message-ID: <121138.patch.141ed923f9b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] fdk_aac: 2.0.1 -> 2.0.2
+Date: Thu, 29 Apr 2021 08:24:13 +0000
+Message-ID: <121138.patch.8105b8f36c39@nixpkgs.nixlore.dev>
 In-Reply-To: <121138@nixpkgs.nixlore.dev>
 References: <121138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121138/commits/141ed923f9b928c36240cb64903167c54e8aab51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121138/commits/8105b8f36c39df14eff5f9d32c22865c7c836c46
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no new release yet (see mailing list post on oss-security), so
-I'm picking the commit that fixes the CVE.
-
-There is another security flaw (without a CVE number) that is also
-mentioned in the oss-security announcement but it is not explained which
-commit patches the problem.
 ---
- pkgs/development/libraries/libspf2/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/fdk-aac/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libspf2/default.nix b/pkgs/development/libraries/libspf2/default.nix
-index 6a9cb8b647cc..dc46e356e2c8 100644
---- a/pkgs/development/libraries/libspf2/default.nix
-+++ b/pkgs/development/libraries/libspf2/default.nix
-@@ -17,6 +17,11 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/shevek/libspf2/commit/5852828582f556e73751076ad092f72acf7fc8b6.patch";
-       sha256 = "1v6ashqzpr0xidxq0vpkjd8wd66cj8df01kyzj678ljzcrax35hk";
-     })
-+    (fetchurl {
-+      name = "0002-CVE-2021-20314.patch";
-+      url = "https://github.com/shevek/libspf2/commit/c37b7c13c30e225183899364b9f2efdfa85552ef.patch";
-+      sha256 = "190nnh7mlz6328829ba6jajad16s3md8kraspn81qnvhwh0nkiak";
-+    })
-   ];
+diff --git a/pkgs/development/libraries/fdk-aac/default.nix b/pkgs/development/libraries/fdk-aac/default.nix
+index dc64a6edce04..725593ead145 100644
+--- a/pkgs/development/libraries/fdk-aac/default.nix
++++ b/pkgs/development/libraries/fdk-aac/default.nix
+@@ -5,11 +5,11 @@
+ with lib;
+ stdenv.mkDerivation rec {
+   pname = "fdk-aac";
+-  version = "2.0.1";
++  version = "2.0.2";
  
-   postPatch = ''
+   src = fetchurl {
+     url = "mirror://sourceforge/opencore-amr/fdk-aac/${pname}-${version}.tar.gz";
+-    sha256 = "0wgjjc0dfkm2w966lc9c8ir8f671vl1ppch3mya3h58jjjm360c4";
++    sha256 = "sha256-yehjDPnUM/POrXSQahUg0iI/ibzT+pJUhhAXRAuOsi8=";
+   };
+ 
+   configureFlags = [ ]
