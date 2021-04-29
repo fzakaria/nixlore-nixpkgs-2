@@ -1,26 +1,27 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] last-resort: init at 13.001
-Date: Thu, 29 Apr 2021 06:52:56 +0000
-Message-ID: <120729.rc622778014@nixpkgs.nixlore.dev>
-In-Reply-To: <120729.rc621116027@nixpkgs.nixlore.dev>
-References: <120729@nixpkgs.nixlore.dev> <120729.rc621116027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] better lxd support
+Date: Thu, 29 Apr 2021 06:58:38 +0000
+Message-ID: <120965.rc622781012@nixpkgs.nixlore.dev>
+In-Reply-To: <120965.rc621845048@nixpkgs.nixlore.dev>
+References: <120965@nixpkgs.nixlore.dev> <120965.rc621845048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120729#discussion_r622778014
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120965#discussion_r622781012
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -10299,6 +10299,12 @@
->      githubId = 2212422;
->      name = "uwap";
->    };
-> +  V = {
+> diff --git a/nixos/modules/virtualisation/lxc-container.nix b/nixos/modules/virtualisation/lxc-container.nix
+> @@ -1,26 +1,137 @@
+> [...]
+>    ];
+>  
+> -  # Allow the user to login as root without password.
+> -  users.users.root.initialHashedPassword = mkOverride 150 "";
+> +  options = {
+> +    virtualisation.lxc = {
+> +      templates = mkOption {
+> +        description = "Templates for LXD";
 
-I also opined about listeners being _kind_. It's important, too.
-
-From the whole context of this thread, I feel the [_good faith_](https://en.wikipedia.org/wiki/Good_faith) is being under attack and that bothers me (deeply).
-
-I do not understand on what (subjective) basis (any) elements of [malice](https://en.wikipedia.org/wiki/Mens_rea) are interpreted into the context and discussion.
+I couldn't find any docs on the format, but I added some example templates.
