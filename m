@@ -1,41 +1,27 @@
-From: "Ben Leggett" <854255+bleggett@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roon-server: 100800753 -> 100800790
-Date: Thu, 29 Apr 2021 01:55:43 +0000
-Message-ID: <121108.patch.c8aea980f0e6@nixpkgs.nixlore.dev>
-In-Reply-To: <121108@nixpkgs.nixlore.dev>
-References: <121108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] croc: 8.6.12 -> 9.1.0 (CVE-2021-31603)
+Date: Thu, 29 Apr 2021 02:00:08 +0000
+Message-ID: <121070.c828892491@nixpkgs.nixlore.dev>
+In-Reply-To: <121070@nixpkgs.nixlore.dev>
+References: <121070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121108/commits/c8aea980f0e6f61de621b2fca2d837ce3c38bd34
-X-GitHub-Login: bleggett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121070#issuecomment-828892491
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/roon-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+On Wed, Apr 28, 2021 at 06:15:51PM -0700, Sandro wrote:
+> @SuperSandro2000 approved this pull request.
+> 
+> I think we should make an exception here as the program relies on external services and right now essentially is broken in its most common use case.
+> 
 
-diff --git a/pkgs/servers/roon-server/default.nix b/pkgs/servers/roon-server/default.nix
-index 145a1927f2c4..3fcb8af65e29 100644
---- a/pkgs/servers/roon-server/default.nix
-+++ b/pkgs/servers/roon-server/default.nix
-@@ -11,15 +11,15 @@
- , zlib
- }: stdenv.mkDerivation rec {
-   name = "roon-server";
--  version = "100800753";
-+  version = "100800790";
- 
-   # N.B. The URL is unstable. I've asked for them to provide a stable URL but
-   # they have ignored me. If this package fails to build for you, you may need
-   # to update the version and sha256.
-   # c.f. https://community.roonlabs.com/t/latest-roon-server-is-not-available-for-download-on-nixos/118129
-   src = fetchurl {
--    url = "https://web.archive.org/web/20210209195555/https://download.roonlabs.com/builds/RoonServer_linuxx64.tar.bz2";
--    sha256 = "sha256-uas1vqIDWlYr7jgsrlBeJSPjMxwzVnrkCD9jJljkFZs=";
-+    url = "https://web.archive.org/web/20210428204513/https://download.roonlabs.com/builds/RoonServer_linuxx64.tar.bz2";
-+    sha256 = "1jhj52fmkdgr9qfang1i9qrl1z56h56x07k31n3kllknkv02lc8p";
-   };
- 
-   buildInputs = [
+I don't disagree, go ahead and merge this if you gave this a test.
+> 
+> 
+> -- 
+> You are receiving this because you were mentioned.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/121070#pullrequestreview-647756175
