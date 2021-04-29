@@ -1,23 +1,17 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] Backport of displaylink 5.4.0
-Date: Thu, 29 Apr 2021 16:47:08 +0000
-Message-ID: <121176.rc623223976@nixpkgs.nixlore.dev>
-In-Reply-To: <121176.rc623221405@nixpkgs.nixlore.dev>
-References: <121176@nixpkgs.nixlore.dev> <121176.rc623221405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libdeltachat: init at 1.54.0
+Date: Thu, 29 Apr 2021 16:48:56 +0000
+Message-ID: <121151.c829424867@nixpkgs.nixlore.dev>
+In-Reply-To: <121151@nixpkgs.nixlore.dev>
+References: <121151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121176#discussion_r623223976
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121151#issuecomment-829424867
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
-> @@ -33,6 +33,6 @@ stdenv.mkDerivation rec {
->      platforms = platforms.linux;
->      license = with licenses; [ lgpl21 gpl2 ];
->      homepage = "https://www.displaylink.com/";
-> -    broken = with kernel; kernelOlder "5" || stdenv.isAarch64;
-> +    broken = versionOlder kernel.version "4.19" || stdenv.isAarch64;
+> What does it mean? It does not start or you did not figure out how to use it? There is a menu for account manager where you can create an account, KDE frameworks other than kirigami are not needed.
 
-The number of people that I have found that run DisplayLink/evdi on NixOS can be counted on one hand :) I think that would be too much effort. :)
+Never mind. I just didn't know how to set up an account. What's not working is seeing messages sent from KDeltaChat on the phone, but I guess you haven't implemented that yet?
