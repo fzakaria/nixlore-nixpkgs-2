@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.inputstream-adaptive: 2.6.13 -> 2.6.14
-Date: Thu, 29 Apr 2021 14:03:48 +0000
-Message-ID: <121162.patch.a325753d1c35@nixpkgs.nixlore.dev>
-In-Reply-To: <121162@nixpkgs.nixlore.dev>
-References: <121162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prs: 0.2.9 -> 0.2.10
+Date: Thu, 29 Apr 2021 14:10:50 +0000
+Message-ID: <121163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121162/commits/a325753d1c359bbf51756fbdb35ba10cffab6110
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121163
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/kodi-packages/inputstream-adaptive/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://gitlab.com/timvisee/prs/-/blob/v0.2.10/CHANGELOG.md#0210-2021-04-29
 
-diff --git a/pkgs/applications/video/kodi-packages/inputstream-adaptive/default.nix b/pkgs/applications/video/kodi-packages/inputstream-adaptive/default.nix
-index b2a9fc33255f..62ebe39788f4 100644
---- a/pkgs/applications/video/kodi-packages/inputstream-adaptive/default.nix
-+++ b/pkgs/applications/video/kodi-packages/inputstream-adaptive/default.nix
-@@ -2,13 +2,13 @@
- buildKodiBinaryAddon rec {
-   pname = "inputstream-adaptive";
-   namespace = "inputstream.adaptive";
--  version = "2.6.13";
-+  version = "2.6.14";
- 
-   src = fetchFromGitHub {
-     owner = "xbmc";
-     repo = "inputstream.adaptive";
-     rev = "${version}-${rel}";
--    sha256 = "1xvinmwyx7mai84i8c394dqw86zb6ib9wnxjmv7zpky6x64lvv10";
-+    sha256 = "sha256-5hYB9J4syY+2XOTdg9h7xLk8MMEG88EETIgkUmz4KOU=";
-   };
- 
-   extraNativeBuildInputs = [ gtest ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121163
+base-commit: 1247a390c04e1e193e879f4453720cc88062293a
