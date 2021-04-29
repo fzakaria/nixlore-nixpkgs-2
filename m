@@ -1,37 +1,52 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "Henri Menke" <henri@henrimenke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sof-firmware: 1.6 -> 1.7
-Date: Thu, 29 Apr 2021 18:04:28 +0000
-Message-ID: <121181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sof-firmware: 1.6 -> 1.7
+Date: Thu, 29 Apr 2021 18:04:29 +0000
+Message-ID: <121181.patch.94709056a43a@nixpkgs.nixlore.dev>
+In-Reply-To: <121181@nixpkgs.nixlore.dev>
+References: <121181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121181/commits/94709056a43ad704071b963d1b3452fa3ee1f9ae
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream release: https://github.com/thesofproject/sof-bin/releases/tag/v1.7
-
-Note: The `go.sh` installation script is broken in the latest release https://github.com/thesofproject/sof-bin/issues/38
-
-Personally, I've been using this for two weeks on NixOS 20.09 without problems.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121181
-base-commit: 25decf76757517bf8fa010fa64e3f91cc3acae0a
+ .../linux/firmware/sof-firmware/default.nix       | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/firmware/sof-firmware/default.nix b/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
+index b474c48e3414..925801e454b7 100644
+--- a/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
++++ b/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
+@@ -3,22 +3,21 @@
+ with lib;
+ stdenv.mkDerivation rec {
+   pname = "sof-firmware";
+-  version = "1.6";
++  version = "1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "thesofproject";
+     repo = "sof-bin";
+-    rev = "cbdec6963b2c2d58b0080955d3c11b96ff4c92f0";
+-    sha256 = "0la2pw1zpv50cywiqcfb00cxqvjc73drxwjchyzi54l508817nxh";
++    rev = "v${version}";
++    sha256 = "sha256-Z0Z4HLsIIuW8E1kFNhAECmzj1HkJVfbEw13B8V7PZLk=";
+   };
+ 
+-  phases = [ "unpackPhase" "installPhase" ];
++  dontFixup = true; # binaries must not be stripped or patchelfed
+ 
+   installPhase = ''
+-    mkdir -p $out/lib/firmware
+-
+-    patchShebangs go.sh
+-    ROOT=$out SOF_VERSION=v${version} ./go.sh
++    mkdir -p $out/lib/firmware/intel/
++    cp -a sof-v${version} $out/lib/firmware/intel/sof
++    cp -a sof-tplg-v${version} $out/lib/firmware/intel/sof-tplg
+   '';
+ 
+   meta = with lib; {
