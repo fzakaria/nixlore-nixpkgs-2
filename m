@@ -1,79 +1,67 @@
 From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.pypiserver: init at 1.4.2
-Date: Thu, 29 Apr 2021 06:26:59 +0000
-Message-ID: <121122.patch.309dc32405bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.setuptools-declarative-requirements: init at 1.2.0
+Date: Thu, 29 Apr 2021 06:27:00 +0000
+Message-ID: <121122.patch.6aa9d635d47b@nixpkgs.nixlore.dev>
 In-Reply-To: <121122@nixpkgs.nixlore.dev>
 References: <121122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121122/commits/309dc32405bf0bb0d607622e245f07857963bdbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121122/commits/6aa9d635d47b6e133d5bbcff02be3099cce52f22
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pypiserver/default.nix     | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/pypiserver/default.nix
+ .../default.nix                               | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/setuptools-declarative-requirements/default.nix
 
-diff --git a/pkgs/development/python-modules/pypiserver/default.nix b/pkgs/development/python-modules/pypiserver/default.nix
+diff --git a/pkgs/development/python-modules/setuptools-declarative-requirements/default.nix b/pkgs/development/python-modules/setuptools-declarative-requirements/default.nix
 new file mode 100644
-index 000000000000..d1c6fee942ce
+index 000000000000..ba6ff1649e62
 --- /dev/null
-+++ b/pkgs/development/python-modules/pypiserver/default.nix
-@@ -0,0 +1,40 @@
-+{ buildPythonPackage, fetchFromGitHub, lib, passlib, pytestCheckHook, setuptools
-+, setuptools-git, twine, webtest }:
++++ b/pkgs/development/python-modules/setuptools-declarative-requirements/default.nix
+@@ -0,0 +1,28 @@
++{ buildPythonPackage, fetchPypi, lib, pypiserver, pytestCheckHook
++, setuptools-scm, virtualenv }:
 +
 +buildPythonPackage rec {
-+  pname = "pypiserver";
-+  version = "1.4.2";
++  pname = "setuptools-declarative-requirements";
++  version = "1.2.0";
 +
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1z5rsmqgin98m6ihy1ww42fxxr6jb4hzldn8vlc9ssv7sawdz8vz";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1l8zmcnp9h8sp8hsw7b81djaa1a9yig0y7i4phh5pihqz1gdn7yi";
 +  };
 +
-+  nativeBuildInputs = [ setuptools-git ];
++  buildInputs = [ setuptools-scm ];
 +
-+  propagatedBuildInputs = [ setuptools ];
++  checkInputs = [ pypiserver pytestCheckHook virtualenv ];
 +
-+  preCheck = ''
-+    export HOME=$TMPDIR
-+  '';
++  # Tests use network
++  doCheck = false;
 +
-+  checkInputs = [ passlib pytestCheckHook twine webtest ];
-+
-+  # These tests try to use the network
-+  disabledTests = [
-+    "test_pipInstall_openOk"
-+    "test_pipInstall_authedOk"
-+    "test_hash_algos"
-+  ];
-+
-+  pythonImportsCheck = [ "pypiserver" ];
++  pythonImportsCheck = [ "declarative_requirements" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/pypiserver/pypiserver";
-+    description = "Minimal PyPI server for use with pip/easy_install";
-+    license = with licenses; [ mit zlib ];
++    homepage = "https://github.com/s0undt3ch/setuptools-declarative-requirements";
++    description = "Declarative setuptools Config Requirements Files Support";
++    license = licenses.asl20;
 +    maintainers = [ maintainers.austinbutler ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 39c7940c6102..4242d73d1ae5 100644
+index 4242d73d1ae5..9bc3bc310fa3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5896,6 +5896,8 @@ in {
+@@ -7346,6 +7346,8 @@ in {
  
-   pypinyin = callPackage ../development/python-modules/pypinyin { };
+   setproctitle = callPackage ../development/python-modules/setproctitle { };
  
-+  pypiserver = callPackage ../development/python-modules/pypiserver { };
++  setuptools-declarative-requirements = callPackage ../development/python-modules/setuptools-declarative-requirements { };
 +
-   pyplaato  = callPackage ../development/python-modules/pyplaato { };
+   setuptools-git = callPackage ../development/python-modules/setuptools-git { };
  
-   pyplatec = callPackage ../development/python-modules/pyplatec { };
+   setuptools-lint = callPackage ../development/python-modules/setuptools-lint { };
