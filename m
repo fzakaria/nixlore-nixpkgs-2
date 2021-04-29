@@ -1,77 +1,85 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.asyncstdlib: init at 3.9.1
-Date: Thu, 29 Apr 2021 12:45:40 +0000
-Message-ID: <121153.patch.a79ddca1b5de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.denonavr: 0.9.10 -> 0.10.6
+Date: Thu, 29 Apr 2021 12:45:41 +0000
+Message-ID: <121153.patch.4fcefbe10c7b@nixpkgs.nixlore.dev>
 In-Reply-To: <121153@nixpkgs.nixlore.dev>
 References: <121153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121153/commits/a79ddca1b5deebf258c93bc78558f76a378024b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121153/commits/4fcefbe10c7bc13d1c980422aee8d7b4de4f1b38
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/asyncstdlib/default.nix    | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/asyncstdlib/default.nix
+ .../python-modules/denonavr/default.nix       | 40 ++++++++++++++-----
+ 1 file changed, 29 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asyncstdlib/default.nix b/pkgs/development/python-modules/asyncstdlib/default.nix
-new file mode 100644
-index 000000000000..63e096bdc0f2
---- /dev/null
-+++ b/pkgs/development/python-modules/asyncstdlib/default.nix
-@@ -0,0 +1,38 @@
+diff --git a/pkgs/development/python-modules/denonavr/default.nix b/pkgs/development/python-modules/denonavr/default.nix
+index b02e1e498b9d..02b4ba477142 100644
+--- a/pkgs/development/python-modules/denonavr/default.nix
++++ b/pkgs/development/python-modules/denonavr/default.nix
+@@ -1,33 +1,51 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, isPy27, requests, netifaces
+-, pytestCheckHook, testtools, requests-mock }:
 +{ lib
++, asyncstdlib
++, attrs
 +, buildPythonPackage
++, defusedxml
 +, fetchFromGitHub
-+, typing-extensions
++, httpx
++, netifaces
++, pytest-asyncio
 +, pytestCheckHook
++, pytest-httpx
++, pytest-timeout
 +, pythonOlder
 +}:
-+
-+buildPythonPackage rec {
-+  pname = "asyncstdlib";
-+  version = "3.9.1";
-+  disabled = pythonOlder "3.7";
-+  format = "flit";
-+
-+  src = fetchFromGitHub {
-+    owner = "maxfischer2781";
+ 
+ buildPythonPackage rec {
+   pname = "denonavr";
+-  version = "0.9.10";
+-  disabled = isPy27;
++  version = "0.10.6";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "scarface-4711";
+-    repo = "denonavr";
 +    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "13ranr7zi61w52vfrxwkf32bbhk88j0r5c5z2x2h5vw268001lk2";
-+  };
+     rev = version;
+-    sha256 = "sha256-3ap8F3ayBTpaR98md+gT0+hkIWlFBNxStTGWT5AL//A=";
++    sha256 = "sha256-jcbjExcyZSE+qVPuYiMmuneugDMBoYz4apY/lz4JnMI=";
+   };
+ 
+   propagatedBuildInputs = [
+-    requests
++    asyncstdlib
++    attrs
++    defusedxml
++    httpx
+     netifaces
+   ];
+ 
+   checkInputs = [
++    pytest-asyncio
+     pytestCheckHook
+-    testtools
+-    requests-mock
++    pytest-httpx
++    pytest-timeout
+   ];
+ 
++  pythonImportsCheck = [ "denonavr" ];
 +
-+  propagatedBuildInputs = [
-+    typing-extensions
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "asyncstdlib" ];
-+
-+  meta = with lib; {
-+    description = "Python library that extends the Python asyncio standard library";
-+    homepage = "https://asyncstdlib.readthedocs.io/";
+   meta = with lib; {
++    description = "Automation Library for Denon AVR receivers";
+     homepage = "https://github.com/scarface-4711/denonavr";
+-    description = "Automation Library for Denon AVR receivers.";
+-    license = licenses.mit;
 +    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 39c7940c6102..41f8748ce5c4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -557,6 +557,8 @@ in {
- 
-   asyncssh = callPackage ../development/python-modules/asyncssh { };
- 
-+  asyncstdlib = callPackage ../development/python-modules/asyncstdlib { };
-+
-   async_stagger = callPackage ../development/python-modules/async_stagger { };
- 
-   asynctest = callPackage ../development/python-modules/asynctest { };
+     maintainers = with maintainers; [ colemickens ];
+   };
+ }
