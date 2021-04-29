@@ -1,32 +1,25 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 29.1.1 -> 29.2.0
-Date: Thu, 29 Apr 2021 16:36:18 +0000
-Message-ID: <120930.rc623216161@nixpkgs.nixlore.dev>
-In-Reply-To: <120930.rc622674905@nixpkgs.nixlore.dev>
-References: <120930@nixpkgs.nixlore.dev> <120930.rc622674905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] last-resort: init at 13.001
+Date: Thu, 29 Apr 2021 16:37:30 +0000
+Message-ID: <120729.c829409199@nixpkgs.nixlore.dev>
+In-Reply-To: <120729@nixpkgs.nixlore.dev>
+References: <120729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120930#discussion_r623216161
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120729#issuecomment-829409199
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-> @@ -1,29 +1,57 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      githubBase = "repo.palemoon.org";
->      owner = "MoonchildProductions";
->      repo = "Pale-Moon";
->      rev = "${version}_Release";
-> -    sha256 = "1ppdmj816zwccb0l0mgpq14ckdwg785wmqz41wran0nl63fg6i1x";
-> +    sha256 = "0pa9j41bbfarwi60a6hxi5vpn52mwgr4p05l98acv4fcs1ccb427";
+> I was asked to provide proof of block evasion.
 
-It is just me being pedantic and overly cautious, don't worry.
+I stated that you made _accusations_ and did not provide proof (haramment, rude).
 
-I am using nix 2.4pre20210326_dd77f71`, and it can be generated with a command like:
-```
-nix hash to-sri sha256:<insert the hash here>
-```
+_block evasion_ is no accusation, it's not even inherently bad, if not done with malice, but for practical reasons (because of an objective need for communication).
+
+This here is a public space, and figuratively speaking, _nobody_ can rightfulky ask for _anybody_ to leave the scene before they enter.
+
+Block evasion is meant so that you can exclude people from entering your "home zone" / protected personal space.
+
+You might feel differently about this argument, if you could join me on the pledge to the fundamental and categorical assumption of good faith.
