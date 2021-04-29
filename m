@@ -1,27 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tdesktop: 2.7.1 -> 2.7.4
-Date: Thu, 29 Apr 2021 10:55:07 +0000
-Message-ID: <120994.rc622940014@nixpkgs.nixlore.dev>
-In-Reply-To: <120994.rc622617424@nixpkgs.nixlore.dev>
-References: <120994@nixpkgs.nixlore.dev> <120994.rc622617424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon: 29.1.1 -> 29.2.0
+Date: Thu, 29 Apr 2021 10:55:47 +0000
+Message-ID: <120930.rc622940420@nixpkgs.nixlore.dev>
+In-Reply-To: <120930.rc622675393@nixpkgs.nixlore.dev>
+References: <120930@nixpkgs.nixlore.dev> <120930.rc622675393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120994#discussion_r622940014
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120930#discussion_r622940420
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-> @@ -20,27 +20,27 @@ with lib;
+> diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+> @@ -1,29 +1,57 @@
 > [...]
-> 
->    postPatch = ''
->      substituteInPlace Telegram/lib_spellcheck/spellcheck/platform/linux/linux_enchant.cpp \
->        --replace '"libenchant-2.so.2"' '"${enchant2}/lib/libenchant-2.so.2"'
->      substituteInPlace Telegram/CMakeLists.txt \
->        --replace '"''${TDESKTOP_LAUNCHER_BASENAME}.appdata.xml"' '"''${TDESKTOP_LAUNCHER_BASENAME}.metainfo.xml"'
-> -    patch -d Telegram/ThirdParty/tgcalls/ -p1 < "${tgcalls-gcc10-fix}"
-> +    patch -d Telegram/lib_webview -p1 < "${webviewPatch}"
+> -, dbus, dbus-glib, ffmpeg, file, fontconfig, freetype
+> -, gnome2, gnum4, gtk2, hunspell, libevent, libjpeg
+> -, libnotify, libstartup_notification, wrapGAppsHook
+> -, libGLU, libGL, perl, python2, libpulseaudio
+> -, unzip, xorg, wget, which, yasm, zip, zlib
+> -
+> -, withGTK3 ? true, gtk3
+> +# https://developer.palemoon.org/build/linux/
 
-Because we need the `-d Telegram/lib_webview`
+Added an explanation for now.
