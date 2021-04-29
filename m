@@ -1,17 +1,19 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: Update Cargo hash
-Date: Thu, 29 Apr 2021 19:39:37 +0000
-Message-ID: <119640.c829534483@nixpkgs.nixlore.dev>
-In-Reply-To: <119640@nixpkgs.nixlore.dev>
-References: <119640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocenaudio: 3.10.2 -> 3.10.6
+Date: Thu, 29 Apr 2021 20:03:15 +0000
+Message-ID: <119668.c829558910@nixpkgs.nixlore.dev>
+In-Reply-To: <119668@nixpkgs.nixlore.dev>
+References: <119668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119640#issuecomment-829534483
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119668#issuecomment-829558910
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @danieldk What are the next steps for this?
+Running in GDB reveals that the program aborts in `QMessageLogger::fatal` with this error message (which is not printed for some reason):
 
-Sorry, I was completely sidetracked by teaching. I think the best solution would be to merge this PR to solve the issue for this derivation and create an issue that points the thread here to document the underlying problem. Someone should do a treewide check of `cargoSha256/cargoHash` to see if other derivations are affected. I currently only have access to my laptop, so I cannot easily do a tree-wide check/update.
+    This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+I tried adding `qt5.wrapQtAppsHook` to `nativeBuildInputs` and removing `dontWrapQtApps = true`. That seems to fix the problem. Perhaps `dontWrapQtApps = true` is not needed anymore since some release after .2?
