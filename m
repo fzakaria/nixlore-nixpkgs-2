@@ -1,116 +1,58 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] cassandra: use Nix scope checking
-Date: Thu, 29 Apr 2021 06:57:46 +0000
-Message-ID: <121124.patch.726669ace8a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/cassandra: remove unnecessary literalExample calls
+Date: Thu, 29 Apr 2021 06:57:47 +0000
+Message-ID: <121124.patch.6ad6271d8279@nixpkgs.nixlore.dev>
 In-Reply-To: <121124@nixpkgs.nixlore.dev>
 References: <121124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121124/commits/726669ace8a2e13d4211da4a2adfa9ee5f9d9f38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121124/commits/6ad6271d827908d50661d7a1bf82d3e0e4ef476d
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/databases/cassandra.nix  | 30 +++++++++++++------
- pkgs/servers/nosql/cassandra/generic.nix      |  2 +-
- 2 files changed, 22 insertions(+), 10 deletions(-)
+ nixos/modules/services/databases/cassandra.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/modules/services/databases/cassandra.nix b/nixos/modules/services/databases/cassandra.nix
-index 4ce7a068aedc..ebb50ddf50b2 100644
+index ebb50ddf50b2..525b51afa218 100644
 --- a/nixos/modules/services/databases/cassandra.nix
 +++ b/nixos/modules/services/databases/cassandra.nix
-@@ -1,8 +1,20 @@
- { config, lib, pkgs, ... }:
+@@ -154,7 +154,7 @@ in
+     listenAddress = mkOption {
+       type = types.nullOr types.str;
+       default = "127.0.0.1";
+-      example = literalExample "null";
++      example = null;
+       description = ''
+         Address or interface to bind to and tell other Cassandra nodes
+         to connect to. You _must_ change this if you want multiple
+@@ -186,7 +186,7 @@ in
+     rpcAddress = mkOption {
+       type = types.nullOr types.str;
+       default = "127.0.0.1";
+-      example = literalExample "null";
++      example = null;
+       description = ''
+         The address or interface to bind the native transport server to.
  
--with lib;
--
- let
-+  inherit (lib)
-+    concatStringsSep
-+    flip
-+    literalExample
-+    optionalAttrs
-+    optionals
-+    recursiveUpdate
-+    mkEnableOption
-+    mkIf
-+    mkOption
-+    types
-+    versionAtLeast
-+    ;
-+
-   cfg = config.services.cassandra;
- 
-   defaultUser = "cassandra";
-@@ -18,14 +30,14 @@ let
-       data_file_directories = [ "${cfg.homeDir}/data" ];
-       commitlog_directory = "${cfg.homeDir}/commitlog";
-       saved_caches_directory = "${cfg.homeDir}/saved_caches";
--    } // lib.optionalAttrs (cfg.seedAddresses != [ ]) {
-+    } // optionalAttrs (cfg.seedAddresses != [ ]) {
-       seed_provider = [
-         {
-           class_name = "org.apache.cassandra.locator.SimpleSeedProvider";
-           parameters = [{ seeds = concatStringsSep "," cfg.seedAddresses; }];
-         }
-       ];
--    } // lib.optionalAttrs (lib.versionAtLeast cfg.package.version "3") {
-+    } // optionalAttrs (versionAtLeast cfg.package.version "3") {
-       hints_directory = "${cfg.homeDir}/hints";
-     }
-   );
-@@ -76,10 +88,10 @@ let
- 
-   fullJvmOptions =
-     cfg.jvmOpts
--    ++ lib.optionals (cfg.jmxRoles != [ ]) [
-+    ++ optionals (cfg.jmxRoles != [ ]) [
-       "-Dcom.sun.management.jmxremote.authenticate=true"
-       "-Dcom.sun.management.jmxremote.password.file=${cfg.jmxRolesFile}"
--    ] ++ lib.optionals cfg.remoteJmx [
-+    ] ++ optionals cfg.remoteJmx [
-       "-Djava.rmi.server.hostname=${cfg.rpcAddress}"
-     ];
- 
-@@ -421,7 +433,7 @@ in
-     jmxRolesFile = mkOption {
-       type = types.nullOr types.path;
-       default =
--        if lib.versionAtLeast cfg.package.version "3.11"
-+        if versionAtLeast cfg.package.version "3.11"
-         then pkgs.writeText "jmx-roles-file" defaultJmxRolesFile
-         else null;
-       example = "/var/lib/cassandra/jmx.password";
-@@ -497,7 +509,7 @@ in
-         User = cfg.user;
-         Group = cfg.group;
-         ExecStart =
--          lib.concatStringsSep " "
-+          concatStringsSep " "
-             ([
-               "${cfg.package}/bin/nodetool"
-               "repair"
-@@ -525,7 +537,7 @@ in
-         User = cfg.user;
-         Group = cfg.group;
-         ExecStart =
--          lib.concatStringsSep " "
-+          concatStringsSep " "
-             ([
-               "${cfg.package}/bin/nodetool"
-               "repair"
-diff --git a/pkgs/servers/nosql/cassandra/generic.nix b/pkgs/servers/nosql/cassandra/generic.nix
-index 029eb1605458..cab21080a043 100644
---- a/pkgs/servers/nosql/cassandra/generic.nix
-+++ b/pkgs/servers/nosql/cassandra/generic.nix
-@@ -21,7 +21,7 @@
- 
- let
-   libPath = lib.makeLibraryPath [ stdenv.cc.cc ];
--  binPath = with lib; makeBinPath [
-+  binPath = lib.makeBinPath [
-     bash
-     getopt
-     gawk
+@@ -285,7 +285,7 @@ in
+     fullRepairInterval = mkOption {
+       type = types.nullOr types.str;
+       default = "3w";
+-      example = literalExample "null";
++      example = null;
+       description = ''
+         Set the interval how often full repairs are run, i.e.
+         <literal>nodetool repair --full</literal> is executed. See
+@@ -308,7 +308,7 @@ in
+     incrementalRepairInterval = mkOption {
+       type = types.nullOr types.str;
+       default = "3d";
+-      example = literalExample "null";
++      example = null;
+       description = ''
+         Set the interval how often incremental repairs are run, i.e.
+         <literal>nodetool repair</literal> is executed. See
