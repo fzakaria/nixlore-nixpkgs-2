@@ -1,17 +1,27 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: n8n: fails to start on aarch64
-Date: Thu, 29 Apr 2021 02:50:57 +0000
-Message-ID: <119687.c828906491@nixpkgs.nixlore.dev>
-In-Reply-To: <119687@nixpkgs.nixlore.dev>
-References: <119687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 1.8.6 -> 2.0.1
+Date: Thu, 29 Apr 2021 02:55:48 +0000
+Message-ID: <120049.rc622700042@nixpkgs.nixlore.dev>
+In-Reply-To: <120049.rc619910250@nixpkgs.nixlore.dev>
+References: <120049@nixpkgs.nixlore.dev> <120049.rc619910250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119687#issuecomment-828906491
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120049#discussion_r622700042
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Scratch that, I think the error message for that issue is a bit different. There's talk [here](https://help.dreamhost.com/hc/en-us/articles/360029083351-Installing-a-custom-version-of-NVM-and-Node-js) of fixing this specific error via the attributes of the node executable, e.g. `setfattr -n user.pax.flags -v "mr" $(find $NVM_DIR -type f -iname "node" -o -iname "npm" -o -iname "npx")`.
+> diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
+> @@ -1,40 +1,67 @@
+> [...]
+> +      "-X ${package_url}.version=${version}"
+> +      "-X ${package_url}.buildDate=unknown"
+> +      "-X ${package_url}.gitCommit=${commit}"
+> +      "-X ${package_url}.gitTag=${tag}"
+> +      "-X ${package_url}.gitTreeState=clean"
+> +    ];
+> +
+> +  doCheck = false; # If enabled errors as: https://gist.github.com/superherointj/fe06eeba58ed19b5569cef495b18697c
 
-I am not sure is matches the nix store requirements
+Yeah, that seems tricky and to much work. Can we just disable the test(s) that use ksonnet instead of disabling them entirely?
