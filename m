@@ -1,28 +1,28 @@
 From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Thu, 29 Apr 2021 23:34:42 +0000
-Message-ID: <119719.rc623491377@nixpkgs.nixlore.dev>
-In-Reply-To: <119719.rc619718850@nixpkgs.nixlore.dev>
-References: <119719@nixpkgs.nixlore.dev> <119719.rc619718850@nixpkgs.nixlore.dev>
+Date: Thu, 29 Apr 2021 23:40:52 +0000
+Message-ID: <119719.rc623494241@nixpkgs.nixlore.dev>
+In-Reply-To: <119719.rc615518401@nixpkgs.nixlore.dev>
+References: <119719@nixpkgs.nixlore.dev> <119719.rc615518401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r623491377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r623494241
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/seahub/default.nix b/pkgs/development/python-modules/seahub/default.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
+> @@ -0,0 +1,272 @@
 > [...]
-> +    qrcode
-> +    pysearpc
-> +    seaserv
-> +  ];
 > +
-> +  installPhase = ''
-> +    cp -dr --no-preserve='ownership' . $out/
-> +    wrapProgram $out/manage.py \
+> +    with open('${cfg.seahubSecretKeyFile}') as f:
+> +        SECRET_KEY = f.readline().rstrip()
+> +
+> +    ${cfg.seahubExtraConf}
+> +  '';
+> +
+> +  seafRoot = "/var/lib/seafile"; # hardcode it due to dynamicuser
 
-Disclaimer: I never got into a state where I could test the setup in practice.
-But: Is there even a need for a `thirdparts` directory? That is just Seafile's way of vendoring certain libraries, which are all available directly from PyPi as well. So my approach was to package all of these python modules as normal python modules, and use `patchPythonScript` to make them being found at import time. No need to construct a separate `thirdparts` vendoring dir.
+Can someone tell me why `DynamicUser` requires the directory to be hardcoded? I consider the state directory location root to be a rather important configuration parameter for an installation.
+I myself prefer `/srv/seafile` as a location – at least for data – which is more in line with FHS conventions – which NixOS does not care about – than with Debian conventions – which NixOS shouldn't care about either.
