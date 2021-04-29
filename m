@@ -1,21 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysmappee: 0.2.23 -> 0.2.24
-Date: Thu, 29 Apr 2021 10:00:07 +0000
-Message-ID: <121132.c829101073@nixpkgs.nixlore.dev>
-In-Reply-To: <121132@nixpkgs.nixlore.dev>
-References: <121132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/geoipupdate: Replace the old `geoip-updater` module
+Date: Thu, 29 Apr 2021 10:03:15 +0000
+Message-ID: <121145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121132#issuecomment-829101073
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121145
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121132` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built:
+###### Motivation for this change
+Our old bespoke GeoIP updater doesn't seem to be working anymore. Instead of trying to fix it, let's replace it with the official updater from MaxMind.
 
-- home-assistant
-- python38Packages.pysmappee
-- python39Packages.pysmappee
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121145
+base-commit: 5cc08e40f699674505e80f9add379b1bb9133da3
