@@ -1,27 +1,34 @@
-From: "kinnison" <kinnison@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update vscode python
-Date: Thu, 29 Apr 2021 07:35:57 +0000
-Message-ID: <121072.rc622803067@nixpkgs.nixlore.dev>
-In-Reply-To: <121072.rc622674483@nixpkgs.nixlore.dev>
-References: <121072@nixpkgs.nixlore.dev> <121072.rc622674483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pydeconz: 78 -> 79
+Date: Thu, 29 Apr 2021 07:42:39 +0000
+Message-ID: <121131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121072#discussion_r622803067
-X-GitHub-Login: kinnison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121131
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-> @@ -702,9 +702,15 @@ let
-> [...]
-> +        raw-package = callPackage ./python {
-> +          extractNuGet = callPackage ./python/extract-nuget.nix { };
-> +        };
-> +      in
-> +        buildEnv {
-> +          name = "vscode-extension-ms-python-python-full";
-> +          paths = [ raw-package self.ms-toolsai.jupyter ];
-> +        };
+###### Motivation for this change
+Update to latest upstream release 79
 
-I used `buildEnv` because that's what the `with-extensions.nix` approach is to aggregate the extensions together for use.  It would be nicer if there could simply be a declarative dependency in the `ms-python.python` extension, but I couldn't work out how to cause `with-extensions` to then aggregate the extension without changing it to use something other than its direct use of `buildEnv`.
+Change log: https://github.com/Kane610/deconz/releases/tag/v79
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121131
+base-commit: 77485293df3fdbb5a44d7a560adbefdc377dccda
