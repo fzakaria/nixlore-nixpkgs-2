@@ -1,36 +1,21 @@
-From: "DavHau" <hsngrmpf+github@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autoconf: 2:70 -> 2.71
-Date: Thu, 29 Apr 2021 08:56:41 +0000
-Message-ID: <121141.patch.c40ccec77264@nixpkgs.nixlore.dev>
-In-Reply-To: <121141@nixpkgs.nixlore.dev>
-References: <121141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysma: 0.4.1 -> 0.4.3
+Date: Thu, 29 Apr 2021 08:57:01 +0000
+Message-ID: <121134.c829061512@nixpkgs.nixlore.dev>
+In-Reply-To: <121134@nixpkgs.nixlore.dev>
+References: <121134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121141/commits/c40ccec7726435e1a1200186587c6c328ee95e73
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121134#issuecomment-829061512
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/autoconf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 121134` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/misc/autoconf/default.nix b/pkgs/development/tools/misc/autoconf/default.nix
-index ae8fc2d90619..6081d3e7c6e5 100644
---- a/pkgs/development/tools/misc/autoconf/default.nix
-+++ b/pkgs/development/tools/misc/autoconf/default.nix
-@@ -6,11 +6,11 @@
- # files.
- 
- stdenv.mkDerivation rec {
--  name = "autoconf-2.70";
-+  name = "autoconf-2.71";
- 
-   src = fetchurl {
-     url = "mirror://gnu/autoconf/${name}.tar.xz";
--    sha256 = "1ipckz0wr2mvhj9n3ys54fmf2aksin6bhqvzl304bn6rc1w257ps";
-+    sha256 = "sha256-8UyDz+vMlCfyw86nJYvZDfly2S6yZ1LaTdrYHIeg+qQ=";
-   };
- 
-   nativeBuildInputs = [ m4 perl ];
+  3 packages built:
+
+- home-assistant
+- python38Packages.pysma
+- python39Packages.pysma
