@@ -1,23 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] wpa_supplicant: allow both imperative and declarative networks
-Date: Thu, 29 Apr 2021 20:40:55 +0000
-Message-ID: <113716.c829581366@nixpkgs.nixlore.dev>
+Date: Thu, 29 Apr 2021 20:54:34 +0000
+Message-ID: <113716.r648647766@nixpkgs.nixlore.dev>
 In-Reply-To: <113716@nixpkgs.nixlore.dev>
 References: <113716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113716#issuecomment-829581366
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113716#pullrequestreview-648647766
+X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this PR is ready for prime time.
+Approved.
 
-Yeah. I'm running it for >2 months now without problems.
-
-> It still can't beat ethernet though
-
-That's true :) 
-
-@bb2020 I'll mark this as "ready for review" now. Will wait for a at least a week now.
+Reviewed-by: bb2020 <bb2020@users.noreply.github.com>
