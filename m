@@ -1,65 +1,45 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tint2: 16.7 -> 17.0
-Date: Thu, 29 Apr 2021 19:20:53 +0000
-Message-ID: <121192.patch.8e43e833f584@nixpkgs.nixlore.dev>
-In-Reply-To: <121192@nixpkgs.nixlore.dev>
-References: <121192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recapp: init at 1.1.1
+Date: Thu, 29 Apr 2021 19:25:17 +0000
+Message-ID: <121182.c829525511@nixpkgs.nixlore.dev>
+In-Reply-To: <121182@nixpkgs.nixlore.dev>
+References: <121182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121192/commits/8e43e833f5840330b2174ab2fc54ec3934d2a202
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121182#issuecomment-829525511
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tint2/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+@dotlambda thanks for packaging it!
 
-diff --git a/pkgs/applications/misc/tint2/default.nix b/pkgs/applications/misc/tint2/default.nix
-index c78fe9afeda4..847b95c7874f 100644
---- a/pkgs/applications/misc/tint2/default.nix
-+++ b/pkgs/applications/misc/tint2/default.nix
-@@ -8,7 +8,7 @@
- , pcre
- , glib
- , imlib2
--, gtk2
-+, gtk3
- , libXinerama
- , libXrender
- , libXcomposite
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tint2";
--  version = "16.7";
-+  version = "17.0";
- 
-   src = fetchFromGitLab {
-     owner = "o9000";
-     repo = "tint2";
-     rev = version;
--    sha256 = "1937z0kixb6r82izj12jy4x8z4n96dfq1hx05vcsvsg1sx3wxgb0";
-+    sha256 = "1gy5kki7vqrj43yl47cw5jqwmj45f7a8ppabd5q5p1gh91j7klgm";
-   };
- 
-   nativeBuildInputs = [
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
-     pcre
-     glib
-     imlib2
--    gtk2
-+    gtk3
-     libXinerama
-     libXrender
-     libXcomposite
-@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     homepage = "https://gitlab.com/o9000/tint2";
-     description = "Simple panel/taskbar unintrusive and light (memory, cpu, aestetic)";
--    license = licenses.gpl2;
-+    license = licenses.gpl2Only;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.romildo ];
-   };
+For some reason, it does not look like in the screenshots.
+
+![Screenshot from 2021-04-29 21-13-18](https://user-images.githubusercontent.com/91113/116606172-9ea3ee80-a930-11eb-838c-94b2bd9c0f92.png)
+
+The option "record window" and "record microphone" is missing.
+
+Maybe it does only work properly on GNOME and not on Pantheon desktop? Or maybe because i run it in a nix-shell?
+
+When i click the "record selection" button, i get this error:
+
+```
+/nix/store/68c5b0h2w2ab57sbas1b4m073ik8hlm5-bash-4.4-p23/bin/sh: slop: command not found
+Traceback (most recent call last):
+  File "/nix/store/7j22c5swgsrdw6gr8kkwx90gimwb5gji-recapp-1.1.1/share/recapp/recapp/window.py", line 198, in on__select_area_button_clicked
+    on__select_area(self)
+  File "/nix/store/7j22c5swgsrdw6gr8kkwx90gimwb5gji-recapp-1.1.1/share/recapp/recapp/rec.py", line 103, in on__select_area
+    if not listCoor[0] or not listCoor[1]:
+IndexError: list index out of range
+```
+
+---
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.109, NixOS, 20.09.3786.a7ff7a57c96 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"home-manager-20.09, nixos-20.09.3786.a7ff7a57c96, nixos-hardware, nixos-unstable-21.05pre282015.a73020b2a15"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
