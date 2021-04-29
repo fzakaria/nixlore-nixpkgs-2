@@ -1,33 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Prometheus unbound exporter
-Date: Thu, 29 Apr 2021 03:58:20 +0000
-Message-ID: <120492.rc622717237@nixpkgs.nixlore.dev>
-In-Reply-To: <120492.rc621337449@nixpkgs.nixlore.dev>
-References: <120492@nixpkgs.nixlore.dev> <120492.rc621337449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/home-assistant: harden systemd service
+Date: Thu, 29 Apr 2021 04:19:46 +0000
+Message-ID: <120526.c828929111@nixpkgs.nixlore.dev>
+In-Reply-To: <120526@nixpkgs.nixlore.dev>
+References: <120526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120492#discussion_r622717237
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120526#issuecomment-828929111
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/unbound.nix b/nixos/modules/services/monitoring/prometheus/exporters/unbound.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +let
-> +  cfg = config.services.prometheus.exporters.unbound;
-> +in
-> +{
-> +  port = 9167;
-> +  extraOpts = {
-> +    fetchType = mkOption {
-> +      type = types.enum [ "shm" "tcp" "uds" ];
-
-> I'd prefer to remove "shm" from this enum. Otherwise the --shm-key parameter should also be exposed by the module, ideally with an assertion that a key for the memory segment is specified
-
-Makes sense. Removed for now.
-
-> Hmm, I see that there are also parameters missing from the module for tcp mode, which are as essential for successful startup as --control-interface is for uds mode.
-
-Renamed that option so that it can be reused.
+New version works without manually adding `DeviceAllow=`. I tested Bluetooth tracker with a USB adapter and got some recognized devices, looks like this is needed.
+```
+        RestrictAddressFamilies = [
+          "AF_UNIX"
+          "AF_INET"
+          "AF_INET6"
+        ] ++ optionals (useComponent "bluetooth_tracker" || useComponent "bluetooth_le_tracker") [
+          "AF_BLUETOOTH"
+        ];
+```
+I don't have a Bluetooth LE adapter, so I can't test that.
