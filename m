@@ -1,23 +1,31 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/kubernetes: extract module from nixpkgs into out-of-tree flake
-Date: Thu, 29 Apr 2021 22:12:44 +0000
-Message-ID: <115179.c829629633@nixpkgs.nixlore.dev>
-In-Reply-To: <115179@nixpkgs.nixlore.dev>
-References: <115179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] mirage: 0.6.4 -> 0.7.0
+Date: Thu, 29 Apr 2021 23:01:05 +0000
+Message-ID: <115189.rc623455714@nixpkgs.nixlore.dev>
+In-Reply-To: <115189.patch.0a13e98fe887@nixpkgs.nixlore.dev>
+References: <115189@nixpkgs.nixlore.dev> <115189.patch.0a13e98fe887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115179#issuecomment-829629633
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115189#discussion_r623455714
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I started trying to revive [`kubenix`](https://github.com/blaggacao/kubenix). It might eventually move into some more abstractable place rather than my personal github account.
+> diff --git a/pkgs/development/python-modules/python-socks/default.nix b/pkgs/development/python-modules/python-socks/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-12BleXJQ7cS3c8IFz6PEg0MB/bJ6ZQR40dc5bK/FM/o=";
+> +  };
+> +
+> +  checkInputs = [ trio curio async-timeout ];
+> +
 
-Without a split-second of doubt, I'd consider `kubenix` to be the right place for this module carving-out endeavour.
+```suggestion
 
-Please @johanot and colleagues, feel wholeheartedly welcome. I need no fame, so moving into a neutral place at the earliest convenience is already an imperative I'm aware of.
+  pythonImportsCheck = [ "python_socks" ];
 
----
-
-If I might add, I'm currently stuck at debugging flaky tests due to https://github.com/blaggacao/kubenix/issues/5 (help please!) :wink:
+```
