@@ -1,50 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "nixinator" <nixinator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopia: 0.7.3 -> 0.8.4
-Date: Thu, 29 Apr 2021 23:08:44 +0000
-Message-ID: <121215.c829653604@nixpkgs.nixlore.dev>
-In-Reply-To: <121215@nixpkgs.nixlore.dev>
-References: <121215@nixpkgs.nixlore.dev>
+Subject: Re: SHA Sum of Ideamaker no longer correct
+Date: Thu, 29 Apr 2021 23:16:19 +0000
+Message-ID: <121185.c829656514@nixpkgs.nixlore.dev>
+In-Reply-To: <121185@nixpkgs.nixlore.dev>
+References: <121185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121215#issuecomment-829653604
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121185#issuecomment-829656514
+X-GitHub-Login: nixinator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121215` at 047c7a8d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- kopia
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `coreutils`.
-Near pkgs/tools/backup/kopia/default.nix:1:40:
-```
-  |
-1 | { lib, buildGoModule, fetchFromGitHub, coreutils }:
-  |                                        ^
-```
---------
-
-Result of `nixpkgs-review pr 121215` at 047c7a8d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- kopia
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `coreutils`.
-Near pkgs/tools/backup/kopia/default.nix:1:40:
-```
-  |
-1 | { lib, buildGoModule, fetchFromGitHub, coreutils }:
-  |                                        ^
-```
+if this is not a temporary fetch error at your end, then it quite possible that raise3d have re-uploaded a different binary .deb file with the same name. That's not very good form, rather like force pushing over a github repo. It maybe a simple patch , that didn't warrant a version bump, or they have been hacked. You just don't know. it's probably the former.
