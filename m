@@ -1,27 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] croc: 8.6.12 -> 9.1.0 (CVE-2021-31603)
-Date: Thu, 29 Apr 2021 02:00:08 +0000
-Message-ID: <121070.c828892491@nixpkgs.nixlore.dev>
-In-Reply-To: <121070@nixpkgs.nixlore.dev>
-References: <121070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jp2a: 1.0.7 -> 1.1.0
+Date: Thu, 29 Apr 2021 02:06:52 +0000
+Message-ID: <121080.rc622686597@nixpkgs.nixlore.dev>
+In-Reply-To: <121080.patch.855e5119a2ed@nixpkgs.nixlore.dev>
+References: <121080@nixpkgs.nixlore.dev> <121080.patch.855e5119a2ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121070#issuecomment-828892491
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121080#discussion_r622686597
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, Apr 28, 2021 at 06:15:51PM -0700, Sandro wrote:
-> @SuperSandro2000 approved this pull request.
-> 
-> I think we should make an exception here as the program relies on external services and right now essentially is broken in its most common use case.
-> 
+> diff --git a/pkgs/applications/misc/jp2a/default.nix b/pkgs/applications/misc/jp2a/default.nix
+> @@ -1,20 +1,37 @@
+> [...]
+>  stdenv.mkDerivation rec {
+> -  version = "1.0.7";
+> +  version = "1.1.0";
+>    pname = "jp2a";
+>  
+>    src = fetchFromGitHub {
+> -    owner = "cslarsen";
+> +    owner = "Talinx";
 
-I don't disagree, go ahead and merge this if you gave this a test.
-> 
-> 
-> -- 
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/121070#pullrequestreview-647756175
+Why did we switch to the fork? Upstream does not indicate that development moved to there.
