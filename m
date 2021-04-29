@@ -1,39 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jmol: 14.31.35 -> 14.31.36
-Date: Thu, 29 Apr 2021 13:24:15 +0000
-Message-ID: <121157.patch.5b7a76e2a65e@nixpkgs.nixlore.dev>
-In-Reply-To: <121157@nixpkgs.nixlore.dev>
-References: <121157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.denonavr: 0.9.10 -> 0.10.6
+Date: Thu, 29 Apr 2021 13:25:55 +0000
+Message-ID: <121153.c829236056@nixpkgs.nixlore.dev>
+In-Reply-To: <121153@nixpkgs.nixlore.dev>
+References: <121153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121157/commits/5b7a76e2a65e2fe90ee3783d04eed64eb34cae0b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121153#issuecomment-829236056
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/jmol/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 121153` at ab012688 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/chemistry/jmol/default.nix b/pkgs/applications/science/chemistry/jmol/default.nix
-index bb523cddd196..2da5a070ee89 100644
---- a/pkgs/applications/science/chemistry/jmol/default.nix
-+++ b/pkgs/applications/science/chemistry/jmol/default.nix
-@@ -17,14 +17,14 @@ let
-   };
- in
- stdenv.mkDerivation rec {
--  version = "14.31.35";
-+  version = "14.31.36";
-   pname = "jmol";
- 
-   src = let
-     baseVersion = "${lib.versions.major version}.${lib.versions.minor version}";
-   in fetchurl {
-     url = "mirror://sourceforge/jmol/Jmol/Version%20${baseVersion}/Jmol%20${version}/Jmol-${version}-binary.tar.gz";
--    sha256 = "sha256-uB7d27eicfmE1TpjLAxUoC8LBYAOrg3B48M1/CxWZdg=";
-+    sha256 = "sha256-YwXgRRUZ75l1ZptscsZae2mwkRkYXJeWSrPvw+R6TkI=";
-   };
- 
-   patchPhase = ''
+  4 packages built successfully:
+
+- python38Packages.async-lru
+- python38Packages.denonavr
+- python39Packages.async-lru
+- python39Packages.denonavr
+
+--------
+
+Result of `nixpkgs-review pr 121153` at ab012688 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- python38Packages.async-lru
+- python38Packages.denonavr
+- python39Packages.async-lru
+- python39Packages.denonavr
