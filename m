@@ -1,17 +1,31 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc11: init at 11.1.0
-Date: Thu, 29 Apr 2021 07:22:32 +0000
-Message-ID: <121115.c829000475@nixpkgs.nixlore.dev>
-In-Reply-To: <121115@nixpkgs.nixlore.dev>
-References: <121115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ecpdap: init at 0.1.5
+Date: Thu, 29 Apr 2021 07:23:23 +0000
+Message-ID: <121130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121115#issuecomment-829000475
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121130
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you should also add gcc11Stdenv
+###### Motivation for this change
 
-(the release of gcc11 was explicitly mentioned by @jonringer in https://discourse.nixos.org/t/21-05-release-schedule/12528)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121130
+base-commit: f4c4ddae041241dc0c9d5628038826103958fdfc
