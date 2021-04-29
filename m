@@ -1,22 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] last-resort: init at 13.001
-Date: Thu, 29 Apr 2021 09:30:08 +0000
-Message-ID: <120729.rc622883839@nixpkgs.nixlore.dev>
-In-Reply-To: <120729.rc621116027@nixpkgs.nixlore.dev>
-References: <120729@nixpkgs.nixlore.dev> <120729.rc621116027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.poppler-qt5: 0.24.2 -> 21.1.0
+Date: Thu, 29 Apr 2021 09:36:27 +0000
+Message-ID: <120798.c829086845@nixpkgs.nixlore.dev>
+In-Reply-To: <120798@nixpkgs.nixlore.dev>
+References: <120798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120729#discussion_r622883839
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120798#issuecomment-829086845
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -10299,6 +10299,12 @@
->      githubId = 2212422;
->      name = "uwap";
->    };
-> +  V = {
+> How did you get it working?
 
-I am kind of dismayed by people seriously telling other people that they “can’t have a name”.
+Instead of manually implementing `buildPhase` and `installPhase`, I set `format = "pyproject"`, whose builder automatically calls sip 5. After that, `pythonImportsCheck` worked again. I still couldn't figure out why it didn't work before.
