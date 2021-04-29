@@ -1,34 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.screenlogicpy: 0.3.0 -> 0.4.1
-Date: Thu, 29 Apr 2021 07:20:33 +0000
-Message-ID: <121129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.screenlogicpy: 0.3.0 -> 0.4.1
+Date: Thu, 29 Apr 2021 07:20:34 +0000
+Message-ID: <121129.patch.7b7dacca8903@nixpkgs.nixlore.dev>
+In-Reply-To: <121129@nixpkgs.nixlore.dev>
+References: <121129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121129/commits/7b7dacca890330d1d4194c08d8f0536312be579b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.4.1
-
-Enable tests.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121129
-base-commit: 77485293df3fdbb5a44d7a560adbefdc377dccda
+ pkgs/development/python-modules/screenlogicpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/screenlogicpy/default.nix b/pkgs/development/python-modules/screenlogicpy/default.nix
+index 100c487acee6..be9cbc6f13eb 100644
+--- a/pkgs/development/python-modules/screenlogicpy/default.nix
++++ b/pkgs/development/python-modules/screenlogicpy/default.nix
+@@ -6,12 +6,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "screenlogicpy";
+-  version = "0.3.0";
++  version = "0.4.1";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0gn2mf2n2g1ffdbijrydgb7dgd60lkvckblx6s86kxlkrp1wqgrq";
++    sha256 = "sha256-Hj+AS8YN7ZtmgY5sUj4TmQspzeiKiLz6dBbmjhGCgXI=";
+   };
+ 
+   # Project doesn't publish tests
