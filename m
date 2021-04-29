@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] last-resort: init at 13.001
-Date: Thu, 29 Apr 2021 09:45:43 +0000
-Message-ID: <120729.rc622894748@nixpkgs.nixlore.dev>
+Date: Thu, 29 Apr 2021 10:01:10 +0000
+Message-ID: <120729.rc622905346@nixpkgs.nixlore.dev>
 In-Reply-To: <120729.rc621116027@nixpkgs.nixlore.dev>
 References: <120729@nixpkgs.nixlore.dev> <120729.rc621116027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120729#discussion_r622894748
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120729#discussion_r622905346
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,8 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    };
 > +  V = {
 
-> From the whole context of this thread, I feel the good faith is being under attack and that bothers me (deeply).
->
-> I do not understand on what (subjective) basis (any) elements of malice are interpreted into the context and discussion.
-
-Perhaps this is an indication that you are missing that context, and that you shouldn't be trying to judge interactions between two people who clearly have a history from the peanut gallery.
+@Profpatsch I did not try to tell V to not have a specific name. I just expressed my opinion about the nature of the conversation and about the name. However, I was very dismayed, to use your word, at the course of the discussion that followed. I should have expressed my opinion in a more appropriate way, but then, I can also expect to get a more proper, and less emotional, response.
