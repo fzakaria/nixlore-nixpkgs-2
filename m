@@ -1,27 +1,33 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.sphinx-markdown-parser: init at 0.2.4
-Date: Thu, 29 Apr 2021 03:00:17 +0000
-Message-ID: <120115.rc622701280@nixpkgs.nixlore.dev>
-In-Reply-To: <120115.patch.03e55dac96d0@nixpkgs.nixlore.dev>
-References: <120115@nixpkgs.nixlore.dev> <120115.patch.03e55dac96d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Prometheus unbound exporter
+Date: Thu, 29 Apr 2021 03:58:20 +0000
+Message-ID: <120492.rc622717237@nixpkgs.nixlore.dev>
+In-Reply-To: <120492.rc621337449@nixpkgs.nixlore.dev>
+References: <120492@nixpkgs.nixlore.dev> <120492.rc621337449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120115#discussion_r622701280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120492#discussion_r622717237
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinx-markdown-parser/default.nix b/pkgs/development/python-modules/sphinx-markdown-parser/default.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/unbound.nix b/nixos/modules/services/monitoring/prometheus/exporters/unbound.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +  pname = "sphinx-markdown-parser";
-> +  version = "0.2.4";
-> +
-> +  # PyPi release does not include requirements.txt
-> +  src = fetchFromGitHub {
-> +    owner = "clayrisser";
-> +    repo = "sphinx-markdown-parser";
-> +    rev = "2fd54373770882d1fb544dc6524c581c82eedc9e"; # untagged release
+> +let
+> +  cfg = config.services.prometheus.exporters.unbound;
+> +in
+> +{
+> +  port = 9167;
+> +  extraOpts = {
+> +    fetchType = mkOption {
+> +      type = types.enum [ "shm" "tcp" "uds" ];
 
-https://github.com/clayrisser/sphinx-markdown-parser/issues/35
+> I'd prefer to remove "shm" from this enum. Otherwise the --shm-key parameter should also be exposed by the module, ideally with an assertion that a key for the memory segment is specified
+
+Makes sense. Removed for now.
+
+> Hmm, I see that there are also parameters missing from the module for tcp mode, which are as essential for successful startup as --control-interface is for uds mode.
+
+Renamed that option so that it can be reused.
