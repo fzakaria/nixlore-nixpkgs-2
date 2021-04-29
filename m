@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rset: init at 2.1
-Date: Thu, 29 Apr 2021 02:54:19 +0000
-Message-ID: <120595.rc622699680@nixpkgs.nixlore.dev>
-In-Reply-To: <120595.patch.e17b57ad75fb@nixpkgs.nixlore.dev>
-References: <120595@nixpkgs.nixlore.dev> <120595.patch.e17b57ad75fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] docs: expand explanation of patchShebangs hook
+Date: Thu, 29 Apr 2021 03:15:06 +0000
+Message-ID: <121015.rc622705621@nixpkgs.nixlore.dev>
+In-Reply-To: <121015.patch.b7b86c4f548d@nixpkgs.nixlore.dev>
+References: <121015@nixpkgs.nixlore.dev> <121015.patch.b7b86c4f548d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120595#discussion_r622699680
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121015#discussion_r622705621
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/rset/default.nix b/pkgs/tools/admin/rset/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  patches = [ ./paths.patch ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace rset.c \
-> +      --replace @ssh@       ${openssh}/bin/ssh \
-> +      --replace @miniquark@ $out/bin/miniquark \
-> +      --replace @rinstall@  $out/bin/rinstall \
-> +      --replace @rsub@      $out/bin/rsub
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -77,7 +77,7 @@ where the builder can do anything it wants, but typically starts with
+>  source $stdenv/setup
+>  ```
+>  
+> -to let `stdenv` set up the environment (e.g., process the `buildInputs`). If you want, you can still use `stdenv`’s generic builder:
+> +to let `stdenv` set up the environment (e.g., set an empty `PATH`, process the `buildInputs`). If you want, you can still use `stdenv`’s generic builder:
 
-Can we also just replace the bare binary names or does this cause issues?
+This makes it sound too much like something else populates the `PATH` IMO.
