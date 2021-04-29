@@ -1,25 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opusfile: fix windows compilation
-Date: Thu, 29 Apr 2021 23:50:46 +0000
-Message-ID: <120912.rc623497587@nixpkgs.nixlore.dev>
-In-Reply-To: <120912.patch.e1b933ccdc67@nixpkgs.nixlore.dev>
-References: <120912@nixpkgs.nixlore.dev> <120912.patch.e1b933ccdc67@nixpkgs.nixlore.dev>
+Date: Thu, 29 Apr 2021 23:52:14 +0000
+Message-ID: <120912.c829702884@nixpkgs.nixlore.dev>
+In-Reply-To: <120912@nixpkgs.nixlore.dev>
+References: <120912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120912#discussion_r623497587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120912#issuecomment-829702884
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libopus/default.nix b/pkgs/development/libraries/libopus/default.nix
-> @@ -24,6 +24,6 @@ stdenv.mkDerivation {
->      description = "Open, royalty-free, highly versatile audio codec";
->      license = lib.licenses.bsd3;
->      homepage = "https://www.opus-codec.org/";
-> -    platforms = platforms.unix;
-> +    platforms = with platforms; unix ++ windows;
+> Oh, I also split `name` into `pname` and `version`, because that's a thing we're doing now, right?
 
-```suggestion
-    platforms = platforms.all;
-```
+Yes.
+
+> And I added myself as maintainer, because my understanding is packages aren't supposed to go maintainerless. I have almost no knowledge of opusfile though.
+
+That is not a per say requirement. It is an advantage but mostly we need people that want the package to work and fix bugs when dependencies change.
