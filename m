@@ -1,36 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysma: 0.4.1 -> 0.4.3
-Date: Thu, 29 Apr 2021 08:06:20 +0000
-Message-ID: <121134.patch.b3d2e6c7ea8d@nixpkgs.nixlore.dev>
-In-Reply-To: <121134@nixpkgs.nixlore.dev>
-References: <121134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] maintainers/teams: add gcc
+Date: Thu, 29 Apr 2021 08:07:40 +0000
+Message-ID: <121135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121134/commits/b3d2e6c7ea8de3c6dbad216935e2f1d1634e4461
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121135
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysma/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/python-modules/pysma/default.nix b/pkgs/development/python-modules/pysma/default.nix
-index 39941242f1d9..55b6b7278450 100644
---- a/pkgs/development/python-modules/pysma/default.nix
-+++ b/pkgs/development/python-modules/pysma/default.nix
-@@ -9,11 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "pysma";
--  version = "0.4.1";
-+  version = "0.4.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "da4bed38aba52fa097694bda15c7fd80ca698d9352e71a63bc29092d635de54d";
-+    sha256 = "sha256-vriMnJFS7yfTyDT1f4sx1xEBTQjqc4ZHmkdHp1vcd+Q=";
-   };
- 
-   propagatedBuildInputs = [
+For many GCC packages, I am listed as the sole maintainer. This is only because I've updated GCC in the past and added myself as a maintainer. I propose we change this to people who do actually regularly work on GCC (I'd be fine being in this team, but definitely not as the sole maintainer)
+
+People who frequently work on GCC according to `git log --since "2 years" --format="for
+mat:%aN" ./pkgs/development/compilers/gcc | sort | uniq -c | sort -n`:
+
+- [x] @Ericson2314 
+- [x] @vcunat 
+- [ ] @matthewbauer 
+- [x] @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121135
+base-commit: 4f51b501fe6c6bd19fdefae272a42f16820f3cdd
