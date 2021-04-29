@@ -1,34 +1,31 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] Add meta.mainProgram to multiple packages
-Date: Thu, 29 Apr 2021 15:46:30 +0000
-Message-ID: <121170@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] google-chrome*: add meta.mainProgram
+Date: Thu, 29 Apr 2021 15:46:31 +0000
+Message-ID: <121170.patch.a4895f71832e@nixpkgs.nixlore.dev>
+In-Reply-To: <121170@nixpkgs.nixlore.dev>
+References: <121170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121170/commits/a4895f71832ef6fdb0a284f8a98be0559bd0a1af
 X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is an attribute used by [`nix run`](https://nixos.org/manual/nix/unstable/command-ref/new-cli/nix3-run.html#description) to customize the main program of a package.
-
-For example, `pkgs.neovim` provides a `bin/nvim` executable which users would (almost certainly) prefer `nix run` to execute instead of a non-existing `bin/neovim`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121170
-base-commit: 5ef56ad9f17993bda954e5c0527984b3d6fa570a
+ .../applications/networking/browsers/google-chrome/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
+index d903cb3c0831..b242e8a77266 100644
+--- a/pkgs/applications/networking/browsers/google-chrome/default.nix
++++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
+@@ -161,5 +161,8 @@ in stdenv.mkDerivation {
+     # will try to merge PRs and respond to issues but I'm not actually using
+     # Google Chrome.
+     platforms = [ "x86_64-linux" ];
++    mainProgram =
++      if (channel == "dev") then "google-chrome-unstable"
++      else "google-chrome-${channel}";
+   };
+ }
