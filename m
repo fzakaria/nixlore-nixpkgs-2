@@ -1,62 +1,41 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "madonius" <madonius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cxxtest: build using python3
-Date: Thu, 29 Apr 2021 18:31:35 +0000
-Message-ID: <121179.c829492510@nixpkgs.nixlore.dev>
-In-Reply-To: <121179@nixpkgs.nixlore.dev>
-References: <121179@nixpkgs.nixlore.dev>
+Subject: SHA Sum of Ideamaker no longer correct
+Date: Thu, 29 Apr 2021 18:40:25 +0000
+Message-ID: <121185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121179#issuecomment-829492510
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121185
+X-GitHub-Login: madonius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121179` at 7c938486 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages failed to build:
-
-- zyn-fusion <https://gist.github.com/66e2a1e42a0720893599b30753527230> (zynaddsubfx)
-- zynaddsubfx-fltk <https://gist.github.com/dc76daab8ca86fc0aff4a7c3e1919c90>
-- zynaddsubfx-ntk <https://gist.github.com/4af802527cde9d26756a87f1c448f01e>
-
-  1 package built successfully:
-
-- cxxtest
-
-  1 suggestion:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/libraries/cxxtest/default.nix:40:0:
+**Describe the bug**
+Trying to install ideamaker yields:
 ```
-   |
-40 |     description = "Unit testing framework for C++";
-   | ^
+hash mismatch in fixed-output derivation '/nix/store/xvqih5s9b7m5zpclac6zizib4apkv1yl-ideaMaker_4.0.1.4802-ubuntu_amd64.deb':
+  wanted: sha256:0a1jcakdglcr4kz0kyq692dbjk6aq2yqcp3i6gzni91k791h49hp
+  got:    sha256:1rs8b0l97anz6xhj5nfg4js1npjidyzfiirbdxgggz4mm5lc9qdx
 ```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-shell -I nixpkgs=channel:nixpkgs-unstable -p ideamaker`
 
---------
+**Expected behavior**
+Ideamaker is being installed
 
-Result of `nixpkgs-review pr 121179` at 7c938486 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Notify maintainers**
+@lovesegfault
 
-  4 packages built successfully:
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.111, NixOS, 20.09.3970.c6f0d282ae4 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(madonius): `"home-manager-20.09, nixpkgs-20.09.3888.4263ba5e133, nixpkgs-unstable-21.05pre283965.665a613811e, sops-nix"`
+ - channels(root): `"nixos-20.09.3970.c6f0d282ae4, sops-nix, unstable-21.05pre281538.9e377a6ce42"`
+ - nixpkgs: `/home/madonius/.nix-defexpr/channels/nixpkgs`
 
-- cxxtest
-- zyn-fusion (zynaddsubfx)
-- zynaddsubfx-fltk
-- zynaddsubfx-ntk
-
-  1 suggestion:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/libraries/cxxtest/default.nix:40:0:
-```
-   |
-40 |     description = "Unit testing framework for C++";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/121185
