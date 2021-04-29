@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/zigbee2mqtt: apply rfc42 and harden systemd unit
-Date: Thu, 29 Apr 2021 19:21:02 +0000
-Message-ID: <120529.c829522870@nixpkgs.nixlore.dev>
-In-Reply-To: <120529@nixpkgs.nixlore.dev>
-References: <120529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hunter: init at 1.3.5
+Date: Thu, 29 Apr 2021 20:07:37 +0000
+Message-ID: <120084.c829561486@nixpkgs.nixlore.dev>
+In-Reply-To: <120084@nixpkgs.nixlore.dev>
+References: <120084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120529#issuecomment-829522870
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120084#issuecomment-829561486
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try and disable `PrivateUsers`, it might interfere with the assigned dialout group. I might move the group into `SupplementaryGroups`.
+Any news on this? Should I run ofborg again?
