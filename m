@@ -1,35 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.ha-ffmpeg: add pythonImportsChecks
-Date: Thu, 29 Apr 2021 18:52:18 +0000
-Message-ID: <121187.patch.b33572a49f1c@nixpkgs.nixlore.dev>
-In-Reply-To: <121187@nixpkgs.nixlore.dev>
-References: <121187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano: 5.6.1 -> 5.7
+Date: Thu, 29 Apr 2021 19:07:09 +0000
+Message-ID: <121158.c829514424@nixpkgs.nixlore.dev>
+In-Reply-To: <121158@nixpkgs.nixlore.dev>
+References: <121158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121187/commits/b33572a49f1c246acd8d1ae1266ea3b2616c5d5c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121158#issuecomment-829514424
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ha-ffmpeg/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+@Synthetica9 it surely is. I meant to reference https://lists.gnu.org/archive/html/info-gnu/2021-04/msg00013.html
 
-diff --git a/pkgs/development/python-modules/ha-ffmpeg/default.nix b/pkgs/development/python-modules/ha-ffmpeg/default.nix
-index ce1e8a9d2377..9fd1295733c4 100644
---- a/pkgs/development/python-modules/ha-ffmpeg/default.nix
-+++ b/pkgs/development/python-modules/ha-ffmpeg/default.nix
-@@ -17,6 +17,12 @@ buildPythonPackage rec {
-   # only manual tests
-   doCheck = false;
- 
-+  pythonImportsCheck = [
-+    "haffmpeg.camera"
-+    "haffmpeg.sensor"
-+    "haffmpeg.tools"
-+  ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/pvizeli/ha-ffmpeg";
-     description = "Library for home-assistant to handle ffmpeg";
+I have updated in the commit message as well.
