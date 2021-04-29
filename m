@@ -1,27 +1,32 @@
-From: "seb314" <seb314@users.noreply.github.com>
+From: "Pablo1107" <Pablo1107@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] matrix-commander: init at unstable-2021-04-18
-Date: Thu, 29 Apr 2021 21:00:07 +0000
-Message-ID: <119895.rc623394536@nixpkgs.nixlore.dev>
-In-Reply-To: <119895.rc621192778@nixpkgs.nixlore.dev>
-References: <119895@nixpkgs.nixlore.dev> <119895.rc621192778@nixpkgs.nixlore.dev>
+Subject: Re: gnome-control-center installed brakes wayland programs
+Date: Thu, 29 Apr 2021 21:11:32 +0000
+Message-ID: <119769.c829599259@nixpkgs.nixlore.dev>
+In-Reply-To: <119769@nixpkgs.nixlore.dev>
+References: <119769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119895#discussion_r623394536
-X-GitHub-Login: seb314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119769#issuecomment-829599259
+X-GitHub-Login: Pablo1107
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix b/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    cp $src/matrix-commander.py $out/bin/matrix-commander
-> +    chmod +x $out/bin/matrix-commander
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Simple but convenient CLI-based Matrix client app for sending and receiving";
-> +    homepage = "https://github.com/8go/matrix-commander";
-> +    license = licenses.gpl3;
+> Same issue here:
+> I can't run any nix installed program.
+> I use GNOME 3 with Wayland on archlinux.
+> VGA: AMD RX 5700XT
+> 
+> ```
+>  - system: `"x86_64-linux"`
+>  - host os: `Linux 5.11.16-arch1-1, Arch Linux, noversion`
+>  - multi-user?: `yes`
+>  - sandbox: `yes`
+>  - version: `nix-env (Nix) 2.3.6`
+>  - channels(root): `"nixpkgs-20.09pre238494.96745f02283"`
+>  - channels(archio): `"nixpkgs-21.05pre283554.d9448c95c5d"`
+>  - channels(lvg0): `"nixpkgs-21.03pre256488.b3abbd61f52"`
+>  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+> ```
 
-ok, added a note in [1331ee3](https://github.com/NixOS/nixpkgs/pull/119895/commits/1331ee3fae7930840714173a3bdec79a528ec54b)
+Did you installed GNOME through Nix or Pacman?
