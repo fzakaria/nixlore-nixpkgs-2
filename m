@@ -1,19 +1,17 @@
-From: "howdoicomputer" <howdoicomputer@users.noreply.github.com>
+From: "alexeicolin" <alexeicolin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: There isn't a clear canonical way to refer to a specific package version.
-Date: Thu, 29 Apr 2021 00:14:58 +0000
-Message-ID: <93327.c828860217@nixpkgs.nixlore.dev>
+Date: Thu, 29 Apr 2021 00:54:52 +0000
+Message-ID: <93327.c828875088@nixpkgs.nixlore.dev>
 In-Reply-To: <93327@nixpkgs.nixlore.dev>
 References: <93327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-828860217
-X-GitHub-Login: howdoicomputer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-828875088
+X-GitHub-Login: alexeicolin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I'm new to NixOS and am trying to build a vmware appliance that contains a working development environment. This is my first exposure to Nix and is a side project that is intended to help me learn as well as potentially solve a real business need at work. I've read through this thread and through the other thread (well, not a full read because I don't have hours) and I'm still confused.
+>  I don't care if it takes 30Gb of storage, 13 hours of compiling from source, I just want the code to be 100% immune to bit-rot.
 
-If I want to install Terraform 0.11.14 and Terraform 0.14.X and then switch between them... how do I do that? Do I continue to use tooling like `asdf`? Do I curl binaries and put them in my $PATH like the caveman days? The Terraform package in the NixOS packages doesn't even have a 0.14. Do I write my own modules? Does NixOS not fit my use case? 
-
-I'm not an intelligent man. What is the simplest answer to this question for Nix/NixOS?
+Exactly my use case, too. Gentoo Prefix has been fulfilling this use case well for me successfully. Especially, coupled with git-lfs where I store the source tarballs. A complete self-contained system with versions of everything clear and frozen and everything built from source, just add a kernel (even macOS Darwin is supported). Portage supports whatever set of versions you want to leave exposed as options without any VCS archeology. Excuse the marketing.
