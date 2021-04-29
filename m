@@ -1,17 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bind: 9.16.13 -> 9.16.15
-Date: Thu, 29 Apr 2021 01:41:49 +0000
-Message-ID: <121106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bind: 9.16.13 -> 9.16.15
+Date: Thu, 29 Apr 2021 01:41:50 +0000
+Message-ID: <121106.patch.84b65960985d@nixpkgs.nixlore.dev>
+In-Reply-To: <121106@nixpkgs.nixlore.dev>
+References: <121106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121106/commits/84b65960985d578741a1de6e94caa42561aa301d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 https://kb.isc.org/docs/cve-2021-25214
 
@@ -20,25 +19,25 @@ https://kb.isc.org/docs/cve-2021-25215
 https://kb.isc.org/docs/cve-2021-25216
 
 Fixes: CVE-2021-25214, CVE-2021-25215, CVE-2021-25216
-
-In 20.09 we have 9.14, which is sadly not a supported release, so we have to fish the commit log for the relevant patches.  They are not mentioned in the KB, but there are patches for 9.11.x and 9.16.x mentioned on oss-security.
-
-https://www.openwall.com/lists/oss-security/2021/04/29/1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121106
-base-commit: ce93de4f62940d9081ed441507ea10197f6f88cd
+ pkgs/servers/dns/bind/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
+index 5077ff98ecfa..99366d244395 100644
+--- a/pkgs/servers/dns/bind/default.nix
++++ b/pkgs/servers/dns/bind/default.nix
+@@ -10,11 +10,11 @@ assert enablePython -> python3 != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "bind";
+-  version = "9.16.13";
++  version = "9.16.15";
+ 
+   src = fetchurl {
+     url = "https://downloads.isc.org/isc/bind9/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-pUzHk/pbabNfYQ8glXYPgjjf9c/VJBn37hycIn2kzAg=";
++    sha256 = "0fbqisrh84f8wszm94cqp7v8q9r7pql3qyzbay7vz9vqv0rg9dlq";
+   };
+ 
+   outputs = [ "out" "lib" "dev" "man" "dnsutils" "host" ];
