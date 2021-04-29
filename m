@@ -1,27 +1,16 @@
-From: "tuxinaut" <tuxinaut@users.noreply.github.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lychee: 0.5.0 -> 0.7.0
-Date: Thu, 29 Apr 2021 11:16:36 +0000
-Message-ID: <119902.rc622952919@nixpkgs.nixlore.dev>
-In-Reply-To: <119902.rc616868760@nixpkgs.nixlore.dev>
-References: <119902@nixpkgs.nixlore.dev> <119902.rc616868760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nextcloud: add option to set datadir and extensions
+Date: Thu, 29 Apr 2021 11:25:11 +0000
+Message-ID: <119638.c829149397@nixpkgs.nixlore.dev>
+In-Reply-To: <119638@nixpkgs.nixlore.dev>
+References: <119638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119902#discussion_r622952919
-X-GitHub-Login: tuxinaut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119638#issuecomment-829149397
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/lychee/default.nix b/pkgs/tools/networking/lychee/default.nix
-> @@ -7,16 +7,16 @@
-> [...]
-> +    rev = "f7f9485be0dc9435cee302cc49bb7f8a705fdff8";
-> +    sha256 = "0kpwpbv0dqb0p4bxjlcjas6x1n91rdsvy2psrc1nyr1sh6gb1q5j";
->    };
->  
-> -  cargoSha256 = "08y2wpm2qgm2jsy257b2p2anxy4q3bj2kfdr5cnb6wnaz9g4ypq2";
-> +  cargoSha256 = "1b915zkg41n3azk4hhg6fgc83n7iq8p7drvdyil2m2a4qdjvp9r3";
->  
->    nativeBuildInputs = [ pkg-config ];
-
-I will give it a try :+1:
+Yes, I updated the calender app this morning and installed phonetrack last month.
+But it is true that I need to check how this behaves if there are migrations (if there even is such a thing).
