@@ -1,19 +1,15 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnome3.gpaste: 3.38.5 -> 3.38.6
-Date: Wed, 28 Apr 2021 08:26:43 +0000
-Message-ID: <115942.r646740314@nixpkgs.nixlore.dev>
+Date: Thu, 29 Apr 2021 00:39:42 +0000
+Message-ID: <115942.merged.1619656782@nixpkgs.nixlore.dev>
 In-Reply-To: <115942@nixpkgs.nixlore.dev>
 References: <115942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115942#pullrequestreview-646740314
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115942
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good
-
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+Merged into master as 2cc8252ba583c3dd3d5142c8f52be36ca08638e8.
