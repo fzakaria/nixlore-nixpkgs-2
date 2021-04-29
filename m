@@ -1,63 +1,126 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "eyjhb" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/bind: refactor zones from a list to attrset
-Date: Thu, 29 Apr 2021 15:56:39 +0000
-Message-ID: <121172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/bind: refactor zones from a list to attrset
+Date: Thu, 29 Apr 2021 15:56:40 +0000
+Message-ID: <121172.patch.757a455ddeea@nixpkgs.nixlore.dev>
+In-Reply-To: <121172@nixpkgs.nixlore.dev>
+References: <121172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121172/commits/757a455ddeea43e24bbf3a8258fe5994b4fde10b
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Having `services.bind.zones` as a list instead of a attrset, means that it is hard to make any changes.
-I have been using Nixus which does some fun DNS stuff here - https://github.com/Infinisil/nixus/blob/master/modules/dns.nix#L176-L184
-
-Now if I want to add slaves to that, ie. `dk-hostmaster`, then I can't do that in any easy way.
-This PR should clean that up!
-
-I have tested it as good as I can.
-
-Just an example, which is a very very very bad one, seeing as this could be a `let ... in ...`, but keep the Nixus example in mind instead (ie. think of it, as I am adding dk-hostmaster as a slave to my slave.dk demain).
-```nix
-{ config, pkgs, lib, ... }:
-
-{
-  services.bind = {
-    extraConfig = ''
-      acl dk-hostmaster {
-        193.163.102.6;2a01:630::40:3:4:5:6;
-      };
-    '';
-    zones = {
-      "main" = {
-        name = "mainsite.dk";
-        master = true;
-        file = config.services.bind.zones."slave.dk".file;
-      };
-      "slave.dk" = {
-        slaves = [ "dk-hostmaster" ];
-        file = /etc/something/something/zone.txt;
-      };
-    };
-  };
-}
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This commit uses coercedTo to make zones a attrset instead of list.
+Makes it easier to access/change zones in multiple places.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121172
-base-commit: cc3609a59c16e4104c6cae987123885b57cd997c
+ nixos/modules/services/networking/bind.nix | 78 ++++++++++++----------
+ 1 file changed, 42 insertions(+), 36 deletions(-)
+
+diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
+index e507e8ce9eeb..b73b2b626859 100644
+--- a/nixos/modules/services/networking/bind.nix
++++ b/nixos/modules/services/networking/bind.nix
+@@ -8,32 +8,37 @@ let
+ 
+   bindUser = "named";
+ 
+-  bindZoneOptions = {
+-    name = mkOption {
+-      type = types.str;
+-      description = "Name of the zone.";
+-    };
+-    master = mkOption {
+-      description = "Master=false means slave server";
+-      type = types.bool;
+-    };
+-    file = mkOption {
+-      type = types.either types.str types.path;
+-      description = "Zone file resource records contain columns of data, separated by whitespace, that define the record.";
+-    };
+-    masters = mkOption {
+-      type = types.listOf types.str;
+-      description = "List of servers for inclusion in stub and secondary zones.";
+-    };
+-    slaves = mkOption {
+-      type = types.listOf types.str;
+-      description = "Addresses who may request zone transfers.";
+-      default = [];
+-    };
+-    extraConfig = mkOption {
+-      type = types.str;
+-      description = "Extra zone config to be appended at the end of the zone section.";
+-      default = "";
++  bindZoneCoerce = list: builtins.listToAttrs (lib.forEach list (zone: { name = zone.name; value = zone; }));
++
++  bindZoneOptions = { name, config, ... }: {
++    options = {
++      name = mkOption {
++        type = types.str;
++        default = name;
++        description = "Name of the zone.";
++      };
++      master = mkOption {
++        description = "Master=false means slave server";
++        type = types.bool;
++      };
++      file = mkOption {
++        type = types.either types.str types.path;
++        description = "Zone file resource records contain columns of data, separated by whitespace, that define the record.";
++      };
++      masters = mkOption {
++        type = types.listOf types.str;
++        description = "List of servers for inclusion in stub and secondary zones.";
++      };
++      slaves = mkOption {
++        type = types.listOf types.str;
++        description = "Addresses who may request zone transfers.";
++        default = [];
++      };
++      extraConfig = mkOption {
++        type = types.str;
++        description = "Extra zone config to be appended at the end of the zone section.";
++        default = "";
++      };
+     };
+   };
+ 
+@@ -84,7 +89,7 @@ let
+                 ${extraConfig}
+               };
+             '')
+-          cfg.zones }
++          (attrValues cfg.zones) }
+     '';
+ 
+ in
+@@ -153,18 +158,19 @@ in
+ 
+       zones = mkOption {
+         default = [];
+-        type = types.listOf (types.submodule [ { options = bindZoneOptions; } ]);
++        type = with types; coercedTo (listOf attrs) bindZoneCoerce (attrsOf (types.submodule bindZoneOptions));
+         description = "
+           List of zones we claim authority over.
+         ";
+-        example = [{
+-          name = "example.com";
+-          master = false;
+-          file = "/var/dns/example.com";
+-          masters = ["192.168.0.1"];
+-          slaves = [];
+-          extraConfig = "";
+-        }];
++        example = {
++          "example.com" = {
++            master = false;
++            file = "/var/dns/example.com";
++            masters = ["192.168.0.1"];
++            slaves = [];
++            extraConfig = "";
++          };
++        };
+       };
+ 
+       extraConfig = mkOption {
