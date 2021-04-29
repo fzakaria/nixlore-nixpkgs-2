@@ -1,32 +1,43 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prs: 0.2.9 -> 0.2.10
-Date: Thu, 29 Apr 2021 14:10:50 +0000
-Message-ID: <121163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prs: 0.2.9 -> 0.2.10
+Date: Thu, 29 Apr 2021 14:10:51 +0000
+Message-ID: <121163.patch.12a07ce3d138@nixpkgs.nixlore.dev>
+In-Reply-To: <121163@nixpkgs.nixlore.dev>
+References: <121163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121163/commits/12a07ce3d138077b0a0d4b0a4c282848f5cfb608
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://gitlab.com/timvisee/prs/-/blob/v0.2.10/CHANGELOG.md#0210-2021-04-29
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121163
-base-commit: 1247a390c04e1e193e879f4453720cc88062293a
+ pkgs/tools/security/prs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/prs/default.nix b/pkgs/tools/security/prs/default.nix
+index 1b705241458f..42332e40cc3b 100644
+--- a/pkgs/tools/security/prs/default.nix
++++ b/pkgs/tools/security/prs/default.nix
+@@ -13,16 +13,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "prs";
+-  version = "0.2.9";
++  version = "0.2.10";
+ 
+   src = fetchFromGitLab {
+     owner = "timvisee";
+     repo = "prs";
+     rev = "v${version}";
+-    sha256 = "sha256-9qaRhTfdppU72w8jDwD1e8ABuGG+9GyrRIUVsry4Vos=";
++    sha256 = "sha256-czGyBdy4emw7bUV6Nn+k+fJm+JqR6o0TEEUuIbEsml4=";
+   };
+ 
+-  cargoSha256 = "sha256-j+kyllMcYj7/Ig5ho548L1wW+TtuQOc/zkxT6SNNN6w=";
++  cargoSha256 = "sha256-jnBYuk7uvnbvT2OQ35DJk6WIUSqJiZCvsmpSIxw9X1U=";
+ 
+   postPatch = ''
+     # The GPGME backend is recommended
