@@ -1,36 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/tests/pinnwand: add negative-test for the reaper
-Date: Thu, 29 Apr 2021 21:55:39 +0000
-Message-ID: <121209.patch.7b2bc43dba0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/tests/pinnwand: use wait_for_open_port instead of direct sockstat call
+Date: Thu, 29 Apr 2021 21:55:40 +0000
+Message-ID: <121209.patch.b208338c3669@nixpkgs.nixlore.dev>
 In-Reply-To: <121209@nixpkgs.nixlore.dev>
 References: <121209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121209/commits/7b2bc43dba0f705987cc8c1f35620a4021838ac8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121209/commits/b208338c3669648f03e7dda5d4107e5e79993907
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reaper, at this point, should not delete a freshly created paste.
 ---
- nixos/tests/pinnwand.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ nixos/tests/pinnwand.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/tests/pinnwand.nix b/nixos/tests/pinnwand.nix
-index 7f6075c3c742..dc8c2744a81f 100644
+index dc8c2744a81f..0391c4133111 100644
 --- a/nixos/tests/pinnwand.nix
 +++ b/nixos/tests/pinnwand.nix
-@@ -75,6 +75,12 @@ in
-         if line.startswith("Removal link:"):
-             removal_link = line.split(":", 1)[1]
+@@ -61,7 +61,7 @@ in
+     client.wait_until_succeeds("ping -c1 server")
  
-+
-+    # start the reaper, it shouldn't do anything meaningful here
-+    server.systemctl("start pinnwand-reaper.service")
-+    server.wait_until_fails("systemctl is-active -q pinnwand-reaper.service")
-+    server.log(server.execute("journalctl -u pinnwand-reaper -e --no-pager")[1])
-+
-     # check whether paste matches what we sent
-     client.succeed(f"curl {raw_url} > /tmp/machine-id")
-     client.succeed("diff /tmp/machine-id /etc/machine-id")
+     # make sure pinnwand is listening
+-    server.wait_until_succeeds("ss -lnp | grep ${toString port}")
++    server.wait_for_open_port(${toString port})
+ 
+     # send the contents of /etc/machine-id
+     response = client.succeed("steck paste /etc/machine-id")
