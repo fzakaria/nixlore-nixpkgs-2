@@ -1,46 +1,20 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 90.0.4430.85 -> 90.0.4430.93
-Date: Thu, 29 Apr 2021 12:08:22 +0000
-Message-ID: <121150.patch.dbfd9c494227@nixpkgs.nixlore.dev>
-In-Reply-To: <121150@nixpkgs.nixlore.dev>
-References: <121150@nixpkgs.nixlore.dev>
+Subject: Re: Linux 5.10 can't be booted by Xen pvgrub2
+Date: Thu, 29 Apr 2021 12:11:10 +0000
+Message-ID: <121087.c829186807@nixpkgs.nixlore.dev>
+In-Reply-To: <121087@nixpkgs.nixlore.dev>
+References: <121087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121150/commits/dbfd9c4942272783907289dfaa785683342db205
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121087#issuecomment-829186807
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+The error is:
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index e5bcab4740e7..a87c6c1c06fb 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -44,9 +44,9 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "90.0.4430.85",
--    "sha256": "08j9shrc6p0vpa3x7av7fj8wapnkr7h6m8ag1gh6gaky9d6mki81",
--    "sha256bin64": "0li9w6zfsmx5r90jm5v5gfv3l2a76jndg6z5jvb9yx9xvrp9gpir",
-+    "version": "90.0.4430.93",
-+    "sha256": "0zimr975vp0v12zz1nqjwag3f0q147wrmdhpzgi4yf089rgwfbjk",
-+    "sha256bin64": "1vifcrrfv69i0q7qnnml43xr0c20bi22hfw6lygq3k2x70zdzgl6",
-     "deps": {
-       "gn": {
-         "version": "2021-02-09",
-@@ -55,8 +55,8 @@
-         "sha256": "1941bzg37c4dpsk3sh6ga3696gpq6vjzpcw9rsnf6kdr9mcgdxvn"
-       },
-       "ungoogled-patches": {
--        "rev": "90.0.4430.85-1",
--        "sha256": "04nrx6fgkizmza50xj236m4rb1j8yaw0cw5790df1vlmbsc81667"
-+        "rev": "90.0.4430.93-1",
-+        "sha256": "11adnd96iwkkri3yyzvxsq43gqsc12fvd87rvqqflj0irrdk98a0"
-       }
-     }
-   }
+```
+error: not a xen image.
+error: you need to load the kernel first.
+```
