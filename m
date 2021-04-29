@@ -1,29 +1,19 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "ryanorendorff" <ryanorendorff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode.fhs: add buildFHSUserEnv wrapped version
-Date: Mon, 26 Apr 2021 10:37:27 +0000
-Message-ID: <99968.rc620175911@nixpkgs.nixlore.dev>
-In-Reply-To: <99968.rc619840419@nixpkgs.nixlore.dev>
-References: <99968@nixpkgs.nixlore.dev> <99968.rc619840419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyopencl: enable package build for macOS
+Date: Thu, 29 Apr 2021 07:44:41 +0000
+Message-ID: <99921.c829013333@nixpkgs.nixlore.dev>
+In-Reply-To: <99921@nixpkgs.nixlore.dev>
+References: <99921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99968#discussion_r620175911
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99921#issuecomment-829013333
+X-GitHub-Login: ryanorendorff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-> @@ -97,4 +99,64 @@ in
-> [...]
-> +
-> +    passthru = {
-> +      inherit executableName;
-> +      inherit (unwrapped) pname version; # for home-manager module
-> +    };
-> +
-> +    meta = meta // {
-> +      description = ''
+@SuperSandro2000 Fixed the ofborg eval error, which was due to the use of the alias `libGL_driver = mesa.drivers` (see [here](https://github.com/NixOS/nixpkgs/blob/ae96c292c0ead2fdabb6abc631cf3c869f4de3d6/pkgs/top-level/aliases.nix#L379)). There was a slight complication in just adding `mesa` driver as the function definition directly; there is a python package named `mesa`, so the driver `mesa` library was inaccessible due to name shadowing. I had to pass the mesa driver in through `callPackage` in the python modules top-level.
 
-> I think this is mostly subjective. If someone was searching using https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&query=vscode , then they would find both results. 
+Tested on macOS 11.3 with the test mentioned in the PR description. The demo runs successfully with the expected output.
 
-True, and this is also the use case for which I care. I'm imagining people clicking on `vscode`, reading the description, installing it, encountering bugs and not knowing that they should have looked at `vscode.fhs`.
+Thanks @rb2k for the suggestion on removing the alias reference.
