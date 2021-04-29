@@ -1,33 +1,31 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfsUnstable: mark compatible with 5.12 kernel
-Date: Thu, 29 Apr 2021 03:01:37 +0000
-Message-ID: <121113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfsUnstable: mark compatible with 5.12 kernel
+Date: Thu, 29 Apr 2021 03:01:38 +0000
+Message-ID: <121113.patch.8dfe8b531e3d@nixpkgs.nixlore.dev>
+In-Reply-To: <121113@nixpkgs.nixlore.dev>
+References: <121113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121113/commits/8dfe8b531e3dd52b06e7ea4c70a9531d27517586
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Allows zfsUnstable to be used with linux_testing (5.12-rcX)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121113
-base-commit: f9a4ee808351879b8dc9236f336228decb79ccd6
+ pkgs/os-specific/linux/zfs/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index adfd0cda8199..eac8409f21c4 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -207,7 +207,7 @@ in {
+ 
+   zfsUnstable = common {
+     # check the release notes for compatible kernels
+-    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.12";
++    kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.13";
+ 
+     # this package should point to a version / git revision compatible with the latest kernel release
+     version = "2.1.0-rc4";
