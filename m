@@ -1,10 +1,12 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cxxtest: build using python3
-Date: Thu, 29 Apr 2021 17:33:31 +0000
-Message-ID: <121179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cxxtest: build using python3
+Date: Thu, 29 Apr 2021 17:33:32 +0000
+Message-ID: <121179.patch.7c938486c874@nixpkgs.nixlore.dev>
+In-Reply-To: <121179@nixpkgs.nixlore.dev>
+References: <121179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121179/commits/7c938486c874d3b9a28d402a719b8d5765aab794
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,23 +28,57 @@ for parsing C++ code.
 When reviewing this do not be confused by the first test result line
 that says that zero tests have been ran. Tests are being executed in the
 postCheck phase (after compiling the test binary).
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121179
-base-commit: 0ad2f1e24e5f600df01b12972f73447737fc982e
+ pkgs/development/libraries/cxxtest/default.nix | 17 +++++++++++++----
+ pkgs/top-level/all-packages.nix                |  2 +-
+ 2 files changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/cxxtest/default.nix b/pkgs/development/libraries/cxxtest/default.nix
+index 3469cda3fc70..eaa13701482c 100644
+--- a/pkgs/development/libraries/cxxtest/default.nix
++++ b/pkgs/development/libraries/cxxtest/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonApplication, fetchFromGitHub }:
++{ lib, buildPythonApplication, fetchFromGitHub, ply }:
+ 
+ buildPythonApplication rec {
+   pname = "cxxtest";
+@@ -13,13 +13,22 @@ buildPythonApplication rec {
+ 
+   sourceRoot = "source/python";
+ 
++  propagatedBuildInputs = [
++    ply
++  ];
++
+   postCheck = ''
+-    python scripts/cxxtestgen --error-printer -o build/GoodSuite.cpp ../test/GoodSuite.h
+-    $CXX -I.. -o build/GoodSuite build/GoodSuite.cpp
+-    build/GoodSuite
++    python scripts/cxxtestgen --error-printer -o python3/build/GoodSuite.cpp ../test/GoodSuite.h
++    $CXX -I.. -o python3/build/GoodSuite python3/build/GoodSuite.cpp
++    python3/build/GoodSuite
++  '';
++
++  preInstall = ''
++    pushd python3
+   '';
+ 
+   postInstall = ''
++    popd
+     mkdir -p "$out/include"
+     cp -r ../cxxtest "$out/include"
+   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4ff218311e93..1241d94ff2eb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13485,7 +13485,7 @@ in
+ 
+   cxxopts = callPackage ../development/libraries/cxxopts { };
+ 
+-  cxxtest = python2Packages.callPackage ../development/libraries/cxxtest { };
++  cxxtest = python3Packages.callPackage ../development/libraries/cxxtest { };
+ 
+   cypress = callPackage ../development/web/cypress { };
+ 
