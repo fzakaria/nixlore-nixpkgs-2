@@ -1,34 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pysmappee: 0.2.23 -> 0.2.24
-Date: Thu, 29 Apr 2021 07:49:17 +0000
-Message-ID: <121132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pysmappee: 0.2.23 -> 0.2.24
+Date: Thu, 29 Apr 2021 07:49:18 +0000
+Message-ID: <121132.patch.0e0c0a904dee@nixpkgs.nixlore.dev>
+In-Reply-To: <121132@nixpkgs.nixlore.dev>
+References: <121132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121132/commits/0e0c0a904deee3c93455f81f639484ec2eb9a4f9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.2.24
-
-Change log: https://github.com/smappee/pysmappee/releases/tag/0.2.24
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121132
-base-commit: 7432c616f9b017b18a023a75d545b85f5c0dc73d
+ pkgs/development/python-modules/pysmappee/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pysmappee/default.nix b/pkgs/development/python-modules/pysmappee/default.nix
+index a3517ea87ec0..c845f1bf5f0d 100644
+--- a/pkgs/development/python-modules/pysmappee/default.nix
++++ b/pkgs/development/python-modules/pysmappee/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pysmappee";
+-  version = "0.2.23";
++  version = "0.2.24";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "smappee";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-vxCZzkngYnc+hD3gT1x7qAQTFjpmmgRU5F6cusNDNgk=";
++    sha256 = "sha256-M1qzwGf8q4WgkEL0nK1yjn3JSBbP7mr75IV45Oa+ypM=";
+   };
+ 
+   propagatedBuildInputs = [
