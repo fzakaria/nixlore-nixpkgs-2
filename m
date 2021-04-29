@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmwaw: 0.3.17 -> 0.3.18
-Date: Thu, 29 Apr 2021 15:58:24 +0000
-Message-ID: <121173.patch.c398cf6a06d3@nixpkgs.nixlore.dev>
-In-Reply-To: <121173@nixpkgs.nixlore.dev>
-References: <121173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cage: drop maintainership
+Date: Thu, 29 Apr 2021 16:01:50 +0000
+Message-ID: <121174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121173/commits/c398cf6a06d3188abdbf2ce6794f9a7e239c5d44
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121174
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libmwaw/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I cannot currently maintain this, as I don't have access to the hardware
+running it anymore.
 
-diff --git a/pkgs/development/libraries/libmwaw/default.nix b/pkgs/development/libraries/libmwaw/default.nix
-index 17e20e3d3997..1b8c30f9a8f5 100644
---- a/pkgs/development/libraries/libmwaw/default.nix
-+++ b/pkgs/development/libraries/libmwaw/default.nix
-@@ -3,11 +3,11 @@ let
-   s = # Generated upstream information
-   rec {
-     baseName="libmwaw";
--    version="0.3.17";
-+    version="0.3.18";
-     name="${baseName}-${version}";
--    hash="074ipcq9w7jbd5x316dzclddgia2ydw098ph9d7p3d713pmkf5cf";
--    url="mirror://sourceforge/libmwaw/libmwaw/libmwaw-0.3.17/libmwaw-0.3.17.tar.xz";
--    sha256="074ipcq9w7jbd5x316dzclddgia2ydw098ph9d7p3d713pmkf5cf";
-+    hash="sha256-/F0FFoD4AAvmT/68CwxYcWscm/BgA+w5k4exCdHtHg8=";
-+    url="mirror://sourceforge/libmwaw/libmwaw/libmwaw-0.3.18/libmwaw-0.3.18.tar.xz";
-+    sha256="sha256-/F0FFoD4AAvmT/68CwxYcWscm/BgA+w5k4exCdHtHg8=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Context: https://github.com/NixOS/nixpkgs/pull/119615#issuecomment-825678740
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121174
+base-commit: 5ef56ad9f17993bda954e5c0527984b3d6fa570a
