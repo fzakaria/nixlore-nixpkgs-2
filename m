@@ -1,55 +1,32 @@
 From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: aws-vault: missing xdg-open
-Date: Thu, 29 Apr 2021 13:01:11 +0000
-Message-ID: <121154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aws-vault: add wrapper and simple install check
+Date: Thu, 29 Apr 2021 13:02:17 +0000
+Message-ID: <121155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121155
 X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Due to missing dependency, browser page never opens during `login`
+###### Motivation for this change
+Closes #121154
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `❯ aws-vault login test_profile`
+###### Things done
 
-**Expected behavior**
-Browser page must open and authentication process finish.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-```bash
-❯ aws-vault login test_profile
-Opening the SSO authorization page in your default browser (use Ctrl-C to abort)
-https://<sso_URL>.amazonaws.com/?user_code=<CODE>
-```
-**Notify maintainers**
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```bash
- - system: `"x86_64-linux"`
- - host os: `Linux 5.11.14, NixOS, 21.05pre285574.8e4fe32876c (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210326_dd77f71`
- - channels(ymatsiuk): `""`
- - channels(root): `"nixos-21.05pre285574.8e4fe32876c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: aws-vault
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/121154
+GitHub: https://github.com/NixOS/nixpkgs/pull/121155
+base-commit: 2bd34a98af6bcb759030a9fba3a2565c65fe6725
