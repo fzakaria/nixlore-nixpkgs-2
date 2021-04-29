@@ -1,38 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyturbojpeg: 1.4.3 -> 1.5.0
-Date: Thu, 29 Apr 2021 18:15:50 +0000
-Message-ID: <121183.patch.52ef63a18062@nixpkgs.nixlore.dev>
-In-Reply-To: <121183@nixpkgs.nixlore.dev>
-References: <121183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flip-link: init at 0.1.3
+Date: Thu, 29 Apr 2021 18:15:51 +0000
+Message-ID: <121184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121183/commits/52ef63a180629e27316bbc9e38ee48b181c4de45
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121184
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lilohuang/PyTurboJPEG/releases/tag/v1.5.0
----
- pkgs/development/python-modules/pyturbojpeg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pyturbojpeg/default.nix b/pkgs/development/python-modules/pyturbojpeg/default.nix
-index abfc34e6481b..0011bc69bc56 100644
---- a/pkgs/development/python-modules/pyturbojpeg/default.nix
-+++ b/pkgs/development/python-modules/pyturbojpeg/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "pyturbojpeg";
--  version = "1.4.3";
-+  version = "1.5.0";
- 
-   src = fetchPypi {
-     pname = "PyTurboJPEG";
-     inherit version;
--    sha256 = "sha256-Q7KVfR9kA32QPQFWgSSCVB5sNOmSF8y5J4dmBc14jvg=";
-+    sha256 = "sha256-juy8gVqOXKSGGq+gOBO2BuJEL2RHjjCWJDrwRCvrZIE=";
-   };
- 
-   patches = [
+flip-link was missing from nixpkgs
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121184
+base-commit: addfd8811776586356e6805d00e30d1f20fb4e5d
