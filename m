@@ -1,15 +1,15 @@
-From: "clayrisser" <clayrisser@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.sphinx-markdown-parser: init at 0.2.4
-Date: Thu, 29 Apr 2021 19:12:33 +0000
-Message-ID: <120115.c829517775@nixpkgs.nixlore.dev>
-In-Reply-To: <120115@nixpkgs.nixlore.dev>
-References: <120115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/zigbee2mqtt: apply rfc42 and harden systemd unit
+Date: Thu, 29 Apr 2021 19:21:02 +0000
+Message-ID: <120529.c829522870@nixpkgs.nixlore.dev>
+In-Reply-To: <120529@nixpkgs.nixlore.dev>
+References: <120529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120115#issuecomment-829517775
-X-GitHub-Login: clayrisser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120529#issuecomment-829522870
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FlorianFranzen is there anything you need me to do to my package to help make this easier?
+Try and disable `PrivateUsers`, it might interfere with the assigned dialout group. I might move the group into `SupplementaryGroups`.
