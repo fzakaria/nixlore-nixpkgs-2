@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Cocoa to propagatedBuildInputs for tk
-Date: Mon, 26 Apr 2021 06:55:02 +0000
-Message-ID: <96267.c826559326@nixpkgs.nixlore.dev>
-In-Reply-To: <96267@nixpkgs.nixlore.dev>
-References: <96267@nixpkgs.nixlore.dev>
+Subject: Re: Jellyfin fails to transcode due to dependency error in libpng16
+Date: Thu, 29 Apr 2021 21:59:58 +0000
+Message-ID: <96321.c829623693@nixpkgs.nixlore.dev>
+In-Reply-To: <96321@nixpkgs.nixlore.dev>
+References: <96321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96267#issuecomment-826559326
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96321#issuecomment-829623693
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I'm encountering the same issue, how could I solve this, do I need to install `ffmpeg-full` from the unstable NixOS repo ?
