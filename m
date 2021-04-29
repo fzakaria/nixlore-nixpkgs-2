@@ -1,13 +1,13 @@
-From: "Fresheyeball" <Fresheyeball@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] add build target support
-Date: Thu, 29 Apr 2021 17:19:43 +0000
-Message-ID: <120249.rc623246686@nixpkgs.nixlore.dev>
+Date: Thu, 29 Apr 2021 17:25:27 +0000
+Message-ID: <120249.rc623250529@nixpkgs.nixlore.dev>
 In-Reply-To: <120249.rc619773920@nixpkgs.nixlore.dev>
 References: <120249@nixpkgs.nixlore.dev> <120249.rc619773920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120249#discussion_r623246686
-X-GitHub-Login: Fresheyeball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120249#discussion_r623250529
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  drv     = haskellPackages.callCabal2nix "haskell-setBuildTarget" ./. {};
 
-@cdepillabout I admit I am dependant on `callCabal2nix` and don't know how to do what you ask.
+`callCabal2nix` just runs `cabal2nix` and uses imports the resulting `.nix` source file. You can just generate that file once by running the program manually.
