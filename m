@@ -1,17 +1,32 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia_15: run test suite and mark as broken
-Date: Thu, 29 Apr 2021 09:12:36 +0000
-Message-ID: <121114.c829071537@nixpkgs.nixlore.dev>
-In-Reply-To: <121114@nixpkgs.nixlore.dev>
-References: <121114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.gym: 0.18.0 -> 0.18.1
+Date: Thu, 29 Apr 2021 09:15:12 +0000
+Message-ID: <121143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121114#issuecomment-829071537
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121143
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->I'm all for killing off 1.5 though as you suggest though. I don't think there will be too much reason to keep it around once 1.6 lands.
+###### Motivation for this change
+Update to latest upstream release 0.18.1 and fix build
 
-… which I think has landed in the branch, if not in the channel
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121143
+base-commit: f7dccd8e25a867c530857639d1ceb9edd6472c98
