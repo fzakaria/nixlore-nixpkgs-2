@@ -1,17 +1,17 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc10: 10.2 -> 10.3
-Date: Fri, 30 Apr 2021 15:55:35 +0000
-Message-ID: <119219.c830192263@nixpkgs.nixlore.dev>
-In-Reply-To: <119219@nixpkgs.nixlore.dev>
-References: <119219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] sourcehut: bump all versions
+Date: Fri, 30 Apr 2021 17:43:16 +0000
+Message-ID: <119517.c830255241@nixpkgs.nixlore.dev>
+In-Reply-To: <119517@nixpkgs.nixlore.dev>
+References: <119517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119219#issuecomment-830192263
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119517#issuecomment-830255241
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FWIW I've rebuilt a few thousand packages (my laptop config) on staging in the last few hours, and haven't noticed any other breakages, so it might just be that systemd was some weird edge case.
+Possibly a side-discussion: generally I try not to merge my own PRs. But in some cases where my knowledge of a PR is high it would be more efficient to iterate to go ahead. It’s helpful to have approvals from others to double-check things. Often (eg. for this and the parent service module PR) a PR can stall waiting for another less involved committer to build up enough knowledge to merge. 
 
-Thanks! I started doing the same, but then I had to stop so I could join a meeting...
+In such cases what do people think is the appropriate amount of review?
