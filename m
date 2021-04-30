@@ -1,55 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] backblaze-b2: 2.1.0 -> 2.4.0
-Date: Fri, 30 Apr 2021 09:58:03 +0000
-Message-ID: <121250.c829984021@nixpkgs.nixlore.dev>
-In-Reply-To: <121250@nixpkgs.nixlore.dev>
-References: <121250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postfix: 3.5.10 -> 3.6.0
+Date: Fri, 30 Apr 2021 09:59:09 +0000
+Message-ID: <121254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121250#issuecomment-829984021
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121254
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121250` at d347fca9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+###### Motivation for this change
+http://www.postfix.org/announcements/postfix-3.6.0.html
 
-- backblaze-b2 <https://gist.github.com/1ca662effa0b2e9e2a02208a909f8f1e>
+###### Things done
 
-  1 suggestion:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: unused-argument
-
-Unused argument: `fetchFromGitHub`.
-Near pkgs/development/tools/backblaze-b2/default.nix:1:3:
-```
-  |
-1 | { fetchFromGitHub, lib, python3Packages, setuptools_scm }:
-  |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
-
---------
-
-Result of `nixpkgs-review pr 121250` at d347fca9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- backblaze-b2 <https://gist.github.com/3030a6afa68afba1883e96aec9715c85>
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `fetchFromGitHub`.
-Near pkgs/development/tools/backblaze-b2/default.nix:1:3:
-```
-  |
-1 | { fetchFromGitHub, lib, python3Packages, setuptools_scm }:
-  |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121254
+base-commit: 86f37c18b44b29eb2db15552453875a77ddccf19
