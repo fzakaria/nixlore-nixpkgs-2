@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.astropy: unbreak multiple modules
-Date: Fri, 30 Apr 2021 12:43:53 +0000
-Message-ID: <120874.rc623847733@nixpkgs.nixlore.dev>
-In-Reply-To: <120874.patch.df52f5afb104@nixpkgs.nixlore.dev>
-References: <120874@nixpkgs.nixlore.dev> <120874.patch.df52f5afb104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfido2: 1.5.0 -> 1.7.0
+Date: Fri, 30 Apr 2021 12:46:24 +0000
+Message-ID: <120652.merged.1619786784@nixpkgs.nixlore.dev>
+In-Reply-To: <120652@nixpkgs.nixlore.dev>
+References: <120652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120874#discussion_r623847733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120652
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/radio_beam/default.nix b/pkgs/development/python-modules/radio_beam/default.nix
-> @@ -3,13 +3,12 @@
-> [...]
-> -, astropy-helpers
-> +, pytest-doctestplus
->  , scipy
->  }:
->  
->  buildPythonPackage rec {
-> -  pname = "radio_beam";
-> +  pname = "radio-beam";
-
-pname, dir and attr should match.
+Merged into staging as cf324a7f11d925ad8cfd4b381c3a50046a9591c3.
