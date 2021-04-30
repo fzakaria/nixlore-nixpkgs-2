@@ -1,12 +1,12 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] phoc: init at 0.7.0
-Date: Fri, 30 Apr 2021 02:31:54 +0000
-Message-ID: <121226.patch.53193ef71690@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] phosh: init at 0.10.2
+Date: Fri, 30 Apr 2021 02:31:55 +0000
+Message-ID: <121226.patch.6704ec57101e@nixpkgs.nixlore.dev>
 In-Reply-To: <121226@nixpkgs.nixlore.dev>
 References: <121226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121226/commits/53193ef71690039548c2f48c5a92af1217b82561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121226/commits/6704ec57101ecb0f74fc52fc7801632b524723cc
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,63 +16,84 @@ Co-authored-by: Blaž Hrastnik <blaz@mxxn.io>
 Co-authored-by: Jan Tojnar <jtojnar@gmail.com>
 Co-authored-by: Jordi Masip <jordi@masip.cat>
 ---
- pkgs/applications/misc/phoc/default.nix | 84 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  4 ++
- 2 files changed, 88 insertions(+)
- create mode 100644 pkgs/applications/misc/phoc/default.nix
+ .../window-managers/phosh/default.nix         | 158 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 160 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/phosh/default.nix
 
-diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
+diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
 new file mode 100644
-index 000000000000..6ef88fb07c65
+index 000000000000..95faee74dbc7
 --- /dev/null
-+++ b/pkgs/applications/misc/phoc/default.nix
-@@ -0,0 +1,84 @@
++++ b/pkgs/applications/window-managers/phosh/default.nix
+@@ -0,0 +1,158 @@
 +{ lib
 +, stdenv
 +, fetchFromGitLab
-+, fetchpatch
 +, meson
 +, ninja
 +, pkg-config
 +, python3
 +, wrapGAppsHook
-+, libinput
-+, gnome3
++, libhandy
++, libxkbcommon
++, pulseaudio
 +, glib
 +, gtk3
++, gnome3
++, gcr
++, pam
++, systemd
++, upower
 +, wayland
-+, libdrm
-+, libxkbcommon
-+, wlroots
++, dbus
++, xvfb_run
++, phoc
++, feedbackd
++, networkmanager
++, polkit
++, libsecret
++, writeText
 +}:
 +
 +let
-+  phocWlroots = wlroots.overrideAttrs (old: {
-+    patches = (old.patches or []) ++ [
-+      # Temporary fix. Upstream report: https://source.puri.sm/Librem5/phosh/-/issues/422
-+      (fetchpatch {
-+        name = "0001-Revert-layer-shell-error-on-0-dimension-without-anch.patch";
-+        url = "https://gitlab.alpinelinux.org/alpine/aports/-/raw/78fde4aaf1a74eb13a3f083cb6dfb29f578c3265/community/wlroots/0001-Revert-layer-shell-error-on-0-dimension-without-anch.patch";
-+        sha256 = "1zjn7mwdj21z0jsc2mz90cnrzk97yqkiq58qqgpjav4h4dgpfb38";
-+      })
-+      # To fix missing header `EGL/eglmesaext.h` dropped upstream
-+      (fetchpatch {
-+        name = "0002-stop-including-eglmesaext-h.patch";
-+        url = "https://github.com/swaywm/wlroots/commit/e18599b05e0f0cbeba11adbd489e801285470eab.patch";
-+        sha256 = "17ax4dyk0584yhs3lq8ija5bkainjf7psx9c9r50cr4jm9c0i37l";
-+      })
-+    ];
-+  });
++  gvc = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "GNOME";
++    repo = "libgnome-volume-control";
++    rev = "ae1a34aafce7026b8c0f65a43c9192d756fe1057";
++    sha256 = "0a4qh5pgyjki904qf7qmvqz2ksxb0p8xhgl2aixfbhixn0pw6saw";
++  };
++
++  executable = writeText "phosh" ''
++    PHOC_INI=@out@/share/phosh/phoc.ini
++    GNOME_SESSION_ARGS="--disable-acceleration-check --session=phosh --debug"
++
++    if [ -f /etc/phosh/phoc.ini ]; then
++      PHOC_INI=/etc/phosh/phoc.ini
++    elif  [ -f /etc/phosh/rootston.ini ]; then
++      # honor old configs
++      PHOC_INI=/etc/phosh/rootston.ini
++    fi
++
++    # Run gnome-session through a login shell so it picks
++    # variables from /etc/profile.d (XDG_*)
++    [ -n "$WLR_BACKENDS" ] || WLR_BACKENDS=drm,libinput
++    export WLR_BACKENDS
++    exec "${phoc}/bin/phoc" -C "$PHOC_INI" \
++      -E "bash -lc 'XDG_DATA_DIRS=$XDG_DATA_DIRS:\$XDG_DATA_DIRS ${gnome3.gnome-session}/bin/gnome-session $GNOME_SESSION_ARGS'"
++  '';
++
 +in stdenv.mkDerivation rec {
-+  pname = "phoc";
-+  version = "0.7.0";
++  pname = "phosh";
++  version = "0.10.2";
 +
 +  src = fetchFromGitLab {
 +    domain = "source.puri.sm";
 +    owner = "Librem5";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "0afiyr2slg38ksrqn19zygsmjy9k5bpwv6n7zjas3s5djr6hch45";
++    sha256 = "07i8wpzl7311dcf9s57s96qh1v672c75wv6cllrxx7fsmpf8fhx4";
 +  };
 +
 +  nativeBuildInputs = [
@@ -84,45 +105,96 @@ index 000000000000..6ef88fb07c65
 +  ];
 +
 +  buildInputs = [
-+    libdrm.dev
++    phoc
++    libhandy
++    libsecret
 +    libxkbcommon
-+    libinput
++    pulseaudio
 +    glib
-+    gtk3
++    gcr
++    networkmanager
++    polkit
++    gnome3.gnome-control-center
 +    gnome3.gnome-desktop
-+    # For keybindings settings schemas
-+    gnome3.mutter
++    gnome3.gnome-session
++    gtk3
++    pam
++    systemd
++    upower
 +    wayland
-+    phocWlroots
++    feedbackd
 +  ];
 +
-+  mesonFlags = ["-Dembed-wlroots=disabled"];
++  checkInputs = [
++    dbus
++    xvfb_run
++  ];
++
++  # Temporarily disabled - Test is broken (SIGABRT)
++  doCheck = false;
++
++  postUnpack = ''
++    rmdir $sourceRoot/subprojects/gvc
++    ln -s ${gvc} $sourceRoot/subprojects/gvc
++  '';
 +
 +  postPatch = ''
 +    chmod +x build-aux/post_install.py
 +    patchShebangs build-aux/post_install.py
 +  '';
 +
++  checkPhase = ''
++    runHook preCheck
++    export NO_AT_BRIDGE=1
++    xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
++      --config-file=${dbus.daemon}/share/dbus-1/session.conf \
++      meson test --print-errorlogs
++    runHook postCheck
++  '';
++
++  # Replace the launcher script with ours
++  postInstall = ''
++    substituteAll ${executable} $out/bin/phosh
++  '';
++
++  # Depends on GSettings schemas in gnome-shell
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix XDG_DATA_DIRS : "${gnome3.gnome-shell}/share/gsettings-schemas/${gnome3.gnome-shell.name}"
++    )
++  '';
++
++  postFixup = ''
++    mkdir -p $out/share/wayland-sessions
++    ln -s $out/share/applications/sm.puri.Phosh.desktop $out/share/wayland-sessions/
++    # The OSK0.desktop points to a dummy stub that's not needed
++    rm $out/share/applications/sm.puri.OSK0.desktop
++  '';
++
++  passthru = {
++    providedSessions = [
++     "sm.puri.Phosh"
++    ];
++  };
++
 +  meta = with lib; {
-+    description = "Wayland compositor for mobile phones like the Librem 5";
-+    homepage = "https://source.puri.sm/Librem5/phoc";
++    description = "A pure Wayland shell prototype for GNOME on mobile devices";
++    homepage = "https://source.puri.sm/Librem5/phosh";
 +    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ archseer masipcat zhaofengli ];
++    maintainers = with maintainers; [ archseer jtojnar masipcat zhaofengli ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 74147f29f0fa..c62511e5b1b0 100644
+index c62511e5b1b0..9f014274cb01 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7530,6 +7530,10 @@ in
- 
-   philter = callPackage ../tools/networking/philter { };
- 
-+  phoc = callPackage ../applications/misc/phoc {
-+    wlroots = wlroots_0_12;
-+  };
-+
-   phodav = callPackage ../tools/networking/phodav { };
+@@ -7538,6 +7538,8 @@ in
  
    pim6sd = callPackage ../servers/pim6sd { };
+ 
++  phosh = callPackage ../applications/window-managers/phosh { };
++
+   pinentry = libsForQt5.callPackage ../tools/security/pinentry {
+     libcap = if stdenv.isDarwin then null else libcap;
+   };
