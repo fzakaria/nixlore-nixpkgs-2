@@ -1,21 +1,27 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] sage: 9.2 -> 9.3
-Date: Thu, 29 Apr 2021 22:52:47 +0000
-Message-ID: <116365.c829646295@nixpkgs.nixlore.dev>
-In-Reply-To: <116365@nixpkgs.nixlore.dev>
-References: <116365@nixpkgs.nixlore.dev>
+Date: Fri, 30 Apr 2021 02:52:38 +0000
+Message-ID: <116365.rc623550687@nixpkgs.nixlore.dev>
+In-Reply-To: <116365.rc623369948@nixpkgs.nixlore.dev>
+References: <116365@nixpkgs.nixlore.dev> <116365.rc623369948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116365#issuecomment-829646295
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116365#discussion_r623550687
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Good work! Sorry for being a bit unresponsive.
+> diff --git a/pkgs/applications/science/math/singular/default.nix b/pkgs/applications/science/math/singular/default.nix
+> @@ -1,57 +1,96 @@
+> [...]
+> +    # export-ignore" and "/doc/ export-ignore" so some directories are
+> +    # not included in the tarball downloaded by fetchzip. setting
+> +    # fetchSubmodules works around this by using fetchgit instead of
+> +    # fetchzip.
+> +    fetchSubmodules = true;
+>    };
+>  
+> +  patches = [
 
-No problem, @timokau! Your well-grounded work makes this possible. Thank you for your insightful review comments.
-
-> I also hope we can update to the final release before the branch-off. But if it doesn't work out we can always backport the update to 21.05, since Sage probably won't change much.
-
-Absolutely.
+Actually @timokau, if you do have an aarch64 machine available, running Singular tests (removing the `disable-vspace.patch` patch) under gdb to diagnose vspace-related problems would be great. I don't think upstream will be able to solve the bug with the information I have.
