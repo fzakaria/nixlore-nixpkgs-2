@@ -1,15 +1,15 @@
-From: "jslight90" <jslight90@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/drbd: fix syntax for etc config file and systemd service
-Date: Tue, 27 Apr 2021 17:11:40 +0000
-Message-ID: <109406.closed.1619543500@nixpkgs.nixlore.dev>
-In-Reply-To: <109406@nixpkgs.nixlore.dev>
-References: <109406@nixpkgs.nixlore.dev>
+Subject: Re: Add a generic Wayland session wrapper script for login managers
+Date: Fri, 30 Apr 2021 12:54:58 +0000
+Message-ID: <109546.c830074931@nixpkgs.nixlore.dev>
+In-Reply-To: <109546@nixpkgs.nixlore.dev>
+References: <109546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109406
-X-GitHub-Login: jslight90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109546#issuecomment-830074931
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Here is one way to handle things for KDE Plasma: https://github.com/NixOS/nixpkgs/pull/117102/files?w=1
