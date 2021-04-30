@@ -1,42 +1,55 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bombono: update ffmpeg, fix iso generation
-Date: Fri, 30 Apr 2021 15:40:46 +0000
-Message-ID: <121289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bombono: update ffmpeg, fix iso generation
+Date: Fri, 30 Apr 2021 15:40:47 +0000
+Message-ID: <121289.patch.ac7316dfbc45@nixpkgs.nixlore.dev>
+In-Reply-To: <121289@nixpkgs.nixlore.dev>
+References: <121289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121289/commits/ac7316dfbc456b27000dc262601094dc9e111d6c
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-
-###### Motivation for this change
-
-#120705 
-
-###### Things done
-
-**version:** `nixpkgs-check v0.1.0` on NixOS 20.09.3732.91b77fe6942, sandbox = "true"
-**packages declared changed:** {"bombono"}
-**manual tests declared performed:**
- * ✔ built on NixOS
- * 😢 not built on MacOS
- * 😢 not built on Other Linux distributions
-
-**complies with contributing.md:** ✔ yes
-**package bombono:** ✔ continued building
-**closure size for bombono:** 💚 increased by 62.8 MB, from 556.6 MB to 619.4 MB
-**tests of bombono:** 😢 there are no tests
-**binaries of bombono:**
-  * *added binaries:*
-    * 😢 .bombono-dvd-wrapped_ was not run
-
-  * *updated binaries:*
-    * ✔ bombono-dvd continued running successfully
-    * 😢 mpeg2demux was not run
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121289
-base-commit: c8dff328e51f62760bf646bc345e3aabcfd82046
+ pkgs/applications/video/bombono/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/bombono/default.nix b/pkgs/applications/video/bombono/default.nix
+index 8d6df2c49045..a6633904c201 100644
+--- a/pkgs/applications/video/bombono/default.nix
++++ b/pkgs/applications/video/bombono/default.nix
+@@ -7,7 +7,8 @@
+ , dvdauthor
+ , dvdplusrwtools
+ , enca
+-, ffmpeg_3
++, cdrkit
++, ffmpeg
+ , gettext
+ , gtk2
+ , gtkmm2
+@@ -59,7 +60,7 @@ stdenv.mkDerivation rec {
+     dvdauthor
+     dvdplusrwtools
+     enca
+-    ffmpeg_3
++    ffmpeg
+     gtk2
+     gtkmm2
+     libdvdread
+@@ -71,6 +72,13 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  postInstall = ''
++    # fix iso authoring
++    install -Dt  $out/share/bombono/resources/scons_authoring tools/scripts/SConsTwin.py
++
++    wrapProgram $out/bin/bombono-dvd --prefix PATH : ${lib.makeBinPath [ ffmpeg dvdauthor cdrkit ]}
++  '';
++
+   meta = with lib; {
+     description = "a DVD authoring program for personal computers";
+     homepage = "https://www.bombono.org/";
