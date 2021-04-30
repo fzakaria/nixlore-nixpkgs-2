@@ -1,20 +1,39 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `cbc` should use multiple outputs
-Date: Fri, 30 Apr 2021 01:19:19 +0000
-Message-ID: <121220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flow: 0.149.0 -> 0.150.0
+Date: Fri, 30 Apr 2021 01:22:32 +0000
+Message-ID: <121217.c829732767@nixpkgs.nixlore.dev>
+In-Reply-To: <121217@nixpkgs.nixlore.dev>
+References: <121217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121220
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121217#issuecomment-829732767
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Currently `cbc` package includes headers, binaries and libraries all in one output. This makes the closure size quite large if we only care about the libraries.
+Result of `nixpkgs-review pr 121217` at 00f8c346 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Notify maintainers**
-@edolstra
+  1 package built successfully:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/121220
+- flow
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/analysis/flow/default.nix:14:3:
+```
+   |
+14 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 121217` at 00f8c346 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- flow
