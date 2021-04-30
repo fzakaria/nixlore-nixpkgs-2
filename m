@@ -1,27 +1,29 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-daemon: Add enable option
-Date: Fri, 30 Apr 2021 17:59:35 +0000
-Message-ID: <120565.rc624064435@nixpkgs.nixlore.dev>
-In-Reply-To: <120565.rc621922475@nixpkgs.nixlore.dev>
-References: <120565@nixpkgs.nixlore.dev> <120565.rc621922475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguardhome: init
+Date: Fri, 30 Apr 2021 18:01:59 +0000
+Message-ID: <120568.rc624065863@nixpkgs.nixlore.dev>
+In-Reply-To: <120568.patch.a2e0d1c81b03@nixpkgs.nixlore.dev>
+References: <120568@nixpkgs.nixlore.dev> <120568.patch.a2e0d1c81b03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120565#discussion_r624064435
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120568#discussion_r624065863
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/without-nix.nix b/nixos/tests/without-nix.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
+> @@ -0,0 +1,78 @@
 > [...]
-> +      (self: super: {
-> +        nix = throw "don't want to use this";
-> +      })
-> +    ];
-> +  };
-> +in
+> +  options.services.adguardhome = with types; {
+> +    enable = mkEnableOption "AdGuard Home network-wide ad blocker";
 > +
-> +with import ../lib/testing-python.nix { inherit system pkgs; };
+> +    host = mkOption {
+> +      default = "0.0.0.0";
+> +      type = str;
+> +      description = ''
+> +        Host address to bind HTTP server on.
 
-The `pkgs` inherited here is the only one available in `../lib/testing-python.nix`, so why not?
+```suggestion
+        Host address to bind HTTP server to.
+```
