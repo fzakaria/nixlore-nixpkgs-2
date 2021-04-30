@@ -1,61 +1,32 @@
-From: "Bernard Fortz" <bernard.fortz@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwig-studio: Move away from from ffmpeg_3
-Date: Fri, 30 Apr 2021 14:45:57 +0000
-Message-ID: <121283.patch.342ee2538ef5@nixpkgs.nixlore.dev>
-In-Reply-To: <121283@nixpkgs.nixlore.dev>
-References: <121283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openscenegraph: update from ffmpeg_3 to ffmpeg
+Date: Fri, 30 Apr 2021 14:46:50 +0000
+Message-ID: <121284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121283/commits/342ee2538ef5556498e73f71b2f9d8ea35f0efc8
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121284
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/bitwig-studio/bitwig-studio1.nix | 4 ++--
- pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+#120705
 
-diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio1.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio1.nix
-index fca3eaf223e9..b1625868933b 100644
---- a/pkgs/applications/audio/bitwig-studio/bitwig-studio1.nix
-+++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio1.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, alsaLib, bzip2, cairo, dpkg, freetype, gdk-pixbuf
- , wrapGAppsHook, gtk2, gtk3, harfbuzz, jdk, lib, xorg
--, libbsd, libjack2, libpng, ffmpeg_3
-+, libbsd, libjack2, libpng, ffmpeg
- , libxkbcommon
- , makeWrapper, pixman, autoPatchelfHook
- , xdg-utils, zenity, zlib }:
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   binPath = lib.makeBinPath [
--    xdg-utils zenity ffmpeg_3
-+    xdg-utils zenity ffmpeg
-   ];
- 
-   installPhase = ''
-diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
-index 28b5ef438e22..93fa00b827ba 100644
---- a/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
-+++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, alsaLib, cairo, dpkg, freetype
- , gdk-pixbuf, glib, gtk3, lib, xorg
--, libglvnd, libjack2, ffmpeg_3
-+, libglvnd, libjack2, ffmpeg
- , libxkbcommon, xdg-utils, zlib, pulseaudio
- , wrapGAppsHook, makeWrapper }:
- 
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   binPath = lib.makeBinPath [
--    xdg-utils ffmpeg_3
-+    xdg-utils ffmpeg
-   ];
- 
-   ldLibraryPath = lib.strings.makeLibraryPath buildInputs;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121284
+base-commit: 445c114b49996236369c73b474560f88fcc38c62
