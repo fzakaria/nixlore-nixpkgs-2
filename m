@@ -1,57 +1,32 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: feature request: syncthing: add support for untrusted folders
-Date: Fri, 30 Apr 2021 15:18:41 +0000
-Message-ID: <121286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] passExtensions.pass-import: fix tests
+Date: Fri, 30 Apr 2021 15:20:28 +0000
+Message-ID: <121287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121286
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121287
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-syncthing now supports sending a folder encrypted to an untrusted node.
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/121188
 
-It's hidden in the "untrusted" feature flag for now.
+###### Things done
 
-Example of folder:
-
-note `type="receiveencrypted"` and `<encryptionPassword></encryptionPassword>`.
-```xml
-<folder id="id" label="Name" path="/var/lib/syncthing/Name" type="receiveencrypted" rescanIntervalS="86400" fsWatcherEnabled="false" fsWatcherDelayS="10" ignorePerms="true" autoNormalize="true">
-    <filesystemType>basic</filesystemType>
-    <device id="device-id" introducedBy="">
-        <encryptionPassword></encryptionPassword>
-    </device>
-    <minDiskFree unit="%">1</minDiskFree>
-    <versioning>
-        <cleanupIntervalS>0</cleanupIntervalS>
-        <fsPath></fsPath>
-        <fsType>basic</fsType>
-    </versioning>
-    <copiers>0</copiers>
-    <pullerMaxPendingKiB>0</pullerMaxPendingKiB>
-    <hashers>0</hashers>
-    <order>random</order>
-    <ignoreDelete>false</ignoreDelete>
-    <scanProgressIntervalS>0</scanProgressIntervalS>
-    <pullerPauseS>0</pullerPauseS>
-    <maxConflicts>10</maxConflicts>
-    <disableSparseFiles>false</disableSparseFiles>
-    <disableTempIndexes>false</disableTempIndexes>
-    <paused>false</paused>
-    <weakHashThresholdPct>25</weakHashThresholdPct>
-    <markerName>.stfolder</markerName>
-    <copyOwnershipFromParent>false</copyOwnershipFromParent>
-    <modTimeWindowS>0</modTimeWindowS>
-    <maxConcurrentWrites>2</maxConcurrentWrites>
-    <disableFsync>false</disableFsync>
-    <blockPullOrder>standard</blockPullOrder>
-    <copyRangeMethod>standard</copyRangeMethod>
-    <caseSensitiveFS>false</caseSensitiveFS>
-    <junctionsAsDirs>false</junctionsAsDirs>
-</folder>
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/121286
+GitHub: https://github.com/NixOS/nixpkgs/pull/121287
+base-commit: fdd6ca8fce9dcf3f008de62214ccfd68c94069ca
