@@ -1,27 +1,33 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wireguard module: generatePrivateKeyFile: Fix chmod security race
-Date: Fri, 30 Apr 2021 16:55:50 +0000
-Message-ID: <121294.rc624024666@nixpkgs.nixlore.dev>
-In-Reply-To: <121294.rc624016394@nixpkgs.nixlore.dev>
-References: <121294@nixpkgs.nixlore.dev> <121294.rc624016394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxc: 4.0.6 -> 4.0.7
+Date: Fri, 30 Apr 2021 16:56:30 +0000
+Message-ID: <121295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121294#discussion_r624024666
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121295
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-> @@ -246,12 +246,16 @@ let
-> [...]
-> +          mkdir -p --mode 0755 "${dirOf values.privateKeyFile}"
-> +
->            if [ ! -f "${values.privateKeyFile}" ]; then
-> -            touch "${values.privateKeyFile}"
-> -            chmod 0600 "${values.privateKeyFile}"
-> +            # Ensure private key file cannot be read by other users ahead of creation.
-> +            (set -e; umask 077; touch "${values.privateKeyFile}")
->              wg genkey > "${values.privateKeyFile}"
+###### Motivation for this change
 
-Done.
+https://discuss.linuxcontainers.org/t/lxcfs-4-0-7-lts-has-been-released/9893
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121295
+base-commit: c8dff328e51f62760bf646bc345e3aabcfd82046
