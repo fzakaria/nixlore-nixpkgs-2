@@ -1,39 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flow: 0.149.0 -> 0.150.0
-Date: Fri, 30 Apr 2021 01:22:32 +0000
-Message-ID: <121217.c829732767@nixpkgs.nixlore.dev>
-In-Reply-To: <121217@nixpkgs.nixlore.dev>
-References: <121217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flip-link: init at 0.1.3
+Date: Fri, 30 Apr 2021 01:23:15 +0000
+Message-ID: <121184.merged.1619745795@nixpkgs.nixlore.dev>
+In-Reply-To: <121184@nixpkgs.nixlore.dev>
+References: <121184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121217#issuecomment-829732767
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121184
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121217` at 00f8c346 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- flow
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/tools/analysis/flow/default.nix:14:3:
-```
-   |
-14 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 121217` at 00f8c346 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- flow
+Merged into master as 158145c9198f06e619bad5dfe3c790ea4695f436.
