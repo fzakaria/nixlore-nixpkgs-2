@@ -1,17 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: fix build
-Date: Fri, 30 Apr 2021 13:22:01 +0000
-Message-ID: <121264.c830090916@nixpkgs.nixlore.dev>
-In-Reply-To: <121264@nixpkgs.nixlore.dev>
-References: <121264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pgpy: 0.5.2 -> 0.5.4
+Date: Fri, 30 Apr 2021 13:22:39 +0000
+Message-ID: <121270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121264#issuecomment-830090916
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121270
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How did that end up being broken without being noticed?
+###### Motivation for this change
+https://github.com/SecurityInnovation/PGPy/releases/tag/v0.5.3
+https://github.com/SecurityInnovation/PGPy/releases/tag/v0.5.4
 
-Not a question I can answer, I'm afraid.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121270
+base-commit: 774550baf5d036e686b6a31cc6b3a5efdece0aca
