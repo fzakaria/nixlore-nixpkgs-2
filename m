@@ -1,19 +1,15 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcscd's nixos module by default returns policykit auth errors
-Date: Fri, 30 Apr 2021 08:11:46 +0000
-Message-ID: <121121.c829924433@nixpkgs.nixlore.dev>
-In-Reply-To: <121121@nixpkgs.nixlore.dev>
-References: <121121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tanka: 0.15.0 -> 0.15.1
+Date: Fri, 30 Apr 2021 08:13:02 +0000
+Message-ID: <121240.merged.1619770382@nixpkgs.nixlore.dev>
+In-Reply-To: <121240@nixpkgs.nixlore.dev>
+References: <121240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121121#issuecomment-829924433
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121240
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, you're right @thblt, I must have added the policykit rule and environment package at the same time, and got confused about which of those changes resolved my problem.
-
-Thanks for clarifying!
-
-For me, adding it to systempackages by itself seems to be enough, and I totally misdiagnosed the issue. Do you want to make a PR for that?
+Merged into master as 0662c679306842c682d7b823686ef662cb94b0cc.
