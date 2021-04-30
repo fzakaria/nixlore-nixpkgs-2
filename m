@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AluisioASG" <AluisioASG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_josm:_17702_=E2=86=92_17833?=
-Date: Fri, 30 Apr 2021 13:02:36 +0000
-Message-ID: <121038.merged.1619787756@nixpkgs.nixlore.dev>
-In-Reply-To: <121038@nixpkgs.nixlore.dev>
-References: <121038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.sanic: 21.3.2 -> 21.3.4; fix tests
+Date: Fri, 30 Apr 2021 13:06:39 +0000
+Message-ID: <120881.rc623862438@nixpkgs.nixlore.dev>
+In-Reply-To: <120881.rc623729829@nixpkgs.nixlore.dev>
+References: <120881@nixpkgs.nixlore.dev> <120881.rc623729829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121038
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120881#discussion_r623862438
+X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcfd1b2f2cedd2f3d44ed11db1a5d60272d92408.
+> diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
+> @@ -1,42 +1,44 @@
+> [...]
+>  
+>    inherit doCheck;
+>  
+>    disabledTests = [
+>      "test_gunicorn" # No "examples" directory in pypi distribution.
+> -    "test_logo" # Fails to filter out "DEBUG asyncio:selector_events.py:59 Using selector: EpollSelector"
+>      "test_zero_downtime" # No "examples.delayed_response.app" module in pypi distribution.
+> -    "test_reloader_live" # OSError: [Errno 98] error while attempting to bind on address ('127.0.0.1', 42104)
+
+Done.
