@@ -1,32 +1,40 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openscenegraph: update from ffmpeg_3 to ffmpeg
-Date: Fri, 30 Apr 2021 14:46:50 +0000
-Message-ID: <121284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openscenegraph: update from ffmpeg_3 to ffmpeg
+Date: Fri, 30 Apr 2021 14:46:51 +0000
+Message-ID: <121284.patch.ab91aea5ea15@nixpkgs.nixlore.dev>
+In-Reply-To: <121284@nixpkgs.nixlore.dev>
+References: <121284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121284/commits/ab91aea5ea15623882861b566d1a0e23e45857e9
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#120705
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121284
-base-commit: 445c114b49996236369c73b474560f88fcc38c62
+ pkgs/development/libraries/openscenegraph/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openscenegraph/default.nix b/pkgs/development/libraries/openscenegraph/default.nix
+index da7e9c755a03..6b446882ba13 100644
+--- a/pkgs/development/libraries/openscenegraph/default.nix
++++ b/pkgs/development/libraries/openscenegraph/default.nix
+@@ -11,7 +11,7 @@
+   curlSupport ? true, curl,
+   colladaSupport ? false, opencollada,
+   opencascadeSupport ? false, opencascade,
+-  ffmpegSupport ? false, ffmpeg_3,
++  ffmpegSupport ? false, ffmpeg,
+   nvttSupport ? false, nvidia-texture-tools,
+   freetypeSupport ? true, freetype,
+   svgSupport ? false, librsvg,
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optional curlSupport curl
+     ++ lib.optional colladaSupport opencollada
+     ++ lib.optional opencascadeSupport opencascade
+-    ++ lib.optional ffmpegSupport ffmpeg_3
++    ++ lib.optional ffmpegSupport ffmpeg
+     ++ lib.optional nvttSupport nvidia-texture-tools
+     ++ lib.optional freetypeSupport freetype
+     ++ lib.optional svgSupport librsvg
