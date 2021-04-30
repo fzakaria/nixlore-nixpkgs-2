@@ -1,31 +1,41 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/contributing: add unnecessary string conversions
-Date: Fri, 30 Apr 2021 09:32:02 +0000
-Message-ID: <121252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/contributing: add unnecessary string conversions
+Date: Fri, 30 Apr 2021 09:32:03 +0000
+Message-ID: <121252.patch.08ab1d957273@nixpkgs.nixlore.dev>
+In-Reply-To: <121252@nixpkgs.nixlore.dev>
+References: <121252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121252/commits/08ab1d9572735f9a1218ffaa1ade0ac3e9b60167
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121252
-base-commit: 71b873942ef95937bed2400141c7fa2e22e406dd
+ doc/contributing/coding-conventions.chapter.md | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+index eccf4f7436ec..c29b40c298e9 100644
+--- a/doc/contributing/coding-conventions.chapter.md
++++ b/doc/contributing/coding-conventions.chapter.md
+@@ -169,6 +169,18 @@
+   })
+   ```
+ 
++- Unnecessary string conversions should be avoided. Do
++
++  ```nix
++  rev = version;
++  ```
++
++  instead of
++
++  ```nix
++  rev = "${version}";
++  ```
++
+ - Arguments should be listed in the order they are used, with the exception of `lib`, which always goes first.
+ 
+ - Prefer using the top-level `lib` over its alias `stdenv.lib`. `lib` is unrelated to `stdenv`, and so `stdenv.lib` should only be used as a convenience alias when developing to avoid having to modify the function inputs just to test something out.
