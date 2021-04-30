@@ -1,22 +1,17 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: set umask for secret creation
-Date: Fri, 30 Apr 2021 17:58:12 +0000
-Message-ID: <121299.rc624063618@nixpkgs.nixlore.dev>
-In-Reply-To: <121299.patch.02c3bd218740@nixpkgs.nixlore.dev>
-References: <121299@nixpkgs.nixlore.dev> <121299.patch.02c3bd218740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recapp: init at 1.1.1
+Date: Fri, 30 Apr 2021 17:59:15 +0000
+Message-ID: <121182.c830264895@nixpkgs.nixlore.dev>
+In-Reply-To: <121182@nixpkgs.nixlore.dev>
+References: <121182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121299#discussion_r624063618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121182#issuecomment-830264895
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -477,6 +477,7 @@ in
->        in ''
->          # copy custom configuration and generate a random secret key if needed
->          ${optionalString (cfg.useWizard == false) ''
-> +          umask 027
+> @dotlambda on what system did you test?
 
-You don't want to run this in a sub-shell?
+I tested on i3 on unstable with pulseaudio.
