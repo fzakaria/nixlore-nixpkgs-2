@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.importlib-resources: use version 3.3.1 for python2
-Date: Fri, 30 Apr 2021 17:11:45 +0000
-Message-ID: <121047.c830237430@nixpkgs.nixlore.dev>
-In-Reply-To: <121047@nixpkgs.nixlore.dev>
-References: <121047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nix-containers: use SIGTERM to stop containers
+Date: Fri, 30 Apr 2021 17:24:24 +0000
+Message-ID: <121021.c830244465@nixpkgs.nixlore.dev>
+In-Reply-To: <121021@nixpkgs.nixlore.dev>
+References: <121021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121047#issuecomment-830237430
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121021#issuecomment-830244465
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+Looks good to me. SIGRTMIN+3 handling is indeed something we want when we run systems inside the nspawn container.
