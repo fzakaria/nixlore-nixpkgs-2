@@ -1,41 +1,30 @@
-From: "RPGHank" <65845988+RPGHank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc/manual: correct gpu acceleration opencl configs
-Date: Fri, 30 Apr 2021 12:30:30 +0000
-Message-ID: <121265.patch.3b1b429c9b54@nixpkgs.nixlore.dev>
-In-Reply-To: <121265@nixpkgs.nixlore.dev>
-References: <121265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtorrent-jesec: init at 0.9.8-r11
+Date: Fri, 30 Apr 2021 12:30:46 +0000
+Message-ID: <121058.rc623839442@nixpkgs.nixlore.dev>
+In-Reply-To: <121058@nixpkgs.nixlore.dev>
+References: <121058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121265/commits/3b1b429c9b540abe7a834d29a847f57cad02cfe5
-X-GitHub-Login: RPGHank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121058#discussion_r623839442
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current configurations given for AMD and Intel OpenCL GPU acceleration in the NixOS manual fail to build as rocm-opencl-icd and intel-compute-runtime are not defined as packages
----
- nixos/doc/manual/configuration/gpu-accel.xml | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/p2p/jesec-rtorrent/default.nix b/pkgs/tools/networking/p2p/jesec-rtorrent/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  buildInputs = [ jesec-libtorrent curl ncurses ]
+> +    ++ optional xmlRpcSupport xmlrpc_c
+> +    ++ optional jsonRpcSupport nlohmann_json;
+> +
+> +  cmakeFlags = [
+> +    (optionalString (!xmlRpcSupport) "-DUSE_XMLRPC=NO")
+> +    (optionalString (!jsonRpcSupport) "-DUSE_JSONRPC=NO")
+> +  ];
 
-diff --git a/nixos/doc/manual/configuration/gpu-accel.xml b/nixos/doc/manual/configuration/gpu-accel.xml
-index 3695a5ff445a..f0365bb0709f 100644
---- a/nixos/doc/manual/configuration/gpu-accel.xml
-+++ b/nixos/doc/manual/configuration/gpu-accel.xml
-@@ -73,7 +73,7 @@ Platform Vendor      Advanced Micro Devices, Inc.</screen>
-        support:
- 
-        <programlisting><xref linkend="opt-hardware.opengl.extraPackages"/> = [
--         rocm-opencl-icd
-+         pkgs.rocm-opencl-icd
-        ];</programlisting>
-       </para>
-     </section>
-@@ -101,7 +101,7 @@ Platform Vendor      Advanced Micro Devices, Inc.</screen>
-        configuration can be used:
- 
-       <programlisting><xref linkend="opt-hardware.opengl.extraPackages"/> = [
--        intel-compute-runtime
-+        pkgs.intel-compute-runtime
-       ];</programlisting>
- 
-       </para>
+```suggestion
+  cmakeFlags = optional (!xmlRpcSupport) "-DUSE_XMLRPC=NO"
+    ++ optional (!jsonRpcSupport) "-DUSE_JSONRPC=NO"
+```
