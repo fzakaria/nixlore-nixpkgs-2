@@ -1,19 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdogs-sdl: 0.11.0 -> 0.11.1
-Date: Fri, 30 Apr 2021 05:40:56 +0000
-Message-ID: <120976.c829852958@nixpkgs.nixlore.dev>
-In-Reply-To: <120976@nixpkgs.nixlore.dev>
-References: <120976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.black: 20.8b1 -> 21.4b2
+Date: Fri, 30 Apr 2021 05:44:45 +0000
+Message-ID: <120684.c829854185@nixpkgs.nixlore.dev>
+In-Reply-To: <120684@nixpkgs.nixlore.dev>
+References: <120684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120976#issuecomment-829852958
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120684#issuecomment-829854185
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @r-ryantm , this is my first automatic update request, how does one proceed to merge this?
-> 
-> cool automation tool..... nice work!
+> The files are being ignored because we are running in the `/build/` directory and that matches the `DEFAULT_EXCLUDES` regex.
 
-The best way is to approve it like you did. I'll get an email and merge it, if someone else doesn't get to it first.
+Can we fix that? Or is that to much work?
