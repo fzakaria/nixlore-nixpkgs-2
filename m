@@ -1,31 +1,30 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netbsd.libcurses: fix build
-Date: Fri, 30 Apr 2021 13:58:36 +0000
-Message-ID: <121277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbsd.libcurses: fix build
+Date: Fri, 30 Apr 2021 13:58:37 +0000
+Message-ID: <121277.patch.f27de651fd13@nixpkgs.nixlore.dev>
+In-Reply-To: <121277@nixpkgs.nixlore.dev>
+References: <121277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121277/commits/f27de651fd1370fa1bac906a48e13ade6db38c92
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121277
-base-commit: cf324a7f11d925ad8cfd4b381c3a50046a9591c3
+ pkgs/os-specific/bsd/netbsd/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
+index ae5091a6a49e..c6e4d0c95fde 100644
+--- a/pkgs/os-specific/bsd/netbsd/default.nix
++++ b/pkgs/os-specific/bsd/netbsd/default.nix
+@@ -621,6 +621,7 @@ in lib.makeScopeWithSplicing
+     ] ++ lib.optional stdenv.isDarwin "-D__strong_alias(a,b)=";
+     propagatedBuildInputs = with self; compatIfNeeded;
+     MKDOC = "no"; # missing vfontedpr
++    makeFlags = [ "LIBDO.terminfo=${self.libterminfo}/lib" ];
+     postPatch = lib.optionalString (!stdenv.isDarwin) ''
+       substituteInPlace printw.c \
+         --replace "funopen(win, NULL, __winwrite, NULL, NULL)" NULL \
