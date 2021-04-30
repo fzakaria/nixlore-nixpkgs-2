@@ -1,26 +1,75 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-vault: add wrapper and simple install check
-Date: Fri, 30 Apr 2021 10:10:24 +0000
-Message-ID: <121155.rc623767072@nixpkgs.nixlore.dev>
-In-Reply-To: <121155.rc623684112@nixpkgs.nixlore.dev>
-References: <121155@nixpkgs.nixlore.dev> <121155.rc623684112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.5.10 -> 3.6.0
+Date: Fri, 30 Apr 2021 10:14:06 +0000
+Message-ID: <121254.c829993159@nixpkgs.nixlore.dev>
+In-Reply-To: <121254@nixpkgs.nixlore.dev>
+References: <121254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121155#discussion_r623767072
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121254#issuecomment-829993159
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/aws-vault/default.nix b/pkgs/tools/admin/aws-vault/default.nix
-> @@ -32,6 +39,12 @@ buildGoModule rec {
->      -X main.Version=v${version}
->    '';
->  
-> +  doInstallCheck = true;
-> +
-> +  installCheckPhase = ''
-> +    $out/bin/aws-vault --version 2>&1 | grep ${version} > /dev/null
+Result of `nixpkgs-review pr 121254` at 7c9c3c88 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hmm, it doesn't actually test `xdg-utils`, just a simple sanity check to make sure that version is printed and binary is executable 🙂 . It's not necessary though.
-The `xdg-utils` dependency is [implicit](https://github.com/99designs/aws-vault/blob/0c10c45693116608fb3765be304f554189f0df01/cli/login.go#L137). To properly test it we would need to have credentials 🤷🏻
+  6 packages built successfully:
+
+- mailman
+- postfix
+- python38Packages.mailman
+- python38Packages.mailman-hyperkitty
+- python39Packages.mailman
+- python39Packages.mailman-hyperkitty
+
+  4 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/servers/mail/postfix/default.nix:50:5:
+```
+   |
+50 |     ./relative-symlinks.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/servers/mail/postfix/default.nix:47:5:
+```
+   |
+47 |     ./postfix-script-shell.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/servers/mail/postfix/default.nix:48:5:
+```
+   |
+48 |     ./postfix-3.0-no-warnings.patch
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/servers/mail/postfix/default.nix:49:5:
+```
+   |
+49 |     ./post-install-script.patch
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 121254` at 7c9c3c88 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built successfully:
+
+- mailman
+- postfix
+- python38Packages.mailman
+- python38Packages.mailman-hyperkitty
+- python39Packages.mailman
+- python39Packages.mailman-hyperkitty
