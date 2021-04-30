@@ -1,16 +1,27 @@
-From: "netcrns" <netcrns@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] sozu: 0.11.56 -> 0.12.0, nixos/sozu: init
-Date: Fri, 30 Apr 2021 18:05:35 +0000
-Message-ID: <120010.c830268578@nixpkgs.nixlore.dev>
-In-Reply-To: <120010@nixpkgs.nixlore.dev>
-References: <120010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: 2020.20210408 -> 2020.20210324 (tlnet-final)
+Date: Fri, 30 Apr 2021 19:31:26 +0000
+Message-ID: <119697.rc624142573@nixpkgs.nixlore.dev>
+In-Reply-To: <119697.patch.d5ef746b5bf0@nixpkgs.nixlore.dev>
+References: <119697@nixpkgs.nixlore.dev> <119697.patch.d5ef746b5bf0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120010#issuecomment-830268578
-X-GitHub-Login: netcrns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119697#discussion_r624142573
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure how I'll be able to make privileged ports accessible to non-root users, as that would require making the `sozu` user controlling the server unprivileged, if I'm not mistaken. Having it unprivileged makes it unable to create the `/run` directory, and I'm unsure as to how to create it if not in `systemd.services.sozu.preStart`.
-Edit: Disregard - got it working using `RuntimeDirectory`, with the help of NobbZ on Discord!
+> diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+> @@ -112,11 +112,12 @@ let
+>        # (https://tug.org/historic/).
+>        urlPrefixes = args.urlPrefixes or [
+>          # tlnet-final snapshot
+> -        #"http://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2019/tlnet-final/archive"
+> -        #"ftp://tug.org/texlive/historic/2019/tlnet-final/archive"
+> +        "http://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2019/tlnet-final/archive"
+
+```suggestion
+        "http://ftp.math.utah.edu/pub/tex/historic/systems/texlive/${bin.texliveYear}/tlnet-final/archive"
+```
+It should be 2020, right?
