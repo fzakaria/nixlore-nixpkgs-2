@@ -1,27 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libdeltachat: init at 1.54.0
-Date: Fri, 30 Apr 2021 08:28:36 +0000
-Message-ID: <121151.rc623706483@nixpkgs.nixlore.dev>
-In-Reply-To: <121151.rc623495778@nixpkgs.nixlore.dev>
-References: <121151@nixpkgs.nixlore.dev> <121151.rc623495778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pcscd: ensure polkit rules are loaded (fix #121121)
+Date: Fri, 30 Apr 2021 08:29:04 +0000
+Message-ID: <121246.r648996303@nixpkgs.nixlore.dev>
+In-Reply-To: <121246@nixpkgs.nixlore.dev>
+References: <121246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121151#discussion_r623706483
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121246#pullrequestreview-648996303
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libdeltachat/default.nix b/pkgs/development/libraries/libdeltachat/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  ] ++ (with rustPlatform; [
-> +    cargoSetupHook
-> +    rust.cargo
-> +    rust.rustc
-> +  ]);
-> +
-> +  buildInputs = [
-> +    openssl.dev
+Approved.
 
-True, `.dev` is superfulous.
+The module change LGTM, and fixes the linked issue for me.
+
+I think the contributing guide suggests amending the commit message to have `nixos/pcscd: ` as a prefix, so for consistency with other commit messages, it might be worth updating that before merging.
+
+Thanks for the fix and helping dig into the issue!
+
+Reviewed-by: euank <euank@users.noreply.github.com>
