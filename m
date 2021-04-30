@@ -1,36 +1,21 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-output-monitor: 1.0.3.0 -> 1.0.3.1
-Date: Fri, 30 Apr 2021 21:22:36 +0000
-Message-ID: <121329.patch.640253ce2e7e@nixpkgs.nixlore.dev>
-In-Reply-To: <121329@nixpkgs.nixlore.dev>
-References: <121329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-esr: use latest Rust
+Date: Fri, 30 Apr 2021 21:24:15 +0000
+Message-ID: <121290.c830407471@nixpkgs.nixlore.dev>
+In-Reply-To: <121290@nixpkgs.nixlore.dev>
+References: <121290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121329/commits/640253ce2e7e9803908149a0ef2ffe574095930c
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121290#issuecomment-830407471
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/nix/nix-output-monitor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Well, it would be nice to remove rust_1_45 at some point to save some bytes and build time.
 
-diff --git a/pkgs/tools/nix/nix-output-monitor/default.nix b/pkgs/tools/nix/nix-output-monitor/default.nix
-index 46020233ff1d..a9c83305df3e 100644
---- a/pkgs/tools/nix/nix-output-monitor/default.nix
-+++ b/pkgs/tools/nix/nix-output-monitor/default.nix
-@@ -5,11 +5,11 @@
- }:
- mkDerivation rec {
-   pname = "nix-output-monitor";
--  version = "1.0.3.0";
-+  version = "1.0.3.1";
-   src = fetchFromGitHub {
-     owner = "maralorn";
-     repo = "nix-output-monitor";
--    sha256 = "1gidg03cwz8ss370bgz4a2g9ldj1lap5ws7dmfg6vigpx8mxigpb";
-+    sha256 = "1kkf6cqq8aba8vmfcww30ah9j44bwakanyfdb6595vmaq5hrsq92";
-     rev = "v${version}";
-   };
-   isLibrary = true;
+Anyways, I found the difference between firefox-esr and thunderbird: thunderbird is built with the `--enable-rust-simd` compile flag, while firefox(-esr) isn't. 
+
+My proposal: Disable it for thunderbird now so we can remove rust_1_45, and enable this flag for more recent firefox (and eventually thunderbird) versions.
+
+I already confirmed that it builds and runs fine with latest rust and without this compile flag. Does this plan sound good to you otherwise?
