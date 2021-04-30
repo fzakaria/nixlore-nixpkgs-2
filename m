@@ -1,13 +1,13 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/adguardhome: init
-Date: Fri, 30 Apr 2021 14:48:03 +0000
-Message-ID: <120568.rc623936375@nixpkgs.nixlore.dev>
+Date: Fri, 30 Apr 2021 15:04:51 +0000
+Message-ID: <120568.rc623951793@nixpkgs.nixlore.dev>
 In-Reply-To: <120568.rc623824159@nixpkgs.nixlore.dev>
 References: <120568@nixpkgs.nixlore.dev> <120568.rc623824159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120568#discussion_r623936375
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120568#discussion_r623951793
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      '';
 > +    };
 
-[A](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/monitoring/prometheus/default.nix) [few](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/web-apps/gotify-server.nix) [other](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/web-apps/calibre-web.nix) [modules](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/logging/journalbeat.nix) make it configurable so I wasn't sure if there was some sort of convention, but I'm happy to fix it to `/var/lib/AdGuardHome`.
+I strongly agree with @dotlambda on this.
