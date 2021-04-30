@@ -1,15 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.sanic: 21.3.2 -> 21.3.4; fix tests
-Date: Fri, 30 Apr 2021 13:21:12 +0000
-Message-ID: <120881.c830090472@nixpkgs.nixlore.dev>
-In-Reply-To: <120881@nixpkgs.nixlore.dev>
-References: <120881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icinga2: Init at 2.12.3
+Date: Fri, 30 Apr 2021 13:31:38 +0000
+Message-ID: <120924.rc623879511@nixpkgs.nixlore.dev>
+In-Reply-To: <120924.patch.0253c5c241e9@nixpkgs.nixlore.dev>
+References: <120924@nixpkgs.nixlore.dev> <120924.patch.0253c5c241e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120881#issuecomment-830090472
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120924#discussion_r623879511
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If want to make another PR fixing `sanic-auth`, go ahead ;-)
+> diff --git a/pkgs/servers/monitoring/icinga2/default.nix b/pkgs/servers/monitoring/icinga2/default.nix
+> @@ -0,0 +1,94 @@
+> +{ stdenv, lib, fetchFromGitHub, cmake, flex, bison, systemd, makeWrapper
+> +, boost, openssl, monitoring-plugins, mariadb-connector-c, postgresql, zlib
+
+```suggestion
+, boost, openssl, mariadb-connector-c, postgresql, zlib
+```
+That argument is unused.
