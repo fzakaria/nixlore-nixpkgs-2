@@ -1,34 +1,32 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] google-chrome-dev: fix error on startup
-Date: Fri, 30 Apr 2021 13:08:11 +0000
-Message-ID: <121267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-chrome-dev: fix error on startup
+Date: Fri, 30 Apr 2021 13:08:12 +0000
+Message-ID: <121267.patch.c9d89c2f55ab@nixpkgs.nixlore.dev>
+In-Reply-To: <121267@nixpkgs.nixlore.dev>
+References: <121267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121267/commits/c9d89c2f55abdcbdd54c4bec532c1aba7c312f16
 X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Fix `[..]/crashpad_handler: No such file or directory`.
-
-###### Things done
-
-Verified that google-chrome-stable and google-chrome-beta still start normally with this change.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121267
-base-commit: bcfd1b2f2cedd2f3d44ed11db1a5d60272d92408
+ pkgs/applications/networking/browsers/google-chrome/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
+index b242e8a77266..36d97b5a87c4 100644
+--- a/pkgs/applications/networking/browsers/google-chrome/default.nix
++++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
+@@ -146,7 +146,7 @@ in stdenv.mkDerivation {
+       --prefix XDG_DATA_DIRS   : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH" \
+       --add-flags ${escapeShellArg commandLineArgs}
+ 
+-    for elf in $out/share/google/$appname/{chrome,chrome-sandbox,nacl_helper}; do
++    for elf in $out/share/google/$appname/{chrome,chrome-sandbox,crashpad_handler,nacl_helper}; do
+       patchelf --set-rpath $rpath $elf
+       patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $elf
+     done
