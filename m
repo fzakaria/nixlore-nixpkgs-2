@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: update hardening settings
+Subject: Re: [PATCH 0/2] libgcrypt: 1.9.2 -> 1.9.3
 Date: Fri, 30 Apr 2021 22:36:17 +0000
-Message-ID: <121222.merged.1619822177@nixpkgs.nixlore.dev>
-In-Reply-To: <121222@nixpkgs.nixlore.dev>
-References: <121222@nixpkgs.nixlore.dev>
+Message-ID: <121301.r649657371@nixpkgs.nixlore.dev>
+In-Reply-To: <121301@nixpkgs.nixlore.dev>
+References: <121301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121222
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121301#pullrequestreview-649657371
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 326f86d8cd12a35a5efeed4204814938756651e0.
+Approved.
+
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
