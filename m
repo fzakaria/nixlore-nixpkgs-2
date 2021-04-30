@@ -1,42 +1,27 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `nix.gc.automatic`: default to true
-Date: Fri, 30 Apr 2021 14:41:09 +0000
-Message-ID: <120759.c830142014@nixpkgs.nixlore.dev>
-In-Reply-To: <120759@nixpkgs.nixlore.dev>
-References: <120759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguardhome: init
+Date: Fri, 30 Apr 2021 14:48:03 +0000
+Message-ID: <120568.rc623936375@nixpkgs.nixlore.dev>
+In-Reply-To: <120568.rc623824159@nixpkgs.nixlore.dev>
+References: <120568@nixpkgs.nixlore.dev> <120568.rc623824159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120759#issuecomment-830142014
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120568#discussion_r623936375
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe instead run something like this in a systemd timer?
-```sh
-#!/bin/sh
+> diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +    stateDir = mkOption {
+> +      default = "AdGuardHome";
+> +      type = str;
+> +      description = ''
+> +        Directory below <literal>/var/lib</literal> to store AdGuard Home's data
+> +        and configuration."
+> +      '';
+> +    };
 
-avail=$(df --block-size=1G /nix | tail -1 | awk '{print $4}') # GB
-if [ "$avail" -lt "1" ]; then
-    notid=$(gdbus call --session     --dest=org.freedesktop.Notifications     --object-path=/org/freedesktop/Notifications     --method=org.freedesktop.Notifications.Notify     "NixOS" 0 "nix-snowflake" 'Low on disk space' 'You seem to be low on disk space. NixOS keeps old unused versions of software locally so you may want to delete them. This is called garbage collection. You may also want to delete old versions of you whole system although this prevents you from rolling back.'     '["help","Help","run-gc","Only GC","run-gc-d","Also delete old generations"]' '{"urgency": <0>}' 0 | sed -r 's/\(uint32 ([0-9]*),\)/\1/')
-    echo $notid
-    gdbus monitor --session --dest=org.freedesktop.Notifications --object-path=/org/freedesktop/Notifications |
-    while IFS= read -r line
-    do
-        echo $line
-        if echo $line | egrep --color "/org/freedesktop/Notifications: org.freedesktop.Notifications.NotificationClosed \(uint32 $notid, uint32 [0-9]+\)"; then
-            pkill -SIGINT -P $$
-            exit 0
-        fi
-        if echo $line | grep --color "/org/freedesktop/Notifications: org.freedesktop.Notifications.ActionInvoked (uint32 $notid, 'help')"; then
-            xdg-open "https://nixos.org/guides/nix-pills/garbage-collector.html"
-        fi
-        if echo $line | grep --color "/org/freedesktop/Notifications: org.freedesktop.Notifications.ActionInvoked (uint32 $notid, 'run-gc')"; then
-            nix-collect-garbage
-        fi
-        if echo $line | grep --color "/org/freedesktop/Notifications: org.freedesktop.Notifications.ActionInvoked (uint32 $notid, 'run-gc-d')"; then
-            nix-collect-garbage -d
-        fi
-    done
-fi
-```
+[A](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/monitoring/prometheus/default.nix) [few](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/web-apps/gotify-server.nix) [other](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/web-apps/calibre-web.nix) [modules](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/logging/journalbeat.nix) make it configurable so I wasn't sure if there was some sort of convention, but I'm happy to fix it to `/var/lib/AdGuardHome`.
