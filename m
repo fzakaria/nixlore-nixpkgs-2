@@ -1,27 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: security: Wireguard generatePrivateKeyFile NixOS option allows unprivileged private key read
-Date: Fri, 30 Apr 2021 16:25:44 +0000
-Message-ID: <121288.c830210458@nixpkgs.nixlore.dev>
-In-Reply-To: <121288@nixpkgs.nixlore.dev>
-References: <121288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] grpc: 1.37.0 -> 1.37.1
+Date: Fri, 30 Apr 2021 16:26:19 +0000
+Message-ID: <121292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121288#issuecomment-830210458
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121292
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are similar problems in
 
-- [ ] `nixos/modules/services/amqp/rabbitmq.nix` (@binarin @edef1c @roberth)
-- [ ] `nixos/modules/services/monitoring/zabbix-proxy.nix` and `nixos/modules/services/monitoring/zabbix-server.nix` (@aanderse)
-- [ ] `nixos/modules/services/continuous-integration/buildkite-agents.nix` (@Mic92 @yorickvP)
-- [ ] `nixos/modules/services/scheduling/atd.nix` (@peterhoeg @bjornfor)
-- [ ] `nixos/modules/services/games/terraria.nix` (@evanjs @dasJ)
-- [ ] `nixos/modules/services/misc/redmine.nix` (@aanderse @zimbatm)
-- [ ] `nixos/modules/services/misc/gogs.nix` (@braunse @Ekleog)
-- [ ] `nixos/modules/services/misc/gitea.nix` (@clerie @Ma27 @Izorkin @srhb)
-- [ ] ...
+###### Motivation for this change
+https://github.com/grpc/grpc/releases/tag/v1.37.1
 
-`nixos/modules/services/security/privacyidea.nix` does it correctly :tada:
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121292
+base-commit: c8dff328e51f62760bf646bc345e3aabcfd82046
