@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "celestefox" <celestefox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rtl88xxau-aircrack: fc0194 -> c0ce81
-Date: Fri, 30 Apr 2021 05:47:01 +0000
-Message-ID: <121229.rc623626374@nixpkgs.nixlore.dev>
-In-Reply-To: <121229.patch.b55e7b78454c@nixpkgs.nixlore.dev>
-References: <121229@nixpkgs.nixlore.dev> <121229.patch.b55e7b78454c@nixpkgs.nixlore.dev>
+Date: Fri, 30 Apr 2021 05:52:24 +0000
+Message-ID: <121229.rc623628110@nixpkgs.nixlore.dev>
+In-Reply-To: <121229.rc623626374@nixpkgs.nixlore.dev>
+References: <121229@nixpkgs.nixlore.dev> <121229.rc623626374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121229#discussion_r623626374
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121229#discussion_r623628110
+X-GitHub-Login: celestefox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  rev = "c0ce81745eb3471a639f0efd4d556975153c666e";
 >    version = "${builtins.substring 0 6 rev}";
 
-Do you by chance know why this is not using the unstable-XXXX-XX-XX format?
+No clue. No mention in the initial PR of why and the only thing to touch the file so far was a global change.
