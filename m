@@ -1,52 +1,128 @@
-From: "Jordi Masip" <jordi@masip.cat>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] maintainers: add masipcat
-Date: Fri, 30 Apr 2021 02:31:53 +0000
-Message-ID: <121226.patch.ea6882eddafb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] phoc: init at 0.7.0
+Date: Fri, 30 Apr 2021 02:31:54 +0000
+Message-ID: <121226.patch.53193ef71690@nixpkgs.nixlore.dev>
 In-Reply-To: <121226@nixpkgs.nixlore.dev>
 References: <121226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121226/commits/ea6882eddafb63db58d60da4d167540f78869ad8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121226/commits/53193ef71690039548c2f48c5a92af1217b82561
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Blaž Hrastnik <blaz@mxxn.io>
+Co-authored-by: Jan Tojnar <jtojnar@gmail.com>
+Co-authored-by: Jordi Masip <jordi@masip.cat>
 ---
- maintainers/maintainer-list.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ pkgs/applications/misc/phoc/default.nix | 84 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  4 ++
+ 2 files changed, 88 insertions(+)
+ create mode 100644 pkgs/applications/misc/phoc/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 91e8c9591fb4..15d3011659c1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6134,11 +6134,11 @@
-       fingerprint = "B573 5118 0375 A872 FBBF  7770 B629 036B E399 EEE9";
-     }];
-   };
--  mausch = {
--    email = "mauricioscheffer@gmail.com";
--    github = "mausch";
--    githubId = 95194;
--    name = "Mauricio Scheffer";
-+  masipcat = {
-+    email = "jordi@masip.cat";
-+    github = "masipcat";
-+    githubId = 775189;
-+    name = "Jordi Masip";
-   };
-   matejc = {
-     email = "cotman.matej@gmail.com";
-@@ -6194,6 +6194,12 @@
-     githubId = 136037;
-     name = "Matthew Maurer";
-   };
-+  mausch = {
-+    email = "mauricioscheffer@gmail.com";
-+    github = "mausch";
-+    githubId = 95194;
-+    name = "Mauricio Scheffer";
+diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
+new file mode 100644
+index 000000000000..6ef88fb07c65
+--- /dev/null
++++ b/pkgs/applications/misc/phoc/default.nix
+@@ -0,0 +1,84 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, fetchpatch
++, meson
++, ninja
++, pkg-config
++, python3
++, wrapGAppsHook
++, libinput
++, gnome3
++, glib
++, gtk3
++, wayland
++, libdrm
++, libxkbcommon
++, wlroots
++}:
++
++let
++  phocWlroots = wlroots.overrideAttrs (old: {
++    patches = (old.patches or []) ++ [
++      # Temporary fix. Upstream report: https://source.puri.sm/Librem5/phosh/-/issues/422
++      (fetchpatch {
++        name = "0001-Revert-layer-shell-error-on-0-dimension-without-anch.patch";
++        url = "https://gitlab.alpinelinux.org/alpine/aports/-/raw/78fde4aaf1a74eb13a3f083cb6dfb29f578c3265/community/wlroots/0001-Revert-layer-shell-error-on-0-dimension-without-anch.patch";
++        sha256 = "1zjn7mwdj21z0jsc2mz90cnrzk97yqkiq58qqgpjav4h4dgpfb38";
++      })
++      # To fix missing header `EGL/eglmesaext.h` dropped upstream
++      (fetchpatch {
++        name = "0002-stop-including-eglmesaext-h.patch";
++        url = "https://github.com/swaywm/wlroots/commit/e18599b05e0f0cbeba11adbd489e801285470eab.patch";
++        sha256 = "17ax4dyk0584yhs3lq8ija5bkainjf7psx9c9r50cr4jm9c0i37l";
++      })
++    ];
++  });
++in stdenv.mkDerivation rec {
++  pname = "phoc";
++  version = "0.7.0";
++
++  src = fetchFromGitLab {
++    domain = "source.puri.sm";
++    owner = "Librem5";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0afiyr2slg38ksrqn19zygsmjy9k5bpwv6n7zjas3s5djr6hch45";
 +  };
-   maxdamantus = {
-     email = "maxdamantus@gmail.com";
-     github = "Maxdamantus";
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    python3
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    libdrm.dev
++    libxkbcommon
++    libinput
++    glib
++    gtk3
++    gnome3.gnome-desktop
++    # For keybindings settings schemas
++    gnome3.mutter
++    wayland
++    phocWlroots
++  ];
++
++  mesonFlags = ["-Dembed-wlroots=disabled"];
++
++  postPatch = ''
++    chmod +x build-aux/post_install.py
++    patchShebangs build-aux/post_install.py
++  '';
++
++  meta = with lib; {
++    description = "Wayland compositor for mobile phones like the Librem 5";
++    homepage = "https://source.puri.sm/Librem5/phoc";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ archseer masipcat zhaofengli ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 74147f29f0fa..c62511e5b1b0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7530,6 +7530,10 @@ in
+ 
+   philter = callPackage ../tools/networking/philter { };
+ 
++  phoc = callPackage ../applications/misc/phoc {
++    wlroots = wlroots_0_12;
++  };
++
+   phodav = callPackage ../tools/networking/phodav { };
+ 
+   pim6sd = callPackage ../servers/pim6sd { };
