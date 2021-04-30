@@ -1,26 +1,24 @@
-From: "timothyklim" <timothyklim@users.noreply.github.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11: 460.27.04 -> 465.27
-Date: Fri, 30 Apr 2021 12:46:49 +0000
-Message-ID: <121166.rc623849463@nixpkgs.nixlore.dev>
-In-Reply-To: <121166.rc623842567@nixpkgs.nixlore.dev>
-References: <121166@nixpkgs.nixlore.dev> <121166.rc623842567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] backblaze-b2: 2.1.0 -> 2.4.0
+Date: Fri, 30 Apr 2021 12:51:05 +0000
+Message-ID: <121250.rc623852301@nixpkgs.nixlore.dev>
+In-Reply-To: <121250.rc623795515@nixpkgs.nixlore.dev>
+References: <121250@nixpkgs.nixlore.dev> <121250.rc623795515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121166#discussion_r623849463
-X-GitHub-Login: timothyklim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121250#discussion_r623852301
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-> @@ -28,10 +28,10 @@ rec {
->    # Policy: use the highest stable version as the default (on our master).
->    stable = if stdenv.hostPlatform.system == "x86_64-linux"
->      then generic {
-> -      version = "460.73.01";
-> -      sha256_64bit = "120ymf59l6nipczszf82lrm2p4ihhqyv2pfwwfg9wy96vqcckc8i";
-> -      settingsSha256 = "08jh7g34p9yxv5fh1cw0r2pjx65ryiv3w2lk1qg0gxn2r7xypkx0";
-> -      persistencedSha256 = "040gx4wqp3hxcfb4aba4sl7b01ixr5slhzw0xldwcqlmhpwqphi5";
-> +      version = "465.27";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1688,7 +1688,9 @@ in
+>  
+>    b3sum = callPackage ../tools/security/b3sum {};
+>  
+> -  backblaze-b2 = callPackage ../development/tools/backblaze-b2 { };
+> +  backblaze-b2 = callPackage ../development/tools/backblaze-b2 {
+> +    setuptools_scm = python3Packages.callPackage ../development/python-modules/setuptools_scm/2.nix { };
 
-I didn't properly check it and read it as `stable` on phoronix. Move it into `beta` section.
+You're right. Fixed
