@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bug_report.md: remove confusing 'maintainer information' section
-Date: Fri, 30 Apr 2021 20:15:19 +0000
-Message-ID: <120711.c830356106@nixpkgs.nixlore.dev>
-In-Reply-To: <120711@nixpkgs.nixlore.dev>
-References: <120711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deb: 1.29.1 -> 1.29.2
+Date: Fri, 30 Apr 2021 20:36:45 +0000
+Message-ID: <120895.merged.1619815005@nixpkgs.nixlore.dev>
+In-Reply-To: <120895@nixpkgs.nixlore.dev>
+References: <120895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120711#issuecomment-830356106
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120895
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe the wording could be updated to just ask the submitter to ping any maintainers / people who have touched that package / module before (guide them to look at `git blame` / GitHub's UI for that)? I don't typically monitor Nixpkgs issues, so it's helpful for people who have issues with modules or packages of mine to ping me.
+Merged into master as 3a7d278b54f1cdc11f30d823ad7a2b02555f54d4.
