@@ -1,15 +1,34 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: security: Wireguard generatePrivateKeyFile NixOS option allows unprivileged private key read
-Date: Fri, 30 Apr 2021 15:52:51 +0000
-Message-ID: <121288.c830190566@nixpkgs.nixlore.dev>
-In-Reply-To: <121288@nixpkgs.nixlore.dev>
-References: <121288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-esr: use latest Rust
+Date: Fri, 30 Apr 2021 15:54:31 +0000
+Message-ID: <121290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121288#issuecomment-830190566
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121290
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm looking into making an `umask` based fix now.
+Firefox ESR 78.x used to have a problem with Rust >= 1.46, but it works
+with latest Rust now!
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121290
+base-commit: c8dff328e51f62760bf646bc345e3aabcfd82046
