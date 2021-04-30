@@ -1,72 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] activemq: 5.16.1 -> 5.16.2
-Date: Fri, 30 Apr 2021 04:33:27 +0000
-Message-ID: <121234.c829797367@nixpkgs.nixlore.dev>
-In-Reply-To: <121234@nixpkgs.nixlore.dev>
-References: <121234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] phosh: init at 0.10.2
+Date: Fri, 30 Apr 2021 04:33:34 +0000
+Message-ID: <121226.rc623584176@nixpkgs.nixlore.dev>
+In-Reply-To: <121226.patch.6704ec57101e@nixpkgs.nixlore.dev>
+References: <121226@nixpkgs.nixlore.dev> <121226.patch.6704ec57101e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121234#issuecomment-829797367
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121226#discussion_r623584176
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121234` at 07b8befe run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/window-managers/phosh/default.nix b/pkgs/applications/window-managers/phosh/default.nix
+> @@ -0,0 +1,158 @@
+> [...]
+> +  postFixup = ''
+> +    mkdir -p $out/share/wayland-sessions
+> +    ln -s $out/share/applications/sm.puri.Phosh.desktop $out/share/wayland-sessions/
+> +    # The OSK0.desktop points to a dummy stub that's not needed
+> +    rm $out/share/applications/sm.puri.OSK0.desktop
+> +  '';
+> +
+> +  passthru = {
 
-  1 package built successfully:
+The ordering might be improved. Now we have passthru mixed among hooks, postFixup before postInstall…
 
-- activemq
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/libraries/apache-activemq/default.nix:14:3:
-```
-   |
-14 |   installPhase = ''
-   |   ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/libraries/apache-activemq/default.nix:23:3:
-```
-   |
-23 |   meta = {
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 121234` at 07b8befe run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- activemq
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/libraries/apache-activemq/default.nix:14:3:
-```
-   |
-14 |   installPhase = ''
-   |   ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/libraries/apache-activemq/default.nix:23:3:
-```
-   |
-23 |   meta = {
-   |   ^
-```
+https://github.com/jtojnar/nixpkgs-hammering/blob/97a0b25f86cff114692fd68d767cd1f38fc7ed6e/explanations/attribute-ordering.md
