@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dyndnsc: 0.5.1 -> 0.6.1
-Date: Fri, 30 Apr 2021 15:35:33 +0000
-Message-ID: <120447.merged.1619796933@nixpkgs.nixlore.dev>
-In-Reply-To: <120447@nixpkgs.nixlore.dev>
-References: <120447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fastnlo_toolkit: 2.3.1pre-2402 -> 2.3.1pre-2411, enable python, rename
+Date: Fri, 30 Apr 2021 15:44:58 +0000
+Message-ID: <120524.rc623980233@nixpkgs.nixlore.dev>
+In-Reply-To: <120524.rc621542599@nixpkgs.nixlore.dev>
+References: <120524@nixpkgs.nixlore.dev> <120524.rc621542599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120447
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120524#discussion_r623980233
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8dff328e51f62760bf646bc345e3aabcfd82046.
+> diff --git a/pkgs/development/libraries/physics/fastnlo_toolkit/default.nix b/pkgs/development/libraries/physics/fastnlo_toolkit/default.nix
+> @@ -1,38 +1,42 @@
+> [...]
+>      lhapdf
+> -    python2
+> -    root
+>      yoda
+> -  ];
+> +  ] ++ lib.optionals withPython ([
+> +    python
+> +  ] ++ lib.optional python.isPy3k ncurses);
+
+Ok, applied
