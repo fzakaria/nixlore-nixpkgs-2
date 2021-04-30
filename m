@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgpiod: 1.6.2 -> 1.6.3
-Date: Fri, 30 Apr 2021 12:53:19 +0000
-Message-ID: <121205.merged.1619787199@nixpkgs.nixlore.dev>
-In-Reply-To: <121205@nixpkgs.nixlore.dev>
-References: <121205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] backblaze-b2: 2.1.0 -> 2.4.0
+Date: Fri, 30 Apr 2021 12:53:46 +0000
+Message-ID: <121250.c830074271@nixpkgs.nixlore.dev>
+In-Reply-To: <121250@nixpkgs.nixlore.dev>
+References: <121250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121205
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121250#issuecomment-830074271
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd829d287a80e97e86990fa85d82d3ad5e5aea8f.
+It should work now. Can you try it @starcraft66?
+
+I used packaged `setuptools_acm`and it works fine (upstream doesn't like it, because it does not work will all Python versions, but that's not our case). The same strategy did not work for `arrow` however as `backblaze-b2`'s tests start failing when provided with packaged `arrow` version.
