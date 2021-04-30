@@ -1,46 +1,40 @@
-From: "sivizius" <sivizius@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Discord out of date (0.0.13)
-Date: Fri, 30 Apr 2021 19:04:48 +0000
-Message-ID: <121310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] malcontent: 0.10.0 -> 0.10.1
+Date: Fri, 30 Apr 2021 19:09:30 +0000
+Message-ID: <121305.c830315051@nixpkgs.nixlore.dev>
+In-Reply-To: <121305@nixpkgs.nixlore.dev>
+References: <121305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121310
-X-GitHub-Login: sivizius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121305#issuecomment-830315051
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Result of `nixpkgs-review pr 121305` at 4dea68bb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+  2 packages built successfully:
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+- malcontent
+- malcontent-ui
 
-###### Project name
-`nix search` name: discord
+  1 suggestion:
 
-current version: 0.0.13
-desired version: 0.0.14
+- warning: unused-argument
 
-###### Notify maintainers
+Unused argument: `fetchpatch`.
+Near pkgs/development/libraries/malcontent/default.nix:3:3:
+```
+  |
+3 | , fetchpatch
+  |   ^
+```
+--------
 
-maintainers:
+Result of `nixpkgs-review pr 121305` at 4dea68bb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-###### Note for maintainers
+  2 packages built successfully:
 
-Even [https://search.nixos.org/packages](https://search.nixos.org/packages?channel=20.09&show=discord&from=0&size=50&sort=relevance&query=discord) states it is up to date and the [package](https://github.com/NixOS/nixpkgs/blob/nixos-20.09/pkgs/applications/networking/instant-messengers/discord/base.nix) does look like it, with `nix-shell --pure -p discord` I get the old version. There was a commit: https://github.com/NixOS/nixpkgs/commit/dbdc5af9e8145dbc7ffe71cf1c7287d7497f1c16, but somehow, it does not work for me? Maybe this is relevant:
-
-`-> % nix-shell -p nix-info --run "nix-info -m"`
- - system: `"x86_64-linux"`
- - host os: `Linux 5.11.5, NixOS, 21.05pre275822.916ee862e87 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-21.05pre275822.916ee862e87"`
- - channels(sivizius): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/121310
+- malcontent
+- malcontent-ui
