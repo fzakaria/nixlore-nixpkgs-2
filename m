@@ -1,15 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfsUnstable: mark compatible with 5.12 kernel
-Date: Fri, 30 Apr 2021 05:36:32 +0000
-Message-ID: <121113.c829851449@nixpkgs.nixlore.dev>
-In-Reply-To: <121113@nixpkgs.nixlore.dev>
-References: <121113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopia: 0.7.3 -> 0.8.4
+Date: Fri, 30 Apr 2021 05:41:19 +0000
+Message-ID: <121215.merged.1619761279@nixpkgs.nixlore.dev>
+In-Reply-To: <121215@nixpkgs.nixlore.dev>
+References: <121215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121113#issuecomment-829851449
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121215
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see that it blocks xanmod. It says "marked as broken and skipped". Or is this message misleading?
+Merged into master as 445845fd437edbf582094b046717cd41485b3243.
