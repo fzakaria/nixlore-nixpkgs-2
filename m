@@ -1,41 +1,39 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] phosh: init at 0.10.2
-Date: Fri, 30 Apr 2021 19:59:26 +0000
-Message-ID: <121226.c830348028@nixpkgs.nixlore.dev>
-In-Reply-To: <121226@nixpkgs.nixlore.dev>
-References: <121226@nixpkgs.nixlore.dev>
+Subject: Re: haskell infrastructure: moving forward without peti
+Date: Fri, 30 Apr 2021 19:59:57 +0000
+Message-ID: <121140.c830348301@nixpkgs.nixlore.dev>
+In-Reply-To: <121140@nixpkgs.nixlore.dev>
+References: <121140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121226#issuecomment-830348028
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121140#issuecomment-830348301
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar
+FYI:
 
-> Also do we need some other patches? Because most apps do not seem to fit on the screen – even Epiphany, which is supposed to be Phosh optimized (or is that only part of GNOME 40?)
+~~~~
+$ cat update-haskell-package-list
+#! /usr/bin/env bash
 
-Try disabling the Docked mode in the top menu, and apps should fill the screen. Purism has [a patched version](https://source.puri.sm/Librem5/debs/gtk/-/tree/pureos/byzantium/debian/patches) of GTK that is required for some widgets/dialogs to appear correctly (like FileChooser and AboutDialog). I just pushed [a simple overlay](https://github.com/zhaofengli/librem-nixos), and here are my configurations:
+set -eu -o pipefail
+trap "rm haskell-in-nixpkgs.csv-old haskell-in-nixpkgs.csv" 0
 
-```
-{
-  powerManagement.enable = true;
-  services.upower.enable = true;
-  services.upower.package = pkgs.librem.upower; # Required for Torch to work
+cd ~/src/package-list
 
-  system.replaceRuntimeDependencies = [
-    {
-      original = pkgs.gtk3;
-      replacement = pkgs.librem.gtk3;
-    }
-  ];
+cabal -v0 v2-run generate-nixpkgs-haskell-package-list >haskell-in-nixpkgs.csv
+curl --silent  http://hackage.haskell.org/distro/NixOS/packages.csv >haskell-in-nixpkgs.csv-old
+perl -p -i -e 'chomp if eof' haskell-in-nixpkgs.csv
+if ! diff -uw haskell-in-nixpkgs.csv-old haskell-in-nixpkgs.csv; then
+  echo ""
+  echo "Press RETURN to upload, otherwise abort with CTRL-C ..."
+  read idontcare
+  curl -u "PeterSimons:$(pass show hackage.haskell.org | head -1)" --digest -H "Content-type: text/csv" -T haskell-in-nixpkgs.csv http://hackage.haskell.org/distro/NixOS/packages.csv
+else
+  echo "no changes"
+fi
+~~~~
 
-  # Required for a lot of things
-  environment.etc."machine-info".text = ''
-    CHASSIS="handset"
-  '';
-}
-```
-
-Besides Ephiphany, Firefox is snappier but you need [postmarketOS's userChrome.css](https://gitlab.com/postmarketOS/mobile-config-firefox/) for it to be actually usable.
+The executable that generates the CSV file lives at https://github.com/peti/package-list.
