@@ -1,29 +1,17 @@
-From: "link2xt" <link2xt@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libdeltachat: init at 1.54.0
-Date: Fri, 30 Apr 2021 05:34:21 +0000
-Message-ID: <121151.rc623622266@nixpkgs.nixlore.dev>
-In-Reply-To: <121151.rc623232325@nixpkgs.nixlore.dev>
-References: <121151@nixpkgs.nixlore.dev> <121151.rc623232325@nixpkgs.nixlore.dev>
+Subject: Re: pcscd's nixos module by default returns policykit auth errors
+Date: Fri, 30 Apr 2021 05:35:45 +0000
+Message-ID: <121121.c829851152@nixpkgs.nixlore.dev>
+In-Reply-To: <121121@nixpkgs.nixlore.dev>
+References: <121121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121151#discussion_r623622266
-X-GitHub-Login: link2xt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121121#issuecomment-829851152
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deltachat/default.nix b/pkgs/development/python-modules/deltachat/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +, pytestCheckHook
-> +, requests
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "deltachat";
-> +  inherit (libdeltachat) version src;
-> +  sourceRoot = "${src.name}/python";
+I've tested and the workaround provided seems to work fine: `environment.systemPackages = [ pkgs.pcsclite ];`. My Discourse reply has more notes on my testing methodology. I've flipped between setups many times today and feel pretty sure that the workaround and your fix yesterday, combined, unblocks things.
 
-It's ok to always package the latest tagged version, there are no "bad" versions of libdeltachat.
-
-Version 1.52 is not stable, it's one of the "release candidate" versions. We simply increase the second number whenever it looks like the version may be ready for release. Actual PyPI release will probably be done at the same time as android/ios/desktop releases.
+I guess the fix could be as simple as including the workaround in the module
