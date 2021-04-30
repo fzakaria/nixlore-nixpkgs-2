@@ -1,70 +1,208 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/feedbackd: init
-Date: Fri, 30 Apr 2021 02:31:57 +0000
-Message-ID: <121226.patch.3086335f04b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/phosh: init
+Date: Fri, 30 Apr 2021 02:31:58 +0000
+Message-ID: <121226.patch.31a32eeed3f1@nixpkgs.nixlore.dev>
 In-Reply-To: <121226@nixpkgs.nixlore.dev>
 References: <121226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121226/commits/3086335f04b5bf7875508f84af6080b51c413065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121226/commits/31a32eeed3f11fca7475cd5f9746081033856132
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Blaž Hrastnik <blaz@mxxn.io>
+Co-authored-by: Jan Tojnar <jtojnar@gmail.com>
+Co-authored-by: Jordi Masip <jordi@masip.cat>
 ---
- nixos/modules/module-list.nix        |  1 +
- nixos/modules/programs/feedbackd.nix | 32 ++++++++++++++++++++++++++++
- 2 files changed, 33 insertions(+)
- create mode 100644 nixos/modules/programs/feedbackd.nix
+ nixos/modules/module-list.nix    |   1 +
+ nixos/modules/programs/phosh.nix | 167 +++++++++++++++++++++++++++++++
+ 2 files changed, 168 insertions(+)
+ create mode 100644 nixos/modules/programs/phosh.nix
 
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index daa96e64f593..dc56301c1973 100644
+index dc56301c1973..b9f4df20a818 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -130,6 +130,7 @@
-   ./programs/droidcam.nix
-   ./programs/environment.nix
-   ./programs/evince.nix
-+  ./programs/feedbackd.nix
-   ./programs/file-roller.nix
-   ./programs/firejail.nix
-   ./programs/fish.nix
-diff --git a/nixos/modules/programs/feedbackd.nix b/nixos/modules/programs/feedbackd.nix
+@@ -164,6 +164,7 @@
+   ./programs/partition-manager.nix
+   ./programs/plotinus.nix
+   ./programs/proxychains.nix
++  ./programs/phosh.nix
+   ./programs/qt5ct.nix
+   ./programs/screen.nix
+   ./programs/sedutil.nix
+diff --git a/nixos/modules/programs/phosh.nix b/nixos/modules/programs/phosh.nix
 new file mode 100644
-index 000000000000..bb14489a6f4d
+index 000000000000..f6faf7990dd1
 --- /dev/null
-+++ b/nixos/modules/programs/feedbackd.nix
-@@ -0,0 +1,32 @@
-+{ pkgs, lib, config, ... }:
++++ b/nixos/modules/programs/phosh.nix
+@@ -0,0 +1,167 @@
++{ config, lib, pkgs, ... }:
 +
 +with lib;
 +
 +let
-+  cfg = config.programs.feedbackd;
-+in {
-+  options = {
-+    programs.feedbackd = {
-+      enable = mkEnableOption ''
-+        Whether to enable the feedbackd D-BUS service and udev rules.
++  cfg = config.programs.phosh;
 +
-+        Your user needs to be in the `feedbackd` group to trigger effects.
-+      '';
-+      package = mkOption {
++  # Based on https://source.puri.sm/Librem5/librem5-base/-/blob/4596c1056dd75ac7f043aede07887990fd46f572/default/sm.puri.OSK0.desktop
++  oskItem = pkgs.makeDesktopItem {
++    name = "sm.puri.OSK0";
++    type = "Application";
++    desktopName = "On-screen keyboard";
++    exec = "${pkgs.squeekboard}/bin/squeekboard";
++    categories = "GNOME;Core;";
++    extraEntries = ''
++      OnlyShowIn=GNOME;
++      NoDisplay=true
++      X-GNOME-Autostart-Phase=Panel
++      X-GNOME-Provides=inputmethod
++      X-GNOME-Autostart-Notify=true
++      X-GNOME-AutoRestart=true
++    '';
++  };
++
++  phocConfigType = types.submodule {
++    options = {
++      xwayland = mkOption {
 +        description = ''
-+          Which feedbackd package to use.
++          Whether to enable XWayland support.
++
++          To start XWayland immediately, use `immediate`.
 +        '';
-+        type = types.package;
-+        default = pkgs.feedbackd;
++        type = types.enum [ "true" "false" "immediate" ];
++        default = "false";
++      };
++      cursorTheme = mkOption {
++        description = ''
++          Cursor theme to use in Phosh.
++        '';
++        type = types.str;
++        default = "default";
++      };
++      outputs = mkOption {
++        description = ''
++          Output configurations.
++        '';
++        type = types.attrsOf phocOutputType;
++        default = {
++          DSI-1 = {
++            scale = 2;
++          };
++        };
 +      };
 +    };
 +  };
++
++  phocOutputType = types.submodule {
++    options = {
++      modeline = mkOption {
++        description = ''
++          One or more modelines.
++        '';
++        type = types.either types.str (types.listOf types.str);
++        default = [];
++        example = [
++          "87.25 720 776 848  976 1440 1443 1453 1493 -hsync +vsync"
++          "65.13 768 816 896 1024 1024 1025 1028 1060 -HSync +VSync"
++        ];
++      };
++      mode = mkOption {
++        description = ''
++          Default video mode.
++        '';
++        type = types.nullOr types.str;
++        default = null;
++        example = "768x1024";
++      };
++      scale = mkOption {
++        description = ''
++          Display scaling factor.
++        '';
++        type = types.nullOr types.ints.unsigned;
++        default = null;
++        example = 2;
++      };
++      rotate = mkOption {
++        description = ''
++          Screen transformation.
++        '';
++        type = types.enum [
++          "90" "180" "270" "flipped" "flipped-90" "flipped-180" "flipped-270" null
++        ];
++        default = null;
++      };
++    };
++  };
++
++  optionalKV = k: v: if v == null then "" else "${k} = ${builtins.toString v}";
++
++  renderPhocOutput = name: output: let
++    modelines = if builtins.isList output.modeline
++      then output.modeline
++      else [ output.modeline ];
++    renderModeline = l: "modeline = ${l}";
++  in ''
++    [output:${name}]
++    ${concatStringsSep "\n" (map renderModeline modelines)}
++    ${optionalKV "mode" output.mode}
++    ${optionalKV "scale" output.scale}
++    ${optionalKV "rotate" output.rotate}
++  '';
++
++  renderPhocConfig = phoc: let
++    outputs = mapAttrsToList renderPhocOutput phoc.outputs;
++  in ''
++    [core]
++    xwayland = ${phoc.xwayland}
++    ${concatStringsSep "\n" outputs}
++    [cursor]
++    theme = ${phoc.cursorTheme}
++  '';
++in {
++  options = {
++    programs.phosh = {
++      enable = mkEnableOption ''
++        Whether to enable, Phosh, related packages and default configurations.
++      '';
++      phocConfig = mkOption {
++        description = ''
++          Configurations for the Phoc compositor.
++        '';
++        type = types.oneOf [ types.lines types.path phocConfigType ];
++        default = {};
++      };
++    };
++  };
++
 +  config = mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
++    environment.systemPackages = [
++      pkgs.phoc
++      pkgs.phosh
++      pkgs.squeekboard
++      oskItem
++    ];
 +
-+    services.dbus.packages = [ cfg.package ];
-+    services.udev.packages = [ cfg.package ];
++    programs.feedbackd.enable = true;
 +
-+    users.groups.feedbackd = {};
++    # https://source.puri.sm/Librem5/phosh/-/issues/303
++    security.pam.services.phosh = {
++      text = ''
++        auth    requisite       pam_nologin.so
++        auth    required        pam_succeed_if.so user != root quiet_success
++        auth    required        pam_securetty.so
++        auth    requisite       pam_nologin.so
++      '';
++    };
++
++    services.gnome3.core-shell.enable = true;
++    services.gnome3.core-os-services.enable = true;
++    services.xserver.displayManager.sessionPackages = [ pkgs.phosh ];
++
++    environment.etc."phosh/phoc.ini".source =
++      if builtins.isPath cfg.phocConfig then cfg.phocConfig
++      else if builtins.isString cfg.phocConfig then pkgs.writeText "phoc.ini" cfg.phocConfig
++      else pkgs.writeText "phoc.ini" (renderPhocConfig cfg.phocConfig);
 +  };
 +}
