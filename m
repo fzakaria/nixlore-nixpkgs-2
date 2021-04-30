@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: enable gssapi/kerberos support
-Date: Fri, 30 Apr 2021 00:14:41 +0000
-Message-ID: <121071.c829710859@nixpkgs.nixlore.dev>
-In-Reply-To: <121071@nixpkgs.nixlore.dev>
-References: <121071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia_15: run test suite and mark as broken
+Date: Fri, 30 Apr 2021 00:15:56 +0000
+Message-ID: <121114.r648773896@nixpkgs.nixlore.dev>
+In-Reply-To: <121114@nixpkgs.nixlore.dev>
+References: <121114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121071#issuecomment-829710859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121114#pullrequestreview-648773896
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we want to target staging?
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
