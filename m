@@ -1,59 +1,70 @@
 From: =?utf-8?q?Vojt=C4=9Bch_K=C3=A1n=C4=9B?= <vojtech.kane@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.rst2ansi: init at 0.1.5
-Date: Fri, 30 Apr 2021 09:24:58 +0000
-Message-ID: <121250.patch.064943f8b053@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] backblaze-b2: 2.1.0 -> 2.4.0
+Date: Fri, 30 Apr 2021 09:24:59 +0000
+Message-ID: <121250.patch.937778051f4a@nixpkgs.nixlore.dev>
 In-Reply-To: <121250@nixpkgs.nixlore.dev>
 References: <121250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121250/commits/064943f8b053cd4d9d3f2c4f759d59a36c7c3300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121250/commits/937778051f4a68c88e9d6ae641e901ba9c568717
 X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rst2ansi/default.nix       | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/rst2ansi/default.nix
+ .../tools/backblaze-b2/default.nix            | 32 +++++++++++++++----
+ 1 file changed, 26 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rst2ansi/default.nix b/pkgs/development/python-modules/rst2ansi/default.nix
-new file mode 100644
-index 000000000000..e161f56d3177
---- /dev/null
-+++ b/pkgs/development/python-modules/rst2ansi/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, buildPythonPackage, fetchPypi, docutils, }:
-+
-+buildPythonPackage rec {
-+  pname = "rst2ansi";
-+  version = "0.1.5";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-Gxf7mmKNQPV5M60aOqlSNGREvgaUaVCOc+lQYNoz/m8=";
+diff --git a/pkgs/development/tools/backblaze-b2/default.nix b/pkgs/development/tools/backblaze-b2/default.nix
+index 446d54f90ca4..fd1cc241195a 100644
+--- a/pkgs/development/tools/backblaze-b2/default.nix
++++ b/pkgs/development/tools/backblaze-b2/default.nix
+@@ -1,21 +1,41 @@
+ { fetchFromGitHub, lib, python3Packages }:
+ 
++let
++  python3Packages2 = python3Packages.override {
++    overrides = self: super: {
++      arrow = self.callPackage ../../python-modules/arrow/2.nix { };
++    };
 +  };
-+
-+  propagatedBuildInputs = [ docutils ];
-+
-+  meta = with lib; {
-+    description = "A rst converter to ansi-decorated console output";
-+    homepage = "https://github.com/Snaipe/python-rst-to-ansi";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ vojta001 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cc390b22213f..dcfd21a7ae4a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7144,6 +7144,8 @@ in {
++in
++let
++  python3Packages = python3Packages2; # two separate let … in to avoid infinite recursion
++in
+ python3Packages.buildPythonApplication rec {
+   pname = "backblaze-b2";
+-  version = "2.1.0";
++  version = "2.4.0";
  
-   rsa = callPackage ../development/python-modules/rsa { };
+-  src = fetchFromGitHub {
+-    owner = "Backblaze";
+-    repo = "B2_Command_Line_Tool";
+-    rev = "v${version}";
+-    sha256 = "1kkpvxqgh5pw4kr8lh5gy9d7960hv9zvajbjiqhj6xgykwbpbgmq";
++  src = python3Packages.fetchPypi {
++    inherit version;
++    pname = "b2";
++    sha256 = "sha256-nNQDdSjUolj3PjWRn1fPBAEtPlgeent2PxzHqwH1Z6s=";
+   };
  
-+  rst2ansi = callPackage ../development/python-modules/rst2ansi { };
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace 'setuptools_scm<6.0' 'setuptools_scm'
++  '';
 +
-   rtmidi-python = callPackage ../development/python-modules/rtmidi-python { };
+   propagatedBuildInputs = with python3Packages; [
+     b2sdk
+     class-registry
+     phx-class-registry
+     setuptools
++    docutils
++    rst2ansi
++  ];
++
++  nativeBuildInputs = with python3Packages; [
++    setuptools-scm
+   ];
  
-   Rtree = callPackage ../development/python-modules/Rtree {
+   checkInputs = with python3Packages; [ pytestCheckHook ];
