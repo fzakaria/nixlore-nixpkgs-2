@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] gurobi: 8.1.0 -> 9.1.2
-Date: Fri, 30 Apr 2021 12:56:17 +0000
-Message-ID: <120525.rc623855719@nixpkgs.nixlore.dev>
-In-Reply-To: <120525.patch.78cc1216bf1c@nixpkgs.nixlore.dev>
-References: <120525@nixpkgs.nixlore.dev> <120525.patch.78cc1216bf1c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fastnlo_toolkit: 2.3.1pre-2402 -> 2.3.1pre-2411, enable python, rename
+Date: Fri, 30 Apr 2021 12:59:15 +0000
+Message-ID: <120524.rc623857680@nixpkgs.nixlore.dev>
+In-Reply-To: <120524.rc621542599@nixpkgs.nixlore.dev>
+References: <120524@nixpkgs.nixlore.dev> <120524.rc621542599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120525#discussion_r623855719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120524#discussion_r623857680
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gurobipy/linux.nix b/pkgs/development/python-modules/gurobipy/linux.nix
-> @@ -1,21 +1,18 @@
+> diff --git a/pkgs/development/libraries/physics/fastnlo_toolkit/default.nix b/pkgs/development/libraries/physics/fastnlo_toolkit/default.nix
+> @@ -1,38 +1,42 @@
 > [...]
-> -  }
-> +python.pkgs.buildPythonPackage rec {
-> +  pname = "gurobipy";
-> +  version = "9.1.2";
-> +  src = fetchurl {
-> +    url = "https://packages.gurobi.com/${lib.versions.majorMinor version}/gurobi${version}_linux64.tar.gz";
-> +    sha256 = "7f60bd675f79476bb2b32cd632aa1d470f8246f2b033b7652d8de86f6e7e429b";
-> +  };
+>      lhapdf
+> -    python2
+> -    root
+>      yoda
+> -  ];
+> +  ] ++ lib.optionals withPython ([
+> +    python
+> +  ] ++ lib.optional python.isPy3k ncurses);
 
-We can reuse the src from the other package I think.
+Now it should be right. We should use the simplified variant because apparently it is easily missed.
