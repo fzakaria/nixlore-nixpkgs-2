@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openldap: Enable argon2 hash support by default
-Date: Fri, 30 Apr 2021 11:02:53 +0000
-Message-ID: <121082.rc623794442@nixpkgs.nixlore.dev>
-In-Reply-To: <121082.rc622670675@nixpkgs.nixlore.dev>
-References: <121082@nixpkgs.nixlore.dev> <121082.rc622670675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] backblaze-b2: 2.1.0 -> 2.4.0
+Date: Fri, 30 Apr 2021 11:04:38 +0000
+Message-ID: <121250.rc623795279@nixpkgs.nixlore.dev>
+In-Reply-To: <121250.patch.937778051f4a@nixpkgs.nixlore.dev>
+References: <121250@nixpkgs.nixlore.dev> <121250.patch.937778051f4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121082#discussion_r623794442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121250#discussion_r623795279
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
-> @@ -76,6 +80,7 @@ stdenv.mkDerivation rec {
->    postInstall = ''
->      make $installFlags install -C contrib/slapd-modules/passwd/sha2
->      make $installFlags install -C contrib/slapd-modules/passwd/pbkdf2
-> +    make $installFlags install-lib -C contrib/slapd-modules/passwd/argon2
->      chmod +x "$out"/lib/*.{so,dylib}
+> diff --git a/pkgs/development/tools/backblaze-b2/default.nix b/pkgs/development/tools/backblaze-b2/default.nix
+> @@ -1,21 +1,22 @@
+> [...]
+> -  propagatedBuildInputs = with python3Packages; [
+> +  propagatedBuildInputs = (with python3Packages; [
+>      b2sdk
+>      class-registry
+>      phx-class-registry
+>      setuptools
+> +  ]) ++ [
+> +    setuptools_scm
 
-Yeah it was. I am still curious why it is required.
+setuptools-scm belongs into nativeBuildInputs because it is not required at runtime.
