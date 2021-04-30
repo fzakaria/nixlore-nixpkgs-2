@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsLLVM: cross compiled package set using llvm compilers
-Date: Fri, 30 Apr 2021 20:31:08 +0000
-Message-ID: <121323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsLLVM: cross compiled package set using llvm compilers
+Date: Fri, 30 Apr 2021 20:31:09 +0000
+Message-ID: <121323.patch.a13b1a7086ae@nixpkgs.nixlore.dev>
+In-Reply-To: <121323@nixpkgs.nixlore.dev>
+References: <121323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121323/commits/a13b1a7086ae6346977f103e4e29cdc28da34a29
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,23 +31,32 @@ Nonetheless, having a working pkgsLLVM.hello is a good start.
 A currently present issue is that there is no way to change the libc
 since there is some issue with lldClang actually picking up on the set
 libc. This will need investigation and fixing.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121323
-base-commit: 594a8859129863e62326980556e3b5a6ee5252cb
+ pkgs/top-level/stage.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index 77f3cc677f65..931ad1f01ae9 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -158,6 +158,20 @@ let
+                               nixpkgsFun { inherit crossSystem; })
+                               lib.systems.examples;
+ 
++    pkgsLLVM = nixpkgsFun {
++      overlays = [
++        (self': super': {
++          pkgsLLVM = super';
++        })
++      ] ++ overlays;
++      # Bootstrap a cross stdenv using the LLVM toolchain.
++      # This is currently not possible when compiling natively,
++      # so we don't need to check hostPlatform != buildPlatform.
++      crossSystem = stdenv.hostPlatform // {
++        useLLVM = true;
++      };
++    };
++
+     # All packages built with the Musl libc. This will override the
+     # default GNU libc on Linux systems. Non-Linux systems are not
+     # supported.
