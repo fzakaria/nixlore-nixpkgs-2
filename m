@@ -1,47 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k9s: 0.24.6 -> 0.24.8
-Date: Fri, 30 Apr 2021 02:11:44 +0000
-Message-ID: <121224.patch.332402884f84@nixpkgs.nixlore.dev>
-In-Reply-To: <121224@nixpkgs.nixlore.dev>
-References: <121224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svd2rust: 0.14.0 -> 0.17.0
+Date: Fri, 30 Apr 2021 02:12:52 +0000
+Message-ID: <121102.rc623539271@nixpkgs.nixlore.dev>
+In-Reply-To: <121102.rc623527349@nixpkgs.nixlore.dev>
+References: <121102@nixpkgs.nixlore.dev> <121102.rc623527349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121224/commits/332402884f8448dbd2aaae966a00e32d1b41040f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121102#discussion_r623539271
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/k9s/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/rust/svd2rust/default.nix b/pkgs/development/tools/rust/svd2rust/default.nix
+> @@ -4,17 +4,17 @@ with rustPlatform;
+> [...]
+>    };
+>    cargoPatches = [ ./cargo-lock.patch ];
+>  
+> -  cargoSha256 = "0n0xc8b982ra007l6gygssf1n60gfc2rphwyi7n95dbys1chciyg";
+> +  cargoSha256 = "15js131shsqc2f42ixpp9rhmqp08cy03m4fx5l0vp1y6ikhqrqz4";
+>  
+>    # doc tests fail due to missing dependency
+>    doCheck = false;
 
-diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
-index ee16f923b788..8d515528a026 100644
---- a/pkgs/applications/networking/cluster/k9s/default.nix
-+++ b/pkgs/applications/networking/cluster/k9s/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "k9s";
--  version = "0.24.6";
-+  version = "0.24.8";
- 
-   src = fetchFromGitHub {
-     owner  = "derailed";
-     repo   = "k9s";
-     rev    = "v${version}";
--    sha256 = "sha256-uqtjAvtsF+4cz3M60Xj9sCNotaoPzaeeTKnXQUB4CIo=";
-+    sha256 = "sha256-6RGm2uiYvsdpWdhNwDTw4z1O6uNErkWTuyOiwKIvXOY=";
-   };
- 
-   buildFlagsArray = ''
-@@ -18,7 +18,7 @@ buildGoModule rec {
-       -X github.com/derailed/k9s/cmd.commit=${src.rev}
-   '';
- 
--  vendorSha256 = "sha256-/4Aof09MYHPc4VJJV2EyB7T9zNFtYY4JeDGJi67FQic=";
-+  vendorSha256 = "sha256-lzxGTubm+qQes5QKaamfmSkXs4qquHHjIhts8YmKlYI=";
- 
-   doCheck = false;
- 
+Re-enabled tests, seems to work fine. Not sure about maintainership though, I don't use it *that* frequently.
