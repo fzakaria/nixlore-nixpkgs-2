@@ -1,31 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/contributing: clarify pname in package naming
-Date: Fri, 30 Apr 2021 09:43:35 +0000
-Message-ID: <121249.rc623751582@nixpkgs.nixlore.dev>
-In-Reply-To: <121249.patch.5e67b66d60cd@nixpkgs.nixlore.dev>
-References: <121249@nixpkgs.nixlore.dev> <121249.patch.5e67b66d60cd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/contributing: clarify stdenv.lib deprecation
+Date: Fri, 30 Apr 2021 09:47:50 +0000
+Message-ID: <121248.merged.1619776070@nixpkgs.nixlore.dev>
+In-Reply-To: <121248@nixpkgs.nixlore.dev>
+References: <121248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121249#discussion_r623751582
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121248
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
-> @@ -179,23 +179,23 @@ The key words _must_, _must not_, _required_, _shall_, _shall not_, _should_, _s
-> [...]
-> -- The `name` attribute _must not_ contain uppercase letters — e.g., `"mplayer-1.0rc2"` instead of `"MPlayer-1.0rc2"`.
-> +- The `name` or `pname` attribute _must not_ contain uppercase letters — e.g., `"mplayer-1.0rc2"` instead of `"MPlayer-1.0rc2"`.
->  
-> -- The version part of the `name` attribute _must_ start with a digit (following a dash) — e.g., `"hello-0.3.1rc2"`.
-> +- The version part of the `name` attribute or `version` _must_ start with a digit (following a dash) — e.g., `"hello-0.3.1rc2"`.
->  
-> -- If a package is not a release but a commit from a repository, then the version part of the name _must_ be the date of that (fetched) commit. The date _must_ be in `"YYYY-MM-DD"` format. Also append `"unstable"` to the name - e.g., `"pkgname-unstable-2014-09-23"`.
-> +- If a package is not a release but a commit from a repository, then the version part of the name _must_ be the date of that (fetched) commit. The date _must_ be in `"YYYY-MM-DD"` format. Also prepend `"unstable"` to the version - e.g., `"pkgname-unstable-2014-09-23"` or `pname = "pkgname"; version = "unstable-2014-09-23"`.
-
-This affects the whole "where does the unstable go" problem to some degree, would be nice to mention that somewhere.
-
-#68518
-#100833
-#110442
+Merged into master as 86f37c18b44b29eb2db15552453875a77ddccf19.
