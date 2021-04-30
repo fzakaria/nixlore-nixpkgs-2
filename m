@@ -1,18 +1,39 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS modules: chmod leaves opportunity to leak secrets
-Date: Fri, 30 Apr 2021 18:07:21 +0000
-Message-ID: <121293.c830269597@nixpkgs.nixlore.dev>
-In-Reply-To: <121293@nixpkgs.nixlore.dev>
-References: <121293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgvector: 0.1.0 -> 0.1.2
+Date: Fri, 30 Apr 2021 18:10:58 +0000
+Message-ID: <121300.c830271595@nixpkgs.nixlore.dev>
+In-Reply-To: <121300@nixpkgs.nixlore.dev>
+References: <121300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121293#issuecomment-830269597
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121300#issuecomment-830271595
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know about install, but I think mkdir -m will not set the permissions if the directory already exists (so configured vs actual permissions might diverge).
+Result of `nixpkgs-review pr 121300` at d10fbc5b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes, if `-p` is used existing directories will not be changed. If it's not used, it will just cause an error.
-`install -dm` *will* change the permissions of an existing directory though.
+  1 package built successfully:
+
+- postgresqlPackages.pgvector (postgresql11Packages.pgvector)
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/sql/postgresql/ext/pgvector.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 121300` at d10fbc5b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- postgresqlPackages.pgvector (postgresql11Packages.pgvector)
