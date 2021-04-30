@@ -1,33 +1,31 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/module: example referenced old ffmpeg
-Date: Fri, 30 Apr 2021 01:42:57 +0000
-Message-ID: <121223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/module: example referenced old ffmpeg
+Date: Fri, 30 Apr 2021 01:42:58 +0000
+Message-ID: <121223.patch.26e2a8d2c2f3@nixpkgs.nixlore.dev>
+In-Reply-To: <121223@nixpkgs.nixlore.dev>
+References: <121223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121223/commits/26e2a8d2c2f310904578e07c69b94537eab37590
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/issues/120705
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121223
-base-commit: b9ed7b607cd450a37086af9ae4c3bf877c0c82ef
+ nixos/modules/programs/ccache.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/ccache.nix b/nixos/modules/programs/ccache.nix
+index 3c9e64932f16..d672e1da017a 100644
+--- a/nixos/modules/programs/ccache.nix
++++ b/nixos/modules/programs/ccache.nix
+@@ -17,7 +17,7 @@ in {
+       type = types.listOf types.str;
+       description = "Nix top-level packages to be compiled using CCache";
+       default = [];
+-      example = [ "wxGTK30" "qt48" "ffmpeg_3_3" "libav_all" ];
++      example = [ "wxGTK30" "ffmpeg" "libav_all" ];
+     };
+   };
+ 
