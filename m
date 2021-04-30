@@ -1,31 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/contributing: clarify stdenv.lib deprecation
-Date: Fri, 30 Apr 2021 09:05:51 +0000
-Message-ID: <121248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/contributing: clarify stdenv.lib deprecation
+Date: Fri, 30 Apr 2021 09:05:52 +0000
+Message-ID: <121248.patch.226b043cefed@nixpkgs.nixlore.dev>
+In-Reply-To: <121248@nixpkgs.nixlore.dev>
+References: <121248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121248/commits/226b043cefeddd689652f2e8f8d63016ea0a3fdc
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121248
-base-commit: 16093daaf21153d25d8e7f7f4605adb5d1c13f06
+ doc/contributing/coding-conventions.chapter.md | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+index eccf4f7436ec..a95b600a4202 100644
+--- a/doc/contributing/coding-conventions.chapter.md
++++ b/doc/contributing/coding-conventions.chapter.md
+@@ -171,7 +171,8 @@
+ 
+ - Arguments should be listed in the order they are used, with the exception of `lib`, which always goes first.
+ 
+-- Prefer using the top-level `lib` over its alias `stdenv.lib`. `lib` is unrelated to `stdenv`, and so `stdenv.lib` should only be used as a convenience alias when developing to avoid having to modify the function inputs just to test something out.
++- The top-level `lib` must be used in the master and 21.05 branch over its alias `stdenv.lib` as it now causes evaluation errors when aliases are disabled which is the case for ofborg.
++  `lib` is unrelated to `stdenv`, and so `stdenv.lib` should only be used as a convenience alias when developing locally to avoid having to modify the function inputs just to test something out.
+ 
+ ## Package naming {#sec-package-naming}
+ 
