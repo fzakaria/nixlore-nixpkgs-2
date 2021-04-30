@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_cosmopolitan_libc_for_"=CE=B1c=CF=84=C2=B5=CE=B1lly_p=CE=B4?= =?utf-8?q?r=CF=84=CE=B1bl=CE=B5_=CE=B5x=CE=B5c=C2=B5=CF=84=CE=B1bl=CE=B5"?= =?utf-8?q?s?=
-Date: Fri, 30 Apr 2021 07:42:05 +0000
-Message-ID: <113195.closed.1619768525@nixpkgs.nixlore.dev>
-In-Reply-To: <113195@nixpkgs.nixlore.dev>
-References: <113195@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 99: evolution-3.38.3: 1 advisory [3.3]
+Date: Fri, 30 Apr 2021 08:59:59 +0000
+Message-ID: <113433.c829951869@nixpkgs.nixlore.dev>
+In-Reply-To: <113433@nixpkgs.nixlore.dev>
+References: <113433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113195
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113433#issuecomment-829951869
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Evolution is now at version 3.38.4 https://github.com/NixOS/nixpkgs/commit/a429b3f0951de9b2b8c6da51bb236c774d7c1bef#diff-17fb4ab8a148d9f267430bceafd6fe8b45b491e320d1dd0b3e4bfc076e88d3a6 and soon will be at version 40
+
+Is this still relevant?
