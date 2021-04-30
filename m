@@ -1,40 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] malcontent: 0.10.0 -> 0.10.1
-Date: Fri, 30 Apr 2021 19:09:30 +0000
-Message-ID: <121305.c830315051@nixpkgs.nixlore.dev>
-In-Reply-To: <121305@nixpkgs.nixlore.dev>
-References: <121305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] phosh: init at 0.10.2
+Date: Fri, 30 Apr 2021 19:13:53 +0000
+Message-ID: <121226.rc624125799@nixpkgs.nixlore.dev>
+In-Reply-To: <121226.rc623700661@nixpkgs.nixlore.dev>
+References: <121226@nixpkgs.nixlore.dev> <121226.rc623700661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121305#issuecomment-830315051
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121226#discussion_r624125799
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121305` at 4dea68bb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7530,10 +7530,16 @@ in
+>  
+>    philter = callPackage ../tools/networking/philter { };
+>  
+> +  phoc = callPackage ../applications/misc/phoc {
+> +    wlroots = wlroots_0_12;
 
-  2 packages built successfully:
-
-- malcontent
-- malcontent-ui
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/development/libraries/malcontent/default.nix:3:3:
-```
-  |
-3 | , fetchpatch
-  |   ^
-```
---------
-
-Result of `nixpkgs-review pr 121305` at 4dea68bb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- malcontent
-- malcontent-ui
+I think Phosh (and probably most others if they are actively maintained) will eventually switch, as 0.13 was just released less than a month ago. I say it's more of a case of wlroots breaking things rather than downstream projects requiring non-standard versions for the long-term.
