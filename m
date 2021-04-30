@@ -1,31 +1,36 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cutter: 2.0.1 -> 2.0.2
-Date: Fri, 30 Apr 2021 11:37:02 +0000
-Message-ID: <121260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rizin: 0.2.0 -> 0.2.1
+Date: Fri, 30 Apr 2021 11:37:03 +0000
+Message-ID: <121260.patch.5a1acaeb4cd3@nixpkgs.nixlore.dev>
+In-Reply-To: <121260@nixpkgs.nixlore.dev>
+References: <121260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121260/commits/5a1acaeb4cd354c1460205c30a233d4f313a43e0
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121260
-base-commit: eb5226217e6e3891e18745004e29899b7f44c38d
+ pkgs/development/tools/analysis/rizin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/rizin/default.nix b/pkgs/development/tools/analysis/rizin/default.nix
+index 20184ac53a15..4e9543ef371d 100644
+--- a/pkgs/development/tools/analysis/rizin/default.nix
++++ b/pkgs/development/tools/analysis/rizin/default.nix
+@@ -23,11 +23,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rizin";
+-  version = "0.2.0";
++  version = "0.2.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/rizinorg/rizin/releases/download/v${version}/rizin-src-v${version}.tar.xz";
+-    sha256 = "sha256-CGHeo247syha+rVtiAQz0XkEYK9p4DHTnLK2FhBOvE8=";
++    sha256 = "sha256-lxVsPI+qLenZ0pelvxtHlQ6fhWdQeqoEEHrUGZ5Rdmg=";
+   };
+ 
+   mesonFlags = [
