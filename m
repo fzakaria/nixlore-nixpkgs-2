@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitea: set umask for secret creation
-Date: Fri, 30 Apr 2021 17:51:19 +0000
-Message-ID: <121299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitea: set umask for secret creation
+Date: Fri, 30 Apr 2021 17:51:20 +0000
+Message-ID: <121299.patch.02c3bd218740@nixpkgs.nixlore.dev>
+In-Reply-To: <121299@nixpkgs.nixlore.dev>
+References: <121299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121299/commits/02c3bd218740e38f1b0f2a2573464903e3873757
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 This ensures that newly created secrets will have the permissions
 `0640`. With this change it's ensured that no sensitive information will
 be word-readable at any time.
@@ -21,21 +21,102 @@ Related to #121293.
 Strictly speaking this is a breaking change since each new directory
 (including data-files) aren't world-readable anymore, but actually these
 shouldn't be, unless there's a good reason for it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121299
-base-commit: 44a0debca7e4127443a2e1cc54253aa8d6fccb2c
+ nixos/modules/services/misc/gitea.nix | 84 ++++++++++++++-------------
+ 1 file changed, 43 insertions(+), 41 deletions(-)
+
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index 434e2d2429b5..95369ff7ee48 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -477,47 +477,49 @@ in
+       in ''
+         # copy custom configuration and generate a random secret key if needed
+         ${optionalString (cfg.useWizard == false) ''
+-          cp -f ${configFile} ${runConfig}
+-
+-          if [ ! -e ${secretKey} ]; then
+-              ${gitea}/bin/gitea generate secret SECRET_KEY > ${secretKey}
+-          fi
+-
+-          # Migrate LFS_JWT_SECRET filename
+-          if [[ -e ${oldLfsJwtSecret} && ! -e ${lfsJwtSecret} ]]; then
+-              mv ${oldLfsJwtSecret} ${lfsJwtSecret}
+-          fi
+-
+-          if [ ! -e ${oauth2JwtSecret} ]; then
+-              ${gitea}/bin/gitea generate secret JWT_SECRET > ${oauth2JwtSecret}
+-          fi
+-
+-          if [ ! -e ${lfsJwtSecret} ]; then
+-              ${gitea}/bin/gitea generate secret LFS_JWT_SECRET > ${lfsJwtSecret}
+-          fi
+-
+-          if [ ! -e ${internalToken} ]; then
+-              ${gitea}/bin/gitea generate secret INTERNAL_TOKEN > ${internalToken}
+-          fi
+-
+-          SECRETKEY="$(head -n1 ${secretKey})"
+-          DBPASS="$(head -n1 ${cfg.database.passwordFile})"
+-          OAUTH2JWTSECRET="$(head -n1 ${oauth2JwtSecret})"
+-          LFSJWTSECRET="$(head -n1 ${lfsJwtSecret})"
+-          INTERNALTOKEN="$(head -n1 ${internalToken})"
+-          ${if (cfg.mailerPasswordFile == null) then ''
+-            MAILERPASSWORD="#mailerpass#"
+-          '' else ''
+-            MAILERPASSWORD="$(head -n1 ${cfg.mailerPasswordFile} || :)"
+-          ''}
+-          sed -e "s,#secretkey#,$SECRETKEY,g" \
+-              -e "s,#dbpass#,$DBPASS,g" \
+-              -e "s,#oauth2jwtsecret#,$OAUTH2JWTSECRET,g" \
+-              -e "s,#lfsjwtsecret#,$LFSJWTSECRET,g" \
+-              -e "s,#internaltoken#,$INTERNALTOKEN,g" \
+-              -e "s,#mailerpass#,$MAILERPASSWORD,g" \
+-              -i ${runConfig}
+-          chmod 640 ${runConfig} ${secretKey} ${oauth2JwtSecret} ${lfsJwtSecret} ${internalToken}
++          function gitea_setup {
++            cp -f ${configFile} ${runConfig}
++
++            if [ ! -e ${secretKey} ]; then
++                ${gitea}/bin/gitea generate secret SECRET_KEY > ${secretKey}
++            fi
++
++            # Migrate LFS_JWT_SECRET filename
++            if [[ -e ${oldLfsJwtSecret} && ! -e ${lfsJwtSecret} ]]; then
++                mv ${oldLfsJwtSecret} ${lfsJwtSecret}
++            fi
++
++            if [ ! -e ${oauth2JwtSecret} ]; then
++                ${gitea}/bin/gitea generate secret JWT_SECRET > ${oauth2JwtSecret}
++            fi
++
++            if [ ! -e ${lfsJwtSecret} ]; then
++                ${gitea}/bin/gitea generate secret LFS_JWT_SECRET > ${lfsJwtSecret}
++            fi
++
++            if [ ! -e ${internalToken} ]; then
++                ${gitea}/bin/gitea generate secret INTERNAL_TOKEN > ${internalToken}
++            fi
++
++            SECRETKEY="$(head -n1 ${secretKey})"
++            DBPASS="$(head -n1 ${cfg.database.passwordFile})"
++            OAUTH2JWTSECRET="$(head -n1 ${oauth2JwtSecret})"
++            LFSJWTSECRET="$(head -n1 ${lfsJwtSecret})"
++            INTERNALTOKEN="$(head -n1 ${internalToken})"
++            ${if (cfg.mailerPasswordFile == null) then ''
++              MAILERPASSWORD="#mailerpass#"
++            '' else ''
++              MAILERPASSWORD="$(head -n1 ${cfg.mailerPasswordFile} || :)"
++            ''}
++            sed -e "s,#secretkey#,$SECRETKEY,g" \
++                -e "s,#dbpass#,$DBPASS,g" \
++                -e "s,#oauth2jwtsecret#,$OAUTH2JWTSECRET,g" \
++                -e "s,#lfsjwtsecret#,$LFSJWTSECRET,g" \
++                -e "s,#internaltoken#,$INTERNALTOKEN,g" \
++                -e "s,#mailerpass#,$MAILERPASSWORD,g" \
++                -i ${runConfig}
++          }
++          (umask 027; gitea_setup)
+         ''}
+ 
+         # update all hooks' binary paths
