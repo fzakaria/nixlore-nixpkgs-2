@@ -1,27 +1,22 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "diogox" <diogox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] undistract-me: init at unstable-2020-08-09
-Date: Fri, 30 Apr 2021 13:47:05 +0000
-Message-ID: <120800.rc623890420@nixpkgs.nixlore.dev>
-In-Reply-To: <120800.rc623830047@nixpkgs.nixlore.dev>
-References: <120800@nixpkgs.nixlore.dev> <120800.rc623830047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frugal: init at 3.14.2
+Date: Fri, 30 Apr 2021 13:54:17 +0000
+Message-ID: <120721.rc623895602@nixpkgs.nixlore.dev>
+In-Reply-To: <120721.rc623858240@nixpkgs.nixlore.dev>
+References: <120721@nixpkgs.nixlore.dev> <120721.rc623858240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120800#discussion_r623890420
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120721#discussion_r623895602
+X-GitHub-Login: diogox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/bash/undistract-me/default.nix b/pkgs/shells/bash/undistract-me/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +  };
-> +
-> +  patches = [
-> +    # Don't block the terminal when notification sound is played
-> +    #
-> +    # See https://github.com/jml/undistract-me/pull/69
-> +    (fetchpatch {
-> +      url = "https://github.com/jml/undistract-me/pull/71/commits/2356ebbe8bf2bcb4b95af1ae2bcdc786ce7cc6e8.patch";
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2457,6 +2457,12 @@
+>      githubId = 40633781;
+>      name = "Sergei S.";
+>    };
+> +  diogox = {
 
-Oh thanks! I'll update this.
+Done :raised_hands:
