@@ -1,29 +1,55 @@
-From: "thblt" <thblt@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsclite: Remove the confdir configure option (fix #121088)
-Date: Fri, 30 Apr 2021 09:55:59 +0000
-Message-ID: <121247.c829982957@nixpkgs.nixlore.dev>
-In-Reply-To: <121247@nixpkgs.nixlore.dev>
-References: <121247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] backblaze-b2: 2.1.0 -> 2.4.0
+Date: Fri, 30 Apr 2021 09:58:03 +0000
+Message-ID: <121250.c829984021@nixpkgs.nixlore.dev>
+In-Reply-To: <121250@nixpkgs.nixlore.dev>
+References: <121250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121247#issuecomment-829982957
-X-GitHub-Login: thblt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121250#issuecomment-829984021
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The `enable-confdir` was there all along - even before #97440. The issues are:
+Result of `nixpkgs-review pr 121250` at d347fca9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Indeed, but its usage remains incorrect, AFAICT. As per `configure --help`, it's meant to tell pcsclite which directory contains all its config files, and only its config files. This cannot be `/etc`. 
+  1 package failed to build:
 
-> 1. pcsclite goes off on its own if it cannot read proper config from /etc/reader.conf and tries everything else in that directory.  This is just bananas. 
+- backblaze-b2 <https://gist.github.com/1ca662effa0b2e9e2a02208a909f8f1e>
 
-I cannot reproduce this behavior with my patch applied.  
+  1 suggestion:
 
-> If we _don't_ specify it, it will default to $out/etc which while it doesn't blow up, is just pointless. 
+- warning: unused-argument
 
-How do you observe that? The default value for `confdir` is `/etc/reader.conf.d`, which makes perfect sense. 
+Unused argument: `fetchFromGitHub`.
+Near pkgs/development/tools/backblaze-b2/default.nix:1:3:
+```
+  |
+1 | { fetchFromGitHub, lib, python3Packages, setuptools_scm }:
+  |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
 
-> 2. the policykit files aren't registered properly.
+--------
 
-This is not the point of this PR. I've addressed the PolicyKit issue in #121246.
+Result of `nixpkgs-review pr 121250` at d347fca9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- backblaze-b2 <https://gist.github.com/3030a6afa68afba1883e96aec9715c85>
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchFromGitHub`.
+Near pkgs/development/tools/backblaze-b2/default.nix:1:3:
+```
+  |
+1 | { fetchFromGitHub, lib, python3Packages, setuptools_scm }:
+  |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
