@@ -1,27 +1,28 @@
 From: "greizgh" <greizgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Fri, 30 Apr 2021 06:37:51 +0000
-Message-ID: <119719.rc623644350@nixpkgs.nixlore.dev>
-In-Reply-To: <119719.rc623494575@nixpkgs.nixlore.dev>
-References: <119719@nixpkgs.nixlore.dev> <119719.rc623494575@nixpkgs.nixlore.dev>
+Date: Fri, 30 Apr 2021 06:44:21 +0000
+Message-ID: <119719.rc623647010@nixpkgs.nixlore.dev>
+In-Reply-To: <119719.rc619719617@nixpkgs.nixlore.dev>
+References: <119719@nixpkgs.nixlore.dev> <119719.rc619719617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r623644350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#discussion_r623647010
 X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
-> @@ -0,0 +1,273 @@
+> @@ -0,0 +1,276 @@
 > [...]
-> +        SECRET_KEY = f.readline().rstrip()
+> +    };
+> +  };
 > +
-> +    ${cfg.seahubExtraConf}
-> +  '';
+> +  ###### Implementation
 > +
-> +  seafRoot = "/var/lib/seafile"; # hardcode it due to dynamicuser
-> +  ccnetDir = "${seafRoot}/ccnet";
-> +  dataDir = "${seafRoot}/data";
+> +  config = mkIf cfg.enable {
+> +
+> +    environment.etc."seafile/ccnet.conf".source = ccnetConf;
 
-I prefer to have everything under `/var/lib/seafile`: this is easier to backup and data directory alone would be useless without the associated databases. (never tried this, but this is from [reading the backup documentation](https://manual.seafile.com/maintain/backup_recovery/)).
+We can achieve the same decoupling strategy with a config pattern like `/etc/seafile/{instance}/...`. Copying files is error prone and add unnecessary complexity.
+While supporting multiple instances is a noble goal, I suggest we leave this out for another PR. For now let's try to have a running seafile :smile:
