@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dyndnsc: 0.5.1 -> 0.6.1
-Date: Fri, 30 Apr 2021 08:12:39 +0000
-Message-ID: <120447.c829924861@nixpkgs.nixlore.dev>
-In-Reply-To: <120447@nixpkgs.nixlore.dev>
-References: <120447@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 101: gnome-autoar-0.3.0: 1 advisory [5.5]
+Date: Fri, 30 Apr 2021 08:55:15 +0000
+Message-ID: <120380.c829949172@nixpkgs.nixlore.dev>
+In-Reply-To: <120380@nixpkgs.nixlore.dev>
+References: <120380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120447#issuecomment-829924861
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120380#issuecomment-829949172
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AluisioASG I think connexion broke in the last week or so. Can you fix it so that we can check if dyndnsc still builds?
+Addressed by https://github.com/NixOS/nixpkgs/commit/2f4d23560fb510892c54ffee80fa52acd9003f33
