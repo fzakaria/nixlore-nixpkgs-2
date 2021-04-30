@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keycloak: use db username in db init scripts
-Date: Thu, 29 Apr 2021 18:15:20 +0000
-Message-ID: <117072.merged.1619720120@nixpkgs.nixlore.dev>
-In-Reply-To: <117072@nixpkgs.nixlore.dev>
-References: <117072@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_3.38_=E2=86=92_40?=
+Date: Fri, 30 Apr 2021 02:23:36 +0000
+Message-ID: <117081.c829751524@nixpkgs.nixlore.dev>
+In-Reply-To: <117081@nixpkgs.nixlore.dev>
+References: <117081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117072
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081#issuecomment-829751524
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as addfd8811776586356e6805d00e30d1f20fb4e5d.
+Yeah, I wanted to rename the attributes before even starting to work on the update but then I forgot about this. Will need to create ton of aliases. We should probably do that now while we are waiting for someone to double check the fingerprint issue.
