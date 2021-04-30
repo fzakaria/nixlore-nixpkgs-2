@@ -1,29 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: use unix socket for redis
-Date: Fri, 30 Apr 2021 15:03:14 +0000
-Message-ID: <117501.rc623949331@nixpkgs.nixlore.dev>
-In-Reply-To: <117501.patch.cf62e3257f09@nixpkgs.nixlore.dev>
-References: <117501@nixpkgs.nixlore.dev> <117501.patch.cf62e3257f09@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/mastodon: fix init db on remote postgresql
+Date: Fri, 30 Apr 2021 15:09:31 +0000
+Message-ID: <117126.c830162685@nixpkgs.nixlore.dev>
+In-Reply-To: <117126@nixpkgs.nixlore.dev>
+References: <117126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117501#discussion_r623949331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117126#issuecomment-830162685
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -555,9 +573,15 @@ in {
-> [...]
-> -      enable = true;
-> -    };
-> +    services.redis = lib.mkIf (cfg.redis.createLocally && cfg.redis.host == "127.0.0.1") (lib.mkMerge [
-> +      ({
-> +        enable = true;
-> +      })
-> +      (lib.mkIf cfg.redis.enableUnixSocket {
-> +        unixSocket = "/run/redis/redis.sock";
-
-```suggestion
-        unixSocket = config.services.redis.unixSocket;
-```
+I don't think NixOS as a distribution should do things like this :man_shrugging:
