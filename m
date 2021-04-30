@@ -1,72 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] why3: 1.3.3 -> 1.4.0
-Date: Fri, 30 Apr 2021 04:10:48 +0000
-Message-ID: <121231.c829791477@nixpkgs.nixlore.dev>
-In-Reply-To: <121231@nixpkgs.nixlore.dev>
-References: <121231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] phosh: init at 0.10.2
+Date: Fri, 30 Apr 2021 04:15:04 +0000
+Message-ID: <121226.rc623576567@nixpkgs.nixlore.dev>
+In-Reply-To: <121226.rc623548022@nixpkgs.nixlore.dev>
+References: <121226@nixpkgs.nixlore.dev> <121226.rc623548022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121231#issuecomment-829791477
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121226#discussion_r623576567
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121231` at 4b8814f3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +let
+> +  # See upstream report and fix in Alpine
+> +  # - https://source.puri.sm/Librem5/phosh/-/issues/422
+> +  # - https://gitlab.alpinelinux.org/alpine/aports/-/merge_requests/14522
+> +  phocWlroots = wlroots.overrideAttrs (old: {
+> +    patches = (old.patches or []) ++ [
+> +      ./0001-Revert-layer-shell-error-on-0-dimension-without-anch.patch
+> +      ./0002-stop-including-eglmesaext-h.patch
 
-  1 package failed to build:
-
-- framac <https://gist.github.com/9c214d58b80e15a6a575dae2f24cc238>
-
-  1 package built successfully:
-
-- why3
-
-  3 suggestions:
-
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern 'js_of_ocaml.ppx' doesn't match anything in file 'Makefile.in'
-Near pkgs/applications/science/logic/why3/default.nix:43:0:
-```
-   |
-43 |     description = "A platform for deductive program verification";
-   | ^
-```
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/applications/science/logic/why3/default.nix:1:26:
-```
-  |
-1 | { callPackage, fetchurl, fetchpatch, lib, stdenv
-  |                          ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/science/logic/why3/default.nix:45:5:
-```
-   |
-45 |     license     = licenses.lgpl21;
-   |     ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
-
---------
-
-Result of `nixpkgs-review pr 121231` at 4b8814f3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- framac <https://gist.github.com/7b258d488e64672a64079615e2ed8eff>
-
-  1 package built successfully:
-
-- why3
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+Sure, updated PR to use `fetchpatch`.
