@@ -1,27 +1,27 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v8: Fix darwin build
-Date: Fri, 30 Apr 2021 14:31:46 +0000
-Message-ID: <120936.rc623923497@nixpkgs.nixlore.dev>
-In-Reply-To: <120936.rc623508003@nixpkgs.nixlore.dev>
-References: <120936@nixpkgs.nixlore.dev> <120936.rc623508003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/duplicity: enable to prevent backup from growing infinitely
+Date: Fri, 30 Apr 2021 14:35:09 +0000
+Message-ID: <120622.rc623925923@nixpkgs.nixlore.dev>
+In-Reply-To: <120622.rc621867820@nixpkgs.nixlore.dev>
+References: <120622@nixpkgs.nixlore.dev> <120622.rc621867820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120936#discussion_r623923497
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120622#discussion_r623925923
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/v8/default.nix b/pkgs/development/libraries/v8/default.nix
-> @@ -93,16 +106,25 @@ stdenv.mkDerivation rec {
+> diff --git a/nixos/modules/services/backup/duplicity.nix b/nixos/modules/services/backup/duplicity.nix
+> @@ -99,18 +122,24 @@ in {
 > [...]
-> +  nativeBuildInputs = [
-> +    gn
-> +    ninja
-> +    pkg-config
-> +    python
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    xcbuild
-> +    darwin.DarwinTools
+> +          let
+> +            target = escapeShellArg cfg.targetUrl;
+> +            extra = escapeShellArgs ([ "--archive-dir" stateDirectory ] ++ cfg.extraFlags);
+> +            dup = "${pkgs.duplicity}/bin/duplicity";
+> +          in
+> +          ''
+> +            set -x
+> +            ${dup} cleanup ${target} --force ${extra}
 
-`pkgs` is a bit different, since `callPackage` automatically supplies automatically supplies the required inputs from it. The same isn't true for package sets like `darwin`, `pythonPackages`, `nodePackages`, etc, hence why they frequently appear as package arguments. The less trickery done in `all-packages.nix`, the better, imo - it's confusing when only viewing the package file and, at least when importing packages from a set, requires double updates when inputs change.
+Yes. If you look at the man page you will see that all options are accepted by all verbs. For example, during testing I am using `extraFlags = [ "--full-if-older-than" "7D" ];`. This option does not make sense for `cleanup`, but it still works (it is ignored).
