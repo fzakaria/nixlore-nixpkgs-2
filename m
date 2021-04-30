@@ -1,30 +1,27 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pytest-helpers-namespace: add missing dependency
-Date: Fri, 30 Apr 2021 02:37:36 +0000
-Message-ID: <121122.c829755736@nixpkgs.nixlore.dev>
-In-Reply-To: <121122@nixpkgs.nixlore.dev>
-References: <121122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] phosh: init at 0.10.2
+Date: Fri, 30 Apr 2021 02:42:07 +0000
+Message-ID: <121226.rc623548022@nixpkgs.nixlore.dev>
+In-Reply-To: <121226.patch.53193ef71690@nixpkgs.nixlore.dev>
+References: <121226@nixpkgs.nixlore.dev> <121226.patch.53193ef71690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121122#issuecomment-829755736
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121226#discussion_r623548022
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121122` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +let
+> +  # See upstream report and fix in Alpine
+> +  # - https://source.puri.sm/Librem5/phosh/-/issues/422
+> +  # - https://gitlab.alpinelinux.org/alpine/aports/-/merge_requests/14522
+> +  phocWlroots = wlroots.overrideAttrs (old: {
+> +    patches = (old.patches or []) ++ [
+> +      ./0001-Revert-layer-shell-error-on-0-dimension-without-anch.patch
+> +      ./0002-stop-including-eglmesaext-h.patch
 
-  12 packages built:
-
-- img2pdf (python38Packages.img2pdf)
-- ocrmypdf
-- pdfarranger
-- python38Packages.pikepdf
-- python38Packages.pypiserver
-- python38Packages.pytest-helpers-namespace
-- python38Packages.setuptools-declarative-requirements
-- python39Packages.img2pdf
-- python39Packages.pikepdf
-- python39Packages.pypiserver
-- python39Packages.pytest-helpers-namespace
-- python39Packages.setuptools-declarative-requirements
+Where does this patch come from?
