@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] ffmpeg_3 -> ffmpeg patches
-Date: Fri, 30 Apr 2021 01:59:18 +0000
-Message-ID: <120802.rc623534757@nixpkgs.nixlore.dev>
-In-Reply-To: <120802.patch.6d365578bfba@nixpkgs.nixlore.dev>
-References: <120802@nixpkgs.nixlore.dev> <120802.patch.6d365578bfba@nixpkgs.nixlore.dev>
+Subject: Re: migrate away from ffmpeg_3
+Date: Fri, 30 Apr 2021 01:59:20 +0000
+Message-ID: <120705.c829743183@nixpkgs.nixlore.dev>
+In-Reply-To: <120705@nixpkgs.nixlore.dev>
+References: <120705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120802#discussion_r623534757
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120705#issuecomment-829743183
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/aegisub/default.nix b/pkgs/applications/video/aegisub/default.nix
-> @@ -119,20 +123,20 @@ stdenv.mkDerivation
->  
->    postInstall = "ln -s $out/bin/aegisub-* $out/bin/aegisub";
->  
-> -  meta = {
-> +  meta = with lib; {
-> +    homepage = "http://www.aegisub.org/";
-
-Site is down.
+thanks @dotlambda for organizing this, and tackling a good issue :)
