@@ -1,33 +1,40 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] musikcube: 0.96.5 -> 0.96.7
-Date: Fri, 30 Apr 2021 14:57:57 +0000
-Message-ID: <121285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] musikcube: update from ffmpeg_3 to ffmpeg
+Date: Fri, 30 Apr 2021 14:57:58 +0000
+Message-ID: <121285.patch.ddf04bd3f10e@nixpkgs.nixlore.dev>
+In-Reply-To: <121285@nixpkgs.nixlore.dev>
+References: <121285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121285/commits/ddf04bd3f10eaf74486c27f620c304391329710a
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- version bump
-- #120705
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121285
-base-commit: 445c114b49996236369c73b474560f88fcc38c62
+ pkgs/applications/audio/musikcube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/musikcube/default.nix b/pkgs/applications/audio/musikcube/default.nix
+index 4a80ea09878c..47266981c591 100644
+--- a/pkgs/applications/audio/musikcube/default.nix
++++ b/pkgs/applications/audio/musikcube/default.nix
+@@ -4,7 +4,7 @@
+ , boost
+ , curl
+ , fetchFromGitHub
+-, ffmpeg_3
++, ffmpeg
+ , lame
+ , libev
+ , libmicrohttpd
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+     alsaLib
+     boost
+     curl
+-    ffmpeg_3
++    ffmpeg
+     lame
+     libev
+     libmicrohttpd
