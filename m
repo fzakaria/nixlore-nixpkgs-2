@@ -1,33 +1,40 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k3b: ffmpeg_3 -> ffmpeg
-Date: Fri, 30 Apr 2021 10:40:31 +0000
-Message-ID: <121256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k3b: ffmpeg_3 -> ffmpeg
+Date: Fri, 30 Apr 2021 10:40:32 +0000
+Message-ID: <121256.patch.9aea36aae2e4@nixpkgs.nixlore.dev>
+In-Reply-To: <121256@nixpkgs.nixlore.dev>
+References: <121256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121256/commits/9aea36aae2e4c117e4ee186599725c2ab3e907ec
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#120705
-
-###### Things done
-Audio CD reading still works.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121256
-base-commit: d15fad3dbe506c3d3038bdc63365bcfca6f1b3c9
+ pkgs/applications/kde/k3b.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/kde/k3b.nix b/pkgs/applications/kde/k3b.nix
+index cc9763961f85..eed3a4fac12a 100644
+--- a/pkgs/applications/kde/k3b.nix
++++ b/pkgs/applications/kde/k3b.nix
+@@ -4,7 +4,7 @@
+ , flac, lame, libmad, libmpcdec, libvorbis
+ , libsamplerate, libsndfile, taglib
+ , cdparanoia, cdrdao, cdrtools, dvdplusrwtools, libburn, libdvdcss, libdvdread, vcdimager
+-, ffmpeg_3, libmusicbrainz3, normalize, sox, transcode, kinit
++, ffmpeg, libmusicbrainz3, normalize, sox, transcode, kinit
+ }:
+ 
+ mkDerivation {
+@@ -25,7 +25,7 @@ mkDerivation {
+     # cd/dvd
+     cdparanoia libdvdcss libdvdread
+     # others
+-    ffmpeg_3 libmusicbrainz3 shared-mime-info
++    ffmpeg libmusicbrainz3 shared-mime-info
+   ];
+   propagatedUserEnvPkgs = [ (lib.getBin kinit) ];
+   postFixup =
