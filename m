@@ -1,37 +1,72 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apacheHttpd: 2.4.46 -> 2.4.47
-Date: Fri, 30 Apr 2021 04:07:40 +0000
-Message-ID: <121233.patch.fe563d71a37c@nixpkgs.nixlore.dev>
-In-Reply-To: <121233@nixpkgs.nixlore.dev>
-References: <121233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] why3: 1.3.3 -> 1.4.0
+Date: Fri, 30 Apr 2021 04:10:48 +0000
+Message-ID: <121231.c829791477@nixpkgs.nixlore.dev>
+In-Reply-To: <121231@nixpkgs.nixlore.dev>
+References: <121231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121233/commits/fe563d71a37c2d05ebfc3d73b67e4758d781a61c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121231#issuecomment-829791477
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 121231` at 4b8814f3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-index 46e1d7643d52..164293a5b5e3 100644
---- a/pkgs/servers/http/apache-httpd/2.4.nix
-+++ b/pkgs/servers/http/apache-httpd/2.4.nix
-@@ -16,12 +16,12 @@ assert ldapSupport -> aprutil.ldapSupport && openldap != null;
- assert http2Support -> nghttp2 != null;
- 
- stdenv.mkDerivation rec {
--  version = "2.4.46";
-+  version = "2.4.47";
-   pname = "apache-httpd";
- 
-   src = fetchurl {
-     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
--    sha256 = "1sj1rwgbcjgkzac3ybjy7j68c9b3dv3ap71m48mrjhf6w7vds3kl";
-+    sha256 = "sha256-I9AG28jleBFqETj6RX7qgkBIRY6JyECHIZ8DcogMA8o=";
-   };
- 
-   # FIXME: -dev depends on -doc
+  1 package failed to build:
+
+- framac <https://gist.github.com/9c214d58b80e15a6a575dae2f24cc238>
+
+  1 package built successfully:
+
+- why3
+
+  3 suggestions:
+
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'js_of_ocaml.ppx' doesn't match anything in file 'Makefile.in'
+Near pkgs/applications/science/logic/why3/default.nix:43:0:
+```
+   |
+43 |     description = "A platform for deductive program verification";
+   | ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/applications/science/logic/why3/default.nix:1:26:
+```
+  |
+1 | { callPackage, fetchurl, fetchpatch, lib, stdenv
+  |                          ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/science/logic/why3/default.nix:45:5:
+```
+   |
+45 |     license     = licenses.lgpl21;
+   |     ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 121231` at 4b8814f3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- framac <https://gist.github.com/7b258d488e64672a64079615e2ed8eff>
+
+  1 package built successfully:
+
+- why3
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
