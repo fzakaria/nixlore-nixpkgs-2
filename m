@@ -1,32 +1,20 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa: Fix build
-Date: Fri, 30 Apr 2021 22:10:19 +0000
-Message-ID: <121335.patch.96f700fc2414@nixpkgs.nixlore.dev>
-In-Reply-To: <121335@nixpkgs.nixlore.dev>
-References: <121335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matio: 1.5.20 -> 1.5.21
+Date: Fri, 30 Apr 2021 22:10:41 +0000
+Message-ID: <121330.c830427005@nixpkgs.nixlore.dev>
+In-Reply-To: <121330@nixpkgs.nixlore.dev>
+References: <121330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121335/commits/96f700fc2414ad822255460d5779ddf2ac87a709
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121330#issuecomment-830427005
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed more LLVM outputs
----
- pkgs/development/libraries/mesa/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 121330` at 4399a9eb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 3be50b5dbd9d..743080ee82ea 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -122,7 +122,7 @@ self = stdenv.mkDerivation {
-   ];
- 
-   buildInputs = with xorg; [
--    expat llvmPackages.llvm libglvnd xorgproto
-+    expat llvmPackages.libllvm libglvnd xorgproto
-     libX11 libXext libxcb libXt libXfixes libxshmfence libXrandr
-     libffi libvdpau libelf libXvMC
-     libpthreadstubs openssl /*or another sha1 provider*/
+  2 packages built successfully:
+
+- gnss-sdr
+- matio
