@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmdb: use fetchFromGitLab
-Date: Fri, 30 Apr 2021 01:52:54 +0000
-Message-ID: <121219.merged.1619747574@nixpkgs.nixlore.dev>
-In-Reply-To: <121219@nixpkgs.nixlore.dev>
-References: <121219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pytest-helpers-namespace: add missing dependency
+Date: Fri, 30 Apr 2021 01:54:29 +0000
+Message-ID: <121122.rc623533437@nixpkgs.nixlore.dev>
+In-Reply-To: <121122.rc623527972@nixpkgs.nixlore.dev>
+References: <121122@nixpkgs.nixlore.dev> <121122.rc623527972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121219
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121122#discussion_r623533437
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13fc0815e908a505de63e25cbcefefc049372918.
+> diff --git a/pkgs/development/python-modules/pypiserver/default.nix b/pkgs/development/python-modules/pypiserver/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = pname;
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "1z5rsmqgin98m6ihy1ww42fxxr6jb4hzldn8vlc9ssv7sawdz8vz";
+> +  };
+> +
+> +  natibeBuildInputs = [ setuptools-git ];
+
+Interestingly I did... I'll take another look and see if maybe it's not actually needed.
