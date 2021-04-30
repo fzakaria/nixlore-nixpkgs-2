@@ -1,24 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python2Packages.importlib-resources: use version 3.3.1 for python2
-Date: Fri, 30 Apr 2021 04:51:31 +0000
-Message-ID: <121047.rc623607250@nixpkgs.nixlore.dev>
-In-Reply-To: <121047.patch.c14d9e4ec8b5@nixpkgs.nixlore.dev>
-References: <121047@nixpkgs.nixlore.dev> <121047.patch.c14d9e4ec8b5@nixpkgs.nixlore.dev>
+Date: Fri, 30 Apr 2021 04:51:51 +0000
+Message-ID: <121047.r648879440@nixpkgs.nixlore.dev>
+In-Reply-To: <121047@nixpkgs.nixlore.dev>
+References: <121047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121047#discussion_r623607250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121047#pullrequestreview-648879440
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/importlib-resources/2.nix b/pkgs/development/python-modules/importlib-resources/2.nix
-> @@ -0,0 +1,37 @@
-> +{ lib
-> +, buildPythonPackage
-> +, fetchPypi
-> +, setuptools_scm
-
-```suggestion
-, setuptools-scm
-```
+Can we target master?
