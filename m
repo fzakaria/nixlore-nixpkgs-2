@@ -1,27 +1,31 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/geoipupdate: Replace the old `geoip-updater` module
-Date: Fri, 30 Apr 2021 09:31:47 +0000
-Message-ID: <121145.rc623744733@nixpkgs.nixlore.dev>
-In-Reply-To: <121145.rc623507457@nixpkgs.nixlore.dev>
-References: <121145@nixpkgs.nixlore.dev> <121145.rc623507457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/contributing: add unnecessary string conversions
+Date: Fri, 30 Apr 2021 09:32:02 +0000
+Message-ID: <121252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121145#discussion_r623744733
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121252
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/geoipupdate.nix b/nixos/modules/services/misc/geoipupdate.nix
-> @@ -0,0 +1,145 @@
-> [...]
-> +              };
-> +            };
-> +
-> +            geoipupdateConf = pkgs.writeText "discourse.conf" (geoipupdateKeyValue cfg.settings);
-> +
-> +            script = ''
-> +              mkdir -p "${cfg.settings.DatabaseDirectory}"
-> +              chmod 755 "${cfg.settings.DatabaseDirectory}"
+###### Motivation for this change
 
-This only applies the mode to the directory if it's created, but doesn't fix permissions on already existing ones.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121252
+base-commit: 71b873942ef95937bed2400141c7fa2e22e406dd
