@@ -1,39 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsolv: 0.7.17 -> 0.7.19
-Date: Fri, 30 Apr 2021 21:09:00 +0000
-Message-ID: <121327.patch.64d3640272a7@nixpkgs.nixlore.dev>
-In-Reply-To: <121327@nixpkgs.nixlore.dev>
-References: <121327@nixpkgs.nixlore.dev>
+Subject: manual: How to link to a NixOS option with a star / asterisk?
+Date: Fri, 30 Apr 2021 21:20:06 +0000
+Message-ID: <121328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121327/commits/64d3640272a7f8c96e967714b9f30695b73ce691
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121328
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libsolv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I want to write a release notes entry linking to an option like
+```
+networking.wireguard.interfaces.<name>.peers.*.publicKey
+```
+How do I do that?
 
-diff --git a/pkgs/development/libraries/libsolv/default.nix b/pkgs/development/libraries/libsolv/default.nix
-index 089fbe4b3512..c7dede355df6 100644
---- a/pkgs/development/libraries/libsolv/default.nix
-+++ b/pkgs/development/libraries/libsolv/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, cmake, ninja, zlib, expat, rpm, db }:
- 
- stdenv.mkDerivation rec {
--  version  = "0.7.17";
-+  version  = "0.7.19";
-   pname = "libsolv";
- 
-   src = fetchFromGitHub {
-     owner  = "openSUSE";
-     repo   = "libsolv";
-     rev    = version;
--    sha256 = "sha256-LPOS+yDwNpyO9tkFoIy4SCQymytOGB26Pfyd/EFEYnc=";
-+    sha256 = "sha256-AN4cgpMBqTtK04CU89Yqd1ZfWyPrCociPd3XKdVONMU=";
-   };
- 
-   cmakeFlags = [
+I kow that `<name>` becomes `_name`, e.g. in
+```xml
+<link linkend="opt-networking.interfaces._name_.ipv4.addresses">networking.interfaces.eth0.ipv4.addresses</link>
+```
+but how to do it for `.*.`?
+
+The current manual at https://nixos.org/manual/nixos/stable/ does not seem to have any existing occurrence.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/121328
