@@ -1,60 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pgpy: 0.5.2 -> 0.5.4
-Date: Fri, 30 Apr 2021 13:59:24 +0000
-Message-ID: <121270.c830115328@nixpkgs.nixlore.dev>
-In-Reply-To: <121270@nixpkgs.nixlore.dev>
-References: <121270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/contributing: clarify pname in package naming
+Date: Fri, 30 Apr 2021 13:59:47 +0000
+Message-ID: <121249.rc623899881@nixpkgs.nixlore.dev>
+In-Reply-To: <121249.rc623751582@nixpkgs.nixlore.dev>
+References: <121249@nixpkgs.nixlore.dev> <121249.rc623751582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121270#issuecomment-830115328
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121249#discussion_r623899881
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121270` at 94f04817 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+> @@ -179,23 +179,23 @@ The key words _must_, _must not_, _required_, _shall_, _shall not_, _should_, _s
+> [...]
+> -- The `name` attribute _must not_ contain uppercase letters — e.g., `"mplayer-1.0rc2"` instead of `"MPlayer-1.0rc2"`.
+> +- The `name` or `pname` attribute _must not_ contain uppercase letters — e.g., `"mplayer-1.0rc2"` instead of `"MPlayer-1.0rc2"`.
+>  
+> -- The version part of the `name` attribute _must_ start with a digit (following a dash) — e.g., `"hello-0.3.1rc2"`.
+> +- The version part of the `name` attribute or `version` _must_ start with a digit (following a dash) — e.g., `"hello-0.3.1rc2"`.
+>  
+> -- If a package is not a release but a commit from a repository, then the version part of the name _must_ be the date of that (fetched) commit. The date _must_ be in `"YYYY-MM-DD"` format. Also append `"unstable"` to the name - e.g., `"pkgname-unstable-2014-09-23"`.
+> +- If a package is not a release but a commit from a repository, then the version part of the name _must_ be the date of that (fetched) commit. The date _must_ be in `"YYYY-MM-DD"` format. Also prepend `"unstable"` to the version - e.g., `"pkgname-unstable-2014-09-23"` or `pname = "pkgname"; version = "unstable-2014-09-23"`.
 
-  12 packages built successfully:
-
-- python38Packages.pgpy
-- python39Packages.pgpy
-- sourcehut.buildsrht
-- sourcehut.dispatchsrht
-- sourcehut.gitsrht
-- sourcehut.hgsrht
-- sourcehut.hubsrht
-- sourcehut.listssrht
-- sourcehut.mansrht
-- sourcehut.metasrht
-- sourcehut.pastesrht
-- sourcehut.todosrht
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `fetchPypi`.
-Near pkgs/development/python-modules/pgpy/default.nix:3:3:
-```
-  |
-3 | , fetchPypi, pytestCheckHook }:
-  |   ^
-```
---------
-
-Result of `nixpkgs-review pr 121270` at 4888702d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built successfully:
-
-- python38Packages.pgpy
-- python39Packages.pgpy
-- sourcehut.buildsrht
-- sourcehut.dispatchsrht
-- sourcehut.gitsrht
-- sourcehut.hgsrht
-- sourcehut.hubsrht
-- sourcehut.listssrht
-- sourcehut.mansrht
-- sourcehut.metasrht
-- sourcehut.pastesrht
-- sourcehut.todosrht
+Actually, right now it goes to pname – that is literally what the text said before you changed it. Also the new suggestion would contradict the bullet point before it (funny, I did not even know this was explicitly declared somewhere).
