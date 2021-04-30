@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libdeltachat: init at 1.54.0
-Date: Fri, 30 Apr 2021 11:50:39 +0000
-Message-ID: <121151.rc623817835@nixpkgs.nixlore.dev>
-In-Reply-To: <121151.rc623495778@nixpkgs.nixlore.dev>
-References: <121151@nixpkgs.nixlore.dev> <121151.rc623495778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trash-cli: 0.20.12.26 -> 0.21.4.18
+Date: Fri, 30 Apr 2021 11:56:03 +0000
+Message-ID: <121196.rc623820590@nixpkgs.nixlore.dev>
+In-Reply-To: <121196.rc623415740@nixpkgs.nixlore.dev>
+References: <121196@nixpkgs.nixlore.dev> <121196.rc623415740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121151#discussion_r623817835
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121196#discussion_r623820590
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libdeltachat/default.nix b/pkgs/development/libraries/libdeltachat/default.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/tools/misc/trash-cli/default.nix b/pkgs/tools/misc/trash-cli/default.nix
+> @@ -2,22 +2,27 @@
 > [...]
-> +  ] ++ (with rustPlatform; [
-> +    cargoSetupHook
-> +    rust.cargo
-> +    rust.rustc
-> +  ]);
+> +    pytest
+>    ];
+> -  checkPhase = "nosetests";
 > +
-> +  buildInputs = [
-> +    openssl.dev
+> +  # Run tests, skipping `test_user_specified` since its result depends on the
+> +  # mount path.
+> +  checkPhase = ''
+> +    pytest -k 'not test_user_specified'
 
-@SuperSandro2000 Do you know where this is documented?
+Neat! Will keep that in mind for the next time I update the package.
