@@ -1,15 +1,17 @@
-From: "celestefox" <celestefox@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: PipeWire status tracking issue
-Date: Fri, 30 Apr 2021 17:03:35 +0000
-Message-ID: <102547.c830232903@nixpkgs.nixlore.dev>
+Date: Fri, 30 Apr 2021 19:52:00 +0000
+Message-ID: <102547.c830344403@nixpkgs.nixlore.dev>
 In-Reply-To: <102547@nixpkgs.nixlore.dev>
 References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-830232903
-X-GitHub-Login: celestefox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-830344403
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My experience so far: The details on how to get low latency PulseAudio just broke pipewire-pulse for me? Just lots of operation not supported errors. Commenting that out seems to have gotten everything working pulse-side, though. I also have qjqackctl working, including its patchbay, but I can't get either Carla or Catia to work.
+@mystfox you can tweak the values however you want. There's no universal value, since systems differ (greatly). That being said, a value of 32 is sane for most people. Still, you may experience crackling or no audio at all, which means it's time to increase the quant. I use 48 on my lowest-latency application, and that's pretty stable (on a low-end 2015 system).
+So my advice is, play with the values until it feels right. I'll update the wiki to reflect this.
+About Catia, I'm aware that it doesn't work even when called with `pw-jack catia`. Carla should work out of the box if you go to the "Patchbay" tab and check `Canvas > Show External` in the top toolbar.
