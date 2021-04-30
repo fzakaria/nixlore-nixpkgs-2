@@ -1,31 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtorrent-jesec: init at 0.9.8-r11
-Date: Fri, 30 Apr 2021 12:31:44 +0000
-Message-ID: <121058.rc623839977@nixpkgs.nixlore.dev>
-In-Reply-To: <121058@nixpkgs.nixlore.dev>
-References: <121058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsUnstable: mark compatible with 5.12 kernel
+Date: Fri, 30 Apr 2021 12:34:14 +0000
+Message-ID: <121113.c830062824@nixpkgs.nixlore.dev>
+In-Reply-To: <121113@nixpkgs.nixlore.dev>
+References: <121113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121058#discussion_r623839977
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121113#issuecomment-830062824
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/p2p/jesec-rtorrent/default.nix b/pkgs/tools/networking/p2p/jesec-rtorrent/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +, xmlrpc_c
-> +, nlohmann_json
-> +, xmlRpcSupport ? true
-> +, jsonRpcSupport ? true
-> +}:
-> +let inherit (lib) optional optionalString;
-> +in
-> +stdenv.mkDerivation rec {
-
-```suggestion
-let inherit (lib) optional;
-in
-stdenv.mkDerivation rec {
-```
+But that is why I am so puzzled by the evaluation error. The zfs kernel modules are not the only ones marked broken (e.g. [rtl8723bs](https://github.com/NixOS/nixpkgs/blob/2e27fa876d450c5f39e592d126ba62f119871e6a/pkgs/os-specific/linux/rtl8723bs/default.nix#L38)), yet the others don't trigger evaluation errors.
