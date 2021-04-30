@@ -1,75 +1,92 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtw88: 2021-04-19 -> 2021-04-27
-Date: Fri, 30 Apr 2021 14:11:50 +0000
-Message-ID: <121274.c830123370@nixpkgs.nixlore.dev>
-In-Reply-To: <121274@nixpkgs.nixlore.dev>
-References: <121274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: update hardening settings
+Date: Fri, 30 Apr 2021 14:16:50 +0000
+Message-ID: <121222.c830126442@nixpkgs.nixlore.dev>
+In-Reply-To: <121222@nixpkgs.nixlore.dev>
+References: <121222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121274#issuecomment-830123370
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121222#issuecomment-830126442
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121274` at f2d17230 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thanks for this PR.
+Checking with this changes:
+```diff
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 51c2f3febdc..68fa28df445 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -819,6 +819,11 @@ in
+         # Logs directory and mode
+         LogsDirectory = "nginx";
+         LogsDirectoryMode = "0750";
++        # Protect Paths
++        ProtectProc = "invisible";
++        ProcSubset = "pid";
++        # Access write directories
++        UMask = "0027";
+         # Capabilities
+         AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
+         CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
+@@ -830,17 +835,22 @@ in
+         PrivateTmp = true;
+         PrivateDevices = true;
+         ProtectHostname = true;
++        ProtectClock = true;
+         ProtectKernelTunables = true;
+         ProtectKernelModules = true;
++        ProtectKernelLogs = true;
+         ProtectControlGroups = true;
+         RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
++        RestrictNamespaces = true;
+         LockPersonality = true;
+         MemoryDenyWriteExecute = !(builtins.any (mod: (mod.allowMemoryWriteExecute or false)) cfg.package.modules);
+         RestrictRealtime = true;
+         RestrictSUIDSGID = true;
++        RemoveIPC = true;
+         PrivateMounts = true;
+         # System Call Filtering
+         SystemCallArchitectures = "native";
++        SystemCallFilter = "~@chown @clock @cpu-emulation @debug @ipc @keyring @module @mount @mount @obsolete @privileged @raw-io @reboot @setuid @swap";
+       };
+     };
+```
+Added `ProtectClock = true;` and `SystemCallFilter`: `@chown`, `@ipc` and `@mount`
+`SystemCallFilter` `@system-service` Includes `@aio` and `@memlock` filter.
+```
+systemd-analyze syscall-filter
 
-  16 packages marked as broken and skipped:
+@system-service
+    # General system service operations
+    @aio
+    @basic-io
+    @chown
+    @default
+    @file-system
+    @io-event
+    @ipc
+    @keyring
+    @memlock
+    @network-io
+    @process
+    @resources
+    @setuid
+    @signal
+    @sync
+    @timer
+    capget
+    capset
+...
+```
 
-- linuxPackages-libre.rtlwifi_new
-- linuxPackages-libre.rtw88
-- linuxPackages_4_4.rtlwifi_new
-- linuxPackages_4_4.rtw88
-- linuxPackages_4_9.rtlwifi_new
-- linuxPackages_4_9.rtw88
-- linuxPackages_hardkernel_4_14.rtlwifi_new
-- linuxPackages_hardkernel_4_14.rtw88
-- linuxPackages_hardkernel_latest.rtlwifi_new
-- linuxPackages_hardkernel_latest.rtw88
-- ...
-
-  10 packages built successfully:
-
-- linuxPackages.rtw88 (linuxPackages.rtlwifi_new ,linuxPackages_5_10.rtlwifi_new ,linuxPackages_5_10.rtw88)
-- linuxPackages_4_14.rtw88 (linuxPackages_4_14.rtlwifi_new)
-- linuxPackages_4_19.rtw88 (linuxPackages_4_19.rtlwifi_new)
-- linuxPackages_5_11.rtw88 (linuxPackages_5_11.rtlwifi_new ,linuxPackages_latest.rtlwifi_new ,linuxPackages_latest.rtw88)
-- linuxPackages_5_4.rtw88 (linuxPackages_5_4.rtlwifi_new)
-- linuxPackages_hardened.rtw88 (linuxPackages_hardened.rtlwifi_new)
-- linuxPackages_latest_hardened.rtw88 (linuxPackages_latest_hardened.rtlwifi_new)
-- linuxPackages_lqx.rtw88 (linuxPackages_lqx.rtlwifi_new)
-- linuxPackages_zen.rtw88 (linuxPackages_zen.rtlwifi_new)
-- rtw88-firmware
-
---------
-
-Result of `nixpkgs-review pr 121274` at f2d17230 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages marked as broken and skipped:
-
-- linuxPackages-libre.rtlwifi_new
-- linuxPackages-libre.rtw88
-- linuxPackages_4_4.rtlwifi_new
-- linuxPackages_4_4.rtw88
-- linuxPackages_4_9.rtlwifi_new
-- linuxPackages_4_9.rtw88
-- linuxPackages_hardkernel_4_14.rtlwifi_new
-- linuxPackages_hardkernel_4_14.rtw88
-- linuxPackages_hardkernel_latest.rtlwifi_new
-- linuxPackages_hardkernel_latest.rtw88
-- ...
-
-  12 packages built successfully:
-
-- linuxPackages.rtw88 (linuxPackages.rtlwifi_new ,linuxPackages_5_10.rtlwifi_new ,linuxPackages_5_10.rtw88)
-- linuxPackages_4_14.rtw88 (linuxPackages_4_14.rtlwifi_new)
-- linuxPackages_4_19.rtw88 (linuxPackages_4_19.rtlwifi_new)
-- linuxPackages_5_11.rtw88 (linuxPackages_5_11.rtlwifi_new ,linuxPackages_latest.rtlwifi_new ,linuxPackages_latest.rtw88)
-- linuxPackages_5_4.rtw88 (linuxPackages_5_4.rtlwifi_new)
-- linuxPackages_hardened.rtw88 (linuxPackages_hardened.rtlwifi_new)
-- linuxPackages_latest_hardened.rtw88 (linuxPackages_latest_hardened.rtlwifi_new)
-- linuxPackages_lqx.rtw88 (linuxPackages_lqx.rtlwifi_new)
-- linuxPackages_testing_bcachefs.rtw88 (linuxPackages_testing_bcachefs.rtlwifi_new)
-- linuxPackages_xanmod.rtw88 (linuxPackages_xanmod.rtlwifi_new)
-- linuxPackages_zen.rtw88 (linuxPackages_zen.rtlwifi_new)
-- rtw88-firmware
+In some configurations nginx uses AIO:
+```
+location /video/ {
+    sendfile       on;
+    aio            threads;
+}
+```
+I did not check the work of nginx with AIO. I did not find any obvious errors in the work of nginx.
