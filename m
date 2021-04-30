@@ -1,36 +1,72 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxc: 4.0.6 -> 4.0.7
-Date: Fri, 30 Apr 2021 16:56:31 +0000
-Message-ID: <121295.patch.147b101a635b@nixpkgs.nixlore.dev>
-In-Reply-To: <121295@nixpkgs.nixlore.dev>
-References: <121295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-cbindgen: Update Cargo hash
+Date: Fri, 30 Apr 2021 16:59:33 +0000
+Message-ID: <121278.c830230665@nixpkgs.nixlore.dev>
+In-Reply-To: <121278@nixpkgs.nixlore.dev>
+References: <121278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121295/commits/147b101a635b4310d701ed62817c4eadd010c8f4
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121278#issuecomment-830230665
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/lxc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 121278` at 487ea433 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/lxc/default.nix b/pkgs/os-specific/linux/lxc/default.nix
-index e6bdd70b915c..00822dd6150f 100644
---- a/pkgs/os-specific/linux/lxc/default.nix
-+++ b/pkgs/os-specific/linux/lxc/default.nix
-@@ -9,11 +9,11 @@
- with lib;
- stdenv.mkDerivation rec {
-   pname = "lxc";
--  version = "4.0.6";
-+  version = "4.0.7";
- 
-   src = fetchurl {
-     url = "https://linuxcontainers.org/downloads/lxc/lxc-${version}.tar.gz";
--    sha256 = "0qz4l7mlhq7hx53q606qgvkyzyr01glsw290v8ppzvxn1fydlrci";
-+    sha256 = "0gqfc6nps8ja3iymh1mqbzakrlnzlf4lzfcxawz764w15z0214vl";
-   };
- 
-   nativeBuildInputs = [
+  374 packages marked as broken and skipped:
+
+- aldor
+- atom-beta
+- cassandra_2_1
+- cassandra_2_2
+- dockbarx
+- electron_3
+- electron_4
+- electron_5
+- foo-yc20
+- gimpPlugins.exposureBlend
+- ...
+
+  1795 packages skipped due to time constraints:
+
+- AusweisApp2
+- DisnixWebService
+- R
+- Sylk
+- _1password-gui
+- abcl
+- accountsservice
+- acsccid
+- adapta-gtk-theme
+- adoptopenjdk-icedtea-web
+- ...
+
+  13 packages built successfully:
+
+- cinnamon.cjs
+- gjs (gnome3.gjs)
+- gnome2.GConf
+- gnome2.gnome_vfs
+- gnupg (gnupg22)
+- gpgme
+- jre8
+- jsawk
+- pcsclite
+- plowshare
+- polkit
+- rust-cbindgen
+- spidermonkey_78
+
+  1 suggestion:
+
+- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
+
+`checkFlags` cannot contain spaces, please use `checkFlagsArray` in Bash.
+
+Near pkgs/development/tools/rust/cbindgen/default.nix:22:3:
+```
+   |
+22 |   checkFlags = [
+   |   ^
+```
