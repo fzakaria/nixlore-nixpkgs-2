@@ -1,19 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/adguardhome: init
-Date: Fri, 30 Apr 2021 15:12:38 +0000
-Message-ID: <120568.r649322245@nixpkgs.nixlore.dev>
-In-Reply-To: <120568@nixpkgs.nixlore.dev>
-References: <120568@nixpkgs.nixlore.dev>
+Subject: Re: python2Packages.virtualenv: can't be built because importlib-resources dropped support for python2
+Date: Fri, 30 Apr 2021 15:49:25 +0000
+Message-ID: <121011.c830188405@nixpkgs.nixlore.dev>
+In-Reply-To: <121011@nixpkgs.nixlore.dev>
+References: <121011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120568#pullrequestreview-649322245
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121011#issuecomment-830188405
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> havent we given up on python2 already ?
 
-After the pending changes you are about to push I approve this module :+1: Great work :tada:
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Not to an extreme, and I'm personally pleased to see that.
