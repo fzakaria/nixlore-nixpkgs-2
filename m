@@ -1,37 +1,68 @@
-From: "kanashimia" <kanashimia@users.noreply.github.com>
+From: "Kanashimia" <kanashimia@kanashi.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ibus: fix autostart
-Date: Fri, 30 Apr 2021 05:28:04 +0000
-Message-ID: <121238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ibus: fix autostart
+Date: Fri, 30 Apr 2021 05:28:05 +0000
+Message-ID: <121238.patch.24d63b804774@nixpkgs.nixlore.dev>
+In-Reply-To: <121238@nixpkgs.nixlore.dev>
+References: <121238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121238/commits/24d63b80477461bc5f92a9b13cced6dfce1e6bbc
 X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-XDG Autostart doesn't work without having support for it (i3, dwm, xmonad, ...)
-All other input methords use `sessionCommands` to start stuff - ibus is the odd one.
-
-Also idk why a /desktop entry/ file was in a `services.dbus.packages` - like what???
-
-ibus provides its dbus service file, but using it we can't configure panel.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121238
-base-commit: d75d0b9c624bd0c8b3ff1865e0b5a35876e217a7
+ nixos/modules/i18n/input-method/ibus.nix | 27 ++++--------------------
+ 1 file changed, 4 insertions(+), 23 deletions(-)
+
+diff --git a/nixos/modules/i18n/input-method/ibus.nix b/nixos/modules/i18n/input-method/ibus.nix
+index 1aaa5a952bea..af0efab2a001 100644
+--- a/nixos/modules/i18n/input-method/ibus.nix
++++ b/nixos/modules/i18n/input-method/ibus.nix
+@@ -9,22 +9,6 @@ let
+     name  = "ibus-engine";
+     check = x: (lib.types.package.check x) && (attrByPath ["meta" "isIbusEngine"] false x);
+   };
+-
+-  impanel =
+-    if cfg.panel != null
+-    then "--panel=${cfg.panel}"
+-    else "";
+-
+-  ibusAutostart = pkgs.writeTextFile {
+-    name = "autostart-ibus-daemon";
+-    destination = "/etc/xdg/autostart/ibus-daemon.desktop";
+-    text = ''
+-      [Desktop Entry]
+-      Name=IBus
+-      Type=Application
+-      Exec=${ibusPackage}/bin/ibus-daemon --daemonize --xim ${impanel}
+-    '';
+-  };
+ in
+ {
+   imports = [
+@@ -57,18 +41,15 @@ in
+   config = mkIf (config.i18n.inputMethod.enabled == "ibus") {
+     i18n.inputMethod.package = ibusPackage;
+ 
+-    environment.systemPackages = [
+-      ibusAutostart
+-    ];
+-
+     # Without dconf enabled it is impossible to use IBus
+     programs.dconf.enable = true;
+ 
+     programs.dconf.packages = [ ibusPackage ];
+ 
+-    services.dbus.packages = [
+-      ibusAutostart
+-    ];
++    services.xserver.displayManager.sessionCommands = ''
++      ${ibusPackage}/bin/ibus-daemon -dx \
++        ${optionalString (cfg.panel != null) "--panel ${cfg.panel}"}
++    '';
+ 
+     environment.variables = {
+       GTK_IM_MODULE = "ibus";
