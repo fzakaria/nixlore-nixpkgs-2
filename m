@@ -1,27 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ajeetdsouza" <ajeetdsouza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] phosh: init at 0.10.2
-Date: Fri, 30 Apr 2021 02:42:07 +0000
-Message-ID: <121226.rc623548022@nixpkgs.nixlore.dev>
-In-Reply-To: <121226.patch.53193ef71690@nixpkgs.nixlore.dev>
-References: <121226@nixpkgs.nixlore.dev> <121226.patch.53193ef71690@nixpkgs.nixlore.dev>
+Subject: package-request: rust-script: Run Rust files and expressions without any setup or compilation.
+Date: Fri, 30 Apr 2021 02:45:04 +0000
+Message-ID: <121227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121226#discussion_r623548022
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121227
+X-GitHub-Login: ajeetdsouza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +let
-> +  # See upstream report and fix in Alpine
-> +  # - https://source.puri.sm/Librem5/phosh/-/issues/422
-> +  # - https://gitlab.alpinelinux.org/alpine/aports/-/merge_requests/14522
-> +  phocWlroots = wlroots.overrideAttrs (old: {
-> +    patches = (old.patches or []) ++ [
-> +      ./0001-Revert-layer-shell-error-on-0-dimension-without-anch.patch
-> +      ./0002-stop-including-eglmesaext-h.patch
+**Project description**
+`rust-script`: Run Rust files and expressions without any setup or compilation.
 
-Where does this patch come from?
+**Metadata**
+
+* homepage URL: https://rust-script.org/
+* source URL: https://github.com/fornwall/rust-script
+* license: mit, apache v2
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/121227
