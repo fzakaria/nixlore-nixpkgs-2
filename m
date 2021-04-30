@@ -1,21 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svd2rust: 0.14.0 -> 0.17.0
-Date: Fri, 30 Apr 2021 06:50:34 +0000
-Message-ID: <121102.c829882276@nixpkgs.nixlore.dev>
-In-Reply-To: <121102@nixpkgs.nixlore.dev>
-References: <121102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coq2html: 20170720 -> 1.2
+Date: Fri, 30 Apr 2021 06:53:51 +0000
+Message-ID: <121241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121102#issuecomment-829882276
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121241
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> unless nixpkgs wants to carry all versions going forward (like svd2rust_17, etc), it's kind of pointless?
+###### Motivation for this change
+Bump a very outdated version
 
-I don't know. I never used the tool.
+cc maintainer @jwiegley
 
-> Does anyone agree that adding pinned version attrs would be appropriate?
+###### Things done
 
-I ping @astro about it
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121241
+base-commit: 0d8af16ee07d05766eadc58ec6a4d0e54f447eac
