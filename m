@@ -1,15 +1,18 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: Don't fail to build when d3d isn't built
-Date: Fri, 30 Apr 2021 11:27:57 +0000
-Message-ID: <121139.merged.1619782077@nixpkgs.nixlore.dev>
-In-Reply-To: <121139@nixpkgs.nixlore.dev>
-References: <121139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages: migrate away from ffmpeg_3
+Date: Fri, 30 Apr 2021 11:30:52 +0000
+Message-ID: <121257.c830031175@nixpkgs.nixlore.dev>
+In-Reply-To: <121257@nixpkgs.nixlore.dev>
+References: <121257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121139
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121257#issuecomment-830031175
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb5226217e6e3891e18745004e29899b7f44c38d.
+> pkg_resources should be easily fixable by adding a setuptools to propagatedBuildInputs.
+
+Upstream was last updated in 2017. Why keep a zombie?
+Also seems to be broken anyway: https://github.com/cykl/infoqscraper/issues/29
