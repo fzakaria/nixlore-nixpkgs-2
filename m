@@ -1,24 +1,28 @@
-From: "lambdadog" <lambdadog@users.noreply.github.com>
+From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/self-deploy: init
-Date: Sat, 01 May 2021 02:30:51 +0000
-Message-ID: <120940.rc624372150@nixpkgs.nixlore.dev>
-In-Reply-To: <120940.rc623836041@nixpkgs.nixlore.dev>
-References: <120940@nixpkgs.nixlore.dev> <120940.rc623836041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] nvidia-x11: 455.38 -> 455.45.01 and stable marked broken with kernel >= 5.11
+Date: Sat, 01 May 2021 04:56:07 +0000
+Message-ID: <120972.c830538201@nixpkgs.nixlore.dev>
+In-Reply-To: <120972@nixpkgs.nixlore.dev>
+References: <120972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120940#discussion_r624372150
-X-GitHub-Login: lambdadog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120972#issuecomment-830538201
+X-GitHub-Login: Binary-Eater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/self-deploy.nix b/nixos/modules/services/system/self-deploy.nix
-> @@ -0,0 +1,167 @@
-> +{ config, lib, pkgs, ... }:
-> +
-> +let
-> +  cfg = config.services.self-deploy;
-> +
-> +  workingDirectory = "/var/lib/self-deploy";
+> To follow up, I managed to stumble upon this today which might change how we want to handle this.
+> 
+> https://nvidia.custhelp.com/app/answers/detail/a_id/5172
+> 
+> I think the problem here is 455 was a latest features (aka `beta` in my opinion at least) driver being used for the `stable` expression. Since they have a new latest features major release, 465, they didn't backport a fix for 455 is my guess. Since legacy drivers were impacted too, I would expect 455 to be impacted.
+> 
+> I am thinking two potential routes we can go with this for addressing the CVEs in question.
+> 
+> 1. Backport 20.09 to the latest feature release with the patch and then address the `stable` vs `beta` expression concern in `master`.
+> 2. Address the `stable` vs `beta` concern in `master` and then backport that into 20.09.
+> 
+> https://www.nvidia.com/en-us/drivers/unix/
 
-Hmm. I doubt it will be necessary, but it might be a good idea to do anyway. Namespacing it with a `nixos-` prefix will all but ensure there's no chance of a collision.
+Looks like PR #121166 resolved my concerns about `stable` vs `beta`. I guess the question remains what to backport to 20.09 given the security concern.
