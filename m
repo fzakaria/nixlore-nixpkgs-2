@@ -1,17 +1,28 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "yurkobb" <yurkobb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS modules: chmod leaves opportunity to leak secrets
-Date: Sat, 01 May 2021 09:55:28 +0000
-Message-ID: <121293.c830598872@nixpkgs.nixlore.dev>
-In-Reply-To: <121293@nixpkgs.nixlore.dev>
-References: <121293@nixpkgs.nixlore.dev>
+Subject: assaultcube: should be unfree instead of zlib
+Date: Sat, 01 May 2021 09:56:05 +0000
+Message-ID: <121381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121293#issuecomment-830598872
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121381
+X-GitHub-Login: yurkobb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would say that `mkdir` followed by `chmod` is usually not problematic because no files will be created in between the two operations. However, it might be better style to use `mkdir -m` or `install -dm`.
+**Describe the bug**
+The [assaultcube package](https://github.com/NixOS/nixpkgs/blob/nixos-20.09/pkgs/games/assaultcube/default.nix) states the license is zlib, however that seems to apply only to the game engine, not to the whole game. Per [website](https://assault.cubers.net/docs/license.html) (as [linked from the repo](https://github.com/assaultcube/AC#redistribution)) AssaultCube has a custom freeware license, prohibiting, among other things, commercial use. This package should be marked unfree. (Or can non-commercial can be considered `unfreeRedistributable`? I wouldn't risk.)
 
-I'm not sure but I could imagine that someone could write to the directory in the rare case that the default permissions allow that. I just thought it would be cleaner to go all the way if somebody puts in the effort. But if this is really impossible it shouldn't matter.
+**Notify maintainers**
+@bignaux 
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: assaultcube
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/121381
