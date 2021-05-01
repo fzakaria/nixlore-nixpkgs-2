@@ -1,39 +1,27 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libglvnd: 1.3.2 -> 1.3.3
-Date: Sat, 01 May 2021 19:04:12 +0000
-Message-ID: <121423.patch.d4082387afac@nixpkgs.nixlore.dev>
-In-Reply-To: <121423@nixpkgs.nixlore.dev>
-References: <121423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goverlay: init at 0.5.1
+Date: Sat, 01 May 2021 19:04:25 +0000
+Message-ID: <121422.rc624551319@nixpkgs.nixlore.dev>
+In-Reply-To: <121422.patch.a6293df119b0@nixpkgs.nixlore.dev>
+References: <121422@nixpkgs.nixlore.dev> <121422.patch.a6293df119b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121423/commits/d4082387afac66dc56e8bc0c931fa8928cff84ab
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121422#discussion_r624551319
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libglvnd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/graphics/goverlay/default.nix b/pkgs/tools/graphics/goverlay/default.nix
+> @@ -0,0 +1,119 @@
+> [...]
+> +    # See https://github.com/benjamimgois/goverlay/pull/124
+> +    (fetchpatch {
+> +      url = "https://github.com/benjamimgois/goverlay/commit/1a7e9eee5113c45e93000dfd41f79b36fd169475.patch";
+> +      sha256 = "sha256-qTRuULv/NLuZLdejC34JS1T+jKvdRyVQSzCBXtOaRME=";
+> +    })
+> +
+> +    # Find MangoHud & vkBasalt Vulkan layers using the XDG Base Directory Specification
+> +    ./find-xdg-data-files.patch
 
-diff --git a/pkgs/development/libraries/libglvnd/default.nix b/pkgs/development/libraries/libglvnd/default.nix
-index 31a9579a8928..65d0651ed415 100644
---- a/pkgs/development/libraries/libglvnd/default.nix
-+++ b/pkgs/development/libraries/libglvnd/default.nix
-@@ -5,14 +5,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libglvnd";
--  version = "1.3.2";
-+  version = "1.3.3";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "glvnd";
-     repo = "libglvnd";
-     rev = "v${version}";
--    sha256 = "10x7fgb114r4gikdg6flszl3kwzcb9y5qa7sj9936mk0zxhjaylz";
-+    sha256 = "0gjk6m3gkdm12bmih2jflp0v5s1ibkixk7mrzrk0cj884m3hy1z6";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config python3 addOpenGLRunpath ];
+There is an issue for this upstream: https://github.com/benjamimgois/goverlay/issues/53, but the changes required upstream would be different.
