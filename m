@@ -1,18 +1,47 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovimUtils: pynvim is disabled with python < 3.4
-Date: Sat, 01 May 2021 21:11:38 +0000
-Message-ID: <121419.c830695154@nixpkgs.nixlore.dev>
-In-Reply-To: <121419@nixpkgs.nixlore.dev>
-References: <121419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: 0.21.0 -> 0.21.1
+Date: Sat, 01 May 2021 21:12:42 +0000
+Message-ID: <121432.c830695280@nixpkgs.nixlore.dev>
+In-Reply-To: <121432@nixpkgs.nixlore.dev>
+References: <121432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121419#issuecomment-830695154
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121432#issuecomment-830695280
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix build pythonPackages.pynvim -f channel:nixos-unstable` seems to build ? 
-This is going to break the setup for users running remote python2 plugins (I dont know any but still)
+Result of `nixpkgs-review pr 121432` at a4cd2553 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-EDIT: that's recent, see https://github.com/NixOS/nixpkgs/pull/121419 for a better PR maybe
+  1 package skipped due to time constraints:
+
+- bitcoind
+
+  1 package built successfully:
+
+- bitcoin
+
+  1 suggestion:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+util-linux is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/blockchains/bitcoin.nix:48:3:
+```
+   |
+48 |   buildInputs = [ boost zlib zeromq miniupnpc libevent ]
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 121432` at a4cd2553 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package skipped due to time constraints:
+
+- bitcoin
+
+  1 package built successfully:
+
+- bitcoind
