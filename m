@@ -1,40 +1,59 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildkit: 0.8.2 -> 0.8.3
-Date: Sat, 01 May 2021 01:42:31 +0000
-Message-ID: <121344.patch.2e0ddf4c669f@nixpkgs.nixlore.dev>
-In-Reply-To: <121344@nixpkgs.nixlore.dev>
-References: <121344@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] Add support for Plasma Mobile
+Date: Sat, 01 May 2021 01:46:57 +0000
+Message-ID: <121345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121344/commits/2e0ddf4c669fd40d0002c8ade5f70e5a07bc89a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121345
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/buildkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**:heavy_check_mark: This is pretty much ready for a final review.**
 
-diff --git a/pkgs/development/tools/buildkit/default.nix b/pkgs/development/tools/buildkit/default.nix
-index 806eb7c5b0ed..f6eb7aef1ed5 100644
---- a/pkgs/development/tools/buildkit/default.nix
-+++ b/pkgs/development/tools/buildkit/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "buildkit";
--  version = "0.8.2";
-+  version = "0.8.3";
- 
-   goPackagePath = "github.com/moby/buildkit";
-   subPackages = [ "cmd/buildctl" ] ++ lib.optionals stdenv.isLinux [ "cmd/buildkitd" ];
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     owner = "moby";
-     repo = "buildkit";
-     rev = "v${version}";
--    sha256 = "sha256-aPVroqpR4ynfHhjJ6jJX6y5cdgmoUny3A8GBhnooOeo=";
-+    sha256 = "sha256-dHtGxugTtxHcfZHMIHinlcH05ss7zT/+Ll1WboAhw9o=";
-   };
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X ${goPackagePath}/version.Version=${version} -X ${goPackagePath}/version.Revision=${src.rev}" ];
+Note that the first chunk of commits is in:
+
+- Be mindful about reviews that should go in #130151.
+
+This includes work form #58370. Thank you @Slabity.
+
+### What this is
+
+This includes the "basic" set of released applications from the Plasma Mobile project. In addition to the shell configuration, and the NixOS configuration to use Plasma Mobile.
+
+### Known issues
+
+Probably not specific to Plasma Mobile
+
+ - ~~Notifications are "full-screen", probably is the same issue as #118650~~ As expected, fixed with the same solution that fixes #118650.
+ - ~~Night colors not working #117036~~ Fixed
+
+Probably specific to Plasma Mobile
+
+ - Long clicking the wi-fi icon goes to the main settings menu (I assume it should go to some sort of network configuration utility) (unclear)
+ - ~~Forced numeric passwords!!!!!~~ This is an upstream issue.
+
+### Things done
+
+ - Testing with https://github.com/NixOS/mobile-nixos/pull/351, which works with the UEFI VM, *and* on hardware on a Pine64 Pinephone.
+ - [A standard NixOS VM](https://gist.github.com/67692b13614a50f0f485e2316bfc7092)
+ - A pinephone
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @NixOS/qt-kde
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121345
+base-commit: e65a0f3f980abdc802b9f93bdb1b67a326cdb9c8
