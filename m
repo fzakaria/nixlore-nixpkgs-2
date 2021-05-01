@@ -1,27 +1,33 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add maintainer scripts for haskell package generation
-Date: Sat, 01 May 2021 17:15:16 +0000
-Message-ID: <121391.rc624538166@nixpkgs.nixlore.dev>
-In-Reply-To: <121391.rc624538078@nixpkgs.nixlore.dev>
-References: <121391@nixpkgs.nixlore.dev> <121391.rc624538078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfitter: fix for darwin
+Date: Sat, 01 May 2021 17:16:11 +0000
+Message-ID: <121411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121391#discussion_r624538166
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121411
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
-> @@ -0,0 +1,19 @@
-> [...]
-> +#
-> +# Related scripts are update-hackage.sh, for updating the snapshot of the
-> +# Hackage database used by hackage2nix, and update-cabal2nix-latest.sh,
-> +# for updating the version of hackage2nix used to perform this task.
-> +
-> +set -euo pipefail
-> +
-> +unpacked_hackage="$(nix-build -E 'with import ./. {}; runCommand "unpacked-cabal-hashes" { src = all-cabal-hashes; } "unpackPhase ; mv $sourceRoot $out"' --no-out-link)"
+Fixes: 8984fc29 ('xfitter: fix build w/glibc-2.32')
 
-Good catch.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121411
+base-commit: d05202ea7c026640c18c9d058aa24a0469e7930d
