@@ -1,32 +1,18 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.fbtftp: init at 0.4
-Date: Sat, 01 May 2021 18:31:12 +0000
-Message-ID: <120871.rc624547482@nixpkgs.nixlore.dev>
-In-Reply-To: <120871.rc623856428@nixpkgs.nixlore.dev>
-References: <120871@nixpkgs.nixlore.dev> <120871.rc623856428@nixpkgs.nixlore.dev>
+Subject: Re: Empty list leads to non-existent CapabilityBoundingSet
+Date: Sat, 01 May 2021 18:40:24 +0000
+Message-ID: <120617.c830676418@nixpkgs.nixlore.dev>
+In-Reply-To: <120617@nixpkgs.nixlore.dev>
+References: <120617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120871#discussion_r624547482
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120617#issuecomment-830676418
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fbtftp/default.nix b/pkgs/development/python-modules/fbtftp/default.nix
-> @@ -0,0 +1,19 @@
-> +{ lib, buildPythonPackage, fetchPypi }:
-> +buildPythonPackage rec {
-> +  pname = "fbtftp";
-> +  version = "0.4";
-> +
-> +  doCheck = false;
+Two ideas:
 
-@French-isotope: I had a second look at the test, and actually, the network issue was because the installer tried to fetch libraries for build using pip.
-
-You can remove the `doCheck = false` and instead provides the required dependencies:
-
-```
-           checkInputs = [ mock overage nose busybox ];
-```
-
-`busybox` is not mandatory, if not present, one test is skiped.
+* make the type `nonEmptyListOf str` (only prevents bad configurations) or
+* merge lists into one and then turn into `" "`-separated string (does that work for every option?)
