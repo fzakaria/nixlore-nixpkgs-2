@@ -1,37 +1,35 @@
-From: "adenseaman" <adenseaman@users.noreply.github.com>
+From: "Aden Seaman" <aden@seamanfamily.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/davical: init
-Date: Sat, 01 May 2021 16:30:57 +0000
-Message-ID: <121406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add henson
+Date: Sat, 01 May 2021 16:30:58 +0000
+Message-ID: <121406.patch.b0ba328728ff@nixpkgs.nixlore.dev>
+In-Reply-To: <121406@nixpkgs.nixlore.dev>
+References: <121406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121406/commits/b0ba328728ff41fe8a7786bee8a3316fdcb7f854
 X-GitHub-Login: adenseaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding a more robust CalDAV and CardDAV option to NixOS ecosystem
-
-###### Things done
-
-- [x] Tested using sandboxing (in NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-* This is a web app so it doesn't have any binaries.  But I built it into a NixOS container and verified that it works properly by using its web service to create a new user and uploaded thousands of calendar and address book items to it using vdirsync.  It also passes the NixOS test I made for it.
-* It has an initialization service that automatically initializes the necessary database on first install and updates it when a new version is detected.  I've tested this service for correct operation, too.
-* DAViCal closure is 44 MB in size according to "nix path-info -S"
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121406
-base-commit: 152fa5414c3ed2ba9c796e52de261028e0efba61
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1cdce85531c9..8b7a8f3267ab 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3951,6 +3951,12 @@
+     githubId = 6430643;
+     name = "Henry Till";
+   };
++  henson = {
++    email = "aden.seaman@gmail.com";
++    github = "adenseaman";
++    githubId = 498361;
++    name = "Aden Seaman";
++  };
+   herberteuler = {
+     email = "herberteuler@gmail.com";
+     github = "herberteuler";
