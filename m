@@ -1,15 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] backblaze-b2: 2.1.0 -> 2.4.0
-Date: Sat, 01 May 2021 17:25:45 +0000
-Message-ID: <121250.r649804014@nixpkgs.nixlore.dev>
-In-Reply-To: <121250@nixpkgs.nixlore.dev>
-References: <121250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ratarmount: init at 0.7.0
+Date: Sat, 01 May 2021 17:25:56 +0000
+Message-ID: <121412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121250#pullrequestreview-649804014
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121412
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For `b2sdk` it would be able run the tests. See https://github.com/NixOS/nixpkgs/pull/121374/commits/c04480e0ae42e4de5dd33ac46ca425a6bc082d92
+###### Motivation for this change
+
+One more package. Someone might need it.
+
+###### Things done
+
+- [X]  Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121412
+base-commit: 3e473120d984ee8b1882a6dd38498b826940c7b9
