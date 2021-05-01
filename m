@@ -1,17 +1,17 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github/workflows/format-comment: init
-Date: Sat, 01 May 2021 12:15:40 +0000
-Message-ID: <121379.c830623144@nixpkgs.nixlore.dev>
-In-Reply-To: <121379@nixpkgs.nixlore.dev>
-References: <121379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add maintainer scripts for haskell package generation
+Date: Sat, 01 May 2021 12:18:42 +0000
+Message-ID: <121391.c830623649@nixpkgs.nixlore.dev>
+In-Reply-To: <121391@nixpkgs.nixlore.dev>
+References: <121391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121379#issuecomment-830623144
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121391#issuecomment-830623649
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if this goes a step too far. If there's a CI build failure, then whoever submitted the PR should deal with fixing the issue.
+There are two ways out. Either change callHackage to not expect a tarball or change this PR to not unpack.
 
-Maintainers can then simply ignore PRs with a :negative_squared_cross_mark:, rather than being tasked with fixing errors on behalf of someone else - it's not like they aren't overloaded with work anyway ;)
+I think the second is the way to go, because we are talking about _a lot_ of files and directories here and it seems quite inefficient. But I may be unaware of other arguments or it might be that we pay the performance cost anyways …
