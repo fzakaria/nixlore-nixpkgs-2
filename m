@@ -1,101 +1,36 @@
-From: "Evils" <evils.devils@protonmail.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] liquidctl: 1.5.1 -> 1.6.1; fix and polish a bit
-Date: Sat, 01 May 2021 15:42:22 +0000
-Message-ID: <121402.patch.b728487844a0@nixpkgs.nixlore.dev>
-In-Reply-To: <121402@nixpkgs.nixlore.dev>
-References: <121402@nixpkgs.nixlore.dev>
+Subject: Bring the Haskell documentation back into nixpkgs
+Date: Sat, 01 May 2021 15:45:06 +0000
+Message-ID: <121403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121402/commits/b728487844a04cf15d8c32c3c83b34c5c28da055
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121403
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add python.pkgs.i2c-tools
-  required since 1.5.0
+**Suggestion**
 
-add man page output
-add bash completion
-add udev rules file
-add the incl. tests
+This is a suggestion to move the documentation for haskellPackages back into the nixpkgs manual. It is currently maintained in the cabal2nix repo and hosted at https://haskell4nix.readthedocs.io
 
-add myself as a maintainer
+Pros:
+* Unified design and single entry point for users
+* Easier to edit and discover
+* Documentation and changes to nixpkgs can be done in the same commit/PR.
+* No one needs to maintain the extra page.
 
-and clarify license
+Cons:
+* (Small) parts of it need to be translated to md.
+* Right now the nixpkgs manual has a much worse table of content and we don‘t get anchor-links for 4th level headings.
+
+Alternatives:
+* Never do this
+* Do this only when the nixpkgs manual has been switched to mdbook, which is apparently going to happen.
+
+I am mentioning this because I‘d like our new workflows and scripts to be documented asap.
+
+What do you think @NixOS/haskell?
+
 ---
- .../python-modules/liquidctl/default.nix      | 33 +++++++++++++++----
- 1 file changed, 27 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/liquidctl/default.nix b/pkgs/development/python-modules/liquidctl/default.nix
-index ecf5990e74bc..4b2decb9550c 100644
---- a/pkgs/development/python-modules/liquidctl/default.nix
-+++ b/pkgs/development/python-modules/liquidctl/default.nix
-@@ -2,40 +2,61 @@
- , buildPythonPackage
- , fetchFromGitHub
- , pythonOlder
-+, installShellFiles
- , docopt
- , hidapi
- , pyusb
- , smbus-cffi
-+, i2c-tools
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "liquidctl";
--  version = "1.5.1";
-+  version = "1.6.1";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner  = pname;
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "1l6cvm8vs2gkmg4qwg5m5vqjql1gah2vd9vs7pcj2v5hf0cm5v9x";
-+    sha256 = "sha256-FYpr1mYzPc0rOE75fUNjxe/57EWl+zcbIbkqFseDhzI=";
-   };
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-   propagatedBuildInputs = [
-     docopt
-     hidapi
-     pyusb
-     smbus-cffi
-+    i2c-tools
-   ];
- 
--  # does not contain tests
--  doCheck = false;
-+  outputs = [ "out" "man" ];
-+
-+  postInstall = ''
-+    installManPage liquidctl.8
-+    installShellCompletion extra/completions/liquidctl.bash
-+
-+    mkdir -p $out/lib/udev/rules.d
-+    cp extra/linux/71-liquidctl.rules $out/lib/udev/rules.d/.
-+  '';
-+
-+  checkInputs = [ pytestCheckHook ];
-+
-+  postBuild = ''
-+    # needed for pythonImportsCheck
-+    export XDG_RUNTIME_DIR=$TMPDIR
-+  '';
-+
-   pythonImportsCheck = [ "liquidctl" ];
- 
-   meta = with lib; {
-     description = "Cross-platform CLI and Python drivers for AIO liquid coolers and other devices";
-     homepage    = "https://github.com/liquidctl/liquidctl";
-     changelog   = "https://github.com/liquidctl/liquidctl/blob/master/CHANGELOG.md";
--    license     = licenses.gpl3;
--    maintainers = with maintainers; [ arturcygan ];
-+    license     = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ arturcygan evils ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/issues/121403
