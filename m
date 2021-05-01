@@ -1,39 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytfzf: 1.1.4 -> 1.1.5
-Date: Sat, 01 May 2021 20:27:34 +0000
-Message-ID: <121431.patch.937a47700ca0@nixpkgs.nixlore.dev>
-In-Reply-To: <121431@nixpkgs.nixlore.dev>
-References: <121431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoin: 0.21.0 -> 0.21.1
+Date: Sat, 01 May 2021 20:28:01 +0000
+Message-ID: <121432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121431/commits/937a47700ca036091105c2818c83448ce145e912
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121432
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pystardust/ytfzf/releases/tag/v1.1.5
----
- pkgs/tools/misc/ytfzf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/ytfzf/default.nix b/pkgs/tools/misc/ytfzf/default.nix
-index ba1658f3d1de..8c93d02c3593 100644
---- a/pkgs/tools/misc/ytfzf/default.nix
-+++ b/pkgs/tools/misc/ytfzf/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ytfzf";
--  version = "1.1.4";
-+  version = "1.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "pystardust";
-     repo = "ytfzf";
-     rev = "v${version}";
--    sha256 = "sha256-zRzd+rZxT5IJoFJl9sutTdQC4eMDUCBld5bTGfQWtco=";
-+    sha256 = "sha256-NkJjh/Ys0Ypm8NTy/ZrQ4hIAjP5VGrpU73wjAMsZnAc=";
-   };
- 
-   patches = [
+- version update
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121432
+base-commit: 510fc9cd8f97f6c7fc04f0346089a87b1000f71f
