@@ -1,108 +1,37 @@
-From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rust_1_45: remove
-Date: Sat, 01 May 2021 11:53:04 +0000
-Message-ID: <121390.patch.a92d1642a15e@nixpkgs.nixlore.dev>
-In-Reply-To: <121390@nixpkgs.nixlore.dev>
-References: <121390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add maintainer scripts for haskell package generation
+Date: Sat, 01 May 2021 12:03:08 +0000
+Message-ID: <121391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121390/commits/a92d1642a15e6b92a8e9b2224cdb889834decfad
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121391
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/rust/1_45.nix | 54 ------------------------
- pkgs/top-level/all-packages.nix          | 10 -----
- 2 files changed, 64 deletions(-)
- delete mode 100644 pkgs/development/compilers/rust/1_45.nix
+This is a slightly reworked version of #86699. Thx again @hyperfekt.
 
-diff --git a/pkgs/development/compilers/rust/1_45.nix b/pkgs/development/compilers/rust/1_45.nix
-deleted file mode 100644
-index 13b1b3ef488c..000000000000
---- a/pkgs/development/compilers/rust/1_45.nix
-+++ /dev/null
-@@ -1,54 +0,0 @@
--# New rust versions should first go to staging.
--# Things to check after updating:
--# 1. Rustc should produce rust binaries on x86_64-linux, aarch64-linux and x86_64-darwin:
--#    i.e. nix-shell -p fd or @GrahamcOfBorg build fd on github
--#    This testing can be also done by other volunteers as part of the pull
--#    request review, in case platforms cannot be covered.
--# 2. The LLVM version used for building should match with rust upstream.
--# 3. Firefox and Thunderbird should still build on x86_64-linux.
--
--{ stdenv, lib
--, buildPackages
--, newScope, callPackage
--, CoreFoundation, Security
--, pkgsBuildTarget, pkgsBuildBuild, pkgsBuildHost
--, makeRustPlatform
--, llvmPackages_5, llvm_10
--} @ args:
--
--import ./default.nix {
--  rustcVersion = "1.45.2";
--  rustcSha256 = "0273a1g3f59plyi1n0azf21qjzwml1yqdnj5z472crz37qggr8xp";
--
--  llvmSharedForBuild = pkgsBuildBuild.llvm_10.override { enableSharedLibraries = true; };
--  llvmSharedForHost = pkgsBuildHost.llvm_10.override { enableSharedLibraries = true; };
--  llvmSharedForTarget = pkgsBuildTarget.llvm_10.override { enableSharedLibraries = true; };
--
--  llvmBootstrapForDarwin = llvmPackages_5;
--
--  # For use at runtime
--  llvmShared = llvm_10.override { enableSharedLibraries = true; };
--
--  # Note: the version MUST be one version prior to the version we're
--  # building
--  bootstrapVersion = "1.44.1";
--
--  # fetch hashes by running `print-hashes.sh ${bootstrapVersion}`
--  bootstrapHashes = {
--    i686-unknown-linux-gnu = "e69689b0a1b66599cf83e7dd54f839419007e44376195e93e301a3175da3d854";
--    x86_64-unknown-linux-gnu = "a41df89a461a580536aeb42755e43037556fba2e527dd13a1e1bb0749de28202";
--    x86_64-unknown-linux-musl = "7eeef2b7488ee96015db10bc52c43f6e023debc9a955ccb8efb382522bf35be9";
--    arm-unknown-linux-gnueabihf = "ea18ccdfb62a153c2d43d013fdec56993cc9267f1cdc6f3834df8a2b9b468f08";
--    armv7-unknown-linux-gnueabihf = "d44294732cf268ea84908f1135f574ab9489132a332eaa9d5bda547374b15d54";
--    aarch64-unknown-linux-gnu = "a2d74ebeec0b6778026b6c37814cdc91d14db3b0d8b6d69d036216f4d9cf7e49";
--    x86_64-apple-darwin = "a5464e7bcbce9647607904a4afa8362382f1fc55d39e7bbaf4483ac00eb5d56a";
--    powerpc64le-unknown-linux-gnu = "22deeca259459db31065af7c862fcab7fbfb623200520c65002ed2ba93d87ad2";
--  };
--
--  selectRustPackage = pkgs: pkgs.rust_1_45;
--
--  rustcPatches = [
--  ];
--}
--
--(builtins.removeAttrs args [ "fetchpatch" "pkgsBuildHost" "llvmPackages_5" "llvm_10" ])
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3563e240ce1b..df6b9c26f437 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11356,15 +11356,6 @@ in
-     inherit (darwin) apple_sdk;
-   };
- 
--  # Because rustc-1.46.0 enables static PIE by default for
--  # `x86_64-unknown-linux-musl` this release will suffer from:
--  #
--  # https://github.com/NixOS/nixpkgs/issues/94228
--  #
--  # So this commit doesn't remove the 1.45.2 release.
--  rust_1_45 = callPackage ../development/compilers/rust/1_45.nix {
--    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
--  };
-   rust_1_51 = callPackage ../development/compilers/rust/1_51.nix {
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
-   };
-@@ -11374,7 +11365,6 @@ in
-   mrustc-minicargo = callPackage ../development/compilers/mrustc/minicargo.nix { };
-   mrustc-bootstrap = callPackage ../development/compilers/mrustc/bootstrap.nix { };
- 
--  rustPackages_1_45 = rust_1_45.packages.stable;
-   rustPackages_1_51 = rust_1_51.packages.stable;
-   rustPackages = rustPackages_1_51;
- 
+Introduces a script that can be used to update the Nix expressions for
+the Haskell package set. In service of that, also
+- introduces cabal2nix-latest, which pins the hackage2nix version used
+- changes all-cabal-hashes to use fetchFromGitHub
+- adds update-hackage.sh & update-cabal2nix-latest.sh maintainer scripts
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121391
+base-commit: ee30de13b7730342a2bfe720c5877b6abf361172
