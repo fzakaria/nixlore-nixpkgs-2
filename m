@@ -1,15 +1,36 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS modules: chmod leaves opportunity to leak secrets
-Date: Sat, 01 May 2021 18:04:38 +0000
-Message-ID: <121293.c830670996@nixpkgs.nixlore.dev>
-In-Reply-To: <121293@nixpkgs.nixlore.dev>
-References: <121293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clevis: fix TPM2 encrypt/decrypt
+Date: Sat, 01 May 2021 18:05:43 +0000
+Message-ID: <121415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121293#issuecomment-830670996
-X-GitHub-Login: Nadrieril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121415
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `syncserver` module is broken and due for removal (https://github.com/NixOS/nixpkgs/pull/74725), so I guess it doesn't matter
+###### Motivation for this change
+
+Allow using the TPM2 encrypt/decrypt commands from clevis.
+
+This also fixes using the "clevis" entrypoint binary without making sure
+that all the other tooling is in the PATH.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121415
+base-commit: 1818ef1785936f7f7df9a7489c80dcfac9856e7f
