@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] discourse: Add package and NixOS module
-Date: Fri, 30 Apr 2021 12:43:18 +0000
-Message-ID: <116074.c830068251@nixpkgs.nixlore.dev>
-In-Reply-To: <116074@nixpkgs.nixlore.dev>
-References: <116074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sage: 9.2 -> 9.3
+Date: Sat, 01 May 2021 09:59:10 +0000
+Message-ID: <116365.c830600882@nixpkgs.nixlore.dev>
+In-Reply-To: <116365@nixpkgs.nixlore.dev>
+References: <116365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116074#issuecomment-830068251
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116365#issuecomment-830600882
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/discourse-not-sending-some-emails/12125/28
+SageMath 9.3rc5 was tagged several hours ago with 7 positive-review tickets remaining.
