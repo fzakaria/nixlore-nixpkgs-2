@@ -1,27 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add maintainer scripts for haskell package generation
-Date: Sat, 01 May 2021 18:53:41 +0000
-Message-ID: <121391.rc624550100@nixpkgs.nixlore.dev>
-In-Reply-To: <121391.rc624538078@nixpkgs.nixlore.dev>
-References: <121391@nixpkgs.nixlore.dev> <121391.rc624538078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains: update
+Date: Sat, 01 May 2021 18:53:48 +0000
+Message-ID: <121421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121391#discussion_r624550100
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121421
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
-> @@ -0,0 +1,19 @@
-> [...]
-> +#
-> +# Related scripts are update-hackage.sh, for updating the snapshot of the
-> +# Hackage database used by hackage2nix, and update-cabal2nix-latest.sh,
-> +# for updating the version of hackage2nix used to perform this task.
-> +
-> +set -euo pipefail
-> +
-> +unpacked_hackage="$(nix-build -E 'with import ./. {}; runCommand "unpacked-cabal-hashes" { src = all-cabal-hashes; } "unpackPhase ; mv $sourceRoot $out"' --no-out-link)"
+###### Motivation for this change
 
-Yes, that should work well.
+jetbrains.clion: 2021.1 -> 2021.1.1
+jetbrains.datagrip: 2021.1 -> 2021.1.1
+jetbrains.goland: 2021.1 -> 2021.1.1
+jetbrains.idea-community: 2021.1 -> 2021.1.1
+jetbrains.idea-ultimate: 2021.1 -> 2021.1.1
+jetbrains.phpstorm: 2021.1 -> 2021.1.2
+jetbrains.pycharm-community: 2021.1 -> 2021.1.1
+jetbrains.pycharm-professional: 2021.1 -> 2021.1.1
+jetbrains.rider: 2021.1.1 -> 2021.1.2
+jetbrains.ruby-mine: 2021.1 -> 2021.1.1
+jetbrains.webstorm: 2021.1 -> 2021.1.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121421
+base-commit: 4226837368068600e6afd11b5cbc6d586c7b5fa9
