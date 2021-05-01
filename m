@@ -1,15 +1,32 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: 0.21.0 -> 0.21.1
-Date: Sat, 01 May 2021 21:42:10 +0000
-Message-ID: <121432.c830698603@nixpkgs.nixlore.dev>
-In-Reply-To: <121432@nixpkgs.nixlore.dev>
-References: <121432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/top-level: init expression for haskell-updates jobset
+Date: Sat, 01 May 2021 21:42:41 +0000
+Message-ID: <121407.rc624569838@nixpkgs.nixlore.dev>
+In-Reply-To: <121407.rc624567404@nixpkgs.nixlore.dev>
+References: <121407@nixpkgs.nixlore.dev> <121407.rc624567404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121432#issuecomment-830698603
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121407#discussion_r624569838
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have verified that the hash `caff23449220cf45753f312cefede53a9eac64000bb300797916526236b6a1e0` is signed by the known `Bitcoin Core binary release signing key` in https://bitcoincore.org/bin/bitcoin-core-0.21.1/SHA256SUMS.asc.
+> diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+> @@ -0,0 +1,189 @@
+> [...]
+> +      name = "haskell-updates-mergeable";
+> +      meta = {
+> +        description = "Critical packages and tests for a haskell-updates merge";
+> +        maintainers = [ lib.maintainers.sternenseemann ];
+> +      };
+> +      constituents = accumulateDerivations [
+> +        # haskell specific tests
+> +        jobs.tests.haskell
+
+I didn‘t mean anything so complicated.
+
+Can‘t we just write
+`constituents = accumulateDerivations (builtins.attrValue { ... })`
+
+That way we can avoid repeating "jobs" and "jobs.haskellPackages".
