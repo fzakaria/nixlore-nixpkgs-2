@@ -1,33 +1,26 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ophis: does not build
-Date: Sat, 01 May 2021 17:57:36 +0000
-Message-ID: <121414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.cffi: use pytestCheckHook, move libffi to buildInputs
+Date: Sat, 01 May 2021 17:58:23 +0000
+Message-ID: <121401.r649806051@nixpkgs.nixlore.dev>
+In-Reply-To: <121401@nixpkgs.nixlore.dev>
+References: <121401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121414
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121401#pullrequestreview-649806051
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Approved.
 
-On current nixos-unstable (8e4fe32876ca15e3d5eb3ecd3ca0b224417f5f17), `ophis` fails to build
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. nix-shell -p ophis
+LGTM, just built the  most used downstream dependency
 
 ```
-unpacking sources
-unpacking source archive /nix/store/a67x8xbmx5mn5x0wsp7b47jpi64ml7m4-source
-source root is ./src
-chmod: cannot access './src': No such file or directory
+https://github.com/NixOS/nixpkgs/pull/121401
+
+1 package built:
+python3Packages.cryptography
 ```
 
-**Notify maintainers**
-
-@AndersonTorres
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/121414
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
