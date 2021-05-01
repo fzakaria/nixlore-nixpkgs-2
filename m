@@ -1,15 +1,20 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "ookhoi" <ookhoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Fri, 30 Apr 2021 20:38:25 +0000
-Message-ID: <109561.c830369788@nixpkgs.nixlore.dev>
+Date: Sat, 01 May 2021 11:11:25 +0000
+Message-ID: <109561.c830614714@nixpkgs.nixlore.dev>
 In-Reply-To: <109561@nixpkgs.nixlore.dev>
 References: <109561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#issuecomment-830369788
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#issuecomment-830614714
+X-GitHub-Login: ookhoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I have addressed everyone's concerns, users are now required to generate and specify their own matrix keys and TLS keys (no magic service anymore). I didn't add additional sandboxing but will file an issue after this is merged.
+About to test your latest changes.
+
+One question: why does `disable_federation` default to `true` ?
+
+The suggested default seems to be `false`
+https://github.com/matrix-org/dendrite/blob/464b908bd0c13854b3f6b9a17467f39e0608dc08/dendrite-config.yaml#L65
