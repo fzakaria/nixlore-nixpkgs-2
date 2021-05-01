@@ -1,82 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glcontext: init at 2.3.3 and add as moderngl dep
-Date: Sat, 01 May 2021 22:15:25 +0000
-Message-ID: <121439.c830702029@nixpkgs.nixlore.dev>
-In-Reply-To: <121439@nixpkgs.nixlore.dev>
-References: <121439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/top-level: init expression for haskell-updates jobset
+Date: Sat, 01 May 2021 22:17:45 +0000
+Message-ID: <121407.rc624573700@nixpkgs.nixlore.dev>
+In-Reply-To: <121407.rc624567404@nixpkgs.nixlore.dev>
+References: <121407@nixpkgs.nixlore.dev> <121407.rc624567404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121439#issuecomment-830702029
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121407#discussion_r624573700
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121439` at 1d56ba0b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+> @@ -0,0 +1,189 @@
+> [...]
+> +      name = "haskell-updates-mergeable";
+> +      meta = {
+> +        description = "Critical packages and tests for a haskell-updates merge";
+> +        maintainers = [ lib.maintainers.sternenseemann ];
+> +      };
+> +      constituents = accumulateDerivations [
+> +        # haskell specific tests
+> +        jobs.tests.haskell
 
-  6 packages built successfully:
-
-- python38Packages.glcontext
-- python38Packages.moderngl
-- python38Packages.moderngl-window
-- python39Packages.glcontext
-- python39Packages.moderngl
-- python39Packages.moderngl-window
-
-  2 suggestions:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/moderngl/default.nix:28:0:
-```
-   |
-28 |     description = "High performance rendering for Python 3";
-   | ^
-```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/moderngl_window/default.nix:33:0:
-```
-   |
-33 |     description = "Cross platform helper library for ModernGL making window creation and resource loading simple";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 121439` at 1d56ba0b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built successfully:
-
-- python38Packages.glcontext
-- python38Packages.moderngl
-- python38Packages.moderngl-window
-- python39Packages.glcontext
-- python39Packages.moderngl
-- python39Packages.moderngl-window
-
-  2 suggestions:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/moderngl/default.nix:28:0:
-```
-   |
-28 |     description = "High performance rendering for Python 3";
-   | ^
-```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/moderngl_window/default.nix:33:0:
-```
-   |
-33 |     description = "Cross platform helper library for ModernGL making window creation and resource loading simple";
-   | ^
-```
+I just wanted to keep it in the spirit of the original API of `releaseTools.aggregate`.
