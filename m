@@ -1,47 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: 0.21.0 -> 0.21.1
-Date: Sat, 01 May 2021 21:12:42 +0000
-Message-ID: <121432.c830695280@nixpkgs.nixlore.dev>
-In-Reply-To: <121432@nixpkgs.nixlore.dev>
-References: <121432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fetchPythonRequirements: init (fixed output pypi fetcher)
+Date: Sat, 01 May 2021 21:13:05 +0000
+Message-ID: <121425.rc624566540@nixpkgs.nixlore.dev>
+In-Reply-To: <121425.patch.52985b94e112@nixpkgs.nixlore.dev>
+References: <121425@nixpkgs.nixlore.dev> <121425.patch.52985b94e112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121432#issuecomment-830695280
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121425#discussion_r624566540
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121432` at a4cd2553 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/interpreters/python/fetch-python-requirements.nix b/pkgs/development/interpreters/python/fetch-python-requirements.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +          HOME=$(pwd) mitmdump \
+> +            --listen-port "$proxyPort" \
+> +            --ignore-hosts '.*files.pythonhosted.org.*'\
+> +            --script ${./filter-pypi-responses.py} &
+> +
+> +          # wait for proxy to come up
+> +          while sleep 0.5; do
+> +            timeout 5 curl --proxy http://localhost:$proxyPort http://pypi.org 2>/dev/null && break
 
-  1 package skipped due to time constraints:
-
-- bitcoind
-
-  1 package built successfully:
-
-- bitcoin
-
-  1 suggestion:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-util-linux is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/applications/blockchains/bitcoin.nix:48:3:
-```
-   |
-48 |   buildInputs = [ boost zlib zeromq miniupnpc libevent ]
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 121432` at a4cd2553 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package skipped due to time constraints:
-
-- bitcoin
-
-  1 package built successfully:
-
-- bitcoind
+Add curl --fail flag? (Maybe it's not strictly needed, but feels like a good idea to me.)
