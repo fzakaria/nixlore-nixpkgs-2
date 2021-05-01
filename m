@@ -1,24 +1,19 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-limit: 0.0.8, shellhub-agent: 0.6.4
-Date: Sat, 01 May 2021 06:04:34 +0000
-Message-ID: <120950.r649731549@nixpkgs.nixlore.dev>
-In-Reply-To: <120950@nixpkgs.nixlore.dev>
-References: <120950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] createrepo_c: 0.11.1 -> 0.17.1
+Date: Sat, 01 May 2021 06:06:12 +0000
+Message-ID: <120906.r649731659@nixpkgs.nixlore.dev>
+In-Reply-To: <120906@nixpkgs.nixlore.dev>
+References: <120906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120950#pullrequestreview-649731549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120906#pullrequestreview-649731659
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
 
-LGTM
+ `git rebase -i` is a powerful command which achieves this, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
 
-Result of nixpkgs-review pr 120950 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- cargo-limit
-- shellhub-agent
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+otherwise LGTM :)
