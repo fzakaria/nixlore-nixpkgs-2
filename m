@@ -1,106 +1,120 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] maliit-framework: init at 2.0.0
-Date: Sat, 01 May 2021 01:47:01 +0000
-Message-ID: <121345.patch.11f6a19dcf31@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] maliit-keyboard: Init at 2.0.0
+Date: Sat, 01 May 2021 01:47:02 +0000
+Message-ID: <121345.patch.b9a461490a3e@nixpkgs.nixlore.dev>
 In-Reply-To: <121345@nixpkgs.nixlore.dev>
 References: <121345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121345/commits/11f6a19dcf31177778a36eb52fb5bc95ecba3874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121345/commits/b9a461490a3ed00b2c9c5692a1cceb9aa69f07a4
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/maliit-framework/default.nix         | 68 +++++++++++++++++++
+ .../misc/maliit-keyboard/default.nix          | 82 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/applications/misc/maliit-framework/default.nix
+ 2 files changed, 84 insertions(+)
+ create mode 100644 pkgs/applications/misc/maliit-keyboard/default.nix
 
-diff --git a/pkgs/applications/misc/maliit-framework/default.nix b/pkgs/applications/misc/maliit-framework/default.nix
+diff --git a/pkgs/applications/misc/maliit-keyboard/default.nix b/pkgs/applications/misc/maliit-keyboard/default.nix
 new file mode 100644
-index 000000000000..6a6e66f293bd
+index 000000000000..fcbd6cbff19b
 --- /dev/null
-+++ b/pkgs/applications/misc/maliit-framework/default.nix
-@@ -0,0 +1,68 @@
++++ b/pkgs/applications/misc/maliit-keyboard/default.nix
+@@ -0,0 +1,82 @@
 +{ mkDerivation
 +, lib
 +, fetchFromGitHub
++, fetchpatch
 +
-+, at-spi2-atk
-+, at-spi2-core
-+, libepoxy
-+, gtk3
-+, libdatrie
-+, libselinux
-+, libsepol
-+, libthai
++, anthy
++, hunspell
++, libchewing
++, libpinyin
++, maliit-framework
 +, pcre
-+, util-linux
-+, wayland
-+, xorg
++, presage
++, qtfeedback
++, qtmultimedia
++, qtquickcontrols2
++, qtgraphicaleffects
 +
 +, cmake
-+, doxygen
 +, pkg-config
-+, wayland-protocols
++, wrapGAppsHook
 +}:
 +
 +mkDerivation rec {
-+  pname = "maliit-framework";
++  pname = "maliit-keyboard";
 +  version = "2.0.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "maliit";
-+    repo = "framework";
++    repo = "keyboard";
 +    rev = version;
-+    sha256 = "138jyvw130kmrldksbk4l38gvvahh3x51zi4vyplad0z5nxmbazb";
++    sha256 = "10dh0abxq90024dqq3fs8mjxww3igb4l09d19i2fq9f3flvh11hc";
 +  };
 +
++  patches = [
++    (fetchpatch {
++      # https://github.com/maliit/keyboard/pull/34
++      url = "https://github.com/maliit/keyboard/commit/9848a73b737ad46b5790ebf713a559d340c91b82.patch";
++      sha256 = "0qrsga0npahjrgbl6mycvl6d6vjm0d17i5jadcn7y6khbhq2y6rg";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace data/schemas/org.maliit.keyboard.maliit.gschema.xml \
++      --replace /usr/share "$out/share"
++  '';
++
 +  buildInputs = [
-+    at-spi2-atk
-+    at-spi2-core
-+    libepoxy
-+    gtk3
-+    libdatrie
-+    libselinux
-+    libsepol
-+    libthai
++    anthy
++    hunspell
++    libchewing
++    libpinyin
++    maliit-framework
 +    pcre
-+    util-linux
-+    wayland
-+    xorg.libXdmcp
-+    xorg.libXtst
++    presage
++    qtfeedback
++    qtmultimedia
++    qtquickcontrols2
++    qtgraphicaleffects
++  ];
++
++  cmakeFlags = [
++    "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
 +  ];
 +
 +  nativeBuildInputs = [
 +    cmake
-+    doxygen
 +    pkg-config
-+    wayland-protocols
++    wrapGAppsHook
 +  ];
 +
-+  preConfigure = ''
-+    cmakeFlags+="-DQT5_PLUGINS_INSTALL_DIR=$out/$qtPluginPrefix"
++  postInstall = ''
++    glib-compile-schemas "$out"/share/glib-2.0/schemas
 +  '';
 +
 +  meta = with lib; {
-+    description = "Core libraries of Maliit and server";
++    description = "Virtual keyboard";
 +    homepage = "http://maliit.github.io/";
-+    license = licenses.lgpl21Plus;
++    license = with licenses; [ lgpl3Only bsd3 cc-by-30 ];
 +    maintainers = with maintainers; [ samueldr ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 031e293860f2..35b9b3c01e9a 100644
+index 35b9b3c01e9a..242faae41b44 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3286,6 +3286,8 @@ with pkgs;
+@@ -3288,6 +3288,8 @@ with pkgs;
  
-   maigret = callPackage ../tools/security/maigret { };
+   maliit-framework = libsForQt5.callPackage ../applications/misc/maliit-framework { };
  
-+  maliit-framework = libsForQt5.callPackage ../applications/misc/maliit-framework { };
++  maliit-keyboard = libsForQt5.callPackage ../applications/misc/maliit-keyboard { };
 +
    mapcidr = callPackage ../tools/misc/mapcidr { };
  
