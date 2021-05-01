@@ -1,44 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grpcurl: 1.8.0 -> 1.8.1
-Date: Sat, 01 May 2021 04:26:49 +0000
-Message-ID: <121358.patch.cd188311dc75@nixpkgs.nixlore.dev>
-In-Reply-To: <121358@nixpkgs.nixlore.dev>
-References: <121358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-pmos-mobile: init at -pmos-2.2.0
+Date: Sat, 01 May 2021 04:34:52 +0000
+Message-ID: <121356.c830535287@nixpkgs.nixlore.dev>
+In-Reply-To: <121356@nixpkgs.nixlore.dev>
+References: <121356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121358/commits/cd188311dc75bc765709c486883d02518a6610d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121356#issuecomment-830535287
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/grpcurl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> May I suggest we drop the postmarketOS branded homepage by default?
 
-diff --git a/pkgs/tools/networking/grpcurl/default.nix b/pkgs/tools/networking/grpcurl/default.nix
-index 3f9d31b508b0..ec181c17e9ea 100644
---- a/pkgs/tools/networking/grpcurl/default.nix
-+++ b/pkgs/tools/networking/grpcurl/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "grpcurl";
--  version = "1.8.0";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "fullstorydev";
-     repo = "grpcurl";
-     rev = "v${version}";
--    sha256 = "sha256-ZrL23eqA56BApwUtBwL5nSAd2LZbQxthyiFBnkJ5+Zg=";
-+    sha256 = "sha256-BxmoIGhuAt/uhHLNdMiSrNVWAoxAAMKPJ/NsXjf2ynk=";
-   };
- 
-   subPackages = [ "cmd/grpcurl" ];
- 
--  vendorSha256 = "sha256-Tx00zRlzxCgyYdcYjzCxnFe8HyiitaKLcXJjYWhYSic=";
-+  vendorSha256 = "sha256-EnstvJk2kZ1Ft5xY1dO14wnmT//2K72OnDMZqeaOeQI=";
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
- 
+Sure, I guess it makes things less confusing.
+
+> I'm also not sure what are the guidelines with Mozilla branding and non-default homepages.
+
+That's actually a good point, I'm not sure if we can use the Firefox trademark with such modifications sans approval from Mozilla.
+
+Edit: Also is ofborg okay? :stethoscope:
