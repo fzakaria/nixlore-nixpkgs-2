@@ -1,32 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ophis: fix build
-Date: Sat, 01 May 2021 19:23:48 +0000
-Message-ID: <121424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ophis: fix build
+Date: Sat, 01 May 2021 19:23:49 +0000
+Message-ID: <121424.patch.92041277ce6a@nixpkgs.nixlore.dev>
+In-Reply-To: <121424@nixpkgs.nixlore.dev>
+References: <121424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121424/commits/92041277ce6a379a50d9ada8680aa5ed8d1bc118
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/121414
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121424
-base-commit: 4226837368068600e6afd11b5cbc6d586c7b5fa9
+ pkgs/development/compilers/ophis/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/ophis/default.nix b/pkgs/development/compilers/ophis/default.nix
+index f28513a9bb26..2ddfa849b664 100644
+--- a/pkgs/development/compilers/ophis/default.nix
++++ b/pkgs/development/compilers/ophis/default.nix
+@@ -11,7 +11,7 @@ buildPythonApplication rec {
+     sha256 = "2x8vwLTSngqQqmVrVh/mM4peATgaRqOSwrfm5XCkg/g=";
+   };
+ 
+-  sourceRoot = "./src";
++  sourceRoot = "${src.name}/src";
+ 
+   meta = with lib; {
+     homepage = "http://michaelcmartin.github.io/Ophis/";
