@@ -1,23 +1,15 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-pmos-mobile: init at -pmos-2.2.0
-Date: Sat, 01 May 2021 04:34:52 +0000
-Message-ID: <121356.c830535287@nixpkgs.nixlore.dev>
-In-Reply-To: <121356@nixpkgs.nixlore.dev>
-References: <121356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river: refactor
+Date: Sat, 01 May 2021 04:35:04 +0000
+Message-ID: <121357.merged.1619843704@nixpkgs.nixlore.dev>
+In-Reply-To: <121357@nixpkgs.nixlore.dev>
+References: <121357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121356#issuecomment-830535287
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121357
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> May I suggest we drop the postmarketOS branded homepage by default?
-
-Sure, I guess it makes things less confusing.
-
-> I'm also not sure what are the guidelines with Mozilla branding and non-default homepages.
-
-That's actually a good point, I'm not sure if we can use the Firefox trademark with such modifications sans approval from Mozilla.
-
-Edit: Also is ofborg okay? :stethoscope:
+Merged into master as 1e56a5ae63db8a01719f15f65bfd5be25429f072.
