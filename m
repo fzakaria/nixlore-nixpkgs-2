@@ -1,16 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: editorconfig enforcement for PR is counterproductive
-Date: Sat, 01 May 2021 14:27:46 +0000
-Message-ID: <121027.c830641531@nixpkgs.nixlore.dev>
-In-Reply-To: <121027@nixpkgs.nixlore.dev>
-References: <121027@nixpkgs.nixlore.dev>
+Subject: Re: cffi: ModuleNotFoundError: No module named '_cffi_backend'
+Date: Sat, 01 May 2021 14:33:05 +0000
+Message-ID: <120718.c830642232@nixpkgs.nixlore.dev>
+In-Reply-To: <120718@nixpkgs.nixlore.dev>
+References: <120718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121027#issuecomment-830641531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120718#issuecomment-830642232
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we can add a paragraph to https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md suggesting people enable editorconfig support in their editors?
-Alternatively, it might be part of the PR template.
+Can you share your `configuration.nix` or some other way to reproduce this?
