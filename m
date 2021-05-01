@@ -1,28 +1,32 @@
-From: "yurkobb" <yurkobb@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: assaultcube: should be unfree instead of zlib
-Date: Sat, 01 May 2021 09:56:05 +0000
-Message-ID: <121381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtorch: 1.8.0 -> 1.8.1
+Date: Sat, 01 May 2021 10:04:27 +0000
+Message-ID: <121380.c830602225@nixpkgs.nixlore.dev>
+In-Reply-To: <121380@nixpkgs.nixlore.dev>
+References: <121380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121381
-X-GitHub-Login: yurkobb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121380#issuecomment-830602225
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The [assaultcube package](https://github.com/NixOS/nixpkgs/blob/nixos-20.09/pkgs/games/assaultcube/default.nix) states the license is zlib, however that seems to apply only to the game engine, not to the whole game. Per [website](https://assault.cubers.net/docs/license.html) (as [linked from the repo](https://github.com/assaultcube/AC#redistribution)) AssaultCube has a custom freeware license, prohibiting, among other things, commercial use. This package should be marked unfree. (Or can non-commercial can be considered `unfreeRedistributable`? I wouldn't risk.)
+Result of `nixpkgs-review pr 121380` at 0a2d3221 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Notify maintainers**
-@bignaux 
+  1 package built successfully:
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: assaultcube
-# a list of nixos modules affected by the problem
-module:
+- libtorch-bin
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/libraries/science/math/libtorch/bin.nix:39:3:
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/121381
+   |
+39 |   installPhase = ''
+   |   ^
+```
