@@ -1,27 +1,23 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add build target support
-Date: Sat, 01 May 2021 11:42:38 +0000
-Message-ID: <120249.rc624498102@nixpkgs.nixlore.dev>
-In-Reply-To: <120249.rc623898244@nixpkgs.nixlore.dev>
-References: <120249@nixpkgs.nixlore.dev> <120249.rc623898244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/radicale: add settings option
+Date: Sat, 01 May 2021 12:22:39 +0000
+Message-ID: <120440.c830624243@nixpkgs.nixlore.dev>
+In-Reply-To: <120440@nixpkgs.nixlore.dev>
+References: <120440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120249#discussion_r624498102
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120440#issuecomment-830624243
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
-> @@ -196,6 +196,16 @@ rec {
-> [...]
-> +  /* Set a specific build target instead of compiling all targets in the package.
-> +   * For example, imagine we have a .cabal file with a library, and 2 executables "dev" and "server".
-> +   * We can build only "server" and not wait on the compilation of "dev" by using setBuildTarget as follows:
-> +   *
-> +   *   setBuildTarget (callCabal2nix "thePackageName" thePackageSrc {}) "server"
-> +   *
-> +   */
-> +  setBuildTargets = drv: xs: overrideCabal drv (drv: { buildTarget = lib.concatStringsSep " " xs; });
+> > > `DevicePolicy=strict` might make sense
+> > 
+> > 
+> > Doesn't work. Radicale definitely needs `/dev/random` or something.
+> 
+> Then you can add that to `DeviceAllow=`
 
-As this hasn't been working properly until now, we probably can change stuff about it without to much problems, right?
+That's what I did. Turns out is uses syscalls so no `dev/urandom` needed.
+However, I'm surprised that `/dev/null` is not needed (and I even added a hook to the test): https://github.com/Kozea/Radicale/blob/3.0.6/radicale/storage/multifilesystem/lock.py#L60-L62
