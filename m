@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tensorflow v2 fails to build
-Date: Mon, 05 Apr 2021 20:27:37 +0000
-Message-ID: <90025.c813630600@nixpkgs.nixlore.dev>
-In-Reply-To: <90025@nixpkgs.nixlore.dev>
-References: <90025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctzpos-cups: init at 1.2.4
+Date: Sat, 01 May 2021 18:27:34 +0000
+Message-ID: <89882.rc624546793@nixpkgs.nixlore.dev>
+In-Reply-To: <89882.rc531858576@nixpkgs.nixlore.dev>
+References: <89882@nixpkgs.nixlore.dev> <89882.rc531858576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90025#issuecomment-813630600
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89882#discussion_r624546793
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/misc/cups/drivers/ctzpos-cups/default.nix b/pkgs/misc/cups/drivers/ctzpos-cups/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "ctzpos-cups";
+> +  version = "1.2.4";
+> +
+> +  src = fetchurl {
+> +    url = "https://www.citizen-systems.co.jp/english/support/download/printer/driver/cups/data_cups/${version}.0/ctzpos-cups-${version}-0.src.rpm";
+> +    sha256 = "0lpligmhvvr0j39f5lc8f7y44zjry95d681wm65jw76alavfn1wa";
 
-https://discourse.nixos.org/t/python-package-rodeo/12282/13
+apparently it changed again (now it seems to be `05f6flh9m99dnbkzz3jvkva6nylj5zda25yi21wnd7pyd6d23qd7`)...
