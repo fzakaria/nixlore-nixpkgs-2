@@ -1,58 +1,19 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.xorgproto: 2021.3 -> 2021.4
-Date: Sat, 01 May 2021 07:25:13 +0000
-Message-ID: <121364.patch.9d184a4b1e5e@nixpkgs.nixlore.dev>
-In-Reply-To: <121364@nixpkgs.nixlore.dev>
-References: <121364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] phosh: init at 0.10.2
+Date: Sat, 01 May 2021 07:30:01 +0000
+Message-ID: <121226.r649736200@nixpkgs.nixlore.dev>
+In-Reply-To: <121226@nixpkgs.nixlore.dev>
+References: <121226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121364/commits/9d184a4b1e5ef8c79bc7a45d10f82e47a6a489b6
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121226#pullrequestreview-649736200
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.x.org/archives/xorg-announce/2021-April/003085.html
----
- pkgs/servers/x11/xorg/default.nix   | 10 +++++-----
- pkgs/servers/x11/xorg/tarballs.list |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 441d8834e086..a78cc927d432 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -2678,15 +2678,15 @@ lib.makeScope newScope (self: with self; {
-     meta.platforms = lib.platforms.unix;
-   }) {};
- 
--  xorgproto = callPackage ({ stdenv, pkg-config, fetchurl, libXt }: stdenv.mkDerivation {
--    name = "xorgproto-2021.3";
-+  xorgproto = callPackage ({ stdenv, pkg-config, fetchurl, libXt, python3 }: stdenv.mkDerivation {
-+    name = "xorgproto-2021.4";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = "mirror://xorg/individual/proto/xorgproto-2021.3.tar.bz2";
--      sha256 = "0dypp7cvjf0rvwa7cn1zp7djw5ynhs1rwk9p0r1vczbwzha2nwsc";
-+      url = "mirror://xorg/individual/proto/xorgproto-2021.4.tar.bz2";
-+      sha256 = "1gwz8lhvczjinndrq2jb0swfvhk7p65rprkwiqwlp132041mfl8g";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
--    nativeBuildInputs = [ pkg-config ];
-+    nativeBuildInputs = [ pkg-config python3 ];
-     buildInputs = [ libXt ];
-     meta.platforms = lib.platforms.unix;
-   }) {};
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 093aba26f639..24b09a29b7e1 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -211,7 +211,7 @@ mirror://xorg/individual/lib/libXxf86misc-1.0.4.tar.bz2
- mirror://xorg/individual/lib/libXxf86vm-1.1.4.tar.bz2
- mirror://xorg/individual/lib/xtrans-1.4.0.tar.bz2
- mirror://xorg/individual/proto/xcb-proto-1.14.1.tar.xz
--mirror://xorg/individual/proto/xorgproto-2021.3.tar.bz2
-+mirror://xorg/individual/proto/xorgproto-2021.4.tar.bz2
- mirror://xorg/individual/util/gccmakedep-1.0.3.tar.bz2
- mirror://xorg/individual/util/imake-1.0.8.tar.bz2
- mirror://xorg/individual/util/lndir-1.0.3.tar.bz2
+Works great, thanks for pushing this to the finish line.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
