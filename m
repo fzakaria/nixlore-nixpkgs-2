@@ -1,31 +1,60 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ophis: fix build
-Date: Sat, 01 May 2021 19:23:49 +0000
-Message-ID: <121424.patch.92041277ce6a@nixpkgs.nixlore.dev>
-In-Reply-To: <121424@nixpkgs.nixlore.dev>
-References: <121424@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] fetchPythonRequirements: init (fixed output pypi fetcher)
+Date: Sat, 01 May 2021 19:25:04 +0000
+Message-ID: <121425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121424/commits/92041277ce6a379a50d9ada8680aa5ed8d1bc118
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121425
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ophis/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+fetchPythonRequirements is a multi package fetcher for python/pypi similar to the one used by buildGoModule or fetchCrate for rust.
 
-diff --git a/pkgs/development/compilers/ophis/default.nix b/pkgs/development/compilers/ophis/default.nix
-index f28513a9bb26..2ddfa849b664 100644
---- a/pkgs/development/compilers/ophis/default.nix
-+++ b/pkgs/development/compilers/ophis/default.nix
-@@ -11,7 +11,7 @@ buildPythonApplication rec {
-     sha256 = "2x8vwLTSngqQqmVrVh/mM4peATgaRqOSwrfm5XCkg/g=";
-   };
- 
--  sourceRoot = "./src";
-+  sourceRoot = "${src.name}/src";
- 
-   meta = with lib; {
-     homepage = "http://michaelcmartin.github.io/Ophis/";
+It downlaods python packages specified by a list of pip-style python requirements.
+It requires a maximum date 'maxDate' being specified.
+
+The result will be as if `pip download` would have been executed at the point in time specified by maxDate.
+
+This is ensured by putting pip behind a local proxy filtering the api responses from pypi.org to only contain files for which the release date is lower than the specified maxDate.
+
+In other words, the proxy provides a snapshot-like view on pypi.org
+
+The fetcher is reproducible without the need of specifying package versions or hashes. Any pip compatible requirement specifiers are allowed.
+
+Here an example on how this fetcher can be used to build jupyterlab.
+This environment, containing more than 40 python packages, can be described in less than 30 lines of nix code:
+```nix
+let
+  pkgs = import <nixpkgs> {};
+  python = pkgs.python38;
+  downloaded = python.pkgs.fetchPythonRequirements {
+    requirements = [
+      "jupyterlab"
+    ];
+    maxDate = "2020-03";
+    outputHash = "08h3a606kfijmm73h90dybi9pkldc4421ffxzvp47vw05ijrr2rj";
+  };
+  multiplePackages = python.pkgs.buildPythonPackage {
+    name = "bunch-of-python-pkgs";
+    format = "";
+    src = downloaded;
+    buildInputs = pkgs.pythonManylinuxPackages.manylinux1;
+    nativeBuildInputs = [ pkgs.autoPatchelfHook python.pkgs.wheelUnpackHook ];
+    unpackPhase = "mkdir dist && cp $src/* dist/";
+    installPhase = ''
+      mkdir -p "$out/${python.sitePackages}"
+      export PYTHONPATH="$out/${python.sitePackages}:$PYTHONPATH"
+      ${python}/bin/python -m pip install ./dist/*.{whl,tar.gz,zip} --no-index --no-warn-script-location --prefix="$out" --no-cache $pipInstallFlags --ignore-installed
+    '';
+  };
+in
+
+python.withPackages (ps: [ multiplePackages ])
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121425
+base-commit: 4226837368068600e6afd11b5cbc6d586c7b5fa9
