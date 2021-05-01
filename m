@@ -1,71 +1,80 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.rst2ansi: init at 0.1.5
-Date: Sat, 01 May 2021 08:46:20 +0000
-Message-ID: <121374.patch.c9f2f4d6d368@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] backblaze-b2: 2.1.0 -> 2.4.0
+Date: Sat, 01 May 2021 08:46:21 +0000
+Message-ID: <121374.patch.6a85c1d2fdf2@nixpkgs.nixlore.dev>
 In-Reply-To: <121374@nixpkgs.nixlore.dev>
 References: <121374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121374/commits/c9f2f4d6d36809455a3af1ef01970d477cd90650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121374/commits/6a85c1d2fdf2bc24144917fa368a3de55d44c76b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rst2ansi/default.nix       | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/rst2ansi/default.nix
+ .../tools/backblaze-b2/default.nix            | 33 ++++++++++++++++---
+ 1 file changed, 29 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rst2ansi/default.nix b/pkgs/development/python-modules/rst2ansi/default.nix
-new file mode 100644
-index 000000000000..9a84da41f527
---- /dev/null
-+++ b/pkgs/development/python-modules/rst2ansi/default.nix
-@@ -0,0 +1,32 @@
+diff --git a/pkgs/development/tools/backblaze-b2/default.nix b/pkgs/development/tools/backblaze-b2/default.nix
+index 446d54f90ca4..8a6539b5eee3 100644
+--- a/pkgs/development/tools/backblaze-b2/default.nix
++++ b/pkgs/development/tools/backblaze-b2/default.nix
+@@ -1,28 +1,53 @@
+-{ fetchFromGitHub, lib, python3Packages }:
 +{ lib
-+, buildPythonPackage
-+, docutils
 +, fetchFromGitHub
++, python3Packages
 +}:
-+
-+buildPythonPackage rec {
-+  pname = "rst2ansi";
-+  version = "0.1.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "Snaipe";
-+    repo = "python-rst2ansi";
-+    rev = "v${version}";
-+    sha256 = "0h4s0g9kj6wgp8g2vsqajy3vish463za7q91k6674cdkfh9hsq46";
-+  };
-+
-+  propagatedBuildInputs = [
-+    docutils
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "backblaze-b2";
+-  version = "2.1.0";
++  version = "2.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Backblaze";
+     repo = "B2_Command_Line_Tool";
+     rev = "v${version}";
+-    sha256 = "1kkpvxqgh5pw4kr8lh5gy9d7960hv9zvajbjiqhj6xgykwbpbgmq";
++    sha256 = "sha256-KUdDwxVFO4QJ+hKcCWYaxksw9wC67PLmYimrfP++WfQ=";
+   };
+ 
++  nativeBuildInputs = with python3Packages; [
++    setuptools-scm
 +  ];
 +
-+  # Project only has templates to tests but no tests
-+  doCheck = false;
-+  pythonImportsCheck = [ "rst2ansi" ];
+   propagatedBuildInputs = with python3Packages; [
+     b2sdk
+     class-registry
++    docutils
+     phx-class-registry
++    rst2ansi
+     setuptools
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    importlib-metadata
+   ];
+ 
+-  checkInputs = with python3Packages; [ pytestCheckHook ];
++  checkInputs = with python3Packages; [
++    pytestCheckHook
++  ];
 +
-+  meta = with lib; {
-+    description = "Python module for rendering RST";
-+    homepage = "https://github.com/Snaipe/python-rst2ansi/releases";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ec7afc633ea4..5ddaed93b01f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7136,6 +7136,8 @@ in {
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace 'setuptools_scm<6.0' 'setuptools_scm' \
++      --replace "use_scm_version=True," 'version="${version}",'
++    substituteInPlace requirements.txt \
++      --replace "arrow>=0.8.0,<1.0.0" "arrow"
++  '';
  
-   rsa = callPackage ../development/python-modules/rsa { };
+   disabledTests = [
+     "test_files_headers"
+     "test_integration"
++    # arrow > 1.0.2 has breaking changes, https://github.com/Backblaze/B2_Command_Line_Tool/issues/687
++    "test_parse_millis_from_float_timestamp"
++    "test_sync_exclude_if_modified_after_exact"
++    "test_sync_exclude_if_modified_after_in_range"
+   ];
  
-+  rst2ansi = callPackage ../development/python-modules/rst2ansi { };
-+
-   rtmidi-python = callPackage ../development/python-modules/rtmidi-python { };
- 
-   Rtree = callPackage ../development/python-modules/Rtree {
+   postInstall = ''
