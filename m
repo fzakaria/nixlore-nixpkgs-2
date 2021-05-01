@@ -1,35 +1,53 @@
-From: "AluisioASG" <AluisioASG@users.noreply.github.com>
+From: =?utf-8?q?Alu=C3=ADsio_Augusto_Silva_Gon=C3=A7alves?= <aluisio@aasg.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haunt: fix Guile load paths
-Date: Sat, 01 May 2021 00:48:14 +0000
-Message-ID: <121341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haunt: enable tests and verify that the binary works
+Date: Sat, 01 May 2021 00:48:15 +0000
+Message-ID: <121341.patch.bd722f110546@nixpkgs.nixlore.dev>
+In-Reply-To: <121341@nixpkgs.nixlore.dev>
+References: <121341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121341/commits/bd722f1105462dab55246d179711e917b72477d4
 X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The current `haunt` package doesn't actually run due to looking in the wrong paths – Guile packages may or may not include the Guile version in their install paths, and Haunt does include it.
-
-Also include checks to catch this in the future.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121341
-base-commit: bd64a6221f18a24c79b879c0441f4420f0f2d47e
+ pkgs/applications/misc/haunt/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/haunt/default.nix b/pkgs/applications/misc/haunt/default.nix
+index 124e441a5af2..599403925254 100644
+--- a/pkgs/applications/misc/haunt/default.nix
++++ b/pkgs/applications/misc/haunt/default.nix
+@@ -27,12 +27,21 @@ stdenv.mkDerivation rec {
+     guile-reader
+   ];
+ 
++  doCheck = true;
++
+   postInstall = ''
+     wrapProgram $out/bin/haunt \
+       --prefix GUILE_LOAD_PATH : "$out/share/guile/site:${guile-commonmark}/share/guile/site:${guile-reader}/share/guile/site" \
+       --prefix GUILE_LOAD_COMPILED_PATH : "$out/share/guile/site:${guile-commonmark}/share/guile/site:${guile-reader}/share/guile/site"
+   '';
+ 
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    $out/bin/haunt --version
++    runHook postInstallCheck
++  '';
++
+   meta = with lib; {
+     homepage = "https://dthompson.us/projects/haunt.html";
+     description = "Guile-based static site generator";
+@@ -53,7 +62,7 @@ stdenv.mkDerivation rec {
+       to do things that aren't provided out-of-the-box.
+     '';
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ AndersonTorres ];
++    maintainers = with maintainers; [ AndersonTorres AluisioASG ];
+     platforms = guile.meta.platforms;
+   };
+ }
