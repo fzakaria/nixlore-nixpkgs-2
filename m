@@ -1,19 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goverlay: init at 0.5.1
-Date: Sat, 01 May 2021 19:06:33 +0000
-Message-ID: <121422.c830679667@nixpkgs.nixlore.dev>
-In-Reply-To: <121422@nixpkgs.nixlore.dev>
-References: <121422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/top-level: init expression for haskell-updates jobset
+Date: Sat, 01 May 2021 19:12:06 +0000
+Message-ID: <121407.c830680319@nixpkgs.nixlore.dev>
+In-Reply-To: <121407@nixpkgs.nixlore.dev>
+References: <121407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121422#issuecomment-830679667
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121407#issuecomment-830680319
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121422` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- goverlay
+[Failed to rebase](https://github.com/NixOS/nixpkgs/actions/runs/802800373)
