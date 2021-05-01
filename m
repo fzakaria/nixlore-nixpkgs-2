@@ -1,51 +1,33 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/release: add amazonImageAutomaticSize
-Date: Sat, 01 May 2021 02:21:29 +0000
-Message-ID: <121352.patch.733d682cc3ed@nixpkgs.nixlore.dev>
-In-Reply-To: <121352@nixpkgs.nixlore.dev>
-References: <121352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-rr: init at 0.1.3
+Date: Sat, 01 May 2021 02:23:36 +0000
+Message-ID: <121353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121352/commits/733d682cc3ed32c4b6325b8acffefa32a58ddb70
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121353
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows us to continue to have the automatically sized image attempt
-to build on Hydra, which should give us a good indication of when we've
-got this fixed.
----
- nixos/release.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 87382f42f502..746e4c9dc69d 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -224,6 +224,25 @@ in rec {
-   );
- 
- 
-+  # Test job for https://github.com/NixOS/nixpkgs/issues/121354 to test
-+  # automatic sizing without blocking the channel.
-+  amazonImageAutomaticSize = forMatchingSystems [ "x86_64-linux" "aarch64-linux" ] (system:
-+
-+    with import ./.. { inherit system; };
-+
-+    hydraJob ((import lib/eval-config.nix {
-+      inherit system;
-+      modules =
-+        [ configuration
-+          versionModule
-+          ./maintainers/scripts/ec2/amazon-image.nix
-+          ({ ... }: { amazonImage.sizeMB = "auto"; })
-+        ];
-+    }).config.system.build.amazonImage)
-+
-+  );
-+
-+
-   # Ensure that all packages used by the minimal NixOS config end up in the channel.
-   dummy = forAllSystems (system: pkgs.runCommand "dummy"
-     { toplevel = (import lib/eval-config.nix {
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121353
+base-commit: bd64a6221f18a24c79b879c0441f4420f0f2d47e
