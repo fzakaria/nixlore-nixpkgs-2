@@ -1,29 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dante: 1.4.2 -> 1.4.3
-Date: Sat, 01 May 2021 02:53:18 +0000
-Message-ID: <121346.c830500333@nixpkgs.nixlore.dev>
-In-Reply-To: <121346@nixpkgs.nixlore.dev>
-References: <121346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeql: 2.5.2 -> 2.5.3
+Date: Sat, 01 May 2021 02:58:36 +0000
+Message-ID: <121350.c830504966@nixpkgs.nixlore.dev>
+In-Reply-To: <121350@nixpkgs.nixlore.dev>
+References: <121350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121346#issuecomment-830500333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121350#issuecomment-830504966
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121346` at 03af7d6a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 121350` at 420a59c5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  1 package built successfully:
 
-- aerc
-- dante
+- codeql
 
---------
+  1 suggestion:
 
-Result of `nixpkgs-review pr 121346` at 03af7d6a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-  2 packages built successfully:
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-- aerc
-- dante
+Near pkgs/development/tools/analysis/codeql/default.nix:42:3:
+```
+   |
+42 |   installPhase = ''
+   |   ^
+```
