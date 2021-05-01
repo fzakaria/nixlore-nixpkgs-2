@@ -1,31 +1,33 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell infrastructure: moving forward without peti
-Date: Sat, 01 May 2021 08:03:18 +0000
-Message-ID: <121140.c830576207@nixpkgs.nixlore.dev>
-In-Reply-To: <121140@nixpkgs.nixlore.dev>
-References: <121140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.hyahtzee: un-mark as broken
+Date: Sat, 01 May 2021 08:17:06 +0000
+Message-ID: <121369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121140#issuecomment-830576207
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121369
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What do you think about blessing on room on an arbitrary chat-medium where we can do low-level coordination?
+###### Motivation for this change
 
-This sounds like a good idea!  My only request is that we don't do IRC.
+Release 0.5 un-broke the package.
 
-A couple possibilities:
+###### Things done
 
-- the GitHub team discussions page that zimbatm offered
-- a channel on the NixOS discord (I think @maralorn is on discord, but I don't know about @sternenseemann)
-- some slack channel that we can all join?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I don't really have a strong opinion. Although it might be nice not to have something that is completely private, so that other people interested in what we're doing can follow along.
-
------------------------------------
-
-Oh, and I think there was a suggestion that we do a video chat or something in the next couple of weeks to make sure we're all on the same page with the above workflow.  That definitely sounds like a good idea.
-
-What time zones are you guys in?  I'm in JST (UTC+9).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121369
+base-commit: 0906a9383498ee122261f66a47a89de946fc102a
