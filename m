@@ -1,39 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cloudsmith-cli: init at 0.26.0
-Date: Sat, 01 May 2021 12:52:39 +0000
-Message-ID: <121393.c830627912@nixpkgs.nixlore.dev>
-In-Reply-To: <121393@nixpkgs.nixlore.dev>
-References: <121393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/atd: prefer 'install' over 'mkdir/chmod/chown'
+Date: Sat, 01 May 2021 13:22:50 +0000
+Message-ID: <121394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121393#issuecomment-830627912
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121394
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121393` at 4b6685aa run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+I don't think there was a security issue here, but using 'install' is
+preferred.
 
-  7 packages built successfully:
+Ref #121293.
 
-- cloudsmith-cli
-- python38Packages.click-configfile
-- python38Packages.click-spinner
-- python38Packages.cloudsmith-api
-- python39Packages.click-configfile
-- python39Packages.click-spinner
-- python39Packages.cloudsmith-api
+###### Things done
 
---------
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 121393` at 4b6685aa run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built successfully:
-
-- cloudsmith-cli
-- python38Packages.click-configfile
-- python38Packages.click-spinner
-- python38Packages.cloudsmith-api
-- python39Packages.click-configfile
-- python39Packages.click-spinner
-- python39Packages.cloudsmith-api
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121394
+base-commit: 6dab4db428fde3ce1f5ca5f4c925e716964ef7dd
