@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Automatically formatting nixpkgs
-Date: Sat, 01 May 2021 16:33:23 +0000
-Message-ID: <120832.c830658509@nixpkgs.nixlore.dev>
-In-Reply-To: <120832@nixpkgs.nixlore.dev>
-References: <120832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add package for numworks epsilon
+Date: Sat, 01 May 2021 16:42:41 +0000
+Message-ID: <120613.merged.1619887361@nixpkgs.nixlore.dev>
+In-Reply-To: <120613@nixpkgs.nixlore.dev>
+References: <120613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120832#issuecomment-830658509
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120613
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have pinned nixpkgs to a specific revisions due to concerns expressed by @domenkozar ([#120832 (comment)](https://github.com/NixOS/nixpkgs/issues/120832#issuecomment-830272796))
-
-That's another solution. I'm just not as big of a fan when it comes to pinning. Generally this introduces additional friction when trying to update processes.
+Merged into master as 4b2c9640e7a6371374042133ba4cfbc7242d9355.
