@@ -1,94 +1,64 @@
-From: "Tyler Slabinski" <tslabinski@hyannisportresearch.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] plasma-phone-components: Init at 5.23.3
-Date: Sat, 01 May 2021 01:46:59 +0000
-Message-ID: <121345.patch.3ed0e42e0f8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] plasma-nano: Init at 5.23.3
+Date: Sat, 01 May 2021 01:47:00 +0000
+Message-ID: <121345.patch.6a9d30348961@nixpkgs.nixlore.dev>
 In-Reply-To: <121345@nixpkgs.nixlore.dev>
 References: <121345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121345/commits/3ed0e42e0f8ec3ee78ea4e22b3722335459ea675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121345/commits/6a9d3034896182a2c03c42b530fd7cbe97ce3661
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/default.nix            |  1 +
- .../plasma-phone-components/default.nix       | 43 +++++++++++++++++++
- pkgs/top-level/aliases.nix                    |  1 +
- 3 files changed, 45 insertions(+)
- create mode 100644 pkgs/desktops/plasma-5/plasma-phone-components/default.nix
+ pkgs/desktops/plasma-5/default.nix             |  1 +
+ pkgs/desktops/plasma-5/plasma-nano/default.nix | 13 +++++++++++++
+ pkgs/top-level/aliases.nix                     |  1 +
+ 3 files changed, 15 insertions(+)
+ create mode 100644 pkgs/desktops/plasma-5/plasma-nano/default.nix
 
 diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
-index 8abf2b37dbec..7bcd4ca0d254 100644
+index 7bcd4ca0d254..dd3634ac7cd3 100644
 --- a/pkgs/desktops/plasma-5/default.nix
 +++ b/pkgs/desktops/plasma-5/default.nix
-@@ -134,6 +134,7 @@ let
-       milou = callPackage ./milou.nix {};
-       oxygen = callPackage ./oxygen.nix {};
-       plasma-browser-integration = callPackage ./plasma-browser-integration.nix {};
-+      plasma-phone-components = callPackage ./plasma-phone-components {};
+@@ -138,6 +138,7 @@ let
        plasma-desktop = callPackage ./plasma-desktop {};
        plasma-disks = callPackage ./plasma-disks.nix {};
        plasma-integration = callPackage ./plasma-integration {};
-diff --git a/pkgs/desktops/plasma-5/plasma-phone-components/default.nix b/pkgs/desktops/plasma-5/plasma-phone-components/default.nix
++      plasma-nano = callPackage ./plasma-nano {};
+       plasma-nm = callPackage ./plasma-nm {};
+       plasma-pa = callPackage ./plasma-pa.nix { inherit gconf; };
+       plasma-sdk = callPackage ./plasma-sdk.nix {};
+diff --git a/pkgs/desktops/plasma-5/plasma-nano/default.nix b/pkgs/desktops/plasma-5/plasma-nano/default.nix
 new file mode 100644
-index 000000000000..d925d7e408b5
+index 000000000000..0960eec33f2d
 --- /dev/null
-+++ b/pkgs/desktops/plasma-5/plasma-phone-components/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/desktops/plasma-5/plasma-nano/default.nix
+@@ -0,0 +1,13 @@
 +{
-+  mkDerivation, lib,
-+
-+  extra-cmake-modules, kdoctools,
-+
-+  coreutils, dbus, gnugrep, gnused, libdbusmenu, pam, wayland, appstream,
-+
-+  kdeclarative, kdelibs4support, kpeople, kconfig, krunner, kinit, kwayland, kwin,
-+  plasma-framework, telepathy, libphonenumber, protobuf, libqofono, modemmanager-qt,
-+  plasma-workspace,
-+  maliit-framework, maliit-keyboard,
-+
-+  qtwayland, qttools
++  mkDerivation,
++  extra-cmake-modules,
++  plasma-framework
 +}:
 +
-+let inherit (lib) getBin getLib; in
-+
 +mkDerivation {
-+  name = "plasma-phone-components";
-+
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
++  name = "plasma-nano";
++  nativeBuildInputs = [ extra-cmake-modules ];
 +  buildInputs = [
-+    appstream libdbusmenu pam wayland
-+    kdeclarative kdelibs4support kpeople kconfig krunner kinit kwayland kwin
-+    plasma-framework telepathy libphonenumber protobuf libqofono modemmanager-qt
-+    maliit-framework maliit-keyboard
++    plasma-framework
 +  ];
-+
-+  postPatch = ''
-+    substituteInPlace bin/kwinwrapper.in \
-+      --replace @KDE_INSTALL_FULL_LIBEXECDIR@ "${plasma-workspace}/libexec"
-+
-+    substituteInPlace bin/plasma-mobile.desktop.cmake \
-+      --replace @CMAKE_INSTALL_FULL_LIBEXECDIR@ "${plasma-workspace}/libexec"
-+  '';
-+
-+  # Ensures dependencies like libqofono (at the very least) are present for the shell.
-+  preFixup = ''
-+    wrapQtApp "$out/bin/kwinwrapper"
-+  '';
-+
-+  passthru.providedSessions = [ "plasma-mobile" ];
 +}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 7e89081aef3c..754ff3027c32 100644
+index 754ff3027c32..6cdee2c1cf2c 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1214,6 +1214,7 @@ mapAliases ({
-     qqc2-breeze-style
+@@ -1215,6 +1215,7 @@ mapAliases ({
      sddm-kcm systemsettings
      xdg-desktop-portal-kde
-+    plasma-phone-components
+     plasma-phone-components
++    plasma-nano
    ;
    inherit (plasma5Packages.thirdParty)
      plasma-applet-caffeine-plus
