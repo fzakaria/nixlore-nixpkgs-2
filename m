@@ -1,42 +1,47 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dump1090: 4.0 -> 5.0
-Date: Sat, 01 May 2021 22:21:08 +0000
-Message-ID: <121442.c830702639@nixpkgs.nixlore.dev>
-In-Reply-To: <121442@nixpkgs.nixlore.dev>
-References: <121442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goverlay: init at 0.5.1
+Date: Sat, 01 May 2021 22:26:12 +0000
+Message-ID: <121422.c830703141@nixpkgs.nixlore.dev>
+In-Reply-To: <121422@nixpkgs.nixlore.dev>
+References: <121422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121442#issuecomment-830702639
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121422#issuecomment-830703141
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121442` at a64f3631 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I noticed that the description of the checkboxes is not visible when the window is in focus.
 
-  1 package built successfully:
+![Screenshot from 2021-05-01 23-43-46](https://user-images.githubusercontent.com/91113/116795860-47d91900-aad8-11eb-9061-53668e5a0a15.png)
 
-- dump1090
+When i select a different window, it looks like this:
 
-  1 suggestion:
+![Screenshot from 2021-05-01 23-43-57](https://user-images.githubusercontent.com/91113/116795864-5aebe900-aad8-11eb-8e75-e7eb5a8848d4.png)
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+After i installed it, it looks again different. Maybe the nixpkgs-review shell causes some issues.
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+![Screenshot from 2021-05-02 00-53-02](https://user-images.githubusercontent.com/91113/116796947-e10c2d80-aae0-11eb-929c-a6f4a3c3dc7b.png)
 
-Near pkgs/applications/radio/dump1090/default.nix:30:3:
-```
-   |
-30 |   installPhase = ''
-   |   ^
-```
---------
+The UI looks squashed, but i can't resize the window.
 
-Result of `nixpkgs-review pr 121442` at a64f3631 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I use Pantheon desktop. Is it different for you?
 
-  1 package failed to build:
+---
 
-- dump1090 <https://gist.github.com/0d89fb2ab90833af14f9abe9cfe903ce>
+Should i be able to click the red button next to "Missing all dependencies"? I can, but nothing happens. I would expect to get a list of the missing dependencies.
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+---
+
+When i click "RUN", glxgears and a spinning cube opens. The effects are not applied. That might be expected at this point.
+
+![Screenshot from 2021-05-01 23-56-06](https://user-images.githubusercontent.com/91113/116795949-ec5b5b00-aad8-11eb-9525-a82c0c41aebb.png)
+
+---
+
+When i globally enable mangohud, close the program and open it again, it's not enabled anymore.
+
+---
+
+It works to create a configuration for mangohud and save it. It is then used.
