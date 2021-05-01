@@ -1,29 +1,35 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github/workflows/format-comment: init
-Date: Sat, 01 May 2021 11:04:32 +0000
-Message-ID: <121379.c830613625@nixpkgs.nixlore.dev>
-In-Reply-To: <121379@nixpkgs.nixlore.dev>
-References: <121379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macchina: 0.6.9 -> 0.7.2
+Date: Sat, 01 May 2021 11:04:44 +0000
+Message-ID: <121316.r649778759@nixpkgs.nixlore.dev>
+In-Reply-To: <121316@nixpkgs.nixlore.dev>
+References: <121316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121379#issuecomment-830613625
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121316#pullrequestreview-649778759
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, I wasn't expecting that we'd end up with another /command action so soon.
+Approved.
 
-Originally I wanted to add an action that pushes a format commit if it isn't properly formatted, but this seemed like the less intrusive option. I'm still open to suggestions for other approaches tho!
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/121316#issuecomment-830613467)
+- [ ] all depending packages build
+- [x] tested on x86_64
 
-> It won't run automatically after the /format action pushes as it would be from the default github actions token which won't start another action (the other PR actions wouldn't run either). It would need to use the same close/reopen hack from the rebase action or switch to another token which I'm planning to do as part of the rewrite.
+```bash
+...ew/pr-121316]$ ./results/macchina/bin/macchina 
+                                                                                                                                                                                                                                                                                     
+        a8888b.         ╭ Hydrogen ──────────────────────────────────────────────────────╮                                                                                                                                                                                           
+       d888888b.        │                                                                │                                                                                                                                                                                           
+       8P"YP"Y88        │ Host      —  fabaff@nixos-x86-64                               │                                                                                                                                                                                           
+       8|o||o|88        │ Machine   —  QEMU Standard PC (Q35 + ICH9, 2009) pc-q35-5.1    │                                                                                                                                                                                           
+       8'    .88        │ Kernel    —  Linux 5.10.27                                     │                                                                                                                                                                                           
+       8`._.' Y8.       │ Distro    —  NixOS 21.05pre285574.8e4fe32876c (Okapi)          │                                                                                                                                                                                           
+[...]                
+```
 
-This shouldn't alter the semantics, so _if_ we trust nixpkgs-fmt enough that wouldn't be necessary. Whether we do is something that's above my pay grade.
+Change looks good to me.
 
-> (would also cut down on GHA CI usage as the currently each command would run it's own CI job for a few seconds on every comment)
-
-Oh hmm, I assumed the `if` prevented that. Are we currently running into those limits? 
-
-> I'm planning to rewrite the rebase action to use repo dispatch via another action. 
-
-Give me a ping when you do, I'll see if I can rewrite this based on that.
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
