@@ -1,37 +1,39 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [20.09] tailscale: 1.4.4 -> 1.8.3
-Date: Sat, 01 May 2021 14:31:43 +0000
-Message-ID: <121400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] tailscale: 1.4.4 -> 1.4.5 (#114420)
+Date: Sat, 01 May 2021 14:31:44 +0000
+Message-ID: <121400.patch.b547f72021dc@nixpkgs.nixlore.dev>
+In-Reply-To: <121400@nixpkgs.nixlore.dev>
+References: <121400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121400/commits/b547f72021dcf00e7faac21e93a164e66b2a9d1b
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This MR backports tailscale updates to the 20.09 release. Tailscale is updated to 1.8.3, which is the latest stable tailscale release. See https://pkgs.tailscale.com/stable/#static
-
-This backports #118742, #116591, #114420,  #121946, #122631.
-
-I've tested v1.8.0  locally and the VPN plus DNS works.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit d470cd98c12358c1e5af00011e9c247054c17d9b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121400
-base-commit: 33824cdf8e4fec30c5b9ddc91b18991c3c375227
+ pkgs/servers/tailscale/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+index eb47593c5966..32c5a23a9a79 100644
+--- a/pkgs/servers/tailscale/default.nix
++++ b/pkgs/servers/tailscale/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "tailscale";
+-  version = "1.4.4";
++  version = "1.4.5";
+ 
+   src = fetchFromGitHub {
+     owner = "tailscale";
+     repo = "tailscale";
+     rev = "v${version}";
+-    sha256 = "sha256-zrKkBbsvIqJkPysKx3nJ3EIbePWMZCX9eegekAoqMqk=";
++    sha256 = "sha256-PMBlvres95UIbd3uqZWPE3OzyrEAGEXit/Z7X1p46GY=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
