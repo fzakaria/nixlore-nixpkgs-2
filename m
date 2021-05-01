@@ -1,28 +1,22 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "adenseaman" <adenseaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-pmos-mobile: init at -pmos-2.2.0
-Date: Sat, 01 May 2021 18:07:12 +0000
-Message-ID: <121356.rc624544399@nixpkgs.nixlore.dev>
-In-Reply-To: <121356.patch.e7694bd1f06c@nixpkgs.nixlore.dev>
-References: <121356@nixpkgs.nixlore.dev> <121356.patch.e7694bd1f06c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/davical: init
+Date: Sat, 01 May 2021 18:10:06 +0000
+Message-ID: <121406.rc624544819@nixpkgs.nixlore.dev>
+In-Reply-To: <121406.rc624534280@nixpkgs.nixlore.dev>
+References: <121406@nixpkgs.nixlore.dev> <121406.rc624534280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121356#discussion_r624544399
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121406#discussion_r624544819
+X-GitHub-Login: adenseaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox-pmos-mobile/default.nix b/pkgs/applications/networking/browsers/firefox-pmos-mobile/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  };
-> +
-> +  # AutoConfig (forced configs)
-> +  extraPrefs = builtins.readFile "${mobile-config-firefox}/mobile-config-autoconfig.js";
-> +
-> +  extraPolicies = let
-> +    policies = (builtins.fromJSON (builtins.readFile "${mobile-config-firefox}/policies.json")).policies;
-> +  in if keepHomepage then lib.filterAttrs (k: v: k != "Homepage") policies else policies;
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3951,6 +3951,12 @@
+>      githubId = 6430643;
+>      name = "Henry Till";
+>    };
+> +  henson = {
 
-Isn't this IFD? I thought nixpkgs and hydra was against that.
-Maybe the files could be copied into the tree
+thank you, I split it into a separate commit
