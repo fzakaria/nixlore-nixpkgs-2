@@ -1,22 +1,17 @@
 From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ncurses: remove unnecessary patch
-Date: Sat, 01 May 2021 18:09:47 +0000
-Message-ID: <120760.rc624544769@nixpkgs.nixlore.dev>
-In-Reply-To: <120760.patch.03242983afd1@nixpkgs.nixlore.dev>
-References: <120760@nixpkgs.nixlore.dev> <120760.patch.03242983afd1@nixpkgs.nixlore.dev>
+Date: Sat, 01 May 2021 18:10:14 +0000
+Message-ID: <120760.r649806806@nixpkgs.nixlore.dev>
+In-Reply-To: <120760@nixpkgs.nixlore.dev>
+References: <120760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120760#discussion_r624544769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120760#pullrequestreview-649806806
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -27,8 +27,6 @@ stdenv.mkDerivation rec {
->      sha256 = "15r2456g0mlq2q7gh2z52vl6zv6y0z8sdchrs80kg4idqd8sm8fd";
->    };
->  
-> -  patches = lib.optional (!stdenv.cc.isClang) ./clang.patch;
+*Seems* sensible to me, but I don't feel quite qualified to make the call.
 
-Isn't this strange anyway? If we're not on clang, apply a clang patch?
+The original introduction of this patch, 3e8344d334d42824ac3061a919ac15b19a1bf21d, seems to have quite some logic around Darwin. Might be good to test this on macOS as well before merging?
