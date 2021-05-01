@@ -1,42 +1,60 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] py3c: fix build with darwin
-Date: Sat, 01 May 2021 23:29:50 +0000
-Message-ID: <121447.patch.1304cc89a40d@nixpkgs.nixlore.dev>
-In-Reply-To: <121447@nixpkgs.nixlore.dev>
-References: <121447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-bin: rpath pipewire
+Date: Sat, 01 May 2021 23:32:51 +0000
+Message-ID: <121445.c830709185@nixpkgs.nixlore.dev>
+In-Reply-To: <121445@nixpkgs.nixlore.dev>
+References: <121445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121447/commits/1304cc89a40d23b72ecc93ae927e7c3fc5714ff2
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121445#issuecomment-830709185
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/py3c/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 121445` at 6866364f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/py3c/default.nix b/pkgs/development/libraries/py3c/default.nix
-index 2a89161ef389..eec051f0cc1c 100644
---- a/pkgs/development/libraries/py3c/default.nix
-+++ b/pkgs/development/libraries/py3c/default.nix
-@@ -11,6 +11,11 @@ stdenv.mkDerivation rec {
-     sha256 = "04i2z7hrig78clc59q3i1z2hh24g7z1bfvxznlzxv00d4s57nhpi";
-   };
- 
-+  postPatch = lib.optionalString stdenv.cc.isClang ''
-+    substituteInPlace test/setup.py \
-+      --replace "'-Werror', " ""
-+  '';
-+
-   makeFlags = [
-     "prefix=${placeholder "out"}"
-   ];
-@@ -26,6 +31,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/encukou/py3c";
-     description = "Python 2/3 compatibility layer for C extensions";
-     license = licenses.mit;
--    maintainers = with maintainers; [ ajs124 ];
-+    maintainers = with maintainers; [ ajs124 dotlambda ];
-   };
- }
+  4 packages skipped due to time constraints:
+
+- dropbox
+- dropbox-cli
+- firefox-beta-bin-unwrapped
+- mate.caja-dropbox
+
+  2 packages built successfully:
+
+- firefox-bin-unwrapped
+- firefox-devedition-bin-unwrapped
+
+  3 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/networking/browsers/firefox-bin/default.nix:154:3:
+```
+    |
+154 |   installPhase =
+    |   ^
+```
+- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
+
+`patchPhase` should not be overridden, use `postPatch` instead.
+
+Near pkgs/applications/networking/browsers/firefox-bin/default.nix:149:3:
+```
+    |
+149 |   patchPhase = ''
+    |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+wrapGAppsHook is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/networking/browsers/firefox-bin/default.nix:142:3:
+```
+    |
+142 |   buildInputs = [ wrapGAppsHook gtk3 gnome3.adwaita-icon-theme ];
+    |   ^
+```
