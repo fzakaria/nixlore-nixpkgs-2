@@ -1,15 +1,16 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: black nixos test linting
-Date: Sat, 01 May 2021 16:33:09 +0000
-Message-ID: <121066.c830658474@nixpkgs.nixlore.dev>
-In-Reply-To: <121066@nixpkgs.nixlore.dev>
-References: <121066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-language-server: disable when python>=3.9
+Date: Sat, 01 May 2021 16:34:41 +0000
+Message-ID: <121382.c830658649@nixpkgs.nixlore.dev>
+In-Reply-To: <121382@nixpkgs.nixlore.dev>
+References: <121382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121066#issuecomment-830658474
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121382#issuecomment-830658649
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @dotlambda !
+- `python38Packages.python-language-server` builds and tests just fine
+- `python39Packages.python-language-server` runs into test issues, as mentioned in the op
