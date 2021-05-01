@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bombono: update ffmpeg, fix iso generation
-Date: Sat, 01 May 2021 06:04:01 +0000
-Message-ID: <121289.r649731517@nixpkgs.nixlore.dev>
-In-Reply-To: <121289@nixpkgs.nixlore.dev>
-References: <121289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: Fix build
+Date: Sat, 01 May 2021 06:09:09 +0000
+Message-ID: <121351.r649731897@nixpkgs.nixlore.dev>
+In-Reply-To: <121351@nixpkgs.nixlore.dev>
+References: <121351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121289#pullrequestreview-649731517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121351#pullrequestreview-649731897
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,13 +14,12 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-GUI launched fine :)
-
+LGTM, was able to build ripgrep
 ```
-https://github.com/NixOS/nixpkgs/pull/121289
+https://github.com/NixOS/nixpkgs/pull/121351
 
 1 package built:
-bombono
+ripgrep
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
