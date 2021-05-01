@@ -1,29 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: fix build with GCC 10
-Date: Sat, 01 May 2021 18:06:40 +0000
-Message-ID: <121387.r649806601@nixpkgs.nixlore.dev>
-In-Reply-To: <121387@nixpkgs.nixlore.dev>
-References: <121387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-pmos-mobile: init at -pmos-2.2.0
+Date: Sat, 01 May 2021 18:07:12 +0000
+Message-ID: <121356.rc624544399@nixpkgs.nixlore.dev>
+In-Reply-To: <121356.patch.e7694bd1f06c@nixpkgs.nixlore.dev>
+References: <121356@nixpkgs.nixlore.dev> <121356.patch.e7694bd1f06c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121387#pullrequestreview-649806601
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121356#discussion_r624544399
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/browsers/firefox-pmos-mobile/default.nix b/pkgs/applications/networking/browsers/firefox-pmos-mobile/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  };
+> +
+> +  # AutoConfig (forced configs)
+> +  extraPrefs = builtins.readFile "${mobile-config-firefox}/mobile-config-autoconfig.js";
+> +
+> +  extraPolicies = let
+> +    policies = (builtins.fromJSON (builtins.readFile "${mobile-config-firefox}/policies.json")).policies;
+> +  in if keepHomepage then lib.filterAttrs (k: v: k != "Homepage") policies else policies;
 
-LGTM
-
-Result of nixpkgs-review pr 121387 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  7 packages built:
-
-- libvmi
-- qemu_xen (qemu_xen_4_10)
-- qemu_xen-light (qemu_xen_4_10-light)
-- qubes-core-vchan-xen
-- xen (xenPackages.xen-vanilla ,xenPackages.xen_4_10-vanilla ,xen_4_10)
-- xen-light (xenPackages.xen-light ,xenPackages.xen_4_10-light ,xen_4_10-light)
-- xen-slim (xenPackages.xen-slim ,xenPackages.xen_4_10-slim ,xen_4_10-slim)
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Isn't this IFD? I thought nixpkgs and hydra was against that.
+Maybe the files could be copied into the tree
