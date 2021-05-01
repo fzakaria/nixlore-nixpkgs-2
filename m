@@ -1,13 +1,13 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "trepetti" <trepetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.ppx_deriving_cmdliner: init at 0.6.0
-Date: Sat, 01 May 2021 22:31:50 +0000
-Message-ID: <111641.rc624575069@nixpkgs.nixlore.dev>
+Date: Sat, 01 May 2021 22:39:29 +0000
+Message-ID: <111641.rc624575805@nixpkgs.nixlore.dev>
 In-Reply-To: <111641.rc576613873@nixpkgs.nixlore.dev>
 References: <111641@nixpkgs.nixlore.dev> <111641.rc576613873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111641#discussion_r624575069
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111641#discussion_r624575805
+X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  minimumOCamlVersion = "4.03";
 
-@trepetti thanks for the new version.
+Thanks for packaging it, @romildo. I've been thinking of trying to use Nix for OCaml instead of my current method of mixing it with an OPAM flow. It's great to keep adding as many libraries as possible to both.
