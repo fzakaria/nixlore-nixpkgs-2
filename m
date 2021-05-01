@@ -1,62 +1,101 @@
 From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python.pkgs.i2c-tools: init at i2c-tools.version
-Date: Sat, 01 May 2021 15:42:21 +0000
-Message-ID: <121402.patch.149a1cd6a852@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] liquidctl: 1.5.1 -> 1.6.1; fix and polish a bit
+Date: Sat, 01 May 2021 15:42:22 +0000
+Message-ID: <121402.patch.b728487844a0@nixpkgs.nixlore.dev>
 In-Reply-To: <121402@nixpkgs.nixlore.dev>
 References: <121402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121402/commits/149a1cd6a852dda95b196e30917fa28e1c82287e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121402/commits/b728487844a04cf15d8c32c3c83b34c5c28da055
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/i2c-tools/default.nix      | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/i2c-tools/default.nix
+add python.pkgs.i2c-tools
+  required since 1.5.0
 
-diff --git a/pkgs/development/python-modules/i2c-tools/default.nix b/pkgs/development/python-modules/i2c-tools/default.nix
-new file mode 100644
-index 000000000000..60af11e24198
---- /dev/null
-+++ b/pkgs/development/python-modules/i2c-tools/default.nix
-@@ -0,0 +1,21 @@
-+{ lib
-+, buildPythonPackage
+add man page output
+add bash completion
+add udev rules file
+add the incl. tests
+
+add myself as a maintainer
+
+and clarify license
+---
+ .../python-modules/liquidctl/default.nix      | 33 +++++++++++++++----
+ 1 file changed, 27 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/liquidctl/default.nix b/pkgs/development/python-modules/liquidctl/default.nix
+index ecf5990e74bc..4b2decb9550c 100644
+--- a/pkgs/development/python-modules/liquidctl/default.nix
++++ b/pkgs/development/python-modules/liquidctl/default.nix
+@@ -2,40 +2,61 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pythonOlder
++, installShellFiles
+ , docopt
+ , hidapi
+ , pyusb
+ , smbus-cffi
 +, i2c-tools
-+}:
-+
-+buildPythonPackage rec {
-+  inherit (i2c-tools) pname version src;
-+
-+  buildInputs = [ i2c-tools ];
-+
-+  preConfigure = "cd py-smbus";
-+
-+  meta = with lib; {
-+    inherit (i2c-tools.meta) homepage platforms;
-+
-+    description = "wrapper for i2c-tools' smbus stuff";
-+    # from py-smbus/smbusmodule.c
-+    license = [ licenses.gpl2Only ];
-+    maintainers = [ maintainers.evils ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 37ae756d9da7..7556657db6b0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3168,6 +3168,10 @@ in {
++, pytestCheckHook
+ }:
  
-   hyppo = callPackage ../development/python-modules/hyppo { };
+ buildPythonPackage rec {
+   pname = "liquidctl";
+-  version = "1.5.1";
++  version = "1.6.1";
+   disabled = pythonOlder "3.6";
  
-+  i2c-tools = callPackage ../development/python-modules/i2c-tools {
-+    inherit (pkgs) i2c-tools;
-+  };
+   src = fetchFromGitHub {
+     owner  = pname;
+     repo   = pname;
+     rev    = "v${version}";
+-    sha256 = "1l6cvm8vs2gkmg4qwg5m5vqjql1gah2vd9vs7pcj2v5hf0cm5v9x";
++    sha256 = "sha256-FYpr1mYzPc0rOE75fUNjxe/57EWl+zcbIbkqFseDhzI=";
+   };
+ 
++  nativeBuildInputs = [ installShellFiles ];
 +
-   i3ipc = callPackage ../development/python-modules/i3ipc { };
+   propagatedBuildInputs = [
+     docopt
+     hidapi
+     pyusb
+     smbus-cffi
++    i2c-tools
+   ];
  
-   i3-py = callPackage ../development/python-modules/i3-py { };
+-  # does not contain tests
+-  doCheck = false;
++  outputs = [ "out" "man" ];
++
++  postInstall = ''
++    installManPage liquidctl.8
++    installShellCompletion extra/completions/liquidctl.bash
++
++    mkdir -p $out/lib/udev/rules.d
++    cp extra/linux/71-liquidctl.rules $out/lib/udev/rules.d/.
++  '';
++
++  checkInputs = [ pytestCheckHook ];
++
++  postBuild = ''
++    # needed for pythonImportsCheck
++    export XDG_RUNTIME_DIR=$TMPDIR
++  '';
++
+   pythonImportsCheck = [ "liquidctl" ];
+ 
+   meta = with lib; {
+     description = "Cross-platform CLI and Python drivers for AIO liquid coolers and other devices";
+     homepage    = "https://github.com/liquidctl/liquidctl";
+     changelog   = "https://github.com/liquidctl/liquidctl/blob/master/CHANGELOG.md";
+-    license     = licenses.gpl3;
+-    maintainers = with maintainers; [ arturcygan ];
++    license     = licenses.gpl3Plus;
++    maintainers = with maintainers; [ arturcygan evils ];
+   };
+ }
