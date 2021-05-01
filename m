@@ -1,19 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixUnstable: pre20210326_dd77f71 -> pre20210429_d15a196
-Date: Sat, 01 May 2021 17:11:52 +0000
-Message-ID: <121263.c830663708@nixpkgs.nixlore.dev>
-In-Reply-To: <121263@nixpkgs.nixlore.dev>
-References: <121263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add maintainer scripts for haskell package generation
+Date: Sat, 01 May 2021 17:14:34 +0000
+Message-ID: <121391.rc624538078@nixpkgs.nixlore.dev>
+In-Reply-To: <121391.patch.f3f84855e8fa@nixpkgs.nixlore.dev>
+References: <121391@nixpkgs.nixlore.dev> <121391.patch.f3f84855e8fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121263#issuecomment-830663708
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121391#discussion_r624538078
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@regnat OK, this shouldn't be merged as-is. `nix-shell` currently fails like this for me on `nixpkgs` on 78effd79f10:
-```
-→ ./result/bin/nix-shell -A hello                                                           [78effd79f10]
-error: derivation '/nix/store/zipc1j00q8i30xaylg0fz64lf2ypx752-bash-interactive-4.4-p23.drv' does not have wanted outputs '*'
-```
+> diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
+> @@ -0,0 +1,19 @@
+> [...]
+> +#
+> +# Related scripts are update-hackage.sh, for updating the snapshot of the
+> +# Hackage database used by hackage2nix, and update-cabal2nix-latest.sh,
+> +# for updating the version of hackage2nix used to perform this task.
+> +
+> +set -euo pipefail
+> +
+> +unpacked_hackage="$(nix-build -E 'with import ./. {}; runCommand "unpacked-cabal-hashes" { src = all-cabal-hashes; } "unpackPhase ; mv $sourceRoot $out"' --no-out-link)"
+
+This should unpack directly to $out instead of using the unpackPhase, since it takes almost twice as long otherwise due to having to move all files into the store.
