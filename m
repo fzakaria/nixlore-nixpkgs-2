@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/radicale: add settings option
-Date: Sat, 01 May 2021 12:27:00 +0000
-Message-ID: <120440.r649783652@nixpkgs.nixlore.dev>
-In-Reply-To: <120440@nixpkgs.nixlore.dev>
-References: <120440@nixpkgs.nixlore.dev>
+Date: Sat, 01 May 2021 12:32:48 +0000
+Message-ID: <120440.rc624503843@nixpkgs.nixlore.dev>
+In-Reply-To: <120440.rc624502829@nixpkgs.nixlore.dev>
+References: <120440@nixpkgs.nixlore.dev> <120440.rc624502829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120440#pullrequestreview-649783652
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120440#discussion_r624503843
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hardening is even more restrictive now, but I think NixOS modules are not supposed to be usable for everyone, they just provide an opinionated default.
+> diff --git a/nixos/modules/services/networking/radicale.nix b/nixos/modules/services/networking/radicale.nix
+> @@ -84,9 +161,43 @@ in
+>          ));
+>          User = "radicale";
+>          Group = "radicale";
+> +        StateDirectory = "radicale/collections";
+> +        # Hardening
+> +        CapabilityBoundingSet = "";
+
+Best case: Socket activation, if supported.
+Second best: Only pass it in if `port < 1024`.
+
+I don't think python actively requests capabilities, so you'd need to put it into `AmbientCapabilities` as well.
