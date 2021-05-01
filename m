@@ -1,38 +1,36 @@
 From: "James Earl Douglas" <james@earldouglas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dump1090: 4.0 -> 5.0
-Date: Sat, 01 May 2021 22:07:10 +0000
-Message-ID: <121442.patch.a64f36311aaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Add recommended `runHook pre/postInstall`
+Date: Sat, 01 May 2021 22:07:11 +0000
+Message-ID: <121442.patch.6ca946ee9081@nixpkgs.nixlore.dev>
 In-Reply-To: <121442@nixpkgs.nixlore.dev>
 References: <121442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121442/commits/a64f36311aafd6a414f361f7d144eef7d2a22272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121442/commits/6ca946ee9081cd7129afb39d469bfee921496bbf
 X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/dump1090/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/radio/dump1090/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/applications/radio/dump1090/default.nix b/pkgs/applications/radio/dump1090/default.nix
-index 65afdccf8125..747751f9417c 100644
+index 747751f9417c..927fa32bd55b 100644
 --- a/pkgs/applications/radio/dump1090/default.nix
 +++ b/pkgs/applications/radio/dump1090/default.nix
-@@ -9,13 +9,13 @@
+@@ -28,9 +28,13 @@ stdenv.mkDerivation rec {
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "dump1090";
--  version = "4.0";
-+  version = "5.0";
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/bin $out/share
+     cp -v dump1090 view1090 $out/bin
+     cp -vr public_html $out/share/dump1090
++
++    runHook postInstall
+   '';
  
-   src = fetchFromGitHub {
-     owner = "flightaware";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1zacsqaqsiapljhzw31dwc4nld2rp98jm3ivkyznrhzk9n156p42";
-+    sha256 = "1fckfcgypmplzl1lidd04jxiabczlfx9mv21d6rbsfknghsjpn03";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+   meta = with lib; {
