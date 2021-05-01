@@ -1,80 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] backblaze-b2: 2.1.0 -> 2.4.0
-Date: Sat, 01 May 2021 08:46:21 +0000
-Message-ID: <121374.patch.6a85c1d2fdf2@nixpkgs.nixlore.dev>
-In-Reply-To: <121374@nixpkgs.nixlore.dev>
-References: <121374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Various systemd fixes and cleanups
+Date: Sat, 01 May 2021 08:46:41 +0000
+Message-ID: <121371.rc624452349@nixpkgs.nixlore.dev>
+In-Reply-To: <121371.patch.5d251dcdbf41@nixpkgs.nixlore.dev>
+References: <121371@nixpkgs.nixlore.dev> <121371.patch.5d251dcdbf41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121374/commits/6a85c1d2fdf2bc24144917fa368a3de55d44c76b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121371#discussion_r624452349
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/backblaze-b2/default.nix            | 33 ++++++++++++++++---
- 1 file changed, 29 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/os-specific/linux/systemd/0016-kmod-static-nodes.service-Update-ConditionFileNotEmp.patch b/pkgs/os-specific/linux/systemd/0016-kmod-static-nodes.service-Update-ConditionFileNotEmp.patch
+> @@ -1,27 +1,32 @@
+> [...]
+>  +++ b/units/kmod-static-nodes.service.in
+> -@@ -12,7 +12,7 @@ Description=Create list of static device nodes for the current kernel
+> +@@ -12,7 +12,9 @@ Description=Create list of static device nodes for the current kernel
+>   DefaultDependencies=no
+>   Before=sysinit.target systemd-tmpfiles-setup-dev.service
+>   ConditionCapability=CAP_SYS_MODULE
+>  -ConditionFileNotEmpty=/lib/modules/%v/modules.devname
+> -+ConditionFileNotEmpty=/run/booted-system/kernel-modules/lib/modules/%v/modules.devname
 
-diff --git a/pkgs/development/tools/backblaze-b2/default.nix b/pkgs/development/tools/backblaze-b2/default.nix
-index 446d54f90ca4..8a6539b5eee3 100644
---- a/pkgs/development/tools/backblaze-b2/default.nix
-+++ b/pkgs/development/tools/backblaze-b2/default.nix
-@@ -1,28 +1,53 @@
--{ fetchFromGitHub, lib, python3Packages }:
-+{ lib
-+, fetchFromGitHub
-+, python3Packages
-+}:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "backblaze-b2";
--  version = "2.1.0";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "Backblaze";
-     repo = "B2_Command_Line_Tool";
-     rev = "v${version}";
--    sha256 = "1kkpvxqgh5pw4kr8lh5gy9d7960hv9zvajbjiqhj6xgykwbpbgmq";
-+    sha256 = "sha256-KUdDwxVFO4QJ+hKcCWYaxksw9wC67PLmYimrfP++WfQ=";
-   };
- 
-+  nativeBuildInputs = with python3Packages; [
-+    setuptools-scm
-+  ];
-+
-   propagatedBuildInputs = with python3Packages; [
-     b2sdk
-     class-registry
-+    docutils
-     phx-class-registry
-+    rst2ansi
-     setuptools
-+  ] ++ lib.optionals (pythonOlder "3.8") [
-+    importlib-metadata
-   ];
- 
--  checkInputs = with python3Packages; [ pytestCheckHook ];
-+  checkInputs = with python3Packages; [
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace 'setuptools_scm<6.0' 'setuptools_scm' \
-+      --replace "use_scm_version=True," 'version="${version}",'
-+    substituteInPlace requirements.txt \
-+      --replace "arrow>=0.8.0,<1.0.0" "arrow"
-+  '';
- 
-   disabledTests = [
-     "test_files_headers"
-     "test_integration"
-+    # arrow > 1.0.2 has breaking changes, https://github.com/Backblaze/B2_Command_Line_Tool/issues/687
-+    "test_parse_millis_from_float_timestamp"
-+    "test_sync_exclude_if_modified_after_exact"
-+    "test_sync_exclude_if_modified_after_in_range"
-   ];
- 
-   postInstall = ''
+Jeesh gihub is bad at visualizing patches of patches :)
