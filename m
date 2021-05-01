@@ -1,15 +1,27 @@
 From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] add maintainer scripts for haskell package generation
-Date: Sat, 01 May 2021 17:15:05 +0000
-Message-ID: <121391.c830664142@nixpkgs.nixlore.dev>
-In-Reply-To: <121391@nixpkgs.nixlore.dev>
-References: <121391@nixpkgs.nixlore.dev>
+Date: Sat, 01 May 2021 17:15:16 +0000
+Message-ID: <121391.rc624538166@nixpkgs.nixlore.dev>
+In-Reply-To: <121391.rc624538078@nixpkgs.nixlore.dev>
+References: <121391@nixpkgs.nixlore.dev> <121391.rc624538078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121391#issuecomment-830664142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121391#discussion_r624538166
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann Well, this PR goes the middle ground. callHackage stays efficient but for actually doing the update it will extract into the nix-store. (Which apparently is faster than using ratarmount.)
+> diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
+> @@ -0,0 +1,19 @@
+> [...]
+> +#
+> +# Related scripts are update-hackage.sh, for updating the snapshot of the
+> +# Hackage database used by hackage2nix, and update-cabal2nix-latest.sh,
+> +# for updating the version of hackage2nix used to perform this task.
+> +
+> +set -euo pipefail
+> +
+> +unpacked_hackage="$(nix-build -E 'with import ./. {}; runCommand "unpacked-cabal-hashes" { src = all-cabal-hashes; } "unpackPhase ; mv $sourceRoot $out"' --no-out-link)"
+
+Good catch.
