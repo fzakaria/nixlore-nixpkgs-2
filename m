@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages: migrate away from ffmpeg_3
-Date: Sat, 01 May 2021 18:46:27 +0000
-Message-ID: <121257.rc624549253@nixpkgs.nixlore.dev>
-In-Reply-To: <121257.rc624549109@nixpkgs.nixlore.dev>
-References: <121257@nixpkgs.nixlore.dev> <121257.rc624549109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goverlay: init at 0.5
+Date: Sat, 01 May 2021 18:47:34 +0000
+Message-ID: <121418.c830677227@nixpkgs.nixlore.dev>
+In-Reply-To: <121418@nixpkgs.nixlore.dev>
+References: <121418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121257#discussion_r624549253
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121418#issuecomment-830677227
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/imageio-ffmpeg/default.nix b/pkgs/development/python-modules/imageio-ffmpeg/default.nix
-> @@ -1,29 +1,38 @@
-> [...]
-> +  patches = [
-> +    (substituteAll {
-> +      src = ./ffmpeg-path.patch;
-> +      ffmpeg = "${ffmpeg}/bin/ffmpeg";
-> +    })
-> +  ];
-> +
-> +  checkPhase = ''
-
-I never got why, but sure.
+Result of `nixpkgs-review pr 121418` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
