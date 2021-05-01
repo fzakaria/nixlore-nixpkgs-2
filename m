@@ -1,27 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cloudsmith-cli: init at 0.26.0
-Date: Sat, 01 May 2021 17:44:54 +0000
-Message-ID: <121393.rc624541637@nixpkgs.nixlore.dev>
-In-Reply-To: <121393.rc624534832@nixpkgs.nixlore.dev>
-References: <121393@nixpkgs.nixlore.dev> <121393.rc624534832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add maintainer scripts for haskell package generation
+Date: Sat, 01 May 2021 17:48:07 +0000
+Message-ID: <121391.rc624542011@nixpkgs.nixlore.dev>
+In-Reply-To: <121391.rc624538078@nixpkgs.nixlore.dev>
+References: <121391@nixpkgs.nixlore.dev> <121391.rc624538078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121393#discussion_r624541637
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121391#discussion_r624542011
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cloudsmith-api/default.nix b/pkgs/development/python-modules/cloudsmith-api/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
+> @@ -0,0 +1,19 @@
 > [...]
-> +, urllib3
-> +}:
+> +#
+> +# Related scripts are update-hackage.sh, for updating the snapshot of the
+> +# Hackage database used by hackage2nix, and update-cabal2nix-latest.sh,
+> +# for updating the version of hackage2nix used to perform this task.
 > +
-> +buildPythonPackage rec {
-> +  pname = "cloudsmith-api";
-> +  version = "0.54.15";
+> +set -euo pipefail
 > +
-> +  format = "wheel";
+> +unpacked_hackage="$(nix-build -E 'with import ./. {}; runCommand "unpacked-cabal-hashes" { src = all-cabal-hashes; } "unpackPhase ; mv $sourceRoot $out"' --no-out-link)"
 
-Ah, then nevermind
+@hyperfekt Does the change I pushed look better?
