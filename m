@@ -1,27 +1,33 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add maintainer scripts for haskell package generation
-Date: Sat, 01 May 2021 19:01:54 +0000
-Message-ID: <121391.rc624551015@nixpkgs.nixlore.dev>
-In-Reply-To: <121391.rc624550059@nixpkgs.nixlore.dev>
-References: <121391@nixpkgs.nixlore.dev> <121391.rc624550059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libglvnd: 1.3.2 -> 1.3.3
+Date: Sat, 01 May 2021 19:04:11 +0000
+Message-ID: <121423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121391#discussion_r624551015
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121423
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
-> @@ -0,0 +1,20 @@
-> [...]
-> +# for updating the version of hackage2nix used to perform this task.
-> +
-> +set -euo pipefail
-> +
-> +extractionDerivation='with import ./. {}; runCommand "unpacked-cabal-hashes" { } "tar xf ${all-cabal-hashes} --strip-components=1 --one-top-level=$out"'
-> +unpacked_hackage="$(nix-build -E "$extractionDerivation" --no-out-link)"
-> +
-> +eval ${1:-hackage2nix} --hackage "$unpacked_hackage" --preferred-versions <(for n in "$unpacked_hackage"/*/preferred-versions; do cat "$n"; echo; done) --nixpkgs "$PWD" --config pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+###### Motivation for this change
 
-Well then let’s remove it until someone needs it. It’s easy enough to add again.
+Not may changes since the last release so it should be fine, I guess... :D I'll try to test it using `nixosTests.cage`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121423
+base-commit: 49721bed327a6901c506822d241a8e03dd49490d
