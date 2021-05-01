@@ -1,39 +1,32 @@
-From: "Simonas Kazlauskas" <git@kazlauskas.me>
+From: "bootstrap-prime" <bootstrap-prime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-bin: rpath pipewire
-Date: Sat, 01 May 2021 23:03:48 +0000
-Message-ID: <121445.patch.6866364f837c@nixpkgs.nixlore.dev>
-In-Reply-To: <121445@nixpkgs.nixlore.dev>
-References: <121445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bottomify: init at 1.2.0
+Date: Sat, 01 May 2021 23:13:37 +0000
+Message-ID: <121446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121445/commits/6866364f837cee54ee9dc86218dea80b752186b4
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121446
+X-GitHub-Login: bootstrap-prime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes screensharing on Wayland via pipewire/xdp infrastructure.
----
- pkgs/applications/networking/browsers/firefox-bin/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
+A meme was missing.
 
-diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-index 93b89e9031e0..ffba1096d1d4 100644
---- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-@@ -33,6 +33,7 @@
- , nspr
- , nss
- , pango
-+, pipewire
- , pciutils
- , libheimdal
- , libpulseaudio
-@@ -126,6 +127,7 @@ stdenv.mkDerivation {
-       nspr
-       nss
-       pango
-+      pipewire
-       pciutils
-       libheimdal
-       libpulseaudio
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121446
+base-commit: e694182338984855c6446a222f91b827f5faf126
