@@ -1,17 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-language-server: disable when python>=3.9
-Date: Sat, 01 May 2021 18:46:14 +0000
-Message-ID: <121382.c830677071@nixpkgs.nixlore.dev>
-In-Reply-To: <121382@nixpkgs.nixlore.dev>
-References: <121382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages: migrate away from ffmpeg_3
+Date: Sat, 01 May 2021 18:46:27 +0000
+Message-ID: <121257.rc624549253@nixpkgs.nixlore.dev>
+In-Reply-To: <121257.rc624549109@nixpkgs.nixlore.dev>
+References: <121257@nixpkgs.nixlore.dev> <121257.rc624549109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121382#issuecomment-830677071
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121257#discussion_r624549253
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To be blunt: Fuck Palantir.
+> diff --git a/pkgs/development/python-modules/imageio-ffmpeg/default.nix b/pkgs/development/python-modules/imageio-ffmpeg/default.nix
+> @@ -1,29 +1,38 @@
+> [...]
+> +  patches = [
+> +    (substituteAll {
+> +      src = ./ffmpeg-path.patch;
+> +      ffmpeg = "${ffmpeg}/bin/ffmpeg";
+> +    })
+> +  ];
+> +
+> +  checkPhase = ''
 
-Probably want to avoid dialogue like this in public, we now have a github reference to one of their tickets with this PR and all of it's contents :)
+I never got why, but sure.
