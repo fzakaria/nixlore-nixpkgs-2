@@ -1,21 +1,29 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goverlay: init at 0.5.1
-Date: Sat, 01 May 2021 23:48:00 +0000
-Message-ID: <121422.c830710419@nixpkgs.nixlore.dev>
-In-Reply-To: <121422@nixpkgs.nixlore.dev>
-References: <121422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nsd: atomically create state directories with appropriate mode
+Date: Sat, 01 May 2021 23:48:17 +0000
+Message-ID: <121427.rc624582681@nixpkgs.nixlore.dev>
+In-Reply-To: <121427.patch.2becf5e47c08@nixpkgs.nixlore.dev>
+References: <121427@nixpkgs.nixlore.dev> <121427.patch.2becf5e47c08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121422#issuecomment-830710419
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121427#discussion_r624582681
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->It's likely a problem with Pantheon / the Qt theme you have enabled. It looks like they try to force the fusion style in the .desktop file, but it doesn't seem to apply confused. 
+> diff --git a/nixos/modules/services/networking/nsd.nix b/nixos/modules/services/networking/nsd.nix
+> @@ -930,20 +928,19 @@ in
+> [...]
+> -        mkdir -m 0700 -p "${stateDir}/private"
+> -        mkdir -m 0700 -p "${stateDir}/tmp"
+> -        mkdir -m 0700 -p "${stateDir}/var"
+> +        install -dm 0700 -o ${username} -g ${username} ${stateDir}/private
+> +        install -dm 0700 -o ${username} -g ${username} ${stateDir}/tmp
+> +        install -dm 0700 -o ${username} -g ${username} ${stateDir}/var
+> +
+> +        chown ${username}:${username} -R "${stateDir}/var"
 
-of course it does not apply. i started it from terminal in the nixpkgs-review shell. when i run `goverlay --style fusion` there, it looks like when i start it from the menu. so, that's fine
+Two lines above, you create `${stateDir}/var` with the right owner and group. Is there a risk that this script is going to run against a state dir that already exists? If so, maybe it's worth adding a comment to explain this `chown`?
 
->Are you using home-manager? If you are then ~/.profile will be read only, so the global enable options won't work. 
-
-yes. so, we need a home-manager option to enable it :D
+Also, this `chown` is happening before the `cat` below. Does that mean `${stateDir}/don't touch anything in here` will have the wrong owner/group?
