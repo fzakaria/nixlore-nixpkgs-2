@@ -1,44 +1,34 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/atd: prefer 'install' over 'mkdir/chmod/chown'
-Date: Sat, 01 May 2021 13:22:51 +0000
-Message-ID: <121394.patch.225d915e5c47@nixpkgs.nixlore.dev>
-In-Reply-To: <121394@nixpkgs.nixlore.dev>
-References: <121394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/wpa_supplicant: prefer 'install' over 'touch/chmod/mkdir/chgrp'
+Date: Sat, 01 May 2021 13:37:32 +0000
+Message-ID: <121395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121394/commits/225d915e5c4766281fa3d11a7dfe603c0adc963b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121395
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think there was a security issue here, but using 'install' is
-preferred.
-
+###### Motivation for this change
 Ref #121293.
----
- nixos/modules/services/scheduling/atd.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/scheduling/atd.nix b/nixos/modules/services/scheduling/atd.nix
-index cefe72b0e999..37f6651ec4cf 100644
---- a/nixos/modules/services/scheduling/atd.nix
-+++ b/nixos/modules/services/scheduling/atd.nix
-@@ -81,14 +81,9 @@ in
-         jobdir=/var/spool/atjobs
-         etcdir=/etc/at
- 
--        for dir in "$spooldir" "$jobdir" "$etcdir"; do
--          if [ ! -d "$dir" ]; then
--              mkdir -p "$dir"
--              chown atd:atd "$dir"
--          fi
--        done
--        chmod 1770 "$spooldir" "$jobdir"
--        ${if cfg.allowEveryone then ''chmod a+rwxt "$spooldir" "$jobdir" '' else ""}
-+        install -dm755 -o atd -g atd "$etcdir"
-+        spool_and_job_dir_perms=${if cfg.allowEveryone then "1777" else "1770"}
-+        install -dm"$spool_and_job_dir_perms" -o atd -g atd "$spooldir" "$jobdir"
-         if [ ! -f "$etcdir"/at.deny ]; then
-             touch "$etcdir"/at.deny
-             chown root:atd "$etcdir"/at.deny
+Untested.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121395
+base-commit: 20935f3e296519a21d195de148b08dc7ccb726cd
