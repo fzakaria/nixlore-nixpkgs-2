@@ -1,39 +1,55 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "river: refactor"
-Date: Sat, 01 May 2021 16:42:26 +0000
-Message-ID: <121405.c830659590@nixpkgs.nixlore.dev>
-In-Reply-To: <121405@nixpkgs.nixlore.dev>
-References: <121405@nixpkgs.nixlore.dev>
+Subject: firefox-esr segfaults when playing media
+Date: Sat, 01 May 2021 16:42:41 +0000
+Message-ID: <121408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121405#issuecomment-830659590
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121408
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121405` at 8776e9a6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- river
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/window-managers/river/default.nix:26:3:
+**Describe the bug**
+https://hydra.nixos.org/build/142427422/nixlog/2
 ```
-   |
-26 |   installPhase = ''
-   |   ^
+machine # [   87.445436] MediaDe~hine #1[1250]: segfault at 0 ip 00007fce8cf2fca9 sp 00007fce6af88e00 error 4 in libmozsandbox.so[7fce8cf25000+f000]
+machine # [   87.449473] Code: 74 13 89 cf 81 e7 00 10 00 00 74 09 80 3a 00 0f 84 cd 00 00 00 48 c7 c3 da ff ff ff 48 85 f6 0f 84 b4 01 00 00 83 f8 9c 74 09 <80> 3a 2f 0f 85 f5 00 00 00 89 cf 81 e7 ff f6 ff ff 0f 84 cf 00 00
 ```
---------
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Run `nix-build ./nixos/release.nix -A tests.firefox-esr.x86_64-linux`
 
-Result of `nixpkgs-review pr 121405` at 8776e9a6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Expected behavior**
+A clear and concise description of what you expected to happen.
 
-  1 package built successfully:
+The test should pass.
 
-- river
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+It hangs forever waiting for audio to happen.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+Recent changes:
+@petabyteboy for Rust #121290
+@mweinelt as maintainer
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - firefox-esr
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/121408
