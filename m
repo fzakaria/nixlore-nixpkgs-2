@@ -1,36 +1,27 @@
-From: "Ethan Edwards" <ethan@ethancedwards.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] piston-cli: 1.2.2 -> 1.3.0
-Date: Sat, 01 May 2021 23:38:05 +0000
-Message-ID: <121448.patch.666b5d8d4d5d@nixpkgs.nixlore.dev>
-In-Reply-To: <121448@nixpkgs.nixlore.dev>
-References: <121448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-pmos-mobile: init at -pmos-2.2.0
+Date: Sat, 01 May 2021 23:38:16 +0000
+Message-ID: <121356.rc624581717@nixpkgs.nixlore.dev>
+In-Reply-To: <121356.patch.e7694bd1f06c@nixpkgs.nixlore.dev>
+References: <121356@nixpkgs.nixlore.dev> <121356.patch.e7694bd1f06c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121448/commits/666b5d8d4d5dbbe6489a4b0deeec8be1acb28729
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121356#discussion_r624581717
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/piston-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/browsers/firefox-pmos-mobile/default.nix b/pkgs/applications/networking/browsers/firefox-pmos-mobile/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +    src = fetchFromGitLab {
+> +      owner = "postmarketOS";
+> +      repo = "mobile-config-firefox";
+> +      rev = version;
+> +      sha256 = "0kqq31h4qdqbn8y65jz27rsn7v85q3bdprdx1fb0c9s3g9lh5zqx";
+> +    };
+> +
+> +    makeFlags = lib.optional (distroName != null) "DISTRO=${distroName}";
 
-diff --git a/pkgs/tools/misc/piston-cli/default.nix b/pkgs/tools/misc/piston-cli/default.nix
-index 73e3ca8d6893..97506c709df1 100644
---- a/pkgs/tools/misc/piston-cli/default.nix
-+++ b/pkgs/tools/misc/piston-cli/default.nix
-@@ -2,11 +2,11 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "piston-cli";
--  version = "1.2.2";
-+  version = "1.3.0";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "hhOistr5lHF6rIuMpudKwSuBQhaQDzTdelAOCjyVQZk=";
-+    sha256 = "XzKXHZHYZRT3t4ZonM+Ngx1jIT1nmz4k34VSw29GFoM=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [ rich prompt_toolkit requests pygments ];
+I don't see a reason to make this overridable. If people want to change it, they should use `overrideAttrs`.
