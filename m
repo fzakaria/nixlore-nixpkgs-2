@@ -1,77 +1,82 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3.pkgs.click-configfile: init at 0.2.3
-Date: Sat, 01 May 2021 12:27:28 +0000
-Message-ID: <121393.patch.958730d586f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] cloudsmith-cli: init at 0.26.0
+Date: Sat, 01 May 2021 12:27:29 +0000
+Message-ID: <121393.patch.4b6685aaccc9@nixpkgs.nixlore.dev>
 In-Reply-To: <121393@nixpkgs.nixlore.dev>
 References: <121393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121393/commits/958730d586f3fdc4bb232fdd03d18679eba7e7d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121393/commits/4b6685aaccc914d5de4384e58d263b5c20c8821a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../click-configfile/default.nix              | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/click-configfile/default.nix
+ .../tools/cloudsmith-cli/default.nix          | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/tools/cloudsmith-cli/default.nix
 
-diff --git a/pkgs/development/python-modules/click-configfile/default.nix b/pkgs/development/python-modules/click-configfile/default.nix
+diff --git a/pkgs/development/tools/cloudsmith-cli/default.nix b/pkgs/development/tools/cloudsmith-cli/default.nix
 new file mode 100644
-index 000000000000..0d87aa890d2a
+index 000000000000..8de2bc1aeed2
 --- /dev/null
-+++ b/pkgs/development/python-modules/click-configfile/default.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, click
-+, six
-+, pytestCheckHook
++++ b/pkgs/development/tools/cloudsmith-cli/default.nix
+@@ -0,0 +1,43 @@
++{ python3
++, lib
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "click-configfile";
-+  version = "0.2.3";
++python3.pkgs.buildPythonApplication rec {
++  pname = "cloudsmith-cli";
++  version = "0.26.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "lb7sE77pUOmPQ8gdzavvT2RAkVWepmKY+drfWTUdkNE=";
++  format = "wheel";
++
++  src = python3.pkgs.fetchPypi {
++    pname = "cloudsmith_cli";
++    inherit format version;
++    sha256 = "c2W5+z+X4oRZxlNhB6for4mN4NeBX9MtEtmXhU5sz4A=";
 +  };
 +
-+  propagatedBuildInputs = [
++  propagatedBuildInputs = with python3.pkgs; [
 +    click
++    click-configfile
++    click-didyoumean
++    click-spinner
++    cloudsmith-api
++    colorama
++    future
++    requests
++    requests_toolbelt
++    semver
++    simplejson
 +    six
++    setuptools # needs pkg_resources
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
++  # Wheels have no tests
++  doCheck = false;
 +
-+  disabledTests = [
-+    "test_configfile__with_unbound_section"
-+    "test_matches_section__with_bad_arg"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Add support for commands that use configuration files to Click";
-+    homepage = "https://github.com/click-contrib/click-configfile";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ jtojnar ];
++  meta = {
++    homepage = "https://help.cloudsmith.io/docs/cli/";
++    description = "Cloudsmith Command Line Interface";
++    maintainers = with lib.maintainers; [ jtojnar ];
++    license = lib.licenses.asl20;
++    platforms = with lib.platforms; unix;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 80c50dca706f..1766cb174b12 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1361,6 +1361,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cca30a5fb1b8..6b68b044ce0d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1256,6 +1256,8 @@ in
  
-   click-completion = callPackage ../development/python-modules/click-completion { };
+   cloud-sql-proxy = callPackage ../tools/misc/cloud-sql-proxy { };
  
-+  click-configfile = callPackage ../development/python-modules/click-configfile { };
++  cloudsmith-cli = callPackage ../development/tools/cloudsmith-cli { };
 +
-   click-datetime = callPackage ../development/python-modules/click-datetime { };
+   codeql = callPackage ../development/tools/analysis/codeql { };
  
-   click-default-group = callPackage ../development/python-modules/click-default-group { };
+   container-linux-config-transpiler = callPackage ../development/tools/container-linux-config-transpiler { };
