@@ -1,15 +1,36 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim fails to build with pynvim-0.4.3
-Date: Sat, 01 May 2021 23:01:51 +0000
-Message-ID: <121438.c830706360@nixpkgs.nixlore.dev>
-In-Reply-To: <121438@nixpkgs.nixlore.dev>
-References: <121438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-bin: rpath pipewire
+Date: Sat, 01 May 2021 23:03:47 +0000
+Message-ID: <121445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121438#issuecomment-830706360
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121445
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should get fixed by #121339
+###### Motivation for this change
+Fixes screensharing on Wayland via pipewire/xdp infrastructure.
+
+###### Things done
+
+I built a similar change by applying an equivalent overlay to my system. Tested screensharing on https://mozilla.github.io/webrtc-landing/gum_test.html within sway.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+r? @lovesegfault
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121445
+base-commit: 2cca79be09cbf2c3c4a6ca5d095b1c60135cafc9
