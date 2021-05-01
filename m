@@ -1,32 +1,56 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kotatogram-desktop: 1.4 -> 1.4.1
-Date: Sat, 01 May 2021 07:33:55 +0000
-Message-ID: <121365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kotatogram-desktop: 1.4 -> 1.4.1
+Date: Sat, 01 May 2021 07:33:56 +0000
+Message-ID: <121365.patch.0425a60e5525@nixpkgs.nixlore.dev>
+In-Reply-To: <121365@nixpkgs.nixlore.dev>
+References: <121365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121365/commits/0425a60e5525d8dcdedc7263cf83a92a55a319e2
 X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/kotatogram/kotatogram-desktop/releases/tag/k1.4.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121365
-base-commit: 85aef7706e35226d572b419971a98cf0d2f22ae6
+ .../telegram/kotatogram-desktop/default.nix               | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+index 2f6594c17659..c88c97705fd9 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+@@ -2,7 +2,7 @@
+ , pkg-config, cmake, ninja, python3, wrapGAppsHook, wrapQtAppsHook
+ , qtbase, qtimageformats, gtk3, libsForQt5, lz4, xxHash
+ , ffmpeg, openalSoft, minizip, libopus, alsaLib, libpulseaudio, range-v3
+-, tl-expected, hunspell, glibmm
++, tl-expected, hunspell, glibmm, webkitgtk
+ # Transitive dependencies:
+ , pcre, xorg, util-linux, libselinux, libsepol, epoxy
+ , at-spi2-core, libXtst, libthai, libdatrie
+@@ -14,13 +14,13 @@ let
+   tg_owt = callPackage ../tdesktop/tg_owt.nix {};
+ in mkDerivation rec {
+   pname = "kotatogram-desktop";
+-  version = "1.4";
++  version = "1.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "kotatogram";
+     repo = "kotatogram-desktop";
+     rev = "k${version}";
+-    sha256 = "0nhyjqxrbqiik4sgzplmpgx8msf8rykjiik0c2zr61rjm4fngkb3";
++    sha256 = "07z56gz3sk45n5j0gw9p9mxrbwixxsmp7lvqc6lqnxmglz6knc1d";
+     fetchSubmodules = true;
+   };
+ 
+@@ -38,7 +38,7 @@ in mkDerivation rec {
+   buildInputs = [
+     qtbase qtimageformats gtk3 libsForQt5.kwayland libsForQt5.libdbusmenu lz4 xxHash
+     ffmpeg openalSoft minizip libopus alsaLib libpulseaudio range-v3
+-    tl-expected hunspell glibmm
++    tl-expected hunspell glibmm webkitgtk
+     tg_owt
+     # Transitive dependencies:
+     pcre xorg.libXdmcp util-linux libselinux libsepol epoxy
