@@ -1,27 +1,15 @@
 From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.notify-py: fix build on Darwin
-Date: Sat, 01 May 2021 21:29:27 +0000
-Message-ID: <120289.rc624568390@nixpkgs.nixlore.dev>
-In-Reply-To: <120289.rc618927128@nixpkgs.nixlore.dev>
-References: <120289@nixpkgs.nixlore.dev> <120289.rc618927128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add instructions for creating package tests
+Date: Sat, 01 May 2021 21:31:02 +0000
+Message-ID: <120534.merged.1619904662@nixpkgs.nixlore.dev>
+In-Reply-To: <120534@nixpkgs.nixlore.dev>
+References: <120534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120289#discussion_r624568390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120534
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/notify-py/default.nix b/pkgs/development/python-modules/notify-py/default.nix
-> @@ -12,22 +13,27 @@ buildPythonPackage rec {
-> [...]
->  
-> -  propagatedBuildInputs = [ alsaUtils libnotify loguru which ];
-> +  propagatedBuildInputs = [ loguru which ]
-> +    ++ lib.optionals stdenv.isLinux [ alsaUtils libnotify ];
->  
-> -  checkInputs = [ alsaUtils libnotify pytest which ];
-> +  checkInputs = [ pytest which ]
-> +    ++ lib.optionals stdenv.isLinux [ alsaUtils libnotify ];
-
-For an example of this, see https://sourcegraph.com/github.com/NixOS/nixpkgs/-/blob/pkgs/development/python-modules/sphinxcontrib-tikz/default.nix#L19-24
+Merged into master as 147c7015836f5d6a4d635ec429ba6b6a512c87b5.
