@@ -1,44 +1,27 @@
-From: "Riey" <creeper844@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kime: 2.5.2 -> 2.5.3
-Date: Sat, 01 May 2021 17:00:17 +0000
-Message-ID: <121410.patch.64042dc2c6c0@nixpkgs.nixlore.dev>
-In-Reply-To: <121410@nixpkgs.nixlore.dev>
-References: <121410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cloudsmith-cli: init at 0.26.0
+Date: Sat, 01 May 2021 17:02:03 +0000
+Message-ID: <121393.rc624536557@nixpkgs.nixlore.dev>
+In-Reply-To: <121393.rc624534832@nixpkgs.nixlore.dev>
+References: <121393@nixpkgs.nixlore.dev> <121393.rc624534832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121410/commits/64042dc2c6c075fa4b537729afa7ed84e1e6e35e
-X-GitHub-Login: Riey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121393#discussion_r624536557
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/kime/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/cloudsmith-api/default.nix b/pkgs/development/python-modules/cloudsmith-api/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +, urllib3
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "cloudsmith-api";
+> +  version = "0.54.15";
+> +
+> +  format = "wheel";
 
-diff --git a/pkgs/tools/inputmethods/kime/default.nix b/pkgs/tools/inputmethods/kime/default.nix
-index 35ed99b5a426..33df3f53e670 100644
---- a/pkgs/tools/inputmethods/kime/default.nix
-+++ b/pkgs/tools/inputmethods/kime/default.nix
-@@ -16,18 +16,18 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "kime";
--  version = "2.5.2";
-+  version = "2.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "Riey";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "10zd4yrqxzxf4nj3b5bsblcmlbqssxqq9pac0misa1g61jdbszj8";
-+    sha256 = "1kjw22hy2x90dc7xfm252v1pdr9x13mpm92rcgfy8zbkiqq242bl";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
--    sha256 = "1bimi7020m7v287bh7via7zm9m7y13d13kqpd772xmpdbwrj8nrl";
-+    sha256 = "05kb9vnifaw01qw5cmdh4wzcf50szb0y00085wx41m8h4f28hfbk";
-   };
- 
-   # Replace autostart path
+In this case, it looks like the tests are just empty classes, probably because the library is just auto-generated from OpenAPI schema.
