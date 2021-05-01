@@ -1,37 +1,30 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] tests.haskell.shellFor: use writeText instead of toFile
-Date: Sat, 01 May 2021 11:27:55 +0000
-Message-ID: <121386.patch.1e3cd67166b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] CODEOWNERS: notify for haskell specific tests
+Date: Sat, 01 May 2021 11:27:56 +0000
+Message-ID: <121386.patch.2426db8eaa99@nixpkgs.nixlore.dev>
 In-Reply-To: <121386@nixpkgs.nixlore.dev>
 References: <121386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121386/commits/1e3cd67166b14cb660ffc41423d8bf2f78e97d96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121386/commits/2426db8eaa9909b0d3d296bcec2d8453d996aa18
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/test/haskell/shellFor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .github/CODEOWNERS | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/test/haskell/shellFor/default.nix b/pkgs/test/haskell/shellFor/default.nix
-index eeab231df402..37ad2e90d89e 100644
---- a/pkgs/test/haskell/shellFor/default.nix
-+++ b/pkgs/test/haskell/shellFor/default.nix
-@@ -1,4 +1,4 @@
--{ lib, haskellPackages, cabal-install }:
-+{ lib, writeText, haskellPackages, cabal-install }:
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index fc116b32d5f3..8c971b3921dd 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -84,6 +84,7 @@
+ /pkgs/development/haskell-modules/default.nix	      @cdepillabout @sternenseemann
+ /pkgs/development/haskell-modules/generic-builder.nix @cdepillabout @sternenseemann
+ /pkgs/development/haskell-modules/hoogle.nix	      @cdepillabout @sternenseemann
++/pkgs/test/haskell	@cdepillabout @sternenseemann
  
- (haskellPackages.shellFor {
-   packages = p: [ p.constraints p.linear ];
-@@ -10,7 +10,7 @@
-     cd "$sourceRoot"
-     tar -xf ${haskellPackages.constraints.src}
-     tar -xf ${haskellPackages.linear.src}
--    cp ${builtins.toFile "cabal.project" "packages: constraints* linear*"} cabal.project
-+    cp ${writeText "cabal.project" "packages: constraints* linear*"} cabal.project
-   '';
-   buildPhase = ''
-     export HOME=$(mktemp -d)
+ # Perl
+ /pkgs/development/interpreters/perl @volth @stigtsp
