@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lean: 3.29.0 -> 3.30.0
-Date: Sat, 01 May 2021 05:51:05 +0000
-Message-ID: <121361.patch.96e1cc0768f3@nixpkgs.nixlore.dev>
-In-Reply-To: <121361@nixpkgs.nixlore.dev>
-References: <121361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zerotierone: 1.6.4 -> 1.6.5
+Date: Sat, 01 May 2021 05:53:38 +0000
+Message-ID: <121362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121361/commits/96e1cc0768f3d53db363977dfb387ff81daaf691
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121362
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/lean/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Bump to latest version: https://github.com/zerotier/ZeroTierOne/releases/tag/1.6.5
 
-diff --git a/pkgs/applications/science/logic/lean/default.nix b/pkgs/applications/science/logic/lean/default.nix
-index 3a0b13d7d09c..aa7fe5ab9147 100644
---- a/pkgs/applications/science/logic/lean/default.nix
-+++ b/pkgs/applications/science/logic/lean/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lean";
--  version = "3.29.0";
-+  version = "3.30.0";
- 
-   src = fetchFromGitHub {
-     owner  = "leanprover-community";
-     repo   = "lean";
-     rev    = "v${version}";
--    sha256 = "sha256-f2Gp76c+4R+ww52f1AyVZqixpei1WZPwr7pfgxMMb9Q=";
-+    sha256 = "sha256-gJhbkl19iilNyfCt2TfPmghYA3yCjg6kS+yk/x/k14Y=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121362
+base-commit: af4d1fae3f088eab84b760215e324be1977cd423
