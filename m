@@ -1,12 +1,12 @@
 From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] Update pkgs/development/interpreters/python/fetch-python-requirements.nix
-Date: Sat, 01 May 2021 19:25:10 +0000
-Message-ID: <121425.patch.e1075db3f664@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] Update pkgs/development/interpreters/python/fetch-python-requirements.nix
+Date: Sat, 01 May 2021 19:25:11 +0000
+Message-ID: <121425.patch.9b217a9535ac@nixpkgs.nixlore.dev>
 In-Reply-To: <121425@nixpkgs.nixlore.dev>
 References: <121425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121425/commits/e1075db3f664ce0a485e7222dbbb40a9596965ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121425/commits/9b217a9535acef984fda0a839b207212beffb4df
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,20 +18,20 @@ Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
  1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/fetch-python-requirements.nix b/pkgs/development/interpreters/python/fetch-python-requirements.nix
-index 34fffe45f1ee..59387fb25c2e 100644
+index 59387fb25c2e..154bdd74596c 100644
 --- a/pkgs/development/interpreters/python/fetch-python-requirements.nix
 +++ b/pkgs/development/interpreters/python/fetch-python-requirements.nix
-@@ -163,7 +163,7 @@ let
-           cd $out
-           for f in $(ls $out); do
-             if [[ "$f" == *.whl ]]; then
--              pname=$(echo "$f" | cut -d "-" -f 1 | sed 's/_/-/' | sed 's/\(.*\)/\L\1/')
-+              pname=$(echo "$f" | cut -d "-" -f 1 | sed -e 's/_/-/' -e 's/\(.*\)/\L\1/')
-             else
-               pname=''${f%-*}
-             fi
-@@ -178,4 +178,3 @@ in
+@@ -141,7 +141,7 @@ let
+ 
+           # wait for proxy to come up
+           while sleep 0.5; do
+-            timeout 5 curl --fail --proxy http://localhost:$proxyPort http://pypi.org 2>/dev/null && break
++            timeout 5 curl -fLsS --proxy http://localhost:$proxyPort http://pypi.org && break
+           done
+ 
+           mkdir $out
+@@ -177,4 +177,3 @@ let
+ in
  
  fetchPythonRequirements
- 
 -
