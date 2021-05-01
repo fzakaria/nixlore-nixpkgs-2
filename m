@@ -1,72 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klibc: 2.0.8 -> 2.0.9
-Date: Sat, 01 May 2021 18:49:39 +0000
-Message-ID: <121417.c830677457@nixpkgs.nixlore.dev>
-In-Reply-To: <121417@nixpkgs.nixlore.dev>
-References: <121417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starship: 0.52.1 -> 0.53.0
+Date: Sat, 01 May 2021 18:50:40 +0000
+Message-ID: <121420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121417#issuecomment-830677457
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121420
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121417` at 6e164521 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  4 packages marked as broken and skipped:
+###### Things done
 
-- linuxPackages-libre.v86d
-- linuxPackages_hardkernel_4_14.v86d
-- linuxPackages_hardkernel_latest.v86d
-- linuxPackages_latest-libre.v86d
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  15 packages built successfully:
-
-- klibc
-- klibcShrunk
-- linuxPackages.v86d (linuxPackages_5_10.v86d)
-- linuxPackages_4_14.v86d
-- linuxPackages_4_19.v86d
-- linuxPackages_4_4.v86d
-- linuxPackages_4_9.v86d
-- linuxPackages_5_11.v86d (linuxPackages_latest.v86d)
-- linuxPackages_5_4.v86d
-- linuxPackages_hardened.v86d
-- linuxPackages_latest_hardened.v86d
-- linuxPackages_lqx.v86d
-- linuxPackages_testing_bcachefs.v86d
-- linuxPackages_xanmod.v86d
-- linuxPackages_zen.v86d
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/os-specific/linux/klibc/default.nix:19:15:
-```
-   |
-19 |   patches = [ ./no-reinstall-kernel-headers.patch ];
-   |               ^
-```
---------
-
-Result of `nixpkgs-review pr 121417` at 6e164521 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- klibc
-- klibcShrunk
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/os-specific/linux/klibc/default.nix:19:15:
-```
-   |
-19 |   patches = [ ./no-reinstall-kernel-headers.patch ];
-   |               ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121420
+base-commit: 4226837368068600e6afd11b5cbc6d586c7b5fa9
