@@ -1,19 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] timeline: init at 2.4.0
-Date: Sat, 01 May 2021 13:44:38 +0000
-Message-ID: <120453.c830635540@nixpkgs.nixlore.dev>
-In-Reply-To: <120453@nixpkgs.nixlore.dev>
-References: <120453@nixpkgs.nixlore.dev>
+Subject: Re: fail2ban cannot find ipset binary
+Date: Sat, 01 May 2021 14:09:25 +0000
+Message-ID: <120338.closed.1619878165@nixpkgs.nixlore.dev>
+In-Reply-To: <120338@nixpkgs.nixlore.dev>
+References: <120338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120453#issuecomment-830635540
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120338
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have rebased and fixed the merge conflict.
-
-Also used it the last days and tested every feature. It works perfectly.
-
-Can we get it merged?
+Closed.
