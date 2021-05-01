@@ -1,23 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ffmpeg_2: mark as insecure
-Date: Sat, 01 May 2021 18:52:03 +0000
-Message-ID: <120582.rc624549916@nixpkgs.nixlore.dev>
-In-Reply-To: <120582.rc624549456@nixpkgs.nixlore.dev>
-References: <120582@nixpkgs.nixlore.dev> <120582.rc624549456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: remove unnecessary patch
+Date: Sat, 01 May 2021 19:00:16 +0000
+Message-ID: <120760.rc624550832@nixpkgs.nixlore.dev>
+In-Reply-To: <120760.rc624544769@nixpkgs.nixlore.dev>
+References: <120760@nixpkgs.nixlore.dev> <120760.rc624544769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120582#discussion_r624549916
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120760#discussion_r624550832
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -17,7 +17,7 @@
->  # Darwin frameworks
->  , Cocoa, darwinFrameworks ? [ Cocoa ]
->  # Inherit generics
-> -, branch, sha256, version, patches ? [], ...
-> +, branch, sha256, version, patches ? [], knownVulnerabilities ? [ ], ...
+> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+> @@ -27,8 +27,6 @@ stdenv.mkDerivation rec {
+>      sha256 = "15r2456g0mlq2q7gh2z52vl6zv6y0z8sdchrs80kg4idqd8sm8fd";
+>    };
+>  
+> -  patches = lib.optional (!stdenv.cc.isClang) ./clang.patch;
 
-Sure,even though I see no value in it.
+Yeah this is what confused me as well, but I've traced back this line through every change to it and its introduction and this seems to be intentional. I also checked that compilation with gcc and this patch actually fails.
