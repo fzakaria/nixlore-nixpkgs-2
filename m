@@ -1,17 +1,19 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/jellyfin: enhanced test
-Date: Sat, 01 May 2021 13:25:20 +0000
-Message-ID: <120548.r649785814@nixpkgs.nixlore.dev>
-In-Reply-To: <120548@nixpkgs.nixlore.dev>
-References: <120548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] timeline: init at 2.4.0
+Date: Sat, 01 May 2021 13:44:38 +0000
+Message-ID: <120453.c830635540@nixpkgs.nixlore.dev>
+In-Reply-To: <120453@nixpkgs.nixlore.dev>
+References: <120453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120548#pullrequestreview-649785814
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120453#issuecomment-830635540
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I have rebased and fixed the merge conflict.
 
-My main concerns are the use of sleeps; on oversubscribed machines 1s may not be enough which will cause the test to fail (and it's a bit brittle anyway)
+Also used it the last days and tested every feature. It works perfectly.
+
+Can we get it merged?
