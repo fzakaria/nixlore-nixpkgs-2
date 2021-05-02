@@ -1,48 +1,36 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pqiv: use ffmpeg4
-Date: Sun, 02 May 2021 09:16:35 +0000
-Message-ID: <121480.patch.527521358749@nixpkgs.nixlore.dev>
-In-Reply-To: <121480@nixpkgs.nixlore.dev>
-References: <121480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.arrow: 1.0.3 -> 1.1.0
+Date: Sun, 02 May 2021 09:24:20 +0000
+Message-ID: <121481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121480/commits/5275213587494515e1d19acfdc051107c176c108
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121481
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See migrate away from ffmpeg_3 #120705.
----
- pkgs/applications/graphics/pqiv/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Previously, a file already existed for the new major version one. A
+later commit pushed the main arrow derivation to this exactly version.
+Thus, two almost identical arrow packages were present.
 
-diff --git a/pkgs/applications/graphics/pqiv/default.nix b/pkgs/applications/graphics/pqiv/default.nix
-index 7948ef0f08c0..f678af706119 100644
---- a/pkgs/applications/graphics/pqiv/default.nix
-+++ b/pkgs/applications/graphics/pqiv/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchFromGitHub, pkg-config
--, ffmpeg_3, gtk3, imagemagick, libarchive, libspectre, libwebp, poppler
-+, ffmpeg, gtk3, imagemagick, libarchive, libspectre, libwebp, poppler
- }:
- 
- stdenv.mkDerivation (rec {
-@@ -14,14 +14,14 @@ stdenv.mkDerivation (rec {
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ ffmpeg_3 gtk3 imagemagick libarchive libspectre libwebp poppler ];
-+  buildInputs = [ ffmpeg gtk3 imagemagick libarchive libspectre libwebp poppler ];
- 
-   prePatch = "patchShebangs .";
- 
-   meta = with lib; {
-     description = "Powerful image viewer with minimal UI";
--    homepage = "http://www.pberndt.com/Programme/Linux/pqiv";
--    license = licenses.gpl3;
-+    homepage = "https://www.pberndt.com/Programme/Linux/pqiv";
-+    license = licenses.gpl3Plus;
-     maintainers = [];
-     platforms = platforms.linux;
-   };
+Thus, next to the version bump, the duplicate package was cleaned up.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121481
+base-commit: d40306b32449e1b38b762831628a982c03b2c126
