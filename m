@@ -1,35 +1,40 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] top-level/coq-packages: remove dontDistribute
-Date: Sun, 02 May 2021 14:02:43 +0000
-Message-ID: <121515.patch.4ec227282685@nixpkgs.nixlore.dev>
-In-Reply-To: <121515@nixpkgs.nixlore.dev>
-References: <121515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fetchPythonRequirements: init (fixed output pypi fetcher)
+Date: Sun, 02 May 2021 14:03:35 +0000
+Message-ID: <121425.c830814648@nixpkgs.nixlore.dev>
+In-Reply-To: <121425@nixpkgs.nixlore.dev>
+References: <121425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121515/commits/4ec2272826852cd7b843e34b113635d193b5b2dd
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121425#issuecomment-830814648
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the GitHub discussion of 527bad18d08b5f6b2c1496e684db0ec16eaf51c3,
-it was decided to allow Hydra to build coqPackages.
----
- pkgs/top-level/coq-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index e533d5aace15..2cd2965fc612 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -122,9 +122,7 @@ in rec {
-   coqPackages_8_11 = mkCoqPackages coq_8_11;
-   coqPackages_8_12 = mkCoqPackages coq_8_12;
-   coqPackages_8_13 = mkCoqPackages coq_8_13;
--  coqPackages = recurseIntoAttrs (lib.mapDerivationAttrset lib.dontDistribute
--    coqPackages_8_11
--  );
-+  coqPackages = recurseIntoAttrs coqPackages_8_11;
-   coq = coqPackages.coq;
- 
- }
+Here an example on how packages could be fetched for multiple different platforms.
+This will produce the same result, no matter which system is used as a build host.
+If the `onlyBinary` flag is removed, evaluation will throw an error for all foreign target systems.
+```nix
+let
+  pkgs = import <nixpkgs> {};
+  systems = {
+    aarch64-linux = "sha256-o+wb3mIQCe2ZTKHAhGGZGB0BafuWyj8URK4UkKLc84w=";
+    x86_64-linux = "sha256-VFnSMol5/HL/fzWIw/HgOXyIETLraw0RPnyC1+L47D4=";
+    x86_64-darwin = "sha256-O0mHqiCNXx947dz36HrqEeRxRoQZAggG9LeSvAbbQng=";
+  };
+  sources = pkgs.lib.mapAttrs (targetSystem: outputHash:
+    pkgs.python38.pkgs.fetchPythonRequirements {
+      inherit targetSystem outputHash;
+      requirements = [ "scipy" ];
+      maxDate = 1619935837;
+      onlyBinary = true;
+    }
+  ) systems;
+in
+[
+  sources.aarch64-linux
+  sources.x86_64-linux
+  sources.x86_64-darwin
+]
+```
