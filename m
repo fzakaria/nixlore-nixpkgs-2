@@ -1,126 +1,255 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] monero-gui: 0.17.1.9 -> 0.17.2.1
-Date: Sun, 02 May 2021 10:13:47 +0000
-Message-ID: <121488.patch.3227f676cb16@nixpkgs.nixlore.dev>
-In-Reply-To: <121488@nixpkgs.nixlore.dev>
-References: <121488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.arrow: 1.0.3 -> 1.1.0
+Date: Sun, 02 May 2021 10:16:31 +0000
+Message-ID: <121481.c830784705@nixpkgs.nixlore.dev>
+In-Reply-To: <121481@nixpkgs.nixlore.dev>
+References: <121481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121488/commits/3227f676cb168b9310b0f386e37ad706c1f84b8c
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121481#issuecomment-830784705
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../blockchains/monero-gui/default.nix        | 26 +++++--------
- .../monero-gui/use-system-libquirc.patch      | 37 +++++++++++++++++++
- 2 files changed, 47 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/applications/blockchains/monero-gui/use-system-libquirc.patch
+Result of `nixpkgs-review pr 121481` at ae70ea32 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/blockchains/monero-gui/default.nix b/pkgs/applications/blockchains/monero-gui/default.nix
-index 5f430bc8869e..47df64b514f1 100644
---- a/pkgs/applications/blockchains/monero-gui/default.nix
-+++ b/pkgs/applications/blockchains/monero-gui/default.nix
-@@ -17,22 +17,15 @@
- 
- with lib;
- 
--let
--  arch = if stdenv.isx86_64  then "x86-64"
--    else if stdenv.isi686    then "i686"
--    else if stdenv.isAarch64 then "armv8-a"
--    else throw "unsupported architecture";
--in
--
- stdenv.mkDerivation rec {
-   pname = "monero-gui";
--  version = "0.17.1.9";
-+  version = "0.17.2.1";
- 
-   src = fetchFromGitHub {
-     owner  = "monero-project";
-     repo   = "monero-gui";
-     rev    = "v${version}";
--    sha256 = "0143mmxk0jfb5pmjlx6v0knvf8v49kmkpjxlp6rw8lwnlf71xadn";
-+    sha256 = "1apjvpvn6hg0k0ak6wpg4prcdcslnb6fqhzzg2p4iy846f0ai9ji";
-   };
- 
-   nativeBuildInputs = [
-@@ -58,7 +51,10 @@ stdenv.mkDerivation rec {
-     chmod -R +w source/monero
-   '';
- 
--  patches = [ ./move-log-file.patch ];
-+  patches = [
-+    ./move-log-file.patch
-+    ./use-system-libquirc.patch
-+  ];
- 
-   postPatch = ''
-     # set monero-gui version
-@@ -69,17 +65,15 @@ stdenv.mkDerivation rec {
-     substituteInPlace src/daemon/DaemonManager.cpp \
-       --replace 'QApplication::applicationDirPath() + "' '"${monero}/bin'
- 
--    # only build external deps, *not* the full monero
-+    # 1: only build external deps, *not* the full monero
-+    # 2: use nixpkgs libraries
-     substituteInPlace CMakeLists.txt \
-       --replace 'add_subdirectory(monero)' \
--                'add_subdirectory(monero EXCLUDE_FROM_ALL)'
--
--    # use nixpkgs quirc
--    substituteInPlace CMakeLists.txt \
-+                'add_subdirectory(monero EXCLUDE_FROM_ALL)' \
-       --replace 'add_subdirectory(external)' ""
-   '';
- 
--  cmakeFlags = [ "-DARCH=${arch}" ];
-+  cmakeFlags = [ "-DARCH=default" ];
- 
-   desktopItem = makeDesktopItem {
-     name = "monero-wallet-gui";
-diff --git a/pkgs/applications/blockchains/monero-gui/use-system-libquirc.patch b/pkgs/applications/blockchains/monero-gui/use-system-libquirc.patch
-new file mode 100644
-index 000000000000..b60057294b10
---- /dev/null
-+++ b/pkgs/applications/blockchains/monero-gui/use-system-libquirc.patch
-@@ -0,0 +1,37 @@
-+diff --git a/src/QR-Code-scanner/CMakeLists.txt b/src/QR-Code-scanner/CMakeLists.txt
-+index 15e288df..2e9b3305 100644
-+--- a/src/QR-Code-scanner/CMakeLists.txt
-++++ b/src/QR-Code-scanner/CMakeLists.txt
-+@@ -1,11 +1,18 @@
-++find_library(QUIRC_LIBRARY quirc REQUIRED)
-++find_path(QUIRC_INCLUDE_DIR quirc.h REQUIRED)
-++
-+ add_library(qrdecoder STATIC
-+     Decoder.cpp
-+ )
-++target_include_directories(qrdecoder
-++    PUBLIC
-++        ${QUIRC_INCLUDE_DIR}
-++)
-+ target_link_libraries(qrdecoder
-+     PUBLIC
-+         Qt5::Gui
-+     PRIVATE
-+-        quirc
-++        ${QUIRC_LIBRARY}
-+ )
-+ 
-+ if(WITH_SCANNER)
-+diff --git a/src/QR-Code-scanner/Decoder.cpp b/src/QR-Code-scanner/Decoder.cpp
-+index 1bb99140..353ca189 100644
-+--- a/src/QR-Code-scanner/Decoder.cpp
-++++ b/src/QR-Code-scanner/Decoder.cpp
-+@@ -30,7 +30,7 @@
-+ 
-+ #include <limits>
-+ 
-+-#include "quirc.h"
-++#include <quirc.h>
-+ 
-+ QrDecoder::QrDecoder()
-+     : m_qr(quirc_new())
+  75 packages marked as broken and skipped:
+
+- bareos
+- belle-sip
+- bonfire
+- cassandra_2_1
+- cassandra_2_2
+- cvc4
+- expliot
+- haskellPackages.linearEqSolver
+- haskellPackages.sbv
+- impressive
+- ...
+
+  9 packages failed to build:
+
+- backblaze-b2 <https://gist.github.com/8a5f37a197e1c99e2f3060db1ece674d>
+- oci-cli <https://gist.github.com/60bdc84275ae29b7d516a66dcb925f51>
+- python38Packages.ics <https://gist.github.com/f8a4b0c66a66bf026360e49e4158e30c>
+- python38Packages.ledgerwallet <https://gist.github.com/c4796c016df8f430331b752f584220a8>
+- python38Packages.qiskit <https://gist.github.com/d7a3ebf35ef1def71e44b4fa07bb386a>
+- python39Packages.ics <https://gist.github.com/2308051fbcb3fab72aaf7eed742d57ae>
+- python39Packages.ledgerwallet <https://gist.github.com/3d713159fc804447ec686899375001d0>
+- python39Packages.qiskit <https://gist.github.com/4f0af2031be7402266a8243d55677861>
+- python39Packages.rainbowstream <https://gist.github.com/250cc8a2547f4cce028f925ed0a1a63c>
+
+  948 packages skipped due to time constraints:
+
+- DisnixWebService
+- R
+- abcl
+- adapta-gtk-theme
+- adoptopenjdk-icedtea-web
+- aiodnsbrute
+- alloy (alloy5)
+- alloy4
+- antlr
+- antlr3 (antlr3_5)
+- ...
+
+  72 packages built successfully:
+
+- black (python38Packages.black)
+- buku
+- cookiecutter (python38Packages.cookiecutter)
+- duplicity
+- gnome-passwordsafe
+- python38Packages.afdko
+- python38Packages.aiohttp
+- python38Packages.aiohttp-cors
+- python38Packages.arrow
+- python38Packages.b2sdk
+- python38Packages.booleanoperations
+- python38Packages.brotlipy
+- python38Packages.construct
+- python38Packages.defcon
+- python38Packages.django-q
+- python38Packages.flask-admin
+- python38Packages.fontmath
+- python38Packages.fontparts
+- python38Packages.fontpens
+- python38Packages.fonttools
+- python38Packages.httpbin
+- python38Packages.hyperkitty
+- python38Packages.inform
+- python38Packages.jinja2_time
+- python38Packages.mutatormath
+- python38Packages.nestedtext
+- python38Packages.nototools
+- python38Packages.pproxy
+- python38Packages.psautohint
+- python38Packages.pykeepass
+- python38Packages.pytenable
+- python38Packages.pytest-httpbin
+- python38Packages.pytest-vcr
+- python38Packages.python-miio
+- python38Packages.qiskit-ibmq-provider
+- python38Packages.rainbowstream
+- python38Packages.restfly
+- python38Packages.snapcast
+- python38Packages.stravalib
+- trezorctl (python38Packages.trezor)
+- python38Packages.ufoprocessor
+- python38Packages.uvloop
+- python38Packages.vcrpy
+- python39Packages.aiohttp
+- python39Packages.arrow
+- python39Packages.b2sdk
+- python39Packages.brotlipy
+- python39Packages.construct
+- python39Packages.cookiecutter
+- python39Packages.django-q
+- python39Packages.flask-admin
+- python39Packages.httpbin
+- python39Packages.hyperkitty
+- python39Packages.inform
+- python39Packages.jinja2_time
+- python39Packages.nestedtext
+- python39Packages.pproxy
+- python39Packages.pykeepass
+- python39Packages.pytenable
+- python39Packages.pytest-httpbin
+- python39Packages.pytest-vcr
+- python39Packages.python-miio
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.restfly
+- python39Packages.snapcast
+- python39Packages.stravalib
+- python39Packages.trezor
+- python39Packages.uvloop
+- python39Packages.vcrpy
+- rapid-photo-downloader
+- topydo
+- watson
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 121481` at ae70ea32 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  40 packages marked as broken and skipped:
+
+- bareos
+- bonfire
+- cassandra_2_1
+- cassandra_2_2
+- hadoop
+- hadoop_2_7
+- hadoop_2_8
+- hadoop_2_9
+- impressive
+- linuxPackages-libre.virtualbox
+- ...
+
+  7 packages failed to build:
+
+- backblaze-b2 <https://gist.github.com/5717b15227ea1389054686ea34b2d758>
+- oci-cli <https://gist.github.com/e5cd3b9adead1110da9fba8bd6693ad4>
+- python38Packages.ics <https://gist.github.com/6d06cf2b80c507489c75e00b3942d853>
+- python38Packages.ledgerwallet <https://gist.github.com/f554088d3c5ffc7ae3612f0ddc8bd0c1>
+- python39Packages.ics <https://gist.github.com/301080114d6708979d457ac0edf1ae0a>
+- python39Packages.ledgerwallet <https://gist.github.com/43ba4a7f5880efbd82fc9ab25f52ad08>
+- python39Packages.rainbowstream <https://gist.github.com/33adeb9b6c81ca7cbb5119f50dea220a>
+
+  1035 packages skipped due to time constraints:
+
+- DisnixWebService
+- R
+- abcl
+- adapta-gtk-theme
+- adoptopenjdk-icedtea-web
+- aiodnsbrute
+- alloy (alloy5)
+- alloy4
+- antlr
+- antlr3 (antlr3_5)
+- ...
+
+  74 packages built successfully:
+
+- black (python38Packages.black)
+- buku
+- cookiecutter (python38Packages.cookiecutter)
+- duplicity
+- gnome-passwordsafe
+- python38Packages.afdko
+- python38Packages.aiohttp
+- python38Packages.aiohttp-cors
+- python38Packages.arrow
+- python38Packages.b2sdk
+- python38Packages.booleanoperations
+- python38Packages.brotlipy
+- python38Packages.construct
+- python38Packages.defcon
+- python38Packages.django-q
+- python38Packages.flask-admin
+- python38Packages.fontmath
+- python38Packages.fontparts
+- python38Packages.fontpens
+- python38Packages.fonttools
+- python38Packages.httpbin
+- python38Packages.hyperkitty
+- python38Packages.inform
+- python38Packages.jinja2_time
+- python38Packages.mutatormath
+- python38Packages.nestedtext
+- python38Packages.nototools
+- python38Packages.pproxy
+- python38Packages.psautohint
+- python38Packages.pykeepass
+- python38Packages.pytenable
+- python38Packages.pytest-httpbin
+- python38Packages.pytest-vcr
+- python38Packages.python-miio
+- python38Packages.qiskit
+- python38Packages.qiskit-ibmq-provider
+- python38Packages.rainbowstream
+- python38Packages.restfly
+- python38Packages.snapcast
+- python38Packages.stravalib
+- trezorctl (python38Packages.trezor)
+- python38Packages.ufoprocessor
+- python38Packages.uvloop
+- python38Packages.vcrpy
+- python39Packages.aiohttp
+- python39Packages.arrow
+- python39Packages.b2sdk
+- python39Packages.brotlipy
+- python39Packages.construct
+- python39Packages.cookiecutter
+- python39Packages.django-q
+- python39Packages.flask-admin
+- python39Packages.httpbin
+- python39Packages.hyperkitty
+- python39Packages.inform
+- python39Packages.jinja2_time
+- python39Packages.nestedtext
+- python39Packages.pproxy
+- python39Packages.pykeepass
+- python39Packages.pytenable
+- python39Packages.pytest-httpbin
+- python39Packages.pytest-vcr
+- python39Packages.python-miio
+- python39Packages.qiskit
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.restfly
+- python39Packages.snapcast
+- python39Packages.stravalib
+- python39Packages.trezor
+- python39Packages.uvloop
+- python39Packages.vcrpy
+- rapid-photo-downloader
+- topydo
+- watson
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
