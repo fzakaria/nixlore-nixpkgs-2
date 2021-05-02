@@ -1,21 +1,33 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kgx-generic: init
-Date: Sun, 02 May 2021 02:14:44 +0000
-Message-ID: <121459.c830727839@nixpkgs.nixlore.dev>
-In-Reply-To: <121459@nixpkgs.nixlore.dev>
-References: <121459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopass: 1.12.5 -> 1.12.6
+Date: Sun, 02 May 2021 02:24:25 +0000
+Message-ID: <121461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121459#issuecomment-830727839
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121461
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From [their README](https://gitlab.gnome.org/ZanderBrown/kgx#packagers):
 
-> Are you a ‘mobile distro’ wanting to ship KGX as your terminal? Great!
->
->We would suggest in such environments you make use of the `-Dgeneric=true` option. This uses an alternative Desktop Entry and icon similar to that of GNOME Terminal (i.e., a generic terminal) which will be more familar for your users
+###### Motivation for this change
+https://github.com/gopasspw/gopass/releases/tag/v1.12.6
 
-So it's a suggestion from upstream.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121461
+base-commit: 9775b39fd45a61c2a53aa6a90485fac8f87ce7c6
