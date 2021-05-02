@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] libsForQt5.quazip: 0.9.1 -> 1.1
-Date: Sun, 02 May 2021 12:08:02 +0000
-Message-ID: <121463.r649909591@nixpkgs.nixlore.dev>
-In-Reply-To: <121463@nixpkgs.nixlore.dev>
-References: <121463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.arrow: 1.0.3 -> 1.1.0
+Date: Sun, 02 May 2021 12:13:27 +0000
+Message-ID: <121481.c830800180@nixpkgs.nixlore.dev>
+In-Reply-To: <121481@nixpkgs.nixlore.dev>
+References: <121481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121463#pullrequestreview-649909591
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121481#issuecomment-830800180
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+I took a look at @r-rmcgibbo's failed builds. Some of them are requiring arrow's older version zero release. Thus, either those packages should be updated or should be using the `2.nix` derivation.
