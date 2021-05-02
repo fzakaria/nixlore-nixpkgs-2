@@ -1,27 +1,34 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] fetchPythonRequirements: init (fixed output pypi fetcher)
-Date: Sun, 02 May 2021 14:01:40 +0000
-Message-ID: <121425.rc624700032@nixpkgs.nixlore.dev>
-In-Reply-To: <121425.rc624695428@nixpkgs.nixlore.dev>
-References: <121425@nixpkgs.nixlore.dev> <121425.rc624695428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] top-level/coq-packages: remove dontDistribute
+Date: Sun, 02 May 2021 14:02:42 +0000
+Message-ID: <121515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121425#discussion_r624700032
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121515
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/fetch-python-requirements.nix b/pkgs/development/interpreters/python/fetch-python-requirements.nix
-> @@ -0,0 +1,181 @@
-> [...]
-> +          HOME=$(pwd) mitmdump \
-> +            --listen-port "$proxyPort" \
-> +            --ignore-hosts '.*files.pythonhosted.org.*'\
-> +            --script ${./filter-pypi-responses.py} &
-> +
-> +          # wait for proxy to come up
-> +          while sleep 0.5; do
-> +            timeout 5 curl --fail --proxy http://localhost:$proxyPort http://pypi.org 2>/dev/null && break
+In the GitHub discussion of 527bad18d08b5f6b2c1496e684db0ec16eaf51c3,
+it was decided to allow Hydra to build coqPackages.
 
-kept only the -fs now, since -L somehow leads to a situation where SSL is required.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121515
+base-commit: d0dc38c19ff3e23c9fbad48939dbd1ba18267924
