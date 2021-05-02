@@ -1,31 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] fetchPythonRequirements: init (fixed output pypi fetcher)
-Date: Sun, 02 May 2021 08:15:15 +0000
-Message-ID: <121425.rc624653154@nixpkgs.nixlore.dev>
-In-Reply-To: <121425.rc624566540@nixpkgs.nixlore.dev>
-References: <121425@nixpkgs.nixlore.dev> <121425.rc624566540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add maintainer scripts for haskell package generation
+Date: Sun, 02 May 2021 08:17:14 +0000
+Message-ID: <121391.rc624653409@nixpkgs.nixlore.dev>
+In-Reply-To: <121391.rc624645489@nixpkgs.nixlore.dev>
+References: <121391@nixpkgs.nixlore.dev> <121391.rc624645489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121425#discussion_r624653154
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121391#discussion_r624653409
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/fetch-python-requirements.nix b/pkgs/development/interpreters/python/fetch-python-requirements.nix
-> @@ -0,0 +1,127 @@
+> diff --git a/maintainers/scripts/haskell/update-stackage.sh b/maintainers/scripts/haskell/update-stackage.sh
+> @@ -0,0 +1,51 @@
 > [...]
-> +          HOME=$(pwd) mitmdump \
-> +            --listen-port "$proxyPort" \
-> +            --ignore-hosts '.*files.pythonhosted.org.*'\
-> +            --script ${./filter-pypi-responses.py} &
-> +
-> +          # wait for proxy to come up
-> +          while sleep 0.5; do
-> +            timeout 5 curl --proxy http://localhost:$proxyPort http://pypi.org 2>/dev/null && break
+> +    -e '/ jailbreak-cabal /d' \
+> +    -e '/ json-autotype/d' \
+> +    -e '/ language-nix /d' \
+> +    -e '/ shake /d' \
+> +    -e '/ ShellCheck /d' \
+> +    -e '/ stack /d' \
+> +    -e '/ weeder /d' \
+> +    < "${tmpfile}.new" > "${tmpfile}"
 
-The `--fail` flag also makes curl exit with an error (22) instead of success (0) if there is an e.g. 404. So it's generally a good thing to use in scripts.
-
-> Also, the errors we are receiving here are connection refused errors which are not affected by this setting anyways.
-
-Ok. I'm just always on the alert when I see curl commands without `--fail`. I would personally add it, for peace of mind :smile:
+We should drop every one of these except the ones that are nixpkgs-related `jailbreak-cabal`, `cabal2nix`, ...
