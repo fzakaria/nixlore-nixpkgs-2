@@ -1,36 +1,33 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mate.mate-session-manager: 1.24.2 -> 1.24.3
-Date: Sun, 02 May 2021 00:45:41 +0000
-Message-ID: <121452.patch.e2160c95cdcf@nixpkgs.nixlore.dev>
-In-Reply-To: <121452@nixpkgs.nixlore.dev>
-References: <121452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxqt.lxqt-powermanagement: 0.17.0 -> 0.17.1
+Date: Sun, 02 May 2021 00:52:53 +0000
+Message-ID: <121453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121452/commits/e2160c95cdcf4d8f24aeb8573ddb4f83baf7556e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121453
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/mate/mate-session-manager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/mate/mate-session-manager/default.nix b/pkgs/desktops/mate/mate-session-manager/default.nix
-index c0cd12bd2732..f790b0f65dc3 100644
---- a/pkgs/desktops/mate/mate-session-manager/default.nix
-+++ b/pkgs/desktops/mate/mate-session-manager/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mate-session-manager";
--  version = "1.24.2";
-+  version = "1.24.3";
- 
-   src = fetchurl {
-     url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1jcb5k2fx2rwwbrslgv1xlzaiwiwjnxjwnp503qf8cg89w69q2vb";
-+    sha256 = "18mhv8dq18hvx28gi88c9499s3s1nsq55m64sas8fqlvnp2sx84h";
-   };
- 
-   patches = [
+Update to version [0.17.1](https://github.com/lxqt/lxqt-powermanagement/releases/tag/0.17.1)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121453
+base-commit: 921460b7157435866255f857a71db325b8828a6c
