@@ -1,36 +1,17 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxc: 4.0.7 -> 4.0.8
-Date: Sun, 02 May 2021 02:47:43 +0000
-Message-ID: <121466.patch.aad3e1bf6f7c@nixpkgs.nixlore.dev>
-In-Reply-To: <121466@nixpkgs.nixlore.dev>
-References: <121466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kgx-generic: init
+Date: Sun, 02 May 2021 02:53:54 +0000
+Message-ID: <121459.c830731171@nixpkgs.nixlore.dev>
+In-Reply-To: <121459@nixpkgs.nixlore.dev>
+References: <121459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121466/commits/aad3e1bf6f7c876a715f8b120cfd2e6bb10eefec
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121459#issuecomment-830731171
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/lxc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> https://gist.github.com/b5c1e4bd963d8a9015c49a3cdc108c33
 
-diff --git a/pkgs/os-specific/linux/lxc/default.nix b/pkgs/os-specific/linux/lxc/default.nix
-index 00822dd6150f..1f5cf028a281 100644
---- a/pkgs/os-specific/linux/lxc/default.nix
-+++ b/pkgs/os-specific/linux/lxc/default.nix
-@@ -9,11 +9,11 @@
- with lib;
- stdenv.mkDerivation rec {
-   pname = "lxc";
--  version = "4.0.7";
-+  version = "4.0.8";
- 
-   src = fetchurl {
-     url = "https://linuxcontainers.org/downloads/lxc/lxc-${version}.tar.gz";
--    sha256 = "0gqfc6nps8ja3iymh1mqbzakrlnzlf4lzfcxawz764w15z0214vl";
-+    sha256 = "16qbmysiyrvb1inbbdr8qwqa0c6h9mwyrbx4ry18x0kvrhmqamdc";
-   };
- 
-   nativeBuildInputs = [
+Very curious build failure. Not entirely sure where the non-determinism came from here (note that `kgx-enums.h` is a Meson-generated file).
