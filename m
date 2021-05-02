@@ -1,42 +1,21 @@
-From: "Alvar Penning" <post@0x21.biz>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pynmea2: 1.17.0 -> 1.18.0
-Date: Sun, 02 May 2021 09:38:39 +0000
-Message-ID: <121484.patch.d16b941d27c3@nixpkgs.nixlore.dev>
-In-Reply-To: <121484@nixpkgs.nixlore.dev>
-References: <121484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] rhash: fix static build
+Date: Sun, 02 May 2021 09:38:45 +0000
+Message-ID: <121483.c830779805@nixpkgs.nixlore.dev>
+In-Reply-To: <121483@nixpkgs.nixlore.dev>
+References: <121483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121484/commits/d16b941d27c3f02e0e2d98ffec2e3efa8a9ca3a4
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121483#issuecomment-830779805
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pynmea2/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pynmea2/default.nix b/pkgs/development/python-modules/pynmea2/default.nix
-index 8bb82fa330a5..4a4fbfd4dc6b 100644
---- a/pkgs/development/python-modules/pynmea2/default.nix
-+++ b/pkgs/development/python-modules/pynmea2/default.nix
-@@ -2,15 +2,17 @@
- 
- buildPythonPackage rec {
-   pname = "pynmea2";
--  version = "1.17.0";
-+  version = "1.18.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0x5xrk51dpzsvky1ncikadm80a44a82j3mjjykmhmx7jddc5qh9d";
-+    sha256 = "1b94lhpbgvnknb563dlwvs5vkk7w3ma54sj614ynh2dzgqrd6h73";
-   };
- 
-   checkInputs = [ pytestCheckHook ];
- 
-+  pythonImportsCheck = [ "pynmea2" ];
-+
-   meta = {
-     homepage = "https://github.com/Knio/pynmea2";
-     description = "Python library for the NMEA 0183 protcol";
+cc @Ericson2314 , my current issue is `ar: command not found`, looks like `pkgsStatic.stdenv.cc.bintools.bintools` exports commands that have the targetPrefix on each of them.
+```
+$ ls $(nix-build -A pkgsStatic.stdenv.cc.bintools.bintools)/bin
+x86_64-unknown-linux-musl-addr2line  x86_64-unknown-linux-musl-c++filt  x86_64-unknown-linux-musl-gprof   x86_64-unknown-linux-musl-ld.gold  x86_64-unknown-linux-musl-objdump  x86_64-unknown-linux-musl-size
+x86_64-unknown-linux-musl-ar         x86_64-unknown-linux-musl-dwp      x86_64-unknown-linux-musl-ld      x86_64-unknown-linux-musl-nm       x86_64-unknown-linux-musl-ranlib   x86_64-unknown-linux-musl-strings
+x86_64-unknown-linux-musl-as         x86_64-unknown-linux-musl-elfedit  x86_64-unknown-linux-musl-ld.bfd  x86_64-unknown-linux-musl-objcopy  x86_64-unknown-linux-musl-readelf  x86_64-unknown-linux-musl-strip
+```
