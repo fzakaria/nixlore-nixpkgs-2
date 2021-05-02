@@ -1,31 +1,26 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs/top-level: init expression for haskell-updates jobset
-Date: Sun, 02 May 2021 13:33:49 +0000
-Message-ID: <121407.rc624696091@nixpkgs.nixlore.dev>
-In-Reply-To: <121407.rc624681349@nixpkgs.nixlore.dev>
-References: <121407@nixpkgs.nixlore.dev> <121407.rc624681349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] TEST: reformat all nix files with nixpkgs-fmt
+Date: Sun, 02 May 2021 13:37:43 +0000
+Message-ID: <121490.c830811125@nixpkgs.nixlore.dev>
+In-Reply-To: <121490@nixpkgs.nixlore.dev>
+References: <121490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121407#discussion_r624696091
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121490#issuecomment-830811125
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-> @@ -0,0 +1,209 @@
-> [...]
-> +        # haskell packages maintained by @peti
-> +        # imported from the old hydra jobset
-> +        jobs.haskellPackages.hopenssl
-> +        jobs.haskellPackages.hsemail
-> +        jobs.haskellPackages.hsyslog
-> +      ];
-> +    };
-> +    maintained = pkgs.releaseTools.aggregate {
+The commit message for the main commit here is crucial documentation that can't be changed afterwards; it is therefore critical to get this right. I'd propose something like:
 
-We talked about this shortly in our meeting today:
+> treewide: format with nixpkgs-fmt
+> 
+> If you are seeing this in git blame, you have not set up .git-blame-ignore-revs properly. To do this, you need to run the following command once:
+> 
+>     git config blame.ignoreRevsFile .git-blame-ignore-revs
+> 
+> This should work with all local tools.
+> For more information see [INFO URL].
 
-This is an aggregate job that contains all Haskell packages that have maintainer.  If one of these packages is not building, then we should mark the package as `broken` and leave the maintainer as-is.  We also need to ping them on the PR for the `haskell-updates` branch so that they have time to fix the problem.  
-
-We agreed that we need to give the maintainers at least 7 days to fix their packages before we mark them broken and merge `haskell-updates` into `master`.
+The info URL is so we can give more information in the future.
