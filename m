@@ -1,36 +1,67 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/postfix: fix compatibility level
-Date: Sun, 02 May 2021 21:51:51 +0000
-Message-ID: <121540.patch.649672e76e50@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/rspamd: increase memory
+Date: Sun, 02 May 2021 21:51:52 +0000
+Message-ID: <121540.patch.a6fb22a68997@nixpkgs.nixlore.dev>
 In-Reply-To: <121540@nixpkgs.nixlore.dev>
 References: <121540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121540/commits/649672e76e507440259a158d564b7a6185179ef9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121540/commits/a6fb22a689978e1695d27fc5ebf14ef67786c8f9
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Postfix has started outputting an error on startup that it can't parse
-the compatibility level 9999.
+rspamd seems to be consuming more memory now sometimes, causing OOMs in
+the test.
 
-Instead, just set the compatibility level to be identical to the current
-version, which seems to be the (new) intent for the compatibility level.
+Increase the memory given to these VMs to make the tests pass more
+reliably.
 ---
- nixos/modules/services/mail/postfix.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/rspamd.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-index 8e5bed5fcb87..35639e1bbc83 100644
---- a/nixos/modules/services/mail/postfix.nix
-+++ b/nixos/modules/services/mail/postfix.nix
-@@ -773,7 +773,7 @@ in
+diff --git a/nixos/tests/rspamd.nix b/nixos/tests/rspamd.nix
+index f0ccfe7ea0e6..3fd55444fd8a 100644
+--- a/nixos/tests/rspamd.nix
++++ b/nixos/tests/rspamd.nix
+@@ -25,6 +25,7 @@ let
+     machine = {
+       services.rspamd.enable = true;
+       networking.enableIPv6 = enableIPv6;
++      virtualisation.memorySize = 1024;
+     };
+     testScript = ''
+       start_all()
+@@ -68,6 +69,7 @@ in
+           group = "rspamd";
+         }];
+       };
++      virtualisation.memorySize = 1024;
+     };
+ 
+     testScript = ''
+@@ -116,6 +118,7 @@ in
+           '';
          };
+       };
++      virtualisation.memorySize = 1024;
+     };
  
-       services.postfix.config = (mapAttrs (_: v: mkDefault v) {
--        compatibility_level  = "9999";
-+        compatibility_level  = pkgs.postfix.version;
-         mail_owner           = cfg.user;
-         default_privs        = "nobody";
- 
+     testScript = ''
+@@ -221,6 +224,7 @@ in
+           rspamd_logger.infox(rspamd_config, 'Work dammit!!!')
+         '';
+       };
++      virtualisation.memorySize = 1024;
+     };
+     testScript = ''
+       ${initMachine}
+@@ -287,6 +291,7 @@ in
+         postfix.enable = true;
+         workers.rspamd_proxy.type = "rspamd_proxy";
+       };
++      virtualisation.memorySize = 1024;
+     };
+     testScript = ''
+       ${initMachine}
