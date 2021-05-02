@@ -1,17 +1,32 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] backblaze-b2: 2.1.0 -> 2.4.0
-Date: Sun, 02 May 2021 09:33:03 +0000
-Message-ID: <121250.c830779152@nixpkgs.nixlore.dev>
-In-Reply-To: <121250@nixpkgs.nixlore.dev>
-References: <121250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] rhash: fix static build
+Date: Sun, 02 May 2021 09:35:57 +0000
+Message-ID: <121483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121250#issuecomment-830779152
-X-GitHub-Login: vojta001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121483
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh @fabaff I incorporated your suggestions.
+###### Motivation for this change
+Trying to get `pkgsStatic.cmake` to work. Probably not totally necessary for actual builds, since `nativeBuildInputs = [ cmake ];` seems to pull in the non-static version. But thought it would just be a good exercise to see if I could get it to build.
 
-Note that I am not in the maintainers file yet, so the maintainer field of rst2ansi is invalid. I have opened several PRs at the same time and they're kinda competing for adding me to the maintainers file. I may either cherry pick the commit to this PR as well, or we may wait for #121212, which may be merged in soon.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121483
+base-commit: c576998594b4b8790f291d17fa92d499d1dc5d42
