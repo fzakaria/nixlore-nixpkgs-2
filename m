@@ -1,29 +1,32 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS needs tests for booting from a clean root partition
-Date: Sun, 02 May 2021 12:46:10 +0000
-Message-ID: <121505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pywizlight: 0.4.6 -> 0.4.7
+Date: Sun, 02 May 2021 12:47:18 +0000
+Message-ID: <121506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121505
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121506
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As mentioned in https://github.com/NixOS/nixpkgs/pull/112823#issuecomment-828150507, NixOS needs tests to ensure that any directory which it stores state in between reboots are part of `pathsNeededForBoot`, to ensure they don't get mounted late (causing that state to go unused by the init scripts).
+###### Motivation for this change
+Update to latest upstream release 0.4.7
 
-**What should not happen:**
+###### Things done
 
-1. Init scripts create an empty `/foo`, building initial state from that
-2. `/foo` gets mounted, hiding its at-boot contents
-3. The user runs `nixos-rebuild`, causing the activation script to run
-4. The activation script writes state to `/foo`
-5. The user reboots, causing the at-boot `/foo` to be lost if using [Impermanence](https://github.com/nix-community/impermanence), or following [Erase your darlings ](https://grahamc.com/blog/erase-your-darlings) or [tmpfs as root](https://elis.nu/blog/2020/05/nixos-tmpfs-as-root/)
-6. Init scripts create an empty `/foo`, building initial state from that
-
-**Possibly relevant people:**
-
-@grahamc, @talyz, @etu
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/121505
+GitHub: https://github.com/NixOS/nixpkgs/pull/121506
+base-commit: bc33b23cd057f13060e69cc65157b233d7be7fc0
