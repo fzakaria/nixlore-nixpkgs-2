@@ -1,26 +1,31 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] backblaze-b2: 2.1.0 -> 2.4.0
-Date: Sun, 02 May 2021 08:45:53 +0000
-Message-ID: <121250.rc624657114@nixpkgs.nixlore.dev>
-In-Reply-To: <121250.rc624036579@nixpkgs.nixlore.dev>
-References: <121250@nixpkgs.nixlore.dev> <121250.rc624036579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metadata-cleaner: 1.0.4 -> 1.0.5
+Date: Sun, 02 May 2021 08:55:34 +0000
+Message-ID: <121478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121250#discussion_r624657114
-X-GitHub-Login: vojta001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121478
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1688,7 +1688,13 @@ in
->  
->    b3sum = callPackage ../tools/security/b3sum {};
->  
-> -  backblaze-b2 = callPackage ../development/tools/backblaze-b2 { };
-> +  backblaze-b2 = callPackage ../development/tools/backblaze-b2 {
-> +    python3Packages = python3Packages.override {
-> +      overrides = self: super: {
-> +        arrow = python3Packages.callPackage ../development/python-modules/arrow/2.nix { };
+###### Motivation for this change
 
-Thanks to pointing this out. I'm still learning the correct approach .
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121478
+base-commit: c576998594b4b8790f291d17fa92d499d1dc5d42
