@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/swap: add discardPolicy option
-Date: Sun, 02 May 2021 03:00:37 +0000
-Message-ID: <107728.c830731655@nixpkgs.nixlore.dev>
-In-Reply-To: <107728@nixpkgs.nixlore.dev>
-References: <107728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovftool: init at 4.4.1
+Date: Sun, 02 May 2021 20:01:36 +0000
+Message-ID: <107599.rc624747366@nixpkgs.nixlore.dev>
+In-Reply-To: <107599.rc620123755@nixpkgs.nixlore.dev>
+References: <107599@nixpkgs.nixlore.dev> <107599.rc620123755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107728#issuecomment-830731655
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107599#discussion_r624747366
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/virtualization/ovftool/default.nix b/pkgs/tools/virtualization/ovftool/default.nix
+> @@ -0,0 +1,229 @@
+> [...]
+> +      libgoogleurl.so.59 \
+> +      libssoclient.so \
+> +      libvim-types.so libvmacore.so libvmomi.so
+> +
+> +    # ovftool specifically wants 1.0.2 but our libcrypto is named 1.0.0
+> +    ln -s "${openssl_1_0_2.out}/lib/libcrypto.so" \
+> +      "$out/lib/$pname/libcrypto.so.1.0.2"
+> +    ln -s "${openssl_1_0_2.out}/lib/libssl.so" \
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/511
+openssl_1_0_2 does not appear to have .lib on latest master
