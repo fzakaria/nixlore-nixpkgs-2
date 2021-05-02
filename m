@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.authcaptureproxy: init at 0.4.2
-Date: Sun, 02 May 2021 01:51:20 +0000
-Message-ID: <113855.closed.1619920280@nixpkgs.nixlore.dev>
-In-Reply-To: <113855@nixpkgs.nixlore.dev>
-References: <113855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformio: 5.0.4 -> 5.1.1
+Date: Sun, 02 May 2021 12:16:09 +0000
+Message-ID: <114014.c830800539@nixpkgs.nixlore.dev>
+In-Reply-To: <114014@nixpkgs.nixlore.dev>
+References: <114014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113855
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114014#issuecomment-830800539
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@SuperSandro2000: Would you please take another look? Thanks!
