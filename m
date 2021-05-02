@@ -1,19 +1,19 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "reedrw" <reedrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-pmos-mobile: init at -pmos-2.2.0
-Date: Sat, 01 May 2021 23:57:12 +0000
-Message-ID: <121356.c830711317@nixpkgs.nixlore.dev>
-In-Reply-To: <121356@nixpkgs.nixlore.dev>
-References: <121356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piston-cli: 1.2.2 -> 1.3.0
+Date: Sun, 02 May 2021 00:04:19 +0000
+Message-ID: <121448.c830712237@nixpkgs.nixlore.dev>
+In-Reply-To: <121448@nixpkgs.nixlore.dev>
+References: <121448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121356#issuecomment-830711317
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121448#issuecomment-830712237
+X-GitHub-Login: reedrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda 
+Result of `nixpkgs-review pr 121448` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> Why don't we call the package `mobile-config-firefox`? That's what the AUR and postmarketOS do: https://repology.org/project/mobile-config-firefox/versions.
+  1 package built:
 
-It's the config itself rather than the wrapped browser with the `firefox` executable. Here I call it `mobile-config-firefox` as well but don't expose it in `all-packages` as it's not meant to be consumed alone.
+- piston-cli
