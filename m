@@ -1,25 +1,42 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunvox: fix hash, unmark as broken
-Date: Sun, 02 May 2021 17:17:24 +0000
-Message-ID: <121462.c830841472@nixpkgs.nixlore.dev>
-In-Reply-To: <121462@nixpkgs.nixlore.dev>
-References: <121462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python-language-server: 2020-06-19 -> 2020-10-08
+Date: Sun, 02 May 2021 17:30:45 +0000
+Message-ID: <121522.c830843171@nixpkgs.nixlore.dev>
+In-Reply-To: <121522@nixpkgs.nixlore.dev>
+References: <121522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121462#issuecomment-830841472
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121522#issuecomment-830843171
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you do any research why the hash changed? Is it intentional? Is it a reproducibility issue because the archive is generated on the fly? Until there isn't an answer for that question or a diff that there is nothing weird happening I don't feel comfortable merging this.
+Result of `nixpkgs-review pr 121522` at f68ecfc7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-i detailed the reason for the change in the commit message.
+  1 package built successfully:
 
-> Also the maintainer did not react/notice even two months after the merge which means the person is not very active.
+- python-language-server
 
-lots of people do not track unstable or don't update all the time. regardless, you failed to notify them of the change, which still makes it your fault.
+  2 suggestions:
 
-> New contributors are inheriently less experienced which means mistakes are more likely to happen and when they slip review 
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-are you calling yourself a new contributor here? because if so, you should give up your commit rights because you clearly shouldn't have them if you're avoiding blame in this way. you're the one who made a giant pr with lots of completely unrelated change and merged it without review. nobody else did that.
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/development/dotnet-modules/python-language-server/default.nix:64:3:
+```
+   |
+64 |   buildPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/dotnet-modules/python-language-server/default.nix:80:3:
+```
+   |
+80 |   installPhase = ''
+   |   ^
+```
