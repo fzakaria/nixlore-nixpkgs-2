@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: location.provider = "geoclue2" / services.geoclue2 is hitting daily limit exceeted
-Date: Sun, 02 May 2021 13:05:39 +0000
-Message-ID: <110031.closed.1619960739@nixpkgs.nixlore.dev>
-In-Reply-To: <110031@nixpkgs.nixlore.dev>
-References: <110031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
+Date: Sun, 02 May 2021 16:13:39 +0000
+Message-ID: <109561.rc624718603@nixpkgs.nixlore.dev>
+In-Reply-To: <109561.rc624654851@nixpkgs.nixlore.dev>
+References: <109561@nixpkgs.nixlore.dev> <109561.rc624654851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110031
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r624718603
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/misc/matrix-dendrite.nix b/nixos/modules/services/misc/matrix-dendrite.nix
+> @@ -0,0 +1,162 @@
+> [...]
+> +    };
+> +    tlsCert = lib.mkOption {
+> +      type = lib.types.nullOr lib.types.path;
+> +      example = "/var/lib/matrix-dendrite/server.cert";
+> +      default = null;
+> +      description = ''
+> +        The path to the TLS certificate. Will use pre-existing cert
+> +        if cfg.generateTls is not set true.
+
+Done
