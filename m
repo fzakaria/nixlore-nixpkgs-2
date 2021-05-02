@@ -1,17 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] fetchPythonRequirements: init (fixed output pypi fetcher)
-Date: Sun, 02 May 2021 08:08:32 +0000
-Message-ID: <121425.c830769108@nixpkgs.nixlore.dev>
-In-Reply-To: <121425@nixpkgs.nixlore.dev>
-References: <121425@nixpkgs.nixlore.dev>
+Date: Sun, 02 May 2021 08:13:12 +0000
+Message-ID: <121425.rc624652871@nixpkgs.nixlore.dev>
+In-Reply-To: <121425.rc624554335@nixpkgs.nixlore.dev>
+References: <121425@nixpkgs.nixlore.dev> <121425.rc624554335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121425#issuecomment-830769108
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121425#discussion_r624652871
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can understand the convenience, however, I do not think we should have this in Nixpkgs. The problem with this, as well as the Rust and Go examples you gave, is that the semantics to fetch the artifacts not trivial is. It won't be trivial to put items in a cache, so Nix can then fetch from them. For reproducibility this aspect is important as well. It is also the reason the Rust and Go functions should be replaced with those that have simpler fetching semantics.
+> diff --git a/pkgs/development/interpreters/python/fetch-python-requirements.nix b/pkgs/development/interpreters/python/fetch-python-requirements.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +
+> +        outputHashMode = "recursive";
+> +        outputHashAlgo = "sha256";
+> +        inherit outputHash;
+> +
+> +        nativeBuildInputs = with python3.pkgs; [ pythonWithMitmproxy pythonPip curl cacert ];
+> +
+> +        phases = [ "buildPhase" ];
 
-There are some topics regarding this on this tracker and on Discourse.
+fixed in 147d9a50ffe51e7fa1b853001c17d23079926ad1
