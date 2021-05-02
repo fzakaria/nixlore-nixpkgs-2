@@ -1,17 +1,17 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcloud: fix runtime dependencies
-Date: Sun, 02 May 2021 11:34:22 +0000
-Message-ID: <121495.r649906826@nixpkgs.nixlore.dev>
-In-Reply-To: <121495@nixpkgs.nixlore.dev>
-References: <121495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] libsForQt5.quazip: 0.9.1 -> 1.1
+Date: Sun, 02 May 2021 11:34:27 +0000
+Message-ID: <121463.r649906835@nixpkgs.nixlore.dev>
+In-Reply-To: <121463@nixpkgs.nixlore.dev>
+References: <121463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121495#pullrequestreview-649906826
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121463#pullrequestreview-649906835
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
+I'd suggest to look at the teamspeak client (I'm not using it, but can imagine that some people use it). Otherwise, looks good to me.
