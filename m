@@ -1,27 +1,33 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add maintainer scripts for haskell package generation
-Date: Sun, 02 May 2021 08:17:14 +0000
-Message-ID: <121391.rc624653409@nixpkgs.nixlore.dev>
-In-Reply-To: <121391.rc624645489@nixpkgs.nixlore.dev>
-References: <121391@nixpkgs.nixlore.dev> <121391.rc624645489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] makemkv: switch from ffmpeg_3 to ffmpeg
+Date: Sun, 02 May 2021 08:23:13 +0000
+Message-ID: <121475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121391#discussion_r624653409
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121475
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/update-stackage.sh b/maintainers/scripts/haskell/update-stackage.sh
-> @@ -0,0 +1,51 @@
-> [...]
-> +    -e '/ jailbreak-cabal /d' \
-> +    -e '/ json-autotype/d' \
-> +    -e '/ language-nix /d' \
-> +    -e '/ shake /d' \
-> +    -e '/ ShellCheck /d' \
-> +    -e '/ stack /d' \
-> +    -e '/ weeder /d' \
-> +    < "${tmpfile}.new" > "${tmpfile}"
+###### Motivation for this change
 
-We should drop every one of these except the ones that are nixpkgs-related `jailbreak-cabal`, `cabal2nix`, ...
+Tested by ripping a title from an Blu-Ray. See #120705.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121475
+base-commit: cd38f395de78e28c1fd812e304596dec191e3a83
