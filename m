@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/radicale: add settings option
-Date: Sun, 02 May 2021 08:20:25 +0000
-Message-ID: <120440.c830770630@nixpkgs.nixlore.dev>
-In-Reply-To: <120440@nixpkgs.nixlore.dev>
-References: <120440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvpn3: init at 13_beta
+Date: Sun, 02 May 2021 10:25:29 +0000
+Message-ID: <120352.c830786021@nixpkgs.nixlore.dev>
+In-Reply-To: <120352@nixpkgs.nixlore.dev>
+References: <120352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120440#issuecomment-830770630
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120352#issuecomment-830786021
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I suggest the following: We remove the old package versions from Nixpkgs since keeping them gives a sense of them still being supported. In the NixOS service, we add an assertion that checks whether `package` is set by hand in case `system.stateVersion` is not recent enough.
-
-I would really appreciate some feedback on this.
+To be honest this PR should probably be maintained by someone that actually uses and knows well openvpn3. I'll make it as draft until either someone accepts to maintain it or someone finds what's wrong.
