@@ -1,17 +1,15 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Status of macOS
-Date: Sat, 01 May 2021 14:55:09 +0000
-Message-ID: <116341.c830645107@nixpkgs.nixlore.dev>
+Date: Sun, 02 May 2021 21:16:19 +0000
+Message-ID: <116341.c830873338@nixpkgs.nixlore.dev>
 In-Reply-To: <116341@nixpkgs.nixlore.dev>
 References: <116341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116341#issuecomment-830645107
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116341#issuecomment-830873338
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does anybody know what broke [`darwin.network_cmds`](https://github.com/NixOS/nixpkgs/blob/be598f39803a654d4c4c811bcfd531600e0ff5c0/pkgs/os-specific/darwin/apple-source-releases/network_cmds/default.nix), see Issue https://github.com/NixOS/nixpkgs/issues/118195?
-
-This is needed for this pr https://github.com/NixOS/nixpkgs/pull/106465 and possibly related to https://github.com/NixOS/nixpkgs/issues/119866.
+Copying my earlier [comment](https://github.com/NixOS/nixpkgs/issues/119866#issuecomment-830871795) I think 54c7a0f42287f63c2db8086a8ad46ac981364378 is the culprit. Looks like there's already a PR to fix this: #121527
