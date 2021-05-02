@@ -1,48 +1,49 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] ideamaker: mark as broken
-Date: Sun, 02 May 2021 02:27:38 +0000
-Message-ID: <121463.patch.1d00429e5930@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] all-packages: remove quazip_qt4
+Date: Sun, 02 May 2021 02:27:39 +0000
+Message-ID: <121463.patch.de536ac410ed@nixpkgs.nixlore.dev>
 In-Reply-To: <121463@nixpkgs.nixlore.dev>
 References: <121463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121463/commits/1d00429e59300942c7c74d69c18a91be1f9ca66b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121463/commits/de536ac410ed16664dca0f076348e8b03344f0d9
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This just segfaults on startup for me.
 ---
- pkgs/applications/misc/ideamaker/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/misc/ideamaker/default.nix b/pkgs/applications/misc/ideamaker/default.nix
-index 7b2eeec292bf..1996ba5c1ea0 100644
---- a/pkgs/applications/misc/ideamaker/default.nix
-+++ b/pkgs/applications/misc/ideamaker/default.nix
-@@ -9,7 +9,7 @@
- , libcork
- , makeDesktopItem
- , qt5
--, quazip_qt4
-+, quazip
- , zlib
- }:
- stdenv.mkDerivation rec {
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-     libcork
-     qt5.qtbase
-     qt5.qtserialport
--    quazip_qt4
-+    quazip
-     zlib
-   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b485168c6ecd..7f314fe974cd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8229,16 +8229,10 @@ in
  
-@@ -73,5 +73,6 @@ stdenv.mkDerivation rec {
-     license = licenses.unfree;
-     platforms = [ "x86_64-linux" ];
-     maintainers = with maintainers; [ lovesegfault ];
-+    broken = true;  # Segfaults on startup.
-   };
- }
+   screen-message = callPackage ../tools/X11/screen-message { };
+ 
+-  screencloud = callPackage ../applications/graphics/screencloud {
+-    quazip = quazip_qt4;
+-  };
++  screencloud = libsForQt5.callPackage ../applications/graphics/screencloud { };
+ 
+   screenkey = callPackage ../applications/video/screenkey { };
+ 
+-  quazip_qt4 = libsForQt5.quazip.override {
+-    qtbase = qt4;
+-  };
+-
+   scfbuild = python3.pkgs.callPackage ../tools/misc/scfbuild { };
+ 
+   scriptaculous = callPackage ../development/libraries/scriptaculous { };
+@@ -23918,7 +23912,7 @@ in
+ 
+   id3v2 = callPackage ../applications/audio/id3v2 { };
+ 
+-  ideamaker = callPackage ../applications/misc/ideamaker { };
++  ideamaker = libsForQt5.callPackage ../applications/misc/ideamaker { };
+ 
+   ifenslave = callPackage ../os-specific/linux/ifenslave { };
+ 
