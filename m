@@ -1,8 +1,8 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] TEST: reformat all nix files with nixpkgs-fmt
-Date: Sun, 02 May 2021 14:18:15 +0000
-Message-ID: <121490.closed.1619965095@nixpkgs.nixlore.dev>
+Date: Sun, 02 May 2021 14:18:18 +0000
+Message-ID: <121490.reopened.1619965098@nixpkgs.nixlore.dev>
 In-Reply-To: <121490@nixpkgs.nixlore.dev>
 References: <121490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
