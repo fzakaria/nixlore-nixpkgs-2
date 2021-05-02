@@ -1,41 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] authenticator: init at 4.0.3
-Date: Sun, 02 May 2021 22:50:18 +0000
-Message-ID: <121542.rc624792769@nixpkgs.nixlore.dev>
-In-Reply-To: <121542.patch.96567bb1ff10@nixpkgs.nixlore.dev>
-References: <121542@nixpkgs.nixlore.dev> <121542.patch.96567bb1ff10@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libubox, ubus, uci, netifd: update
+Date: Sun, 02 May 2021 22:57:08 +0000
+Message-ID: <121543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121542#discussion_r624792769
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121543
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/authenticator/default.nix b/pkgs/applications/misc/authenticator/default.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +    # See https://gitlab.gnome.org/World/Authenticator/-/blob/master/build-aux/com.belmoussaoui.Authenticator.Devel.json
-> +    (gst_all_1.gst-plugins-good.overrideAttrs (old: {
-> +      patches = [
-> +        #(fetchpatch {
-> +        #  url = "https://gitlab.gnome.org/World/Authenticator/-/raw/master/build-aux/767.patch";
-> +        #  sha256 = "1g3zkfs248p8wvrvplwrl38vylqsafv6vapfr1nj5kg7ndfrgilf";
-> +        #})
-> +        ./767.patch
+These packages originating from OpenWRT don't see regular releases, so
+this bumps them to their latest commits.
 
-Even though these are exactly the same, `fetchpatch` fails with
-```
-can't find file to patch at input line 807
-Perhaps you used the wrong -p or --strip option?
-The text leading up to this was:
---------------------------
-|--- a/ext/gtk/gtkconfig.h
-|+++ b/ext/gtk/gtkconfig.h
---------------------------
-File to patch:
-Skip this patch? [y]
-Skipping patch.
-1 out of 1 hunk ignored
-```
-Does `fetchpatch` not support creating files?
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121543
+base-commit: 212c4e8f7327324debecb32dc773bbadda08c3d8
