@@ -1,92 +1,25 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim, neovimUtils, neovim-qt: drop python2 support
-Date: Sun, 02 May 2021 17:12:00 +0000
-Message-ID: <121339.c830840716@nixpkgs.nixlore.dev>
-In-Reply-To: <121339@nixpkgs.nixlore.dev>
-References: <121339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunvox: fix hash, unmark as broken
+Date: Sun, 02 May 2021 17:17:24 +0000
+Message-ID: <121462.c830841472@nixpkgs.nixlore.dev>
+In-Reply-To: <121462@nixpkgs.nixlore.dev>
+References: <121462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121339#issuecomment-830840716
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121462#issuecomment-830841472
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully this is just me doing it wrong, but I can't seem to get this to work in my home-manager config.
-```nix
-{
-  programs.neovim = {
-    enable = true;
-    package = (import (builtins.fetchTarball {
-      url =
-        "https://github.com/mweinelt/nixpkgs/archive/b91ddf1960e1c825a9bcddcbfa67d4eae0e1b971.tar.gz";
-      sha256 = "0jdw4j0r6fkqhqaac5gr4i5nq35pm49wh98idzckrzhsg5h1b7yn";
-    }) { config = { allowUnfree = true; }; }).neovim-unwrapped;
-    extraConfig = ''
-      if (has("nvim"))
-        "For Neovim 0.1.3 and 0.1.4 < https://github.com/neovim/neovim/pull/2198 >
-        let $NVIM_TUI_ENABLE_TRUE_COLOR=1
-      endif
+> Did you do any research why the hash changed? Is it intentional? Is it a reproducibility issue because the archive is generated on the fly? Until there isn't an answer for that question or a diff that there is nothing weird happening I don't feel comfortable merging this.
 
-      "For Neovim > 0.1.5 and Vim > patch 7.4.1799 < https://github.com/vim/vim/commit/61be73bb0f965a895bfb064ea3e55476ac175162 >
-      "Based on Vim patch 7.4.1770 (`guicolors` option) < https://github.com/vim/vim/commit/8a633e3427b47286869aa4b96f2bfc1fe65b25cd >
-      " < https://github.com/neovim/neovim/wiki/Following-HEAD#20160511 >
-      if (has("termguicolors"))
-        set termguicolors
-      endif
+i detailed the reason for the change in the commit message.
 
-      filetype plugin indent on
-      syntax on
-      set tabstop=4 shiftwidth=4 expandtab
-      set clipboard+=unnamedplus
-    '';
-    extraPython3Packages = (ps: with ps; [ black isort pylint ]);
-    plugins = with pkgs.vimPlugins; [
-      vim-nix
-      coc-nvim
-      coc-css
-      coc-explorer
-      coc-git
-      coc-go
-      coc-html
-      coc-json
-      coc-prettier
-      coc-pyright
-      coc-rust-analyzer
-      coc-tsserver
-      coc-yaml
-      {
-        plugin = vim-autoformat;
-        # https://github.com/Chiel92/vim-autoformat/blob/master/plugin/defaults.vim
-        config = ''
-          let g:formatters_javascript = ['prettier']
-          let g:formatters_json = ['prettier']
-          let g:formatters_python = ['black']
-          let g:formatters_typescript = ['prettier']
-          let g:formatters_yaml = ['prettier']
-        '';
-      }
-      {
-        plugin = vim-one;
-        config = ''
-          set background=dark
-          colorscheme one
-        '';
-      }
-      vim-lastplace
-    ];
-    viAlias = true;
-    vimAlias = true;
-    vimdiffAlias = true;
-    withNodeJs = true;
-    withPython3 = true;
-  };
-}
-```
-I still end up with:
-```text
-unpacking channels...
-error: pynvim-0.4.3 not supported for interpreter python2.7
-(use '--show-trace' to show detailed location information)
-```
-It seems it should be using the package from your branch since it checks the sha256.
+> Also the maintainer did not react/notice even two months after the merge which means the person is not very active.
+
+lots of people do not track unstable or don't update all the time. regardless, you failed to notify them of the change, which still makes it your fault.
+
+> New contributors are inheriently less experienced which means mistakes are more likely to happen and when they slip review 
+
+are you calling yourself a new contributor here? because if so, you should give up your commit rights because you clearly shouldn't have them if you're avoiding blame in this way. you're the one who made a giant pr with lots of completely unrelated change and merged it without review. nobody else did that.
