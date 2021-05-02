@@ -1,74 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub: build PVH variant of Grub2 for Xen
-Date: Sun, 02 May 2021 14:47:26 +0000
-Message-ID: <121514.c830820748@nixpkgs.nixlore.dev>
-In-Reply-To: <121514@nixpkgs.nixlore.dev>
-References: <121514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tela-icon-theme: format slightly differently
+Date: Sun, 02 May 2021 14:49:55 +0000
+Message-ID: <121519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121514#issuecomment-830820748
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121519
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121514` at 718005e1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages failed to build:
+This change is intended to cause the package hash to change, to work around a bug in Hydra that's causing the nixos-unstable channel advancement to fail (due to an invalid .ls file).
 
-- grub2_pvhgrub_image <https://gist.github.com/327162c41ad284b50017f692bf6c2f7a>
-- grub2_xen_pvh <https://gist.github.com/02544d4ca855ae0729aa9f1e9af4f06b>
+###### Things done
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
---------
-
-Result of `nixpkgs-review pr 121514` at 718005e1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- grub2_pvhgrub_image
-- grub2_xen_pvh
-
-  4 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/tools/misc/grub/2.0x.nix:65:5:
-```
-   |
-65 |     ./fix-bash-completion.patch
-   |     ^
-```
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license.
-
-Near pkgs/tools/misc/grub/pvhgrub_image/default.nix:32:3:
-```
-   |
-32 |   meta = with lib; {
-   |   ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/tools/misc/grub/pvhgrub_image/default.nix:32:3:
-```
-   |
-32 |   meta = with lib; {
-   |   ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-libtool is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/tools/misc/grub/2.0x.nix:77:3:
-```
-   |
-77 |   buildInputs = [ ncurses libusb-compat-0_1 freetype lvm2 fuse libtool ]
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121519
+base-commit: 1b10b0d57979cc289c69301d754838a1c8562f43
