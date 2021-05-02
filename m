@@ -1,47 +1,74 @@
-From: "Alvar Penning" <post@0x21.biz>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.arrow: 1.0.3 -> 1.1.0
-Date: Sun, 02 May 2021 09:24:21 +0000
-Message-ID: <121481.patch.c0c73a208203@nixpkgs.nixlore.dev>
-In-Reply-To: <121481@nixpkgs.nixlore.dev>
-References: <121481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mujs: 1.1.1 -> 1.1.2
+Date: Sun, 02 May 2021 09:29:22 +0000
+Message-ID: <121479.c830778748@nixpkgs.nixlore.dev>
+In-Reply-To: <121479@nixpkgs.nixlore.dev>
+References: <121479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121481/commits/c0c73a2082033d8ed1778976886a78b3fe677d17
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121479#issuecomment-830778748
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/arrow/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 121479` at 3266b763 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/arrow/default.nix b/pkgs/development/python-modules/arrow/default.nix
-index 159ef917f521..d47dd61c3d47 100644
---- a/pkgs/development/python-modules/arrow/default.nix
-+++ b/pkgs/development/python-modules/arrow/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage rec {
-   pname = "arrow";
--  version = "1.0.3";
-+  version = "1.1.0";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "399c9c8ae732270e1aa58ead835a79a40d7be8aa109c579898eb41029b5a231d";
-+    sha256 = "1n2vzyrirfj7fp0zn6iipm3i8bch0g4m14z02nrvlyjiyfmi7zmq";
-   };
- 
-   postPatch = ''
-@@ -41,6 +41,8 @@ buildPythonPackage rec {
-     "test_parse_tz_name_zzz"
-   ];
- 
-+  pythonImportsCheck = [ "arrow" ];
-+
-   meta = with lib; {
-     description = "Python library for date manipulation";
-     homepage = "https://github.com/crsmithdev/arrow";
+  1 package skipped due to time constraints:
+
+- plex-mpv-shim
+
+  18 packages built successfully:
+
+- anki
+- ankisyncd
+- celluloid
+- curseradio
+- hydrus
+- jellyfin-mpv-shim
+- jftui
+- minitube
+- mnemosyne
+- mpc-qt
+- mpv-unwrapped
+- mpvScripts.mpris
+- mujs
+- python38Packages.mpv
+- python39Packages.mpv
+- qimgv
+- somafm-cli
+- sublime-music
+
+--------
+
+Result of `nixpkgs-review pr 121479` at 3266b763 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages skipped due to time constraints:
+
+- plex-media-player
+- plex-mpv-shim
+
+  22 packages built successfully:
+
+- anki
+- ankisyncd
+- celluloid
+- curseradio
+- haruna
+- hydrus
+- jellyfin-media-player
+- jellyfin-mpv-shim
+- jftui
+- minitube
+- mnemosyne
+- mpc-qt
+- mpv
+- mpv-unwrapped
+- mpvScripts.mpris
+- mujs
+- python38Packages.mpv
+- python39Packages.mpv
+- qimgv
+- somafm-cli
+- sublime-music
+- ytfzf
