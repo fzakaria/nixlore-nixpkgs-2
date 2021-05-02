@@ -1,45 +1,32 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphene: fix build by allowing newer versions of aniso8601
-Date: Sun, 02 May 2021 20:59:41 +0000
-Message-ID: <121537.patch.742adf762b6b@nixpkgs.nixlore.dev>
-In-Reply-To: <121537@nixpkgs.nixlore.dev>
-References: <121537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rq: fix compilation by disabling '-Werror'
+Date: Sun, 02 May 2021 21:04:14 +0000
+Message-ID: <121536.c830871675@nixpkgs.nixlore.dev>
+In-Reply-To: <121536@nixpkgs.nixlore.dev>
+References: <121536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121537/commits/742adf762b6b45f1da95de64941ad7c1b89f1e01
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121536#issuecomment-830871675
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All tests seem to pass, which gives some confidence that this is ok.
----
- pkgs/development/python-modules/graphene/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Result of `nixpkgs-review pr 121536` at 2ebe6cdb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/graphene/default.nix b/pkgs/development/python-modules/graphene/default.nix
-index 2839fc337cd8..be2cc808eb0d 100644
---- a/pkgs/development/python-modules/graphene/default.nix
-+++ b/pkgs/development/python-modules/graphene/default.nix
-@@ -11,6 +11,7 @@
- , pytest-mock
- , pytz
- , snapshottest
-+, fetchpatch
- }:
- 
- buildPythonPackage rec {
-@@ -24,6 +25,13 @@ buildPythonPackage rec {
-     sha256 = "sha256-bVCCLPnV5F8PqLMg3GwcpwpGldrxsU+WryL6gj6y338=";
-   };
- 
-+  # Allow later aniso8601 releases
-+  # https://github.com/graphql-python/graphene/pull/1331
-+  patches = [ (fetchpatch {
-+    url = "https://github.com/graphql-python/graphene/commit/26b16f75b125e35eeb2274b7be503ec29f2e8a45.patch";
-+    sha256 = "qm96pNOoxPieEy1CFZpa2Mx010pY3QU/vRyuL0qO3Tk=";
-+  }) ];
-+
-   propagatedBuildInputs = [
-     aniso8601
-     graphql-core
+  1 package built successfully:
+
+- rq
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/build-support/rust/default.nix:133:3:
+```
+    |
+133 |   configurePhase = args.configurePhase or ''
+    |   ^
+```
