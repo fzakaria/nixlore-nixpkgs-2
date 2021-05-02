@@ -1,17 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: add support for JACK audio
-Date: Fri, 30 Apr 2021 22:25:30 +0000
-Message-ID: <114704.c830432942@nixpkgs.nixlore.dev>
-In-Reply-To: <114704@nixpkgs.nixlore.dev>
-References: <114704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openjfx-modular-sdk, openjfx-sdk: add OpenJFX SDK
+Date: Sun, 02 May 2021 07:13:50 +0000
+Message-ID: <114559.rc624645284@nixpkgs.nixlore.dev>
+In-Reply-To: <114559.rc619907156@nixpkgs.nixlore.dev>
+References: <114559@nixpkgs.nixlore.dev> <114559.rc619907156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114704#issuecomment-830432942
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114559#discussion_r624645284
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Look up how to use a checkout (in this case @cstrahan 's 63fbef3bda14797bb44375482a17fee770a069f5) from a git repo as your nixpkgs.
+> diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
+> @@ -15,8 +15,8 @@ let
+>      version = "${major}${update}-${build}";
+>  
+>      src = fetchurl {
 
-But for broader appeal we should look at merging this, though I think we should consider enabling it just for `qemu_full`.
+Fixed.
