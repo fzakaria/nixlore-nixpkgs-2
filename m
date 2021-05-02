@@ -1,39 +1,39 @@
-From: "georgyo" <georgyo@users.noreply.github.com>
+From: "George Shammas" <george@shamm.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] citrix_workspace: fix build / add mesa dependency
-Date: Sun, 02 May 2021 12:25:13 +0000
-Message-ID: <121501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] citrix_workspace: fix build / add mesa dependency
+Date: Sun, 02 May 2021 12:25:14 +0000
+Message-ID: <121501.patch.dc9e5ac607f4@nixpkgs.nixlore.dev>
+In-Reply-To: <121501@nixpkgs.nixlore.dev>
+References: <121501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121501/commits/dc9e5ac607f4d3b41c07e70bec6830159a415b74
 X-GitHub-Login: georgyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A recent change in nixpkgs has made several binary packages break because they are now unable to find libraries from mesa.
-```
-       > autoPatchelfHook could not satisfy dependency libdrm.so.2 wanted by /nix/store/9zdaircmn2pin0918xr220rwvmvjzgnx-citrix-workspace-21.3.0.38/opt/citrix-icaclient/cef/libcef.so
-       > autoPatchelfHook could not satisfy dependency libgbm.so.1 wanted by /nix/store/9zdaircmn2pin0918xr220rwvmvjzgnx-citrix-workspace-21.3.0.38/opt/citrix-icaclient/cef/libcef.so
-       > Add the missing dependencies to the build inputs or set autoPatchelfIgnoreMissingDeps=true
-       For full logs, run 'nix log /nix/store/9asvd7b0acw7fksap12q6hkgpyahvlsj-citrix-workspace-21.3.0.38.drv'.
-```
-This PR just fixes the build.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121501
-base-commit: f587042bb90c109e7b8bb7fc0def2576d87c8681
+ .../networking/remote/citrix-workspace/generic.nix             | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/remote/citrix-workspace/generic.nix b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+index 35faeb20b751..8b1ef3c5863f 100644
+--- a/pkgs/applications/networking/remote/citrix-workspace/generic.nix
++++ b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, requireFile, makeWrapper, autoPatchelfHook, wrapGAppsHook, which, more
+ , file, atk, alsaLib, cairo, fontconfig, gdk-pixbuf, glib, gnome3, gtk2-x11, gtk3
+ , heimdal, krb5, libsoup, libvorbis, speex, openssl, zlib, xorg, pango, gtk2
+-, gnome2, nss, nspr, gtk_engines, freetype, dconf, libpng12, libxml2
++, gnome2, mesa, nss, nspr, gtk_engines, freetype, dconf, libpng12, libxml2
+ , libjpeg, libredirect, tzdata, cacert, systemd, libcxxabi, libcxx, e2fsprogs, symlinkJoin
+ , libpulseaudio, pcsclite
+ 
+@@ -84,6 +84,7 @@ stdenv.mkDerivation rec {
+     libsoup
+     libvorbis
+     libxml2
++    mesa
+     nspr
+     nss
+     openssl'
