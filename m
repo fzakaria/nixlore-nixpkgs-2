@@ -1,31 +1,56 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glances: 3.1.6.2 -> 3.1.7
-Date: Sun, 02 May 2021 17:08:47 +0000
-Message-ID: <121525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glances: 3.1.6.2 -> 3.1.7
+Date: Sun, 02 May 2021 17:08:48 +0000
+Message-ID: <121525.patch.501956b985e6@nixpkgs.nixlore.dev>
+In-Reply-To: <121525@nixpkgs.nixlore.dev>
+References: <121525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121525/commits/501956b985e6be807fa2208dd587022c22973784
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121525
-base-commit: e3ad419b87019f7a3cbfd8c8cda88b104a0c7c9b
+ pkgs/applications/system/glances/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/system/glances/default.nix b/pkgs/applications/system/glances/default.nix
+index e41d9bee5b4b..c142ba12bc27 100644
+--- a/pkgs/applications/system/glances/default.nix
++++ b/pkgs/applications/system/glances/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonApplication rec {
+   pname = "glances";
+-  version = "3.1.6.2";
++  version = "3.1.7";
+   disabled = isPyPy;
+ 
+   src = fetchFromGitHub {
+     owner = "nicolargo";
+     repo = "glances";
+     rev = "v${version}";
+-    sha256 = "sha256-6vxJKIwMKz8KQn10aOzqXhVBDfBLylw925hR1hWP7/A=";
++    sha256 = "sha256-82ZD32dqRYGbGM/uyaJ5VqVZbhDZthiEcTihkV43JOU=";
+   };
+ 
+   # Some tests fail in the sandbox (they e.g. require access to /sys/class/power_supply):
+@@ -45,15 +45,11 @@ buildPythonApplication rec {
+     py-cpuinfo
+   ] ++ lib.optional stdenv.isLinux hddtemp;
+ 
+-  preConfigure = ''
+-    sed -i 's/data_files\.append((conf_path/data_files.append(("etc\/glances"/' setup.py;
+-  '';
+-
+   meta = with lib; {
+     homepage = "https://nicolargo.github.io/glances/";
+     description = "Cross-platform curses-based monitoring tool";
+     changelog = "https://github.com/nicolargo/glances/releases/tag/v${version}";
+-    license = licenses.lgpl3;
++    license = licenses.lgpl3Only;
+     maintainers = with maintainers; [ jonringer primeos koral ];
+   };
+ }
