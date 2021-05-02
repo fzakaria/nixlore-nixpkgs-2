@@ -1,53 +1,36 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcpreplay: 4.3.3 -> 4.3.4
-Date: Sun, 02 May 2021 08:39:50 +0000
-Message-ID: <121477.patch.f50700dfecaa@nixpkgs.nixlore.dev>
-In-Reply-To: <121477@nixpkgs.nixlore.dev>
-References: <121477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fetchPythonRequirements: init (fixed output pypi fetcher)
+Date: Sun, 02 May 2021 08:43:59 +0000
+Message-ID: <121425.c830773389@nixpkgs.nixlore.dev>
+In-Reply-To: <121425@nixpkgs.nixlore.dev>
+References: <121425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121477/commits/f50700dfecaa2f58f4bc27ab3ec10b33f153775e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121425#issuecomment-830773389
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/appneta/tcpreplay/releases/tag/v4.3.4
----
- pkgs/tools/networking/tcpreplay/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+> I mean like, hash was generated on `x86_64-linux`, and a mac user tried to use it, they would likely get a hash-mismatch on non-pure python wheels.
 
-diff --git a/pkgs/tools/networking/tcpreplay/default.nix b/pkgs/tools/networking/tcpreplay/default.nix
-index a33bb4865687..ed83e4d45549 100644
---- a/pkgs/tools/networking/tcpreplay/default.nix
-+++ b/pkgs/tools/networking/tcpreplay/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tcpreplay";
--  version = "4.3.3";
-+  version = "4.3.4";
- 
-   src = fetchurl {
-     url = "https://github.com/appneta/tcpreplay/releases/download/v${version}/tcpreplay-${version}.tar.gz";
--    sha256 = "1plgjm3dr9rr5q71s7paqk2wgrvkihbk2yrf9g3zaks3m750497d";
-+    sha256 = "sha256-7gZTEIBsIuL9NvAU4euzMbmKfsTblY6Rw9nL2gZA2Sw=";
-   };
- 
-   buildInputs = [ libpcap ]
-@@ -27,13 +27,9 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "A suite of utilities for editing and replaying network traffic";
--    homepage = "http://tcpreplay.appneta.com/";
--    license = with licenses; [ bsd3 gpl3 ];
-+    homepage = "https://tcpreplay.appneta.com/";
-+    license = with licenses; [ bsdOriginalUC gpl3Only ];
-     maintainers = with maintainers; [ eleanor ];
-     platforms = platforms.unix;
--    knownVulnerabilities = [
--      "CVE-2020-24265" # https://github.com/appneta/tcpreplay/issues/616
--      "CVE-2020-24266" # https://github.com/appneta/tcpreplay/issues/617
--    ];
-   };
- }
+Pip allows to set `--platform` which we can use to make the output independent of the buildPlatform.
+This only works for wheel releases, though.
+Please see bda06302cd1454488fb6c31b0ff74cefaee0f83e (EDIT: and 4ecd8cbad23f66fb96ff27436cf3abe381c4e22d). I added two arguments `targetSystem` and `binaryOnly`.
+`targetSystem` is intended to receive a constant string like "x86_64-linux".
+It refuses to evaluate if targetPlatform != buildPlatform to prevent the scenario you mentioned.
+
+Only if `binaryOnly = true` is set, it allows to evaluate on a buildPlatform other than the targetPlatform. In this case, the correct pip flags are set so the fetcher result will be independent of the buildPlatform.
+
+
+> This is fantastic! Implementation and trade-offs with FOD are LGTM to me.
+> 
+> I mostly have a question: is it possible to use `pip wheel` instead of `pip download` here?
+
+I guess we could, but as of my understanding, the more logic we put into a FOD, the higher the risk of irreproducible results. I think the fetcher should only contain the minimum logic that get's the files downloaded. Everything else should happen in later phases.
+
+
+
+> I can understand the convenience, however, I do not think we should have this in Nixpkgs. The problem with this, as well as the Rust and Go examples you gave, is that the semantics to fetch the artifacts not trivial is. It won't be trivial to put items in a cache, so Nix can then fetch from them. For reproducibility this aspect is important as well. It is also the reason the Rust and Go functions should be replaced with those that have simpler fetching semantics.
+
+I can see that using that fetcher for packages in nixpkgs might not be the way to go. But if it is useful for downstream scenarios, wouldn't nixpkgs still be a good place to maintain this? Or would you be worried about it slowly creeping in over time, since people see it is there? We could make a comment in the docs: "Do not commit derivations to nixpkgs which use this function."
