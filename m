@@ -1,39 +1,45 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pianobar: use ffmpeg4
-Date: Sun, 02 May 2021 10:07:41 +0000
-Message-ID: <121486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pianobar: use ffmpeg4
+Date: Sun, 02 May 2021 10:07:42 +0000
+Message-ID: <121486.patch.885caf29af32@nixpkgs.nixlore.dev>
+In-Reply-To: <121486@nixpkgs.nixlore.dev>
+References: <121486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121486/commits/885caf29af3271199e99a8f4df0240508b28b927
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 See migrate away from ffmpeg_3 #120705.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- pianobar
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121486
-base-commit: c576998594b4b8790f291d17fa92d499d1dc5d42
+ pkgs/applications/audio/pianobar/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/audio/pianobar/default.nix b/pkgs/applications/audio/pianobar/default.nix
+index 0abc933d6286..c5ef0352503f 100644
+--- a/pkgs/applications/audio/pianobar/default.nix
++++ b/pkgs/applications/audio/pianobar/default.nix
+@@ -1,16 +1,17 @@
+-{ fetchurl, lib, stdenv, pkg-config, libao, json_c, libgcrypt, ffmpeg_3, curl }:
++{ fetchurl, lib, stdenv, pkg-config, libao, json_c, libgcrypt, ffmpeg, curl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "pianobar-2020.11.28";
++  pname = "pianobar";
++  version = "2020.11.28";
+ 
+   src = fetchurl {
+-    url = "http://6xq.net/projects/pianobar/${name}.tar.bz2";
++    url = "https://6xq.net/projects/pianobar/${pname}-${version}.tar.bz2";
+     sha256 = "1znlwybfpxsjqr1jmr8j0ci8wzmpzmk2yxb0qcx9w9a8nnbgnfv5";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+-    libao json_c libgcrypt ffmpeg_3 curl
++    libao json_c libgcrypt ffmpeg curl
+   ];
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
