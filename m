@@ -1,27 +1,15 @@
-From: "Fresheyeball" <Fresheyeball@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add build target support
-Date: Sun, 02 May 2021 19:33:47 +0000
-Message-ID: <120249.rc624743927@nixpkgs.nixlore.dev>
-In-Reply-To: <120249.rc623898244@nixpkgs.nixlore.dev>
-References: <120249@nixpkgs.nixlore.dev> <120249.rc623898244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-full: add vulkan and glslang features
+Date: Sun, 02 May 2021 22:27:05 +0000
+Message-ID: <120482.c830916765@nixpkgs.nixlore.dev>
+In-Reply-To: <120482@nixpkgs.nixlore.dev>
+References: <120482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120249#discussion_r624743927
-X-GitHub-Login: Fresheyeball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120482#issuecomment-830916765
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
-> @@ -196,6 +196,16 @@ rec {
-> [...]
-> +  /* Set a specific build target instead of compiling all targets in the package.
-> +   * For example, imagine we have a .cabal file with a library, and 2 executables "dev" and "server".
-> +   * We can build only "server" and not wait on the compilation of "dev" by using setBuildTarget as follows:
-> +   *
-> +   *   setBuildTarget (callCabal2nix "thePackageName" thePackageSrc {}) "server"
-> +   *
-> +   */
-> +  setBuildTargets = drv: xs: overrideCabal drv (drv: { buildTarget = lib.concatStringsSep " " xs; });
-
-It has been working correctly for libraries
+Where's the ofborg output? I'm not familiar with it.
