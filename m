@@ -1,54 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pytmx: 3.24.0 -> 3.25.0
-Date: Sun, 02 May 2021 10:17:20 +0000
-Message-ID: <121485.c830784822@nixpkgs.nixlore.dev>
-In-Reply-To: <121485@nixpkgs.nixlore.dev>
-References: <121485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trivy: 0.17.1 -> 0.17.2
+Date: Sun, 02 May 2021 10:18:10 +0000
+Message-ID: <121489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121485#issuecomment-830784822
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121489
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121485` at 10525ace run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built successfully:
+Bump trivy to `0.17.2`
 
-- python38Packages.pytmx
-- python39Packages.pytmx
+###### Things done
 
-  1 suggestion:
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/pytmx/default.nix:31:5:
-```
-   |
-31 |     license = licenses.lgpl3;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 121485` at 10525ace run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.pytmx
-- python39Packages.pytmx
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/pytmx/default.nix:31:5:
-```
-   |
-31 |     license = licenses.lgpl3;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121489
+base-commit: c576998594b4b8790f291d17fa92d499d1dc5d42
