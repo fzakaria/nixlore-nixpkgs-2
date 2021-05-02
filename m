@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim, neovimUtils, neovim-qt: drop python2 support
-Date: Sun, 02 May 2021 16:42:42 +0000
-Message-ID: <121339.c830836834@nixpkgs.nixlore.dev>
-In-Reply-To: <121339@nixpkgs.nixlore.dev>
-References: <121339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fetchPythonRequirements: init (fixed output pypi fetcher)
+Date: Sun, 02 May 2021 16:51:06 +0000
+Message-ID: <121425.c830837911@nixpkgs.nixlore.dev>
+In-Reply-To: <121425@nixpkgs.nixlore.dev>
+References: <121425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121339#issuecomment-830836834
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121425#issuecomment-830837911
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added three asserts/throws, can you check whether that is sufficient?
-
-Also extended the release notes for vims python2 support drop with neovim.
-
-Both as fixups, will squash them before merge.
+Another potential issue is that pypi has been known to remove versions of package to prevent "future installations" from receiving a bad release. Good in intention, but would break reproducibility for us as well.
