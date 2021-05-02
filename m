@@ -1,17 +1,17 @@
-From: "c0deaddict" <c0deaddict@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glcontext: init at 2.3.3 and add as moderngl dep
-Date: Sun, 02 May 2021 12:22:43 +0000
-Message-ID: <121439.r649910815@nixpkgs.nixlore.dev>
-In-Reply-To: <121439@nixpkgs.nixlore.dev>
-References: <121439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy-podcast: init at 3.0.0
+Date: Sun, 02 May 2021 12:23:47 +0000
+Message-ID: <121392.r649910893@nixpkgs.nixlore.dev>
+In-Reply-To: <121392@nixpkgs.nixlore.dev>
+References: <121392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121439#pullrequestreview-649910815
-X-GitHub-Login: c0deaddict
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121392#pullrequestreview-649910893
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Looks pretty good already. Can you fix up two more things?
 
-Reviewed-by: c0deaddict <c0deaddict@users.noreply.github.com>
+The maintainer-list change should be its own commit, since it relates to another file in the repository. And the tests change can be squashed into the package commit itself.
