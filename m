@@ -1,35 +1,53 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tcpreplay: 4.3.3 -> 4.3.4
-Date: Sun, 02 May 2021 08:39:49 +0000
-Message-ID: <121477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tcpreplay: 4.3.3 -> 4.3.4
+Date: Sun, 02 May 2021 08:39:50 +0000
+Message-ID: <121477.patch.f50700dfecaa@nixpkgs.nixlore.dev>
+In-Reply-To: <121477@nixpkgs.nixlore.dev>
+References: <121477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121477/commits/f50700dfecaa2f58f4bc27ab3ec10b33f153775e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/appneta/tcpreplay/releases/tag/v4.3.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I did not test whether it actually works.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121477
-base-commit: 049850341e5cb5d551ccc73c0e3ba69892c6c44a
+ pkgs/tools/networking/tcpreplay/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/networking/tcpreplay/default.nix b/pkgs/tools/networking/tcpreplay/default.nix
+index a33bb4865687..ed83e4d45549 100644
+--- a/pkgs/tools/networking/tcpreplay/default.nix
++++ b/pkgs/tools/networking/tcpreplay/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tcpreplay";
+-  version = "4.3.3";
++  version = "4.3.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/appneta/tcpreplay/releases/download/v${version}/tcpreplay-${version}.tar.gz";
+-    sha256 = "1plgjm3dr9rr5q71s7paqk2wgrvkihbk2yrf9g3zaks3m750497d";
++    sha256 = "sha256-7gZTEIBsIuL9NvAU4euzMbmKfsTblY6Rw9nL2gZA2Sw=";
+   };
+ 
+   buildInputs = [ libpcap ]
+@@ -27,13 +27,9 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "A suite of utilities for editing and replaying network traffic";
+-    homepage = "http://tcpreplay.appneta.com/";
+-    license = with licenses; [ bsd3 gpl3 ];
++    homepage = "https://tcpreplay.appneta.com/";
++    license = with licenses; [ bsdOriginalUC gpl3Only ];
+     maintainers = with maintainers; [ eleanor ];
+     platforms = platforms.unix;
+-    knownVulnerabilities = [
+-      "CVE-2020-24265" # https://github.com/appneta/tcpreplay/issues/616
+-      "CVE-2020-24266" # https://github.com/appneta/tcpreplay/issues/617
+-    ];
+   };
+ }
