@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.buildkite-agents: support multi-tags
-Date: Sun, 02 May 2021 11:36:29 +0000
-Message-ID: <120209.c830795434@nixpkgs.nixlore.dev>
-In-Reply-To: <120209@nixpkgs.nixlore.dev>
-References: <120209@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 101: sqlite-3.33.0: 1 advisory [5.5]
+Date: Sun, 02 May 2021 12:25:17 +0000
+Message-ID: <120416.c830801739@nixpkgs.nixlore.dev>
+In-Reply-To: <120416@nixpkgs.nixlore.dev>
+References: <120416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120209#issuecomment-830795434
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120416#issuecomment-830801739
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries! Trying to avoid useful contributions like this from slipping through the cracks :)
+@FRidh This is already fixed in master, so the milestone makes no sense.
