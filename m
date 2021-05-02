@@ -1,32 +1,31 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] openboard: build with quazip 1.x
-Date: Sun, 02 May 2021 02:27:43 +0000
-Message-ID: <121463.patch.beca3d2c0b1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] teamspeak_client: fix for quazip 1.x
+Date: Sun, 02 May 2021 02:27:44 +0000
+Message-ID: <121463.patch.8a92cdd9f5b8@nixpkgs.nixlore.dev>
 In-Reply-To: <121463@nixpkgs.nixlore.dev>
 References: <121463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121463/commits/beca3d2c0b1a953dfdcbef78cdcf3ec27cd7e8ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121463/commits/8a92cdd9f5b83af9ea6c44c0ec3f8622d12364b9
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/openboard/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../networking/instant-messengers/teamspeak/client.nix          | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/openboard/default.nix b/pkgs/applications/graphics/openboard/default.nix
-index 859c22192181..ca51d74a0a14 100644
---- a/pkgs/applications/graphics/openboard/default.nix
-+++ b/pkgs/applications/graphics/openboard/default.nix
-@@ -34,7 +34,8 @@ in mkDerivation rec {
- 
-   postPatch = ''
-     substituteInPlace OpenBoard.pro \
--      --replace '/usr/include/quazip' '${quazip}/include/quazip5' \
-+      --replace '/usr/include/quazip' '${quazip}/include/QuaZip-Qt5-${quazip.version}/quazip' \
-+      --replace '-lquazip5' '-lquazip1-qt5' \
-       --replace '/usr/include/poppler' '${poppler.dev}/include/poppler'
-   '';
- 
+diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
+index 988674079163..d2648eff57cc 100644
+--- a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
++++ b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
+@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
+     ''
+       mv ts3client_linux_${arch} ts3client
+       echo "patching ts3client..."
+-      patchelf --replace-needed libquazip.so ${quazip}/lib/libquazip5.so ts3client
++      patchelf --replace-needed libquazip.so ${quazip}/lib/libquazip1-qt5.so ts3client
+       patchelf \
+         --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+         --set-rpath ${lib.makeLibraryPath deps}:$(cat $NIX_CC/nix-support/orig-cc)/${libDir} \
