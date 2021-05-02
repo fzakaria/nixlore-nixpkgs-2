@@ -1,30 +1,17 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kgx-generic: init
-Date: Sun, 02 May 2021 02:08:17 +0000
-Message-ID: <121459.patch.f6e465937210@nixpkgs.nixlore.dev>
-In-Reply-To: <121459@nixpkgs.nixlore.dev>
-References: <121459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim, neovimUtils, neovim-qt: drop python2 support
+Date: Sun, 02 May 2021 02:08:40 +0000
+Message-ID: <121339.c830727251@nixpkgs.nixlore.dev>
+In-Reply-To: <121339@nixpkgs.nixlore.dev>
+References: <121339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121459/commits/f6e4659372103a9500fbd72b5d287ea60b6f06e6
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121339#issuecomment-830727251
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+> maybe add some warning if python2 is used since it's a breaking change for the same version so it can be surprising.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b485168c6ecd..22cd571384ee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29996,6 +29996,7 @@ in
-   keynav = callPackage ../tools/X11/keynav { };
- 
-   kgx = callPackage ../applications/terminal-emulators/kgx { };
-+  kgx-generic = kgx.override { genericBranding = true; };
- 
-   kmon = callPackage ../tools/system/kmon { };
- 
+Sounds great, though not sure where would be a good spot.
