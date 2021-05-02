@@ -1,31 +1,54 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixosTests.kernel-generic: add myself as maintainer
-Date: Sun, 02 May 2021 14:42:43 +0000
-Message-ID: <121518.patch.a3f6ff6d48c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] kernel/generic: add kernelTests automatically
+Date: Sun, 02 May 2021 14:42:44 +0000
+Message-ID: <121518.patch.0a43b6d5e9cb@nixpkgs.nixlore.dev>
 In-Reply-To: <121518@nixpkgs.nixlore.dev>
 References: <121518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121518/commits/a3f6ff6d48c42397fa716a8357c7b8be704fd61f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121518/commits/0a43b6d5e9cbc1414eb32be7c2ade406cf2bc8f4
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/kernel-generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Unfortunately, there seems to be no way of referencing an overridable version of
+the package you're in, so it had to be stubed to work at all.
 
-diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
-index 09ca43eac813..391a93e36981 100644
---- a/nixos/tests/kernel-generic.nix
-+++ b/nixos/tests/kernel-generic.nix
-@@ -9,7 +9,7 @@ let
-   testsForLinuxPackages = linuxPackages: (import ./make-test-python.nix ({ pkgs, ... }: {
-     name = "kernel-${linuxPackages.kernel.version}";
-     meta = with pkgs.lib.maintainers; {
--      maintainers = [ nequissimus ];
-+      maintainers = [ nequissimus atemu ];
-     };
+This isn't important for our current, very basic kernel nixosTests but might
+become important when we add more sophisticated ones.
+---
+ pkgs/os-specific/linux/kernel/generic.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index 7f4f0f2d6bb6..7f2a97d868ed 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -58,6 +58,7 @@
+ , preferBuiltin ? stdenv.hostPlatform.linux-kernel.preferBuiltin or false
+ , kernelArch ? stdenv.hostPlatform.linuxArch
+ , kernelTests ? []
++, nixosTests
+ , ...
+ }:
  
-     machine = { ... }:
+@@ -192,7 +193,16 @@ let
+     kernelOlder = lib.versionOlder version;
+     kernelAtLeast = lib.versionAtLeast version;
+     passthru = kernel.passthru // (removeAttrs passthru [ "passthru" ]);
+-    tests = kernelTests;
++    tests = let
++      overridableKernel = finalKernel // {
++        override = args:
++          lib.warn (
++            "override is stubbed for NixOS kernel tests, not applying changes these arguments: "
++            + toString (lib.attrNames (if lib.isAttrs args then args else args {}))
++          ) overridableKernel;
++      };
++    in [ (nixosTests.kernel-generic.testsForKernel overridableKernel) ] ++ kernelTests;
+   };
+ 
+-in lib.extendDerivation true passthru kernel
++  finalKernel = lib.extendDerivation true passthru kernel;
++in finalKernel
