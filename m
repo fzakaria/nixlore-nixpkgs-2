@@ -1,31 +1,32 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bring the Haskell documentation back into nixpkgs
-Date: Sun, 02 May 2021 04:45:33 +0000
-Message-ID: <121403.c830739959@nixpkgs.nixlore.dev>
-In-Reply-To: <121403@nixpkgs.nixlore.dev>
-References: <121403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] proton-caller: init at 2.2.3
+Date: Sun, 02 May 2021 05:01:17 +0000
+Message-ID: <121471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121403#issuecomment-830739959
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121471
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also sounds good to me.  
+###### Motivation for this change
+Added this package for being able to test programs using Proton. This can be useful for running some non-Steam games and other Windows programs.
 
-> I am mentioning this because I‘d like our new workflows and scripts to be documented asap.
+###### Things done
 
-Yeah, I think this is important as well.  I'd like to have our new workflows written down somewhere, which was part of the reason I had wanted to write https://github.com/NixOS/nixpkgs/issues/121140#issuecomment-830573332.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Having some workflows we point contributors to would be helpful as well.
-
-One bad thing about the nixpkgs manual is that if we made this switch, it would effectively contain three different kinds of content:
-
-- Tutorials / explanations of how to use the Haskell stuff in Nixpkgs.  This would mainly be for new users, or possibly as a reference for more advanced users.
-- An explanation of the workflows for contributing to the Haskell stuff in Nixpkgs.  This would mainly be for people sending PRs to Nixpkgs who aren't the three of us.
-- An explanation of the workflows for the `haskell-updates` branch.  This would mainly be for the three of us (or potential future maintainers).
-
-It is somewhat unfortunate having these three mostly(?) non-overlapping things in the same document, but I guess it is all we have for now with the Nixpkgs manual.
-
-(Although I am of the opinion that it is more important that we get these things written down _somewhere_.  I guess I don't really care as much exactly _where_ each of these is written down.)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121471
+base-commit: e097fa08c8c6908d3ed80952e30d6c984241fbd4
