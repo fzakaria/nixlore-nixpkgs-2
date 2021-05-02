@@ -1,27 +1,31 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Init Mobilizon
-Date: Sun, 02 May 2021 09:22:04 +0000
-Message-ID: <119132.rc624662074@nixpkgs.nixlore.dev>
-In-Reply-To: <119132.rc624591427@nixpkgs.nixlore.dev>
-References: <119132@nixpkgs.nixlore.dev> <119132.rc624591427@nixpkgs.nixlore.dev>
+Date: Sun, 02 May 2021 09:35:55 +0000
+Message-ID: <119132.rc624663903@nixpkgs.nixlore.dev>
+In-Reply-To: <119132.rc619955711@nixpkgs.nixlore.dev>
+References: <119132@nixpkgs.nixlore.dev> <119132.rc619955711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r624662074
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r624663903
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mobilizon/default.nix b/pkgs/servers/mobilizon/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/nixos/modules/services/web-apps/mobilizon.nix b/nixos/modules/services/web-apps/mobilizon.nix
+> @@ -0,0 +1,358 @@
 > [...]
-> +  };
+> +                    '';
+> +                    description = ''
+> +                      The email for the Reply-To: header in emails
+> +                    '';
+> +                  };
+> +                };
 > +
-> +  preBuild = ''
-> +    # Else, the ex_cldr package will try to download locales at build time
-> +    cp -a ${cldrLocales}/* $MIX_DEPS_PATH/ex_cldr/priv/cldr/locales/
-> +
-> +    # Install the compiled js part
-> +    cp -a "${js}/libexec/mobilizon/deps/priv/static" ./priv
+> +                "Mobilizon.Storage.Repo" = {
 
-What kind of error would one have if the digests are missing? I'm not seeing any error mentioning digests
+I had a look at the doc.
+https://www.postgresql.org/docs/current/auth-pg-hba-conf.html
+trust is unconditional. peer is the one that checks that the user with the same name exists.
+
+Maybe we should add something somewhere in the docs for setting up the database? Not sure if it belongs here, but there is basically no documentation for setting up postgres with nix.
