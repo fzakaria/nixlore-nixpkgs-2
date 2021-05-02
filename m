@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.flask-httpauth: 4.2.0 -> 4.3.0
-Date: Sun, 02 May 2021 13:15:46 +0000
-Message-ID: <121482.r649915402@nixpkgs.nixlore.dev>
-In-Reply-To: <121482@nixpkgs.nixlore.dev>
-References: <121482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcloud: fix runtime dependencies
+Date: Sun, 02 May 2021 13:16:05 +0000
+Message-ID: <121495.merged.1619961365@nixpkgs.nixlore.dev>
+In-Reply-To: <121495@nixpkgs.nixlore.dev>
+References: <121495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121482#pullrequestreview-649915402
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121495
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> WARNING: Testing via this command is deprecated and will be removed in a future version. Users looking for a generic test entry point independent of test runner are encouraged to use tox.
-
-We should use `${python.interpreter} -m unittest discover` instead.
+Merged into master as 9e94b036a1b4deb45bece418a2eeac28b10f447e.
