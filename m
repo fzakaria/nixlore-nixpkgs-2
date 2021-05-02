@@ -1,17 +1,24 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.update-nix-fetchgit: dontCheck
-Date: Sun, 02 May 2021 09:03:28 +0000
-Message-ID: <118905.c830775820@nixpkgs.nixlore.dev>
-In-Reply-To: <118905@nixpkgs.nixlore.dev>
-References: <118905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wireless: add options for better roaming
+Date: Sun, 02 May 2021 13:41:46 +0000
+Message-ID: <118583.rc624697184@nixpkgs.nixlore.dev>
+In-Reply-To: <118583.rc613457850@nixpkgs.nixlore.dev>
+References: <118583@nixpkgs.nixlore.dev> <118583.rc613457850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118905#issuecomment-830775820
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118583#discussion_r624697184
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was a topic of the last stream as well and @maralorn had an idea to poke maintainers listed for Haskell packages automatically when they break.
+> diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+> @@ -47,6 +66,16 @@ in {
+>          description = "Force a specific wpa_supplicant driver.";
+>        };
+>  
+> +      scanOnLowSignal = mkOption {
+> +        type = types.bool;
+> +        default = true;
 
-Hydra used to send emails but it managed to spam too many users with way too much emails at one point so it was disabled.
+The issue is about using iwd to save space in the minimal install, I don't think enabling roaming only here would help much: when you installing NixOS you're likely not walking around. Proper roaming is useful in you main machine, not the installer.
