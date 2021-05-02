@@ -1,26 +1,29 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] TEST: reformat all nix files with nixpkgs-fmt
-Date: Sun, 02 May 2021 13:37:43 +0000
-Message-ID: <121490.c830811125@nixpkgs.nixlore.dev>
-In-Reply-To: <121490@nixpkgs.nixlore.dev>
-References: <121490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/top-level: init expression for haskell-updates jobset
+Date: Sun, 02 May 2021 13:38:20 +0000
+Message-ID: <121407.rc624696724@nixpkgs.nixlore.dev>
+In-Reply-To: <121407.rc624681034@nixpkgs.nixlore.dev>
+References: <121407@nixpkgs.nixlore.dev> <121407.rc624681034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121490#issuecomment-830811125
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121407#discussion_r624696724
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message for the main commit here is crucial documentation that can't be changed afterwards; it is therefore critical to get this right. I'd propose something like:
+> diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+> @@ -0,0 +1,209 @@
+> [...]
+> +    hoogle = all;
+> +    hsdns = all;
+> +    jailbreak-cabal = all;
+> +    language-nix = all;
+> +    nix-paths = all;
+> +    titlecase = all;
+> +  } // {
+> +    mergeable = pkgs.releaseTools.aggregate {
 
-> treewide: format with nixpkgs-fmt
-> 
-> If you are seeing this in git blame, you have not set up .git-blame-ignore-revs properly. To do this, you need to run the following command once:
-> 
->     git config blame.ignoreRevsFile .git-blame-ignore-revs
-> 
-> This should work with all local tools.
-> For more information see [INFO URL].
+We talked about this shortly in our meeting:
 
-The info URL is so we can give more information in the future.
+This is an aggregate job that contains all "important" Haskell packages.  If this is not passing, then we should _not_ merge haskell-updates into `master`.  In Hydra UI this shows up as a single job.
