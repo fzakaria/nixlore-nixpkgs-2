@@ -1,21 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] rhash: fix static build
-Date: Sun, 02 May 2021 09:38:45 +0000
-Message-ID: <121483.c830779805@nixpkgs.nixlore.dev>
-In-Reply-To: <121483@nixpkgs.nixlore.dev>
-References: <121483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pytmx: 3.24.0 -> 3.25.0
+Date: Sun, 02 May 2021 09:46:30 +0000
+Message-ID: <121485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121483#issuecomment-830779805
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121485
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Ericson2314 , my current issue is `ar: command not found`, looks like `pkgsStatic.stdenv.cc.bintools.bintools` exports commands that have the targetPrefix on each of them.
-```
-$ ls $(nix-build -A pkgsStatic.stdenv.cc.bintools.bintools)/bin
-x86_64-unknown-linux-musl-addr2line  x86_64-unknown-linux-musl-c++filt  x86_64-unknown-linux-musl-gprof   x86_64-unknown-linux-musl-ld.gold  x86_64-unknown-linux-musl-objdump  x86_64-unknown-linux-musl-size
-x86_64-unknown-linux-musl-ar         x86_64-unknown-linux-musl-dwp      x86_64-unknown-linux-musl-ld      x86_64-unknown-linux-musl-nm       x86_64-unknown-linux-musl-ranlib   x86_64-unknown-linux-musl-strings
-x86_64-unknown-linux-musl-as         x86_64-unknown-linux-musl-elfedit  x86_64-unknown-linux-musl-ld.bfd  x86_64-unknown-linux-musl-objcopy  x86_64-unknown-linux-musl-readelf  x86_64-unknown-linux-musl-strip
-```
+###### Motivation for this change
+Version bump to the latest release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121485
+base-commit: a376d4944c395040295d80c91d79e2d90a574b76
