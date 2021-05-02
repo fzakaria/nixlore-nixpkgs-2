@@ -1,15 +1,17 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pytmx: 3.24.0 -> 3.25.0
-Date: Sun, 02 May 2021 12:06:38 +0000
-Message-ID: <121485.c830799294@nixpkgs.nixlore.dev>
-In-Reply-To: <121485@nixpkgs.nixlore.dev>
-References: <121485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] libsForQt5.quazip: 0.9.1 -> 1.1
+Date: Sun, 02 May 2021 12:08:02 +0000
+Message-ID: <121463.r649909591@nixpkgs.nixlore.dev>
+In-Reply-To: <121463@nixpkgs.nixlore.dev>
+References: <121463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121485#issuecomment-830799294
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121463#pullrequestreview-649909591
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda: Thanks for your feedback. I altered the PR accordingly.
+Approved.
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
