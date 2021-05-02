@@ -1,33 +1,36 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tela-icon-theme: format slightly differently
-Date: Sun, 02 May 2021 14:49:55 +0000
-Message-ID: <121519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tela-icon-theme: format slightly differently
+Date: Sun, 02 May 2021 14:49:56 +0000
+Message-ID: <121519.patch.8142fd653fe4@nixpkgs.nixlore.dev>
+In-Reply-To: <121519@nixpkgs.nixlore.dev>
+References: <121519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121519/commits/8142fd653fe425760afa82f468451c95768aeb1f
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This change is intended to cause the package hash to change, to work around a bug in Hydra that's causing the nixos-unstable channel advancement to fail (due to an invalid .ls file).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121519
-base-commit: 1b10b0d57979cc289c69301d754838a1c8562f43
+ pkgs/data/icons/tela-icon-theme/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/data/icons/tela-icon-theme/default.nix b/pkgs/data/icons/tela-icon-theme/default.nix
+index 7bbad9452061..23e56e6107cc 100644
+--- a/pkgs/data/icons/tela-icon-theme/default.nix
++++ b/pkgs/data/icons/tela-icon-theme/default.nix
+@@ -19,10 +19,12 @@ stdenv.mkDerivation rec {
+ 
+   installPhase = ''
+     runHook preInstall
++
+     patchShebangs install.sh
+     mkdir -p $out/share/icons
+     ./install.sh -a -d $out/share/icons
+     jdupes -l -r $out/share/icons
++
+     runHook postInstall
+   '';
+ 
