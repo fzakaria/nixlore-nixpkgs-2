@@ -1,15 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Hyzual" <Hyzual@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] TEST: reformat all nix files with nixpkgs-fmt
-Date: Sun, 02 May 2021 14:18:18 +0000
-Message-ID: <121490.reopened.1619965098@nixpkgs.nixlore.dev>
-In-Reply-To: <121490@nixpkgs.nixlore.dev>
-References: <121490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goss: init at 0.3.16
+Date: Sun, 02 May 2021 14:18:26 +0000
+Message-ID: <121497.rc624702492@nixpkgs.nixlore.dev>
+In-Reply-To: <121497.rc624687663@nixpkgs.nixlore.dev>
+References: <121497@nixpkgs.nixlore.dev> <121497.rc624687663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121490
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121497#discussion_r624702492
+X-GitHub-Login: Hyzual
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4121,6 +4121,12 @@
+> [...]
+>      name = "Masato Yonekawa";
+>    };
+> +  hyzual = {
+> +    email = "hyzual@gmail.com";
+> +    github = "Hyzual";
+> +    githubId = 2051507;
+> +    name = "Joris Masson";
+> +  };
+
+Oops sorry about that 😅. I'll split into two commits. Thanks for the review 😊
