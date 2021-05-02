@@ -1,25 +1,33 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/nftables: Allow use with iptables
-Date: Sun, 02 May 2021 18:21:04 +0000
-Message-ID: <121517.r649940578@nixpkgs.nixlore.dev>
-In-Reply-To: <121517@nixpkgs.nixlore.dev>
-References: <121517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libsepol: fix static build
+Date: Sun, 02 May 2021 18:26:10 +0000
+Message-ID: <121528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121517#pullrequestreview-649940578
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121528
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-I am not really happy with removing the warning.
+I tried to statically build something, I failed, but here is the part of my attempt that worked.
 
-Given the current state of nftables in NixOS we shouldn't allow enabling both nftables and iptables at the same time by accident. I could imagine that there are a few users who might assume that `nftables` (once enabled) is used for all the builtin firewalling and that `iptables` is no longer used.
+###### Things done
 
-Perhaps we need to be a bit more picky about the users intend. How about introducing an enum of sorts that lets you select if you want `iptables`, `nftables` or both?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-In any way this requires a changelog entry to inform users about the change.
-
-Another thing to keep in mind with this change: We have modules that operate under the assumption that only one of them is enabled but not both of them. Some of these seem to be the `sshguard` and the `fail2ban` modules.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121528
+base-commit: 0e4580d4d08af1317356f06d1b43039de34cbd5a
