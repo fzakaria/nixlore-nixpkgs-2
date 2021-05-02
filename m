@@ -1,27 +1,15 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] fetchPythonRequirements: init (fixed output pypi fetcher)
-Date: Sun, 02 May 2021 13:52:24 +0000
-Message-ID: <121425.rc624698712@nixpkgs.nixlore.dev>
-In-Reply-To: <121425.rc624695428@nixpkgs.nixlore.dev>
-References: <121425@nixpkgs.nixlore.dev> <121425.rc624695428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy-podcast: init at 3.0.0
+Date: Sun, 02 May 2021 13:52:25 +0000
+Message-ID: <121392.merged.1619963545@nixpkgs.nixlore.dev>
+In-Reply-To: <121392@nixpkgs.nixlore.dev>
+References: <121392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121425#discussion_r624698712
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121392
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/fetch-python-requirements.nix b/pkgs/development/interpreters/python/fetch-python-requirements.nix
-> @@ -0,0 +1,181 @@
-> [...]
-> +          HOME=$(pwd) mitmdump \
-> +            --listen-port "$proxyPort" \
-> +            --ignore-hosts '.*files.pythonhosted.org.*'\
-> +            --script ${./filter-pypi-responses.py} &
-> +
-> +          # wait for proxy to come up
-> +          while sleep 0.5; do
-> +            timeout 5 curl --fail --proxy http://localhost:$proxyPort http://pypi.org 2>/dev/null && break
-
-Oh, I should read more carefully. Just needed to remove -S
+Merged into master as 2c21dba881dc2eea77a6039a0b0780161bcdfe6a.
