@@ -1,32 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pywizlight: 0.4.6 -> 0.4.7
-Date: Sun, 02 May 2021 12:47:18 +0000
-Message-ID: <121506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pywizlight: 0.4.6 -> 0.4.7
+Date: Sun, 02 May 2021 12:47:19 +0000
+Message-ID: <121506.patch.12714a4726a0@nixpkgs.nixlore.dev>
+In-Reply-To: <121506@nixpkgs.nixlore.dev>
+References: <121506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121506/commits/12714a4726a0444cdc3515eb6f4dd71e46b4f43d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.4.7
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121506
-base-commit: bc33b23cd057f13060e69cc65157b233d7be7fc0
+ pkgs/development/python-modules/pywizlight/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pywizlight/default.nix b/pkgs/development/python-modules/pywizlight/default.nix
+index ba41712c236d..1461a7053022 100644
+--- a/pkgs/development/python-modules/pywizlight/default.nix
++++ b/pkgs/development/python-modules/pywizlight/default.nix
+@@ -9,13 +9,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "pywizlight";
+-  version = "0.4.6";
++  version = "0.4.7";
+ 
+   src = fetchFromGitHub {
+     owner = "sbidy";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-BCHLd1SbdHWrl7dcLD69t2K5Sa1WtGpMxTmMyDWl9u4=";
++    rev = version;
++    sha256 = "0zagdb90bxmf06fzpljhqgsgzg36zc1yhdibacfrx8bmnx3l657h";
+   };
+ 
+   propagatedBuildInputs = [
