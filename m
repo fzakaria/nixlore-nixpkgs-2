@@ -1,74 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mujs: 1.1.1 -> 1.1.2
-Date: Sun, 02 May 2021 09:29:22 +0000
-Message-ID: <121479.c830778748@nixpkgs.nixlore.dev>
-In-Reply-To: <121479@nixpkgs.nixlore.dev>
-References: <121479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.flask-httpauth: 4.2.0 -> 4.3.0
+Date: Sun, 02 May 2021 09:31:32 +0000
+Message-ID: <121482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121479#issuecomment-830778748
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121482
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121479` at 3266b763 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Version bump to the latest release.
 
-  1 package skipped due to time constraints:
+###### Things done
 
-- plex-mpv-shim
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  18 packages built successfully:
-
-- anki
-- ankisyncd
-- celluloid
-- curseradio
-- hydrus
-- jellyfin-mpv-shim
-- jftui
-- minitube
-- mnemosyne
-- mpc-qt
-- mpv-unwrapped
-- mpvScripts.mpris
-- mujs
-- python38Packages.mpv
-- python39Packages.mpv
-- qimgv
-- somafm-cli
-- sublime-music
-
---------
-
-Result of `nixpkgs-review pr 121479` at 3266b763 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages skipped due to time constraints:
-
-- plex-media-player
-- plex-mpv-shim
-
-  22 packages built successfully:
-
-- anki
-- ankisyncd
-- celluloid
-- curseradio
-- haruna
-- hydrus
-- jellyfin-media-player
-- jellyfin-mpv-shim
-- jftui
-- minitube
-- mnemosyne
-- mpc-qt
-- mpv
-- mpv-unwrapped
-- mpvScripts.mpris
-- mujs
-- python38Packages.mpv
-- python39Packages.mpv
-- qimgv
-- somafm-cli
-- sublime-music
-- ytfzf
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121482
+base-commit: a376d4944c395040295d80c91d79e2d90a574b76
