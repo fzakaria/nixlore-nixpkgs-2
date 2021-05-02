@@ -1,20 +1,17 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] taskwarrior-tui: 0.10.4 -> 0.13.12
-Date: Sun, 02 May 2021 13:59:33 +0000
-Message-ID: <119806.c830814006@nixpkgs.nixlore.dev>
-In-Reply-To: <119806@nixpkgs.nixlore.dev>
-References: <119806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nextcloud: add option to set datadir and extensions
+Date: Sun, 02 May 2021 16:35:48 +0000
+Message-ID: <119638.c830835983@nixpkgs.nixlore.dev>
+In-Reply-To: <119638@nixpkgs.nixlore.dev>
+References: <119638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119806#issuecomment-830814006
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119638#issuecomment-830835983
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we need to do something like
-> 
-> https://github.com/NixOS/nixpkgs/blob/caba0b6a233503262879e62de7911b8549dce795/pkgs/applications/audio/clerk/default.nix#L24
-> otherwise the package will not be in the PATH.
+I'm calling `${occ}/bin/nextcloud-occ upgrade` after the nix based Nextcloud apps are put in place, that should carry out any required migrations.
 
-OK. I add taskwarrior to PATH.
+https://github.com/NixOS/nixpkgs/blob/ad0e917fef78838548430f9a35bd3e2dd8fa03d1/nixos/modules/services/web-apps/nextcloud.nix#L591
