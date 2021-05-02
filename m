@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mmv: 1.01b -> 2.0
-Date: Sun, 02 May 2021 14:42:40 +0000
-Message-ID: <116518.rc624705786@nixpkgs.nixlore.dev>
-In-Reply-To: <116518.patch.4b907c88918a@nixpkgs.nixlore.dev>
-References: <116518@nixpkgs.nixlore.dev> <116518.patch.4b907c88918a@nixpkgs.nixlore.dev>
+Date: Sun, 02 May 2021 14:45:39 +0000
+Message-ID: <116518.rc624706092@nixpkgs.nixlore.dev>
+In-Reply-To: <116518.rc624705786@nixpkgs.nixlore.dev>
+References: <116518@nixpkgs.nixlore.dev> <116518.rc624705786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116518#discussion_r624705786
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116518#discussion_r624706092
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    meta = {
 >      homepage = "http://linux.maruhn.com/sec/mmv.html";
 
-The website seems to be dead.
+Should I point to archive.org version, or GitHub?
