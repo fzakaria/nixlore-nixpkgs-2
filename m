@@ -1,53 +1,40 @@
-From: "Leo Gaskin" <leo.gaskin@le0.gs>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] texlive.bin.dvisvgm: Use version provided by TeXLive
-Date: Sun, 02 May 2021 20:31:19 +0000
-Message-ID: <121535.patch.f4ec650cdea7@nixpkgs.nixlore.dev>
-In-Reply-To: <121535@nixpkgs.nixlore.dev>
-References: <121535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rq: fix compilation by disabling '-Werror'
+Date: Sun, 02 May 2021 20:33:06 +0000
+Message-ID: <121536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121535/commits/f4ec650cdea7cb398de5fb654096590763c21bdc
-X-GitHub-Login: leotaku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121536
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dvisvgm version provided by TeXLive now includes the fixes
-mentioned in the attached issue and thus can be used again instead of
-relying on upstream sources.
----
- pkgs/tools/typesetting/tex/texlive/bin.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-index 0c496318e48b..1c3d5929636a 100644
---- a/pkgs/tools/typesetting/tex/texlive/bin.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
-@@ -244,18 +244,17 @@ chktex = stdenv.mkDerivation {
- 
- dvisvgm = stdenv.mkDerivation rec {
-   pname = "texlive-dvisvgm.bin";
--  version = "2.11";
--  # TODO: dvisvgm was switched to build from upstream sources
--  # to address https://github.com/NixOS/nixpkgs/issues/104847
--  # We might want to consider reverting that change in the future.
--
--  src = fetchurl {
--    url = "https://github.com/mgieseki/dvisvgm/releases/download/${version}/dvisvgm-${version}.tar.gz";
--    sha256 = "12b6h0h8rc487yjh3sq9zsdabm9cs2vqcrb0znnfi8277f87zf3j";
--  };
-+  inherit version;
-+
-+  inherit (common) src;
-+
-+  preConfigure = "cd texk/dvisvgm";
-+
-+  configureFlags = common.configureFlags
-+    ++ [ "--with-system-kpathsea" ];
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ core/*kpathsea*/ brotli ghostscript zlib freetype woff2 potrace xxHash ];
-+  buildInputs = [ core brotli ghostscript zlib freetype woff2 potrace xxHash ];
- 
-   enableParallelBuilding = true;
- };
+Apparently the used syntax is not valid anymore in rust edition 2021.
+Apply a patch from a PR on the project to fix the build.
+
+Not using this package personally, I'm just fixing some low-hanging build failures from hydra :).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+ping @NixOS/nixos-release-managers
+
+ZHF: #122042
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121536
+base-commit: 012cb9d3e28012ef176d96e69f07c991a3514060
