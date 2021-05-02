@@ -1,43 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: chia-blockchain
-Date: Sun, 02 May 2021 10:59:41 +0000
-Message-ID: <121492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixUnstable: pre20210326_dd77f71 -> pre20210429_d15a196
+Date: Sun, 02 May 2021 11:02:58 +0000
+Message-ID: <121263.c830790809@nixpkgs.nixlore.dev>
+In-Reply-To: <121263@nixpkgs.nixlore.dev>
+References: <121263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121492
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121263#issuecomment-830790809
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Ok, seemed to be false alarm. You have to update your nix-daemon as well for getting this to work. New `nix` and 2.3 daemon appears to work, but not older(tm) unstable daemon & newer CLI. As this is still unstable software, this seems OK to me.
 
-Chia is a new blockchain by the creator of BitTorrent which uses proof of (storage) space to verify transactions which is a lot more economical than the ~4.5GW of GPU power the Ethereum network currently uses.
-
-The CLI is Python and the optional GUI is Electron.
-
-**Metadata**
-
-```Nix
-{
-  pname = "chia";
-  version = "1.1.3";
-
-  src = fetchFromGitHub {
-    owner = "Chia-Network";
-    repo = "chia-blockchain";
-    rev = version;
-    sha256 = "0z6yhgjz1y6qfmbi30c64366whc8r620slw9wbn2g3d7p31x7kk9";
-  };
-
-  meta = with lib; {
-    homepage = "https://www.chia.net/";
-    description = "Chia is a modern cryptocurrency built from scratch, designed to be efficient, decentralized, and secure.";
-    license = with licenses; [ asl20 ];
-    platforms = platforms.all;
-  };
-}
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/121492
+EDIT: the version number of the daemon protocol should be bumped retroactively to entirely get rid of this incompatibility.
