@@ -1,37 +1,48 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] libsForQt5.quazip: 0.9.1 -> 1.1
-Date: Sun, 02 May 2021 02:27:37 +0000
-Message-ID: <121463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] ideamaker: mark as broken
+Date: Sun, 02 May 2021 02:27:38 +0000
+Message-ID: <121463.patch.1d00429e5930@nixpkgs.nixlore.dev>
+In-Reply-To: <121463@nixpkgs.nixlore.dev>
+References: <121463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121463/commits/1d00429e59300942c7c74d69c18a91be1f9ca66b
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update quazip!
-
-Technically the upstream maintainer says that 1.x and 0.x should be packaged separately, but with only a few* fixes, all currently working* packages can be made to build with Quazip 1.x.
-
-Obsoletes https://github.com/NixOS/nixpkgs/pull/103254.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This just segfaults on startup for me.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121463
-base-commit: c116c5f89ff8d8825505f1b6c40856c0c717c6f8
+ pkgs/applications/misc/ideamaker/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/ideamaker/default.nix b/pkgs/applications/misc/ideamaker/default.nix
+index 7b2eeec292bf..1996ba5c1ea0 100644
+--- a/pkgs/applications/misc/ideamaker/default.nix
++++ b/pkgs/applications/misc/ideamaker/default.nix
+@@ -9,7 +9,7 @@
+ , libcork
+ , makeDesktopItem
+ , qt5
+-, quazip_qt4
++, quazip
+ , zlib
+ }:
+ stdenv.mkDerivation rec {
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+     libcork
+     qt5.qtbase
+     qt5.qtserialport
+-    quazip_qt4
++    quazip
+     zlib
+   ];
+ 
+@@ -73,5 +73,6 @@ stdenv.mkDerivation rec {
+     license = licenses.unfree;
+     platforms = [ "x86_64-linux" ];
+     maintainers = with maintainers; [ lovesegfault ];
++    broken = true;  # Segfaults on startup.
+   };
+ }
