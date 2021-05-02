@@ -1,34 +1,37 @@
-From: "loucass003" <loucass003@users.noreply.github.com>
+From: "loucass003" <loucass003@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] update Looking Glass to B3 (official/stable) release
-Date: Sun, 02 May 2021 13:15:32 +0000
-Message-ID: <121509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] update to B3 (official/stable) release
+Date: Sun, 02 May 2021 13:15:33 +0000
+Message-ID: <121509.patch.1ee3ac424317@nixpkgs.nixlore.dev>
+In-Reply-To: <121509@nixpkgs.nixlore.dev>
+References: <121509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121509/commits/1ee3ac42431790064d30c72b8a9cdbdecf4ecac7
 X-GitHub-Login: loucass003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-i made a fresh looking glass install on my VM recently and i noticed that this package out of date with the current release.
-
-###### Things done
-I used the github tag of the latest stable release and added missing dependencies
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121509
-base-commit: df3c94e6c804aba102ebc1bfb92f8be7f0a3c221
+ .../virtualization/looking-glass-client/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/looking-glass-client/default.nix b/pkgs/applications/virtualization/looking-glass-client/default.nix
+index 345018bbe4ef..6d2096cddf2b 100644
+--- a/pkgs/applications/virtualization/looking-glass-client/default.nix
++++ b/pkgs/applications/virtualization/looking-glass-client/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, SDL2, SDL2_ttf, spice-protocol
++{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, SDL2, SDL2_ttf, spice-protocol, wayland-protocols
+ , fontconfig, libX11, freefont_ttf, nettle, libpthreadstubs, libXau, libXdmcp
+ , libXi, libXext, wayland, wayland-protocols, libffi, libGLU, libXScrnSaver
+ , expat, libbfd
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+   patchFlags = "-p2";
+ 
+   sourceRoot = "source/client";
+-  NIX_CFLAGS_COMPILE = "-mavx"; # Fix some sort of AVX compiler problem.
++  NIX_CFLAGS_COMPILE = "-mavx -Wno-maybe-uninitialized"; # Fix some sort of AVX compiler problem.
+ 
+   meta = with lib; {
+     description = "A KVM Frame Relay (KVMFR) implementation";
