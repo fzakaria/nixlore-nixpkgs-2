@@ -1,37 +1,86 @@
-From: "jess-sch" <jess-sch@users.noreply.github.com>
+From: "Jess Schallenberg" <jess.schallenberg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/nftables: Allow use with iptables
-Date: Sun, 02 May 2021 14:31:52 +0000
-Message-ID: <121517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/nftables: Allow use with iptables
+Date: Sun, 02 May 2021 14:31:53 +0000
+Message-ID: <121517.patch.35943c5e7745@nixpkgs.nixlore.dev>
+In-Reply-To: <121517@nixpkgs.nixlore.dev>
+References: <121517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121517/commits/35943c5e7745e1e79aafa1baa948fb7e32a7b8dd
 X-GitHub-Login: jess-sch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request removes the checkScript portion of the nftables module (which currently prevents nftables from being used together with iptables) and updates the relevant documentation.
-
-###### Motivation for this change
-
-Since iptables and nftables do not actually conflict with each other, there's no real reason to artificially prevent people from combining them. What happens if you combine the two is [well-defined](https://wiki.nftables.org/wiki-nftables/index.php/Troubleshooting#Question_4._How_do_nftables_and_iptables_interact_when_used_on_the_same_system.3F).
-
-The current "prevent nftables from being used with iptables" policy causes issues like #88643.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Since iptables and nftables do not actually conflict with each other, there's no real reason to artificially prevent people from combining them.
+In fact, this practice is known to cause issues like #88643, which is fixed by this commit.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121517
-base-commit: 2c21dba881dc2eea77a6039a0b0780161bcdfe6a
+ .../modules/services/networking/nftables.nix  | 37 +++++--------------
+ 1 file changed, 9 insertions(+), 28 deletions(-)
+
+diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
+index cb75142965ea..df54f71cd72b 100644
+--- a/nixos/modules/services/networking/nftables.nix
++++ b/nixos/modules/services/networking/nftables.nix
+@@ -15,19 +15,14 @@ in
+           Whether to enable nftables.  nftables is a Linux-based packet
+           filtering framework intended to replace frameworks like iptables.
+ 
+-          This conflicts with the standard networking firewall, so make sure to
+-          disable it before using nftables.
++          If you use both the standard networking firewall and nftables,
++          you may have conflicting rules. Please see [1] for more information
++          on how iptables and nftables interact with each other.
++          
++          Be aware that some applications (in particular, Docker and libvirt)
++          will load iptables themselves if it not already loaded.
+ 
+-          Note that if you have Docker enabled you will not be able to use
+-          nftables without intervention. Docker uses iptables internally to
+-          setup NAT for containers. This module disables the ip_tables kernel
+-          module, however Docker automatically loads the module. Please see [1]
+-          for more information.
+-
+-          There are other programs that use iptables internally too, such as
+-          libvirt.
+-
+-          [1]: https://github.com/NixOS/nixpkgs/issues/24318#issuecomment-289216273
++          [1]: https://wiki.nftables.org/wiki-nftables/index.php/Troubleshooting#Question_4._How_do_nftables_and_iptables_interact_when_used_on_the_same_system.3F
+         '';
+     };
+     networking.nftables.ruleset = mkOption {
+@@ -97,11 +92,6 @@ in
+   ###### implementation
+ 
+   config = mkIf cfg.enable {
+-    assertions = [{
+-      assertion = config.networking.firewall.enable == false;
+-      message = "You can not use nftables and iptables at the same time. networking.firewall.enable must be set to false.";
+-    }];
+-    boot.blacklistedKernelModules = [ "ip_tables" ];
+     environment.systemPackages = [ pkgs.nftables ];
+     systemd.services.nftables = {
+       description = "nftables firewall";
+@@ -115,20 +105,11 @@ in
+           flush ruleset
+           include "${cfg.rulesetFile}"
+         '';
+-        checkScript = pkgs.writeScript "nftables-check" ''
+-          #! ${pkgs.runtimeShell} -e
+-          if $(${pkgs.kmod}/bin/lsmod | grep -q ip_tables); then
+-            echo "Unload ip_tables before using nftables!" 1>&2
+-            exit 1
+-          else
+-            ${rulesScript}
+-          fi
+-        '';
+       in {
+         Type = "oneshot";
+         RemainAfterExit = true;
+-        ExecStart = checkScript;
+-        ExecReload = checkScript;
++        ExecStart = rulesScript;
++        ExecReload = rulesScript;
+         ExecStop = "${pkgs.nftables}/bin/nft flush ruleset";
+       };
+     };
