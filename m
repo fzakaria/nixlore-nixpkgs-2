@@ -1,49 +1,38 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] all-packages: remove quazip_qt4
-Date: Sun, 02 May 2021 02:27:39 +0000
-Message-ID: <121463.patch.de536ac410ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] libsForQt5.quazip: 0.9.1 -> 1.1
+Date: Sun, 02 May 2021 02:27:40 +0000
+Message-ID: <121463.patch.da1a0f5ce4c6@nixpkgs.nixlore.dev>
 In-Reply-To: <121463@nixpkgs.nixlore.dev>
 References: <121463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121463/commits/de536ac410ed16664dca0f076348e8b03344f0d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121463/commits/da1a0f5ce4c626e42712cfba7ae7befd11572541
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/quazip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b485168c6ecd..7f314fe974cd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8229,16 +8229,10 @@ in
+diff --git a/pkgs/development/libraries/quazip/default.nix b/pkgs/development/libraries/quazip/default.nix
+index a12d6cafe4ae..4184f3276c06 100644
+--- a/pkgs/development/libraries/quazip/default.nix
++++ b/pkgs/development/libraries/quazip/default.nix
+@@ -2,13 +2,13 @@
  
-   screen-message = callPackage ../tools/X11/screen-message { };
+ stdenv.mkDerivation rec {
+   pname = "quazip";
+-  version = "0.9.1";
++  version = "1.1";
  
--  screencloud = callPackage ../applications/graphics/screencloud {
--    quazip = quazip_qt4;
--  };
-+  screencloud = libsForQt5.callPackage ../applications/graphics/screencloud { };
+   src = fetchFromGitHub {
+     owner = "stachenov";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "11icgwv2xyxhd1hm1add51xv54zwkcqkg85d1xqlgiigvbm196iq";
++    sha256 = "06srglrj6jvy5ngmidlgx03i0d5w91yhi7sf846wql00v8rvhc5h";
+   };
  
-   screenkey = callPackage ../applications/video/screenkey { };
- 
--  quazip_qt4 = libsForQt5.quazip.override {
--    qtbase = qt4;
--  };
--
-   scfbuild = python3.pkgs.callPackage ../tools/misc/scfbuild { };
- 
-   scriptaculous = callPackage ../development/libraries/scriptaculous { };
-@@ -23918,7 +23912,7 @@ in
- 
-   id3v2 = callPackage ../applications/audio/id3v2 { };
- 
--  ideamaker = callPackage ../applications/misc/ideamaker { };
-+  ideamaker = libsForQt5.callPackage ../applications/misc/ideamaker { };
- 
-   ifenslave = callPackage ../os-specific/linux/ifenslave { };
- 
+   buildInputs = [ zlib qtbase ];
