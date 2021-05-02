@@ -1,10 +1,12 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] top-level/coq-packages: remove dontDistribute
-Date: Sun, 02 May 2021 14:02:42 +0000
-Message-ID: <121515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] top-level/coq-packages: remove dontDistribute
+Date: Sun, 02 May 2021 14:02:43 +0000
+Message-ID: <121515.patch.4ec227282685@nixpkgs.nixlore.dev>
+In-Reply-To: <121515@nixpkgs.nixlore.dev>
+References: <121515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121515/commits/4ec2272826852cd7b843e34b113635d193b5b2dd
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 In the GitHub discussion of 527bad18d08b5f6b2c1496e684db0ec16eaf51c3,
 it was decided to allow Hydra to build coqPackages.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121515
-base-commit: d0dc38c19ff3e23c9fbad48939dbd1ba18267924
+ pkgs/top-level/coq-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index e533d5aace15..2cd2965fc612 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -122,9 +122,7 @@ in rec {
+   coqPackages_8_11 = mkCoqPackages coq_8_11;
+   coqPackages_8_12 = mkCoqPackages coq_8_12;
+   coqPackages_8_13 = mkCoqPackages coq_8_13;
+-  coqPackages = recurseIntoAttrs (lib.mapDerivationAttrset lib.dontDistribute
+-    coqPackages_8_11
+-  );
++  coqPackages = recurseIntoAttrs coqPackages_8_11;
+   coq = coqPackages.coq;
+ 
+ }
