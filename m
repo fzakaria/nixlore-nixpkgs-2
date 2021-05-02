@@ -1,28 +1,17 @@
-From: "loucass003" <loucass003@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Fix duplicate import
-Date: Sun, 02 May 2021 13:15:34 +0000
-Message-ID: <121509.patch.00e67eb9c8b5@nixpkgs.nixlore.dev>
-In-Reply-To: <121509@nixpkgs.nixlore.dev>
-References: <121509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.flask-httpauth: 4.2.0 -> 4.3.0
+Date: Sun, 02 May 2021 13:15:46 +0000
+Message-ID: <121482.r649915402@nixpkgs.nixlore.dev>
+In-Reply-To: <121482@nixpkgs.nixlore.dev>
+References: <121482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121509/commits/00e67eb9c8b58e0f94689a446245b63454e2bdce
-X-GitHub-Login: loucass003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121482#pullrequestreview-649915402
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/looking-glass-client/default.nix             | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> WARNING: Testing via this command is deprecated and will be removed in a future version. Users looking for a generic test entry point independent of test runner are encouraged to use tox.
 
-diff --git a/pkgs/applications/virtualization/looking-glass-client/default.nix b/pkgs/applications/virtualization/looking-glass-client/default.nix
-index 6d2096cddf2b..1aca80dbb938 100644
---- a/pkgs/applications/virtualization/looking-glass-client/default.nix
-+++ b/pkgs/applications/virtualization/looking-glass-client/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, SDL2, SDL2_ttf, spice-protocol, wayland-protocols
-+{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, SDL2, SDL2_ttf, spice-protocol
- , fontconfig, libX11, freefont_ttf, nettle, libpthreadstubs, libXau, libXdmcp
- , libXi, libXext, wayland, wayland-protocols, libffi, libGLU, libXScrnSaver
- , expat, libbfd
+We should use `${python.interpreter} -m unittest discover` instead.
