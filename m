@@ -1,33 +1,99 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] home-assistant 2021.5 dependency bumps
-Date: Sun, 02 May 2021 01:28:47 +0000
-Message-ID: <121457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python3Packages.autocaptureproxy: init at 1.0.1
+Date: Sun, 02 May 2021 01:28:48 +0000
+Message-ID: <121457.patch.04c63bebc7c2@nixpkgs.nixlore.dev>
+In-Reply-To: <121457@nixpkgs.nixlore.dev>
+References: <121457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121457/commits/04c63bebc7c2c189e70974c5623aca2a9125368a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/home-assistant/core/releases/tag/2021.5.0b5
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121457
-base-commit: 1d76dfb811ef8b60fc8a86bef7cc3d9cd2e2d9bf
+ .../authcaptureproxy/default.nix              | 60 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/authcaptureproxy/default.nix
+
+diff --git a/pkgs/development/python-modules/authcaptureproxy/default.nix b/pkgs/development/python-modules/authcaptureproxy/default.nix
+new file mode 100644
+index 000000000000..0f1f6d046463
+--- /dev/null
++++ b/pkgs/development/python-modules/authcaptureproxy/default.nix
+@@ -0,0 +1,60 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, poetry-core
++, aiohttp
++, beautifulsoup4
++, httpx
++, importlib-metadata
++, multidict
++, typer
++, yarl
++, pytest-asyncio
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "authcaptureproxy";
++  version = "1.0.1";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "alandtse";
++    repo = "auth_capture_proxy";
++    rev = "v${version}";
++    sha256 = "1fbrmh6qa3dm3q3zdxaa0fls94wardbcvnjgwxk686wpjgs1xrs4";
++  };
++
++  postPatch = ''
++    # https://github.com/alandtse/auth_capture_proxy/issues/14
++    substituteInPlace pyproject.toml --replace \
++      "poetry.masonry.api" \
++      "poetry.core.masonry.api"
++  '';
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++    beautifulsoup4
++    httpx
++    importlib-metadata
++    multidict
++    typer
++    yarl
++  ];
++
++  checkInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "A proxy to capture authentication information from a webpage";
++    homepage = "https://github.com/alandtse/auth_capture_proxy";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ graham33 hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cc390b22213f..26c4e0e4616d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -605,6 +605,8 @@ in {
+ 
+   auth0-python = callPackage ../development/python-modules/auth0-python { };
+ 
++  authcaptureproxy = callPackage ../development/python-modules/authcaptureproxy { };
++
+   authheaders = callPackage ../development/python-modules/authheaders { };
+ 
+   authlib = callPackage ../development/python-modules/authlib { };
