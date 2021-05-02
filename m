@@ -1,99 +1,31 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos: add option to load wireless regulatory database as firmware
-Date: Sun, 02 May 2021 19:45:54 +0000
-Message-ID: <121530.patch.8fe0143d88e8@nixpkgs.nixlore.dev>
-In-Reply-To: <121530@nixpkgs.nixlore.dev>
-References: <121530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sheesy-cli: init at 4.0.11
+Date: Sun, 02 May 2021 19:49:56 +0000
+Message-ID: <121531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121530/commits/8fe0143d88e87e529c3d143ae2fb589ce651dcb6
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121531
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use it when networkmanager or wpa_supplicant is enabled.
+I don't have the means to test this on Darwin, but I've added it provisionally.
 
-fixes #57053
-fixes "Direct firmware load for regulatory.db failed with error -2"
-in dmesg
+###### Things done
 
-Note that all kernels on unstable are newer that 4.15, which is required
-for this to work.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/hardware/all-firmware.nix              | 12 ++++++++++++
- nixos/modules/services/networking/networkmanager.nix |  3 ++-
- nixos/modules/services/networking/wpa_supplicant.nix |  3 ++-
- 3 files changed, 16 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
-index 3e88a4c20adc..524dae57010b 100644
---- a/nixos/modules/hardware/all-firmware.nix
-+++ b/nixos/modules/hardware/all-firmware.nix
-@@ -35,6 +35,14 @@ in {
-       '';
-     };
- 
-+    hardware.wirelessRegulatoryDatabase = mkOption {
-+      default = false;
-+      type = types.bool;
-+      description = ''
-+        Load the wireless regulatory database at boot.
-+      '';
-+    };
-+
-   };
- 
- 
-@@ -58,6 +66,7 @@ in {
-         ++ optionals (versionOlder config.boot.kernelPackages.kernel.version "4.13") [
-         rtl8723bs-firmware
-       ];
-+      hardware.wirelessRegulatoryDatabase = true;
-     })
-     (mkIf cfg.enableAllFirmware {
-       assertions = [{
-@@ -75,5 +84,8 @@ in {
-         b43FirmwareCutter
-       ] ++ optional (pkgs.stdenv.hostPlatform.isi686 || pkgs.stdenv.hostPlatform.isx86_64) facetimehd-firmware;
-     })
-+    (mkIf cfg.wirelessRegulatoryDatabase {
-+      hardware.firmware = [ pkgs.wireless-regdb ];
-+    })
-   ];
- }
-diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-index 135f29be58c0..8a12a5eec41d 100644
---- a/nixos/modules/services/networking/networkmanager.nix
-+++ b/nixos/modules/services/networking/networkmanager.nix
-@@ -6,7 +6,6 @@ let
-   cfg = config.networking.networkmanager;
- 
-   basePackages = with pkgs; [
--    crda
-     modemmanager
-     networkmanager
-     networkmanager-fortisslvpn
-@@ -367,6 +366,8 @@ in {
-       }
-     ];
- 
-+    hardware.wirelessRegulatoryDatabase = true;
-+
-     environment.etc = with pkgs; {
-       "NetworkManager/NetworkManager.conf".source = configFile;
- 
-diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index 8a0685c3d96b..f592cc2d207b 100644
---- a/nixos/modules/services/networking/wpa_supplicant.nix
-+++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -228,7 +228,8 @@ in {
-     environment.systemPackages = [ package ];
- 
-     services.dbus.packages = [ package ];
--    services.udev.packages = [ pkgs.crda ];
-+
-+    hardware.wirelessRegulatoryDatabase = true;
- 
-     # FIXME: start a separate wpa_supplicant instance per interface.
-     systemd.services.wpa_supplicant = let
+GitHub: https://github.com/NixOS/nixpkgs/pull/121531
+base-commit: 94a0ad2f1acb2fbf30b31b138ef4cf70dfd3ac85
