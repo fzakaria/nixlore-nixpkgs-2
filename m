@@ -1,43 +1,67 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Revert "cc-wrapper: -nostdlib does not imply -nostdinc++"
-Date: Sun, 02 May 2021 18:17:01 +0000
-Message-ID: <121527.patch.96bbe339d47d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cc-wrapper.sh: rename variables cpp -> cxx
+Date: Sun, 02 May 2021 18:17:02 +0000
+Message-ID: <121527.patch.d9bad0eae60c@nixpkgs.nixlore.dev>
 In-Reply-To: <121527@nixpkgs.nixlore.dev>
 References: <121527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121527/commits/96bbe339d47d4bc78cc9eaf0845734f80fe2d56b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121527/commits/d9bad0eae60c9226e4b405943cd67ec72d44b4d1
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This made C++ standard headers passed to be passed when C compiler is
-executed, which is not a correct fix.
-
-This reverts commit 54c7a0f42287f63c2db8086a8ad46ac981364378.
+CPP is the C PreProcessor
+CXX is C++
 ---
- pkgs/build-support/cc-wrapper/cc-wrapper.sh | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/build-support/cc-wrapper/cc-wrapper.sh | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-index b402893100b0..d08fd24cd2d6 100644
+index d08fd24cd2d6..5729fdc75e01 100644
 --- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
 +++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-@@ -132,13 +132,12 @@ if [ "$NIX_ENFORCE_NO_NATIVE_@suffixSalt@" = 1 ]; then
+@@ -25,8 +25,8 @@ dontLink=0
+ nonFlagArgs=0
+ cc1=0
+ # shellcheck disable=SC2193
+-[[ "@prog@" = *++ ]] && isCpp=1 || isCpp=0
+-cppInclude=1
++[[ "@prog@" = *++ ]] && isCxx=1 || isCxx=0
++cxxInclude=1
+ cInclude=1
+ setDynamicLinker=1
+ 
+@@ -50,15 +50,15 @@ while (( "$n" < "$nParams" )); do
+         dontLink=1
+     elif [[ "$p" = -x && "$p2" = *-header ]]; then
+         dontLink=1
+-    elif [[ "$p" = -x && "$p2" = c++* && "$isCpp" = 0 ]]; then
+-        isCpp=1
++    elif [[ "$p" = -x && "$p2" = c++* && "$isCxx" = 0 ]]; then
++        isCxx=1
+     elif [ "$p" = -nostdlib ]; then
+-        isCpp=-1
++        isCxx=-1
+     elif [ "$p" = -nostdinc ]; then
+         cInclude=0
+-        cppInclude=0
++        cxxInclude=0
+     elif [ "$p" = -nostdinc++ ]; then
+-        cppInclude=0
++        cxxInclude=0
+     elif [[ "$p" = -static || "$p" = -static-pie ]]; then
+         setDynamicLinker=0
+     elif [[ "$p" != -?* ]]; then
+@@ -131,8 +131,8 @@ if [ "$NIX_ENFORCE_NO_NATIVE_@suffixSalt@" = 1 ]; then
+     params=(${rest+"${rest[@]}"})
  fi
  
- if [[ "$isCpp" = 1 ]]; then
-+    if [[ "$cppInclude" = 1 ]]; then
-+        NIX_CFLAGS_COMPILE_@suffixSalt@+=" $NIX_CXXSTDLIB_COMPILE_@suffixSalt@"
-+    fi
+-if [[ "$isCpp" = 1 ]]; then
+-    if [[ "$cppInclude" = 1 ]]; then
++if [[ "$isCxx" = 1 ]]; then
++    if [[ "$cxxInclude" = 1 ]]; then
+         NIX_CFLAGS_COMPILE_@suffixSalt@+=" $NIX_CXXSTDLIB_COMPILE_@suffixSalt@"
+     fi
      NIX_CFLAGS_LINK_@suffixSalt@+=" $NIX_CXXSTDLIB_LINK_@suffixSalt@"
- fi
- 
--if [[ "$cppInclude" = 1 ]]; then
--    NIX_CFLAGS_COMPILE_@suffixSalt@+=" $NIX_CXXSTDLIB_COMPILE_@suffixSalt@"
--fi
--
- source @out@/nix-support/add-hardening.sh
- 
- # Add the flags for the C compiler proper.
