@@ -1,38 +1,67 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CODEOWNERS: Haskell files. Add maralorn, declutter
-Date: Sun, 02 May 2021 12:53:16 +0000
-Message-ID: <121507.patch.95908a23cbda@nixpkgs.nixlore.dev>
-In-Reply-To: <121507@nixpkgs.nixlore.dev>
-References: <121507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxkbcommon: 1.2.1 -> 1.3.0
+Date: Sun, 02 May 2021 13:01:47 +0000
+Message-ID: <121499.c830806260@nixpkgs.nixlore.dev>
+In-Reply-To: <121499@nixpkgs.nixlore.dev>
+References: <121499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121507/commits/95908a23cbda57449a29d8c62f230e097f00a8af
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121499#issuecomment-830806260
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CODEOWNERS | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+Result of `nixpkgs-review pr 121499` at 42df1f8b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 8c971b3921dd..ce3062ec4403 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -79,12 +79,9 @@
- /pkgs/development/tools/poetry2nix @adisbladis
- 
- # Haskell
--/pkgs/development/compilers/ghc                       @cdepillabout @sternenseemann
--/pkgs/development/haskell-modules		      @cdepillabout @sternenseemann
--/pkgs/development/haskell-modules/default.nix	      @cdepillabout @sternenseemann
--/pkgs/development/haskell-modules/generic-builder.nix @cdepillabout @sternenseemann
--/pkgs/development/haskell-modules/hoogle.nix	      @cdepillabout @sternenseemann
--/pkgs/test/haskell	@cdepillabout @sternenseemann
-+/pkgs/development/compilers/ghc    @cdepillabout @sternenseemann @maralorn
-+/pkgs/development/haskell-modules  @cdepillabout @sternenseemann @maralorn
-+/pkgs/test/haskell                 @cdepillabout @sternenseemann @maralorn
- 
- # Perl
- /pkgs/development/interpreters/perl @volth @stigtsp
+  536 packages marked as broken and skipped:
+
+- adoptopenjdk-hotspot-bin-13
+- adoptopenjdk-hotspot-bin-14
+- adoptopenjdk-jre-hotspot-bin-13
+- adoptopenjdk-jre-hotspot-bin-14
+- adoptopenjdk-jre-openj9-bin-13
+- adoptopenjdk-jre-openj9-bin-14
+- adoptopenjdk-openj9-bin-13
+- adoptopenjdk-openj9-bin-14
+- agdaPackages.iowa-stdlib
+- aldor
+- ...
+
+  4145 packages skipped due to time constraints:
+
+- AusweisApp2
+- DisnixWebService
+- MIDIVisualizer
+- OSCAR
+- R
+- SDL2_gfx
+- SDL2_mixer
+- SDL2_net
+- SDL_gpu
+- Sylk
+- ...
+
+  21 packages built successfully:
+
+- SDL2
+- SDL2_image
+- SDL2_ttf
+- adoptopenjdk-bin (adoptopenjdk-hotspot-bin-11 ,openjdk11-bootstrap)
+- openjdk16-bootstrap (adoptopenjdk-hotspot-bin-15)
+- openjdk8-bootstrap (adoptopenjdk-hotspot-bin-8)
+- chromaprint
+- clickclack
+- ffmpeg (ffmpeg_4)
+- gtk3 (gnome3.gtk ,gtk3-x11)
+- gssdp
+- gst_all_1.gst-libav
+- gupnp
+- gupnp-igd
+- libdbusmenu-gtk3
+- libxkbcommon (libxkbcommon_8)
+- openconnect (openconnect_gnutls)
+- sdlpop
+- stoken
+- usbview
+- yapesdl
