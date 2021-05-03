@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metadata-cleaner: 1.0.4 -> 1.0.5
-Date: Mon, 03 May 2021 08:58:46 +0000
-Message-ID: <121478.merged.1620032326@nixpkgs.nixlore.dev>
-In-Reply-To: <121478@nixpkgs.nixlore.dev>
-References: <121478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper: fix regression for the C compiler wrapper
+Date: Mon, 03 May 2021 09:00:38 +0000
+Message-ID: <121527.c831125281@nixpkgs.nixlore.dev>
+In-Reply-To: <121527@nixpkgs.nixlore.dev>
+References: <121527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121478
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121527#issuecomment-831125281
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 952257c35da97a10fc31e38e9370e0a45b7375b8.
+cc @jonringer this is needed for fixing a bunch of macOS packages.
