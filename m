@@ -1,42 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftools: build bpf_asm, bpf_dbg
-Date: Sun, 02 May 2021 23:49:29 +0000
-Message-ID: <121544.c830928267@nixpkgs.nixlore.dev>
-In-Reply-To: <121544@nixpkgs.nixlore.dev>
-References: <121544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] authenticator: init at 4.0.3
+Date: Mon, 03 May 2021 00:03:54 +0000
+Message-ID: <121542.c830930825@nixpkgs.nixlore.dev>
+In-Reply-To: <121542@nixpkgs.nixlore.dev>
+References: <121542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121544#issuecomment-830928267
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121542#issuecomment-830930825
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121544` at c4bd0719 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> when i click the + in the program, it crashes
 
-  1 package built successfully:
-
-- bpftools
-
-  2 suggestions:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/os-specific/linux/bpftools/default.nix:34:5:
-```
-   |
-34 |     license     = [ licenses.gpl2 licenses.bsd2 ];
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/os-specific/linux/bpftools/default.nix:26:3:
-```
-   |
-26 |   installPhase = ''
-   |   ^
-```
+I had the same issue at first but with the override `gst-plugins-good` it should work. I don't know if nix-shell messes that up.
