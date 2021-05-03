@@ -1,24 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wireless: add options for better roaming
-Date: Sun, 02 May 2021 13:41:46 +0000
-Message-ID: <118583.rc624697184@nixpkgs.nixlore.dev>
-In-Reply-To: <118583.rc613457850@nixpkgs.nixlore.dev>
-References: <118583@nixpkgs.nixlore.dev> <118583.rc613457850@nixpkgs.nixlore.dev>
+Subject: Re: Plasma Night Color is broken
+Date: Mon, 03 May 2021 09:28:27 +0000
+Message-ID: <118579.c831139809@nixpkgs.nixlore.dev>
+In-Reply-To: <118579@nixpkgs.nixlore.dev>
+References: <118579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118583#discussion_r624697184
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118579#issuecomment-831139809
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-> @@ -47,6 +66,16 @@ in {
->          description = "Force a specific wpa_supplicant driver.";
->        };
->  
-> +      scanOnLowSignal = mkOption {
-> +        type = types.bool;
-> +        default = true;
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-The issue is about using iwd to save space in the minimal install, I don't think enabling roaming only here would help much: when you installing NixOS you're likely not walking around. Proper roaming is useful in you main machine, not the installer.
+https://discourse.nixos.org/t/how-to-enable-night-light-in-kde/12842/3
