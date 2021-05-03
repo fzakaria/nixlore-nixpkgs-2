@@ -1,72 +1,77 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python3Packages.qiskit-ignis: fix aarch64 build
-Date: Mon, 03 May 2021 17:57:09 +0000
-Message-ID: <121606.patch.7af89007ad29@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python3Packages.qiskit-aqua: 0.9.0 -> 0.9.1
+Date: Mon, 03 May 2021 17:57:10 +0000
+Message-ID: <121606.patch.6171c77ad3c4@nixpkgs.nixlore.dev>
 In-Reply-To: <121606@nixpkgs.nixlore.dev>
 References: <121606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121606/commits/7af89007ad2913453646de12597eaf415eb565f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121606/commits/6171c77ad3c42b840fe56796c40cf932139c0950
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also remove unused patch & unneeded docs delete (they're not in $out).
+Remove unneeded docs delete, they're no longer in $out.
 ---
- .../python-modules/qiskit-ignis/default.nix      | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+ .../python-modules/qiskit-aqua/default.nix           | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-ignis/default.nix b/pkgs/development/python-modules/qiskit-ignis/default.nix
-index 996259f683b4..f7ebbee39f80 100644
---- a/pkgs/development/python-modules/qiskit-ignis/default.nix
-+++ b/pkgs/development/python-modules/qiskit-ignis/default.nix
-@@ -1,8 +1,8 @@
- { lib
-+, stdenv
- , pythonOlder
- , buildPythonPackage
- , fetchFromGitHub
--, python
+diff --git a/pkgs/development/python-modules/qiskit-aqua/default.nix b/pkgs/development/python-modules/qiskit-aqua/default.nix
+index 3233e435f071..7069629470cd 100644
+--- a/pkgs/development/python-modules/qiskit-aqua/default.nix
++++ b/pkgs/development/python-modules/qiskit-aqua/default.nix
+@@ -10,7 +10,6 @@
+ , networkx
  , numpy
+ , psutil
+-, python
+ , qiskit-ignis
  , qiskit-terra
- , scikit-learn
-@@ -35,12 +35,6 @@ buildPythonPackage rec {
-     hash = "sha256-L5fwCMsN03ojiDvKIyqsGfUnwej1P7bpyHlL6mu7nh0=";
+ , quandl
+@@ -34,7 +33,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "qiskit-aqua";
+-  version = "0.9.0";
++  version = "0.9.1";
+ 
+   disabled = pythonOlder "3.6";
+ 
+@@ -43,7 +42,7 @@ buildPythonPackage rec {
+     owner = "Qiskit";
+     repo = "qiskit-aqua";
+     rev = version;
+-    hash = "sha256-knue9uJih72UQHsvfXZ9AA94mol4ERa9Lo/GMcp+2hA=";
++    hash = "sha256-fptyqPrkUgl3UjtlEmDYORdX/SsONxWozQGEs/EahmU=";
    };
  
--  # hacky, fix https://github.com/Qiskit/qiskit-ignis/issues/532.
--  # TODO: remove on qiskit-ignis v0.5.2
--  postPatch = ''
--    substituteInPlace qiskit/ignis/mitigation/expval/base_meas_mitigator.py --replace "plt.axes" "'plt.axes'"
--  '';
--
-   propagatedBuildInputs = [
-     numpy
-     qiskit-terra
-@@ -49,12 +43,13 @@ buildPythonPackage rec {
-   ] ++ lib.optionals (withCvx) [ cvxpy ]
-   ++ lib.optionals (withVisualization) [ matplotlib ]
-   ++ lib.optionals (withJit) [ numba ];
--  postInstall = "rm -rf $out/${python.sitePackages}/docs"; # this dir can create conflicts
+   # Optional packages: pyscf (see below NOTE) & pytorch. Can install via pip/nix if needed.
+@@ -97,8 +96,6 @@ buildPythonPackage rec {
+       >> qiskit/optimization/__init__.py
+   '';
  
-   # Tests
-   pythonImportsCheck = [ "qiskit.ignis" ];
-   dontUseSetuptoolsCheck = true;
--  preCheck = "export HOME=$TMPDIR";
-+  preCheck = ''
-+    export HOME=$TMPDIR
-+  '';
+-  postInstall = "rm -rf $out/${python.sitePackages}/docs";  # Remove docs dir b/c it can cause conflicts.
+-
    checkInputs = [
      pytestCheckHook
      ddt
-@@ -63,7 +58,8 @@ buildPythonPackage rec {
+@@ -123,9 +120,6 @@ buildPythonPackage rec {
+     "--ignore=test/chemistry/test_bopes_sampler.py"
    ];
    disabledTests = [
-     "test_tensored_meas_cal_on_circuit" # Flaky test, occasionally returns result outside bounds
--    "test_qv_fitter" # execution hangs, ran for several minutes
-+  ] ++ lib.optionals stdenv.isAarch64 [
-+    "test_fitters" # Fails check that arrays are close. Might be due to aarch64 math issues.
+-    # Disabled due to missing pyscf
+-    "test_validate" # test/chemistry/test_inputparser.py
+-
+     # Online tests
+     "test_exchangedata"
+     "test_yahoo"
+@@ -163,6 +157,8 @@ buildPythonPackage rec {
+     "test_eoh"
+     "test_qasm_5"
+     "test_uccsd_hf"
++  ] ++ lib.optionals (!withPyscf) [
++    "test_validate" # test/chemistry/test_inputparser.py
    ];
  
    meta = with lib; {
