@@ -1,38 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "barryfm" <barryfm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.pvr-iptvsimple: 7.6.1 -> 7.6.2
-Date: Mon, 03 May 2021 19:53:52 +0000
-Message-ID: <121615.patch.0aefa0e45d40@nixpkgs.nixlore.dev>
-In-Reply-To: <121615@nixpkgs.nixlore.dev>
-References: <121615@nixpkgs.nixlore.dev>
+Subject: Bubblemail update to 1.4 and adding avatar support [includes proposed nix changes]
+Date: Mon, 03 May 2021 19:57:48 +0000
+Message-ID: <121616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121615/commits/0aefa0e45d402a0d62beb12c0f8dd37599378bec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121616
+X-GitHub-Login: barryfm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/kodi-packages/pvr-iptvsimple/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The current bubblemail entry:
+  pkgs/applications/networking/mailreaders/bubblemail/default.nix
+is still at version 1.3 and and does not contain support for avatars.  This requires using the vala compiler and fixing some of the builtin paths.   I got everything working for me with the following nix derivation replacement:
 
-diff --git a/pkgs/applications/video/kodi-packages/pvr-iptvsimple/default.nix b/pkgs/applications/video/kodi-packages/pvr-iptvsimple/default.nix
-index 74c5973da540..67e7b8bbc275 100644
---- a/pkgs/applications/video/kodi-packages/pvr-iptvsimple/default.nix
-+++ b/pkgs/applications/video/kodi-packages/pvr-iptvsimple/default.nix
-@@ -6,13 +6,13 @@
- buildKodiBinaryAddon rec {
-   pname = "pvr-iptvsimple";
-   namespace = "pvr.iptvsimple";
--  version = "7.6.1";
-+  version = "7.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "kodi-pvr";
-     repo = "pvr.iptvsimple";
-     rev = "${version}-${rel}";
--    sha256 = "1g1ildl2l6nl63qbfhijcbmvr6z84nqhjsy2lgx3dy25cmcqzir9";
-+    sha256 = "sha256-MdgPUKkbqNt/WKUTrYNetlyUBQcYLSn0J8EHH2Z9I+g=";
-   };
- 
-   extraBuildInputs = [
+[](url)https://gist.github.com/barryfm/b50dc60bdfad48fca5ca75736dc3126b
+
+Although this is usually done through a pull request, it seem like overkill for a simple update, which will probably be updated before applying.
+
+Comments by the maintainer @doronbehar requested.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/121616
