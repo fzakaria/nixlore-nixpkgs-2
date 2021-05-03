@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ydlr" <ydlr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libass: 0.15.0 -> 0.15.1
-Date: Mon, 03 May 2021 05:13:15 +0000
-Message-ID: <121562.patch.c9b192392c2e@nixpkgs.nixlore.dev>
-In-Reply-To: <121562@nixpkgs.nixlore.dev>
-References: <121562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: 4.14.0 -> 4.15.0
+Date: Mon, 03 May 2021 05:25:00 +0000
+Message-ID: <121561.c831027291@nixpkgs.nixlore.dev>
+In-Reply-To: <121561@nixpkgs.nixlore.dev>
+References: <121561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121562/commits/c9b192392c2e6202d371152829f0a641c411775e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121561#issuecomment-831027291
+X-GitHub-Login: ydlr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libass/default.nix b/pkgs/development/libraries/libass/default.nix
-index 6a180cb62c19..3a8c2a2655ac 100644
---- a/pkgs/development/libraries/libass/default.nix
-+++ b/pkgs/development/libraries/libass/default.nix
-@@ -17,11 +17,11 @@ in
- with lib;
- stdenv.mkDerivation rec {
-   pname = "libass";
--  version = "0.15.0";
-+  version = "0.15.1";
- 
-   src = fetchurl {
-     url = "https://github.com/libass/libass/releases/download/${version}/${pname}-${version}.tar.xz";
--    sha256 = "0cz8v6kh3f2j5rdjrra2z0h715fa16vjm7kambvqx9hak86262cz";
-+    sha256 = "sha256-HN05ydAHsG5zfnc4AE1/OM+bHpKEPzcweyTn/2OrjlM=";
-   };
- 
-   configureFlags = [
+I can confirm this builds and executes on NixOS (x86_64).
