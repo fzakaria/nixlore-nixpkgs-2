@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] authenticator: init at 4.0.3
-Date: Mon, 03 May 2021 14:23:51 +0000
-Message-ID: <121542.c831293443@nixpkgs.nixlore.dev>
-In-Reply-To: <121542@nixpkgs.nixlore.dev>
-References: <121542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wireguard module: generatePrivateKeyFile: Fix chmod security race
+Date: Mon, 03 May 2021 14:24:22 +0000
+Message-ID: <121294.r650399502@nixpkgs.nixlore.dev>
+In-Reply-To: <121294@nixpkgs.nixlore.dev>
+References: <121294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121542#issuecomment-831293443
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121294#pullrequestreview-650399502
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also tested the screenshot functionality on GNOME again and it works perfectly.
+Approved.
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
