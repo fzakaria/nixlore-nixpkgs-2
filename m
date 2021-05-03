@@ -1,52 +1,45 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/87] top-level/release-haskell.nix: use top-level git-annex attribute
-Date: Mon, 03 May 2021 21:39:30 +0000
-Message-ID: <121627.patch.07dd4a91f572@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/87] top-level/release-haskell.nix: also tests writers tests
+Date: Mon, 03 May 2021 21:39:31 +0000
+Message-ID: <121627.patch.ea71b0aa913b@nixpkgs.nixlore.dev>
 In-Reply-To: <121627@nixpkgs.nixlore.dev>
 References: <121627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121627/commits/07dd4a91f572762c99172903334b2e884c8f7a53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121627/commits/ea71b0aa913b5d1340b4d3a5a630cf01bd0577b1
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This saves us from the annoyances of the gitAndTools attribute set which
-doesn't have recurseForDerivations and is thus ignored by
-packagePlatforms.
+This should show us what impact our changes have on writeHaskell.
 ---
- pkgs/top-level/release-haskell.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/top-level/release-haskell.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 2d99c41ca6e6..cce010642d33 100644
+index cce010642d33..c9c16d01771e 100644
 --- a/pkgs/top-level/release-haskell.nix
 +++ b/pkgs/top-level/release-haskell.nix
-@@ -67,9 +67,7 @@ let
-   };
+@@ -79,7 +79,12 @@ let
+     haskellPackages = packagePlatforms pkgs.haskellPackages;
+     haskell.compiler = packagePlatforms pkgs.haskell.compiler;
  
-   # hydra jobs for `pkgs` of which we import a subset of
--  pkgsPlatforms = packagePlatforms pkgs // {
--    gitAndTools = packagePlatforms pkgs.gitAndTools;
--  };
-+  pkgsPlatforms = packagePlatforms pkgs;
+-    tests.haskell = packagePlatforms pkgs.tests.haskell;
++    tests = let
++      testPlatforms = packagePlatforms pkgs.tests;
++    in {
++      haskell = testPlatforms.haskell;
++      writers = testPlatforms.writers;
++    };
  
-   # names of packages in an attribute set that are maintained
-   maintainedPkgNames = set: builtins.attrNames
-@@ -110,6 +108,7 @@ let
-       fffuu
-       futhark
-       ghcid
-+      git-annex
-       git-brunch
-       gitit
-       glirc
-@@ -186,7 +185,6 @@ let
-       zsh-git-prompt
-       ;
- 
--    gitAndTools.git-annex = pkgsPlatforms.gitAndTools.git-annex;
-     elmPackages.elm = pkgsPlatforms.elmPackages.elm;
-   } // versionedCompilerJobs {
-     # Packages which should be checked on more than the
+     # top-level packages that depend on haskellPackages
+     inherit (pkgsPlatforms)
+@@ -216,6 +221,7 @@ let
+       constituents = accumulateDerivations [
+         # haskell specific tests
+         jobs.tests.haskell
++        jobs.tests.writers # writeHaskell{,Bin}
+         # important top-level packages
+         jobs.cabal-install
+         jobs.cabal2nix
