@@ -1,34 +1,39 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] timg: 1.4.0 -> 1.4.2
-Date: Mon, 03 May 2021 02:10:47 +0000
-Message-ID: <121549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] timg: 1.4.0 -> 1.4.2
+Date: Mon, 03 May 2021 02:10:48 +0000
+Message-ID: <121549.patch.af10e7ca21d7@nixpkgs.nixlore.dev>
+In-Reply-To: <121549@nixpkgs.nixlore.dev>
+References: <121549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121549/commits/af10e7ca21d7c09d56af9467326fe682980c6f13
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Henner Zeller <h.zeller@acm.org>
-
-###### Motivation for this change
-Tracking upstream version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121549
-base-commit: d0dc38c19ff3e23c9fbad48939dbd1ba18267924
+ pkgs/tools/graphics/timg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/graphics/timg/default.nix b/pkgs/tools/graphics/timg/default.nix
+index 5acbaa7ffd20..7c2d004144dc 100644
+--- a/pkgs/tools/graphics/timg/default.nix
++++ b/pkgs/tools/graphics/timg/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "timg";
+-  version = "1.4.0";
++  version = "1.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "hzeller";
+     repo = "timg";
+     rev = "v${version}";
+-    sha256 = "10qhjfkbazncmj07y0a6cpmi7ki0l10qzpvi2zh8369yycqqxr8y";
++    sha256 = "1zjcaxnik8imkn22g5kz6zly3yxpknrzd093sfxpgqnfw4sq8149";
+   };
+ 
+   buildInputs = [ graphicsmagick ffmpeg libexif libjpeg zlib ];
