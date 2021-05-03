@@ -1,26 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonlight: 3.1.0 -> 3.1.1
-Date: Mon, 03 May 2021 18:47:34 +0000
-Message-ID: <121559.r650622622@nixpkgs.nixlore.dev>
-In-Reply-To: <121559@nixpkgs.nixlore.dev>
-References: <121559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] airsonic: force use of jre8
+Date: Mon, 03 May 2021 18:47:49 +0000
+Message-ID: <121558.c831458291@nixpkgs.nixlore.dev>
+In-Reply-To: <121558@nixpkgs.nixlore.dev>
+References: <121558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121559#pullrequestreview-650622622
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121558#issuecomment-831458291
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-* [x] Diff LGTM
-* [x] Commits LGTM
-* [x] Builds via ``nix-review`` on x86-64-linux
-* [ ] UNTESTED. Don't have a GUI NixOS machine around.
-```
-1 package built:
-moonlight-qt
-```
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+@lukegb hmm... looks like it didn't actually work... from what I can tell the test "works on my machine" haha. Any ideas? Maybe we skip adding the test for now and just get the fix in?
