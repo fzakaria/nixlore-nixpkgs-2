@@ -1,73 +1,75 @@
 From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnuradio: rename wrap option to doWrap
-Date: Mon, 03 May 2021 05:52:06 +0000
-Message-ID: <121563.patch.4b349864caf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wrap: init at 0.3.1
+Date: Mon, 03 May 2021 05:52:07 +0000
+Message-ID: <121563.patch.3c93d355b477@nixpkgs.nixlore.dev>
 In-Reply-To: <121563@nixpkgs.nixlore.dev>
 References: <121563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121563/commits/4b349864caf92c088eec3034804d134c568065b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121563/commits/3c93d355b477c4297ef462da2bb79358d03767f9
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prevents naming conflict, see NixOS#121563
 ---
- pkgs/applications/radio/gnuradio/wrapper.nix | 4 ++--
- pkgs/top-level/all-packages.nix              | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/tools/text/wrap/default.nix | 36 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/tools/text/wrap/default.nix
 
-diff --git a/pkgs/applications/radio/gnuradio/wrapper.nix b/pkgs/applications/radio/gnuradio/wrapper.nix
-index d255b199bc90..378efb77fb8a 100644
---- a/pkgs/applications/radio/gnuradio/wrapper.nix
-+++ b/pkgs/applications/radio/gnuradio/wrapper.nix
-@@ -4,7 +4,7 @@
- , unwrapped
- # If it's a minimal build, we don't want to wrap it with lndir and
- # wrapProgram..
--, wrap ? true
-+, doWrap ? true
- # For the wrapper
- , makeWrapper
- # For lndir
-@@ -138,7 +138,7 @@ let
-     ;
-     pkgs = packages;
-   };
--  self = if wrap then
-+  self = if doWrap then
-     stdenv.mkDerivation {
-       inherit name passthru;
-       buildInputs = [
+diff --git a/pkgs/tools/text/wrap/default.nix b/pkgs/tools/text/wrap/default.nix
+new file mode 100644
+index 000000000000..e228f946a8c8
+--- /dev/null
++++ b/pkgs/tools/text/wrap/default.nix
+@@ -0,0 +1,36 @@
++{ lib, buildGoModule, fetchFromGitHub, fetchpatch, makeWrapper, courier-prime }:
++
++buildGoModule rec {
++  pname = "wrap";
++  version = "0.3.1";
++
++  src = fetchFromGitHub {
++    owner = "Wraparound";
++    repo = "wrap";
++    rev = "v${version}";
++    sha256 = "0scf7v83p40r9k7k5v41rwiy9yyanfv3jm6jxs9bspxpywgjrk77";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  vendorSha256 = "03q5a5lm8zj1523gxkbc0y6a3mjj1z2h7nrr2qcz8nlghvp4cfaz";
++
++  patches = [
++    (fetchpatch {
++      name = "courier-prime-variants.patch";
++      url = "https://github.com/Wraparound/wrap/commit/b72c280b6eddba9ec7b3507c1f143eb28a85c9c1.patch";
++      sha256 = "1d9v0agfd7mgd17k4a8l6vr2kyswyfsyq3933dz56pgs5d3jric5";
++    })
++  ];
++
++  postInstall = ''
++    wrapProgram $out/bin/wrap --prefix XDG_DATA_DIRS : ${courier-prime}/share/
++  '';
++
++  meta = with lib; {
++    description = "A Fountain export tool with some extras";
++    homepage = "https://github.com/Wraparound/wrap";
++    license = licenses.gpl3Only;
++    maintainers = [ maintainers.austinbutler ];
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4dec90034726..ea5e3a4b4310 100644
+index ea5e3a4b4310..1e6477bcdd39 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -23022,7 +23022,7 @@ in
-   # A build without gui components and other utilites not needed for end user
-   # libraries
-   gnuradioMinimal = gnuradio.override {
--    wrap = false;
-+    doWrap = false;
-     unwrapped = gnuradio.unwrapped.override {
-       volk = volk.override {
-         # So it will not reference python
-@@ -23052,7 +23052,7 @@ in
-   # A build without gui components and other utilites not needed if gnuradio is
-   # used as a c++ library.
-   gnuradio3_8Minimal = gnuradio3_8.override {
--    wrap = false;
-+    doWrap = false;
-     unwrapped = gnuradio3_8.unwrapped.override {
-       volk = volk.override {
-         enableModTool = false;
-@@ -23081,7 +23081,7 @@ in
-   # A build without gui components and other utilites not needed if gnuradio is
-   # used as a c++ library.
-   gnuradio3_7Minimal = gnuradio3_7.override {
--    wrap = false;
-+    doWrap = false;
-     unwrapped = gnuradio3_7.unwrapped.override {
-       volk = volk.override {
-         enableModTool = false;
+@@ -9639,6 +9639,8 @@ in
+ 
+   wpgtk = callPackage ../tools/X11/wpgtk { };
+ 
++  wrap = callPackage ../tools/text/wrap { };
++
+   wring = nodePackages.wring;
+ 
+   wrk = callPackage ../tools/networking/wrk { };
