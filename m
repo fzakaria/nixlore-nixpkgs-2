@@ -1,39 +1,32 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythia8: update meta
-Date: Mon, 03 May 2021 21:48:38 +0000
-Message-ID: <121629.patch.5a57d9614987@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythia: move rsync to nativeBuildInputs
+Date: Mon, 03 May 2021 21:48:39 +0000
+Message-ID: <121629.patch.2d4dcb03bb4a@nixpkgs.nixlore.dev>
 In-Reply-To: <121629@nixpkgs.nixlore.dev>
 References: <121629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121629/commits/5a57d961498773e4c22f81d4b1744b0d9e79846d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121629/commits/2d4dcb03bb4aae1d08c79a76c32ff45dd73cc414
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/physics/pythia/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/physics/pythia/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/physics/pythia/default.nix b/pkgs/development/libraries/physics/pythia/default.nix
-index 9117ddc55d5f..07bcca869b69 100644
+index 07bcca869b69..8a58cd638b9d 100644
 --- a/pkgs/development/libraries/physics/pythia/default.nix
 +++ b/pkgs/development/libraries/physics/pythia/default.nix
-@@ -26,11 +26,11 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  meta = {
-+  meta = with lib; {
-     description = "A program for the generation of high-energy physics events";
--    license     = lib.licenses.gpl2;
--    homepage    = "http://home.thep.lu.se/~torbjorn/Pythia.html";
--    platforms   = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ veprbl ];
-+    license = licenses.gpl2Only;
-+    homepage = "http://home.thep.lu.se/~torbjorn/Pythia.html";
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ veprbl ];
+@@ -9,7 +9,8 @@ stdenv.mkDerivation rec {
+     sha256 = "03rpy2bmx67217fh1spfn36x9xrk0igcj56byki77lgj0y5mz21a";
    };
- }
+ 
+-  buildInputs = [ boost fastjet hepmc zlib rsync lhapdf ];
++  nativeBuildInputs = [ rsync ];
++  buildInputs = [ boost fastjet hepmc zlib lhapdf ];
+ 
+   preConfigure = ''
+     patchShebangs ./configure
