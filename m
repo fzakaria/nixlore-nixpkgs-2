@@ -1,16 +1,45 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-upstream: 0.1.11 -> 0.2.3
-Date: Mon, 03 May 2021 22:14:42 +0000
-Message-ID: <121630.c831569003@nixpkgs.nixlore.dev>
-In-Reply-To: <121630@nixpkgs.nixlore.dev>
-References: <121630@nixpkgs.nixlore.dev>
+Subject: emacsPackages.* creates internal packages
+Date: Mon, 03 May 2021 22:24:45 +0000
+Message-ID: <121631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121630#issuecomment-831569003
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121631
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have build and run this locally. I can start the program and it works kinda fine.
-I got some weird error messages when trying to setup a project. But those could be either from stale data from running radicle 0.1.* before or because I didn‘t setup the git-rad helper correctly.
+**Describe the bug**
+`emacsPackages.eglot` depends on `emacsPackages.project` (which shouldn't exist in first place, as it's a package shipped with emacs itself).
+
+`emacsPackages.project` got depublished, so an emacs with `eglot` currently fails to build
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-build -A emacsPackages.eglot`
+
+**Expected behavior**
+A clear and concise description of what you expected to happen.
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/121631
