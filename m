@@ -1,47 +1,66 @@
-From: =?utf-8?q?Cyryl_P=C5=82otnicki?= <cyplo@cyplo.net>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rename: 1.9 -> 1.11
-Date: Mon, 03 May 2021 12:23:11 +0000
-Message-ID: <121590.patch.1e1dcb723da4@nixpkgs.nixlore.dev>
-In-Reply-To: <121590@nixpkgs.nixlore.dev>
-References: <121590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.sip: rename to sip_4, pythonPackages.sip_5: rename to sip
+Date: Mon, 03 May 2021 12:23:19 +0000
+Message-ID: <121588.c831224765@nixpkgs.nixlore.dev>
+In-Reply-To: <121588@nixpkgs.nixlore.dev>
+References: <121588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121590/commits/1e1dcb723da4a5755e16b8ba05c871fd66b5bb65
-X-GitHub-Login: cyplo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121588#issuecomment-831224765
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/rename/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 121588` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/rename/default.nix b/pkgs/tools/misc/rename/default.nix
-index a9f42d1139e5..a8b5f4a54ace 100644
---- a/pkgs/tools/misc/rename/default.nix
-+++ b/pkgs/tools/misc/rename/default.nix
-@@ -1,19 +1,19 @@
- { lib, fetchFromGitHub, perlPackages }:
- 
--perlPackages.buildPerlPackage {
-+perlPackages.buildPerlPackage rec {
-   pname = "rename";
--  version = "1.9";
-+  version = "1.11";
-   outputs = [ "out" ];
-   src = fetchFromGitHub {
-     owner = "pstray";
-     repo = "rename";
--    rev = "d46f1d0ced25dc5849acb5d5974a3e2e9d97d536";
--    sha256 = "0qahs1cqfaci2hdf1xncrz4k0z5skkfr43apnm3kybs7za33apzw";
-+    rev = "v${version}";
-+    sha256 = "SK6wS3IxjCftuDiiZU27TFnn9GVd137zmzvGH88cNLI=";
-   };
-   meta = with lib; {
-     description = "Rename files according to a Perl rewrite expression";
-     homepage = "https://github.com/pstray/rename";
--    maintainers = with maintainers; [ mkg ];
-+    maintainers = with maintainers; [ mkg cyplo ];
-     license = with licenses; [ gpl1Plus ];
-   };
- }
+  2 packages failed to build:
+
+- appleseed
+- seexpr
+
+  43 packages built:
+
+- calibre
+- cura
+- curaLulzbot
+- curaengine
+- flatcam
+- frescobaldi
+- git-cola
+- gmic-qt-krita (gmic_krita_qt)
+- gns3-gui
+- hplip
+- hplipWithPlugin
+- inkcut
+- inkscape-extensions.inkcut
+- krita
+- labelImg
+- openlp
+- openlpFull
+- openshot-qt
+- python38Packages.enaml
+- python38Packages.enamlx
+- python38Packages.libarcus
+- python38Packages.libsavitar
+- python38Packages.pykdl
+- python38Packages.pynest2d
+- python38Packages.pyqt4
+- python38Packages.qscintilla-qt5
+- python38Packages.sip
+- python38Packages.sip_4
+- python38Packages.uranium
+- python39Packages.enaml
+- python39Packages.enamlx
+- python39Packages.libarcus
+- python39Packages.libsavitar
+- python39Packages.pykdl
+- python39Packages.pynest2d
+- python39Packages.pyqt4
+- python39Packages.qscintilla-qt5
+- python39Packages.sip
+- python39Packages.sip_4
+- python39Packages.uranium
+- qgis
+- qgis-unwrapped
+- tortoisehg
