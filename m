@@ -1,15 +1,17 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] undistract-me: init at unstable-2020-08-09
-Date: Mon, 03 May 2021 19:22:04 +0000
-Message-ID: <120800.merged.1620069724@nixpkgs.nixlore.dev>
-In-Reply-To: <120800@nixpkgs.nixlore.dev>
-References: <120800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/self-deploy: init
+Date: Mon, 03 May 2021 19:27:22 +0000
+Message-ID: <120940.c831480002@nixpkgs.nixlore.dev>
+In-Reply-To: <120940@nixpkgs.nixlore.dev>
+References: <120940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120800
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120940#issuecomment-831480002
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f39652cee3e3bfe7c1d124080fb465cddcb2a3e.
+> @SuperSandro2000 made proposed changes other than `network-online.target` requirement, since I would argue it's "more correct" to require it even if it strictly shouldn't be necessary.
+
+That has nothing to do with being correct or not.  Network-online delays the start unecessary and it also does not mean you have internet connection necessarily. I am not a big fan of it and have it disabled on all my machines.
