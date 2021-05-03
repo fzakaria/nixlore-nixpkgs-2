@@ -1,17 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS modules: chmod leaves opportunity to leak secrets
-Date: Mon, 03 May 2021 09:53:51 +0000
-Message-ID: <121293.c831153438@nixpkgs.nixlore.dev>
-In-Reply-To: <121293@nixpkgs.nixlore.dev>
-References: <121293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rage: 0.5.1 -> 0.6.0
+Date: Mon, 03 May 2021 10:00:23 +0000
+Message-ID: <121460.c831156937@nixpkgs.nixlore.dev>
+In-Reply-To: <121460@nixpkgs.nixlore.dev>
+References: <121460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121293#issuecomment-831153438
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121460#issuecomment-831156937
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Use `umask` or `install -m` instead.
+Result of `nixpkgs-review pr 121460` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Actually, `install -m` has the same problem: https://github.com/NixOS/nixpkgs/pull/121427#issuecomment-831141768
+  1 package built:
+
+- rage
