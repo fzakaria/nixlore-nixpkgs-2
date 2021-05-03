@@ -1,17 +1,19 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "gytis-ivaskevicius" <gytis-ivaskevicius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Ulauncher throws an error on launch
-Date: Mon, 03 May 2021 03:52:37 +0000
-Message-ID: <119350.c831005702@nixpkgs.nixlore.dev>
+Date: Mon, 03 May 2021 03:56:38 +0000
+Message-ID: <119350.c831006305@nixpkgs.nixlore.dev>
 In-Reply-To: <119350@nixpkgs.nixlore.dev>
 References: <119350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119350#issuecomment-831005702
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119350#issuecomment-831006305
+X-GitHub-Login: gytis-ivaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the PR linked above. The issue is that the ulauncher package must be installed via `nix-env`, `nix profile`, `systemPackages`, or something similar. Using `nix-shell` does not work (for reasons explained in the patch). The PR both updates ulauncher and adds a note to explain what's going on to Nix users trying out the package.
+Alright guys, the real solution here is to just use rofi. 
 
-I think it would be a good idea to create a NixOS module for Ulauncher. I might be able to do this after I finish exams in a couple weeks.
+With a little work you can make it look pretty good and with a little extra work one could easily make it look similar to ulauncher. Here is my config https://www.github.com/gytis-ivaskevicius/nixfiles/tree/master/overlays%2Fg-rofi
+
+I tried to fix this issue up but it seemed to work for maintainers thus it was the end of that story
