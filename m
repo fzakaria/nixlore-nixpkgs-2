@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: 247.6 -> 248
-Date: Mon, 03 May 2021 18:10:18 +0000
-Message-ID: <119790.c831435164@nixpkgs.nixlore.dev>
-In-Reply-To: <119790@nixpkgs.nixlore.dev>
-References: <119790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] init: lib/flake
+Date: Mon, 03 May 2021 18:44:04 +0000
+Message-ID: <119967.c831456213@nixpkgs.nixlore.dev>
+In-Reply-To: <119967@nixpkgs.nixlore.dev>
+References: <119967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119790#issuecomment-831435164
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119967#issuecomment-831456213
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It'd be good to still work on this, even before 20.05 was branched off (just not merging before that)
+I beleive @Infinisil is right, and I'm glad you brought that up. I'm coming from having done a git-filter-tree operation which places this into a separate repo but keeping disconnected git histories in sync is too brittle over time.
 
-agreed
+By compromising on this, this PR does not implement a lot more than a conceptual separation: the caller can officially claim / state to not depend on _the whole of_ nixpkgs.
