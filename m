@@ -1,44 +1,38 @@
 From: "Zach" <zach@hipcreativeinc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] bump to newest mix2nix version and move elixir to nativeBuildInputs
-Date: Mon, 03 May 2021 03:37:05 +0000
-Message-ID: <121555.patch.3c47023ca643@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] use version number as rev for git source
+Date: Mon, 03 May 2021 03:37:06 +0000
+Message-ID: <121555.patch.9854504df891@nixpkgs.nixlore.dev>
 In-Reply-To: <121555@nixpkgs.nixlore.dev>
 References: <121555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121555/commits/3c47023ca643f0ae347bc278dea9dd09618f69f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121555/commits/9854504df89126c02253a20b714192f71780d090
 X-GitHub-Login: ydlr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/mix2nix/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/tools/mix2nix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/mix2nix/default.nix b/pkgs/development/tools/mix2nix/default.nix
-index b6f9bdace02d..44e4762c23a2 100644
+index 44e4762c23a2..e814f44757f0 100644
 --- a/pkgs/development/tools/mix2nix/default.nix
 +++ b/pkgs/development/tools/mix2nix/default.nix
-@@ -2,16 +2,17 @@
+@@ -1,13 +1,13 @@
+ { stdenv, lib, fetchFromGitHub, elixir, erlang }:
  
- stdenv.mkDerivation {
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
    pname = "mix2nix";
--  version = "0.1.2";
-+  version = "0.1.3";
+   version = "0.1.3";
  
    src = fetchFromGitHub {
      owner = "ydlr";
      repo = "mix2nix";
--    rev = "b153a252f0689d3f6919e16c2df2fb3b6bcc9d2a";
--    sha256 = "15wyz7gdjywsqvsf1ad9gklvqsqi7lwgmyks3bjlc2sk6kpdxdmi";
-+    rev = "66c277bdffb93da9a63e3f1ea42432a73e572b51";
-+    sha256 = "11qn80im5zfbx25ibxqrgi90mglf8pnsmrqsami633mcf2gvj2hy";
+-    rev = "66c277bdffb93da9a63e3f1ea42432a73e572b51";
++    rev = version;
+     sha256 = "11qn80im5zfbx25ibxqrgi90mglf8pnsmrqsami633mcf2gvj2hy";
    };
  
--  buildInputs = [ elixir erlang ];
-+  nativeBuildInputs = [ elixir ];
-+  buildInputs = [ erlang ];
- 
-   buildPhase = "mix escript.build";
-   installPhase = "install -Dt $out/bin mix2nix";
