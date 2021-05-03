@@ -1,35 +1,35 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/installer: fix for i686-linux
-Date: Mon, 03 May 2021 01:49:59 +0000
-Message-ID: <121548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/installer: don't break under i686
+Date: Mon, 03 May 2021 01:50:00 +0000
+Message-ID: <121548.patch.b942e0f65084@nixpkgs.nixlore.dev>
+In-Reply-To: <121548@nixpkgs.nixlore.dev>
+References: <121548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121548/commits/b942e0f6508432b034042371cd5a53f74a63af50
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Currently, the installer tests just hang after the initial install phase
+on i686 because qemu just quits because of the gic parameter.
 
-At the moment, the installer tests just hang indefinitely on i686-linux, which delays channel advancement by a bit (and also eventually contributes to Hydra failures).
-
-"Fix" the test by using the x86_64-linux behaviour for i686-linux as well.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fix this by doing x86 things for both x86-64 and i686.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121548
-base-commit: 212c4e8f7327324debecb32dc773bbadda08c3d8
+ nixos/tests/installer.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index 24c55081f9a4..48f0f5934255 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -75,7 +75,7 @@ let
+     else ''
+       def assemble_qemu_flags():
+           flags = "-cpu max"
+-          ${if system == "x86_64-linux"
++          ${if (system == "x86_64-linux" || system == "i686-linux")
+             then ''flags += " -m 1024"''
+             else ''flags += " -m 768 -enable-kvm -machine virt,gic-version=host"''
+           }
