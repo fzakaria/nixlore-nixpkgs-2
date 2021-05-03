@@ -1,35 +1,31 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] airsonic: force use of jre8
-Date: Mon, 03 May 2021 03:57:19 +0000
-Message-ID: <121558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] airsonic: force use of jre8
+Date: Mon, 03 May 2021 03:57:20 +0000
+Message-ID: <121558.patch.6dde6bf3bf12@nixpkgs.nixlore.dev>
+In-Reply-To: <121558@nixpkgs.nixlore.dev>
+References: <121558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121558/commits/6dde6bf3bf129ca6c84a9472c7c210fd86fd7465
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #121556. This forces the airsonic service to use `jre8` instead of the `jre` package.
-
-Also adds a test to verify that the airsonic service is working.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121558
-base-commit: 0f39652cee3e3bfe7c1d124080fb465cddcb2a3e
+ nixos/modules/services/misc/airsonic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/airsonic.nix b/nixos/modules/services/misc/airsonic.nix
+index 5cc2ff7f4bd1..a572f1f6d6f5 100644
+--- a/nixos/modules/services/misc/airsonic.nix
++++ b/nixos/modules/services/misc/airsonic.nix
+@@ -118,7 +118,7 @@ in {
+       '';
+       serviceConfig = {
+         ExecStart = ''
+-          ${pkgs.jre}/bin/java -Xmx${toString cfg.maxMemory}m \
++          ${pkgs.jre8}/bin/java -Xmx${toString cfg.maxMemory}m \
+           -Dairsonic.home=${cfg.home} \
+           -Dserver.address=${cfg.listenAddress} \
+           -Dserver.port=${toString cfg.port} \
