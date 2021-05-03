@@ -1,27 +1,31 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firebird: 2.5.7 -> 2.5.9, init 3.0.7, init 4.0.0-rc1
-Date: Mon, 03 May 2021 19:22:59 +0000
-Message-ID: <121546.rc625311402@nixpkgs.nixlore.dev>
-In-Reply-To: <121546.rc625150717@nixpkgs.nixlore.dev>
-References: <121546@nixpkgs.nixlore.dev> <121546.rc625150717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow swap size and partition UUIDs to be specified in make-disk-image
+Date: Mon, 03 May 2021 19:23:30 +0000
+Message-ID: <121532.c831477983@nixpkgs.nixlore.dev>
+In-Reply-To: <121532@nixpkgs.nixlore.dev>
+References: <121532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121546#discussion_r625311402
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121532#issuecomment-831477983
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libtomcrypt/default.nix b/pkgs/development/libraries/libtomcrypt/default.nix
-> @@ -17,14 +17,16 @@ stdenv.mkDerivation rec {
-> [...]
-> +  nativeBuildInputs = [ libtool libtommath ];
->  
->    postPatch = ''
->      substituteInPlace makefile.shared --replace "LT:=glibtool" "LT:=libtool"
->    '';
->  
->    preBuild = ''
->      makeFlagsArray=(PREFIX=$out \
+> but maybe changes should be made iterative (like in this PR).
 
-Done
+*If* the abstractions given were okay, it would be the approach I would prefer.
+
+Though the abstractions already were wrong, and only partially fixed in the recent auto-sizing. The main issue being that there is a lack of distinction between the *partition* (filesystem image) and the *disk image*. There is also a lack of separation of issues with the boot scheme and the partition scheme.
+
+An example of how it matters:
+
+ - Using `diskSize` determines the *overall* disk size.
+ - With a scheme where there is only the main partition, this *generally* means that the disk size is the filesystem size.
+ - With a scheme where there is a boot partition (`"gpt"` or `"hybrid"` [or `"legacy+gpt"`!!]) the fileSystem size is approximately `diskSize - bootSize`.
+
+This means that changing the boot scheme changes the filesystem size, which could result in surprises in hand-crafted "tight" images.
+
+Then when comes automatic size, this is flipped on its head, and the filesystem change is static! This means that if the *total* disk image size matters, it may fail in unexpected manners.
+
+This is my main issue with `make-disk-image`, the implementation details are as it is, not great, but details. The interface is wrong at a fundamental level.
