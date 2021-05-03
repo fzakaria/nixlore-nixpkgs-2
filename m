@@ -1,21 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: editorconfig enforcement for PR is counterproductive
-Date: Mon, 03 May 2021 08:41:26 +0000
-Message-ID: <121027.c831115622@nixpkgs.nixlore.dev>
-In-Reply-To: <121027@nixpkgs.nixlore.dev>
-References: <121027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.karton-autoit-ripper: init at 1.0.0
+Date: Mon, 03 May 2021 08:59:15 +0000
+Message-ID: <120742.c831124526@nixpkgs.nixlore.dev>
+In-Reply-To: <120742@nixpkgs.nixlore.dev>
+References: <120742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121027#issuecomment-831115622
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120742#issuecomment-831124526
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We could also provide a suggested pre-commit-hook for nixpkgs. This might honestly be the best way to approach this:
-> 
-> * We can run this one-on-one in the github actions check that currently checks editorconfig
-> * We can add more things to this down the line (think nixpkgs-fmt, but also if we decide all python files should be formatted with `black` in two years)
-> * We have an easy way to explain "do this and the check won't trigger" no matter what editor people are using.
+> @fabaff please take a look why those packages are marked broken.
 
-I agree, but I'd like to suggest reducing the scope to get us started. We can work on improving the developer experience once we have the formatting in place.
+I think they have a dependency that's marked as broken on aarch64.
