@@ -1,17 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pmenke-de" <pmenke-de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jq: fix build by updating patch
-Date: Mon, 03 May 2021 07:05:31 +0000
-Message-ID: <121538.c831066621@nixpkgs.nixlore.dev>
-In-Reply-To: <121538@nixpkgs.nixlore.dev>
-References: <121538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix_workspace: fix build / add mesa dependency
+Date: Mon, 03 May 2021 07:19:30 +0000
+Message-ID: <121501.r650132597@nixpkgs.nixlore.dev>
+In-Reply-To: <121501@nixpkgs.nixlore.dev>
+References: <121501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121538#issuecomment-831066621
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121501#pullrequestreview-650132597
+X-GitHub-Login: pmenke-de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be good to ask upstream to make this optional / configurable,
+Approved.
 
-It would. As other distribution may have the same issue.
+Looks good to me. Installed and tested successfully with the latest version (21_03_0) on my machine.
+
+Reviewed-by: pmenke-de <pmenke-de@users.noreply.github.com>
