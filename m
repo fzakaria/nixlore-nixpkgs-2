@@ -1,33 +1,38 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] testing-python.nix: document runTests pos argument
-Date: Mon, 03 May 2021 11:34:49 +0000
-Message-ID: <121587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] testing-python.nix: document runTests pos argument
+Date: Mon, 03 May 2021 11:34:50 +0000
+Message-ID: <121587.patch.162b8fba1278@nixpkgs.nixlore.dev>
+In-Reply-To: <121587@nixpkgs.nixlore.dev>
+References: <121587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121587/commits/162b8fba1278900be3ff940a47009e67c00c9969
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Address review from https://github.com/NixOS/nixpkgs/pull/112504
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121587
-base-commit: b2fb06e4779cb6b9ec73155c4f72430e0e69ba9d
+ nixos/lib/testing-python.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+index cbe90ff4cbfc..6497b897eafd 100644
+--- a/nixos/lib/testing-python.nix
++++ b/nixos/lib/testing-python.nix
+@@ -54,8 +54,13 @@ rec {
+     };
+ 
+   # Run an automated test suite in the given virtual network.
+-  # `driver' is the script that runs the network.
+-  runTests = { driver, pos }:
++  runTests = {
++    # the script that runs the network
++    driver,
++    # a source position in the format of builtins.unsafeGetAttrPos
++    # for meta.position
++    pos,
++  }:
+     stdenv.mkDerivation {
+       name = "vm-test-run-${driver.testName}";
+ 
