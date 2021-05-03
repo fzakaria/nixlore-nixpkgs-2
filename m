@@ -1,15 +1,15 @@
-From: "shanesveller" <shanesveller@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add `fetchPijul`
-Date: Mon, 03 May 2021 10:37:34 +0000
-Message-ID: <121526.c831176052@nixpkgs.nixlore.dev>
-In-Reply-To: <121526@nixpkgs.nixlore.dev>
-References: <121526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rich: make `ipywidgets` dependency optional
+Date: Mon, 03 May 2021 11:03:37 +0000
+Message-ID: <121243.c831188582@nixpkgs.nixlore.dev>
+In-Reply-To: <121243@nixpkgs.nixlore.dev>
+References: <121243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121526#issuecomment-831176052
-X-GitHub-Login: shanesveller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121243#issuecomment-831188582
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What are some motivating examples of software distributed via Pijul that you would like to see available through Nix/Nixpkgs?
+I think the answer is no. FWIW I did a full rebuild with `ipywidgets` removed and didn't get any (new) failures.
