@@ -1,18 +1,17 @@
 From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rep: 0.2.1 -> 0.2.2
-Date: Mon, 03 May 2021 23:38:17 +0000
-Message-ID: <121622.c831600744@nixpkgs.nixlore.dev>
+Date: Mon, 03 May 2021 23:38:18 +0000
+Message-ID: <121622.r650800412@nixpkgs.nixlore.dev>
 In-Reply-To: <121622@nixpkgs.nixlore.dev>
 References: <121622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121622#issuecomment-831600744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121622#pullrequestreview-650800412
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121622` [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-- rep (kakounePlugins.rep)
+Reviewed-by: bhipple <bhipple@users.noreply.github.com>
