@@ -1,27 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] init nimbo at 0.2.4
-Date: Mon, 03 May 2021 23:23:10 +0000
-Message-ID: <121633.rc625426819@nixpkgs.nixlore.dev>
-In-Reply-To: <121633.patch.c41eb916ab74@nixpkgs.nixlore.dev>
-References: <121633@nixpkgs.nixlore.dev> <121633.patch.c41eb916ab74@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs.pkgs: 2021-05-03
+Date: Mon, 03 May 2021 23:24:43 +0000
+Message-ID: <121632.c831596513@nixpkgs.nixlore.dev>
+In-Reply-To: <121632@nixpkgs.nixlore.dev>
+References: <121632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121633#discussion_r625426819
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121632#issuecomment-831596513
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -7249,6 +7255,12 @@
-> [...]
->      name = "Andy Chun";
->    };
-> +  noreferences = {
-> +    email = "norkus@norkus.net";
-> +    github = "noreferences";
-> +    githubId = 13085275;
-> +    name = "Juozas Norkus";
-> +  };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-cc @noreferences, do agree to be added?
+https://discourse.nixos.org/t/emacs-python-mode-marked-as-broken-cant-rebuild-nixos-config/12674/4
