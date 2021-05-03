@@ -1,8 +1,8 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rust-cbindgen: Update Cargo hash
-Date: Mon, 03 May 2021 13:52:01 +0000
-Message-ID: <121278.closed.1620049921@nixpkgs.nixlore.dev>
+Date: Mon, 03 May 2021 13:52:04 +0000
+Message-ID: <121278.reopened.1620049924@nixpkgs.nixlore.dev>
 In-Reply-To: <121278@nixpkgs.nixlore.dev>
 References: <121278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
