@@ -1,21 +1,27 @@
-From: "axelf4" <axelf4@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] gurobi: 8.1.0 -> 9.1.2
-Date: Mon, 03 May 2021 19:40:02 +0000
-Message-ID: <120525.rc625320568@nixpkgs.nixlore.dev>
-In-Reply-To: <120525.rc623855425@nixpkgs.nixlore.dev>
-References: <120525@nixpkgs.nixlore.dev> <120525.rc623855425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/radicale: add settings option
+Date: Mon, 03 May 2021 19:41:28 +0000
+Message-ID: <120440.rc625321308@nixpkgs.nixlore.dev>
+In-Reply-To: <120440.patch.762be5c86d51@nixpkgs.nixlore.dev>
+References: <120440@nixpkgs.nixlore.dev> <120440.patch.762be5c86d51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120525#discussion_r625320568
-X-GitHub-Login: axelf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120440#discussion_r625321308
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gurobipy/linux.nix b/pkgs/development/python-modules/gurobipy/linux.nix
-> @@ -1,21 +1,18 @@
-> -{ fetchurl, python }:
-> -assert python.pkgs.isPy27;
-> +{ lib, fetchurl, python }:
+> diff --git a/nixos/modules/services/networking/radicale.nix b/nixos/modules/services/networking/radicale.nix
+> @@ -3,78 +3,153 @@
+> [...]
+> +    warnings = optional (versionOlder config.system.stateVersion "17.09") ''
+> +      The configuration and storage formats of Radicale might be incompatible
+> +      with the newest version.  Upgrade instructions can be found on
+> +      https://radicale.org/2.1.html#documentation/migration-from-1xx-to-2xx.
+> +    '' ++ optional (versionOlder config.system.stateVersion "20.09") ''
+> +      The configuration format of Radicale might be incompatible with the
+> +      newest version.  Upgrade instructions can be found on
+> +      https://github.com/Kozea/Radicale/blob/3.0.6/NEWS.md#upgrade-checklist.
 
-Hmm, `python.libPrefix` is used in an argument to `patchelf`.
+I'm looking for a way to make it possible to suppress these warnings. Does someone know something better than setting the default `package` to `null`?
