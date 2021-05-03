@@ -1,17 +1,15 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-upstream: 0.1.11 -> 0.2.3
-Date: Mon, 03 May 2021 22:26:01 +0000
-Message-ID: <121630.c831573927@nixpkgs.nixlore.dev>
-In-Reply-To: <121630@nixpkgs.nixlore.dev>
-References: <121630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] mercurial: 5.6 -> 5.8, oxidize
+Date: Mon, 03 May 2021 22:26:02 +0000
+Message-ID: <121611.c831573932@nixpkgs.nixlore.dev>
+In-Reply-To: <121611@nixpkgs.nixlore.dev>
+References: <121611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121630#issuecomment-831573927
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121611#issuecomment-831573932
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The git rad helper should be set up out of the box.
-
-Which error messages did you see?
+`haskellPackages.retrie` is indeed broken - the Rust implementation appears to not quite handle hg status with an hg ignore and --include correctly.
