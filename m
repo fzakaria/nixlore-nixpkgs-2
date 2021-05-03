@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update emacs2nix and update-melpa.el
-Date: Mon, 03 May 2021 17:47:13 +0000
-Message-ID: <120354.c831421608@nixpkgs.nixlore.dev>
-In-Reply-To: <120354@nixpkgs.nixlore.dev>
-References: <120354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/jellyfin: enhanced test
+Date: Mon, 03 May 2021 18:49:23 +0000
+Message-ID: <120548.c831459187@nixpkgs.nixlore.dev>
+In-Reply-To: <120548@nixpkgs.nixlore.dev>
+References: <120548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120354#issuecomment-831421608
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120548#issuecomment-831459187
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks and sorry for the long wait!
+Thanks for the great comments @lukegb, they definitely made the test better
