@@ -1,18 +1,27 @@
-From: "link2xt" <link2xt@users.noreply.github.com>
+From: "zoedsoupe" <zoedsoupe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libdeltachat: init at 1.54.0
-Date: Mon, 03 May 2021 15:43:14 +0000
-Message-ID: <121151.c831349874@nixpkgs.nixlore.dev>
-In-Reply-To: <121151@nixpkgs.nixlore.dev>
-References: <121151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] earthly: init at 0.5.11
+Date: Mon, 03 May 2021 16:07:05 +0000
+Message-ID: <121524.rc625193725@nixpkgs.nixlore.dev>
+In-Reply-To: <121524.rc625170873@nixpkgs.nixlore.dev>
+References: <121524@nixpkgs.nixlore.dev> <121524.rc625170873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121151#issuecomment-831349874
-X-GitHub-Login: link2xt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121524#discussion_r625193725
+X-GitHub-Login: zoedsoupe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda 
-> What's not working is seeing messages sent from KDeltaChat on the phone, but I guess you haven't implemented that yet?
+> diff --git a/pkgs/development/tools/earthly/default.nix b/pkgs/development/tools/earthly/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "earthly";
+> +    repo = "earthly";
+> +    rev = "v${version}";
+> +    sha256 = "1d9p2f79f2k7nnka9qja3dlqvvl240l09frkb17ff2f5kyi1qabv";
+> +  };
+> +
+> +  doCheck = false;
 
-I pushed a commit that adds setting that you need to enable: https://git.sr.ht/~link2xt/kdeltachat/commit/6989af9c746a054dabe24af1210736f464099793
+Yeah, you're right, no reason at all.
