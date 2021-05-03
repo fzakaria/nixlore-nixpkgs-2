@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rage: 0.5.1 -> 0.6.0
-Date: Mon, 03 May 2021 10:00:23 +0000
-Message-ID: <121460.c831156937@nixpkgs.nixlore.dev>
-In-Reply-To: <121460@nixpkgs.nixlore.dev>
-References: <121460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/top-level: init expression for haskell-updates jobset
+Date: Mon, 03 May 2021 10:05:01 +0000
+Message-ID: <121407.c831159458@nixpkgs.nixlore.dev>
+In-Reply-To: <121407@nixpkgs.nixlore.dev>
+References: <121407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121460#issuecomment-831156937
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121407#issuecomment-831159458
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121460` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- rage
+Okay, let’s do this!
