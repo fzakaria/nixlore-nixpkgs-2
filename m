@@ -1,70 +1,35 @@
-From: "yaitskov" <yaitskov@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: build with patched GHC fails
-Date: Mon, 03 May 2021 16:57:01 +0000
-Message-ID: <121604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openjfx: Fix for CA derivations
+Date: Mon, 03 May 2021 16:58:03 +0000
+Message-ID: <121605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121604
-X-GitHub-Login: yaitskov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121605
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-I need to patch GHC to trace packages resolution.
-I have a simple patch spreading Show instances and putStrLns
-Patch is applied and first phase compilation goes well (I had to fix my type errors), but later nix-build process fails.
+Manipulating the store paths on the Nix side doesn’t work with CA
+derivations (because these paths are just placeholders of the form
+`/{hash}` at eval-time)
 
-I plug my patch in following way
-```
-{
-  pkgs ? import <nixpkgs> {}
-}:
-pkgs.stdenv.mkDerivation rec {
-  pname = "withMyGhc";
-  version = "0.1.0";
+###### Things done
 
-  src = ./.;
-
-  myGhc = pkgs.haskellPackages.ghc.overrideAttrs (oldAttrs: rec {
-    patches = oldAttrs.patches ++ [ ./trace-linker.patch ];
-  });
-
-  buildInputs = [
-    myGhc
-  ];
-
-  configurePhase = ''
-    echo My Configuration Phase.
-    ghc --version
-  '';
-
-  buildPhase = ''
-    ghc -o main HelloWorld.hs
-  '';
-
-  installPhase = ''
-    mkdir -p $out/bin
-    cp main $out/bin
-  '';
-}
-
-```
-Tail of nix-build:
-
-> Registering library for ghc-prim-0.6.1..
-> ghc-cabal:
-> '/nix/store/h4ishsax1jwrv3iq398n5k10iyr2y9ax-ghc-8.10.4/lib/ghc-8.10.4/bin/ghc-pkg'
-> exited with an error:
-> ghc-pkg: .:13:24:
-> unexpected '_'
-> expecting white space or end of input
->
-> make[1]: *** [ghc.mk:974: install_packages] Error 1
-> make: *** [Makefile:128: install] Error 2
-> builder for '/nix/store/j57s5nsa249rxbqnd6jwa0mly564qwrg-ghc-8.10.4.drv' failed with exit code 2
->
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/121604
+GitHub: https://github.com/NixOS/nixpkgs/pull/121605
+base-commit: 049850341e5cb5d551ccc73c0e3ba69892c6c44a
