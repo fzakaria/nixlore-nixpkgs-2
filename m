@@ -1,15 +1,15 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Mon, 03 May 2021 18:03:52 +0000
-Message-ID: <109561.c831431277@nixpkgs.nixlore.dev>
+Date: Mon, 03 May 2021 18:16:28 +0000
+Message-ID: <109561.merged.1620065788@nixpkgs.nixlore.dev>
 In-Reply-To: <109561@nixpkgs.nixlore.dev>
 References: <109561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#issuecomment-831431277
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! Feel free to merge whenever :) (I can't)
+Merged into master as 0111666954f772565cd83c3b7bea179e7808515c.
