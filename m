@@ -1,23 +1,28 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] doc: document nixpkgs-fmt rules
-Date: Mon, 03 May 2021 15:35:39 +0000
-Message-ID: <121306.rc625173173@nixpkgs.nixlore.dev>
-In-Reply-To: <121306.rc625163846@nixpkgs.nixlore.dev>
-References: <121306@nixpkgs.nixlore.dev> <121306.rc625163846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libnixxml: fix build, enable tests, fix cross-compile
+Date: Mon, 03 May 2021 15:36:33 +0000
+Message-ID: <121533.rc625173811@nixpkgs.nixlore.dev>
+In-Reply-To: <121533.rc625159092@nixpkgs.nixlore.dev>
+References: <121533@nixpkgs.nixlore.dev> <121533.rc625159092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121306#discussion_r625173173
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121533#discussion_r625173811
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
-> @@ -171,7 +285,7 @@
+> diff --git a/pkgs/development/libraries/libnixxml/default.nix b/pkgs/development/libraries/libnixxml/default.nix
+> @@ -11,17 +11,36 @@ stdenv.mkDerivation {
+>      sha256 = "sha256-HKQnCkO1TDs1e0MDil0Roq4YRembqRHQvb7lK3GAftQ=";
+>    };
 >  
->  - Arguments should be listed in the order they are used, with the exception of `lib`, which always goes first.
->  
-> -- The top-level `lib` must be used in the master and 21.05 branch over its alias `stdenv.lib` as it now causes evaluation errors when aliases are disabled which is the case for ofborg.
-> +- The top-level `lib` must be used in the master and 21.05 branches over its alias `stdenv.lib` as it now causes evaluation errors when aliases are disabled (which is the case for the `ofborg` GitHub bot).
+> -  preConfigure = ''
+> +  postPatch = ''
+>      ./bootstrap
+> +
+> +    # Remove test that fails to prevent test failure.
 
-Do you mean this to say "master and 21.05 release branches" or "master branch and 21.05 release branch"? If it's the former, I don't think master is a RB, and if it's the latter, I'm not sure it's necessary.
+That's the main change, but I'm not sure if running the `bootstrap` script in postPatch is really the right location. Running it in preConfigure is the cause of the build failure since (I assume) the autoreconfHook runs before the preConfigure hook. Not running bootstrap first causes the readme to not be generated, which caused a fail during the autoreconfHook.
+
+It got hidden due to the other changes, otherwise it'd be more obvious :(.
