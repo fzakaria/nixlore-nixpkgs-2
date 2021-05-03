@@ -1,15 +1,17 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level/coq-packages: remove dontDistribute
-Date: Mon, 03 May 2021 08:17:01 +0000
-Message-ID: <121515.c831102715@nixpkgs.nixlore.dev>
-In-Reply-To: <121515@nixpkgs.nixlore.dev>
-References: <121515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fetchPythonRequirements: init (fixed output pypi fetcher)
+Date: Mon, 03 May 2021 08:32:51 +0000
+Message-ID: <121425.c831111168@nixpkgs.nixlore.dev>
+In-Reply-To: <121425@nixpkgs.nixlore.dev>
+References: <121425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121515#issuecomment-831102715
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121425#issuecomment-831111168
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No reason why it wouldn't work now. Note that I was basing myself on the automatic nix-review by @r-rmcgibbo to get this info.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/vscod-e-ium-users-you-can-now-use-extensions-without-explicitly-packaging-them-in-nixpkgs/12846/2
