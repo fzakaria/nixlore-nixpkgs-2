@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxqt.obconf-qt: 0.16.0 -> 0.16.1
-Date: Mon, 03 May 2021 14:53:57 +0000
-Message-ID: <121454.merged.1620053637@nixpkgs.nixlore.dev>
-In-Reply-To: <121454@nixpkgs.nixlore.dev>
-References: <121454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pinnwand: add reaper, update hardening, test reaper, improve default settings
+Date: Mon, 03 May 2021 14:54:11 +0000
+Message-ID: <121209.c831313236@nixpkgs.nixlore.dev>
+In-Reply-To: <121209@nixpkgs.nixlore.dev>
+References: <121209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121454
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121209#issuecomment-831313236
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db0e76319158bd1388a1fb2ba4ab888f356c0e0e.
+@GrahamcOfBorg test pinnwand
