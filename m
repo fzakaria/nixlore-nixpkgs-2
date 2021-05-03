@@ -1,38 +1,28 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mediaelch: 2.8.10 -> 2.8.12
-Date: Mon, 03 May 2021 16:22:50 +0000
-Message-ID: <121602.patch.fcc68ce3a739@nixpkgs.nixlore.dev>
-In-Reply-To: <121602@nixpkgs.nixlore.dev>
-References: <121602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] busybox: Add a fix for CVE-2021-28831
+Date: Mon, 03 May 2021 16:31:25 +0000
+Message-ID: <121578.rc625208932@nixpkgs.nixlore.dev>
+In-Reply-To: <121578.patch.fc7e0cf32c27@nixpkgs.nixlore.dev>
+References: <121578@nixpkgs.nixlore.dev> <121578.patch.fc7e0cf32c27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121602/commits/fcc68ce3a739e283db31fb615229ddf76fb0bae9
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121578#discussion_r625208932
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mediaelch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+> @@ -64,6 +67,10 @@ stdenv.mkDerivation rec {
+>  
+>    patches = [
+>      ./busybox-in-store.patch
+> +    (fetchpatch {
+> +      url = "https://git.busybox.net/busybox/patch/?id=f25d254dfd4243698c31a4f3153d4ac72aa9e9bd";
 
-diff --git a/pkgs/applications/misc/mediaelch/default.nix b/pkgs/applications/misc/mediaelch/default.nix
-index b0ceff85f81f..f39b88f27d7d 100644
---- a/pkgs/applications/misc/mediaelch/default.nix
-+++ b/pkgs/applications/misc/mediaelch/default.nix
-@@ -15,13 +15,13 @@
- 
- mkDerivation rec {
-   pname = "mediaelch";
--  version = "2.8.10";
-+  version = "2.8.12";
- 
-   src = fetchFromGitHub {
-     owner = "Komet";
-     repo = "MediaElch";
-     rev = "v${version}";
--    sha256 = "1ay36q1151lvlkzmbibwv84ic90ih2hzgwx34dndxxs034vbxjv8";
-+    sha256 = "1gx4m9cf81d0b2nk2rlqm4misz67f5bpkjqx7d1l76rw2pwc6azf";
-     fetchSubmodules = true;
-   };
- 
+```suggestion
+      name = "CVE-2021-28831.patch";
+      url = "https://git.busybox.net/busybox/patch/?id=f25d254dfd4243698c31a4f3153d4ac72aa9e9bd";
+```
+
+Giving the patch a name makes tracking fixed CVEs easier.
