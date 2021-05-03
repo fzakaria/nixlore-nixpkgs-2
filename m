@@ -1,13 +1,13 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] airsonic: force use of jre8
-Date: Mon, 03 May 2021 19:19:42 +0000
-Message-ID: <121558.rc625309572@nixpkgs.nixlore.dev>
-In-Reply-To: <121558.patch.1ce3067c425d@nixpkgs.nixlore.dev>
-References: <121558@nixpkgs.nixlore.dev> <121558.patch.1ce3067c425d@nixpkgs.nixlore.dev>
+Date: Mon, 03 May 2021 19:27:49 +0000
+Message-ID: <121558.rc625313926@nixpkgs.nixlore.dev>
+In-Reply-To: <121558.rc625309572@nixpkgs.nixlore.dev>
+References: <121558@nixpkgs.nixlore.dev> <121558.rc625309572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121558#discussion_r625309572
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121558#discussion_r625313926
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # amount of memory.
 > +  virtualisation.memorySize = 1024;
 
-This, somewhat counter-intuitively, needs to be in the machine description.
-
-You probably also want to set services.airsonic.maxMemory = 800;
-
-Then the test passes for me in about a minute and a half without too much GC thrashing.
+Oh, that makes sense. Fixed. 🤞 that the hydra build works.
