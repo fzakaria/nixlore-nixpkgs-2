@@ -1,31 +1,23 @@
-From: "Tethys Svensson" <freaken@freaken.dk>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/os-specific/linux/busybox/default.nix
-Date: Mon, 03 May 2021 08:14:01 +0000
-Message-ID: <121578.patch.fc7e0cf32c27@nixpkgs.nixlore.dev>
-In-Reply-To: <121578@nixpkgs.nixlore.dev>
-References: <121578@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable channel is stuck
+Date: Mon, 03 May 2021 08:33:06 +0000
+Message-ID: <121576.c831111322@nixpkgs.nixlore.dev>
+In-Reply-To: <121576@nixpkgs.nixlore.dev>
+References: <121576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121578/commits/fc7e0cf32c27cff92f2d0d8df6a5d65b677b0ceb
-X-GitHub-Login: TethysSvensson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121576#issuecomment-831111322
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Martin Weinelt <mweinelt@users.noreply.github.com>
----
- pkgs/os-specific/linux/busybox/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Yeah, sorry. We've had a discussion about this on IRC. The pertinent bits are:
 
-diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-index 869ca69bda92..63435e091689 100644
---- a/pkgs/os-specific/linux/busybox/default.nix
-+++ b/pkgs/os-specific/linux/busybox/default.nix
-@@ -68,6 +68,7 @@ stdenv.mkDerivation rec {
-   patches = [
-     ./busybox-in-store.patch
-     (fetchpatch {
-+      name = "CVE-2021-28831.patch";
-       url = "https://git.busybox.net/busybox/patch/?id=f25d254dfd4243698c31a4f3153d4ac72aa9e9bd";
-       sha256 = "0y79flfbk45krwn963nnbqc21a88bsz4k4asqwvcnfk2lkciadxm";
-     }) # TODO: Removing when bumping the version
+* Nix unstable had a bug where the Brotli compression would sometimes generate corrupt output for large files.
+* This was fixed 10 days ago and the Hydra machines updated.
+* ...but the Hydra queue runner was not restarted.
+* As a result, the .ls NAR manifest files generated as part of uploading to the cache were sometimes being corrupted
+* We finally managed to hit a case where we generated a file that was sufficiently broken that it broke generate-programs-index and caused it to segfault (inside nlohmann-json, no less)
+
+The Hydra queue runner's been updated and I submitted a series of PRs (#121534, #121519) to change the problematic package's hash. Once https://hydra.nixos.org/build/142486441 (and its eval) completes we should be golden.
