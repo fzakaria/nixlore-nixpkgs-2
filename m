@@ -1,33 +1,49 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] squeekboard: unstable-2021-03-09 -> 1.13.0
-Date: Mon, 03 May 2021 19:49:51 +0000
-Message-ID: <121614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] squeekboard: unstable-2021-03-09 -> 1.13.0
+Date: Mon, 03 May 2021 19:49:52 +0000
+Message-ID: <121614.patch.d699c3ae2c4b@nixpkgs.nixlore.dev>
+In-Reply-To: <121614@nixpkgs.nixlore.dev>
+References: <121614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121614/commits/d699c3ae2c4b2357c19419a863bdd5417eff7d87
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In particular it fixes [the issue](https://source.puri.sm/Librem5/squeekboard/-/issues/274) where squeekboard failed to respond to gnome-session's EndSession requests.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121614
-base-commit: 3ec6977d306b330e17743a6a49383ffac3c806fd
+ pkgs/applications/accessibility/squeekboard/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/accessibility/squeekboard/default.nix b/pkgs/applications/accessibility/squeekboard/default.nix
+index 08042a7701b9..394cf087235d 100644
+--- a/pkgs/applications/accessibility/squeekboard/default.nix
++++ b/pkgs/applications/accessibility/squeekboard/default.nix
+@@ -18,14 +18,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "squeekboard";
+-  version = "unstable-2021-03-09";
++  version = "1.13.0";
+ 
+   src = fetchFromGitLab {
+     domain = "source.puri.sm";
+     owner = "Librem5";
+     repo = pname;
+-    rev = "bffd212e102bf71a94c599aac0359a8d30d19008";
+-    sha256 = "1j10zhyb8wyrcbryfj6f3drn9b0l9x0l7hnhy2imnjbfbnwwm4w7";
++    rev = "v${version}";
++    sha256 = "0xyd6ickbaqvrr8a7ak6j1ziqjk05jlnganjrdv43p74nnjyqr8y";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+       cat Cargo.toml.in Cargo.deps > Cargo.toml
+     '';
+     name = "${pname}-${version}";
+-    sha256 = "1qaqiaxqc4x2x5bd31na4c49vbjwrmz5clmgli7733dv55rxxias";
++    sha256 = "096skk7vmr93axcf0qj7kyr8hm1faj0nkmd349g8mnzwd68a9npz";
+   };
+ 
+   nativeBuildInputs = [
