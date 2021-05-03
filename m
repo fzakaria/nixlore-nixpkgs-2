@@ -1,27 +1,27 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Sun, 02 May 2021 16:13:44 +0000
-Message-ID: <109561.rc624718606@nixpkgs.nixlore.dev>
-In-Reply-To: <109561.rc624654887@nixpkgs.nixlore.dev>
-References: <109561@nixpkgs.nixlore.dev> <109561.rc624654887@nixpkgs.nixlore.dev>
+Date: Mon, 03 May 2021 12:54:55 +0000
+Message-ID: <109561.rc625065443@nixpkgs.nixlore.dev>
+In-Reply-To: <109561.rc562225463@nixpkgs.nixlore.dev>
+References: <109561@nixpkgs.nixlore.dev> <109561.rc562225463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r624718606
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#discussion_r625065443
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/misc/matrix-dendrite.nix b/nixos/modules/services/misc/matrix-dendrite.nix
-> @@ -0,0 +1,162 @@
+> @@ -0,0 +1,179 @@
 > [...]
-> +    };
-> +    tlsKey = lib.mkOption {
-> +      type = lib.types.nullOr lib.types.path;
-> +      example = "/var/lib/matrix-dendrite/server.key";
-> +      default = null;
-> +      description = ''
-> +        The path to the TLS key. Will use pre-existing key
-> +        if cfg.generateTls is not set true.
+> +          ] ++ lib.optionals (cfg.httpsPort != null) [
+> +            "--https-bind-address :${builtins.toString cfg.httpsPort}"
+> +          ] ++ lib.optionals (cfg.tls_cert != null) [
+> +            "--tls-cert ${cfg.tls_cert}"
+> +          ] ++ lib.optionals (cfg.tls_key != null) [
+> +            "--tls-key ${cfg.tls_key}"
+> +          ]);
+> +          ExecReload = "${pkgs.util-linux}/bin/kill -HUP $MAINPID";
 
-Done
+Good to know! Will remember this :)
