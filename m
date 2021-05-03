@@ -1,28 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libnixxml: fix build, enable tests, fix cross-compile
-Date: Mon, 03 May 2021 15:36:33 +0000
-Message-ID: <121533.rc625173811@nixpkgs.nixlore.dev>
-In-Reply-To: <121533.rc625159092@nixpkgs.nixlore.dev>
-References: <121533@nixpkgs.nixlore.dev> <121533.rc625159092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] doc: document nixpkgs-fmt rules
+Date: Mon, 03 May 2021 15:36:36 +0000
+Message-ID: <121306.rc625173844@nixpkgs.nixlore.dev>
+In-Reply-To: <121306.rc625165416@nixpkgs.nixlore.dev>
+References: <121306@nixpkgs.nixlore.dev> <121306.rc625165416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121533#discussion_r625173811
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121306#discussion_r625173844
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libnixxml/default.nix b/pkgs/development/libraries/libnixxml/default.nix
-> @@ -11,17 +11,36 @@ stdenv.mkDerivation {
->      sha256 = "sha256-HKQnCkO1TDs1e0MDil0Roq4YRembqRHQvb7lK3GAftQ=";
->    };
->  
-> -  preConfigure = ''
-> +  postPatch = ''
->      ./bootstrap
+> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+> @@ -2,12 +2,59 @@
+> [...]
+> +The nixpkgs repository is formatted with [nixpkgs-fmt](https://github.com/nix-community/nixpkgs-fmt/).
 > +
-> +    # Remove test that fails to prevent test failure.
+> +A non-exhaustive list of formatting rules follows. When in doubt, the tool is authoritative.
+> +
+> +- Use 2 spaces of indentation in Nix expressions, 4 spaces in shell scripts.
+>  
+> -- Do not use tab characters, i.e. configure your editor to use soft tabs. For instance, use `(setq-default indent-tabs-mode nil)` in Emacs. Everybody has different tab settings so it’s asking for trouble.
+> +- Do not use tab characters, i.e. configure your editor to use soft tabs. Everybody has different tab settings so it’s asking for trouble.
 
-That's the main change, but I'm not sure if running the `bootstrap` script in postPatch is really the right location. Running it in preConfigure is the cause of the build failure since (I assume) the autoreconfHook runs before the preConfigure hook. Not running bootstrap first causes the readme to not be generated, which caused a fail during the autoreconfHook.
-
-It got hidden due to the other changes, otherwise it'd be more obvious :(.
+What do you mean here with "replace tabs with two spaces"? When should a user do that, as opposed to configuring their editor?
