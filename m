@@ -1,51 +1,63 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] mercurial: add patches for Rust status implementation
-Date: Mon, 03 May 2021 19:01:08 +0000
-Message-ID: <121611.patch.a715d90fb044@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] tortoisehg: fix build
+Date: Mon, 03 May 2021 19:01:09 +0000
+Message-ID: <121611.patch.35e57e81ae1c@nixpkgs.nixlore.dev>
 In-Reply-To: <121611@nixpkgs.nixlore.dev>
 References: <121611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121611/commits/a715d90fb044f7f104950a178878c4866e9557cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121611/commits/35e57e81ae1cc6b8eff93a6e7dfb3237a6a7f1d3
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These fix https://bz.mercurial-scm.org/show_bug.cgi?id=6514, which
-breaks haskellPackages.retrie when run with the Rust status
-implementation.
+tortoisehg intentionally wants to back-date the Mercurial build,
+and some of the features we've added to the Mercurial build won't work
+correctly under hg 5.6.
 ---
- .../version-management/mercurial/default.nix      | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ pkgs/applications/version-management/mercurial/default.nix  | 3 ++-
+ pkgs/applications/version-management/tortoisehg/default.nix | 6 +++++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index 4623765bd328..066e0a5f137e 100644
+index 066e0a5f137e..3caf499d31ac 100644
 --- a/pkgs/applications/version-management/mercurial/default.nix
 +++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, python3Packages, makeWrapper, gettext
-+{ lib, stdenv, fetchurl, fetchpatch, python3Packages, makeWrapper, gettext
+@@ -1,4 +1,5 @@
+ { lib, stdenv, fetchurl, fetchpatch, python3Packages, makeWrapper, gettext
++, re2Support ? true
  , rustSupport ? stdenv.hostPlatform.isLinux, rustPlatform
  , guiSupport ? false, tk ? null
  , ApplicationServices
-@@ -16,6 +16,19 @@ in python3Packages.buildPythonApplication rec {
-     sha256 = "17rhlmmkqz5ll3k68jfzpcifg3nndbcbc2nx7kw8xn3qcj7nlpgw";
+@@ -41,7 +42,7 @@ in python3Packages.buildPythonApplication rec {
+   } else null;
+   cargoRoot = if rustSupport then "rust" else null;
+ 
+-  propagatedBuildInputs = [ fb-re2 ];
++  propagatedBuildInputs = lib.optional re2Support fb-re2;
+   nativeBuildInputs = [ makeWrapper gettext ]
+     ++ lib.optionals rustSupport (with rustPlatform; [
+          cargoSetupHook
+diff --git a/pkgs/applications/version-management/tortoisehg/default.nix b/pkgs/applications/version-management/tortoisehg/default.nix
+index 6c97d1536619..a0fa9318a13f 100644
+--- a/pkgs/applications/version-management/tortoisehg/default.nix
++++ b/pkgs/applications/version-management/tortoisehg/default.nix
+@@ -9,12 +9,16 @@ let
+     sha256 = "031bafj88wggpvw0lgvl0djhlbhs9nls9vzwvni8yn0m0bgzc9gr";
    };
  
-+  patches = [
-+    # https://phab.mercurial-scm.org/D10638, needed for below patch to apply
-+    (fetchpatch {
-+      url = "https://phab.mercurial-scm.org/file/data/oymk4awh2dd7q6cwjbzu/PHID-FILE-bfcr7qrp5spg42wspxpd/D10638.diff";
-+      sha256 = "0mfi324is02l7cnd3j0gbmg5rpyyqn3afg3f73flnfwmz5njqa5f";
-+    })
-+    # https://phab.mercurial-scm.org/D10639, fixes https://bz.mercurial-scm.org/show_bug.cgi?id=6514
-+    (fetchpatch {
-+      url = "https://phab.mercurial-scm.org/file/data/re4uqdhtknjiacx2ogwu/PHID-FILE-4m26id65dno5gzix2ngh/D10639.diff";
-+      sha256 = "0h5ilrd2x1789fr6sf4k1mcvxdh0xdyr94yawdacw87v3x12c8cb";
-+    })
-+  ];
-+
-   format = "other";
+-  tortoiseMercurial = mercurial.overridePythonAttrs (old: rec {
++  tortoiseMercurial = (mercurial.override {
++    rustSupport = false;
++    re2Support = lib.versionAtLeast tortoisehgSrc.meta.version "5.8";
++  }).overridePythonAttrs (old: rec {
+     inherit (tortoisehgSrc.meta) version;
+     src = fetchurl {
+       url = "https://mercurial-scm.org/release/mercurial-${version}.tar.gz";
+       sha256 = "1hk2y30zzdnlv8f71kabvh0xi9c7qhp28ksh20vpd0r712sv79yz";
+     };
++    patches = [];
+   });
  
-   passthru = { inherit python; }; # pass it so that the same version can be used in hg2git
+ in python3Packages.buildPythonApplication {
