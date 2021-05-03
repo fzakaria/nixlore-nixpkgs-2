@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Should ghcWithPackages withLLVM default to true on platforms where ghc requires llvm?
-Date: Mon, 03 May 2021 09:49:33 +0000
-Message-ID: <116235.c831151256@nixpkgs.nixlore.dev>
+Date: Mon, 03 May 2021 17:59:49 +0000
+Message-ID: <116235.c831428875@nixpkgs.nixlore.dev>
 In-Reply-To: <116235@nixpkgs.nixlore.dev>
 References: <116235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116235#issuecomment-831151256
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116235#issuecomment-831428875
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anybody wants to test this again, should be fixed on the `haskell-updates` branch.
+I put the documentation in https://github.com/NixOS/cabal2nix/pull/491, so hopefully it will be more visible.
