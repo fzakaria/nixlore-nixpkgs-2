@@ -1,17 +1,33 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.ImageExifTool: apply fix for CVE-2021-22204
-Date: Mon, 03 May 2021 06:20:12 +0000
-Message-ID: <121566.c831047791@nixpkgs.nixlore.dev>
-In-Reply-To: <121566@nixpkgs.nixlore.dev>
-References: <121566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: make sure all Haskell files are present
+Date: Mon, 03 May 2021 06:20:19 +0000
+Message-ID: <121567.rc624894558@nixpkgs.nixlore.dev>
+In-Reply-To: <121567.patch.d48f259ec7e4@nixpkgs.nixlore.dev>
+References: <121567@nixpkgs.nixlore.dev> <121567.patch.d48f259ec7e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121566#issuecomment-831047791
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121567#discussion_r624894558
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe this fix should be backported, How far back should this be backported to? Just the current stable release?
+> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+> @@ -79,9 +79,12 @@
+> [...]
+> -/pkgs/development/haskell-modules  @cdepillabout @sternenseemann @maralorn
+> -/pkgs/test/haskell                 @cdepillabout @sternenseemann @maralorn
+> +/doc/languages-frameworks/haskell.section.md  @cdepillabout @sternenseemann @maralorn
+> +/maintainers/scripts/haskell                  @cdepillabout @sternenseemann @maralorn
+> +/pkgs/development/compilers/ghc               @cdepillabout @sternenseemann @maralorn
+> +/pkgs/development/haskell-modules             @cdepillabout @sternenseemann @maralorn
+> +/pkgs/test/haskell                            @cdepillabout @sternenseemann @maralorn
+> +/pkgs/top-level/haskell-packages.nix          @cdepillabout @sternenseemann @maralorn
 
-Yes this needs to be ported to 20.09. Since this vulnerability could enable RCE in for instance web apps using it, I wouldn't be opposed to having it backported to 20.03 as well.
+The things that have been added are:
+
+- `/doc/languages-frameworks/haskell.section.md`
+- `/maintainers/scripts/haskell` (which was added in https://github.com/NixOS/nixpkgs/pull/121391)
+- `/pkgs/top-level/haskell-packages.nix`
+
+@sternenseemann @maralorn If either of you guys don't want to be in this list, let me know and I'll edit this PR.
