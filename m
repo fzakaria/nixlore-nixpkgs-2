@@ -1,19 +1,21 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-language-server: 2020-06-19 -> 2020-10-08
-Date: Mon, 03 May 2021 20:56:16 +0000
-Message-ID: <121522.r650716767@nixpkgs.nixlore.dev>
-In-Reply-To: <121522@nixpkgs.nixlore.dev>
-References: <121522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] home-assistant 2021.5 dependency bumps
+Date: Mon, 03 May 2021 21:27:11 +0000
+Message-ID: <121457.r650737704@nixpkgs.nixlore.dev>
+In-Reply-To: <121457@nixpkgs.nixlore.dev>
+References: <121457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121522#pullrequestreview-650716767
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121457#pullrequestreview-650737704
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Err actually, I just read over the discussion on the initial PR and I think there is the possibility of runtime issues due to those missing deps. I think we should hold off until it's been tested a little more thoroughly at runtime. I haven't had a chance to try yet.
+These changes look good to me from a brief review.
 
-PR here: https://github.com/NixOS/nixpkgs/pull/85930
+I was able to test teslajsonpy and authcaptureproxy to some extent and they seem fine.
+
+Reviewed-by: graham33 <graham33@users.noreply.github.com>
