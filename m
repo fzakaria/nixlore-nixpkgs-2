@@ -1,41 +1,38 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] mercurial: add lukegb as maintainer, update metadata
-Date: Mon, 03 May 2021 19:01:05 +0000
-Message-ID: <121611.patch.38e505f20a8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] mercurial: also compile translations
+Date: Mon, 03 May 2021 19:01:06 +0000
+Message-ID: <121611.patch.eb3d65bf19d6@nixpkgs.nixlore.dev>
 In-Reply-To: <121611@nixpkgs.nixlore.dev>
 References: <121611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121611/commits/38e505f20a8a23ef5731f1cc428539a1d6f2a6a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121611/commits/eb3d65bf19d607b09753f696023d49bce2defd99
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Without gettext as a dependency, we won't compile the .po files.
 ---
- .../applications/version-management/mercurial/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/version-management/mercurial/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index 9ea983fc71be..8b9e60abe755 100644
+index 8b9e60abe755..5a0469b36c40 100644
 --- a/pkgs/applications/version-management/mercurial/default.nix
 +++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -67,14 +67,14 @@ in python3Packages.buildPythonApplication rec {
-     install -v -m644 -D contrib/zsh_completion $out/share/zsh/site-functions/_hg
-   '';
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, python3Packages, makeWrapper
++{ lib, stdenv, fetchurl, python3Packages, makeWrapper, gettext
+ , rustSupport ? stdenv.hostPlatform.isLinux, rustPlatform
+ , guiSupport ? false, tk ? null
+ , ApplicationServices
+@@ -28,7 +28,7 @@ in python3Packages.buildPythonApplication rec {
+   } else null;
+   cargoRoot = if rustSupport then "rust" else null;
  
--  meta = {
-+  meta = with lib; {
-     inherit version;
-     description = "A fast, lightweight SCM system for very large distributed projects";
-     homepage = "https://www.mercurial-scm.org";
-     downloadPage = "https://www.mercurial-scm.org/release/";
--    license = lib.licenses.gpl2;
--    maintainers = [ lib.maintainers.eelco ];
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ eelco lukegb ];
-     updateWalker = true;
--    platforms = lib.platforms.unix;
-+    platforms = platforms.unix;
-   };
- }
+-  nativeBuildInputs = [ makeWrapper ]
++  nativeBuildInputs = [ makeWrapper gettext ]
+     ++ lib.optionals rustSupport (with rustPlatform; [
+          cargoSetupHook
+          rust.cargo
