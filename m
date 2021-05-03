@@ -1,17 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/anbox: use mainline drivers when available
-Date: Sun, 02 May 2021 09:26:42 +0000
-Message-ID: <102341.c830778444@nixpkgs.nixlore.dev>
-In-Reply-To: <102341@nixpkgs.nixlore.dev>
-References: <102341@nixpkgs.nixlore.dev>
+Subject: Re: PipeWire status tracking issue
+Date: Mon, 03 May 2021 23:31:56 +0000
+Message-ID: <102547.c831598826@nixpkgs.nixlore.dev>
+In-Reply-To: <102547@nixpkgs.nixlore.dev>
+References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102341#issuecomment-830778444
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-831598826
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mvnetbiz do you want to continue this PR and rebase it?
+Audio output in mumble has been problematic since today for me. Could be related to the 0.3.26 update, but someone on the Pipewire tracker says they see it with 0.3.25 as well.
 
-I'd also highly recommend giving [marvin](https://github.com/timokau/marvin-mk2/) a try.
+Basically audio output over ALSA suddenly stops working, if I reapply audio output settings in mumble, without changing anything, it starts working again. Until output suddenly vanishes again. Very annoying.
+
+Update 2021/05/06: Talked to the mumble folks on freenode and lo and behold, two days later a dev says the Pipewire support was almost ready, and they migrated to Pipewire themselves yesterday to test it.
