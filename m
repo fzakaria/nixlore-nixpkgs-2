@@ -1,17 +1,17 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] init: lib/flake
-Date: Mon, 03 May 2021 16:25:28 +0000
-Message-ID: <119967.c831375488@nixpkgs.nixlore.dev>
-In-Reply-To: <119967@nixpkgs.nixlore.dev>
-References: <119967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: 247.6 -> 248
+Date: Mon, 03 May 2021 18:10:18 +0000
+Message-ID: <119790.c831435164@nixpkgs.nixlore.dev>
+In-Reply-To: <119790@nixpkgs.nixlore.dev>
+References: <119790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119967#issuecomment-831375488
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119790#issuecomment-831435164
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this actually have a benefit over using the nixpkgs flake though? Because as far as I know it's not possible to only fetch a subdirectory from github. So you'll always have to fetch the full nixpkgs source anyways.
+> It'd be good to still work on this, even before 20.05 was branched off (just not merging before that)
 
-Maybe its not about fetching, but about caching (nixpkgs is updated quite a lot more compared to lib)
+agreed
