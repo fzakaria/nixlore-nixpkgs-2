@@ -1,33 +1,24 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: make sure all Haskell files are present
-Date: Mon, 03 May 2021 06:20:19 +0000
-Message-ID: <121567.rc624894558@nixpkgs.nixlore.dev>
-In-Reply-To: <121567.patch.d48f259ec7e4@nixpkgs.nixlore.dev>
-References: <121567@nixpkgs.nixlore.dev> <121567.patch.d48f259ec7e4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wrap: init at 0.3.1
+Date: Mon, 03 May 2021 06:24:32 +0000
+Message-ID: <121563.c831049386@nixpkgs.nixlore.dev>
+In-Reply-To: <121563@nixpkgs.nixlore.dev>
+References: <121563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121567#discussion_r624894558
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121563#issuecomment-831049386
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-> @@ -79,9 +79,12 @@
-> [...]
-> -/pkgs/development/haskell-modules  @cdepillabout @sternenseemann @maralorn
-> -/pkgs/test/haskell                 @cdepillabout @sternenseemann @maralorn
-> +/doc/languages-frameworks/haskell.section.md  @cdepillabout @sternenseemann @maralorn
-> +/maintainers/scripts/haskell                  @cdepillabout @sternenseemann @maralorn
-> +/pkgs/development/compilers/ghc               @cdepillabout @sternenseemann @maralorn
-> +/pkgs/development/haskell-modules             @cdepillabout @sternenseemann @maralorn
-> +/pkgs/test/haskell                            @cdepillabout @sternenseemann @maralorn
-> +/pkgs/top-level/haskell-packages.nix          @cdepillabout @sternenseemann @maralorn
+OfBorg complains
 
-The things that have been added are:
+> while evaluating anonymous function at <…>/pkgs/applications/radio/gnuradio/wrapper.nix:1:1
+> value is a set while a Boolean was expected
 
-- `/doc/languages-frameworks/haskell.section.md`
-- `/maintainers/scripts/haskell` (which was added in https://github.com/NixOS/nixpkgs/pull/121391)
-- `/pkgs/top-level/haskell-packages.nix`
+because the new package name `wrap` conflicts with this boolean-only input to gnuradio:
 
-@sternenseemann @maralorn If either of you guys don't want to be in this list, let me know and I'll edit this PR.
+https://github.com/NixOS/nixpkgs/blob/8e4fe32876ca15e3d5eb3ecd3ca0b224417f5f17/pkgs/applications/radio/gnuradio/wrapper.nix#L5-L7
+
+I think it's better to rename that input to e.g. `doWrap` or `withWrapping`. Thoughts @doronbehar?
