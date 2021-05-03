@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lego: 4.2.0 -> 4.3.1
-Date: Mon, 03 May 2021 13:59:57 +0000
-Message-ID: <115869.merged.1620050397@nixpkgs.nixlore.dev>
-In-Reply-To: <115869@nixpkgs.nixlore.dev>
-References: <115869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: don't try restart deleted sockets
+Date: Mon, 03 May 2021 18:16:58 +0000
+Message-ID: <115927.r650598061@nixpkgs.nixlore.dev>
+In-Reply-To: <115927@nixpkgs.nixlore.dev>
+References: <115927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115869
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115927#pullrequestreview-650598061
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 001389c41f7b3176acf26bf97e78f78ea36da0a4.
+Approved.
+
+Diff LGTM and seems like a better user experience
+
+cc others who have worked on the file @Ma27 @adisbladis
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
