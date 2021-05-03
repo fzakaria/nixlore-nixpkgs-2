@@ -1,15 +1,15 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cawbird: 1.3.2 -> 1.4.1
-Date: Mon, 03 May 2021 19:46:22 +0000
-Message-ID: <121426.c831490420@nixpkgs.nixlore.dev>
-In-Reply-To: <121426@nixpkgs.nixlore.dev>
-References: <121426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] iso-image: Fixes for cross-compilation
+Date: Mon, 03 May 2021 20:29:03 +0000
+Message-ID: <121450.c831513859@nixpkgs.nixlore.dev>
+In-Reply-To: <121450@nixpkgs.nixlore.dev>
+References: <121450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121426#issuecomment-831490420
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121450#issuecomment-831513859
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:ballot_box_with_check:
+Yes, seems like a good idea. Set strictDeps for both `runCommand` invocations, fixing the other one to use `nativeBuildInputs` too.
