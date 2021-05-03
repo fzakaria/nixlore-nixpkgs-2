@@ -1,31 +1,19 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] foxotron: Clarify license
-Date: Mon, 03 May 2021 09:16:21 +0000
-Message-ID: <121581.patch.a2c66faabaf0@nixpkgs.nixlore.dev>
-In-Reply-To: <121581@nixpkgs.nixlore.dev>
-References: <121581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: 21.0.3 -> 21.0.4
+Date: Mon, 03 May 2021 09:25:05 +0000
+Message-ID: <121570.c831138052@nixpkgs.nixlore.dev>
+In-Reply-To: <121570@nixpkgs.nixlore.dev>
+References: <121570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121581/commits/a2c66faabaf0936877bec016d88ec75fdd16d4a5
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121570#issuecomment-831138052
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/foxotron/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 121570` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/graphics/foxotron/default.nix b/pkgs/applications/graphics/foxotron/default.nix
-index 47f5f7a7a57c..d8862525030e 100644
---- a/pkgs/applications/graphics/foxotron/default.nix
-+++ b/pkgs/applications/graphics/foxotron/default.nix
-@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
-       Revision 2021 3D Graphics Competition.
-     '';
-     homepage = "https://github.com/Gargaj/Foxotron";
--    license = licenses.publicDomain;
-+    license = licenses.unlicense;
-     maintainers = with maintainers; [ OPNA2608 ];
-     platforms = platforms.all;
-   };
+  1 package built:
+
+- dbeaver
