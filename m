@@ -1,17 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] authenticator: init at 4.0.3
-Date: Mon, 03 May 2021 00:53:08 +0000
-Message-ID: <121542.c830974657@nixpkgs.nixlore.dev>
-In-Reply-To: <121542@nixpkgs.nixlore.dev>
-References: <121542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glances: 3.1.6.2 -> 3.1.7
+Date: Mon, 03 May 2021 01:23:21 +0000
+Message-ID: <121525.merged.1620005001@nixpkgs.nixlore.dev>
+In-Reply-To: <121525@nixpkgs.nixlore.dev>
+References: <121525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121542#issuecomment-830974657
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121525
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i installed it with `[nix-shell:~/.cache/nixpkgs-review/pr-121542-1]$ nix-env -f nixpkgs/ -iA authenticator`
-
-and still car reproduce the issue. so it's not a nix-shell issue
+Merged into master as d0dc38c19ff3e23c9fbad48939dbd1ba18267924.
