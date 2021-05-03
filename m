@@ -1,45 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: emacsPackages.* creates internal packages
-Date: Mon, 03 May 2021 22:24:45 +0000
-Message-ID: <121631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-upstream: 0.1.11 -> 0.2.3
+Date: Mon, 03 May 2021 22:26:01 +0000
+Message-ID: <121630.c831573927@nixpkgs.nixlore.dev>
+In-Reply-To: <121630@nixpkgs.nixlore.dev>
+References: <121630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121631
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121630#issuecomment-831573927
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`emacsPackages.eglot` depends on `emacsPackages.project` (which shouldn't exist in first place, as it's a package shipped with emacs itself).
+The git rad helper should be set up out of the box.
 
-`emacsPackages.project` got depublished, so an emacs with `eglot` currently fails to build
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-build -A emacsPackages.eglot`
-
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/121631
+Which error messages did you see?
