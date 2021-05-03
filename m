@@ -1,54 +1,21 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't startup epiphany: can't bind mount
-Date: Mon, 03 May 2021 16:35:40 +0000
-Message-ID: <121603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] airsonic: force use of jre8
+Date: Mon, 03 May 2021 16:40:55 +0000
+Message-ID: <121558.c831384469@nixpkgs.nixlore.dev>
+In-Reply-To: <121558@nixpkgs.nixlore.dev>
+References: <121558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121603
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121558#issuecomment-831384469
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Epiphany crashes on startup with a bind mount error.
+> @lukegb I added a test for the module. It fails without the fix for jre8, and succeeds with the fix. The one concern I have is that I don't know how to make the test time out because the systemd service just boot-loops in the unfixed case.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. start epiphany
+Oh nice! Thanks for doing that :)
 
-**Expected behavior**
-The browser should startup
+On Hydra, it'll time out eventually. OfBorg has a build timeout eventually as well, so that's probably fine.
 
-**Additional context**
-Error:
-```
-bwrap: Can't bind mount /oldroot/nix/store/sbrass790gpdc1vsazal8fyjz057l904-mesa-21.0.1-drivers/lib on /newroot/run/opengl-driver/lib: No such file or directory
-```
-`/run/opengl-driver/lib` exists and opengl is enabled
-
-I bet #107486 is relevant
-
-**Notify maintainers**
-
-@matthewbauer @talyz
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.30, NixOS, 21.05.20210426.8e4fe32 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210326_dd77f71`
- - channels(pachums): `""`
- - nixpkgs: `/nix/store/i4c4ph7frbzhfrn4408ghpmayafdmhr3-source`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/121603
+Can you please add your test to the airsonic package's passthru.tests attribute (https://nixos.org/manual/nixpkgs/unstable/#var-meta-tests)? Thanks!
