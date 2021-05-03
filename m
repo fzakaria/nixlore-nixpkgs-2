@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] authenticator: init at 4.0.3
-Date: Mon, 03 May 2021 04:48:24 +0000
-Message-ID: <121542.rc624872507@nixpkgs.nixlore.dev>
-In-Reply-To: <121542.rc624792769@nixpkgs.nixlore.dev>
-References: <121542@nixpkgs.nixlore.dev> <121542.rc624792769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpcurl: 1.8.0 -> 1.8.1
+Date: Mon, 03 May 2021 04:48:56 +0000
+Message-ID: <121358.merged.1620017336@nixpkgs.nixlore.dev>
+In-Reply-To: <121358@nixpkgs.nixlore.dev>
+References: <121358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121542#discussion_r624872507
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121358
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/authenticator/default.nix b/pkgs/applications/misc/authenticator/default.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +    # See https://gitlab.gnome.org/World/Authenticator/-/blob/master/build-aux/com.belmoussaoui.Authenticator.Devel.json
-> +    (gst_all_1.gst-plugins-good.overrideAttrs (old: {
-> +      patches = [
-> +        #(fetchpatch {
-> +        #  url = "https://gitlab.gnome.org/World/Authenticator/-/raw/master/build-aux/767.patch";
-> +        #  sha256 = "1g3zkfs248p8wvrvplwrl38vylqsafv6vapfr1nj5kg7ndfrgilf";
-> +        #})
-> +        ./767.patch
-
-Actually, `"${src}/build-aux/767.patch"` might even work.
+Merged into master as 6570482b44429fc0f46146b0e1c3c3a7c0546f66.
