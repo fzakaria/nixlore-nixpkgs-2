@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librespeed-cli: 1.0.7 -> 1.0.8
-Date: Mon, 03 May 2021 06:37:34 +0000
-Message-ID: <121325.merged.1620023854@nixpkgs.nixlore.dev>
-In-Reply-To: <121325@nixpkgs.nixlore.dev>
-References: <121325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fetchPythonRequirements: init (fixed output pypi fetcher)
+Date: Mon, 03 May 2021 06:37:54 +0000
+Message-ID: <121425.c831054513@nixpkgs.nixlore.dev>
+In-Reply-To: <121425@nixpkgs.nixlore.dev>
+References: <121425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121325
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121425#issuecomment-831054513
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 740310521a2c78e43b27a1078ba2162bdc6196c7.
+> Another potential issue is that pypi has been known to remove versions of package to prevent "future installations" from receiving a bad release. Good in intention, but would break reproducibility for us as well.
+
+Since [PEP 592](https://www.python.org/dev/peps/pep-0592/), those files would probably be yanked instead of deleted. Still, if a package is yanked, pip will want to resolve to another version. This can only be prevented by providing frozen requirements to the fetcher.
