@@ -1,17 +1,19 @@
-From: "lambdadog" <lambdadog@users.noreply.github.com>
+From: "hazel-ocean" <hazel-ocean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/self-deploy: init
-Date: Mon, 03 May 2021 22:08:10 +0000
-Message-ID: <120940.c831565904@nixpkgs.nixlore.dev>
-In-Reply-To: <120940@nixpkgs.nixlore.dev>
-References: <120940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-watch: from 7.6.1 to 7.8.0 + fix builds
+Date: Mon, 03 May 2021 23:34:22 +0000
+Message-ID: <120953.c831599562@nixpkgs.nixlore.dev>
+In-Reply-To: <120953@nixpkgs.nixlore.dev>
+References: <120953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120940#issuecomment-831565904
-X-GitHub-Login: lambdadog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120953#issuecomment-831599562
+X-GitHub-Login: hazel-ocean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As Gabriel mentions, my understanding is that, while the `network-online` target doesn't ensure that you necessarily have an internet connection, the inverse (excluding exceptions like your intentional disabling of it) *is* true. When `network-online` is down you can fundamentally assume that you have no internet connection.
+@SuperSandro2000 ~~I can make the change, but I'd appreciate if you could tell me how I can create a hash in that format for future contributes. Thanks!~~
 
-By this argument, any time that `self-deploy` runs when `network-online` is down on a system where `network-online` isn't specifically disabled is ensured to fail. It seems like by removing it we'd be specifically optimizing for a case that will near 100% of the time produce a failed run (unless the network comes up between the service starting and the fetch, and this is quite unlikely IMO, since it's near the first thing `self-deploy` does).
+Oops! You're recommending just removing the `sha:` prefix.
+
+Actually, if someone knows the specifics behind why so many different formats are supported/which are recommended now I'd appreciate knowing more about it.
