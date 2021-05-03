@@ -1,31 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <rschuetz17@gmail.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/pkgs-lib/formats.nix
-Date: Mon, 03 May 2021 19:16:24 +0000
-Message-ID: <121613.patch.b1c0af02e3e8@nixpkgs.nixlore.dev>
-In-Reply-To: <121613@nixpkgs.nixlore.dev>
-References: <121613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] airsonic: force use of jre8
+Date: Mon, 03 May 2021 19:19:42 +0000
+Message-ID: <121558.rc625309572@nixpkgs.nixlore.dev>
+In-Reply-To: <121558.patch.1ce3067c425d@nixpkgs.nixlore.dev>
+References: <121558@nixpkgs.nixlore.dev> <121558.patch.1ce3067c425d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121613/commits/b1c0af02e3e8f5756d9988eaf685966eb7a3ec99
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121558#discussion_r625309572
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/pkgs-lib/formats.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/tests/airsonic.nix b/nixos/tests/airsonic.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +    with machine.nested("Waiting for UI to work"):
+> +        retry(airsonic_is_up)
+> +  '';
+> +
+> +  # Airsonic is a Java application, and unfortunately requires a significant
+> +  # amount of memory.
+> +  virtualisation.memorySize = 1024;
 
-diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index 1c3d664a64a5..4b6982f387d0 100644
---- a/pkgs/pkgs-lib/formats.nix
-+++ b/pkgs/pkgs-lib/formats.nix
-@@ -81,7 +81,7 @@ rec {
-       iniAtom =
-         if listsAsDuplicateKeys then
-           coercedTo singleIniAtom lib.singleton (listOf singleIniAtom) // {
--            description = singleIniAtom.description + " or a list of them";
-+            description = singleIniAtom.description + " or a list of them for duplicate keys";
-           }
-         else if listToValue != null then
-           coercedTo singleIniAtom lib.singleton (nonEmptyListOf singleIniAtom) // {
+This, somewhat counter-intuitively, needs to be in the machine description.
+
+You probably also want to set services.airsonic.maxMemory = 800;
+
+Then the test passes for me in about a minute and a half without too much GC thrashing.
