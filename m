@@ -1,52 +1,155 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-signal: fix escape in postInstall
-Date: Mon, 03 May 2021 11:18:58 +0000
-Message-ID: <121584.c831196061@nixpkgs.nixlore.dev>
-In-Reply-To: <121584@nixpkgs.nixlore.dev>
-References: <121584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.09] Staging
+Date: Mon, 03 May 2021 11:31:24 +0000
+Message-ID: <121585.c831201573@nixpkgs.nixlore.dev>
+In-Reply-To: <121585@nixpkgs.nixlore.dev>
+References: <121585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121584#issuecomment-831196061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121585#issuecomment-831201573
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121584` at 88a43165 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 121585` at 8bea0468 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  25 packages marked as broken and skipped:
 
-- mautrix-signal
+- apostrophe
+- bookworm
+- gimpPlugins.ufraw
+- gnome3.gnome-boxes
+- libguestfs
+- libsForQt512.akonadi-calendar
+- libsForQt512.kmail
+- libsForQt512.korganizer
+- libvirt_5_9_0
+- libvmi
+- ...
 
-  1 suggestion:
+  444 packages skipped due to time constraints:
 
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+- adapta-gtk-theme
+- almanah
+- astroid
+- balsa
+- blueman
+- bolt
+- bomi
+- calligra
+- calls
+- cawbird
+- ...
 
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+  36 packages built successfully:
 
-Near pkgs/servers/mautrix-signal/default.nix:50:0:
-```
-   |
-50 |     description = "A Matrix-Signal puppeting bridge";
-   | ^
-```
+- dnsmasq
+- geoclue2
+- glib-networking (gnome3.glib-networking ,gnome3.glib_networking)
+- gnome3.gnome-clocks
+- gnome3.gnome-settings-daemon (gnome3.gnome_settings_daemon)
+- pantheon.mutter (gnome3.mutter334)
+- tracker (gnome3.tracker)
+- kdeApplications.kcalutils
+- libsForQt5.kdelibs4support (kdeFrameworks.kdelibs4support ,libsForQt515.kdelibs4support)
+- libnma
+- libproxy
+- plasma5.kscreenlocker (libsForQt5.kscreenlocker)
+- libsForQt512.kdelibs4support
+- libsForQt512.kscreenlocker
+- libsForQt514.kdelibs4support
+- libsForQt514.kscreenlocker
+- networkmanager
+- networkmanager_dmenu
+- pantheon.elementary-dpms-helper
+- pantheon.elementary-settings-daemon
+- pantheon.gala
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-network
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.wingpanel
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-session
+- pantheon.wingpanel-indicator-sound
+- python38Packages.python-dbusmock
+- sublime-music
+
 --------
 
-Result of `nixpkgs-review pr 121584` at 88a43165 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 121585` at 8bea0468 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  19 packages marked as broken and skipped:
 
-- mautrix-signal
+- gimpPlugins.exposureBlend
+- gimpPlugins.focusblur
+- gimpPlugins.texturize
+- gimpPlugins.ufraw
+- libsForQt512.akonadi-calendar
+- libsForQt512.kmail
+- libsForQt512.korganizer
+- libvirt_5_9_0
+- openmodelica
+- python27Packages.libvirt
+- ...
 
-  1 suggestion:
+  504 packages skipped due to time constraints:
 
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+- adapta-gtk-theme
+- almanah
+- apostrophe
+- areca
+- astroid
+- azureus
+- balsa
+- birdfont
+- blueman
+- bolt
+- ...
 
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+  38 packages built successfully:
 
-Near pkgs/servers/mautrix-signal/default.nix:50:0:
-```
-   |
-50 |     description = "A Matrix-Signal puppeting bridge";
-   | ^
-```
+- dnsmasq
+- geoclue2
+- glib-networking (gnome3.glib-networking ,gnome3.glib_networking)
+- gnome3.gnome-clocks
+- gnome3.gnome-settings-daemon (gnome3.gnome_settings_daemon)
+- pantheon.mutter (gnome3.mutter334)
+- tracker (gnome3.tracker)
+- googleearth
+- kdeApplications.kcalutils
+- kdeApplications.ktnef
+- kdeApplications.libkdegames
+- libsForQt5.kdelibs4support (kdeFrameworks.kdelibs4support ,libsForQt515.kdelibs4support)
+- libnma
+- libproxy
+- libquvi
+- plasma5.kscreenlocker (libsForQt5.kscreenlocker)
+- libsForQt514.kdelibs4support
+- libsForQt514.kscreenlocker
+- networkmanager
+- networkmanager_dmenu
+- ostree
+- pantheon.elementary-dpms-helper
+- pantheon.elementary-settings-daemon
+- pantheon.gala
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-network
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.wingpanel
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-session
+- pantheon.wingpanel-indicator-sound
+- python38Packages.python-dbusmock
