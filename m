@@ -1,38 +1,94 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Shamrock Lee" <44064051+ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [WIP] vscode-extensions: support multiple extension registries
-Date: Mon, 03 May 2021 09:39:36 +0000
-Message-ID: <121583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] lib.meta.getLicenseFromSpdxId: drop warnings
+Date: Mon, 03 May 2021 09:39:37 +0000
+Message-ID: <121583.patch.d4e028288b80@nixpkgs.nixlore.dev>
+In-Reply-To: <121583@nixpkgs.nixlore.dev>
+References: <121583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121583/commits/d4e028288b80e705ddd8a042a076d110ee6d6bad
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-According to the [Microsoft Visual Studio Marketplace Term of Use](https://cdn.vsassets.io/v/M146_20190123.39/_content/Microsoft-Visual-Studio-Marketplace-Terms-of-Use.pdf), VSCodium and editors other than the officially-built Visual Studio Code are prohibited from using "Marketplace Offerings" including extensions. These editors thus use the [Open VSX Registry](https://open-vsx.org/about) to provide extension searching/installation features instead of the [Visual Studio Marketplace](https://marketplace.visualstudio.com/vscode) .
+Drop the warnings for lib.meta.getLicenseFromSpdxId fallback
+to please the CI and for better user experience.
 
-~If applied, extensions will be downloaded from the Open VSX Registry by default to make them legally available to users of open-source vscode builds and other derived editors.~
-
-This PR provides a framework to supply extensions from different registries. Four  registies, `vscode-marketplace`, `openvsx`, `upstream` and `standalone`, will be added.
-
-Two nix-prefetch packages, `nix-prefetch-openvsx` and `nix-prefetch-vscode-mktplc` are included to make pre-fetching extensions. The output will be in JSON format similar to `nix-prefetch-github`.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Create lib.meta.getLicenseFromSpdxId',
+for which developers can specify the default value
+and possible warning/error.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121583
-base-commit: 323786dc2b28bc80b7f3970ec69b4f32b01aead6
+ lib/default.nix |  2 +-
+ lib/meta.nix    | 33 +++++++++++++++++++++++++--------
+ 2 files changed, 26 insertions(+), 9 deletions(-)
+
+diff --git a/lib/default.nix b/lib/default.nix
+index 8bb06954518b..73da20dcf199 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -112,7 +112,7 @@ let
+     inherit (self.derivations) lazyDerivation;
+     inherit (self.meta) addMetaAttrs dontDistribute setName updateName
+       appendToName mapDerivationAttrset setPrio lowPrio lowPrioSet hiPrio
+-      hiPrioSet getLicenseFromSpdxId getExe;
++      hiPrioSet getLicenseFromSpdxId getLicenseFromSpdxId' getExe;
+     inherit (self.sources) pathType pathIsDirectory cleanSourceFilter
+       cleanSource sourceByRegex sourceFilesBySuffices
+       commitIdFromGitRepo cleanSourceWith pathHasContext
+diff --git a/lib/meta.nix b/lib/meta.nix
+index 74b94211552b..7f488e26bdba 100644
+--- a/lib/meta.nix
++++ b/lib/meta.nix
+@@ -101,7 +101,8 @@ rec {
+     lib.all (elem: !platformMatch platform elem) (pkg.meta.badPlatforms or []);
+ 
+   /* Get the corresponding attribute in lib.licenses
+-     from the SPDX ID.
++     from the SPDX ID,
++     or fallback to a lisence attrset of the corresponding name.
+      For SPDX IDs, see
+      https://spdx.org/licenses
+ 
+@@ -114,18 +115,34 @@ rec {
+        lib.getLicenseFromSpdxId "mIt" == lib.licenses.mit
+        => true
+        lib.getLicenseFromSpdxId "MY LICENSE"
+-       => trace: warning: getLicenseFromSpdxId: No license matches the given SPDX ID: MY LICENSE
+        => { shortName = "MY LICENSE"; }
+   */
+-  getLicenseFromSpdxId =
++  getLicenseFromSpdxId = licstr:
++    getLicenseFromSpdxId' licstr { shortName = licstr; };
++
++  /* Get the corresponding attribute in lib.licenses
++     from the SPDX ID,
++     or fallback to the given default value.
++
++     Type:
++       getLicenseFromSpdxId' :: str -> Any -> Any
++
++     Example:
++     lib.getLicenseFromSpdxId' "MIT" null == lib.licenses.mit
++     => true
++     lib.getLicenseFromSpdxId' "MY LICENSE" lib.licenses.free == lib.licenses.free
++     => true
++     lib.getLicenseFromSpdxId' "MY LICENSE" null
++     => null
++     lib.getLicenseFromSpdxId' "MY LICENSE" (builtins.abort "No SPDX ID matches MY LICENSE")
++     => error: evaluation aborted with the following error message: 'No SPDX ID matches MY LICENSE'
++  */
++  getLicenseFromSpdxId' =
+     let
+       spdxLicenses = lib.mapAttrs (id: ls: assert lib.length ls == 1; builtins.head ls)
+         (lib.groupBy (l: lib.toLower l.spdxId) (lib.filter (l: l ? spdxId) (lib.attrValues lib.licenses)));
+-    in licstr:
+-      spdxLicenses.${ lib.toLower licstr } or (
+-        lib.warn "getLicenseFromSpdxId: No license matches the given SPDX ID: ${licstr}"
+-        { shortName = licstr; }
+-      );
++    in licstr: default:
++      spdxLicenses.${ lib.toLower licstr } or default;
+ 
+   /* Get the path to the main program of a derivation with either
+      meta.mainProgram or pname or name
