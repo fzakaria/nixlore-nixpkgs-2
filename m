@@ -1,22 +1,30 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "jnetod" <jnetod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cawbird: 1.3.2 -> 1.4.1
-Date: Mon, 03 May 2021 15:29:51 +0000
-Message-ID: <121426.rc625169140@nixpkgs.nixlore.dev>
-In-Reply-To: <121426.rc625166076@nixpkgs.nixlore.dev>
-References: <121426@nixpkgs.nixlore.dev> <121426.rc625166076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firebird: 2.5.7 -> 2.5.9, init 3.0.7, init 4.0.0-rc1
+Date: Mon, 03 May 2021 15:29:59 +0000
+Message-ID: <121546.rc625169232@nixpkgs.nixlore.dev>
+In-Reply-To: <121546.rc625151810@nixpkgs.nixlore.dev>
+References: <121546@nixpkgs.nixlore.dev> <121546.rc625151810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121426#discussion_r625169140
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121546#discussion_r625169232
+X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cawbird/default.nix b/pkgs/applications/networking/cawbird/default.nix
-> @@ -69,11 +69,13 @@ stdenv.mkDerivation rec {
->      patchShebangs data/meson_post_install.py
->    '';
->  
-> +  mesonFlags = [ "-Dconsumer_key_base64=VmY5dG9yRFcyWk93MzJEZmhVdEk5Y3NMOA==" "-Dconsumer_secret_base64=MThCRXIxbWRESDQ2Y0podzVtVU13SGUyVGlCRXhPb3BFRHhGYlB6ZkpybG5GdXZaSjI=" ];
+> diff --git a/pkgs/servers/firebird/default.nix b/pkgs/servers/firebird/default.nix
+> @@ -1,91 +1,98 @@
+> [...]
+> -  src = fetchurl {
+> -    url = "mirror://sourceforge/firebird/Firebird-${version}.tar.bz2";
+> -    sha256 = "06hp6bq5irqvm3h03s79qjgcc3jsjpq150y9aq7anklx9v4nhfqa";
+> -  };
+> -
+> +  configurePhase = ''
+> +    ./autogen.sh $configureFlags --prefix=$out
+> +  '';
 
-I guess I'll just throw nixpkgs-fmt on it.
+According to firebird, yes.
+
+- https://www.firebirdsql.org/en/building-the-code-posix/
+- https://github.com/FirebirdSQL/firebird/blob/master/.github/workflows/main.yml#L38
