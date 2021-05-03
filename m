@@ -1,38 +1,41 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] mercurial: also compile translations
-Date: Mon, 03 May 2021 19:01:06 +0000
-Message-ID: <121611.patch.eb3d65bf19d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] mercurial: add re2
+Date: Mon, 03 May 2021 19:01:07 +0000
+Message-ID: <121611.patch.53ddf53f2ca4@nixpkgs.nixlore.dev>
 In-Reply-To: <121611@nixpkgs.nixlore.dev>
 References: <121611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121611/commits/eb3d65bf19d607b09753f696023d49bce2defd99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121611/commits/53ddf53f2ca436f85ed022baba8812b9bf37d813
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without gettext as a dependency, we won't compile the .po files.
+Mercurial can make use of the RE2 regex engine where available to speed
+up evaluation of regexes.
 ---
- pkgs/applications/version-management/mercurial/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/version-management/mercurial/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index 8b9e60abe755..5a0469b36c40 100644
+index 5a0469b36c40..4623765bd328 100644
 --- a/pkgs/applications/version-management/mercurial/default.nix
 +++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, python3Packages, makeWrapper
-+{ lib, stdenv, fetchurl, python3Packages, makeWrapper, gettext
- , rustSupport ? stdenv.hostPlatform.isLinux, rustPlatform
- , guiSupport ? false, tk ? null
- , ApplicationServices
-@@ -28,7 +28,7 @@ in python3Packages.buildPythonApplication rec {
+@@ -5,7 +5,7 @@
+ }:
+ 
+ let
+-  inherit (python3Packages) docutils python;
++  inherit (python3Packages) docutils python fb-re2;
+ 
+ in python3Packages.buildPythonApplication rec {
+   pname = "mercurial";
+@@ -28,6 +28,7 @@ in python3Packages.buildPythonApplication rec {
    } else null;
    cargoRoot = if rustSupport then "rust" else null;
  
--  nativeBuildInputs = [ makeWrapper ]
-+  nativeBuildInputs = [ makeWrapper gettext ]
++  propagatedBuildInputs = [ fb-re2 ];
+   nativeBuildInputs = [ makeWrapper gettext ]
      ++ lib.optionals rustSupport (with rustPlatform; [
           cargoSetupHook
-          rust.cargo
