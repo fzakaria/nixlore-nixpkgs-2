@@ -1,51 +1,89 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.qiskit-ibmq-provider: 0.12.2 -> 0.13.1
-Date: Mon, 03 May 2021 17:57:07 +0000
-Message-ID: <121606.patch.bf1bad926375@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.qiskit-aer: 0.8.0 -> 0.8.2
+Date: Mon, 03 May 2021 17:57:08 +0000
+Message-ID: <121606.patch.2d90781e4d78@nixpkgs.nixlore.dev>
 In-Reply-To: <121606@nixpkgs.nixlore.dev>
 References: <121606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121606/commits/bf1bad92637565f6787b62ca5e58fc356cd3ce60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121606/commits/2d90781e4d78bf753e8e5285002b1bce3f5fa101
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/qiskit-ibmq-provider/default.nix       | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Use a patch submitted via PR instead of custom substitute.
 
-diff --git a/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix b/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
-index 80f060c66815..aa02de42fb32 100644
---- a/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
-+++ b/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
-@@ -39,7 +39,7 @@ let
- in
+Remove pybind11 install requirement, as requested by @dotlambda
+---
+ .../python-modules/qiskit-aer/default.nix     | 28 +++++++++++++------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
+index 54de098bdc46..89041f7508df 100644
+--- a/pkgs/development/python-modules/qiskit-aer/default.nix
++++ b/pkgs/development/python-modules/qiskit-aer/default.nix
+@@ -2,6 +2,7 @@
+ , pythonOlder
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+   # C Inputs
+ , blas
+ , catch2
+@@ -27,7 +28,7 @@
+ 
  buildPythonPackage rec {
-   pname = "qiskit-ibmq-provider";
--  version = "0.12.2";
-+  version = "0.13.1";
+   pname = "qiskit-aer";
+-  version = "0.8.0";
++  version = "0.8.2";
+   format = "pyproject";
  
    disabled = pythonOlder "3.6";
- 
-@@ -47,7 +47,7 @@ buildPythonPackage rec {
+@@ -36,13 +37,30 @@ buildPythonPackage rec {
      owner = "Qiskit";
-     repo = pname;
+     repo = "qiskit-aer";
      rev = version;
--    sha256 = "0yil363mqssq0453nrwxgkjivzk3a4jgbnaf21bp7lwfcl2jdhqm";
-+    hash = "sha256-DlHlXncttzGo4uVoh2aQ7urW6krN3ej2sJ/EwuxeF2I=";
+-    hash = "sha256-CWF3ehLs0HBXnYH11r+2CQwIcxddAfQm3ulAf1agl/o=";
++    hash = "sha256-7NWM7qpMQ3vA6p0dhEPnkBjsPMdhceYTYcAD4tsClf0=";
    };
  
-   propagatedBuildInputs = [
-@@ -83,7 +83,9 @@ buildPythonPackage rec {
- 
-   # Skip tests that rely on internet access (mostly to IBM Quantum Experience cloud).
-   # Options defined in qiskit.terra.test.testing_options.py::get_test_options
--  QISKIT_TESTS = "skip_online";
-+  preCheck = ''
-+    export QISKIT_TESTS=skip_online
++  patches = [
++    (fetchpatch {
++      # https://github.com/Qiskit/qiskit-aer/pull/1250
++      name = "qiskit-aer-pr-1250-native-cmake_dl_libs.patch";
++      url = "https://github.com/Qiskit/qiskit-aer/commit/2bf04ade3e5411776817706cf82cc67a3b3866f6.patch";
++      sha256 = "0ldwzxxfgaad7ifpci03zfdaj0kqj0p3h94qgshrd2953mf27p6z";
++    })
++  ];
++  # Remove need for cmake python package
++  # pybind11 shouldn't be an install requirement, just build requirement.
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "'cmake!=3.17,!=3.17.0'," "" \
++      --replace "'pybind11>=2.6'" ""
 +  '';
++
+   nativeBuildInputs = [
+     cmake
+     ninja
+     scikit-build
++    pybind11
+   ];
  
-   meta = with lib; {
-     description = "Qiskit provider for accessing the quantum devices and simulators at IBMQ";
+   buildInputs = [
+@@ -58,14 +76,8 @@ buildPythonPackage rec {
+     cvxpy
+     cython  # generates some cython files at runtime that need to be cython-ized
+     numpy
+-    pybind11
+   ];
+ 
+-  # tries to install pypi cmake package, not needed
+-  postPatch = ''
+-    substituteInPlace setup.py --replace "'cmake!=3.17,!=3.17.0'," ""
+-  '';
+-
+   # Disable using conan for build
+   preBuild = ''
+     export DISABLE_CONAN=1
