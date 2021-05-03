@@ -1,13 +1,13 @@
-From: "netcrns" <netcrns@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] sozu: 0.11.56 -> 0.12.0, nixos/sozu: init
-Date: Mon, 03 May 2021 11:45:29 +0000
-Message-ID: <120010.rc625031481@nixpkgs.nixlore.dev>
+Date: Mon, 03 May 2021 12:47:15 +0000
+Message-ID: <120010.rc625061089@nixpkgs.nixlore.dev>
 In-Reply-To: <120010.rc624972474@nixpkgs.nixlore.dev>
 References: <120010@nixpkgs.nixlore.dev> <120010.rc624972474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120010#discussion_r625031481
-X-GitHub-Login: netcrns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120010#discussion_r625061089
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ${optionalString (cfg.extraConfig != null) cfg.extraConfig}
 > +  '';
 
-I tried my best to avoid doing what I did in the end, but couldn't manage to completely stick with the structural `settings` pattern. As this took me much longer than expected, I decided to — before wasting even more time — just create the PR and see what people say.
-
-The main issue I had was making options _completely_ optional, which I was told should be done with `types.nullOr types.<expected type>`. This was impossible due to the apparent nature of the TOML formatter which doesn't accept null-values, but also seems to need a declared value for every defined option (either a default value or one set by the user, but it _has_ to be there).
-I think there were some more issues that I can't accurately remember at the moment; they'll probably come up eventually.
-
-There most likely is a very simple way to do this that I just couldn't figure out.
-I did try asking around on Discord, but didn't really manage to get an answer.
-
-tl;dr - I thought if I couldn't completely manage this myself, I could at least spark a fire and get the nixos/sozu train going.
+Hmm. In general, most of Sozu's options shouldn't be declared in the NixOS config, so this shouldn't be a problem? I might be misunderstanding but the entire settings option should be typed as a `types.submodule { freeformType = format.type; };` and left at that.
