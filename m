@@ -1,25 +1,34 @@
-From: "wlib" <wlib@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Start drafting an update for audacity: 2.4.2 -> 3.0.2
-Date: Mon, 03 May 2021 20:23:10 +0000
-Message-ID: <121618.rc625344209@nixpkgs.nixlore.dev>
-In-Reply-To: <121618@nixpkgs.nixlore.dev>
-References: <121618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mako: 1.4.1 -> 1.5
+Date: Mon, 03 May 2021 20:30:16 +0000
+Message-ID: <121620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121618#discussion_r625344209
-X-GitHub-Login: wlib
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121620
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -22152,9 +22152,7 @@ in
->    audacious = libsForQt5.callPackage ../applications/audio/audacious { };
->    audaciousQt5 = audacious;
->  
-> -  audacity-gtk2 = callPackage ../applications/audio/audacity { wxGTK = wxGTK31-gtk2; };
-> -  audacity-gtk3 = callPackage ../applications/audio/audacity { wxGTK = wxGTK31-gtk3; };
-> -  audacity = audacity-gtk2;
-> +  audacity = callPackage ../applications/audio/audacity { };
 
-Audacity says that gtk2 must be used, "as gtk3 is not yet fully supported". This is from the "building on linux" page I linked in this commit description.
+###### Motivation for this change
+
+ChangeLog: https://github.com/emersion/mako/releases/tag/v1.5
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121620
+base-commit: 3ec6977d306b330e17743a6a49383ffac3c806fd
