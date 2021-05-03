@@ -1,28 +1,31 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "futile" <futile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firebird: 2.5.7 -> 2.5.9, init 3.0.7, init 4.0.0-rc1
-Date: Mon, 03 May 2021 21:44:36 +0000
-Message-ID: <121546.rc625387429@nixpkgs.nixlore.dev>
-In-Reply-To: <121546.rc625151810@nixpkgs.nixlore.dev>
-References: <121546@nixpkgs.nixlore.dev> <121546.rc625151810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python-language-server: 2020-06-19 -> 2020-10-08
+Date: Mon, 03 May 2021 21:54:39 +0000
+Message-ID: <121522.c831559596@nixpkgs.nixlore.dev>
+In-Reply-To: <121522@nixpkgs.nixlore.dev>
+References: <121522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121546#discussion_r625387429
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121522#issuecomment-831559596
+X-GitHub-Login: futile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/firebird/default.nix b/pkgs/servers/firebird/default.nix
-> @@ -1,91 +1,98 @@
-> [...]
-> -  src = fetchurl {
-> -    url = "mirror://sourceforge/firebird/Firebird-${version}.tar.bz2";
-> -    sha256 = "06hp6bq5irqvm3h03s79qjgcc3jsjpq150y9aq7anklx9v4nhfqa";
-> -  };
-> -
-> +  configurePhase = ''
-> +    ./autogen.sh $configureFlags --prefix=$out
-> +  '';
+> Huh, it's slightly concerning that so many manual deps aren't needed anymore, but I built it myself and it seems to work.
+> 
+Yeah, I thought the same, the build passing with almost all of the manual deps removed is kind of suspicious. I didn't build on darwin/macos, maybe some of them are needed there?
 
-What do you mean? Move "--prefix=$out" to configureFlags?
-If that is what you meant. I have moved it then.
+> All the other changes look great, thanks!
+
+Thanks! :)
+
+
+
+
+
+> Err actually, I just read over the discussion on the initial PR and I think there is the possibility of runtime issues due to those missing deps. I think we should hold off until it's been tested a little more thoroughly at runtime. I haven't had a chance to try yet.
+> 
+> PR here: #85930
+
+Ah, that seems helpful! Though the old discussion is kind of hard to follow for me. What would you suggest as a way forward? I'll keep running this PR as my `python-language-server` since I need Python 3.9 support, so I might be able to spot/debug issues that pop up. I could also just add in the dependencies I took out, but maybe there are new ones missing after the update. I'm not really familiar with dotnet development, so don't really know how (build-&runtime-)dependencies work.
