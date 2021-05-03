@@ -1,33 +1,57 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] CODEOWNERS: make sure all Haskell files are present
-Date: Mon, 03 May 2021 06:17:41 +0000
-Message-ID: <121567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] CODEOWNERS: make sure all Haskell files are present
+Date: Mon, 03 May 2021 06:17:42 +0000
+Message-ID: <121567.patch.d48f259ec7e4@nixpkgs.nixlore.dev>
+In-Reply-To: <121567@nixpkgs.nixlore.dev>
+References: <121567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121567/commits/d48f259ec7e4e161f66d3c52d4c1166ca893b3ce
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This updates the CODEOWNERS and labeler files in order to make sure all Haskell-related files are present.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121567
-base-commit: 3224bded7b2fca2e0c6a91f05964fef8b05c3b81
+ .github/CODEOWNERS  | 9 ++++++---
+ .github/labeler.yml | 3 ++-
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index ce3062ec4403..6cde8c6fde0d 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -79,9 +79,12 @@
+ /pkgs/development/tools/poetry2nix @adisbladis
+ 
+ # Haskell
+-/pkgs/development/compilers/ghc    @cdepillabout @sternenseemann @maralorn
+-/pkgs/development/haskell-modules  @cdepillabout @sternenseemann @maralorn
+-/pkgs/test/haskell                 @cdepillabout @sternenseemann @maralorn
++/doc/languages-frameworks/haskell.section.md  @cdepillabout @sternenseemann @maralorn
++/maintainers/scripts/haskell                  @cdepillabout @sternenseemann @maralorn
++/pkgs/development/compilers/ghc               @cdepillabout @sternenseemann @maralorn
++/pkgs/development/haskell-modules             @cdepillabout @sternenseemann @maralorn
++/pkgs/test/haskell                            @cdepillabout @sternenseemann @maralorn
++/pkgs/top-level/haskell-packages.nix          @cdepillabout @sternenseemann @maralorn
+ 
+ # Perl
+ /pkgs/development/interpreters/perl @volth @stigtsp
+diff --git a/.github/labeler.yml b/.github/labeler.yml
+index b9b9954a2be8..ef95fe668321 100644
+--- a/.github/labeler.yml
++++ b/.github/labeler.yml
+@@ -50,11 +50,12 @@
+ 
+ "6.topic: haskell":
+   - doc/languages-frameworks/haskell.section.md
++  - maintainers/scripts/haskell/**/*
+   - pkgs/development/compilers/ghc/**/*
+   - pkgs/development/haskell-modules/**/*
+   - pkgs/development/tools/haskell/**/*
+-  - pkgs/top-level/haskell-packages.nix
+   - pkgs/test/haskell/**/*
++  - pkgs/top-level/haskell-packages.nix
+ 
+ "6.topic: kernel":
+   - pkgs/build-support/kernel/**/*
