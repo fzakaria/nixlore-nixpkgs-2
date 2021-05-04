@@ -1,27 +1,35 @@
-From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ORY Kratos: init at v0.6.0-alpha.1
-Date: Tue, 04 May 2021 15:38:34 +0000
-Message-ID: <121706.rc625890023@nixpkgs.nixlore.dev>
-In-Reply-To: <121706.rc625881146@nixpkgs.nixlore.dev>
-References: <121706@nixpkgs.nixlore.dev> <121706.rc625881146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] secp256k1: (unstable-)2020-08-16 -> unstable-2021-06-06
+Date: Tue, 04 May 2021 15:40:17 +0000
+Message-ID: <121707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121706#discussion_r625890023
-X-GitHub-Login: MrMebelMan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121707
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/kratos/default.nix b/pkgs/applications/misc/kratos/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    owner = "ory";
-> +    repo = "kratos";
-> +    rev = "fa7fa701051c819ac74c919bc52721c57f662fb8";
-> +    sha256 = "1jyhb5cs532msqfgnhn6bnnqw6d94g3pjgirklbrysd3z4f32f8g";
-> +  };
-> +
-> +  vendorSha256 = "1n5g6mrr5c8z6y3ncpkap971n6m5qimpfqkq8vjgl8jkih4m282x";
-> +  buildPhase = ''
+###### Motivation for this change
 
-Fixed, thanks
+- update to latest
+- use sane defaults
+- drop JNI option which is not available anymore bitcoin-core/secp256k1#682
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121707
+base-commit: e075fef89f1ef6d09e85201ace4a7a53385a78c1
