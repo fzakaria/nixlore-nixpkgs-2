@@ -1,36 +1,33 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maturin: fix passthru test
-Date: Tue, 04 May 2021 06:06:48 +0000
-Message-ID: <121658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maturin: fix passthru test
+Date: Tue, 04 May 2021 06:06:49 +0000
+Message-ID: <121658.patch.b54ce41a757c@nixpkgs.nixlore.dev>
+In-Reply-To: <121658@nixpkgs.nixlore.dev>
+References: <121658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121658/commits/b54ce41a757cba867e6e44a87467d0a2e4b136ef
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Seems like this was affected by vendoring permission normalization,
 see #121259.
-
-@ofborg build maturin python3Packages.setuptools-rust
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121658
-base-commit: 3cc34f9e559e3d6d06c7fdb29392e04beef805e1
+ pkgs/development/tools/rust/maturin/pyo3-test/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/rust/maturin/pyo3-test/generic.nix b/pkgs/development/tools/rust/maturin/pyo3-test/generic.nix
+index 41175ad8538a..a5713d944a80 100644
+--- a/pkgs/development/tools/rust/maturin/pyo3-test/generic.nix
++++ b/pkgs/development/tools/rust/maturin/pyo3-test/generic.nix
+@@ -27,7 +27,7 @@ python.pkgs.buildPythonPackage rec {
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src patches;
+     name = "${pname}-${version}";
+-    hash = "sha256-//TmozgWy9zrSpMKX92XdHj4fw/T1Elfgn4YhhR7ot0=";
++    hash = "sha256-u3L9nXHKILznyZTgxdvZyOCQZFZhuADrtI7zXYQzrbE=";
+   };
+ 
+   patches = [ ./Cargo.lock.patch ];
