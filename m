@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Mon, 03 May 2021 18:16:28 +0000
-Message-ID: <109561.merged.1620065788@nixpkgs.nixlore.dev>
-In-Reply-To: <109561@nixpkgs.nixlore.dev>
-References: <109561@nixpkgs.nixlore.dev>
+Subject: Re: turboprint
+Date: Tue, 04 May 2021 09:56:36 +0000
+Message-ID: <109614.c831822190@nixpkgs.nixlore.dev>
+In-Reply-To: <109614@nixpkgs.nixlore.dev>
+References: <109614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109614#issuecomment-831822190
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0111666954f772565cd83c3b7bea179e7808515c.
+No, sadly I didn't. Do you think it's fine to still include it?
