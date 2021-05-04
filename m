@@ -1,29 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/botamusique: init
-Date: Tue, 04 May 2021 11:49:42 +0000
-Message-ID: <121626.rc625715359@nixpkgs.nixlore.dev>
-In-Reply-To: <121626.rc625392880@nixpkgs.nixlore.dev>
-References: <121626@nixpkgs.nixlore.dev> <121626.rc625392880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] esphome: remove dotlambda from maintainers
+Date: Tue, 04 May 2021 11:52:37 +0000
+Message-ID: <121672.rc625717106@nixpkgs.nixlore.dev>
+In-Reply-To: <121672.patch.1305493e6671@nixpkgs.nixlore.dev>
+References: <121672@nixpkgs.nixlore.dev> <121672.patch.1305493e6671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121626#discussion_r625715359
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121672#discussion_r625717106
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/botamusique.nix b/nixos/modules/services/audio/botamusique.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +        host = lib.mkDefault cfg.host;
-> +        port = lib.mkDefault cfg.port;
-> +        channel = lib.mkDefault cfg.channel;
-> +      };
-> +      bot = {
-> +        username = lib.mkDefault cfg.username;
-> +        comment = lib.mkDefault cfg.comment;
-> +      };
+> diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
+> @@ -22,6 +22,6 @@ buildPythonPackage rec {
+>      description = "Python Client for ESPHome native API";
+>      homepage = "https://github.com/esphome/aioesphomeapi";
+>      license = licenses.mit;
+> -    maintainers = with maintainers; [ dotlambda ];
+> +    maintainers = with maintainers; [ fab ];
 
-That sounds like it breaks discoverability big time.
-
-Oh, I see they still appear in search.nixos.org. What happened to the popular options thought? Have enable + five more options and be set for most use cases.
+Added myself as this is a pretty popular integration in Home Assistant.
