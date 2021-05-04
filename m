@@ -1,35 +1,33 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.xorgdocs: Make man pages discoverable by manpages
-Date: Tue, 04 May 2021 21:13:25 +0000
-Message-ID: <121737.patch.5f7f084ab74d@nixpkgs.nixlore.dev>
-In-Reply-To: <121737@nixpkgs.nixlore.dev>
-References: <121737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flametree: enable tests
+Date: Tue, 04 May 2021 21:19:02 +0000
+Message-ID: <121736.c832255865@nixpkgs.nixlore.dev>
+In-Reply-To: <121736@nixpkgs.nixlore.dev>
+References: <121736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121737/commits/5f7f084ab74dfab3c6fa67edc5e8c1d5619fe7a2
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121736#issuecomment-832255865
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/overrides.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Result of `nixpkgs-review pr 121736` at 3c24a096 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 6ab9f8ed8dd1..1e6b9888ba2f 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -833,6 +833,12 @@ self: super:
-     '';
-   });
- 
-+  xorgdocs = super.xorgdocs.overrideAttrs (attrs: {
-+    # This makes the man pages discoverable by the default man,
-+    # since it looks for packages in $PATH
-+    postInstall = "mkdir $out/bin";
-+  });
-+
-   xwd = super.xwd.overrideAttrs (attrs: {
-     buildInputs = with self; attrs.buildInputs ++ [libXt];
-   });
+  4 packages built successfully:
+
+- python38Packages.dnachisel
+- python38Packages.flametree
+- python39Packages.dnachisel
+- python39Packages.flametree
+
+--------
+
+Result of `nixpkgs-review pr 121736` at 3c24a096 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- python38Packages.dnachisel
+- python38Packages.flametree
+- python39Packages.dnachisel
+- python39Packages.flametree
