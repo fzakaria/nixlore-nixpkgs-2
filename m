@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: remove unreferenced patches
-Date: Tue, 04 May 2021 14:03:29 +0000
-Message-ID: <121695.merged.1620137009@nixpkgs.nixlore.dev>
-In-Reply-To: <121695@nixpkgs.nixlore.dev>
-References: <121695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.qiskit: 0.25.0 -> 0.26.2
+Date: Tue, 04 May 2021 14:11:51 +0000
+Message-ID: <121606.c831973844@nixpkgs.nixlore.dev>
+In-Reply-To: <121606@nixpkgs.nixlore.dev>
+References: <121606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121695
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121606#issuecomment-831973844
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 745a8ea5034da9c45ef289c608112868b934317d.
+Perhaps these should be marked as broken on aarch64. It seems unlikely that aarch64-linux is a supported platform for upstream.
