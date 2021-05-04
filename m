@@ -1,26 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: upgrade dependency to ffmpeg4
-Date: Tue, 04 May 2021 02:48:54 +0000
-Message-ID: <121468.r650853435@nixpkgs.nixlore.dev>
-In-Reply-To: <121468@nixpkgs.nixlore.dev>
-References: <121468@nixpkgs.nixlore.dev>
+Subject: Re: perceptualdiff broken on darwin
+Date: Tue, 04 May 2021 03:11:24 +0000
+Message-ID: <121550.c831658643@nixpkgs.nixlore.dev>
+In-Reply-To: <121550@nixpkgs.nixlore.dev>
+References: <121550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121468#pullrequestreview-650853435
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121550#issuecomment-831658643
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is described in https://nixos.org/manual/nixpkgs/stable/#sec-darwin:
 
-launches fine :)
-
-```
-https://github.com/NixOS/nixpkgs/pull/121468
-
-3 packages built:
-spotify spotify-unwrapped spotifywm
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+> On Darwin, libraries are linked using absolute paths, libraries are resolved by their `install_name` at link time. Sometimes packages won't set this correctly causing the library lookups to fail at runtime. This can be fixed by adding extra linker flags or by running `install_name_tool -id` during the `fixupPhase`.
