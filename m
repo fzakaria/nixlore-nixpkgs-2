@@ -1,33 +1,30 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "Vaibhav Sagar" <vaibhavsagar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ihaskell: remove unnecessary ihaskell-display package
-Date: Tue, 04 May 2021 14:56:56 +0000
-Message-ID: <121701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ihaskell: remove unnecessary ihaskell-display package
+Date: Tue, 04 May 2021 14:56:57 +0000
+Message-ID: <121701.patch.c0f85b1d2624@nixpkgs.nixlore.dev>
+In-Reply-To: <121701@nixpkgs.nixlore.dev>
+References: <121701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121701/commits/c0f85b1d2624ef3d2d63c83746ec6a9f990ebd9d
 X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`ihaskell-display` is a deprecated package that isn't used by IHaskell anymore.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121701
-base-commit: fbe45054e4705b3e6dc14e0015915b033f0136fe
+ pkgs/development/tools/haskell/ihaskell/wrapper.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/tools/haskell/ihaskell/wrapper.nix b/pkgs/development/tools/haskell/ihaskell/wrapper.nix
+index 875d5a8a4a8d..ec8261e5dec6 100644
+--- a/pkgs/development/tools/haskell/ihaskell/wrapper.nix
++++ b/pkgs/development/tools/haskell/ihaskell/wrapper.nix
+@@ -4,7 +4,6 @@ let
+     self.ihaskell
+     (haskell.lib.doJailbreak self.ihaskell-blaze)
+     (haskell.lib.doJailbreak self.ihaskell-diagrams)
+-    (haskell.lib.doJailbreak self.ihaskell-display)
+   ] ++ packages self);
+   ihaskellSh = writeScriptBin "ihaskell-notebook" ''
+     #! ${stdenv.shell}
