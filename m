@@ -1,30 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: enable surepetcare tests
-Date: Tue, 04 May 2021 19:57:54 +0000
-Message-ID: <121732.patch.c742d23e61c0@nixpkgs.nixlore.dev>
-In-Reply-To: <121732@nixpkgs.nixlore.dev>
-References: <121732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumDev: 92.0.4491.6 -> 92.0.4496.0
+Date: Tue, 04 May 2021 19:57:58 +0000
+Message-ID: <121733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121732/commits/c742d23e61c00da067fea60841f0607f9d514656
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121733
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index e1f05a38c156..54b74beb6f55 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -358,6 +358,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "stream"
-     "subaru"
-     "sun"
-+    "surepetcare"
-     "switch"
-     "system_health"
-     "system_log"
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121733
+base-commit: c32d2b6a7aa5f05c3460274a25bec66da6bfb2b3
