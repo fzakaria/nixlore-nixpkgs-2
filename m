@@ -1,19 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube3d: 4.4.2 -> 4.4.3
-Date: Tue, 04 May 2021 11:57:47 +0000
-Message-ID: <121225.r651153680@nixpkgs.nixlore.dev>
-In-Reply-To: <121225@nixpkgs.nixlore.dev>
-References: <121225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {dockbarx,xfce.xfce4-dockbarx-plugin}: update and fixes
+Date: Tue, 04 May 2021 12:13:37 +0000
+Message-ID: <121433.rc625728953@nixpkgs.nixlore.dev>
+In-Reply-To: <121433.rc625166981@nixpkgs.nixlore.dev>
+References: <121433@nixpkgs.nixlore.dev> <121433.rc625166981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121225#pullrequestreview-651153680
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121433#discussion_r625728953
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/dockbarx/default.nix b/pkgs/applications/misc/dockbarx/default.nix
+> @@ -1,40 +1,77 @@
+> [...]
+>      substituteInPlace dockbarx/dockbar.py                     --replace /usr/share/             $out/share/
+>      substituteInPlace dockbarx/iconfactory.py                 --replace /usr/share/             $out/share/
+>      substituteInPlace dockbarx/theme.py                       --replace /usr/share/             $out/share/
+> -    substituteInPlace dockx_applets/battery_status.py         --replace /usr/share/             $out/share/
+> -    substituteInPlace dockx_applets/namebar.py                --replace /usr/share/             $out/share/
+> -    substituteInPlace dockx_applets/namebar_window_buttons.py --replace /usr/share/             $out/share/
+> -    substituteInPlace dockx_applets/volume-control.py         --replace /usr/share/             $out/share/
+> +    substituteInPlace mate_panel_applet/dockbarx_mate_applet  --replace /usr/share/             $out/share/
 
-Built and ran fine for me. See also my nixpkgs-review comment
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Done.
