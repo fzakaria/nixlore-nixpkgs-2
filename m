@@ -1,27 +1,28 @@
-From: "OlivierMarty" <OlivierMarty@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/duplicity: enable to prevent backup from growing infinitely
-Date: Tue, 04 May 2021 07:03:17 +0000
-Message-ID: <120622.rc625550978@nixpkgs.nixlore.dev>
-In-Reply-To: <120622.rc621867820@nixpkgs.nixlore.dev>
-References: <120622@nixpkgs.nixlore.dev> <120622.rc621867820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restream: init at 1.1
+Date: Tue, 04 May 2021 08:30:11 +0000
+Message-ID: <120596.rc625600219@nixpkgs.nixlore.dev>
+In-Reply-To: <120596.patch.dba7cdf3c691@nixpkgs.nixlore.dev>
+References: <120596@nixpkgs.nixlore.dev> <120596.patch.dba7cdf3c691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120622#discussion_r625550978
-X-GitHub-Login: OlivierMarty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120596#discussion_r625600219
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/duplicity.nix b/nixos/modules/services/backup/duplicity.nix
-> @@ -99,18 +122,24 @@ in {
+> diff --git a/pkgs/applications/misc/remarkable/restream/default.nix b/pkgs/applications/misc/remarkable/restream/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +          let
-> +            target = escapeShellArg cfg.targetUrl;
-> +            extra = escapeShellArgs ([ "--archive-dir" stateDirectory ] ++ cfg.extraFlags);
-> +            dup = "${pkgs.duplicity}/bin/duplicity";
-> +          in
-> +          ''
-> +            set -x
-> +            ${dup} cleanup ${target} --force ${extra}
+> +    owner = "rien";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "18z17chl7r5dg12xmr3f9gbgv97nslm8nijigd03iysaj6dhymp3";
+> +  };
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  buildInputs = [ bash ];
 
-In this case, instead of maxAge and maxFull, what do you think of an option to set the list of actions, the default being ["incr"].
+```suggestion
+```
