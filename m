@@ -1,22 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fritzconnection: 1.4.2 -> 1.5.0
-Date: Tue, 04 May 2021 17:44:39 +0000
-Message-ID: <121434.rc625981870@nixpkgs.nixlore.dev>
-In-Reply-To: <121434.rc625955976@nixpkgs.nixlore.dev>
-References: <121434@nixpkgs.nixlore.dev> <121434.rc625955976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.texlive.dvipng: apply recurseIntoAttrs
+Date: Tue, 04 May 2021 18:09:04 +0000
+Message-ID: <121545.merged.1620151744@nixpkgs.nixlore.dev>
+In-Reply-To: <121545@nixpkgs.nixlore.dev>
+References: <121545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121434#discussion_r625981870
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121545
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-> @@ -264,6 +264,7 @@ in with py.pkgs; buildPythonApplication rec {
->      "folder"
->      "folder_watcher"
->      "freebox"
-> +    "fritz"
-
-At the very bottom of the very top! :wink:
+Merged into master as d91321927feb36acc24343ee98cb5bc76a8482be.
