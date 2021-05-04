@@ -1,37 +1,54 @@
-From: "David Birks" <david@birks.dev>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lens: 4.2.0 -> 4.2.4
-Date: Tue, 04 May 2021 15:13:14 +0000
-Message-ID: <121704.patch.97a81efca397@nixpkgs.nixlore.dev>
-In-Reply-To: <121704@nixpkgs.nixlore.dev>
-References: <121704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esphome: 1.16.0 -> 1.17.1
+Date: Tue, 04 May 2021 15:13:40 +0000
+Message-ID: <121705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121704/commits/97a81efca3977896a70f3191e30fe5a17093c9d8
-X-GitHub-Login: dbirks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121705
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/lens/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/lens/default.nix b/pkgs/applications/networking/cluster/lens/default.nix
-index a4dac9dd6242..e6af0146ca5a 100644
---- a/pkgs/applications/networking/cluster/lens/default.nix
-+++ b/pkgs/applications/networking/cluster/lens/default.nix
-@@ -2,12 +2,12 @@
- 
- let
-   pname = "lens";
--  version = "4.2.0";
-+  version = "4.2.4";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/lensapp/lens/releases/download/v${version}/Lens-${version}.x86_64.AppImage";
--    sha256 = "0g60d1h2dn41qdzdnqavwknqynjqil7s8kcqy01h021r81rdpn2q";
-+    sha256 = "0fzhv8brwwl1ihx6jqq4pi77489hr6f9hpppqq3n8d2imjsqgvlw";
-     name="${pname}.AppImage";
-   };
- 
+https://github.com/esphome/esphome/releases/tag/v1.17.0
+https://github.com/esphome/esphome/releases/tag/v1.16.2
+https://github.com/esphome/esphome/releases/tag/v1.16.1
+
+Update licensing, enable test suite.
+
+<s>Not tested against an actual device yet.</s>
+```
+[17:56:18][I][app:105]: ESPHome version 1.17.0 compiled on May  4 2021, 17:54:20
+[...]
+[17:56:31][D][api.connection:617]: Client 'Home Assistant 2021.4.6 (172.23.42.122)' connected successfully!
+[...]
+[17:57:05][D][switch:029]: '208393_relay' Toggling ON.
+[17:57:06][D][switch:045]: '208393_relay': Sending state ON
+[17:57:06][D][light:265]: 'led' Setting:
+[17:57:06][D][light:274]:   State: ON
+[17:57:06][D][light:304]:   Transition Length: 1.0s
+[17:57:07][D][switch:029]: '208393_relay' Toggling OFF.
+[17:57:07][D][switch:045]: '208393_relay': Sending state OFF
+[17:57:07][D][light:265]: 'led' Setting:
+[17:57:07][D][light:274]:   State: OFF
+[17:57:07][D][light:304]:   Transition Length: 1.0s
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121705
+base-commit: ff5fdec09358341fd2cc4a2069f0defd6529451a
