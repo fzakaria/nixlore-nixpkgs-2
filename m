@@ -1,49 +1,33 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dendrite: use umask and chmod to protect configuration
-Date: Tue, 04 May 2021 19:34:06 +0000
-Message-ID: <121728.c832191361@nixpkgs.nixlore.dev>
-In-Reply-To: <121728@nixpkgs.nixlore.dev>
-References: <121728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xdg-desktop-portal-wlr: add slurp to the environment
+Date: Tue, 04 May 2021 19:36:16 +0000
+Message-ID: <121729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121728#issuecomment-832191361
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121729
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-umask isn't available on path in ExecStartPre
+###### Motivation for this change
 
-```
-May 04 19:27:05 nixos systemd[1]: Starting Dendrite Matrix homeserver...
-May 04 19:27:05 nixos systemd[607]: matrix-dendrite.service: Failed to locate executable umask: No such file or directory
-May 04 19:27:05 nixos systemd[607]: matrix-dendrite.service: Failed at step EXEC spawning umask: No such file or directory
-```
+fixes #121678
 
-If you want to test (for this PR), you first need to generate a private key:
-`nix-shell -p matrix-dendrite --command "generate-keys --private-key matrix_key.pem"`
+###### Things done
 
-You can use nixos-shell with the following vm.nix
-```
-{ pkgs, ... }: {
-  boot.kernelPackages = pkgs.linuxPackages_latest;
-  virtualisation.qemu.networkingOptions = [
-    # We need to re-define our usermode network driver
-    # since we are overriding the default value.
-    "-net nic,netdev=user.0,model=virtio"
-    # Than we can use qemu's hostfwd option to forward ports.
-    "-netdev user,id=user.0,hostfwd=tcp::8008-:8008"
-  ];
-  nixos-shell.mounts = {
-    mountHome = false;
-    mountNixProfile = false;
-    cache = "none"; # default is "loose"
-  };
-  services.matrix-dendrite.enable = true;
-  services.matrix-dendrite.settings.global.server_name = "example.com";
-  services.matrix-dendrite.settings.client_api.registration_disabled = false;
-  services.matrix-dendrite.settings.global.private_key = ./matrix_key.pem;
-}
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The other change is fine, I don't know why I had issues with envsubst not copying the file before.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121729
+base-commit: c32d2b6a7aa5f05c3460274a25bec66da6bfb2b3
