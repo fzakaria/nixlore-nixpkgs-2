@@ -1,19 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] entr: 4.8 -> 4.9
-Date: Tue, 04 May 2021 11:47:16 +0000
-Message-ID: <121683.r651145907@nixpkgs.nixlore.dev>
-In-Reply-To: <121683@nixpkgs.nixlore.dev>
-References: <121683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] btcpayserver: 1.0.7.2 -> 1.1.1
+Date: Tue, 04 May 2021 11:49:22 +0000
+Message-ID: <121680.c831881263@nixpkgs.nixlore.dev>
+In-Reply-To: <121680@nixpkgs.nixlore.dev>
+References: <121680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121683#pullrequestreview-651145907
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121680#issuecomment-831881263
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested the main executable, works as expected.
-
-Reviewed-by: Synthetica9 <Synthetica9@users.noreply.github.com>
+[One extra commit](https://github.com/erikarvstedt/nixpkgs/commits/btcpayserver-1.1.0-ea).
