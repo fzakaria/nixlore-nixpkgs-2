@@ -1,41 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutt: 2.0.6 -> 2.0.7
-Date: Tue, 04 May 2021 22:32:26 +0000
-Message-ID: <121735.c832291407@nixpkgs.nixlore.dev>
-In-Reply-To: <121735@nixpkgs.nixlore.dev>
-References: <121735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-sam-cli, docker-compose: add to python3Packages
+Date: Tue, 04 May 2021 22:32:54 +0000
+Message-ID: <121716.rc626152291@nixpkgs.nixlore.dev>
+In-Reply-To: <121716.rc626042699@nixpkgs.nixlore.dev>
+References: <121716@nixpkgs.nixlore.dev> <121716.rc626042699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121735#issuecomment-832291407
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121716#discussion_r626152291
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121735` at 475abc47 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/aws-sam-cli/default.nix b/pkgs/development/python-modules/aws-sam-cli/default.nix
+> @@ -1,21 +1,36 @@
+> [...]
+> +, requests
+> +, serverlessrepo
+> +, tomlkit
+> +, watchdog
+>  }:
+>  
+> -python3.pkgs.buildPythonApplication rec {
+> +buildPythonPackage rec {
 
-  2 packages built successfully:
-
-- grepm
-- mutt (mutt-with-sidebar)
-
-  1 suggestion:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-which is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/applications/networking/mailreaders/mutt/default.nix:42:3:
-```
-   |
-42 |   buildInputs =
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 121735` at 475abc47 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- grepm
-- mutt (mutt-with-sidebar)
+Unfortunately, `nix-shell` appears to run the shellHooks, which includes setting the `$PYTHONPATH`... which is causing you some issues.
