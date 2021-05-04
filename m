@@ -1,42 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gobgpd: 2.26.0 -> 2.27.0
-Date: Tue, 04 May 2021 04:40:50 +0000
-Message-ID: <121651.patch.7b4c1db393e4@nixpkgs.nixlore.dev>
-In-Reply-To: <121651@nixpkgs.nixlore.dev>
-References: <121651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cagebreak: 1.6.0 -> 1.7.0
+Date: Tue, 04 May 2021 04:58:13 +0000
+Message-ID: <121652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121651/commits/7b4c1db393e46832a66292b55f978232af3ff641
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121652
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/misc/gobgpd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/misc/gobgpd/default.nix b/pkgs/servers/misc/gobgpd/default.nix
-index 71f370a1a97c..c747e5266a05 100644
---- a/pkgs/servers/misc/gobgpd/default.nix
-+++ b/pkgs/servers/misc/gobgpd/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "gobgpd";
--  version = "2.26.0";
-+  version = "2.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "osrg";
-     repo = "gobgp";
-     rev = "v${version}";
--    sha256 = "10fq74hv3vmcq58i3w67ic370925vl9wl6khcmy3f2vg60i962di";
-+    sha256 = "sha256-Ofg+z8wUttqM1THatPFi0cuyLSEryhTmg3JC1o+16eA=";
-   };
- 
--  vendorSha256 = "0dmd4r6x76jn8pyvp47x4llzc2wij5m9lchgyaagcb5sfdgbns9x";
-+  vendorSha256 = "sha256-PWm7XnO6LPaU8g8ymmqRkQv2KSX9kLv9RVaa000mrTY=";
- 
-   postConfigure = ''
-     export CGO_ENABLED=0
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121652
+base-commit: c32d2b6a7aa5f05c3460274a25bec66da6bfb2b3
