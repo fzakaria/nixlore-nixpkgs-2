@@ -1,18 +1,15 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-wlr: add grim to PATH
-Date: Tue, 04 May 2021 17:21:20 +0000
-Message-ID: <120879.c832109466@nixpkgs.nixlore.dev>
-In-Reply-To: <120879@nixpkgs.nixlore.dev>
-References: <120879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Teleport 6.1.2 -> 6.1.3 + patch
+Date: Tue, 04 May 2021 17:35:09 +0000
+Message-ID: <120740.c832118464@nixpkgs.nixlore.dev>
+In-Reply-To: <120740@nixpkgs.nixlore.dev>
+References: <120740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120879#issuecomment-832109466
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120740#issuecomment-832118464
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-1 package built:
-xdg-desktop-portal-wlr
-```
+anything else I can do here before the merge?
