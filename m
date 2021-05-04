@@ -1,27 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.markdown-it-py: 0.6.2 -> 1.0.0; python3Packages.jupytext: 1.11.0 -> 1.11.2
-Date: Tue, 04 May 2021 06:49:38 +0000
-Message-ID: <121648.rc625544382@nixpkgs.nixlore.dev>
-In-Reply-To: <121648.patch.43c68b0aa17d@nixpkgs.nixlore.dev>
-References: <121648@nixpkgs.nixlore.dev> <121648.patch.43c68b0aa17d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protoc-gen-twirp: 7.2.0 -> 8.0.0
+Date: Tue, 04 May 2021 06:50:27 +0000
+Message-ID: <121660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121648#discussion_r625544382
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121660
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-regressions/default.nix b/pkgs/development/python-modules/pytest-regressions/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  version = "2.2.0";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "15a71f77cb266dd4ca94331abe4c339ad056b2b2175e47442711c98cf6d65716";
-> +  };
-> +  patches = [
-> +    # Make pytest-regressions compatible with NumPy 1.20.
+###### Motivation for this change
+Update to latest release https://github.com/twitchtv/twirp/releases/tag/v8.0.0
 
-It helps other maintainers if the there is a statement that the change will be part of the next release.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```
+/nix/store/aq0dkmdh0gd11pwqvlnaprqf54gj0sjk-protoc-gen-twirp-7.2.0	    9042104
+/nix/store/rhwvqililch7cmb48xzd5g7z8ilym4z0-protoc-gen-twirp-8.0.0	   12101448
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121660
+base-commit: 3cc34f9e559e3d6d06c7fdb29392e04beef805e1
