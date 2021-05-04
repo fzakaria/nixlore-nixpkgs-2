@@ -1,33 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flametree: enable tests
-Date: Tue, 04 May 2021 21:34:22 +0000
-Message-ID: <121736.rc626122749@nixpkgs.nixlore.dev>
-In-Reply-To: <121736.patch.83ec6137ef70@nixpkgs.nixlore.dev>
-References: <121736@nixpkgs.nixlore.dev> <121736.patch.83ec6137ef70@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ORY Kratos: init at v0.6.0-alpha.1
+Date: Tue, 04 May 2021 21:34:47 +0000
+Message-ID: <121706.rc626123190@nixpkgs.nixlore.dev>
+In-Reply-To: <121706.patch.5f42984b67ab@nixpkgs.nixlore.dev>
+References: <121706@nixpkgs.nixlore.dev> <121706.patch.5f42984b67ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121736#discussion_r626122749
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121706#discussion_r626123190
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flametree/default.nix b/pkgs/development/python-modules/flametree/default.nix
-> @@ -1,25 +1,40 @@
-> [...]
-> +    pytestCheckHook
-> +    weasyprint
-> +  ];
+> diff --git a/pkgs/applications/misc/kratos/default.nix b/pkgs/applications/misc/kratos/default.nix
+> @@ -0,0 +1,45 @@
+> +{ fetchFromGitHub, buildGoModule, lib, stdenv }:
 > +
-> +  disabledTests = [
-> +    # Fontconfig is needed for weasyprint test
-> +    "test_weasyprint"
-> +  ];
+> +buildGoModule rec {
+> +  pname = "kratos";
+> +  version = "v0.6.0-alpha.1.pre.2";
 
-Does
-```suggestion
-  preCheck = ''
-    export FONTCONFIG_FILE=${fontconfig.out}/etc/fonts/fonts.conf
-  ''
-```
-work?
+I'd suggest setting the version to `0.6.0-alpha.1.pre.2` as it [should start with a digit](https://nixos.org/manual/nixpkgs/stable/#sec-package-naming).
