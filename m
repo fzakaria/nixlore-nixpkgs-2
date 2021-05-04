@@ -1,15 +1,35 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stutter: move overrides into configuration-common.nix
-Date: Tue, 04 May 2021 11:20:39 +0000
-Message-ID: <121669.c831866780@nixpkgs.nixlore.dev>
-In-Reply-To: <121669@nixpkgs.nixlore.dev>
-References: <121669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clementine: added support for translations
+Date: Tue, 04 May 2021 11:24:20 +0000
+Message-ID: <121682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121669#issuecomment-831866780
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121682
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, that makes sense; then the name `configuration-eternal.nix` would be more fitting though :p
+###### Motivation for this change
+Until now clementine was only available in English, after this PR it will be available in all the supported languages
+Added support for translations by providing the tool required to process translations at compile time. (qttools)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc Maintainer: @ttuegel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121682
+base-commit: 93c5837be5952bf17d21636a6d0684f094e0e6a8
