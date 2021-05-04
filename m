@@ -1,20 +1,17 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.debugpy:_1.2.1_=E2=86=92_1.3.0?=
-Date: Tue, 04 May 2021 23:52:06 +0000
-Message-ID: <121751.c832327368@nixpkgs.nixlore.dev>
-In-Reply-To: <121751@nixpkgs.nixlore.dev>
-References: <121751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] segger-jlink: init at 7.20
+Date: Tue, 04 May 2021 23:54:30 +0000
+Message-ID: <121601.c832328235@nixpkgs.nixlore.dev>
+In-Reply-To: <121601@nixpkgs.nixlore.dev>
+References: <121601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121751#issuecomment-832327368
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121601#issuecomment-832328235
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121751` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@reardencode Thank you for your work in #80990, I took over a lot of your changes into my derivation and cited you as co-author. Would love to hear what you think about this.
 
-  2 packages built:
-
-- python38Packages.debugpy
-- python39Packages.debugpy
+@prusnak @liff @mtetreault I saw you looked in this in #80990, any feedback and testing would be greatly appreciated.
