@@ -1,19 +1,16 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: 0.8.0 -> 0.8.1
-Date: Tue, 04 May 2021 12:04:42 +0000
-Message-ID: <121684.c831889746@nixpkgs.nixlore.dev>
-In-Reply-To: <121684@nixpkgs.nixlore.dev>
-References: <121684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] btcpayserver: 1.0.7.2 -> 1.1.1
+Date: Tue, 04 May 2021 12:05:26 +0000
+Message-ID: <121680.c831890165@nixpkgs.nixlore.dev>
+In-Reply-To: <121680@nixpkgs.nixlore.dev>
+References: <121680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121684#issuecomment-831889746
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121680#issuecomment-831890165
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121684` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- nerdctl
+I'm getting [the following deps.nix content](https://github.com/erikarvstedt/nixpkgs/commit/15add50) when running `btcpayserver/update.sh`.
+How did you update the deps?
