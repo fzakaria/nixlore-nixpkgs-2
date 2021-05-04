@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xen: add 4.15 version
-Date: Tue, 04 May 2021 14:10:22 +0000
-Message-ID: <121513.c831972716@nixpkgs.nixlore.dev>
-In-Reply-To: <121513@nixpkgs.nixlore.dev>
-References: <121513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixUnstable: pre20210326_dd77f71 -> pre20210429_d15a196
+Date: Tue, 04 May 2021 14:19:29 +0000
+Message-ID: <121263.c831979247@nixpkgs.nixlore.dev>
+In-Reply-To: <121263@nixpkgs.nixlore.dev>
+References: <121263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121513#issuecomment-831972716
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121263#issuecomment-831979247
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, would you be interested in adding yourself as a maintainer?  The current ones haven't been very responsive, so it would be good to have somebody who's actually using Xen to get notifications about PRs and stuff.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/tweag-nix-dev-update-11/12886/1
