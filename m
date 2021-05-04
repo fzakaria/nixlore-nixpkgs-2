@@ -1,43 +1,42 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] perlPackages.CryptArgon2: init at 0.010
-Date: Tue, 04 May 2021 19:40:10 +0000
-Message-ID: <121731.patch.ded288a97978@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] perlPackages.CryptPassphrase: init at 0.003
+Date: Tue, 04 May 2021 19:40:11 +0000
+Message-ID: <121731.patch.05fb1b74d6de@nixpkgs.nixlore.dev>
 In-Reply-To: <121731@nixpkgs.nixlore.dev>
 References: <121731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121731/commits/ded288a97978943319bd066f284aea40c2f27bbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121731/commits/05fb1b74d6de3b043597c257b3393d4551a60674
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/top-level/perl-packages.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 9dc9444e0964..ca5e5df23541 100644
+index ca5e5df23541..fce038be3c80 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3907,6 +3907,20 @@ let
+@@ -4095,6 +4095,19 @@ let
      };
    };
  
-+  CryptArgon2 = perlPackages.buildPerlModule {
-+    pname = "Crypt-Argon2";
-+    version = "0.010";
++  CryptPassphrase = buildPerlPackage {
++    pname = "Crypt-Passphrase";
++    version = "0.003";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/L/LE/LEONT/Crypt-Argon2-0.010.tar.gz";
-+      sha256 = "3ea1c006f10ef66fd417e502a569df15c4cc1c776b084e35639751c41ce6671a";
++      url = "mirror://cpan/authors/id/L/LE/LEONT/Crypt-Passphrase-0.003.tar.gz";
++      sha256 = "685aa090f8179a86d6896212ccf8ccfde7a79cce857199bb14e2277a10d240ad";
 +    };
-+    nativeBuildInputs = [ pkgs.ld-is-cc-hook ];
 +    meta = {
-+      description = "Perl interface to the Argon2 key derivation functions";
-+      license = lib.licenses.cc0;
++      description = "A module for managing passwords in a cryptographically agile manner";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   CryptBlowfish = buildPerlPackage {
-     pname = "Crypt-Blowfish";
-     version = "2.14";
+   CryptPasswdMD5 = buildPerlModule {
+     pname = "Crypt-PasswdMD5";
+     version = "1.40";
