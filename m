@@ -1,36 +1,27 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mutt: 2.0.6 -> 2.0.7
-Date: Tue, 04 May 2021 20:49:09 +0000
-Message-ID: <121735.patch.475abc472b77@nixpkgs.nixlore.dev>
-In-Reply-To: <121735@nixpkgs.nixlore.dev>
-References: <121735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megapixels: 0.16.0 -> 1.0.1
+Date: Tue, 04 May 2021 20:50:08 +0000
+Message-ID: <121722.rc626098819@nixpkgs.nixlore.dev>
+In-Reply-To: <121722.rc626052798@nixpkgs.nixlore.dev>
+References: <121722@nixpkgs.nixlore.dev> <121722.rc626052798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121735/commits/475abc472b779a8a88e63ebfdbb7dfc9c72e7b6b
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121722#discussion_r626098819
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mailreaders/mutt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/graphics/megapixels/default.nix b/pkgs/applications/graphics/megapixels/default.nix
+> @@ -26,20 +27,23 @@ let
+> [...]
+>    nativeBuildInputs = [ meson ninja pkg-config wrapGAppsHook ];
+>  
+> -  buildInputs = [ gtk3 gnome3.adwaita-icon-theme zbar ]
+> -  ++ optional tiffSupport libraw
+> -  ++ optional jpgSupport graphicsmagick;
+> +  buildInputs = [
+> +    epoxy
+> +    gnome3.adwaita-icon-theme
 
-diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
-index 27c06c95d993..b5f938b264ec 100644
---- a/pkgs/applications/networking/mailreaders/mutt/default.nix
-+++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
-@@ -27,11 +27,11 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "mutt";
--  version = "2.0.6";
-+  version = "2.0.7";
- 
-   src = fetchurl {
-     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
--    sha256 = "165mpivdhvhavglykwlz0hss2akxd6i6l40rgxs29mjzi52irqw1";
-+    sha256 = "sha256-lXaIxqUhVhmS1PLyfPn+sjnHxsAELGBhwOR0p90mzJE=";
-   };
- 
-   patches = optional smimeSupport (fetchpatch {
+Actually, packages aren't supposed to bundle icon themes: https://nixos.org/manual/nixpkgs/unstable/#ssec-gnome-packaging
