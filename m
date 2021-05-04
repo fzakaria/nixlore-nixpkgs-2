@@ -1,42 +1,21 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerdctl: 0.8.0 -> 0.8.1
-Date: Tue, 04 May 2021 11:56:13 +0000
-Message-ID: <121684.patch.7c614a403009@nixpkgs.nixlore.dev>
-In-Reply-To: <121684@nixpkgs.nixlore.dev>
-References: <121684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] mercurial: 5.6 -> 5.8, oxidize
+Date: Tue, 04 May 2021 11:57:59 +0000
+Message-ID: <121611.c831885836@nixpkgs.nixlore.dev>
+In-Reply-To: <121611@nixpkgs.nixlore.dev>
+References: <121611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121684/commits/7c614a4030099312d59f5f40a3cc9725769d558f
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121611#issuecomment-831885836
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/nerdctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+~~Can't reproduce the haskell failures, more context?~~
 
-diff --git a/pkgs/applications/networking/cluster/nerdctl/default.nix b/pkgs/applications/networking/cluster/nerdctl/default.nix
-index 357424cdddf8..70dfdf4e7671 100644
---- a/pkgs/applications/networking/cluster/nerdctl/default.nix
-+++ b/pkgs/applications/networking/cluster/nerdctl/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "nerdctl";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "containerd";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-It/p2Hk4/fkYgHTPynf7p7zs4ajjo0Fv3yTzhrWUusE=";
-+    sha256 = "sha256-Lu1LJ57jF4lMIfQn/zyT2cc/mkc3RPPlu4gI7qv8blI=";
-   };
- 
--  vendorSha256 = "sha256-Vg6SHyQkeUvd2hT0JV32y+F0t/qb81MrgOFcr785a8M=";
-+  vendorSha256 = "sha256-fEzA/+iKye8lzH4JoXLPqnwjrXPPNuL8gPPbkYJ1glw=";
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
- 
+```
+lukas@wolfgang ~/s/n/nixpkgs ((35e57e81…))> nix-build -A haskellPackages.retrie -A haskellPackages.haskell-language-server
+/nix/store/j840s67acpwdncdacijp4n1ls9xcyqmx-retrie-1.0.0.0
+/nix/store/4240zg7m33c6zw74lm09mlk241f7kmz0-haskell-language-server-1.0.0.0
+```
