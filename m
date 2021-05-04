@@ -1,35 +1,54 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "Johannes Arnold" <johannes.arnold@stud.uni-hannover.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/monero: add dataDir option
-Date: Tue, 04 May 2021 22:03:47 +0000
-Message-ID: <121746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/monero: add dataDir option
+Date: Tue, 04 May 2021 22:03:48 +0000
+Message-ID: <121746.patch.7cf3ffbddd72@nixpkgs.nixlore.dev>
+In-Reply-To: <121746@nixpkgs.nixlore.dev>
+References: <121746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121746/commits/7cf3ffbddd72aa76ef3a4058f1a03e68c7f1035f
 X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A program with ever-increasing data sizes (blockchain) should have a configurable `dataDir`.
-
-I also fixed a small typo 😃
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121746
-base-commit: 96cf2b85826930ed52dfa7a69859f0915c77f3ab
+ nixos/modules/services/networking/monero.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
+index fde3293fc131..1119218a4aba 100644
+--- a/nixos/modules/services/networking/monero.nix
++++ b/nixos/modules/services/networking/monero.nix
+@@ -4,7 +4,6 @@ with lib;
+ 
+ let
+   cfg     = config.services.monero;
+-  dataDir = "/var/lib/monero";
+ 
+   listToConf = option: list:
+     concatMapStrings (value: "${option}=${value}\n") list;
+@@ -53,6 +52,14 @@ in
+ 
+       enable = mkEnableOption "Monero node daemon";
+ 
++      dataDir = mkOption {
++        type = types.str;
++        default = "/var/lib/monero";
++        description = ''
++          The directory where Monero stores its data files.
++        '';
++      };
++
+       mining.enable = mkOption {
+         type = types.bool;
+         default = false;
+@@ -200,7 +207,7 @@ in
+     users.users.monero = {
+       uid  = config.ids.uids.monero;
+       description = "Monero daemon user";
+-      home = dataDir;
++      home = cfg.dataDir;
+       createHome = true;
+     };
+ 
