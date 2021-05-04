@@ -1,38 +1,35 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thunderbird: 78.10.0 -> 78.10.1
-Date: Tue, 04 May 2021 23:35:53 +0000
-Message-ID: <121748.patch.95e5066a69cf@nixpkgs.nixlore.dev>
-In-Reply-To: <121748@nixpkgs.nixlore.dev>
-References: <121748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libvirt: add enableGlusterfs option
+Date: Tue, 04 May 2021 23:40:27 +0000
+Message-ID: <121749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121748/commits/95e5066a69cfddab02829dcf2a0cb162e416fca6
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121749
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index 8e176638da60..5d9aacf515dd 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -73,13 +73,13 @@ assert waylandSupport -> gtk3Support == true;
- 
- stdenv.mkDerivation rec {
-   pname = "thunderbird";
--  version = "78.10.0";
-+  version = "78.10.1";
- 
-   src = fetchurl {
-     url =
-       "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
-     sha512 =
--      "0nywhw1y9g78fpfgmcp6vphdidpnhfxif18qx23j7p20ayymvi2gd3smm4qfr6rlb0dkzyk1vxc2dj47zd8169wlkvr6l1kfsgvrj49";
-+      "3dy8db83sw7kvv0pqqzrnidpa0s6j4vl32f08pgka68pgaldxbr9ay4m1amvjafykz4mpk161v35g4dzb1xf7sxdfl38621yayf9ypz";
-   };
- 
-   nativeBuildInputs = [
+Necessary for native access to glusterfs volumes.
+
+https://libvirt.org/storage.html#StorageBackendGluster
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121749
+base-commit: d8ac07dd6b0db89172643af973d1d4a627e0ede3
