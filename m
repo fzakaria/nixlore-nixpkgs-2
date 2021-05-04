@@ -1,36 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] entr: 4.8 -> 4.9
-Date: Tue, 04 May 2021 11:35:33 +0000
-Message-ID: <121683.patch.e5e5689e0acc@nixpkgs.nixlore.dev>
-In-Reply-To: <121683@nixpkgs.nixlore.dev>
-References: <121683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] btcpayserver: 1.0.7.2 -> 1.1.1
+Date: Tue, 04 May 2021 11:35:48 +0000
+Message-ID: <121680.rc625707787@nixpkgs.nixlore.dev>
+In-Reply-To: <121680.rc625698863@nixpkgs.nixlore.dev>
+References: <121680@nixpkgs.nixlore.dev> <121680.rc625698863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121683/commits/e5e5689e0acca19d8eb637fea31daaa9fc974ec8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121680#discussion_r625707787
+X-GitHub-Login: nixbitcoin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/entr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
+> @@ -15,13 +15,13 @@ in
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "btcpayserver";
+> -  version = "1.0.7.0";
 
-diff --git a/pkgs/tools/misc/entr/default.nix b/pkgs/tools/misc/entr/default.nix
-index 5d8d0d942010..dd5d960085b1 100644
---- a/pkgs/tools/misc/entr/default.nix
-+++ b/pkgs/tools/misc/entr/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "entr";
--  version = "4.8";
-+  version = "4.9";
- 
-   src = fetchurl {
-     url = "https://eradman.com/entrproject/code/${pname}-${version}.tar.gz";
--    sha256 = "1bi5fhr93n72pkap4mqsjd1pwnqjf6czg359c5xwczavfk6mamgh";
-+    sha256 = "sha256-4lak0vvkb2EyRggzukR+ZdfzW6nQsmXnxBUDl8xEBaI=";
-   };
- 
-   postPatch = ''
+My bad, forgot to fast-forward master
