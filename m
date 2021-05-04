@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.markdown-it-py: 0.6.2 -> 1.0.0; python3Packages.jupytext: 1.11.0 -> 1.11.2
-Date: Tue, 04 May 2021 06:43:16 +0000
-Message-ID: <121648.rc625541351@nixpkgs.nixlore.dev>
+Date: Tue, 04 May 2021 06:43:20 +0000
+Message-ID: <121648.rc625541382@nixpkgs.nixlore.dev>
 In-Reply-To: <121648.patch.43c68b0aa17d@nixpkgs.nixlore.dev>
 References: <121648@nixpkgs.nixlore.dev> <121648.patch.43c68b0aa17d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121648#discussion_r625541351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121648#discussion_r625541382
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
