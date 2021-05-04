@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wayland-protocols: Switch to Meson
-Date: Tue, 04 May 2021 18:50:26 +0000
-Message-ID: <121727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wayland-protocols: Switch to Meson
+Date: Tue, 04 May 2021 18:50:27 +0000
+Message-ID: <121727.patch.a893df3f9fd1@nixpkgs.nixlore.dev>
+In-Reply-To: <121727@nixpkgs.nixlore.dev>
+References: <121727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121727/commits/a893df3f9fd1bb39a4a9f084debd19d89db35e23
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +16,43 @@ According to diffoscope this is fine (only the Nix store path changes).
 
 Cross-compilation with doCheck=true is broken (requires pkg-config in
 nativeBuildInputs but doesn't play nicely with checkInputs).
-
-###### Motivation for this change
-
-Marked as draft as #121726 should be merged first other than that it's final and reviews are already welcome.
-
-https://lists.freedesktop.org/archives/wayland-devel/2021-April/041815.html
-> This release introduces support for installing using meson instead of
-autotools. The aim is to in a later release remove support for
-installing using autotools.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121727
-base-commit: 62b0f89f4e64a42f53dcf0d79b76a681099932c5
+ .../libraries/wayland/protocols.nix            | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/wayland/protocols.nix b/pkgs/development/libraries/wayland/protocols.nix
+index 8a2b05aa4dff..7f3ec5f3d597 100644
+--- a/pkgs/development/libraries/wayland/protocols.nix
++++ b/pkgs/development/libraries/wayland/protocols.nix
+@@ -1,15 +1,29 @@
+-{ lib, stdenv, fetchurl, wayland-scanner }:
++{ lib, stdenv, fetchurl
++, pkg-config
++, meson, ninja, wayland-scanner
++, python3, wayland
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "wayland-protocols";
+   version = "1.21";
+ 
++  doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
++
+   src = fetchurl {
+     url = "https://wayland.freedesktop.org/releases/${pname}-${version}.tar.xz";
+     sha256 = "1rfdlkzz67qsb955zqb8jbw3m22pl6ppvrvfq8bqiqcb5n24b6dr";
+   };
+ 
+-  nativeBuildInputs = [ wayland-scanner ];
++  postPatch = lib.optionalString doCheck ''
++    patchShebangs tests/
++  '';
++
++  depsBuildBuild = [ pkg-config ];
++  nativeBuildInputs = [ meson ninja wayland-scanner ];
++  checkInputs = [ python3 wayland ];
++
++  mesonFlags = [ "-Dtests=${lib.boolToString doCheck}" ];
+ 
+   meta = {
+     description = "Wayland protocol extensions";
