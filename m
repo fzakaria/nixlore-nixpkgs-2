@@ -1,27 +1,34 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [20.09] nixUnstable: 2.4pre20210326_dd77f71 -> 2.4pre20210503_6d2553a; hydra-unstable: 2021-03-29 -> 2021-05-03
-Date: Tue, 04 May 2021 21:39:18 +0000
-Message-ID: <121739.rc626127169@nixpkgs.nixlore.dev>
-In-Reply-To: <121739.patch.3f10b5ee66cd@nixpkgs.nixlore.dev>
-References: <121739@nixpkgs.nixlore.dev> <121739.patch.3f10b5ee66cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snapdragon-profiler: init at v2021.2
+Date: Tue, 04 May 2021 21:40:59 +0000
+Message-ID: <121742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121739#discussion_r626127169
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121742
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -17737,6 +17778,19 @@ let
-> [...]
-> +    version = "0.321";
-> +    src = fetchurl {
-> +      url = "mirror://cpan/authors/id/F/FR/FRACTAL/String-Compare-ConstantTime-0.321.tar.gz";
-> +      sha256 = "0b26ba2b121d8004425d4485d1d46f59001c83763aa26624dff6220d7735d7f7";
-> +    };
-> +    meta = {
-> +      description = "Timing side-channel protected string compare";
-> +      license = with lib.licenses; [ artistic1 gpl1Plus ];
+###### Motivation for this change
+This package is a bit of a pain to get running on nix, so me and @PixelyIon packaged it together.
 
-And here.
+Note that directly downloading `src` is against their license, and you need an account to do this.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121742
+base-commit: 1a9fbc44e142eb44f0eb0bff2260e0ca3e4df1fe
