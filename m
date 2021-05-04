@@ -1,73 +1,34 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] installer images: Add available modules to stage-1 on ARM platforms
-Date: Tue, 04 May 2021 17:29:55 +0000
-Message-ID: <121720@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] linux/common-config.nix: Enable FB_SIMPLE on AArch64
+Date: Tue, 04 May 2021 17:29:56 +0000
+Message-ID: <121720.patch.595a50fd07e6@nixpkgs.nixlore.dev>
+In-Reply-To: <121720@nixpkgs.nixlore.dev>
+References: <121720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121720/commits/595a50fd07e6a3ea5ad907e65c527c89bc2d45d6
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See relevant PRs
-
- - ~~#119974~~
- - #121450
-
-###### Motivation for this change
-
-There are two main classes of modules this adds:
-
- - graphics enablement
- - storage enablement
-
-Graphics is to give end-users feedback about the current boot. If and when things fail in stage-1, it is helpful for users.
-
-Storage is to allow loading stage-2! All of the additions here are for USB support in stage-1. This allows using a USB drive to write either of the "SD" image or the UEFI iso installer.
-
-This was tested on
-
- - Pinebook (A64)
- - Pine A64-LTS
- - Raspberry Pi 3B
- - Raspberry Pi 4B
- - Libre Computer AML-S805X-AC (La Frite)
-
-Special note:
-
- - Pinebook Pro (the UEFI iso seems to break rockchipdrm or something else in the display chain, SD image on USB works fine)
- - Orange Pi PC (armv7l)
-
-Testing, for aarch64 included installing from the UEFI iso (except for the Pinebook Pro).
-
-Testing, for armv7l was limited to running the UEFI iso. Installing requires a complete native build due to the lack of native compilation.
-
-**But... how were the images built?**
-
-Using this commit (branch tip might move), which includes some cross-compilation fixes:
-
- - https://github.com/samueldr/nixpkgs/commit/b2a67fa784c819b15e21e0072842f564f67964ec
-
-Using my recently refactored ["cross-system" repo](https://github.com/samueldr/cross-system).
-```
- # Assuming <nixpkgs> is correct, or `--arg pkgs` is given
- $ nix-build -A aarch64-linux -A armv7l-linux
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121720
-base-commit: 385dc32fa80130b4506f368dddc748b901213cca
+ pkgs/os-specific/linux/kernel/common-config.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 5cece836b73e..20f3ce1a00a1 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -871,6 +871,11 @@ let
+       # The kernel command line will override a platform-specific configuration from its device tree.
+       # https://github.com/torvalds/linux/blob/856deb866d16e29bd65952e0289066f6078af773/kernel/dma/contiguous.c#L35-L44
+       CMA_SIZE_MBYTES = freeform "32";
++
++      # Many ARM SBCs hand off a pre-configured framebuffer.
++      # This always can can be replaced by the actual native driver.
++      # Keeping it a built-in ensures it will be used if possible.
++      FB_SIMPLE = yes;
+     };
+   };
+ in
