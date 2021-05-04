@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] stdenv.mkDerivation: overlay style overridable recursive attributes
-Date: Tue, 04 May 2021 14:42:03 +0000
-Message-ID: <119942.rc625843393@nixpkgs.nixlore.dev>
+Date: Tue, 04 May 2021 14:46:55 +0000
+Message-ID: <119942.rc625847556@nixpkgs.nixlore.dev>
 In-Reply-To: <119942.rc625825379@nixpkgs.nixlore.dev>
 References: <119942@nixpkgs.nixlore.dev> <119942.rc625825379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#discussion_r625843393
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#discussion_r625847556
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +relying on non-local definitions, even in the presence of `overrideAttrs`. This
 > +means `(mypkg.overrideAttrs f).tests` will be as expected, as long as the
 
-Thanks! These are the same attributes, but your change makes the text easier to understand.
+Ah, I didn't even realize that :) .
