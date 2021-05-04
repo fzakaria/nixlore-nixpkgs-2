@@ -1,34 +1,43 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "regnat" <rg@regnat.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [20.09] nixUnstable: 2.4pre20210326_dd77f71 -> 2.4pre20210503_6d2553a; hydra-unstable: 2021-03-29 -> 2021-05-03
-Date: Tue, 04 May 2021 21:27:38 +0000
-Message-ID: <121739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] nixUnstable: pre20210326_dd77f71 -> pre20210503_6d2553a
+Date: Tue, 04 May 2021 21:27:39 +0000
+Message-ID: <121739.patch.2f9d534490ca@nixpkgs.nixlore.dev>
+In-Reply-To: <121739@nixpkgs.nixlore.dev>
+References: <121739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121739/commits/2f9d534490caf2167ab5c3332e9deab899c08969
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(amongst other things) several fixes to make the `ca-derivations`
+experimental feature usable on a daily basis
 
-###### Motivation for this change
-
-Backport PR for https://github.com/NixOS/nixpkgs/pull/121263, https://github.com/NixOS/nixpkgs/pull/121731
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 2994db87fb2d3564a4e062083b8c2b7e39eb518e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121739
-base-commit: 9d06c927d06603b968d1651c9ca74ba2b44e69c9
+ pkgs/tools/package-management/nix/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 352ec28ffbab..a93d43e8d7ea 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -208,13 +208,13 @@ in rec {
+ 
+   nixUnstable = lib.lowPrio (callPackage common rec {
+     name = "nix-2.4${suffix}";
+-    suffix = "pre20210326_dd77f71";
++    suffix = "pre20210503_6d2553a";
+ 
+     src = fetchFromGitHub {
+       owner = "NixOS";
+       repo = "nix";
+-      rev = "dd77f71afe6733e9790dd001125c423cb648b7ce";
+-      sha256 = "rVHzrsCtdiWjyLuHnDplG2mx+7dw5VyzZ9ReXxuCvHY=";
++      rev = "6d2553ae1496288554e871c530836428f405fd67";
++      sha256 = "sha256-YeSeyOKhBAXHlkzo4mwYr8QIjIP9AgdpJ7YdhqOO2CA=";
+     };
+ 
+     inherit storeDir stateDir confDir boehmgc;
