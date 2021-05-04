@@ -1,31 +1,75 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cagebreak: 1.6.0 -> 1.7.0
-Date: Tue, 04 May 2021 04:58:13 +0000
-Message-ID: <121652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cagebreak: 1.6.0 -> 1.7.0
+Date: Tue, 04 May 2021 04:58:14 +0000
+Message-ID: <121652.patch.bf8679ba9488@nixpkgs.nixlore.dev>
+In-Reply-To: <121652@nixpkgs.nixlore.dev>
+References: <121652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121652/commits/bf8679ba94885ecca2c5ef55ea37e012ac03cfee
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121652
-base-commit: c32d2b6a7aa5f05c3460274a25bec66da6bfb2b3
+ .../window-managers/cagebreak/default.nix          | 14 +++++++++-----
+ pkgs/top-level/all-packages.nix                    |  4 +---
+ 2 files changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/cagebreak/default.nix b/pkgs/applications/window-managers/cagebreak/default.nix
+index 505d1cb1520c..548d0dc94b1f 100644
+--- a/pkgs/applications/window-managers/cagebreak/default.nix
++++ b/pkgs/applications/window-managers/cagebreak/default.nix
+@@ -8,20 +8,20 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cagebreak";
+-  version = "1.6.0";
++  version = "1.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "project-repo";
+-    repo = "cagebreak";
++    repo = pname;
+     rev = version;
+-    hash = "sha256-F7fqDVbJS6pVgmj6C1/l9PAaz5yzcYpaq6oc6a6v/Qk=";
++    hash = "sha256-HpAjJHu5sxZKof3ydnU3wcP5GpnH6Ax8m1T1vVoq+oI=";
+   };
+ 
+-  nativeBuildInputs = [ meson ninja pkg-config wayland scdoc makeWrapper ];
++  nativeBuildInputs = [ meson ninja pkg-config wayland scdoc pandoc makeWrapper ];
+ 
+   buildInputs = [
+     wlroots wayland wayland-protocols pixman libxkbcommon cairo
+-    pango fontconfig pandoc systemd
++    pango fontconfig systemd
+     mesa # for libEGL headers
+   ];
+ 
+@@ -33,6 +33,10 @@ stdenv.mkDerivation rec {
+     "-Dman-pages=true"
+   ];
+ 
++  postPatch = ''
++    sed -i -e 's|<drm_fourcc.h>|<libdrm/drm_fourcc.h>|' *.c
++  '';
++
+   postInstall = ''
+     mkdir -p $contrib/share/cagebreak
+     cp $src/examples/config $contrib/share/cagebreak/config
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 04effbffbd3d..0126d8a12077 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31275,9 +31275,7 @@ in
+ 
+   bottom = callPackage ../tools/system/bottom {};
+ 
+-  cagebreak = callPackage ../applications/window-managers/cagebreak/default.nix {
+-    wlroots = wlroots_0_12;
+-  };
++  cagebreak = callPackage ../applications/window-managers/cagebreak/default.nix { };
+ 
+   psftools = callPackage ../os-specific/linux/psftools {};
+ 
