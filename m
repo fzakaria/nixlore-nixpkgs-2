@@ -1,21 +1,21 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-gmmlib: 21.1.2 -> 21.1.3
-Date: Tue, 04 May 2021 12:55:39 +0000
-Message-ID: <121687.c831919648@nixpkgs.nixlore.dev>
-In-Reply-To: <121687@nixpkgs.nixlore.dev>
-References: <121687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/scripts/haskell: Improve commit messages
+Date: Tue, 04 May 2021 12:56:19 +0000
+Message-ID: <121688.r651202659@nixpkgs.nixlore.dev>
+In-Reply-To: <121688@nixpkgs.nixlore.dev>
+References: <121688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121687#issuecomment-831919648
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121688#pullrequestreview-651202659
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121687` at be77d38b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built successfully:
+> I hope those commit messages are concise and also understandable for random strangers stumbling over them.
 
-- intel-compute-runtime
-- intel-gmmlib
-- intel-media-driver
+I like these new commit messages for exactly these reasons.
+
+Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
