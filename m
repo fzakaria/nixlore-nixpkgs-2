@@ -1,41 +1,15 @@
-From: =?utf-8?q?Vojt=C4=9Bch_K=C3=A1n=C4=9B?= <vojtech.kane@gmail.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lightworks: 2021.2 -> 2021.2.1
-Date: Tue, 04 May 2021 07:21:57 +0000
-Message-ID: <121663.patch.a9edf3b544ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lightworks: 14.0.0 -> 2021.2
+Date: Tue, 04 May 2021 07:24:14 +0000
+Message-ID: <121663.c831736310@nixpkgs.nixlore.dev>
 In-Reply-To: <121663@nixpkgs.nixlore.dev>
 References: <121663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121663/commits/a9edf3b544aba334814ea830b8650a38e56b69c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121663#issuecomment-831736310
 X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/lightworks/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/video/lightworks/default.nix b/pkgs/applications/video/lightworks/default.nix
-index ecc5a6491dd5..9d940cd29b41 100644
---- a/pkgs/applications/video/lightworks/default.nix
-+++ b/pkgs/applications/video/lightworks/default.nix
-@@ -22,14 +22,15 @@ let
-   ];
- 
-   lightworks = stdenv.mkDerivation rec {
--    version = "2021.2";
-+    version = "2021.2.1";
-+    rev = "128456";
-     pname = "lightworks";
- 
-     src =
-       if stdenv.hostPlatform.system == "x86_64-linux" then
-         fetchurl {
--          url = "https://cdn.lwks.com/releases/2021.2/lightworks_2021.2_r128258.deb";
--          sha256 = "sha256-IRzoysfGh/P+Xr50+cIjjaKuxdSzgCmJDICFtekfE3Y=";
-+          url = "https://cdn.lwks.com/releases/${version}/lightworks_${lib.versions.majorMinor version}_r${rev}.deb";
-+          sha256 = "sha256-GkTg43IUF1NgEm/wT9CZw68Dw/R2BYBU/F4bsCxQowQ=";
-         }
-       else throw "${pname}-${version} is not supported on ${stdenv.hostPlatform.system}";
- 
+Current maintainer: @antonxy
