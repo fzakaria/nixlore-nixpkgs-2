@@ -1,17 +1,31 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell-updates: Example hackage-packages update
-Date: Tue, 04 May 2021 10:37:06 +0000
-Message-ID: <121624.c831844635@nixpkgs.nixlore.dev>
-In-Reply-To: <121624@nixpkgs.nixlore.dev>
-References: <121624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-compute-engine-oslogin: 20200507.00 -> 20210429.00
+Date: Tue, 04 May 2021 10:39:48 +0000
+Message-ID: <121676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121624#issuecomment-831844635
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121676
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The message is a bit to wordy (too the point where GitHub contracts it). I'd say best would be `all-cabal-hashes: YYYY-MM-DD -> YYYY-MM-DD` where the first is the old commit date, and the second the new commit date. This is probably more trouble to implement than its worth though, `all-cabal-hashes: Update to <date>` would probably suffice.
+###### Motivation for this change
 
-Yeah, so. The problem is that the "Update from Hackage .." part is the verbatim upstream commit message. And I had conceptual resistance to parse that message to extract the date …
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121676
+base-commit: 93c5837be5952bf17d21636a6d0684f094e0e6a8
