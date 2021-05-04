@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adoptopenjdk: set CLASSPATH
-Date: Mon, 03 May 2021 06:51:13 +0000
-Message-ID: <106737.merged.1620024673@nixpkgs.nixlore.dev>
-In-Reply-To: <106737@nixpkgs.nixlore.dev>
-References: <106737@nixpkgs.nixlore.dev>
+Subject: Re: Align JDK packages
+Date: Tue, 04 May 2021 05:53:38 +0000
+Message-ID: <106716.c831699173@nixpkgs.nixlore.dev>
+In-Reply-To: <106716@nixpkgs.nixlore.dev>
+References: <106716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106737
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106716#issuecomment-831699173
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as afdee7e0584c597fd56d9aedd9370a3f5894ccbd.
+#106737 is merged :tada:.
