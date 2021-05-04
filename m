@@ -1,33 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_yabridge,_yabridgectl:_3.1.0_=E2=86=92_3.2.0?=
-Date: Tue, 04 May 2021 17:02:15 +0000
-Message-ID: <121715.c832097266@nixpkgs.nixlore.dev>
-In-Reply-To: <121715@nixpkgs.nixlore.dev>
-References: <121715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: Replace uses of `replace-literal` with `replace-secret` to avoid leaking secrets
+Date: Tue, 04 May 2021 17:03:41 +0000
+Message-ID: <121708.rc625953747@nixpkgs.nixlore.dev>
+In-Reply-To: <121708.rc625893661@nixpkgs.nixlore.dev>
+References: <121708@nixpkgs.nixlore.dev> <121708.rc625893661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121715#issuecomment-832097266
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121708#discussion_r625953747
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121715` at 01ec0514 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/replace-secret/replace-secret.py b/pkgs/build-support/replace-secret/replace-secret.py
+> @@ -0,0 +1,26 @@
+> [...]
+> +def replace(string_to_replace, secret_filename, filename):
+> +    """Replace a string in one file with a secret from a second file.
+> +
+> +    Since the secret is read from a file, it won't be leaked through
+> +    '/proc/<pid>/cmdline', unlike when 'sed' or 'replace' is used.
+> +
+> +    """
+> +    with open(secret_filename) as sf, open(filename, 'r+') as f:
 
-  2 packages built successfully:
-
-- yabridge
-- yabridgectl
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/audio/yabridge/default.nix:121:3:
-```
-    |
-121 |   installPhase = ''
-    |   ^
-```
+It does the replacement in-place, so the file's permissions are retained. I guess it could force the permissions to something restrictive, but this feels like a surprising behavior..
