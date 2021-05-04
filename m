@@ -1,66 +1,46 @@
 From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.nbxmpp: 1.0.2 -> 2.0.2
-Date: Tue, 04 May 2021 17:04:59 +0000
-Message-ID: <121718.patch.10dfec31b6f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gajim: 1.2.2 -> 1.3.2
+Date: Tue, 04 May 2021 17:05:00 +0000
+Message-ID: <121718.patch.67fcceae094e@nixpkgs.nixlore.dev>
 In-Reply-To: <121718@nixpkgs.nixlore.dev>
 References: <121718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121718/commits/10dfec31b6f3b02894caaa559ed882c1beda3277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121718/commits/67fcceae094e2aa92a2f52249867476f247293dc
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nbxmpp/default.nix         | 29 +++++++++++--------
- 1 file changed, 17 insertions(+), 12 deletions(-)
+ .../networking/instant-messengers/gajim/default.nix        | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nbxmpp/default.nix b/pkgs/development/python-modules/nbxmpp/default.nix
-index 531232bf8e6e..c145b9d888f4 100644
---- a/pkgs/development/python-modules/nbxmpp/default.nix
-+++ b/pkgs/development/python-modules/nbxmpp/default.nix
-@@ -1,26 +1,31 @@
--{ lib, buildPythonPackage, fetchzip, gobject-introspection, idna, libsoup, precis-i18n, pygobject3, pyopenssl }:
-+{ lib, buildPythonPackage, pythonOlder, fetchFromGitLab
-+, gobject-introspection, idna, libsoup, precis-i18n, pygobject3, pyopenssl
-+}:
+diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+index eef24f75f155..c78141f6eb22 100644
+--- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
++++ b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+@@ -20,11 +20,11 @@
  
--let
-+buildPythonPackage rec {
-   pname = "nbxmpp";
--  version = "1.0.2";
--  name = "${pname}-${version}";
--in buildPythonPackage {
--  inherit pname version;
-+  version = "2.0.2";
-+
-+  disabled = pythonOlder "3.7";
-+
-   # Tests aren't included in PyPI tarball.
--  src = fetchzip {
--    name = "${name}.tar.bz2";
--    url = "https://dev.gajim.org/gajim/python-nbxmpp/repository/archive.tar.bz2?"
--        + "ref=${name}";
--    sha256 = "1rhzsakqrybzq5j5b9400wjd14pncph47c1ggn5a6f3di03lk4az";
-+  src = fetchFromGitLab {
-+    domain = "dev.gajim.org";
-+    owner = "gajim";
-+    repo = "python-nbxmpp";
-+    rev = "nbxmpp-${version}";
-+    sha256 = "0z27mxgfk7hvpx0xdrd8g9441rywv74yk7s83zjnc2mc7xvpwhf4";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "gajim";
+-  version = "1.2.2";
++  version = "1.3.2";
+ 
+   src = fetchurl {
+     url = "https://gajim.org/downloads/${lib.versions.majorMinor version}/gajim-${version}.tar.gz";
+-    sha256 = "1gfcp3b5nq43xxz5my8vfhfxnnli726j3hzcgwh9fzrzzd9ic3gx";
++    sha256 = "1vjzv8zg9s393xw81klcgbkn4h6j2blzla9iil5kqfrw7wmldskh";
    };
  
-   buildInputs = [ precis-i18n ];
-   propagatedBuildInputs = [ gobject-introspection idna libsoup pygobject3 pyopenssl ];
+   buildInputs = [
+@@ -55,6 +55,9 @@ python3.pkgs.buildPythonApplication rec {
+   checkInputs = [ xvfb_run dbus.daemon ];
  
-+  pythonImportsCheck = [ "nbxmpp" ];
+   checkPhase = ''
++    # https://dev.gajim.org/gajim/gajim/-/issues/10478
++    rm test/lib/gajim_mocks.py test/unit/test_gui_interface.py
 +
-   meta = with lib; {
-     homepage = "https://dev.gajim.org/gajim/python-nbxmpp";
-     description = "Non-blocking Jabber/XMPP module";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ abbradar ];
-   };
- }
+     xvfb-run dbus-run-session \
+       --config-file=${dbus.daemon}/share/dbus-1/session.conf \
+       ${python3.interpreter} setup.py test
