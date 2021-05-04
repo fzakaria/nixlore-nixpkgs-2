@@ -1,58 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayland-protocols: Switch to Meson
-Date: Tue, 04 May 2021 18:50:27 +0000
-Message-ID: <121727.patch.a893df3f9fd1@nixpkgs.nixlore.dev>
-In-Reply-To: <121727@nixpkgs.nixlore.dev>
-References: <121727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] maintainers/scripts/haskell/hydra-report.hs: init
+Date: Tue, 04 May 2021 18:57:05 +0000
+Message-ID: <121713.c832169869@nixpkgs.nixlore.dev>
+In-Reply-To: <121713@nixpkgs.nixlore.dev>
+References: <121713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121727/commits/a893df3f9fd1bb39a4a9f084debd19d89db35e23
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121713#issuecomment-832169869
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to diffoscope this is fine (only the Nix store path changes).
-
-Cross-compilation with doCheck=true is broken (requires pkg-config in
-nativeBuildInputs but doesn't play nicely with checkInputs).
----
- .../libraries/wayland/protocols.nix            | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/wayland/protocols.nix b/pkgs/development/libraries/wayland/protocols.nix
-index 8a2b05aa4dff..7f3ec5f3d597 100644
---- a/pkgs/development/libraries/wayland/protocols.nix
-+++ b/pkgs/development/libraries/wayland/protocols.nix
-@@ -1,15 +1,29 @@
--{ lib, stdenv, fetchurl, wayland-scanner }:
-+{ lib, stdenv, fetchurl
-+, pkg-config
-+, meson, ninja, wayland-scanner
-+, python3, wayland
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "wayland-protocols";
-   version = "1.21";
- 
-+  doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
-+
-   src = fetchurl {
-     url = "https://wayland.freedesktop.org/releases/${pname}-${version}.tar.xz";
-     sha256 = "1rfdlkzz67qsb955zqb8jbw3m22pl6ppvrvfq8bqiqcb5n24b6dr";
-   };
- 
--  nativeBuildInputs = [ wayland-scanner ];
-+  postPatch = lib.optionalString doCheck ''
-+    patchShebangs tests/
-+  '';
-+
-+  depsBuildBuild = [ pkg-config ];
-+  nativeBuildInputs = [ meson ninja wayland-scanner ];
-+  checkInputs = [ python3 wayland ];
-+
-+  mesonFlags = [ "-Dtests=${lib.boolToString doCheck}" ];
- 
-   meta = {
-     description = "Wayland protocol extensions";
+@sorki Sorry for using you as a guinea pig. But would you mind telling me if highlighting you in an edit to #121627 did trigger a github notification for that PR?
