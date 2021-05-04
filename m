@@ -1,46 +1,36 @@
-From: "Alvar Penning" <post@0x21.biz>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gajim: 1.2.2 -> 1.3.2
-Date: Tue, 04 May 2021 17:05:00 +0000
-Message-ID: <121718.patch.67fcceae094e@nixpkgs.nixlore.dev>
-In-Reply-To: <121718@nixpkgs.nixlore.dev>
-References: <121718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.lark-parser: 0.11.2 -> 0.11.3, python3Packages.cassandra-driver: 3.24.0 -> 3.25.0, pythonPackages.gremlinpython: unbreak
+Date: Tue, 04 May 2021 17:09:21 +0000
+Message-ID: <121719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121718/commits/67fcceae094e2aa92a2f52249867476f247293dc
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121719
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/gajim/default.nix        | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-index eef24f75f155..c78141f6eb22 100644
---- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-@@ -20,11 +20,11 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "gajim";
--  version = "1.2.2";
-+  version = "1.3.2";
- 
-   src = fetchurl {
-     url = "https://gajim.org/downloads/${lib.versions.majorMinor version}/gajim-${version}.tar.gz";
--    sha256 = "1gfcp3b5nq43xxz5my8vfhfxnnli726j3hzcgwh9fzrzzd9ic3gx";
-+    sha256 = "1vjzv8zg9s393xw81klcgbkn4h6j2blzla9iil5kqfrw7wmldskh";
-   };
- 
-   buildInputs = [
-@@ -55,6 +55,9 @@ python3.pkgs.buildPythonApplication rec {
-   checkInputs = [ xvfb_run dbus.daemon ];
- 
-   checkPhase = ''
-+    # https://dev.gajim.org/gajim/gajim/-/issues/10478
-+    rm test/lib/gajim_mocks.py test/unit/test_gui_interface.py
-+
-     xvfb-run dbus-run-session \
-       --config-file=${dbus.daemon}/share/dbus-1/session.conf \
-       ${python3.interpreter} setup.py test
+* Update lark-parser to latest version
+* unbreak downstream packages that came up while reviewing this:
+	* Unbreak ``pythonPackages.gremlinpython``
+	* Update ``python3Packages.cassandra-driver: 3.24.0 -> 3.25.0``.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121719
+base-commit: 5dad4f5f74fa8e5623c4efc655ca3c6491e0a356
