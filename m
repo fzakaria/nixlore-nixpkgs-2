@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimacs: don't assume vimPackage has a version attribute
-Date: Mon, 03 May 2021 18:35:52 +0000
-Message-ID: <111961.c831450307@nixpkgs.nixlore.dev>
-In-Reply-To: <111961@nixpkgs.nixlore.dev>
-References: <111961@nixpkgs.nixlore.dev>
+Subject: Re: agda, nixos/tests/agda: LLVM error on aarch64-linux
+Date: Tue, 04 May 2021 15:28:04 +0000
+Message-ID: <111738.c832031219@nixpkgs.nixlore.dev>
+In-Reply-To: <111738@nixpkgs.nixlore.dev>
+References: <111738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111961#issuecomment-831450307
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111738#issuecomment-832031219
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/514
+Ok, I'll assume this is fixed. Reopen if the problem occurs again.
