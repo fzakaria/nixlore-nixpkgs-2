@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update public-inbox to 1.8.0 and add systemd services
-Date: Mon, 03 May 2021 17:27:11 +0000
-Message-ID: <104457.r650557554@nixpkgs.nixlore.dev>
-In-Reply-To: <104457@nixpkgs.nixlore.dev>
-References: <104457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opera: 68.0.3618.63 -> 72.0.3815.320
+Date: Tue, 04 May 2021 14:36:44 +0000
+Message-ID: <104250.c831991817@nixpkgs.nixlore.dev>
+In-Reply-To: <104250@nixpkgs.nixlore.dev>
+References: <104250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104457#pullrequestreview-650557554
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104250#issuecomment-831991817
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I can confirm 72.0.3815.320 launches. The latest version does not, I'm looking into it.
