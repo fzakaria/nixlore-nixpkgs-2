@@ -1,22 +1,22 @@
-From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] btcpayserver: 1.0.7.2 -> 1.1.1
-Date: Tue, 04 May 2021 11:35:48 +0000
-Message-ID: <121680.rc625707787@nixpkgs.nixlore.dev>
-In-Reply-To: <121680.rc625698863@nixpkgs.nixlore.dev>
-References: <121680@nixpkgs.nixlore.dev> <121680.rc625698863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.labelbox: 2.5.1 -> 2.5.4
+Date: Tue, 04 May 2021 11:40:16 +0000
+Message-ID: <121677.c831876714@nixpkgs.nixlore.dev>
+In-Reply-To: <121677@nixpkgs.nixlore.dev>
+References: <121677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121680#discussion_r625707787
-X-GitHub-Login: nixbitcoin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121677#issuecomment-831876714
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
-> @@ -15,13 +15,13 @@ in
->  
->  stdenv.mkDerivation rec {
->    pname = "btcpayserver";
-> -  version = "1.0.7.0";
+Result of `nixpkgs-review pr 121677` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-My bad, forgot to fast-forward master
+  4 packages built:
+
+- python38Packages.decopatch
+- python38Packages.pytest-cases
+- python39Packages.decopatch
+- python39Packages.pytest-cases
