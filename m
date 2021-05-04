@@ -1,19 +1,19 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: don't try restart deleted sockets
-Date: Mon, 03 May 2021 23:03:29 +0000
-Message-ID: <115927.r650786892@nixpkgs.nixlore.dev>
-In-Reply-To: <115927@nixpkgs.nixlore.dev>
-References: <115927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] keepassrpc: 1.8.0 -> 1.14.0
+Date: Tue, 04 May 2021 22:59:10 +0000
+Message-ID: <115865.c832300889@nixpkgs.nixlore.dev>
+In-Reply-To: <115865@nixpkgs.nixlore.dev>
+References: <115865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115927#pullrequestreview-650786892
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115865#issuecomment-832300889
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 115865` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Nice
+  1 package built:
 
-Reviewed-by: rvl <rvl@users.noreply.github.com>
+- keepass-keepassrpc
