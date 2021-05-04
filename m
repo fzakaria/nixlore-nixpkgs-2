@@ -1,44 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: 92.0.4491.6 -> 92.0.4496.0
-Date: Tue, 04 May 2021 19:57:59 +0000
-Message-ID: <121733.patch.ac681c966ad8@nixpkgs.nixlore.dev>
-In-Reply-To: <121733@nixpkgs.nixlore.dev>
-References: <121733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.82.1 -> 0.83.1
+Date: Tue, 04 May 2021 19:59:52 +0000
+Message-ID: <121560.merged.1620158392@nixpkgs.nixlore.dev>
+In-Reply-To: <121560@nixpkgs.nixlore.dev>
+References: <121560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121733/commits/ac681c966ad850b955d3f6df9c568c76bc9362f1
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121560
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 61877fa0ede0..7a4f82e2204a 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -31,15 +31,15 @@
-     }
-   },
-   "dev": {
--    "version": "92.0.4491.6",
--    "sha256": "0dwmcqzr7ysy7555l5amzppz8rxgxbgf6fy8lq4ykn2abx4m8n8a",
--    "sha256bin64": "041j6nm49w03qadwlsav50avdp6pwf1a8asybgvkjaxy4fpck376",
-+    "version": "92.0.4496.0",
-+    "sha256": "1kk1bybl6nx3z80agyljsvdb7yi3nna14aag71xhv4n6pygqfgdi",
-+    "sha256bin64": "0b12ab20g5vay9x8j1zpj9zapdmm3him7rrm15jvsdakn60czdpr",
-     "deps": {
-       "gn": {
--        "version": "2021-04-06",
-+        "version": "2021-04-29",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "dba01723a441c358d843a575cb7720d54ddcdf92",
--        "sha256": "199xkks67qrn0xa5fhp24waq2vk8qb78a96cb3kdd8v1hgacgb8x"
-+        "rev": "6771ce569fb4803dad7a427aa2e2c23e960b917e",
-+        "sha256": "0lv1zs38qr862hwxrd3g6wz3l6v8j6p7b60nxyc5fhiglqxqz0im"
-       }
-     }
-   },
+Merged into master as 94d213ae5476b9221fec7a23707216ec14f5cfbf.
