@@ -1,38 +1,47 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbus-broker: 22 -> 28
-Date: Tue, 04 May 2021 07:46:39 +0000
-Message-ID: <121664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbus-broker: 22 -> 28
+Date: Tue, 04 May 2021 07:46:40 +0000
+Message-ID: <121664.patch.319732fcf209@nixpkgs.nixlore.dev>
+In-Reply-To: <121664@nixpkgs.nixlore.dev>
+References: <121664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121664/commits/319732fcf209cf5229ef546a4ac353ccd3e50b88
 X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A lot of releases fixing a lot of things
-https://github.com/bus1/dbus-broker/releases/tag/v23
-https://github.com/bus1/dbus-broker/releases/tag/v24
-https://github.com/bus1/dbus-broker/releases/tag/v25
-https://github.com/bus1/dbus-broker/releases/tag/v26
-https://github.com/bus1/dbus-broker/releases/tag/v27
-https://github.com/bus1/dbus-broker/releases/tag/v28
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121664
-base-commit: 3cc34f9e559e3d6d06c7fdb29392e04beef805e1
+ pkgs/os-specific/linux/dbus-broker/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/dbus-broker/default.nix b/pkgs/os-specific/linux/dbus-broker/default.nix
+index bffc90260c18..c6f1c1d82504 100644
+--- a/pkgs/os-specific/linux/dbus-broker/default.nix
++++ b/pkgs/os-specific/linux/dbus-broker/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dbus-broker";
+-  version = "22";
++  version = "28";
+ 
+   src = fetchFromGitHub {
+     owner  = "bus1";
+     repo   = "dbus-broker";
+     rev    = "v${version}";
+-    sha256 = "0vxr73afix5wjxy8g4cckwhl242rrlazm52673iwmdyfz5nskj2x";
++    sha256 = "1rsn74x6yhyl9w7jqgnzgzyhp9cln1602jyzpw5qvrkdk5b7zzgs";
+     fetchSubmodules = true;
+   };
+ 
+@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ dbus linuxHeaders systemd ];
+ 
++  mesonFlags = [ "-D=system-console-users=gdm,sddm,lightdm" ];
++
+   PKG_CONFIG_SYSTEMD_SYSTEMDSYSTEMUNITDIR = "${placeholder "out"}/lib/systemd/system";
+   PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "${placeholder "out"}/lib/systemd/user";
+   PKG_CONFIG_SYSTEMD_CATALOGDIR = "${placeholder "out"}/lib/systemd/catalog";
