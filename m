@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] stdenv.mkDerivation: overlay style overridable recursive attributes
-Date: Tue, 04 May 2021 15:57:56 +0000
-Message-ID: <119942.rc625905695@nixpkgs.nixlore.dev>
+Date: Tue, 04 May 2021 16:11:07 +0000
+Message-ID: <119942.rc625915666@nixpkgs.nixlore.dev>
 In-Reply-To: <119942.rc625864315@nixpkgs.nixlore.dev>
 References: <119942@nixpkgs.nixlore.dev> <119942.rc625864315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#discussion_r625905695
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#discussion_r625915666
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          in
 > +            makeDerivationExtensible (self: let super = rattrs self; in super // f self super)) (rattrs r);
 
-err I mean the previous arg has the extra paren at the end: these are arguments to `mkDerivation_` not `makeDerivationExtensible`.
+:facepalm:
+
+That was very necessary. Thanks :)
