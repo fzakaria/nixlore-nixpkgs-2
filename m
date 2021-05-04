@@ -1,19 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tnat64: init at 0.05
-Date: Tue, 04 May 2021 17:46:30 +0000
-Message-ID: <121714.rc625983029@nixpkgs.nixlore.dev>
-In-Reply-To: <121714.rc625961703@nixpkgs.nixlore.dev>
-References: <121714@nixpkgs.nixlore.dev> <121714.rc625961703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlx-cli: 0.4.2 -> 0.5.2
+Date: Tue, 04 May 2021 17:48:30 +0000
+Message-ID: <121661.merged.1620150510@nixpkgs.nixlore.dev>
+In-Reply-To: <121661@nixpkgs.nixlore.dev>
+References: <121661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121714#discussion_r625983029
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121661
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/tnat64/default.nix b/pkgs/tools/networking/tnat64/default.nix
-> @@ -0,0 +1,36 @@
-> +{ lib, stdenv, fetchFromGitHub, autoreconfHook }:
-
-It's fine if there are only so few
+Merged into master as 2b4b20a4b58fc2ecd0d26d84b6d4ef9c60c7cd65.
