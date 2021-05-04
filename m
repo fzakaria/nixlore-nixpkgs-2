@@ -1,30 +1,44 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "rkoe" <rkoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvm_11: disable failing 'dependent-libraries.test' on armv7l
-Date: Tue, 04 May 2021 13:30:06 +0000
-Message-ID: <121693.patch.23ab12364036@nixpkgs.nixlore.dev>
-In-Reply-To: <121693@nixpkgs.nixlore.dev>
-References: <121693@nixpkgs.nixlore.dev>
+Subject: SUID sandbox helper breaks packages in Single User Installation
+Date: Tue, 04 May 2021 13:30:17 +0000
+Message-ID: <121694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121693/commits/23ab12364036aebff032bdb4343312ebea0dbcaf
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121694
+X-GitHub-Login: rkoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/11/llvm/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+**Describe the bug**
+When using Nix as "Single User Installation", the SUID sandbox helpers break packages, e.g. Chromium.
 
-diff --git a/pkgs/development/compilers/llvm/11/llvm/default.nix b/pkgs/development/compilers/llvm/11/llvm/default.nix
-index ee2fe9c90b2b..7d6028ad3a6a 100644
---- a/pkgs/development/compilers/llvm/11/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/11/llvm/default.nix
-@@ -82,6 +82,7 @@ in stdenv.mkDerivation (rec {
-     rm test/DebugInfo/X86/convert-inlined.ll
-     rm test/DebugInfo/X86/convert-linked.ll
-     rm test/tools/dsymutil/X86/op-convert.test
-+    rm test/tools/llvm-readobj/ELF/dependent-libraries.test
-   '' + optionalString (stdenv.hostPlatform.system == "armv6l-linux") ''
-     # Seems to require certain floating point hardware (NEON?)
-     rm test/ExecutionEngine/frem.ll
+SUID sanbox helpers do not make any sense when using Nix as "Single User Installation", and should be fixed/ignored there.
+
+Example:
+```
+$ chromium
+...:FATAL:setuid_sandbox_host.cc(158)] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I'm aborting now. You need to make sure that /nix/store/jp4jzpbnbsyb748vrqqxablf9sgspr5q-chromium-90.0.4430.93-sandbox/bin/__chromium-suid-sandbox is owned by root and has mode 4755.
+Trace/breakpoint trap
+```
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install Nix as "Single User Installation"
+2. Install Chromium (nix-env -iA nixpkgs.chromium)
+3. Try to start Chromium
+
+**Notify maintainers**
+@primeos @thefloweringash @bendlas 
+
+**Metadata**
+
+- system: `"x86_64-linux"`
+- multi-user?: `no`
+- sandbox: `no`
+- version: `nix-env (Nix) 2.3.10`
+- channels(user): `"nixpkgs-21.05pre286914.3cc34f9e559"`
+- nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/121694
