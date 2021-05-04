@@ -1,15 +1,17 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pari: 2.11.4 -> 2.13.0
-Date: Mon, 03 May 2021 03:32:19 +0000
-Message-ID: <102699.c831002173@nixpkgs.nixlore.dev>
-In-Reply-To: <102699@nixpkgs.nixlore.dev>
-References: <102699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] WIP: Python: wrap and patch using `requiredPythonModules` instead of `propagatedBuildInputs`
+Date: Tue, 04 May 2021 15:15:17 +0000
+Message-ID: <102613.c832022058@nixpkgs.nixlore.dev>
+In-Reply-To: <102613@nixpkgs.nixlore.dev>
+References: <102613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102699#issuecomment-831002173
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102613#issuecomment-832022058
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres I tried upgrading, but there are many Sage tests that need fixing. The fixes are almost ready upstream, but not quite. As mentioned by @omasanori, the relevant Sage ticket is https://trac.sagemath.org/ticket/30801
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-shell-buildinputs-ordering-issue/12885/4
