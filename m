@@ -1,39 +1,72 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.surepy: 0.5.0 -> 0.6.0
-Date: Tue, 04 May 2021 19:57:51 +0000
-Message-ID: <121732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.rich: 9.13.0 -> 10.1.0
+Date: Tue, 04 May 2021 19:57:52 +0000
+Message-ID: <121732.patch.f417ed0e69dc@nixpkgs.nixlore.dev>
+In-Reply-To: <121732@nixpkgs.nixlore.dev>
+References: <121732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121732/commits/f417ed0e69dce879c745a1a79920af01577ee8a3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.6.0
-
-Change log: https://github.com/benleb/surepy/releases/tag/v0.6.0
-
-Requires later `rich` release.
-- https://github.com/willmcgugan/rich/releases/tag/v10.1.0
-- https://github.com/willmcgugan/rich/releases/tag/v10.0.1
-- https://github.com/willmcgugan/rich/releases/tag/v10.0.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121732
-base-commit: de87f98700cd6de5f276dd8d0ad78c1740ea9079
+ .../python-modules/rich/default.nix           | 22 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
+index 52bef42f270f..d292eaa52231 100644
+--- a/pkgs/development/python-modules/rich/default.nix
++++ b/pkgs/development/python-modules/rich/default.nix
+@@ -6,7 +6,7 @@
+ , colorama
+ , dataclasses
+ , ipywidgets
+-, poetry
++, poetry-core
+ , pygments
+ , typing-extensions
+ , pytestCheckHook
+@@ -14,27 +14,33 @@
+ 
+ buildPythonPackage rec {
+   pname = "rich";
+-  version = "9.13.0";
++  version = "10.1.0";
++  format = "pyproject";
++  disabled = pythonOlder "3.6";
+ 
+-  # tests not included in pypi tarball
+   src = fetchFromGitHub {
+     owner = "willmcgugan";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0si3rzhg8wfxw4aakkp8sr6nbzfa54rl0w92macd1338q90ha4ly";
++    sha256 = "sha256-HH+k9uiK34yoqu83rknCIe2DpoqJRHkcqABuj8zjzqs=";
+   };
+-  format = "pyproject";
+ 
+-  nativeBuildInputs = [ poetry ];
++  nativeBuildInputs = [ poetry-core ];
++
+   propagatedBuildInputs = [
+     CommonMark
+     colorama
+     ipywidgets
+     pygments
+     typing-extensions
+-  ] ++ lib.optional (pythonOlder "3.7") dataclasses;
++  ] ++ lib.optional (pythonOlder "3.7") [
++    dataclasses
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-  checkInputs = [ pytestCheckHook ];
+   pythonImportsCheck = [ "rich" ];
+ 
+   meta = with lib; {
