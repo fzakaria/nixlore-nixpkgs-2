@@ -1,33 +1,34 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sacc: fix build on darwin
-Date: Tue, 04 May 2021 12:44:06 +0000
-Message-ID: <121691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sacc: fix build on darwin
+Date: Tue, 04 May 2021 12:44:07 +0000
+Message-ID: <121691.patch.2cea48e5c6e1@nixpkgs.nixlore.dev>
+In-Reply-To: <121691@nixpkgs.nixlore.dev>
+References: <121691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121691/commits/2cea48e5c6e18a5a148fed11ae2f94ea5c3c35eb
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 SIGWINCH is not defined unless we pass -D_DARWIN_C_SOURCE, it seems.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121691
-base-commit: 0c75a43d6260072d79f80bc2f81357b97046e13b
+ pkgs/applications/networking/gopher/sacc/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/networking/gopher/sacc/default.nix b/pkgs/applications/networking/gopher/sacc/default.nix
+index 046ae42ebcb7..4d18f6a4f4a7 100644
+--- a/pkgs/applications/networking/gopher/sacc/default.nix
++++ b/pkgs/applications/networking/gopher/sacc/default.nix
+@@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ ncurses ];
+ 
++  CFLAGS = lib.optionals stdenv.isDarwin [
++    "-D_DARWIN_C_SOURCE"
++  ];
++
+   postPatch = ''
+     substituteInPlace config.mk \
+       --replace curses ncurses \
