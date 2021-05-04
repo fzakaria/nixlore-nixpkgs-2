@@ -1,33 +1,51 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dua: 2.11.1 -> 2.11.2
-Date: Tue, 04 May 2021 05:26:21 +0000
-Message-ID: <121653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dua: 2.11.1 -> 2.11.2, fix darwin build
+Date: Tue, 04 May 2021 05:26:22 +0000
+Message-ID: <121653.patch.abc9c2e39bc8@nixpkgs.nixlore.dev>
+In-Reply-To: <121653@nixpkgs.nixlore.dev>
+References: <121653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121653/commits/abc9c2e39bc821b945ee6411ac91da28217e040b
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-package update and darwin build fix
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121653
-base-commit: 385dc32fa80130b4506f368dddc748b901213cca
+ pkgs/tools/misc/dua/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/dua/default.nix b/pkgs/tools/misc/dua/default.nix
+index f0bb6905b43c..5bff1f66d569 100644
+--- a/pkgs/tools/misc/dua/default.nix
++++ b/pkgs/tools/misc/dua/default.nix
+@@ -1,14 +1,16 @@
+-{ lib, rustPlatform, fetchFromGitHub }:
++{ lib, stdenv, rustPlatform, fetchFromGitHub, libiconv }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "dua";
+-  version = "2.11.1";
++  version = "2.11.2";
++
++  buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+ 
+   src = fetchFromGitHub {
+     owner = "Byron";
+     repo = "dua-cli";
+     rev = "v${version}";
+-    sha256 = "sha256-pjFApZQJqw0fJmJteO7VZWRLogV3rO5XDagZd1MliZg=";
++    sha256 = "sha256-sT4hg5MC6xuhSKeNxaVY9vOlMEx23uwxgK6UMLO4kVs=";
+     # Remove unicode file names which leads to different checksums on HFS+
+     # vs. other filesystems because of unicode normalisation.
+     extraPostFetch = ''
+@@ -16,7 +18,7 @@ rustPlatform.buildRustPackage rec {
+     '';
+   };
+ 
+-  cargoSha256 = "sha256-xsTScRAu0SF1xtjUwBtNJUNIItoR0jjEd2CuSmmeh9c=";
++  cargoSha256 = "sha256-DOotIN8XScgHR9L6aFgky2B18piGIKfLWx1GTdYnCB0=";
+ 
+   doCheck = false;
+ 
