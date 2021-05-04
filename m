@@ -1,72 +1,52 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.rich: 9.13.0 -> 10.1.0
-Date: Tue, 04 May 2021 19:57:52 +0000
-Message-ID: <121732.patch.f417ed0e69dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.surepy: 0.5.0 -> 0.6.0
+Date: Tue, 04 May 2021 19:57:53 +0000
+Message-ID: <121732.patch.9c6305ab6a48@nixpkgs.nixlore.dev>
 In-Reply-To: <121732@nixpkgs.nixlore.dev>
 References: <121732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121732/commits/f417ed0e69dce879c745a1a79920af01577ee8a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121732/commits/9c6305ab6a48868e6ea872a0c9d7cd37572d1ec2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rich/default.nix           | 22 ++++++++++++-------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/surepy/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
-index 52bef42f270f..d292eaa52231 100644
---- a/pkgs/development/python-modules/rich/default.nix
-+++ b/pkgs/development/python-modules/rich/default.nix
-@@ -6,7 +6,7 @@
- , colorama
- , dataclasses
- , ipywidgets
--, poetry
-+, poetry-core
- , pygments
- , typing-extensions
- , pytestCheckHook
-@@ -14,27 +14,33 @@
+diff --git a/pkgs/development/python-modules/surepy/default.nix b/pkgs/development/python-modules/surepy/default.nix
+index dd071b5cf08f..ff2b588e4702 100644
+--- a/pkgs/development/python-modules/surepy/default.nix
++++ b/pkgs/development/python-modules/surepy/default.nix
+@@ -17,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "rich";
--  version = "9.13.0";
-+  version = "10.1.0";
-+  format = "pyproject";
-+  disabled = pythonOlder "3.6";
+   pname = "surepy";
+-  version = "0.5.0";
++  version = "0.6.0";
+   format = "pyproject";
+   disabled = pythonOlder "3.8";
  
--  # tests not included in pypi tarball
-   src = fetchFromGitHub {
-     owner = "willmcgugan";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "benleb";
      repo = pname;
      rev = "v${version}";
--    sha256 = "0si3rzhg8wfxw4aakkp8sr6nbzfa54rl0w92macd1338q90ha4ly";
-+    sha256 = "sha256-HH+k9uiK34yoqu83rknCIe2DpoqJRHkcqABuj8zjzqs=";
+-    sha256 = "1adsnjya142bxdhfxqsi2qa35ylvdcibigs1wafjlxazlxs3mg0j";
++    sha256 = "sha256-XoYiZPBc9SybyKocui1HqSA+YPiPpbupJWMCfmQT5RU=";
    };
--  format = "pyproject";
  
--  nativeBuildInputs = [ poetry ];
-+  nativeBuildInputs = [ poetry-core ];
-+
-   propagatedBuildInputs = [
-     CommonMark
-     colorama
-     ipywidgets
-     pygments
-     typing-extensions
--  ] ++ lib.optional (pythonOlder "3.7") dataclasses;
-+  ] ++ lib.optional (pythonOlder "3.7") [
-+    dataclasses
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
+   nativeBuildInputs = [ poetry-core ];
+@@ -43,11 +43,6 @@ buildPythonPackage rec {
+     rich
+   ];
  
--  checkInputs = [ pytestCheckHook ];
-   pythonImportsCheck = [ "rich" ];
- 
-   meta = with lib; {
+-  postPatch = ''
+-    # halo is out-dated, https://github.com/benleb/surepy/pull/7
+-    substituteInPlace pyproject.toml --replace "^0.0.30" "^0.0.31"
+-  '';
+-
+   # Project has no tests
+   doCheck = false;
+   pythonImportsCheck = [ "surepy" ];
