@@ -1,18 +1,26 @@
-From: "ydlr" <ydlr@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mix2nix: init at 0.1.2
-Date: Tue, 04 May 2021 17:10:15 +0000
-Message-ID: <121555.c832102230@nixpkgs.nixlore.dev>
-In-Reply-To: <121555@nixpkgs.nixlore.dev>
-References: <121555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libnixxml: fix build, enable tests, fix cross-compile
+Date: Tue, 04 May 2021 17:14:09 +0000
+Message-ID: <121533.rc625960949@nixpkgs.nixlore.dev>
+In-Reply-To: <121533.rc625159092@nixpkgs.nixlore.dev>
+References: <121533@nixpkgs.nixlore.dev> <121533.rc625159092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121555#issuecomment-832102230
-X-GitHub-Login: ydlr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121533#discussion_r625960949
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before giving any more attention to mix2nix, I am going to:
+> diff --git a/pkgs/development/libraries/libnixxml/default.nix b/pkgs/development/libraries/libnixxml/default.nix
+> @@ -11,17 +11,36 @@ stdenv.mkDerivation {
+>      sha256 = "sha256-HKQnCkO1TDs1e0MDil0Roq4YRembqRHQvb7lK3GAftQ=";
+>    };
+>  
+> -  preConfigure = ''
+> +  postPatch = ''
+>      ./bootstrap
+> +
+> +    # Remove test that fails to prevent test failure.
 
-1. Investigate packages not building with buildMix and buildRebar3. I'll make PRs if I'm successful. Then,
-2. Restore build-mix and mix-bootstraper. Expand documentation to reflect that buildMix and buildRebar3 may not always work, or may need customization, and that the fetch-mix-deps / mix-release approach may be more practical in many cases.
+I chose to extract the symlinking and creation of the directory into the preAutoreconf hook, and not running the bootstrap script anymore. That seems most logical to me.
