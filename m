@@ -1,17 +1,15 @@
-From: "radhus" <radhus@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xen: add 4.15 version
-Date: Tue, 04 May 2021 13:41:39 +0000
-Message-ID: <121513.c831951160@nixpkgs.nixlore.dev>
-In-Reply-To: <121513@nixpkgs.nixlore.dev>
-References: <121513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recapp: init at 1.1.1
+Date: Tue, 04 May 2021 13:45:13 +0000
+Message-ID: <121182.c831953855@nixpkgs.nixlore.dev>
+In-Reply-To: <121182@nixpkgs.nixlore.dev>
+References: <121182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121513#issuecomment-831951160
-X-GitHub-Login: radhus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121182#issuecomment-831953855
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Your first commit looks good on its own. If you want, make it its own PR, CC me, and I'll merge it straight away.
-
-@alyssais done, #121695
+It's doubly-wrapped, please fix that (disable the automatic gapps wrapping hook & add its arguments to the python wrapper's flags list instead iirc)
