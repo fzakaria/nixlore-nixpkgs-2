@@ -1,33 +1,37 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlx-cli: fix darwin build
-Date: Tue, 04 May 2021 23:57:02 +0000
-Message-ID: <121752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlx-cli: fix darwin build
+Date: Tue, 04 May 2021 23:57:03 +0000
+Message-ID: <121752.patch.ed12c07dfa17@nixpkgs.nixlore.dev>
+In-Reply-To: <121752@nixpkgs.nixlore.dev>
+References: <121752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121752/commits/ed12c07dfa1737c7222d998b2d20d89b452615cd
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-darwin build broke
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121752
-base-commit: 385dc32fa80130b4506f368dddc748b901213cca
+ pkgs/development/tools/rust/sqlx-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/sqlx-cli/default.nix b/pkgs/development/tools/rust/sqlx-cli/default.nix
+index 5c4f40bbd094..855bc9bd73ff 100644
+--- a/pkgs/development/tools/rust/sqlx-cli/default.nix
++++ b/pkgs/development/tools/rust/sqlx-cli/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, rustPlatform, fetchFromGitHub, pkg-config, openssl, SystemConfiguration, CoreFoundation, Security }:
++{ stdenv, lib, rustPlatform, fetchFromGitHub, pkg-config, openssl, SystemConfiguration, CoreFoundation, Security, libiconv }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "sqlx-cli";
+@@ -18,7 +18,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = lib.optionals stdenv.isLinux [ openssl ]
+-    ++ lib.optionals stdenv.isDarwin [ SystemConfiguration CoreFoundation Security ];
++    ++ lib.optionals stdenv.isDarwin [ SystemConfiguration CoreFoundation Security libiconv ];
+ 
+   meta = with lib; {
+     description =
