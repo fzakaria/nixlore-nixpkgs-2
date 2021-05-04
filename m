@@ -1,27 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pinboard-notes-backup: justStaticExecutables, move overrides
-Date: Tue, 04 May 2021 10:49:33 +0000
-Message-ID: <121670.rc625683465@nixpkgs.nixlore.dev>
-In-Reply-To: <121670.rc625679354@nixpkgs.nixlore.dev>
-References: <121670@nixpkgs.nixlore.dev> <121670.rc625679354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpytop: 1.0.64 -> 1.0.65
+Date: Tue, 04 May 2021 10:49:40 +0000
+Message-ID: <121675.c831850561@nixpkgs.nixlore.dev>
+In-Reply-To: <121675@nixpkgs.nixlore.dev>
+References: <121675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121670#discussion_r625683465
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121675#issuecomment-831850561
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1798,4 +1798,13 @@ self: super: {
-> [...]
-> +  pinboard-notes-backup = overrideCabal
-> +    (generateOptparseApplicativeCompletion "pnbackup" super.pinboard-notes-backup)
-> +    (drv: {
-> +      postInstall = ''
-> +        install -D man/pnbackup.1 $out/share/man/man1/pnbackup.1
-> +      '' + (drv.postInstall or "");
-> +    });
-> +
+Result of `nixpkgs-review pr 121675` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I mean there is no technical distinction, it is purely semantic (they are always both applied). Since this is inconsistently handled we may want to get rid of this at some point, but I guess, I'm gonna move this one.
+  1 package built:
+
+- bpytop
