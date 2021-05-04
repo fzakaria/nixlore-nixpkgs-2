@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.fritzconnection: 1.4.2 -> 1.5.0
-Date: Tue, 04 May 2021 17:41:18 +0000
-Message-ID: <121434.rc625979634@nixpkgs.nixlore.dev>
+Date: Tue, 04 May 2021 17:44:39 +0000
+Message-ID: <121434.rc625981870@nixpkgs.nixlore.dev>
 In-Reply-To: <121434.rc625955976@nixpkgs.nixlore.dev>
 References: <121434@nixpkgs.nixlore.dev> <121434.rc625955976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121434#discussion_r625979634
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121434#discussion_r625981870
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      "freebox"
 > +    "fritz"
 
-See my comment at the very top.
+At the very bottom of the very top! :wink:
