@@ -1,43 +1,73 @@
 From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] haskellModules.hledger-lib: Add merged but not-yet-released patch
-Date: Tue, 04 May 2021 06:02:16 +0000
-Message-ID: <121655.patch.a0a9268bc5da@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ledger-autosync: 1.0.2 -> 1.0.2-unstable-2021-04-01
+Date: Tue, 04 May 2021 06:02:17 +0000
+Message-ID: <121655.patch.577e1c2c3fdc@nixpkgs.nixlore.dev>
 In-Reply-To: <121655@nixpkgs.nixlore.dev>
 References: <121655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121655/commits/a0a9268bc5daab8f3eb1bc99093202dd7049a74d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121655/commits/577e1c2c3fdcbdd109c2fb4df51ae035d4a6091c
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix       | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ .../office/ledger-autosync/default.nix           | 16 ++++++++++++----
+ .../fix-ofxparse-dependency.patch                | 13 +++++++++++++
+ 2 files changed, 25 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/applications/office/ledger-autosync/fix-ofxparse-dependency.patch
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index f84e4d048731..db5dc27e8b8c 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -864,6 +864,20 @@ self: super: {
-   snap-templates = doJailbreak super.snap-templates; # https://github.com/snapframework/snap-templates/issues/22
-   swagger2 = if (pkgs.stdenv.hostPlatform.isAarch32 || pkgs.stdenv.hostPlatform.isAarch64) then dontHaddock (dontCheck super.swagger2) else super.swagger2;
+diff --git a/pkgs/applications/office/ledger-autosync/default.nix b/pkgs/applications/office/ledger-autosync/default.nix
+index 90e5995669e8..74fcf1af8f9f 100644
+--- a/pkgs/applications/office/ledger-autosync/default.nix
++++ b/pkgs/applications/office/ledger-autosync/default.nix
+@@ -2,16 +2,24 @@
  
-+  # hledger-lib requires the latest version of pretty-simple
-+  hledger-lib = appendPatch super.hledger-lib
-+    # This patch has been merged but not released yet:
-+    # https://github.com/simonmichael/hledger/pull/1512. It is
-+    # important for ledger-autosync test suite:
-+    # https://github.com/egh/ledger-autosync/issues/123
-+    (pkgs.fetchpatch {
-+      name   = "hledger-properly-escape-quotes-csv.patch";
-+      url    = "https://github.com/simonmichael/hledger/commit/c9a72e1615e2ddc2824f2e248456e1042eb31e1d.patch";
-+      sha256 = "10knvrd5bl9nrmi27i0pm82sfr64jy04xgbjp228qywyijpr3pqv";
-+      includes = [ "Hledger/Read/CsvReader.hs" ];
-+      stripLen = 1;
-+    });
+ python3Packages.buildPythonApplication rec {
+   pname = "ledger-autosync";
+-  version = "1.0.2";
++  version = "unstable-2021-04-01";
+ 
+-# no tests included in PyPI tarball
++  # no tests included in PyPI tarball
+   src = fetchFromGitHub {
+     owner = "egh";
+     repo = "ledger-autosync";
+-    rev = "v${version}";
+-    sha256 = "0sh32jcf8iznnbg1kqlrswbzfmn4h3gkw32q20xwxzz4935pz1qk";
++    rev = "0b674c57c833f75b1a36d8caf78e1567c8e2180c";
++    sha256 = "0q404gr85caib5hg83cnmgx4684l72w9slxyxrwsiwhlf7gm443q";
+   };
+ 
++  patches = [
++    # ledger-autosync specifies an URL for its ofxparse
++    # dependency. This patch removes the URL to only use the
++    # `ofxparse` name. This works because nixpkgs' version of ofxparse
++    # is more recent than the latest release.
++    ./fix-ofxparse-dependency.patch
++  ];
 +
-   # Copy hledger man pages from data directory into the proper place. This code
-   # should be moved into the cabal2nix generator.
-   hledger = overrideCabal super.hledger (drv: {
+   propagatedBuildInputs = with python3Packages; [
+     asn1crypto
+     beautifulsoup4
+diff --git a/pkgs/applications/office/ledger-autosync/fix-ofxparse-dependency.patch b/pkgs/applications/office/ledger-autosync/fix-ofxparse-dependency.patch
+new file mode 100644
+index 000000000000..cb12ba9f3351
+--- /dev/null
++++ b/pkgs/applications/office/ledger-autosync/fix-ofxparse-dependency.patch
+@@ -0,0 +1,13 @@
++diff --git a/setup.py b/setup.py
++index eda6db5..ed6b90b 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -38,7 +38,7 @@ setup(
++     install_requires=[
++         'setuptools>=26',
++         'ofxclient',
++-        "ofxparse @ https://github.com/jseutter/ofxparse/tarball/3236cfd96434feb6bc79a8b66f3400f18e2ad3c4"
+++        'ofxparse'
++     ],
++ 
++     extras_require={
+\ No newline at end of file
