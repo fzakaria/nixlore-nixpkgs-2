@@ -1,53 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dendrite: use umask and chmod to protect configuration
-Date: Tue, 04 May 2021 19:21:53 +0000
-Message-ID: <121728.patch.43c2ef2079c6@nixpkgs.nixlore.dev>
-In-Reply-To: <121728@nixpkgs.nixlore.dev>
-References: <121728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] maintainers/scripts/haskell/hydra-report.hs: init
+Date: Tue, 04 May 2021 19:22:46 +0000
+Message-ID: <121713.c832184878@nixpkgs.nixlore.dev>
+In-Reply-To: <121713@nixpkgs.nixlore.dev>
+References: <121713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121728/commits/43c2ef2079c61f5b007350c4f8b6ad28082c5f67
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121713#issuecomment-832184878
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, we can use envsubst even if no environmentFile is defined.
----
- nixos/modules/services/misc/matrix-dendrite.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+> @sorki Sorry for using you as a guinea pig. But would you mind telling me if highlighting you in an edit to #121627 did trigger a github notification for that PR?
 
-diff --git a/nixos/modules/services/misc/matrix-dendrite.nix b/nixos/modules/services/misc/matrix-dendrite.nix
-index b719df29c5ab..2710c96f3171 100644
---- a/nixos/modules/services/misc/matrix-dendrite.nix
-+++ b/nixos/modules/services/misc/matrix-dendrite.nix
-@@ -154,14 +154,13 @@ in
-         RuntimeDirectory = "matrix-dendrite";
-         RuntimeDirectoryMode = "0700";
-         EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
--        ExecStartPre =
--          if (cfg.environmentFile != null) then ''
--            ${pkgs.envsubst}/bin/envsubst \
--              -i ${configurationYaml} \
--              -o /run/matrix-dendrite/dendrite.yaml
--          '' else ''
--            ${pkgs.coreutils}/bin/cp ${configurationYaml} /run/matrix-dendrite/dendrite.yaml
--          '';
-+        ExecStartPre = lib.singleton ''
-+          ${pkgs.envsubst}/bin/envsubst -no-unset -no-empty \
-+            -i ${configurationYaml} \
-+            -o /run/matrix-dendrite/dendrite.yaml
-+        '' ++ [
-+          "${pkgs.coreutils}/bin/chmod a-w /run/matrix-dendrite/dendrite.yaml"
-+        ];
-         ExecStart = lib.strings.concatStringsSep " " ([
-           "${pkgs.matrix-dendrite}/bin/dendrite-monolith-server"
-           "--config /run/matrix-dendrite/dendrite.yaml"
-@@ -174,6 +173,7 @@ in
-         ]);
-         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-         Restart = "on-failure";
-+        Umask = "0027";
-       };
-     };
-   };
+No problem! Yes it did, thanks for that. Now I wonder if we can list multiple maintainers for one package.
