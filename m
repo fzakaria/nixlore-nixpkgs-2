@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] stdenv.mkDerivation: overlay style overridable recursive attributes
-Date: Tue, 04 May 2021 15:06:54 +0000
-Message-ID: <119942.rc625864315@nixpkgs.nixlore.dev>
-In-Reply-To: <119942.patch.0e00acafe9dc@nixpkgs.nixlore.dev>
-References: <119942@nixpkgs.nixlore.dev> <119942.patch.0e00acafe9dc@nixpkgs.nixlore.dev>
+Date: Tue, 04 May 2021 15:22:55 +0000
+Message-ID: <119942.rc625877345@nixpkgs.nixlore.dev>
+In-Reply-To: <119942.rc625864315@nixpkgs.nixlore.dev>
+References: <119942@nixpkgs.nixlore.dev> <119942.rc625864315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#discussion_r625864315
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#discussion_r625877345
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          in
 > +            makeDerivationExtensible (self: let super = rattrs self; in super // f self super)) (rattrs r);
 
-I would maybe indent this differently so `(f0: ...)` and `(rattrs r)` have the same indent?
+I've put `(rattrs r)` on its own line.
