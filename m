@@ -1,30 +1,32 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] esphome: add hexa to maintainers
-Date: Tue, 04 May 2021 10:01:07 +0000
-Message-ID: <121672.patch.1b9d08b2500e@nixpkgs.nixlore.dev>
-In-Reply-To: <121672@nixpkgs.nixlore.dev>
-References: <121672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] devdocs-desktop: 0.7.1 -> 0.7.2
+Date: Tue, 04 May 2021 10:01:45 +0000
+Message-ID: <121673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121672/commits/1b9d08b2500eff0999f6dd5ef57fe387dcd081d1
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121673
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/esphome/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+version bump
 
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index 1ef6c284aab3..12953e27956d 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -49,6 +49,6 @@ in python.pkgs.buildPythonApplication rec {
-     description = "Make creating custom firmwares for ESP32/ESP8266 super easy";
-     homepage = "https://esphome.io/";
-     license = licenses.mit;
--    maintainers = with maintainers; [ globin elseym ];
-+    maintainers = with maintainers; [ globin elseym hexa ];
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121673
+base-commit: 93c5837be5952bf17d21636a6d0684f094e0e6a8
