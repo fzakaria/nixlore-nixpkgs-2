@@ -1,15 +1,27 @@
-From: "rpearce" <rpearce@users.noreply.github.com>
+From: "OlivierMarty" <OlivierMarty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-watch: from 7.6.1 to 7.8.0 + fix builds
-Date: Tue, 04 May 2021 03:21:02 +0000
-Message-ID: <120953.c831660671@nixpkgs.nixlore.dev>
-In-Reply-To: <120953@nixpkgs.nixlore.dev>
-References: <120953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/duplicity: enable to prevent backup from growing infinitely
+Date: Tue, 04 May 2021 07:03:05 +0000
+Message-ID: <120622.rc625550888@nixpkgs.nixlore.dev>
+In-Reply-To: <120622.patch.41c7fa448fbc@nixpkgs.nixlore.dev>
+References: <120622@nixpkgs.nixlore.dev> <120622.patch.41c7fa448fbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120953#issuecomment-831660671
-X-GitHub-Login: rpearce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120622#discussion_r625550888
+X-GitHub-Login: OlivierMarty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for doing this @davidarmstronglewis
+> diff --git a/nixos/modules/services/backup/duplicity.nix b/nixos/modules/services/backup/duplicity.nix
+> @@ -100,20 +122,24 @@ in
+> [...]
+> -                          ++ concatMap (p: [ "--include" p ]) cfg.include
+> -                          ++ concatMap (p: [ "--exclude" p ]) cfg.exclude
+> -                          ++ cfg.extraFlags
+> -            )}
+> +        script =
+> +          let
+> +            target = escapeShellArg cfg.targetUrl;
+> +            extra = escapeShellArgs ([ "--archive-dir" stateDirectory ] ++ cfg.extraFlags);
+
+Maybe rename 'extra' into 'flags'?
