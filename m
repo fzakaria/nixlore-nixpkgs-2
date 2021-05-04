@@ -1,12 +1,12 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos/discourse: Use replace-secret to avoid leaking secrets
-Date: Tue, 04 May 2021 15:41:26 +0000
-Message-ID: <121708.patch.38398fade129@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos/gitlab: Use replace-secret to avoid leaking secrets
+Date: Tue, 04 May 2021 15:41:27 +0000
+Message-ID: <121708.patch.7842e89bfcd9@nixpkgs.nixlore.dev>
 In-Reply-To: <121708@nixpkgs.nixlore.dev>
 References: <121708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121708/commits/38398fade1298090c192651d7b1fdde262bc336e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121708/commits/7842e89bfcd916dfabad6d37150941461660242d
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,45 +17,29 @@ the `replace-literal` process' `/proc/<pid>/cmdline`
 file. `replace-secret` solves this by reading the secret straight from
 the file instead, which also simplifies the code a bit.
 ---
- nixos/modules/services/web-apps/discourse.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ nixos/modules/services/misc/gitlab.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/discourse.nix b/nixos/modules/services/web-apps/discourse.nix
-index 00b58d502574..0e2e182ffe93 100644
---- a/nixos/modules/services/web-apps/discourse.nix
-+++ b/nixos/modules/services/web-apps/discourse.nix
-@@ -661,7 +661,7 @@ in
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 8153754af0ff..253d87537cfe 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -952,7 +952,7 @@ in {
+       path = with pkgs; [
+         jq
+         openssl
+-        replace
++        replace-secret
+         git
        ];
-       path = cfg.package.runtimeDeps ++ [
-         postgresqlPackage
--        pkgs.replace
-+        pkgs.replace-secret
-         cfg.package.rake
-       ];
-       environment = cfg.package.runtimeEnv // {
-@@ -688,10 +688,7 @@ in
+       serviceConfig = {
+@@ -994,8 +994,7 @@ in {
+           ${optionalString cfg.smtp.enable ''
+               install -m u=rw ${smtpSettings} ${cfg.statePath}/config/initializers/smtp_settings.rb
+               ${optionalString (cfg.smtp.passwordFile != null) ''
+-                  smtp_password=$(<'${cfg.smtp.passwordFile}')
+-                  replace-literal -e '@smtpPassword@' "$smtp_password" '${cfg.statePath}/config/initializers/smtp_settings.rb'
++                  replace-secret '@smtpPassword@' '${cfg.smtp.passwordFile}' '${cfg.statePath}/config/initializers/smtp_settings.rb'
+               ''}
+           ''}
  
-           mkSecretReplacement = file:
-             lib.optionalString (file != null) ''
--              (
--                  password=$(<'${file}')
--                  replace-literal -fe '${file}' "$password" /run/discourse/config/discourse.conf
--              )
-+              replace-secret '${file}' '${file}' /run/discourse/config/discourse.conf
-             '';
-         in ''
-           set -o errexit -o pipefail -o nounset -o errtrace
-@@ -713,11 +710,12 @@ in
-                   cfg.siteSettings
-                   "/run/discourse/config/nixos_site_settings.json"
-               }
--              install -T -m 0400 -o discourse ${discourseConf} /run/discourse/config/discourse.conf
-+              install -T -m 0600 -o discourse ${discourseConf} /run/discourse/config/discourse.conf
-               ${mkSecretReplacement cfg.database.passwordFile}
-               ${mkSecretReplacement cfg.mail.outgoing.passwordFile}
-               ${mkSecretReplacement cfg.redis.passwordFile}
-               ${mkSecretReplacement cfg.secretKeyBaseFile}
-+              chmod 0400 /run/discourse/config/discourse.conf
-           )
- 
-           discourse-rake db:migrate >>/var/log/discourse/db_migration.log
