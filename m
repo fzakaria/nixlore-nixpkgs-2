@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] hydra-unstable: 2021-04-29 -> 2021-05-03
-Date: Tue, 04 May 2021 20:13:22 +0000
-Message-ID: <121731.merged.1620159202@nixpkgs.nixlore.dev>
-In-Reply-To: <121731@nixpkgs.nixlore.dev>
-References: <121731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.surepy: 0.5.0 -> 0.6.0
+Date: Tue, 04 May 2021 20:13:32 +0000
+Message-ID: <121732.c832213160@nixpkgs.nixlore.dev>
+In-Reply-To: <121732@nixpkgs.nixlore.dev>
+References: <121732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121731
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121732#issuecomment-832213160
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e2936ebf2530ba4aabe827a81f39e8762228af8.
+- <s>`labelbox` failure will be fixed with #121677</s>
+- `b2` failure will be fixed with #121250
+- <s> `astropy` failure will be addressed with #120874</s>
