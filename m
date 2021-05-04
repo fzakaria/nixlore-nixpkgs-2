@@ -1,33 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metadata-cleaner: 1.0.5 -> 1.0.6
-Date: Tue, 04 May 2021 09:39:03 +0000
-Message-ID: <121666.c831812492@nixpkgs.nixlore.dev>
-In-Reply-To: <121666@nixpkgs.nixlore.dev>
-References: <121666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pinboard-notes-backup: justStaticExecutables, move overrides
+Date: Tue, 04 May 2021 09:46:24 +0000
+Message-ID: <121670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121666#issuecomment-831812492
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121670
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121666` at 86c2b2df run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Should reduce closure size and reduce the difference between top-level
+and haskellPackages version of pinboard-notes-backup.
 
-  1 package failed to build:
+###### Motivation for this change
 
-- metadata-cleaner <https://gist.github.com/062a62458daf4ed4d58accd4a5cd0df8>
+@bdesham I'd also like to add you as a maintainer for `pinboard-notes-backup` if that's alright for you?
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+###### Things done
 
---------
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 121666` at 86c2b2df run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- metadata-cleaner <https://gist.github.com/3632da2c5e074eb57110407088b28d90>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121670
+base-commit: caf7725f9583b84425d83fb3ff0d735dcc2448a5
