@@ -1,33 +1,41 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfce4-clipman-plugin: 1.6.1 -> 1.6.2
-Date: Tue, 04 May 2021 17:30:45 +0000
-Message-ID: <121721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-clipman-plugin: 1.6.1 -> 1.6.2
+Date: Tue, 04 May 2021 17:30:46 +0000
+Message-ID: <121721.patch.42a024f149a4@nixpkgs.nixlore.dev>
+In-Reply-To: <121721@nixpkgs.nixlore.dev>
+References: <121721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121721/commits/42a024f149a43e27e9f0cb34834ff7c2584d5eaa
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.6.2](https://gitlab.xfce.org/panel-plugins/xfce4-clipman-plugin/-/tags/xfce4-clipman-plugin-1.6.2)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121721
-base-commit: 8f83860a0ae969c5fd19ec3104b9063f142a97bd
+ .../xfce/panel-plugins/xfce4-clipman-plugin/default.nix  | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-clipman-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-clipman-plugin/default.nix
+index 1f79e0ffb298..d4492948ac6d 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-clipman-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-clipman-plugin/default.nix
+@@ -3,16 +3,11 @@
+ mkXfceDerivation {
+   category = "panel-plugins";
+   pname = "xfce4-clipman-plugin";
+-  version = "1.6.1";
+-  sha256 = "03akijvry1n1fkziyvxwcksl4vy4lmnpgd5izjs8jai5sndhsszl";
++  version = "1.6.2";
++  sha256 = "0pm4pzq3imc0m09mg0zk6kwcn5yzdgiqgdbpws01q3xz58jmb4a6";
+ 
+   buildInputs = [ libXtst libxfce4ui xfce4-panel xfconf ];
+ 
+-  postPatch = ''
+-    # exo-csource has been dropped from exo
+-    substituteInPlace panel-plugin/Makefile.am --replace exo-csource xdt-csource
+-  '';
+-
+   meta = {
+     description = "Clipboard manager for Xfce panel";
+   };
