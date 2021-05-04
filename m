@@ -1,31 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] esphome: remove dotlambda from maintainers
-Date: Tue, 04 May 2021 10:01:02 +0000
-Message-ID: <121672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] esphome: remove dotlambda from maintainers
+Date: Tue, 04 May 2021 10:01:03 +0000
+Message-ID: <121672.patch.23df2461554f@nixpkgs.nixlore.dev>
+In-Reply-To: <121672@nixpkgs.nixlore.dev>
+References: <121672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121672/commits/23df2461554f2e265721bcc01a253ea133d1bd7d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121672
-base-commit: 93c5837be5952bf17d21636a6d0684f094e0e6a8
+ pkgs/tools/misc/esphome/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
+index dba1b4b44909..1ef6c284aab3 100644
+--- a/pkgs/tools/misc/esphome/default.nix
++++ b/pkgs/tools/misc/esphome/default.nix
+@@ -49,6 +49,6 @@ in python.pkgs.buildPythonApplication rec {
+     description = "Make creating custom firmwares for ESP32/ESP8266 super easy";
+     homepage = "https://esphome.io/";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ dotlambda globin elseym ];
++    maintainers = with maintainers; [ globin elseym ];
+   };
+ }
