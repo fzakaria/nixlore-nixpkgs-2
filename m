@@ -1,17 +1,27 @@
-From: "bdesham" <bdesham@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pinboard-notes-backup: justStaticExecutables, move overrides
-Date: Tue, 04 May 2021 14:15:54 +0000
-Message-ID: <121670.r651289525@nixpkgs.nixlore.dev>
-In-Reply-To: <121670@nixpkgs.nixlore.dev>
-References: <121670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Do a number of no-op cleanups for cross and darwin
+Date: Tue, 04 May 2021 14:19:25 +0000
+Message-ID: <121654.rc625822812@nixpkgs.nixlore.dev>
+In-Reply-To: <121654.rc625525287@nixpkgs.nixlore.dev>
+References: <121654@nixpkgs.nixlore.dev> <121654.rc625525287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121670#pullrequestreview-651289525
-X-GitHub-Login: bdesham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121654#discussion_r625822812
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+> @@ -1,27 +1,44 @@
+> [...]
+> +
+> +  apple_sdk = pkgs.callPackage ../os-specific/darwin/apple-sdk {
+> +    inherit (buildPackages.darwin) print-reexports;
+> +    inherit (self) darwin-stubs;
+>    };
+> +in
+> +
+> +apple_sdk.frameworks // impure-cmds // apple-source-releases // {
 
-Reviewed-by: bdesham <bdesham@users.noreply.github.com>
+Good point. I'll do that.
