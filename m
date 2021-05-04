@@ -1,37 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiodiscover: 1.3.4 -> 1.4.0
-Date: Tue, 04 May 2021 21:43:15 +0000
-Message-ID: <121738.c832267445@nixpkgs.nixlore.dev>
-In-Reply-To: <121738@nixpkgs.nixlore.dev>
-References: <121738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-cpuinfo: 7.0.0 -> 8.0.0
+Date: Tue, 04 May 2021 21:44:46 +0000
+Message-ID: <121740.c832269817@nixpkgs.nixlore.dev>
+In-Reply-To: <121740@nixpkgs.nixlore.dev>
+References: <121740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121738#issuecomment-832267445
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121740#issuecomment-832269817
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121738` at f21a6d6c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- home-assistant <https://gist.github.com/286277b43a5132d9d9b2c4b3ad059f5a>
-
-  2 packages built successfully:
-
-- python38Packages.aiodiscover
-- python39Packages.aiodiscover
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
-
---------
-
-Result of `nixpkgs-review pr 121738` at f21a6d6c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- home-assistant
-- python38Packages.aiodiscover
-- python39Packages.aiodiscover
+No breaking change as far as I can tell.
