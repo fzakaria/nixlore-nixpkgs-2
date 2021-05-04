@@ -1,15 +1,30 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bookstack: 0.31.7 -> 21.04.3 + nixos/bookstack: use umask before echoing & clear cache before starting
-Date: Tue, 04 May 2021 00:19:39 +0000
-Message-ID: <119325.merged.1620087579@nixpkgs.nixlore.dev>
-In-Reply-To: <119325@nixpkgs.nixlore.dev>
-References: <119325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Init Mobilizon
+Date: Tue, 04 May 2021 11:39:35 +0000
+Message-ID: <119132.rc625709744@nixpkgs.nixlore.dev>
+In-Reply-To: <119132.rc619955711@nixpkgs.nixlore.dev>
+References: <119132@nixpkgs.nixlore.dev> <119132.rc619955711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119325
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r625709744
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aebebb5752952d5543eebdf012c21d0dc6859217.
+> diff --git a/nixos/modules/services/web-apps/mobilizon.nix b/nixos/modules/services/web-apps/mobilizon.nix
+> @@ -0,0 +1,358 @@
+> [...]
+> +                    '';
+> +                    description = ''
+> +                      The email for the Reply-To: header in emails
+> +                    '';
+> +                  };
+> +                };
+> +
+> +                "Mobilizon.Storage.Repo" = {
+
+After checking some more on this.
+The default authentication for postgres is not peer for localhost connections. Since here you are using socketdir, the default is peer, and so you don't need to write any particular docs.
+I was previously using a db url, so going through TCP/IP, and for that the default is that you need a password.
+I'll update if i find out anything, but basically, this is good enough and doesn't need any additional documentation in my opinion.
