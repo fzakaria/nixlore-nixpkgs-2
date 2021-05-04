@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix https://github.com/NixOS/nixpkgs/issues/117715
-Date: Fri, 30 Apr 2021 07:28:44 +0000
-Message-ID: <117716.merged.1619767724@nixpkgs.nixlore.dev>
-In-Reply-To: <117716@nixpkgs.nixlore.dev>
-References: <117716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] types.nix: fix outdated comment
+Date: Tue, 04 May 2021 02:29:03 +0000
+Message-ID: <117888.c831649308@nixpkgs.nixlore.dev>
+In-Reply-To: <117888@nixpkgs.nixlore.dev>
+References: <117888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117716
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117888#issuecomment-831649308
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee4684f052257ed807e5700497d426e607dd9019.
+Have you tested this with a 32-bit build of Nix?
