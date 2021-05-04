@@ -1,15 +1,15 @@
-From: "egasimus" <egasimus@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim fails to build with pynvim-0.4.3
-Date: Tue, 04 May 2021 00:44:49 +0000
-Message-ID: <121438.c831622813@nixpkgs.nixlore.dev>
-In-Reply-To: <121438@nixpkgs.nixlore.dev>
-References: <121438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metadata fetchers: use umask instead of fetch-and-chmod
+Date: Tue, 04 May 2021 01:39:38 +0000
+Message-ID: <121449.merged.1620092378@nixpkgs.nixlore.dev>
+In-Reply-To: <121449@nixpkgs.nixlore.dev>
+References: <121449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121438#issuecomment-831622813
-X-GitHub-Login: egasimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121449
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Worked with `neovim`. Thanks!
+Merged into master as 37e2fbda397880a38af91dbf266b19cd3955ed07.
