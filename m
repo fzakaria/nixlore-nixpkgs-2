@@ -1,25 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [WIP] vscode-extensions: support multiple extension registries
-Date: Tue, 04 May 2021 20:05:32 +0000
-Message-ID: <121583.rc626069551@nixpkgs.nixlore.dev>
-In-Reply-To: <121583.r651618869@nixpkgs.nixlore.dev>
-References: <121583@nixpkgs.nixlore.dev> <121583.r651618869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] hydra-unstable: 2021-04-29 -> 2021-05-03
+Date: Tue, 04 May 2021 20:13:22 +0000
+Message-ID: <121731.merged.1620159202@nixpkgs.nixlore.dev>
+In-Reply-To: <121731@nixpkgs.nixlore.dev>
+References: <121731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121583#discussion_r626069551
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121731
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/query_openvsx_metadata.sh b/pkgs/misc/vscode-extensions/query_openvsx_metadata.sh
-> @@ -0,0 +1,41 @@
-> +#!/usr/bin/env nix-shell
-> +#! nix-shell -i bash -p curl jq unzip
-> +
-> +function clean_up() {
-> +    TDIR="${TMPDIR:-/tmp}"
-> +    echo "Script killed, cleaning up tempdirs: $TDIR/vscode_exts_*"
-> +    rm -Rf "$TDIR/vscade_exts_*"
-
-Typo, shouldn't be `vscode_exts_*`?
+Merged into master as 0e2936ebf2530ba4aabe827a81f39e8762228af8.
