@@ -1,75 +1,38 @@
-From: "michaeljmcd" <michaeljmcd@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Error installing SWI Prolog 8.3.9 from nixpkgs unstable
-Date: Tue, 04 May 2021 19:39:57 +0000
-Message-ID: <121730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] hydra-unstable: 2021-04-29 -> 2021-05-03
+Date: Tue, 04 May 2021 19:40:09 +0000
+Message-ID: <121731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121730
-X-GitHub-Login: michaeljmcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121731
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-An error (below) is thrown when attempting to install swi-prolog on macOS Big Sur.
+This incorporates a few more API fixes that have been made to Hydra since the
+last bump.
 
-     /nix/store/59hdixd6qf2jq5mj0bqiwrhy7621wa7j-stdenv-darwin/setup: line 88: /build/source/boot/init.pl: No such file or directory
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Run `nix-env -iA nixpkgs.swiProlog`
+Also adds missing dependencies that were missed in the last bump that would cause the Hydra test to fail.
 
-**Expected behavior**
-SWI Prolog installation to succeed.
+###### Things done
 
-**Screenshots**
-Here is the result I get:
-
-```
-$ nix-env -iA nixpkgs.swiProlog                                                                                                                                                                    
-installing 'swi-prolog-8.3.9'
-these derivations will be built:
-  /nix/store/kccq7m0zmjkzny847ynmffvpc6vmyfsa-swi-prolog-8.3.9.drv
-building '/nix/store/kccq7m0zmjkzny847ynmffvpc6vmyfsa-swi-prolog-8.3.9.drv'...
-unpacking sources
-unpacking source archive /nix/store/6mzhca45wskaf821ihvp9spcbqm01l64-source
-source root is source
-patching sources
-/nix/store/59hdixd6qf2jq5mj0bqiwrhy7621wa7j-stdenv-darwin/setup: line 88: /build/source/boot/init.pl: No such file or directory
-builder for '/nix/store/kccq7m0zmjkzny847ynmffvpc6vmyfsa-swi-prolog-8.3.9.drv' failed with exit code 1
-error: build of '/nix/store/kccq7m0zmjkzny847ynmffvpc6vmyfsa-swi-prolog-8.3.9.drv' failed
-```
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```
-> $ nix-shell -p nix-info --run "nix-info -m"                                                                                                                                                        
-these paths will be fetched (1.46 MiB download, 7.88 MiB unpacked):
-  /nix/store/3kz8p0rh7h260ky00ysjsg7q07jn41i2-bash-interactive-4.4-p23-dev
-  /nix/store/6v47rygwaahny2wsmn9avnczf0sd2dn3-DarwinTools-1
-  /nix/store/8c94id8pana0v7wq5ipvam6sfjwg8w1w-bash-interactive-4.4-p23-doc
-  /nix/store/ff1d4zkny91w0cg8jdzfm6rlvcmpldwf-bash-interactive-4.4-p23-info
-  /nix/store/gqvdmb1q5llvhccqm8ap7fxidhxfh67b-bash-interactive-4.4-p23-man
-  /nix/store/i8dxjfdkf4ipnbnqr7ws4q4hjqxmiszq-bash-interactive-4.4-p23
-  /nix/store/mcj5lk0cqds210nnspppynfwxnqf9ilw-readline-7.0p5
-  /nix/store/sbazpkxvzplf2yfxcvq7q0f1v6qmfiva-nix-info
-copying path '/nix/store/8c94id8pana0v7wq5ipvam6sfjwg8w1w-bash-interactive-4.4-p23-doc' from 'https://cache.nixos.org'...
-copying path '/nix/store/6v47rygwaahny2wsmn9avnczf0sd2dn3-DarwinTools-1' from 'https://cache.nixos.org'...
-copying path '/nix/store/ff1d4zkny91w0cg8jdzfm6rlvcmpldwf-bash-interactive-4.4-p23-info' from 'https://cache.nixos.org'...
-copying path '/nix/store/gqvdmb1q5llvhccqm8ap7fxidhxfh67b-bash-interactive-4.4-p23-man' from 'https://cache.nixos.org'...
-copying path '/nix/store/sbazpkxvzplf2yfxcvq7q0f1v6qmfiva-nix-info' from 'https://cache.nixos.org'...
-copying path '/nix/store/mcj5lk0cqds210nnspppynfwxnqf9ilw-readline-7.0p5' from 'https://cache.nixos.org'...
-copying path '/nix/store/i8dxjfdkf4ipnbnqr7ws4q4hjqxmiszq-bash-interactive-4.4-p23' from 'https://cache.nixos.org'...
-copying path '/nix/store/3kz8p0rh7h260ky00ysjsg7q07jn41i2-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-darwin"`
- - host os: `Darwin 19.6.0, macOS 10.15.7`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.10`
- - channels(jisamm9): `"nixpkgs-21.05pre286634.9775b39fd45"`
- - nixpkgs: `/Users/myuser/.nix-defexpr/channels/nixpkgs`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+This incorporates a few more API fixes that have been made to Hydra since the
+last bump.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/121730
+GitHub: https://github.com/NixOS/nixpkgs/pull/121731
+base-commit: c32d2b6a7aa5f05c3460274a25bec66da6bfb2b3
