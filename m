@@ -1,41 +1,42 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/netdata: update capabilities
-Date: Tue, 04 May 2021 18:06:51 +0000
-Message-ID: <121724.patch.53651179b922@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] netdata: fix network interfaces detection when using virsh
+Date: Tue, 04 May 2021 18:06:52 +0000
+Message-ID: <121724.patch.6b2462aec9ac@nixpkgs.nixlore.dev>
 In-Reply-To: <121724@nixpkgs.nixlore.dev>
 References: <121724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121724/commits/53651179b922485330a96a13cacfe7d08ec0938b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121724/commits/6b2462aec9ac7a17ba553aa21f868eecf6e0e615
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/monitoring/netdata.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/system/netdata/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-index a6ecc2a566ca..c2ee1c0df7f1 100644
---- a/nixos/modules/services/monitoring/netdata.nix
-+++ b/nixos/modules/services/monitoring/netdata.nix
-@@ -183,6 +183,9 @@ in {
-         ConfigurationDirectory = "netdata";
-         ConfigurationDirectoryMode = "0755";
-         # Capabilities
-+        AmbientCapabilities = [
-+          "CAP_SETUID"            # is required for cgroups and cgroups-network plugins
-+        ];
-         CapabilityBoundingSet = [
-           "CAP_DAC_OVERRIDE"      # is required for freeipmi and slabinfo plugins
-           "CAP_DAC_READ_SEARCH"   # is required for apps plugin
-@@ -192,6 +195,8 @@ in {
-           "CAP_SYS_PTRACE"        # is required for apps plugin
-           "CAP_SYS_RESOURCE"      # is required for ebpf plugin
-           "CAP_NET_RAW"           # is required for fping app
-+          "CAP_SYS_CHROOT"        # is required for cgroups plugin
-+          "CAP_SETUID"            # is required for cgroups and cgroups-network plugins
-         ];
-         # Sandboxing
-         ProtectSystem = "full";
+diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+index 30f24e71c239..c96f92bedfef 100644
+--- a/pkgs/tools/system/netdata/default.nix
++++ b/pkgs/tools/system/netdata/default.nix
+@@ -8,6 +8,7 @@
+ , withNetfilter ? (!stdenv.isDarwin), libmnl, libnetfilter_acct
+ , withSsl ? true, openssl
+ , withDebug ? false
++, fetchpatch
+ }:
+ 
+ with lib;
+@@ -39,6 +40,11 @@ in stdenv.mkDerivation rec {
+     # required to prevent plugins from relying on /etc
+     # and /var
+     ./no-files-in-etc-and-var.patch
++    # cgroups: fix network interfaces detection when using virsh
++    (fetchpatch {
++      url = "https://patch-diff.githubusercontent.com/raw/netdata/netdata/pull/11096.patch";
++      sha256 = "0f2rd7kgbwbyq9wyn085d213ifvivnpl3qlx1gjrg42rkbi4n8jj";
++    })
+   ];
+ 
+   NIX_CFLAGS_COMPILE = optionalString withDebug "-O1 -ggdb -DNETDATA_INTERNAL_CHECKS=1";
