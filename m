@@ -1,15 +1,15 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixFlakes: enable flakes
-Date: Tue, 04 May 2021 11:19:16 +0000
-Message-ID: <120141.c831866111@nixpkgs.nixlore.dev>
-In-Reply-To: <120141@nixpkgs.nixlore.dev>
-References: <120141@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 101: upx-3.96: 1 advisory [6.6]
+Date: Tue, 04 May 2021 12:50:27 +0000
+Message-ID: <120428.c831916333@nixpkgs.nixlore.dev>
+In-Reply-To: <120428@nixpkgs.nixlore.dev>
+References: <120428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120141#issuecomment-831866111
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120428#issuecomment-831916333
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't heard back from you guys. I now implemented it like proposed in my last comment.
+Sounds reasonable
