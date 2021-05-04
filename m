@@ -1,27 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "greizgh" <greizgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.markdown-it-py: 0.6.2 -> 1.0.0; python3Packages.jupytext: 1.11.0 -> 1.11.2
-Date: Tue, 04 May 2021 06:52:05 +0000
-Message-ID: <121648.rc625545586@nixpkgs.nixlore.dev>
-In-Reply-To: <121648.patch.43c68b0aa17d@nixpkgs.nixlore.dev>
-References: <121648@nixpkgs.nixlore.dev> <121648.patch.43c68b0aa17d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlx-cli: 0.4.2 -> 0.5.2
+Date: Tue, 04 May 2021 06:55:06 +0000
+Message-ID: <121661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121648#discussion_r625545586
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121661
+X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-regressions/default.nix b/pkgs/development/python-modules/pytest-regressions/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  ];
-> +
-> +  nativeBuildInputs = [ setuptools-scm ];
-> +  propagatedBuildInputs = [ numpy pandas pillow pytest pytest-datadir pyyaml ];
-> +
-> +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-> +
-> +  checkInputs = [ pytestCheckHook matplotlib ];
+###### Motivation for this change
 
-We should run a `pythonImportsCheck` too. Usually this is covered by the test suite but it's an additional safe-guard.
+Follow upstream release, which mainly fixes a flag behavior on the CLI.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121661
+base-commit: 3cc34f9e559e3d6d06c7fdb29392e04beef805e1
