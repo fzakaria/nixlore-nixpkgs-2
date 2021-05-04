@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell-updates: Example hackage-packages update
-Date: Tue, 04 May 2021 10:39:57 +0000
-Message-ID: <121624.c831846006@nixpkgs.nixlore.dev>
-In-Reply-To: <121624@nixpkgs.nixlore.dev>
-References: <121624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-upstream: 0.1.11 -> 0.2.3
+Date: Tue, 04 May 2021 10:41:33 +0000
+Message-ID: <121630.c831846786@nixpkgs.nixlore.dev>
+In-Reply-To: <121630@nixpkgs.nixlore.dev>
+References: <121630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121624#issuecomment-831846006
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121630#issuecomment-831846786
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't you extract the date in the update script, instead of the message?
+@maralorn I suspect this is an issue with upstream itself rather than the nix package specifically. Do you get the same error when you try executing the appimage downloaded directly from the releases page (https://releases.radicle.xyz/radicle-upstream-0.2.3.AppImage)?
