@@ -1,15 +1,16 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-flashback: add option to remove gnome-panel, auto-generate wmName
-Date: Sun, 02 May 2021 21:00:54 +0000
-Message-ID: <113957.c830871177@nixpkgs.nixlore.dev>
-In-Reply-To: <113957@nixpkgs.nixlore.dev>
-References: <113957@nixpkgs.nixlore.dev>
+Subject: Re: mullvad 2021.1 cannot connect to server
+Date: Tue, 04 May 2021 07:08:18 +0000
+Message-ID: <113589.c831728424@nixpkgs.nixlore.dev>
+In-Reply-To: <113589@nixpkgs.nixlore.dev>
+References: <113589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113957#issuecomment-830871177
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113589#issuecomment-831728424
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar I'm not sure what the exact thing is, but the WM doesn't seem to start. The systemd unit we use in the `gnome-flashback` is now in a directory instead of a file. I changed `cp` to copy the `service.conf` file inside, but I don't know if that's actually correct.
+So, I've found a fix. Setting `networking.firewall.checkReversePath = "loose"` will allow connection. 
+@thefloweringash As you were the last one to edit the firewall module, I'm pinging you: Is there a security implication if this module sets reverse path filtering to `loose`?
