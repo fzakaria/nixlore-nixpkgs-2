@@ -1,36 +1,65 @@
-From: "Yannick Markus" <ym@ymarkus.dev>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mullvad-vpn: 2021.2 -> 2021.3
-Date: Tue, 04 May 2021 07:10:19 +0000
-Message-ID: <121662.patch.5f8c6525e52b@nixpkgs.nixlore.dev>
-In-Reply-To: <121662@nixpkgs.nixlore.dev>
-References: <121662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmodulemd: 2.12.0 -> 2.12.1
+Date: Tue, 04 May 2021 07:11:52 +0000
+Message-ID: <121659.c831730300@nixpkgs.nixlore.dev>
+In-Reply-To: <121659@nixpkgs.nixlore.dev>
+References: <121659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121662/commits/5f8c6525e52be55c24d6078981755a6f90214262
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121659#issuecomment-831730300
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mullvad-vpn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 121659` at aea74391 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
-index b27598c40e40..68a9362b87fd 100644
---- a/pkgs/applications/networking/mullvad-vpn/default.nix
-+++ b/pkgs/applications/networking/mullvad-vpn/default.nix
-@@ -42,11 +42,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "mullvad-vpn";
--  version = "2021.2";
-+  version = "2021.3";
- 
-   src = fetchurl {
-     url = "https://github.com/mullvad/mullvadvpn-app/releases/download/${version}/MullvadVPN-${version}_amd64.deb";
--    sha256 = "sha256-nNZK11MckiQ+z8NDgDc7aJ6yrXWI1hPOvMZkrGwDDgU=";
-+    sha256 = "sha256-f7ZCDZ/RN+Z0Szmnx8mbzhKZiRPjqXTsgClfWViFYzo=";
-   };
- 
-   nativeBuildInputs = [
+  1 package skipped due to time constraints:
+
+- libmodulemd
+
+  5 packages built successfully:
+
+- libdnf
+- microdnf
+- python38Packages.libmodulemd
+- python39Packages.libmodulemd
+- rpm-ostree
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/libraries/libmodulemd/default.nix:73:5:
+```
+   |
+73 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+rpm is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/libraries/libmodulemd/default.nix:51:3:
+```
+   |
+51 |   buildInputs = [
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 121659` at aea74391 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package skipped due to time constraints:
+
+- libmodulemd
+
+  5 packages built successfully:
+
+- libdnf
+- microdnf
+- python38Packages.libmodulemd
+- python39Packages.libmodulemd
+- rpm-ostree
