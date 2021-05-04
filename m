@@ -1,35 +1,52 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "lunik1" <ch.gpg@themaw.xyz>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_opera:_68.0.3618.36_=E2=86=92_76.0.4017.94?=
-Date: Tue, 04 May 2021 14:55:04 +0000
-Message-ID: <121700@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_opera:_68.0.3618.36_=E2=86=92_76.0.4017.94?=
+Date: Tue, 04 May 2021 14:55:05 +0000
+Message-ID: <121700.patch.6a03a62af41f@nixpkgs.nixlore.dev>
+In-Reply-To: <121700@nixpkgs.nixlore.dev>
+References: <121700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121700/commits/6a03a62af41fe942af290fd448dbc3e7adcbcd37
 X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update Opera from 68.0.3618.36 to 76.0.4017.94 and adds new required dependency on libxshmfence.
-
-Supersedes #104250
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121700
-base-commit: 94253a60ce1b4491ebe9eaf77271917969b48053
+ pkgs/applications/networking/browsers/opera/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
+index 3598f7b617a6..2028c5a7b207 100644
+--- a/pkgs/applications/networking/browsers/opera/default.nix
++++ b/pkgs/applications/networking/browsers/opera/default.nix
+@@ -30,6 +30,7 @@
+ , libnotify
+ , libpulseaudio
+ , libuuid
++, libxshmfence
+ , mesa
+ , nspr
+ , nss
+@@ -49,11 +50,11 @@ let
+ in stdenv.mkDerivation rec {
+ 
+   pname = "opera";
+-  version = "68.0.3618.63";
++  version = "76.0.4017.94";
+ 
+   src = fetchurl {
+     url = "${mirror}/${version}/linux/${pname}-stable_${version}_amd64.deb";
+-    sha256 = "1643043ywz94x2yr7xyw7krfq53iwkr8qxlbydzq6zb2zina7jxd";
++    sha256 = "sha256-vjSfzkl1jIQ9P1ARDa0eOuD8CmKHIEZ+IwMB2wIVjE8=";
+   };
+ 
+   unpackCmd = "${dpkg}/bin/dpkg-deb -x $curSrc .";
+@@ -94,6 +95,7 @@ in stdenv.mkDerivation rec {
+     libnotify
+     libuuid
+     libxcb
++    libxshmfence
+     mesa
+     nspr
+     nss
