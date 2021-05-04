@@ -1,19 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stutter: move overrides into configuration-common.nix
-Date: Tue, 04 May 2021 12:07:21 +0000
-Message-ID: <121669.r651160865@nixpkgs.nixlore.dev>
-In-Reply-To: <121669@nixpkgs.nixlore.dev>
-References: <121669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] mercurial: 5.6 -> 5.8, oxidize
+Date: Tue, 04 May 2021 12:13:50 +0000
+Message-ID: <121611.r651166066@nixpkgs.nixlore.dev>
+In-Reply-To: <121611@nixpkgs.nixlore.dev>
+References: <121611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121669#pullrequestreview-651160865
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121611#pullrequestreview-651166066
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-This looks good to me.
-
-Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
