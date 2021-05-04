@@ -1,33 +1,40 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xdg-desktop-portal-wlr: add slurp to the environment
-Date: Tue, 04 May 2021 19:36:16 +0000
-Message-ID: <121729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xdg-desktop-portal-wlr: add slurp to the environment
+Date: Tue, 04 May 2021 19:36:17 +0000
+Message-ID: <121729.patch.9c6b0372706b@nixpkgs.nixlore.dev>
+In-Reply-To: <121729@nixpkgs.nixlore.dev>
+References: <121729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121729/commits/9c6b0372706be6fe29704cd948fee7ba60a9685a
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 fixes #121678
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121729
-base-commit: c32d2b6a7aa5f05c3460274a25bec66da6bfb2b3
+ pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix b/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix
+index 59816a4ef6f7..3739284d70ac 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, makeWrapper
+ , meson, ninja, pkg-config, wayland-protocols
+-, pipewire, wayland, systemd, libdrm, iniparser, scdoc, grim }:
++, pipewire, wayland, systemd, libdrm, iniparser, scdoc, grim, slurp }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "xdg-desktop-portal-wlr";
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postInstall = ''
+-    wrapProgram $out/libexec/xdg-desktop-portal-wlr --prefix PATH ":" ${lib.makeBinPath [ grim ]}
++    wrapProgram $out/libexec/xdg-desktop-portal-wlr --prefix PATH ":" ${lib.makeBinPath [ grim slurp ]}
+   '';
+ 
+   meta = with lib; {
