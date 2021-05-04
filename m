@@ -1,45 +1,19 @@
-From: "aergonaut" <aergonaut@users.noreply.github.com>
+From: "cmacrae" <cmacrae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yabai: 3.3.4 -> 3.3.6
-Date: Tue, 04 May 2021 16:47:37 +0000
-Message-ID: <108861.c832087889@nixpkgs.nixlore.dev>
+Date: Tue, 04 May 2021 17:22:49 +0000
+Message-ID: <108861.c832110467@nixpkgs.nixlore.dev>
 In-Reply-To: <108861@nixpkgs.nixlore.dev>
 References: <108861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108861#issuecomment-832087889
-X-GitHub-Login: aergonaut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108861#issuecomment-832110467
+X-GitHub-Login: cmacrae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone finding this issue and wanting to install the latest Yabai (3.3.8 as of this comment) from the GitHub binaries, I had to change the overlay @cmacrae posted to the following:
+Nice, thanks for sharing @aergonaut 👍  
+As a general update, for anyone who's wondering what's going on with the upkeep of the yabai package: it uses symbols which aren't available in nixpkgs at the moment, due to the outdated Apple SDK.  
 
-```nix
-self: super: {
-  yabai = super.yabai.overrideAttrs (
-    o: rec {
-      version = "3.3.8";
-      src = builtins.fetchTarball {
-        url = "https://github.com/koekeishiya/yabai/releases/download/v${version}/yabai-v${version}.tar.gz";
-        sha256 = "1qh1vf52j0b3lyrm005c8c98s39rk1lq61rrq0ml2yr4h77rq3xv";
-      };
-
-      installPhase = ''
-        mkdir -p $out/bin
-        mkdir -p $out/share/man/man1/
-        cp ./bin/yabai $out/bin/yabai
-        cp ./doc/yabai.1 $out/share/man/man1/yabai.1
-      '';
-    }
-  );
-}
-```
-
-My Nix version
-
-```
-$ nix --version
-nix (Nix) 2.4pre20210326_dd77f71
-```
-
-Apparently no longer unpacks tarballs into an `archive` directory, but just puts the contents directly in the working directory.
+There's a [tracking issue for this](https://github.com/NixOS/nixpkgs/issues/116341) amongst other things related to macOS.  
+Some pretty major refactoring has been done in prep for newer SDK support, but there's still a lot of work left. So, until that's done, I'm afraid this package will remain at this point.
