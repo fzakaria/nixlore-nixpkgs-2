@@ -1,29 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] stdenv.mkDerivation: overlay style overridable recursive attributes
-Date: Tue, 04 May 2021 16:11:07 +0000
-Message-ID: <119942.rc625915666@nixpkgs.nixlore.dev>
-In-Reply-To: <119942.rc625864315@nixpkgs.nixlore.dev>
-References: <119942@nixpkgs.nixlore.dev> <119942.rc625864315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kicad: 5.1.9 -> 5.1.10; plus bunch of cleanup
+Date: Tue, 04 May 2021 22:18:41 +0000
+Message-ID: <119986.c832286264@nixpkgs.nixlore.dev>
+In-Reply-To: <119986@nixpkgs.nixlore.dev>
+References: <119986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119942#discussion_r625915666
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119986#issuecomment-832286264
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -19,6 +19,58 @@ in rec {
-> [...]
-> +              # arise from flipping an overlay's parameters in some cases.
-> +              let x = f0 super;
-> +              in
-> +                if builtins.isFunction x
-> +                then f0 self super # double call looks inefficient, but `f0 super` was a cheap thunk
-> +                else x;
-> +          in
-> +            makeDerivationExtensible (self: let super = rattrs self; in super // f self super)) (rattrs r);
-
-:facepalm:
-
-That was very necessary. Thanks :)
+bumped again to surpass #121741
