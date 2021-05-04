@@ -1,104 +1,36 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] secp256k1: (unstable-)2020-08-16 -> unstable-2021-06-06
-Date: Tue, 04 May 2021 15:40:18 +0000
-Message-ID: <121707.patch.b66975c129a6@nixpkgs.nixlore.dev>
-In-Reply-To: <121707@nixpkgs.nixlore.dev>
-References: <121707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] treewide: Replace uses of `replace-literal` with `replace-secret` to avoid leaking secrets
+Date: Tue, 04 May 2021 15:41:24 +0000
+Message-ID: <121708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121707/commits/b66975c129a6beb0208e77df2ea896d5ece0eb93
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121708
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- use sane defaults
-- drop JNI option which is not available anymore https://github.com/bitcoin-core/secp256k1/pull/682
----
- pkgs/tools/security/secp256k1/default.nix | 42 +++++++++--------------
- pkgs/top-level/all-packages.nix           |  5 +--
- 2 files changed, 18 insertions(+), 29 deletions(-)
+###### Motivation for this change
+Using `replace-literal` (or similar) to insert secrets leaks the secrets through the `replace-literal` process' `/proc/<pid>/cmdline` file. This introduces a tiny `replace-secret` utility which solves this by reading the secret straight from the file instead, which also usually simplifies the code a bit, since we're always reading the secret from a file anyway.
 
-diff --git a/pkgs/tools/security/secp256k1/default.nix b/pkgs/tools/security/secp256k1/default.nix
-index a8acf3586c9e..6953151cbe2c 100644
---- a/pkgs/tools/security/secp256k1/default.nix
-+++ b/pkgs/tools/security/secp256k1/default.nix
-@@ -1,45 +1,37 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook, jdk
--
--# Enable ECDSA pubkey recovery module
--, enableRecovery ? true
--
--# Enable ECDH shared secret computation (disabled by default because it is
--# experimental)
--, enableECDH ? false
--
--# Enable libsecp256k1_jni (disabled by default because it requires a jdk,
--# which is a large dependency)
--, enableJNI ? false
--
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoreconfHook
- }:
- 
--let inherit (lib) optionals; in
--
- stdenv.mkDerivation {
-   pname = "secp256k1";
- 
-   # I can't find any version numbers, so we're just using the date of the
-   # last commit.
--  version = "2020-08-16";
-+  version = "unstable-2021-06-06";
- 
-   src = fetchFromGitHub {
-     owner = "bitcoin-core";
-     repo = "secp256k1";
--    rev = "670cdd3f8be25f81472b2d16dcd228b0d24a5c45";
--    sha256 = "0ak2hrr0wznl5d9s905qwn5yds7k22i28d2jp957l4a8yf8cqv3s";
-+    rev = "7973576f6e3ab27d036a09397152b124d747f4ae";
-+    sha256 = "0vjk55dv0mkph4k6bqgkykmxn05ngzvhc4rzjnvn33xzi8dzlvah";
-   };
- 
--  buildInputs = optionals enableJNI [ jdk ];
--
-   nativeBuildInputs = [ autoreconfHook ];
- 
--  configureFlags =
--    [ "--enable-benchmark=no" "--enable-tests=yes" "--enable-exhaustive-tests=no" ] ++
--    optionals enableECDH [ "--enable-module-ecdh" "--enable-experimental" ] ++
--    optionals enableRecovery [ "--enable-module-recovery" ] ++
--    optionals enableJNI [ "--enable-jni" ];
-+  configureFlags = [
-+    "--enable-benchmark=no"
-+    "--enable-exhaustive-tests=no"
-+    "--enable-experimental"
-+    "--enable-module-ecdh"
-+    "--enable-module-recovery"
-+    "--enable-module-schnorrsig"
-+    "--enable-tests=yes"
-+  ];
- 
-   doCheck = true;
-+
-   checkPhase = "./tests";
- 
-   meta = with lib; {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 32e7367bef4a..169b3498be48 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22703,10 +22703,7 @@ in
- 
-   jnetmap = callPackage ../applications/networking/jnetmap {};
- 
--  libbitcoin = callPackage ../tools/misc/libbitcoin/libbitcoin.nix {
--    secp256k1 = secp256k1.override { enableECDH = true; };
--  };
--
-+  libbitcoin = callPackage ../tools/misc/libbitcoin/libbitcoin.nix { };
-   libbitcoin-protocol = callPackage ../tools/misc/libbitcoin/libbitcoin-protocol.nix { };
-   libbitcoin-client   = callPackage ../tools/misc/libbitcoin/libbitcoin-client.nix { };
-   libbitcoin-network  = callPackage ../tools/misc/libbitcoin/libbitcoin-network.nix { };
+I've focused on replacing uses of `replace-literal` here, since they translate very easily, but `sed` usage and other similar ones should also be replaced in the future.
+
+The `mpd` and `mpdscribble` changes have not been tested with real credentials, so help from someone who uses them would be appreciated.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121708
+base-commit: 7cefeafb1141bae3aad85518079397499ede1866
