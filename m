@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oauth2_proxy_nginx: add nginx config only if oauth2_proxy is enabled
-Date: Mon, 03 May 2021 18:22:58 +0000
-Message-ID: <116444.c831442912@nixpkgs.nixlore.dev>
-In-Reply-To: <116444@nixpkgs.nixlore.dev>
-References: <116444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-media-sdk: 20.4.1 -> 20.5.1
+Date: Tue, 04 May 2021 09:57:32 +0000
+Message-ID: <116190.c831822659@nixpkgs.nixlore.dev>
+In-Reply-To: <116190@nixpkgs.nixlore.dev>
+References: <116190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116444#issuecomment-831442912
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116190#issuecomment-831822659
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's been 6 weeks, the changes seem reasonable to me, and avoids oauth leaking it's affects.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/decision-making-2-0-1-0-1/12851/15
