@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloud-nuke: 0.1.29 -> 0.1.30
-Date: Tue, 04 May 2021 01:41:18 +0000
-Message-ID: <121641.patch.f53ef7b351c6@nixpkgs.nixlore.dev>
-In-Reply-To: <121641@nixpkgs.nixlore.dev>
-References: <121641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/botamusique: init
+Date: Tue, 04 May 2021 01:41:45 +0000
+Message-ID: <121626.rc625465533@nixpkgs.nixlore.dev>
+In-Reply-To: <121626.rc625392880@nixpkgs.nixlore.dev>
+References: <121626@nixpkgs.nixlore.dev> <121626.rc625392880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121641/commits/f53ef7b351c61b544faccb2bc658618bcba7c508
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121626#discussion_r625465533
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/cloud-nuke/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/audio/botamusique.nix b/nixos/modules/services/audio/botamusique.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +        host = lib.mkDefault cfg.host;
+> +        port = lib.mkDefault cfg.port;
+> +        channel = lib.mkDefault cfg.channel;
+> +      };
+> +      bot = {
+> +        username = lib.mkDefault cfg.username;
+> +        comment = lib.mkDefault cfg.comment;
+> +      };
 
-diff --git a/pkgs/development/tools/cloud-nuke/default.nix b/pkgs/development/tools/cloud-nuke/default.nix
-index 6254ec0a2c21..b947fc1ebfe2 100644
---- a/pkgs/development/tools/cloud-nuke/default.nix
-+++ b/pkgs/development/tools/cloud-nuke/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "cloud-nuke";
--  version = "0.1.29";
-+  version = "0.1.30";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-RPlEFajIjEBKdL97xjQP6r3AAcCQlxw2Il8nkSjxa+k=";
-+    sha256 = "sha256-uQj14arxDPc8/k1Cvp3T6hqjln30NFk9MzvYy8tAiJ8=";
-   };
- 
-   vendorSha256 = "sha256-pl3dLisu4Oc77kgfuteKbsZaDzrHo1wUigZEkM4081Q=";
+You would move all the toplevel option definitions into the `settings` option. So it would be e.g. `services.botamusique.settings.bot.username`. Then you won't have to do the `mkDefault` thing here, and can define defaults with the options `default` argument.
