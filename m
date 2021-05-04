@@ -1,42 +1,36 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: 1.15.1 -> 1.16.0
-Date: Tue, 04 May 2021 17:57:30 +0000
-Message-ID: <121723.patch.e5c27f95e074@nixpkgs.nixlore.dev>
-In-Reply-To: <121723@nixpkgs.nixlore.dev>
-References: <121723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] netdata: 1.29.3 -> 1.30.1
+Date: Tue, 04 May 2021 18:06:47 +0000
+Message-ID: <121724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121723/commits/e5c27f95e074783759f1d2c52652b17ab010d9bc
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121724
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncthing/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update netdata to version `1.30.1`
+Added required packages - `ip` and `virsh` needed to script `collectors/cgroups.plugin/cgroup-network-helper.sh`
+Update capabilities.
+Added patch to fix network interfaces detection when using virsh.
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 2fa4f0b93c8e..556bb1a0b4a4 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -4,16 +4,16 @@ let
-   common = { stname, target, postInstall ? "" }:
-     buildGoModule rec {
-       pname = stname;
--      version = "1.15.1";
-+      version = "1.16.0";
- 
-       src = fetchFromGitHub {
-         owner  = "syncthing";
-         repo   = "syncthing";
-         rev    = "v${version}";
--        sha256 = "sha256-d7b1hqW0ZWg74DyW1ZYMT7sIR7H89Ph38XE2Mhh7ySg=";
-+        sha256 = "sha256-AAJLtykSQLM13I77E7LD1W8hXLvZQ3XqgOWrTBGYn3k=";
-       };
- 
--      vendorSha256 = "sha256-00DdGJNCZ94Wj6yvVXJYNJZEiGxYbqTkX6wwon0O1tc=";
-+      vendorSha256 = "sha256-cN6Dgztq0/pAwfuBGFtTzK7XKXV7LrkgDGGzjkTDUN8=";
- 
-       doCheck = false;
- 
+cc @Mic92
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121724
+base-commit: 8e72457f860f2544ad3c494f8b9178f17e42d42e
