@@ -1,38 +1,61 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh-ost: 1.1.0 -> 1.1.1
-Date: Tue, 04 May 2021 04:16:50 +0000
-Message-ID: <121649.patch.bfad72188ba2@nixpkgs.nixlore.dev>
-In-Reply-To: <121649@nixpkgs.nixlore.dev>
-References: <121649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.markdown-it-py: 0.6.2 -> 1.0.0; python3Packages.jupytext: 1.11.0 -> 1.11.2
+Date: Tue, 04 May 2021 04:25:44 +0000
+Message-ID: <121648.c831675039@nixpkgs.nixlore.dev>
+In-Reply-To: <121648@nixpkgs.nixlore.dev>
+References: <121648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121649/commits/bfad72188ba2630037062c0c1ed82babe21a7c15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121648#issuecomment-831675039
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/gh-ost/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 121648` at c6c01db1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/gh-ost/default.nix b/pkgs/tools/misc/gh-ost/default.nix
-index dd28ddfaff55..bc7d3f6db42a 100644
---- a/pkgs/tools/misc/gh-ost/default.nix
-+++ b/pkgs/tools/misc/gh-ost/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "gh-ost";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "github";
-     repo = "gh-ost";
-     rev = "v${version}";
--    sha256 = "0laj5nmf10qn01mqn0flipmhankgvrcfbdl3bc76wa14qkkg722m";
-+    sha256 = "sha256-srJXzY4TTHZDYKq8OPqin4zRoYlmaJKhHXDzO/GjBV8=";
-   };
- 
-   goPackagePath = "github.com/github/gh-ost";
+  2 packages failed to build:
+
+- python38Packages.jupytext
+- python39Packages.jupytext
+
+  10 packages built successfully:
+
+- python38Packages.linkify-it-py
+- python38Packages.markdown-it-py
+- python38Packages.mdit-py-plugins
+- python38Packages.pytest-regressions
+- python38Packages.uc-micro-py
+- python39Packages.linkify-it-py
+- python39Packages.markdown-it-py
+- python39Packages.mdit-py-plugins
+- python39Packages.pytest-regressions
+- python39Packages.uc-micro-py
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 121648` at c6c01db1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python38Packages.jupytext
+- python39Packages.jupytext
+
+  10 packages built successfully:
+
+- python38Packages.linkify-it-py
+- python38Packages.markdown-it-py
+- python38Packages.mdit-py-plugins
+- python38Packages.pytest-regressions
+- python38Packages.uc-micro-py
+- python39Packages.linkify-it-py
+- python39Packages.markdown-it-py
+- python39Packages.mdit-py-plugins
+- python39Packages.pytest-regressions
+- python39Packages.uc-micro-py
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
