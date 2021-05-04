@@ -1,38 +1,39 @@
 From: =?utf-8?q?Alu=C3=ADsio_Augusto_Silva_Gon=C3=A7alves?= <aluisio@aasg.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.uc-micro-py: init at 1.0.1
-Date: Tue, 04 May 2021 04:01:36 +0000
-Message-ID: <121648.patch.8ffb2a668524@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.linkify-it-py: init at 1.0.1
+Date: Tue, 04 May 2021 04:01:37 +0000
+Message-ID: <121648.patch.8b94f8604422@nixpkgs.nixlore.dev>
 In-Reply-To: <121648@nixpkgs.nixlore.dev>
 References: <121648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121648/commits/8ffb2a668524bf8caad5ad47b6e4f588964114a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121648/commits/8b94f860442297eafeab81f49df2ac0db6243712
 X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/uc-micro-py/default.nix    | 31 +++++++++++++++++++
+ .../python-modules/linkify-it-py/default.nix  | 34 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/uc-micro-py/default.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/linkify-it-py/default.nix
 
-diff --git a/pkgs/development/python-modules/uc-micro-py/default.nix b/pkgs/development/python-modules/uc-micro-py/default.nix
+diff --git a/pkgs/development/python-modules/linkify-it-py/default.nix b/pkgs/development/python-modules/linkify-it-py/default.nix
 new file mode 100644
-index 000000000000..9b20e2251165
+index 000000000000..b9511bd5f35b
 --- /dev/null
-+++ b/pkgs/development/python-modules/uc-micro-py/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/linkify-it-py/default.nix
+@@ -0,0 +1,34 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, pythonOlder
 +, pytestCheckHook
++, uc-micro-py
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "uc-micro-py";
++  pname = "linkify-it-py";
 +  version = "1.0.1";
 +  format = "setuptools";
 +
@@ -40,31 +41,33 @@ index 000000000000..9b20e2251165
 +
 +  src = fetchFromGitHub {
 +    owner = "tsutsu3";
-+    repo = "uc.micro-py";
++    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-23mKwoRGjtxpCOC26V8bAN5QEHLDOoSqPeTlUuIrxZ0=";
++    hash = "sha256-gd51no6VqvIiW9fbCdp30zHG/us6by7FLHV2ul/XJAM=";
 +  };
 +
++  propagatedBuildInputs = [ uc-micro-py ];
++
 +  checkInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [ "uc_micro" ];
++  pythonImportsCheck = [ "linkify_it" ];
 +
 +  meta = with lib; {
-+    description = "Micro subset of unicode data files for linkify-it-py";
-+    homepage = "https://github.com/tsutsu3/uc.micro-py";
++    description = "Links recognition library with full unicode support";
++    homepage = "https://github.com/tsutsu3/linkify-it-py";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ AluisioASG ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d5fe7e62271c..fde3a4b721df 100644
+index fde3a4b721df..baec06f5553e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8302,6 +8302,8 @@ in {
+@@ -3888,6 +3888,8 @@ in {
  
-   uarray = callPackage ../development/python-modules/uarray { };
+   line_profiler = callPackage ../development/python-modules/line_profiler { };
  
-+  uc-micro-py = callPackage ../development/python-modules/uc-micro-py { };
++  linkify-it-py = callPackage ../development/python-modules/linkify-it-py { };
 +
-   ueberzug = callPackage ../development/python-modules/ueberzug {
-     inherit (pkgs.xorg) libX11 libXext;
-   };
+   linode-api = callPackage ../development/python-modules/linode-api { };
+ 
+   linode = callPackage ../development/python-modules/linode { };
