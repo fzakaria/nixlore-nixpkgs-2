@@ -1,34 +1,76 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: =?utf-8?q?Vojt=C4=9Bch_K=C3=A1n=C4=9B?= <vojtech.kane@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lightworks: 14.0.0 -> 2021.2
-Date: Tue, 04 May 2021 07:21:54 +0000
-Message-ID: <121663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lightworks: 14.0.0 -> 2021.2
+Date: Tue, 04 May 2021 07:21:55 +0000
+Message-ID: <121663.patch.2c3d045bc31e@nixpkgs.nixlore.dev>
+In-Reply-To: <121663@nixpkgs.nixlore.dev>
+References: <121663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121663/commits/2c3d045bc31e7baab833b1d4adb553263e75fe2e
 X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #80535. Supersedes #83702.
-
-###### Motivation for this change
-The old version is broken in nixpkgs, because libjpeg got updated in the meantime.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121663
-base-commit: d4a45a48369541dd5ef4af7c2c48aaef4893f185
+ pkgs/applications/video/lightworks/default.nix | 13 ++++++++-----
+ pkgs/top-level/all-packages.nix                |  4 +---
+ 2 files changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/video/lightworks/default.nix b/pkgs/applications/video/lightworks/default.nix
+index 0312c34bf702..9fcf40ec0a5e 100644
+--- a/pkgs/applications/video/lightworks/default.nix
++++ b/pkgs/applications/video/lightworks/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchurl, dpkg, makeWrapper, buildFHSUserEnv
+ , gtk3, gdk-pixbuf, cairo, libjpeg_original, glib, pango, libGLU
+-, nvidia_cg_toolkit, zlib, openssl, portaudio
++, libGL, nvidia_cg_toolkit, zlib, openssl, libuuid , alsaLib, udev
+ }:
+ let
+   fullPath = lib.makeLibraryPath [
+@@ -11,22 +11,25 @@ let
+     libjpeg_original
+     glib
+     pango
++    libGL
+     libGLU
+     nvidia_cg_toolkit
+     zlib
+     openssl
+-    portaudio
++    libuuid
++    alsaLib
++    udev
+   ];
+ 
+   lightworks = stdenv.mkDerivation rec {
+-    version = "14.0.0";
++    version = "2021.2";
+     pname = "lightworks";
+ 
+     src =
+       if stdenv.hostPlatform.system == "x86_64-linux" then
+         fetchurl {
+-          url = "http://downloads.lwks.com/v14/lwks-14.0.0-amd64.deb";
+-          sha256 = "66eb9f9678d979db76199f1c99a71df0ddc017bb47dfda976b508849ab305033";
++          url = "https://cdn.lwks.com/releases/2021.2/lightworks_2021.2_r128258.deb";
++          sha256 = "sha256-IRzoysfGh/P+Xr50+cIjjaKuxdSzgCmJDICFtekfE3Y=";
+         }
+       else throw "${pname}-${version} is not supported on ${stdenv.hostPlatform.system}";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f2b1f27dac09..6de07ddc6985 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24412,9 +24412,7 @@ in
+ 
+   liferea = callPackage ../applications/networking/newsreaders/liferea { };
+ 
+-  lightworks = callPackage ../applications/video/lightworks {
+-    portaudio = portaudio2014;
+-  };
++  lightworks = callPackage ../applications/video/lightworks { };
+ 
+   lingot = callPackage ../applications/audio/lingot { };
+ 
