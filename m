@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/radicale: add settings option
-Date: Tue, 04 May 2021 08:24:01 +0000
-Message-ID: <120440.c831767612@nixpkgs.nixlore.dev>
-In-Reply-To: <120440@nixpkgs.nixlore.dev>
-References: <120440@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 101: htmldoc-1.8.29: 1 advisory [9.8]
+Date: Tue, 04 May 2021 09:41:43 +0000
+Message-ID: <120384.c831813967@nixpkgs.nixlore.dev>
+In-Reply-To: <120384@nixpkgs.nixlore.dev>
+References: <120384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120440#issuecomment-831767612
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120384#issuecomment-831813967
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From my point of view, this is ready now. Please test whether the hardening breaks your deployments (I documented the most common case in the release notes). Let me know if you think anything needs more documentation.
+Fixed by upstream: https://github.com/michaelrsweet/htmldoc/issues/423
+Upstream has not produced a new release with this fix, yet. I suppose a patch could be used if we need to get this patched up quickly.
