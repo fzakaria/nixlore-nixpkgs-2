@@ -1,17 +1,19 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BreakTimer
-Date: Tue, 04 May 2021 08:01:46 +0000
-Message-ID: <121600.c831755527@nixpkgs.nixlore.dev>
-In-Reply-To: <121600@nixpkgs.nixlore.dev>
-References: <121600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update ledger-autosync
+Date: Tue, 04 May 2021 08:04:59 +0000
+Message-ID: <121655.rc625584907@nixpkgs.nixlore.dev>
+In-Reply-To: <121655@nixpkgs.nixlore.dev>
+References: <121655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121600#issuecomment-831755527
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121655#discussion_r625584907
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running an electron app (and therefore a chrome instance) to get a reminder seems like overkill. You can achieve something similar by using ktimer (assuming you're using KDE) for a fraction of the memory.
+> diff --git a/pkgs/development/haskell-modules/patches/hledger-properly-escape-quotes-csv.patch b/pkgs/development/haskell-modules/patches/hledger-properly-escape-quotes-csv.patch
+> @@ -0,0 +1,15 @@
+> +diff --git a/hledger-lib/Hledger/Read/CsvReader.hs b/hledger-lib/Hledger/Read/CsvReader.hs
 
-Quick guide: https://blog.realhe.ro/improvised-pomodoro-technique-timer-on-kde-based-linux/
+This patch only includes the changed `CsvReader.hs` but no updated tests. How is this not an issue? You could also just `fetchpatch` the commit.
