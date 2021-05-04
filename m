@@ -1,34 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Do a number of no-op cleanups for cross and darwin
-Date: Tue, 04 May 2021 06:58:04 +0000
-Message-ID: <121654.c831723740@nixpkgs.nixlore.dev>
-In-Reply-To: <121654@nixpkgs.nixlore.dev>
-References: <121654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.markdown-it-py: 0.6.2 -> 1.0.0; python3Packages.jupytext: 1.11.0 -> 1.11.2
+Date: Tue, 04 May 2021 06:59:37 +0000
+Message-ID: <121648.r650914777@nixpkgs.nixlore.dev>
+In-Reply-To: <121648@nixpkgs.nixlore.dev>
+References: <121648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121654#issuecomment-831723740
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121648#pullrequestreview-650914777
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121654` at 4fcbfa94 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- darwin.binutilsNoLibc
-
-  4 packages built successfully:
-
-- binutilsNoLibc
-- darwin.ContactsPersistence
-- darwin.GameCenter
-- darwin.UIFoundation
-
---------
-
-Result of `nixpkgs-review pr 121654` at 4fcbfa94 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- binutilsNoLibc
+Lately we stop to add the coverage parts of the tests. This doesn't add value for us. There is no rule or guideline for that and depends on the maintainer's choice. Thus, don't consider it a blocker.
