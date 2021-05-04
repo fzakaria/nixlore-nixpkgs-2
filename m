@@ -1,32 +1,46 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.kmapper: fix tests
-Date: Tue, 04 May 2021 00:40:48 +0000
-Message-ID: <121639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.kmapper: fix tests
+Date: Tue, 04 May 2021 00:40:49 +0000
+Message-ID: <121639.patch.1ba9be42322b@nixpkgs.nixlore.dev>
+In-Reply-To: <121639@nixpkgs.nixlore.dev>
+References: <121639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121639/commits/1ba9be42322bbd0d57995ea7382eb4714fe4452f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 sdist wasn't distributing conftest.py
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121639
-base-commit: 5e177b16b1029385a065329ed73b29b0b624d6be
+ pkgs/development/python-modules/kmapper/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/kmapper/default.nix b/pkgs/development/python-modules/kmapper/default.nix
+index 6c173661084c..8859caaab5c9 100644
+--- a/pkgs/development/python-modules/kmapper/default.nix
++++ b/pkgs/development/python-modules/kmapper/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , scikitlearn
+ , numpy
+ , scipy
+@@ -17,9 +17,11 @@ buildPythonPackage rec {
+   pname = "kmapper";
+   version = "2.0.0";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "3708d889f96f6bbe89c52000dd9378ca4c35638180ff894b64ebbdfcfe62aab2";
++  src = fetchFromGitHub {
++    owner = "scikit-tda";
++    repo = "kepler-mapper";
++    rev = "v${version}";
++    sha256 = "0djm27si2bn18khrbb7rwhflc5ma6g9smhikhk5i1apwn5avm6l4";
+   };
+ 
+   propagatedBuildInputs = [
