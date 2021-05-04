@@ -1,76 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] breezy: 3.1.0 -> 3.2.0
-Date: Tue, 04 May 2021 10:53:54 +0000
-Message-ID: <121671.c831852592@nixpkgs.nixlore.dev>
-In-Reply-To: <121671@nixpkgs.nixlore.dev>
-References: <121671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.cabal2nix-latest: use unstable-YYYY-MM-DD format
+Date: Tue, 04 May 2021 10:56:09 +0000
+Message-ID: <121679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121671#issuecomment-831852592
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121679
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121671` at 3a3e05b5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is the preferred format for things fetched from git or similar that
+are not proper releases: https://nixos.org/manual/nixpkgs/stable/#sec-package-naming
 
-  13 packages built successfully:
+Also we should think about making name and attribute name more
+consistent: cabal2nix-latest -> cabal2nix-unstable
 
-- breezy (python38Packages.breezy)
-- cabal2nix
-- dep2nix
-- devpi-client
-- flatpak-builder
-- hydra-unstable
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- python38Packages.check-manifest
-- python39Packages.breezy
-- python39Packages.check-manifest
-- vcstool
+###### Motivation for this change
 
-  1 suggestion:
+###### Things done
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/breezy/default.nix:39:5:
-```
-   |
-39 |     license = licenses.gpl2;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 121671` at 3a3e05b5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  13 packages built successfully:
-
-- breezy (python38Packages.breezy)
-- cabal2nix
-- dep2nix
-- devpi-client
-- flatpak-builder
-- hydra-unstable
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- python38Packages.check-manifest
-- python39Packages.breezy
-- python39Packages.check-manifest
-- vcstool
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/breezy/default.nix:39:5:
-```
-   |
-39 |     license = licenses.gpl2;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121679
+base-commit: 648a5b14fb2bd10456e54e7ad9f596946877021a
