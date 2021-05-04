@@ -1,39 +1,55 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stutter: move overrides into configuration-common.nix
-Date: Tue, 04 May 2021 09:22:13 +0000
-Message-ID: <121669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stutter: move overrides into configuration-nix.nix
+Date: Tue, 04 May 2021 09:22:14 +0000
+Message-ID: <121669.patch.e753fdf7f44e@nixpkgs.nixlore.dev>
+In-Reply-To: <121669@nixpkgs.nixlore.dev>
+References: <121669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121669/commits/e753fdf7f44e69495199d5541c4a8134d1d4a297
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move necessary overrides into configuration-common.nix, so there's no
+Move necessary overrides into configuration-nix.nix, so there's no
 discrepancy between stutter and haskellPackages.stutter.
 
 However the build of stutter is still broken its dependency snipcheck
 doesn't build with the pandoc version we have.
-
-cc @nmattia who is upstream maintainer of `snipcheck` and `stutter`.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121669
-base-commit: 86c975b00c8111502c972b1aed16dc364f459dd6
+ pkgs/development/haskell-modules/configuration-nix.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix                        | 4 +---
+ 2 files changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 5063e81c1f45..3f0e21453947 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -841,4 +841,11 @@ self: super: builtins.intersectAttrs super {
+       export GHC_PACKAGE_PATH=$PWD/dist/package.conf.inplace/:$GHC_PACKAGE_PATH
+     '';
+   });
++
++  # tests need to execute the built executable
++  stutter = overrideCabal super.stutter (drv: {
++    preCheck = ''
++      export PATH=dist/build/stutter:$PATH
++    '' + (drv.preCheck or "");
++  });
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 04effbffbd3d..f426a8a84f8c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8665,9 +8665,7 @@ in
+ 
+   stunnel = callPackage ../tools/networking/stunnel { };
+ 
+-  stutter = haskell.lib.overrideCabal (haskell.lib.justStaticExecutables haskellPackages.stutter) (drv: {
+-    preCheck = "export PATH=dist/build/stutter:$PATH";
+-  });
++  stutter = haskell.lib.justStaticExecutables haskellPackages.stutter;
+ 
+   strongswan    = callPackage ../tools/networking/strongswan { };
+   strongswanTNC = strongswan.override { enableTNC = true; };
