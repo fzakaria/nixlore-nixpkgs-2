@@ -1,27 +1,33 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [20.09] nixUnstable: 2.4pre20210326_dd77f71 -> 2.4pre20210503_6d2553a; hydra-unstable: 2021-03-29 -> 2021-05-03
-Date: Tue, 04 May 2021 21:39:07 +0000
-Message-ID: <121739.rc626127071@nixpkgs.nixlore.dev>
-In-Reply-To: <121739.patch.3f10b5ee66cd@nixpkgs.nixlore.dev>
-References: <121739@nixpkgs.nixlore.dev> <121739.patch.3f10b5ee66cd@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_kicad-unstable:_2020-12-23_=E2=86=92_2021-05-04?=
+Date: Tue, 04 May 2021 21:39:09 +0000
+Message-ID: <121741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121739#discussion_r626127071
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121741
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -3842,6 +3856,33 @@ let
-> [...]
-> +    version = "0.003";
-> +    src = fetchurl {
-> +      url = "mirror://cpan/authors/id/L/LE/LEONT/Crypt-Passphrase-0.003.tar.gz";
-> +      sha256 = "685aa090f8179a86d6896212ccf8ccfde7a79cce857199bb14e2277a10d240ad";
-> +    };
-> +    meta = {
-> +      description = "A module for managing passwords in a cryptographically agile manner";
-> +      license = with lib.licenses; [ artistic1 gpl1Plus ];
+###### Motivation for this change
+Kicad unstable 2020-12-23 is extremely out of date
 
-Looks like release-20.09 doesn't have 276f91ec394f, so these commits will need to be modified by hand to reference `stdenv.lib` (or cherry-pick that commit...)
+###### Things done
+Run the update.sh script and test that it can still open my designs
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121741
+base-commit: 1083927067ebd11eac9ca18702edf01114909bde
