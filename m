@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/test-driver: Allow interactive testing on Wayland-only setups
-Date: Tue, 04 May 2021 14:24:57 +0000
-Message-ID: <121698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/test-driver: Allow interactive testing on Wayland-only setups
+Date: Tue, 04 May 2021 14:24:58 +0000
+Message-ID: <121698.patch.3c1a76611e17@nixpkgs.nixlore.dev>
+In-Reply-To: <121698@nixpkgs.nixlore.dev>
+References: <121698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121698/commits/3c1a76611e17d74322696c73496fae349ab96de7
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,23 +15,28 @@ Content-Transfer-Encoding: 8bit
 On my system I have XWayland disabled and therefore only WAYLAND_DISPLAY
 is set. This ensures that the graphical output will still be enabled on
 such setups (both Wayland and X11 are supported by the viewer).
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121698
-base-commit: a1b341da7e7ad76105c4dc02b495d64984f71266
+ nixos/lib/test-driver/test-driver.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index 7800a49e4107..270a5969cda5 100644
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -735,6 +735,7 @@ class Machine:
+         shell_path = os.path.join(self.state_dir, "shell")
+         self.shell_socket = create_socket(shell_path)
+ 
++        display_available = any(x in os.environ for x in ["DISPLAY", "WAYLAND_DISPLAY"])
+         qemu_options = (
+             " ".join(
+                 [
+@@ -744,7 +745,7 @@ class Machine:
+                     "-device virtio-serial",
+                     "-device virtconsole,chardev=shell",
+                     "-device virtio-rng-pci",
+-                    "-serial stdio" if "DISPLAY" in os.environ else "-nographic",
++                    "-serial stdio" if display_available else "-nographic",
+                 ]
+             )
+             + " "
