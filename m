@@ -1,27 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-sam-cli, docker-compose: add to python3Packages
-Date: Tue, 04 May 2021 19:21:47 +0000
-Message-ID: <121716.rc626043281@nixpkgs.nixlore.dev>
-In-Reply-To: <121716.rc626042699@nixpkgs.nixlore.dev>
-References: <121716@nixpkgs.nixlore.dev> <121716.rc626042699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dendrite: use umask and chmod to protect configuration
+Date: Tue, 04 May 2021 19:21:52 +0000
+Message-ID: <121728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121716#discussion_r626043281
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121728
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aws-sam-cli/default.nix b/pkgs/development/python-modules/aws-sam-cli/default.nix
-> @@ -1,21 +1,36 @@
-> [...]
-> +, requests
-> +, serverlessrepo
-> +, tomlkit
-> +, watchdog
->  }:
->  
-> -python3.pkgs.buildPythonApplication rec {
-> +buildPythonPackage rec {
+Also, we can use envsubst even if no environmentFile is defined.
 
-aws (at least in the past) has been very "pin happy", and generally is a monumental PITA to get it to play nicely with other modules.
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/109561#discussion_r625889153
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I couldn't test this because the module is lacking tests and I don't use it personally. The tests need to be added!!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121728
+base-commit: 2172439ffa068180afc0f7cec33abd942451c4f2
