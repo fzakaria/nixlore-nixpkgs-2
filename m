@@ -1,36 +1,34 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] netdata: 1.29.3 -> 1.30.1
-Date: Tue, 04 May 2021 18:06:47 +0000
-Message-ID: <121724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/netadata: add required packages
+Date: Tue, 04 May 2021 18:06:48 +0000
+Message-ID: <121724.patch.9aad915539a0@nixpkgs.nixlore.dev>
+In-Reply-To: <121724@nixpkgs.nixlore.dev>
+References: <121724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121724/commits/9aad915539a054809b75fbad2c9e52986232df98
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update netdata to version `1.30.1`
-Added required packages - `ip` and `virsh` needed to script `collectors/cgroups.plugin/cgroup-network-helper.sh`
-Update capabilities.
-Added patch to fix network interfaces detection when using virsh.
-
-cc @Mic92
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121724
-base-commit: 8e72457f860f2544ad3c494f8b9178f17e42d42e
+ nixos/modules/services/monitoring/netdata.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+index 007024c04ce5..a6ecc2a566ca 100644
+--- a/nixos/modules/services/monitoring/netdata.nix
++++ b/nixos/modules/services/monitoring/netdata.nix
+@@ -149,8 +149,9 @@ in {
+       description = "Real time performance monitoring";
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+-      path = (with pkgs; [ curl gawk which ]) ++ lib.optional cfg.python.enable
+-        (pkgs.python3.withPackages cfg.python.extraPackages);
++      path = (with pkgs; [ curl gawk iproute2 which ])
++        ++ lib.optional cfg.python.enable (pkgs.python3.withPackages cfg.python.extraPackages)
++        ++ lib.optional config.virtualisation.libvirtd.enable (config.virtualisation.libvirtd.package);
+       environment = {
+         PYTHONPATH = "${cfg.package}/libexec/netdata/python.d/python_modules";
+       } // lib.optionalAttrs (!cfg.enableAnalyticsReporting) {
