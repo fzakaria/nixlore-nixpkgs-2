@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] mercurial: 5.6 -> 5.8, oxidize
-Date: Tue, 04 May 2021 11:42:25 +0000
-Message-ID: <121611.c831877881@nixpkgs.nixlore.dev>
-In-Reply-To: <121611@nixpkgs.nixlore.dev>
-References: <121611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perceptualdiff: fix darwin support
+Date: Tue, 04 May 2021 11:45:00 +0000
+Message-ID: <121646.c831879116@nixpkgs.nixlore.dev>
+In-Reply-To: <121646@nixpkgs.nixlore.dev>
+References: <121646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121611#issuecomment-831877881
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121646#issuecomment-831879116
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @maralorn
+Looks good to me.
