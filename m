@@ -1,31 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zigpy-znp: 0.4.0 -> 0.5.1
-Date: Tue, 04 May 2021 23:29:25 +0000
-Message-ID: <121743.c832314381@nixpkgs.nixlore.dev>
-In-Reply-To: <121743@nixpkgs.nixlore.dev>
-References: <121743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] thunderbird, thunderbird-bin: 78.10.0 -> 78.10.1
+Date: Tue, 04 May 2021 23:35:51 +0000
+Message-ID: <121748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121743#issuecomment-832314381
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121748
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121743` at 40ee5076 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages built successfully:
+- Moderate security fix (Windows only)
+- Other update
 
-- home-assistant
-- python38Packages.zigpy-znp
-- python39Packages.zigpy-znp
+https://www.thunderbird.net/en-US/thunderbird/78.10.1/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2021-19/
 
---------
+###### Things done
 
-Result of `nixpkgs-review pr 121743` at 40ee5076 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  3 packages built successfully:
-
-- home-assistant
-- python38Packages.zigpy-znp
-- python39Packages.zigpy-znp
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121748
+base-commit: 54d0d2b43b5d0b7ee21c30a99012162ecab3f931
