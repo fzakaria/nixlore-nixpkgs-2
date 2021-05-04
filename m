@@ -1,10 +1,12 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "Lucas Savva" <lucas@m1cr0man.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/acme: Ensure certs are always protected
-Date: Tue, 04 May 2021 23:40:47 +0000
-Message-ID: <121750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/acme: Ensure certs are always protected
+Date: Tue, 04 May 2021 23:40:48 +0000
+Message-ID: <121750.patch.083aba4f83b1@nixpkgs.nixlore.dev>
+In-Reply-To: <121750@nixpkgs.nixlore.dev>
+References: <121750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121750/commits/083aba4f83b105c30a1386bdb214cb6c85e119e6
 X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,49 +17,131 @@ and removed any unnecessary chmod/chown/chgrp commands.
 The test suite already partially covered permissions
 checking but I added an extra check for the selfsigned
 cert permissions.
-
-For context, these are the permissions applied by lego/minica with the UMask set but not any of the chmods:
-```
-selfsigned out:
--rw------- 1 acme nginx 1176 May  4 20:40 cert.pem
--rw------- 1 acme nginx 1200 May  4 20:40 chain.pem
--rw-r----- 1 acme nginx 2376 May  4 20:40 fullchain.pem
--rw-r----- 1 acme nginx 4055 May  4 20:40 full.pem
--rw------- 1 acme nginx 1679 May  4 20:40 key.pem
-accounts:
-drwx------ 3 acme nginx 4096 May  4 20:13 acme.test
-certificates:
--rw------- 1 acme nginx 2233 May  4 20:13 a.example.test.crt
--rw------- 1 acme nginx 1208 May  4 20:13 a.example.test.issuer.crt
--rw------- 1 acme nginx  149 May  4 20:13 a.example.test.json
--rw------- 1 acme nginx  227 May  4 20:13 a.example.test.key
--rw-r--r-- 1 acme nginx   21 May  4 20:13 domainhash.txt
-out:
-lrwxrwxrwx 1 acme nginx   13 May  4 20:13 cert.pem -> fullchain.pem
--rw------- 1 acme nginx 1208 May  4 20:13 chain.pem
--rw------- 1 acme nginx 2233 May  4 20:13 fullchain.pem
--rw-r----- 1 acme nginx 2460 May  4 20:13 full.pem
--rw------- 1 acme nginx  227 May  4 20:13 key.pem
--rw-r--r-- 1 acme nginx    0 May  4 20:13 renewed
-```
-We use group access to control access to the certs in other services, so the module will apply a chmod 640 to the out directory.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121750
-base-commit: e9d4e7fc5fb5f625312ffe31b9821af24b06df51
+ nixos/modules/security/acme.nix | 16 ++++++++++------
+ nixos/tests/acme.nix            | 24 +++++++++++++++++-------
+ 2 files changed, 27 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+index eb3599b924d7..a9e63f7837ea 100644
+--- a/nixos/modules/security/acme.nix
++++ b/nixos/modules/security/acme.nix
+@@ -46,6 +46,7 @@ let
+     serviceConfig = commonServiceConfig // {
+       StateDirectory = "acme/.minica";
+       BindPaths = "/var/lib/acme/.minica:/tmp/ca";
++      UMask = 0077;
+     };
+ 
+     # Working directory will be /tmp
+@@ -54,8 +55,6 @@ let
+         --ca-key ca/key.pem \
+         --ca-cert ca/cert.pem \
+         --domains selfsigned.local
+-
+-      chmod 600 ca/*
+     '';
+   };
+ 
+@@ -196,6 +195,7 @@ let
+ 
+       serviceConfig = commonServiceConfig // {
+         Group = data.group;
++        UMask = 0027;
+ 
+         StateDirectory = "acme/${cert}";
+ 
+@@ -220,10 +220,12 @@ let
+         cat cert.pem chain.pem > fullchain.pem
+         cat key.pem fullchain.pem > full.pem
+ 
+-        chmod 640 *
+-
+         # Group might change between runs, re-apply it
+         chown 'acme:${data.group}' *
++
++        # Default permissions make the files unreadable by group + anon
++        # Need to be readable by group
++        chmod 640 *
+       '';
+     };
+ 
+@@ -340,8 +342,6 @@ let
+         fi
+ 
+         mv domainhash.txt certificates/
+-        chmod 640 certificates/*
+-        chmod -R u=rwX,g=,o= accounts/*
+ 
+         # Group might change between runs, re-apply it
+         chown 'acme:${data.group}' certificates/*
+@@ -357,6 +357,10 @@ let
+           ln -sf fullchain.pem out/cert.pem
+           cat out/key.pem out/fullchain.pem > out/full.pem
+         fi
++
++        # By default group will have no access to the cert files.
++        # This chmod will fix that.
++        chmod 640 out/*
+       '';
+     };
+   };
+diff --git a/nixos/tests/acme.nix b/nixos/tests/acme.nix
+index 6f98b0da3780..2b6b194c4392 100644
+--- a/nixos/tests/acme.nix
++++ b/nixos/tests/acme.nix
+@@ -330,30 +330,38 @@ in import ./make-test-python.nix ({ lib, ... }: {
+ 
+       with subtest("Can request certificate with HTTPS-01 challenge"):
+           webserver.wait_for_unit("acme-finished-a.example.test.target")
+-          check_fullchain(webserver, "a.example.test")
+-          check_issuer(webserver, "a.example.test", "pebble")
+-          check_connection(client, "a.example.test")
+ 
+       with subtest("Certificates and accounts have safe + valid permissions"):
+           group = "${nodes.webserver.config.security.acme.certs."a.example.test".group}"
+           webserver.succeed(
+-              f"test $(stat -L -c \"%a %U %G\" /var/lib/acme/a.example.test/* | tee /dev/stderr | grep '640 acme {group}' | wc -l) -eq 5"
++              f"test $(stat -L -c '%a %U %G' /var/lib/acme/a.example.test/*.pem | tee /dev/stderr | grep '640 acme {group}' | wc -l) -eq 5"
+           )
+           webserver.succeed(
+-              f"test $(stat -L -c \"%a %U %G\" /var/lib/acme/.lego/a.example.test/**/* | tee /dev/stderr | grep '640 acme {group}' | wc -l) -eq 5"
++              f"test $(stat -L -c '%a %U %G' /var/lib/acme/.lego/a.example.test/**/a.example.test* | tee /dev/stderr | grep '600 acme {group}' | wc -l) -eq 4"
+           )
+           webserver.succeed(
+-              f"test $(stat -L -c \"%a %U %G\" /var/lib/acme/a.example.test | tee /dev/stderr | grep '750 acme {group}' | wc -l) -eq 1"
++              f"test $(stat -L -c '%a %U %G' /var/lib/acme/a.example.test | tee /dev/stderr | grep '750 acme {group}' | wc -l) -eq 1"
+           )
+           webserver.succeed(
+-              f"test $(find /var/lib/acme/accounts -type f -exec stat -L -c \"%a %U %G\" {{}} \\; | tee /dev/stderr | grep -v '600 acme {group}' | wc -l) -eq 0"
++              f"test $(find /var/lib/acme/accounts -type f -exec stat -L -c '%a %U %G' {{}} \\; | tee /dev/stderr | grep -v '600 acme {group}' | wc -l) -eq 0"
+           )
+ 
++      with subtest("Certs are accepted by web server"):
++          webserver.succeed("systemctl start nginx.service")
++          check_fullchain(webserver, "a.example.test")
++          check_issuer(webserver, "a.example.test", "pebble")
++          check_connection(client, "a.example.test")
++
++      # Selfsigned certs tests happen late so we aren't fighting the system init triggering cert renewal
+       with subtest("Can generate valid selfsigned certs"):
+           webserver.succeed("systemctl clean acme-a.example.test.service --what=state")
+           webserver.succeed("systemctl start acme-selfsigned-a.example.test.service")
+           check_fullchain(webserver, "a.example.test")
+           check_issuer(webserver, "a.example.test", "minica")
++          # Check selfsigned permissions
++          webserver.succeed(
++              f"test $(stat -L -c '%a %U %G' /var/lib/acme/a.example.test/*.pem | tee /dev/stderr | grep '640 acme {group}' | wc -l) -eq 5"
++          )
+           # Will succeed if nginx can load the certs
+           webserver.succeed("systemctl start nginx-config-reload.service")
+ 
+@@ -376,6 +384,8 @@ in import ./make-test-python.nix ({ lib, ... }: {
+           webserver.wait_for_unit("acme-finished-a.example.test.target")
+           check_connection_key_bits(client, "a.example.test", "384")
+           webserver.succeed("grep testing /var/lib/acme/a.example.test/test")
++          # Clean to remove the testing file (and anything else messy we did)
++          webserver.succeed("systemctl clean acme-a.example.test.service --what=state")
+ 
+       with subtest("Correctly implements OCSP stapling"):
+           switch_to(webserver, "ocsp-stapling")
