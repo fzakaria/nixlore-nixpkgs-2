@@ -1,41 +1,44 @@
-From: "regnat" <rg@regnat.ovh>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] hydraUnstable: 2021-03-29 -> 2021-04-29
-Date: Tue, 04 May 2021 21:27:40 +0000
-Message-ID: <121739.patch.f08c8dc7899e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] perlPackages.CryptArgon2: init at 0.010
+Date: Tue, 04 May 2021 21:27:41 +0000
+Message-ID: <121739.patch.bf30a5d4d586@nixpkgs.nixlore.dev>
 In-Reply-To: <121739@nixpkgs.nixlore.dev>
 References: <121739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121739/commits/f08c8dc7899e1d3deff137d7622e6df2e2deb04a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121739/commits/bf30a5d4d586dc4b72573c6ee55bc76ce76eab22
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required to work with the latest nixUnstable
-
-(cherry picked from commit bdc95ab29eaaf4efaf2ae1170cb6458f00a41bab)
+(cherry picked from commit ded288a97978943319bd066f284aea40c2f27bbe)
 ---
- pkgs/development/tools/misc/hydra/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/development/tools/misc/hydra/default.nix b/pkgs/development/tools/misc/hydra/default.nix
-index 94176ed95ce7..3f8a30c87260 100644
---- a/pkgs/development/tools/misc/hydra/default.nix
-+++ b/pkgs/development/tools/misc/hydra/default.nix
-@@ -24,12 +24,12 @@
-   # so when having an older version, `pkgs.hydra-migration` should be deployed first.
- 
-   hydra-unstable = callPackage ./common.nix {
--    version = "2021-03-10";
-+    version = "2021-04-29";
-     src = fetchFromGitHub {
-       owner = "NixOS";
-       repo = "hydra";
--      rev = "930f05c38eeac63ad6c3e3250de2667e2df2e96e";
--      sha256 = "06s2lg119p96i1j4rdbg3z097n25bgvq8ljdn4vcwcw3yz0lnswm";
-+      rev = "6047b1dd04d44acff9343b6b971ab609b73099d5";
-+      sha256 = "sha256-E7JOHhSd4gIzE6FvSZVMxZE9WagbBkrfZVoibkanaYE=";
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 8258fbf8c5dc..48e764fd96bd 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -3683,6 +3683,20 @@ let
      };
-     nix = nixFlakes;
+   };
  
++  CryptArgon2 = perlPackages.buildPerlModule {
++    pname = "Crypt-Argon2";
++    version = "0.010";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/L/LE/LEONT/Crypt-Argon2-0.010.tar.gz";
++      sha256 = "3ea1c006f10ef66fd417e502a569df15c4cc1c776b084e35639751c41ce6671a";
++    };
++    nativeBuildInputs = [ pkgs.ld-is-cc-hook ];
++    meta = {
++      description = "Perl interface to the Argon2 key derivation functions";
++      license = stdenv.lib.licenses.cc0;
++    };
++  };
++
+   CryptBlowfish = buildPerlPackage {
+     pname = "Crypt-Blowfish";
+     version = "2.14";
