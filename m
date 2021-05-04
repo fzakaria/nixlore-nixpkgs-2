@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: move "unstable" from version to pname
-Date: Tue, 04 May 2021 01:00:06 +0000
-Message-ID: <110442.c831627306@nixpkgs.nixlore.dev>
-In-Reply-To: <110442@nixpkgs.nixlore.dev>
-References: <110442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: module mautrix-* new service to handle all mautrix services
+Date: Tue, 04 May 2021 07:05:30 +0000
+Message-ID: <110404.c831727025@nixpkgs.nixlore.dev>
+In-Reply-To: <110404@nixpkgs.nixlore.dev>
+References: <110404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110442#issuecomment-831627306
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110404#issuecomment-831727025
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/brainstorming-for-rfc-pname-and-version/12873/1
+Closing this as #114419 has a better approach
