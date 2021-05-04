@@ -1,35 +1,47 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvirt: add enableGlusterfs option
-Date: Tue, 04 May 2021 23:40:27 +0000
-Message-ID: <121749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvirt: add enableGlusterfs option
+Date: Tue, 04 May 2021 23:40:28 +0000
+Message-ID: <121749.patch.063e8ee5cf5b@nixpkgs.nixlore.dev>
+In-Reply-To: <121749@nixpkgs.nixlore.dev>
+References: <121749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121749/commits/063e8ee5cf5bdedab45b877eb6ba57299a8bac32
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Necessary for native access to glusterfs volumes.
-
-https://libvirt.org/storage.html#StorageBackendGluster
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121749
-base-commit: d8ac07dd6b0db89172643af973d1d4a627e0ede3
+ pkgs/development/libraries/libvirt/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+index ea4b40c3c891..28b67a801989 100644
+--- a/pkgs/development/libraries/libvirt/default.nix
++++ b/pkgs/development/libraries/libvirt/default.nix
+@@ -9,6 +9,7 @@
+ , enableXen ? false, xen ? null
+ , enableIscsi ? false, openiscsi
+ , enableCeph ? false, ceph
++, enableGlusterfs ? false, glusterfs
+ }:
+ 
+ with lib;
+@@ -72,6 +73,8 @@ in stdenv.mkDerivation rec {
+     openiscsi
+   ] ++ optionals enableCeph [
+     ceph
++  ] ++ optionals enableGlusterfs [
++    glusterfs
+   ] ++ optionals stdenv.isDarwin [
+     libiconv gmp
+   ];
+@@ -119,6 +122,7 @@ in stdenv.mkDerivation rec {
+     "-Dsecdriver_apparmor=enabled"
+     "-Dnumad=enabled"
+     "-Dstorage_disk=enabled"
++    (opt "glusterfs" enableGlusterfs)
+     (opt "storage_rbd" enableCeph)
+   ] ++ optionals stdenv.isDarwin [
+     "-Dinit_script=none"
