@@ -1,31 +1,31 @@
-From: "talw" <talw@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cereal: add patch for CVE-2020-11105
-Date: Tue, 04 May 2021 06:49:14 +0000
-Message-ID: <121574.rc625544039@nixpkgs.nixlore.dev>
-In-Reply-To: <121574.rc625154997@nixpkgs.nixlore.dev>
-References: <121574@nixpkgs.nixlore.dev> <121574.rc625154997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.markdown-it-py: 0.6.2 -> 1.0.0; python3Packages.jupytext: 1.11.0 -> 1.11.2
+Date: Tue, 04 May 2021 06:49:23 +0000
+Message-ID: <121648.rc625544253@nixpkgs.nixlore.dev>
+In-Reply-To: <121648.patch.43c68b0aa17d@nixpkgs.nixlore.dev>
+References: <121648@nixpkgs.nixlore.dev> <121648.patch.43c68b0aa17d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121574#discussion_r625544039
-X-GitHub-Login: talw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121648#discussion_r625544253
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cereal/default.nix b/pkgs/development/libraries/cereal/default.nix
-> @@ -12,7 +12,20 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/pytest-regressions/default.nix b/pkgs/development/python-modules/pytest-regressions/default.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +    # https://nvd.nist.gov/vuln/detail/CVE-2020-11105
-> +    # serialized std::shared_ptr variables cannot always be expected to
-> +    # serialize back into their original values. This can have any number of
-> +    # consequences, depending on the context within which this manifests.
-> +    (fetchpatch {
-> +      name = "CVE-2020-11105.patch";
-> +      url =
-> +        "https://github.com/USCiLab/cereal/commit/3e8b9cab82dc4a596dc3bcfe7437946395ad782b.patch";
+> +  pname = "pytest-regressions";
+> +  version = "2.2.0";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "15a71f77cb266dd4ca94331abe4c339ad056b2b2175e47442711c98cf6d65716";
+> +  };
+> +  patches = [
 
-Thanks @SuperSandro2000 
+```suggestion
+  };
 
-It is probably a `nixfmt` quirk due to line length limit.
-
-Applied your suggestion.
+  patches = [
+```
