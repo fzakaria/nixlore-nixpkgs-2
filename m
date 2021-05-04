@@ -1,39 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfce4-clipman-plugin: 1.6.1 -> 1.6.2
-Date: Tue, 04 May 2021 17:49:34 +0000
-Message-ID: <121721.c832127420@nixpkgs.nixlore.dev>
-In-Reply-To: <121721@nixpkgs.nixlore.dev>
-References: <121721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: 1.15.1 -> 1.16.0
+Date: Tue, 04 May 2021 17:57:29 +0000
+Message-ID: <121723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121721#issuecomment-832127420
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121723
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121721` at 42a024f1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+###### Things done
 
-- xfce.xfce4-clipman-plugin (xfce.xfce4_clipman_plugin)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near lib/attrsets.nix:362:7:
-```
-    |
-362 |       value = f name (catAttrs name sets);
-    |       ^
-```
---------
-
-Result of `nixpkgs-review pr 121721` at 42a024f1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- xfce.xfce4-clipman-plugin (xfce.xfce4_clipman_plugin)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121723
+base-commit: 2b4b20a4b58fc2ecd0d26d84b6d4ef9c60c7cd65
