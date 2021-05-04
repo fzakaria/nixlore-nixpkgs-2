@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixUnstable: pre20210326_dd77f71 -> pre20210429_d15a196
-Date: Tue, 04 May 2021 14:19:29 +0000
-Message-ID: <121263.c831979247@nixpkgs.nixlore.dev>
-In-Reply-To: <121263@nixpkgs.nixlore.dev>
-References: <121263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _1password-gui: 8.0.30 -> 8.0.33-53.BETA
+Date: Tue, 04 May 2021 14:39:48 +0000
+Message-ID: <121378.c831994112@nixpkgs.nixlore.dev>
+In-Reply-To: <121378@nixpkgs.nixlore.dev>
+References: <121378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121263#issuecomment-831979247
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121378#issuecomment-831994112
+X-GitHub-Login: savannidgerinel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/tweag-nix-dev-update-11/12886/1
+I don't recall how 1Password looks for the Keyring Helper, and I'm on vacation this week. I won't be able to dig into the code until I return, but I'll check with my co-workers.
