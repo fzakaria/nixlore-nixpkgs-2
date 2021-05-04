@@ -1,37 +1,36 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mutt: 2.0.6 -> 2.0.7
-Date: Tue, 04 May 2021 20:49:08 +0000
-Message-ID: <121735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mutt: 2.0.6 -> 2.0.7
+Date: Tue, 04 May 2021 20:49:09 +0000
+Message-ID: <121735.patch.475abc472b77@nixpkgs.nixlore.dev>
+In-Reply-To: <121735@nixpkgs.nixlore.dev>
+References: <121735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121735/commits/475abc472b779a8a88e63ebfdbb7dfc9c72e7b6b
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://gitlab.com/muttmua/mutt/-/tags/mutt-2-0-7-rel
-
-http://www.mutt.org/ has the following announcement
-
-> Mutt 2.0.7 was released on May 4, 2021. This is a bug-fix release, fixing a $imap_qresync VANISHED handling bug, a crash when using an encrypted -H template file, and a couple other small issues.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121735
-base-commit: 1b1d7e93dc85faf2e271291aff14f03d80f96460
+ pkgs/applications/networking/mailreaders/mutt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
+index 27c06c95d993..b5f938b264ec 100644
+--- a/pkgs/applications/networking/mailreaders/mutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
+@@ -27,11 +27,11 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "mutt";
+-  version = "2.0.6";
++  version = "2.0.7";
+ 
+   src = fetchurl {
+     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
+-    sha256 = "165mpivdhvhavglykwlz0hss2akxd6i6l40rgxs29mjzi52irqw1";
++    sha256 = "sha256-lXaIxqUhVhmS1PLyfPn+sjnHxsAELGBhwOR0p90mzJE=";
+   };
+ 
+   patches = optional smimeSupport (fetchpatch {
