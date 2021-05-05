@@ -1,30 +1,34 @@
-From: "mtetreault" <mtetreault@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] segger-jlink: init at 7.20
-Date: Wed, 05 May 2021 18:29:19 +0000
-Message-ID: <121601.rc626802868@nixpkgs.nixlore.dev>
-In-Reply-To: <121601.patch.565445ecb7c0@nixpkgs.nixlore.dev>
-References: <121601@nixpkgs.nixlore.dev> <121601.patch.565445ecb7c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.drf-jwt: init at 1.19.0
+Date: Wed, 05 May 2021 18:29:29 +0000
+Message-ID: <121825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121601#discussion_r626802868
-X-GitHub-Login: mtetreault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121825
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/segger-jlink/default.nix b/pkgs/development/tools/misc/segger-jlink/default.nix
-> @@ -0,0 +1,128 @@
-> [...]
-> +  buildInputs = [ qt4 libudev ];
-> +
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    # Install all files to JLink first
-> +    mkdir -p $out/JLink
+###### Motivation for this change
+closes https://github.com/NixOS/nixpkgs/pull/120957
 
-You could create both folder at the same time.
+###### Things done
 
-```
-$ mkdir -p $out/{Jlink,bin}
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @critbase @ivegotasthma
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121825
+base-commit: 8a0c5da648702f4620e3a2926f48b38dd1d86562
