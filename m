@@ -1,34 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] python3Packages.johnnycanencrypt: fix build
-Date: Wed, 05 May 2021 18:15:31 +0000
-Message-ID: <121822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.johnnycanencrypt: fix build
+Date: Wed, 05 May 2021 18:15:32 +0000
+Message-ID: <121822.patch.ae3f845c938c@nixpkgs.nixlore.dev>
+In-Reply-To: <121822@nixpkgs.nixlore.dev>
+References: <121822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121822/commits/ae3f845c938cfef8df189e72a774804a3bfb5487
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Fix regression from #111487
-
-cc @Ericson2314
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121822
-base-commit: 1ae6d3d02ffab3b33093f966bcd9d2136c2bd500
+ pkgs/development/python-modules/johnnycanencrypt/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/johnnycanencrypt/default.nix b/pkgs/development/python-modules/johnnycanencrypt/default.nix
+index 460b0cddf616..d2d4719dab4b 100644
+--- a/pkgs/development/python-modules/johnnycanencrypt/default.nix
++++ b/pkgs/development/python-modules/johnnycanencrypt/default.nix
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+ 
+   cargoSha256 = "0ifvpdizcdp2c5x2x2j1bhhy5a75q0pk7a63dmh52mlpmh45fy6r";
+ 
+-  LIBCLANG_PATH = llvmPackages.libclang + "/lib";
++  LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
+ 
+   propagatedBuildInputs = [
+     requests
