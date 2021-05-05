@@ -1,15 +1,20 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sd_image_raspberrypi4: Remove, as planned initially
-Date: Wed, 05 May 2021 22:26:32 +0000
-Message-ID: <121834.c833090024@nixpkgs.nixlore.dev>
-In-Reply-To: <121834@nixpkgs.nixlore.dev>
-References: <121834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.motioneye-client: init at 0.3.6
+Date: Wed, 05 May 2021 22:27:06 +0000
+Message-ID: <121856.c833090262@nixpkgs.nixlore.dev>
+In-Reply-To: <121856@nixpkgs.nixlore.dev>
+References: <121856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121834#issuecomment-833090024
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121856#issuecomment-833090262
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr Did you also test the 8 GiB version as I remember to have issues with it in the (recent) past with mainline?
+Result of `nixpkgs-review pr 121856` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.motioneye-client
+- python39Packages.motioneye-client
