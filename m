@@ -1,84 +1,72 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.drf-jwt: init at 1.19.0
-Date: Wed, 05 May 2021 18:29:30 +0000
-Message-ID: <121825.patch.4aa6396a6fa5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.djangorestframework-jwt: make an alias of drf-jwt
+Date: Wed, 05 May 2021 18:29:31 +0000
+Message-ID: <121825.patch.0c5385626fd4@nixpkgs.nixlore.dev>
 In-Reply-To: <121825@nixpkgs.nixlore.dev>
 References: <121825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121825/commits/4aa6396a6fa593e591ae29eb0a88820d1a37dd9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121825/commits/0c5385626fd42ca9fc114dfdb7bc8cfefca83576
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+As per https://github.com/jpadilla/django-rest-framework-jwt/issues/484,
+the latter is a drop-in replacement of the former, while the former is
+unmaintained.
 ---
- .../python-modules/drf-jwt/default.nix        | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/drf-jwt/default.nix
+ .../djangorestframework-jwt/default.nix       | 30 -------------------
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 2 files changed, 1 insertion(+), 31 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/djangorestframework-jwt/default.nix
 
-diff --git a/pkgs/development/python-modules/drf-jwt/default.nix b/pkgs/development/python-modules/drf-jwt/default.nix
-new file mode 100644
-index 000000000000..ad3edc59246d
---- /dev/null
-+++ b/pkgs/development/python-modules/drf-jwt/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pyjwt
-+, djangorestframework
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "drf-jwt";
-+  version = "1.19.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Styria-Digital";
-+    repo = "django-rest-framework-jwt";
-+    rev = version;
-+    sha256 = "012rmm25w5gvkzi4lyyhn47y1n6g68q9gasga2mkv9i6mn8n4kp7";
-+  };
-+
-+  propagatedBuildInputs = [
-+    pyjwt
-+    djangorestframework
-+  ];
-+
-+  # requires setting up a django instance
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "rest_framework_jwt"
-+    "rest_framework_jwt.blacklist"
-+    # require setting DJANGO_SETTINGS_MODULE
-+    # "rest_framework_jwt.authentication"
-+    # "rest_framework_jwt.blacklist.views"
-+    # "rest_framework_jwt.settings"
-+    # "rest_framework_jwt.utils"
-+    # "rest_framework_jwt.views"
-+  ];
-+
-+  meta = with lib; {
-+    description = "JSON Web Token based authentication for Django REST framework";
-+    homepage = "https://github.com/Styria-Digital/django-rest-framework-jwt";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ dotlambda ];
-+  };
-+}
+diff --git a/pkgs/development/python-modules/djangorestframework-jwt/default.nix b/pkgs/development/python-modules/djangorestframework-jwt/default.nix
+deleted file mode 100644
+index 643218242d79..000000000000
+--- a/pkgs/development/python-modules/djangorestframework-jwt/default.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{ lib
+-, fetchPypi
+-, django
+-, pyjwt
+-, djangorestframework
+-, buildPythonPackage
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "djangorestframework-jwt";
+-  version = "1.11.0";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "19rng6v1sw14mbjp5cplnrgxjnhlj8faalfw02iihi9s5w1k7zjy";
+-  };
+-
+-  propagatedBuildInputs = [ pyjwt django djangorestframework ];
+-
+-  # ./runtests.py fails because the project must be tested against a django
+-  # installation, there are missing database tables for User, that don't exist.
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "JSON Web Token Authentication support for Django REST Framework";
+-    homepage = "https://github.com/GetBlimp/django-rest-framework-jwt";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.ivegotasthma ];
+-  };
+-}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 19d2a40dce68..9b80ce8dba51 100644
+index 9b80ce8dba51..1e87abed0386 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2044,6 +2044,8 @@ in {
+@@ -1928,7 +1928,7 @@ in {
  
-   dpkt = callPackage ../development/python-modules/dpkt { };
+   djangorestframework = callPackage ../development/python-modules/djangorestframework { };
  
-+  drf-jwt = callPackage ../development/python-modules/drf-jwt { };
-+
-   drf-nested-routers = callPackage ../development/python-modules/drf-nested-routers { };
+-  djangorestframework-jwt = callPackage ../development/python-modules/djangorestframework-jwt { };
++  djangorestframework-jwt = self.drf-jwt;
  
-   drf-yasg = callPackage ../development/python-modules/drf-yasg { };
+   djangorestframework-simplejwt = callPackage ../development/python-modules/djangorestframework-simplejwt { };
+ 
