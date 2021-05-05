@@ -1,35 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] matrix-synapse: 1.32.2 -> 1.33.1
-Date: Wed, 05 May 2021 14:21:31 +0000
-Message-ID: <121805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] matrix-synapse: 1.32.2 -> 1.33.0
+Date: Wed, 05 May 2021 14:21:32 +0000
+Message-ID: <121805.patch.cf7192dcec28@nixpkgs.nixlore.dev>
+In-Reply-To: <121805@nixpkgs.nixlore.dev>
+References: <121805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121805/commits/cf7192dcec28dbd7f68cdd530b8430030f0fbe83
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-ChangeLog: https://github.com/matrix-org/synapse/releases/tag/v1.33.0, https://github.com/matrix-org/synapse/releases/tag/v1.33.1
-
-Already running it on my server, but let's wait a bit with merging though given what happened to 1.32 :)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+ChangeLog: https://github.com/matrix-org/synapse/releases/tag/v1.33.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121805
-base-commit: 9ba09d80e1d6b302f97fe75fd419192b67bf50ec
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index b54ad76e8f7d..e8f00fb815c3 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -12,11 +12,11 @@ let
+ in
+ buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.32.2";
++  version = "1.33.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-Biwj/zORBsU8XvpMMlSjR3Nqx0q1LqaSX/vX+UDeXI8=";
++    sha256 = "sha256-CjXT//yaBFeJwWayWZP2WKHh2yxvy9YkudLUutaTz3c=";
+   };
+ 
+   patches = [
