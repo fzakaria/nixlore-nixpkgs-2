@@ -1,22 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] androidStudioPackages.{stable,beta,canary}: update
-Date: Wed, 05 May 2021 06:14:43 +0000
-Message-ID: <121771.c832439446@nixpkgs.nixlore.dev>
-In-Reply-To: <121771@nixpkgs.nixlore.dev>
-References: <121771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minipro: init at 0.5
+Date: Wed, 05 May 2021 06:18:56 +0000
+Message-ID: <121766.rc626276063@nixpkgs.nixlore.dev>
+In-Reply-To: <121766.patch.ffaa5312395e@nixpkgs.nixlore.dev>
+References: <121766@nixpkgs.nixlore.dev> <121766.patch.ffaa5312395e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121771#issuecomment-832439446
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121766#discussion_r626276063
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121771` at 05979876 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/minipro/default.nix b/pkgs/tools/misc/minipro/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  makeFlags = [ "DESTDIR=$(out)" "PREFIX=" "CC=cc" ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://gitlab.com/DavidGriffith/minipro";
+> +    description = "An open source program for controlling the MiniPRO TL866xx series of chip programmers";
+> +    license = licenses.gpl3;
+> +    maintainers = [ maintainers.bmwalters ];
+> +    platforms = platforms.all;
 
-  4 packages built successfully:
-
-- android-studio (androidStudioPackages.stable)
-- androidStudioPackages.beta
-- androidStudioPackages.canary
-- androidStudioPackages.dev
+Can be removed. This is the default.
