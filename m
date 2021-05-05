@@ -1,15 +1,31 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tnat64: init at 0.05
-Date: Wed, 05 May 2021 10:05:22 +0000
-Message-ID: <121714.c832569165@nixpkgs.nixlore.dev>
-In-Reply-To: <121714@nixpkgs.nixlore.dev>
-References: <121714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] maintainers/scripts/haskell/hydra-report.hs: init
+Date: Wed, 05 May 2021 10:06:16 +0000
+Message-ID: <121713.rc626436344@nixpkgs.nixlore.dev>
+In-Reply-To: <121713.rc626396177@nixpkgs.nixlore.dev>
+References: <121713@nixpkgs.nixlore.dev> <121713.rc626396177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121714#issuecomment-832569165
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121713#discussion_r626436344
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The log was taken from [OfBorg](https://github.com/NixOS/nixpkgs/pull/121714/checks?check_run_id=2502367393) but I do have a Darwin machine at home if you want me to test anything. It'll take afew hours before I can access it though.
+> diff --git a/maintainers/scripts/haskell/hydra-report.hs b/maintainers/scripts/haskell/hydra-report.hs
+> @@ -0,0 +1,233 @@
+> [...]
+> +getBuildReports = runReq defaultHttpConfig $ do
+> +   -- GET request http response
+> +   now <- liftIO getCurrentTime
+> +   r <- req GET (https "hydra.nixos.org" /: "jobset" /: "nixpkgs" /: "haskell-updates" /: "evals") NoReqBody jsonResponse mempty
+> +   let eval = Seq.lookup 0 . evals $ (responseBody r :: JobsetEvals)
+> +   eval & maybe (liftIO $ putStrLn "No Evalution found") \eval -> do
+> +      (buildReports :: Seq Build) <- forM (builds eval) \buildId ->
+> +         responseBody <$> req GET (https "hydra.nixos.org" /: "build" /: showT buildId) NoReqBody jsonResponse mempty
+
+Interestingly this has never failed me until now.
+
+Actually I realize now, what we want is to keep one connection open and query via that one. I have no clue if req does that. Need to look into that.
+
+But retrying is certainly a good idea.
