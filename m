@@ -1,19 +1,25 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hnix: unbreak
-Date: Wed, 05 May 2021 11:36:40 +0000
-Message-ID: <121668.c832618858@nixpkgs.nixlore.dev>
-In-Reply-To: <121668@nixpkgs.nixlore.dev>
-References: <121668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: remove worldofpeace from meta.maintainers
+Date: Wed, 05 May 2021 11:37:22 +0000
+Message-ID: <121780.rc626488817@nixpkgs.nixlore.dev>
+In-Reply-To: <121780.patch.042028278029@nixpkgs.nixlore.dev>
+References: <121780@nixpkgs.nixlore.dev> <121780.patch.042028278029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121668#issuecomment-832618858
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121780#discussion_r626488817
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I mean this probably could have been done with fetchPatch, but since we will rip this out on the next hnix release, I don‘t care.
-> 
-> It can't unless you apply like 5 intermediate patches since the PR patch doesn't apply.
+> diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+> @@ -191,7 +191,7 @@ stdenv.mkDerivation rec {
+>      description = "C library of programming buildings blocks";
+>      homepage    = "https://www.gtk.org/";
+>      license     = licenses.lgpl21Plus;
+> -    maintainers = with maintainers; [ lovek323 raskin worldofpeace ];
+> +    maintainers = with maintainers; [ lovek323 raskin ];
 
-I had a look at it and thought it could be done by preprocessing the patch to only apply to those two files.
+```suggestion
+    maintainers = teams.gnome.members ++ (with maintainers; [ lovek323 raskin ]);
+```
