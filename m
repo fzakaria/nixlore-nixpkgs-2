@@ -1,24 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [20.09] Disnix update
-Date: Wed, 05 May 2021 21:05:27 +0000
-Message-ID: <121831.rc626896711@nixpkgs.nixlore.dev>
-In-Reply-To: <121831.patch.aa6c2435540f@nixpkgs.nixlore.dev>
-References: <121831@nixpkgs.nixlore.dev> <121831.patch.aa6c2435540f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.gruntfuggly.todo-tree: 0.0.211 -> 0.0.213
+Date: Wed, 05 May 2021 21:06:01 +0000
+Message-ID: <121844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121831#discussion_r626896711
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121844
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/disnix/dysnomia/default.nix b/pkgs/tools/package-management/disnix/dysnomia/default.nix
-> @@ -25,16 +28,17 @@ assert enableMongoDatabase -> (mongodb != null && mongodb-tools != null);
->  assert enableInfluxDatabase -> influxdb != null;
->  assert enableSupervisordProgram -> supervisor != null;
->  assert enableDockerContainer -> docker != null;
-> +assert enableNginxWebApplication -> nginx != null;
-> +assert enableS6RCService -> s6-rc != null;
-> +assert enableXinetdService -> xinetd != null;
+###### Motivation for this change
 
-If you remove ``? null`` from all packages we do not need this now duplicated check.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121844
+base-commit: d8ac07dd6b0db89172643af973d1d4a627e0ede3
