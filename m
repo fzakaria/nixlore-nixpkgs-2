@@ -1,36 +1,46 @@
 From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] DisnixWebService: 0.10 -> 0.10.1
-Date: Wed, 05 May 2021 18:24:38 +0000
-Message-ID: <121823.patch.14971b1a5f5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] dydisnix: 2020-07-04 -> 2020-11-02
+Date: Wed, 05 May 2021 18:24:39 +0000
+Message-ID: <121823.patch.9f120c34e674@nixpkgs.nixlore.dev>
 In-Reply-To: <121823@nixpkgs.nixlore.dev>
 References: <121823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121823/commits/14971b1a5f5a67b862f189e961584f43f5e3819c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121823/commits/9f120c34e67432e5c929f93ee8294528760add1f
 X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../package-management/disnix/DisnixWebService/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../package-management/disnix/dydisnix/default.nix     | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/package-management/disnix/DisnixWebService/default.nix b/pkgs/tools/package-management/disnix/DisnixWebService/default.nix
-index ba3c51822e90..8a4d5d44b8dd 100644
---- a/pkgs/tools/package-management/disnix/DisnixWebService/default.nix
-+++ b/pkgs/tools/package-management/disnix/DisnixWebService/default.nix
-@@ -1,10 +1,10 @@
- {lib, stdenv, fetchurl, apacheAnt, jdk, axis2, dbus_java }:
+diff --git a/pkgs/tools/package-management/disnix/dydisnix/default.nix b/pkgs/tools/package-management/disnix/dydisnix/default.nix
+index b4c3851a50ff..653def890278 100644
+--- a/pkgs/tools/package-management/disnix/dydisnix/default.nix
++++ b/pkgs/tools/package-management/disnix/dydisnix/default.nix
+@@ -1,18 +1,18 @@
+-{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool , pkg-config, glib, libxml2, libxslt, getopt, libiconv, gettext, nix, disnix, libnixxml }:
++{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool , pkg-config, glib, libxml2, libxslt, getopt, libiconv, gettext, nix, disnix }:
  
- stdenv.mkDerivation {
--  name = "DisnixWebService-0.10";
-+  name = "DisnixWebService-0.10.1";
-   src = fetchurl {
--    url = "https://github.com/svanderburg/DisnixWebService/releases/download/DisnixWebService-0.10/DisnixWebService-0.10.tar.gz";
--    sha256 = "0m451msd127ay09yb8rbflg68szm8s4hh65j99f7s3mz375vc114";
-+    url = "https://github.com/svanderburg/DisnixWebService/releases/download/DisnixWebService-0.10.1/DisnixWebService-0.10.1.tar.gz";
-+    sha256 = "02jxbgn9a0c9cr6knzp78bp9wiywzczy89wav7yxhg79vff8a1gr";
+ stdenv.mkDerivation rec {
+-  version="2020-07-04";
++  version="2020-11-02";
+   name = "dydisnix-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "svanderburg";
+     repo = "dydisnix";
+-    rev = "e99091f1c2329d562097e35faedee80622d387f0";
+-    sha256 = "sha256-XKab2hNGtWDkIEMxE1vMvqQBTP9BvHTabBVfzpH57h0=";
++    rev = "12ca1516bc1e5d161ac68f5d8252a0a2f353c8cf";
++    sha256 = "00f341274hwwil8mlgcgq331vfca9sscvpdbgkxsjvbhcqd8qa52";
    };
-   buildInputs = [ apacheAnt jdk ];
-   PREFIX = "\${env.out}";
+ 
+   nativeBuildInputs = [ pkg-config autoconf automake libtool ];
+-  buildInputs = [ glib libxml2 libxslt getopt nix disnix libiconv gettext libnixxml ];
++  buildInputs = [ glib libxml2 libxslt getopt nix disnix libiconv gettext ];
+   preConfigure = ''
+     ./bootstrap
+   '';
