@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/contributing: clarify stdenv.lib deprecation
-Date: Wed, 05 May 2021 21:37:20 +0000
-Message-ID: <121248.c833023607@nixpkgs.nixlore.dev>
-In-Reply-To: <121248@nixpkgs.nixlore.dev>
-References: <121248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: 7.3.23, 8.0.5, 7.4.18
+Date: Wed, 05 May 2021 22:07:07 +0000
+Message-ID: <121180.merged.1620252427@nixpkgs.nixlore.dev>
+In-Reply-To: <121180@nixpkgs.nixlore.dev>
+References: <121180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121248#issuecomment-833023607
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121180
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121248` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Merged into master as d3ba49889a76539ea0f7d7285b203e7f81326ded.
