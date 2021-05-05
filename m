@@ -1,43 +1,52 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evcxr: 0.8.1 -> 0.9.0
-Date: Wed, 05 May 2021 20:40:59 +0000
-Message-ID: <121835.patch.f23356296782@nixpkgs.nixlore.dev>
-In-Reply-To: <121835@nixpkgs.nixlore.dev>
-References: <121835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password: 1.8.0 -> 1.9.1
+Date: Wed, 05 May 2021 20:41:08 +0000
+Message-ID: <121828.c832992718@nixpkgs.nixlore.dev>
+In-Reply-To: <121828@nixpkgs.nixlore.dev>
+References: <121828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121835/commits/f23356296782dc6676b49bc24e84a5167446bda6
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121828#issuecomment-832992718
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/google/evcxr/blob/v0.9.0/RELEASE_NOTES.md#version-090
----
- pkgs/development/interpreters/evcxr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 121828` at dc34664c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/evcxr/default.nix b/pkgs/development/interpreters/evcxr/default.nix
-index 7f248c8d430f..53a83607c860 100644
---- a/pkgs/development/interpreters/evcxr/default.nix
-+++ b/pkgs/development/interpreters/evcxr/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "evcxr";
--  version = "0.8.1";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "evcxr";
-     rev = "v${version}";
--    sha256 = "sha256-5YbvPDyGaoKPelLep2tVica08SI7Cyo9SLMnE6dmWe4=";
-+    sha256 = "sha256-89+RZrG/QUo3JY9N5eTiMigUnlUP+wZWRW8PSnCcsrY=";
-   };
- 
--  cargoSha256 = "sha256-hqVmNBrvagqhGPWTaBXuY8lULolWIoR5ovEhH5k1tz4=";
-+  cargoSha256 = "sha256-gZLSTWS5cLfJvk4/tv8FG2I2vH3PKljWbJDOflNDmTQ=";
- 
-   RUST_SRC_PATH = "${rustPlatform.rustLibSrc}";
- 
+  1 package built successfully:
+
+- _1password
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/misc/1password/default.nix:31:3:
+```
+   |
+31 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 121828` at dc34664c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- _1password
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/misc/1password/default.nix:31:3:
+```
+   |
+31 |   installPhase = ''
+   |   ^
+```
