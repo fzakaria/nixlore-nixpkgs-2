@@ -1,20 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mode89" <mode89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sublime-merge: 2047 -> 2056; sublime-merge-dev: 2046 -> 2055
-Date: Wed, 05 May 2021 14:12:35 +0000
-Message-ID: <121803.c832721447@nixpkgs.nixlore.dev>
-In-Reply-To: <121803@nixpkgs.nixlore.dev>
-References: <121803@nixpkgs.nixlore.dev>
+Subject: Re: GHC 8.6.5 binary source URL has changed
+Date: Wed, 05 May 2021 14:13:03 +0000
+Message-ID: <121804.c832721814@nixpkgs.nixlore.dev>
+In-Reply-To: <121804@nixpkgs.nixlore.dev>
+References: <121804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121803#issuecomment-832721447
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121804#issuecomment-832721814
+X-GitHub-Login: mode89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121803` at 54cf404b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- sublime-merge
-- sublime-merge-dev
+Today I tried to install `ghc-8.10.4`, but it failed at downloading `ghc-8.6.5-x86_64-fedora27-linux.tar.xz`: complained about hash mismatch. It seems like URL has changed.
