@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] matrix-dendrite: init at 0.3.11
-Date: Tue, 04 May 2021 19:22:22 +0000
-Message-ID: <109561.c832184647@nixpkgs.nixlore.dev>
+Date: Wed, 05 May 2021 01:12:11 +0000
+Message-ID: <109561.c832353390@nixpkgs.nixlore.dev>
 In-Reply-To: <109561@nixpkgs.nixlore.dev>
 References: <109561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#issuecomment-832184647
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109561#issuecomment-832353390
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why was this even merged without tests?
+Yeah tests would be ideal, but not required imo. Also this PR is already pretty old and has seen a lot of review, the fact that @mjlbach has been updating it throughout all this time is commendable. But I think at some point the potential risk of losing a valuable contributor just because of PR's being reviewed for too long over-weighs the benefits.
