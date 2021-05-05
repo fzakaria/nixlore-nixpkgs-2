@@ -1,74 +1,56 @@
-From: "Bradley Walters" <oss@walters.app>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] minipro: init at 0.5
-Date: Wed, 05 May 2021 04:01:13 +0000
-Message-ID: <121766.patch.ffaa5312395e@nixpkgs.nixlore.dev>
-In-Reply-To: <121766@nixpkgs.nixlore.dev>
-References: <121766@nixpkgs.nixlore.dev>
+Subject: bcachefs: EOL kernel, out of date, unstable.
+Date: Wed, 05 May 2021 04:20:52 +0000
+Message-ID: <121767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121766/commits/ffaa5312395e7ad8b84ce886eea9f67de21135d6
-X-GitHub-Login: bmwalters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121767
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/minipro/default.nix | 35 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/tools/misc/minipro/default.nix
+###### Checklist
 
-diff --git a/pkgs/tools/misc/minipro/default.nix b/pkgs/tools/misc/minipro/default.nix
-new file mode 100644
-index 000000000000..95385a47e59a
---- /dev/null
-+++ b/pkgs/tools/misc/minipro/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, stdenv
-+, fetchFromGitLab
-+, pkg-config
-+, libusb1
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "minipro";
-+  version = "0.5";
-+
-+  src = fetchFromGitLab {
-+    owner = "DavidGriffith";
-+    repo = "minipro";
-+    rev = version;
-+    sha256 = "sha256-Hyj2LyY7W8opjigH+QLHHbDyelC0LMgGgdN+u3nNoJc=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ libusb1 ];
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+    "UDEV_DIR=$(out)/lib/udev"
-+    "COMPLETIONS_DIR=$(out)/share/bash-completion/completions"
-+    "PKG_CONFIG=${pkg-config}/bin/${pkg-config.targetPrefix}pkg-config"
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://gitlab.com/DavidGriffith/minipro";
-+    description = "An open source program for controlling the MiniPRO TL866xx series of chip programmers";
-+    license = licenses.gpl3Plus;
-+    maintainers = [ maintainers.bmwalters ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b76f1b53f9e5..37ce338a1077 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6203,6 +6203,8 @@ in
- 
-   minidlna = callPackage ../tools/networking/minidlna { };
- 
-+  minipro = callPackage ../tools/misc/minipro { };
-+
-   minisign = callPackage ../tools/security/minisign { };
- 
-   ministat = callPackage ../tools/misc/ministat { };
+This is a thread to raise discussion on how to proceed with maintenance with this package.
+
+I've experienced several file system corruptions.
+
+The kernel that this build pulls in is end of life, and there's no other option but to use it or hack on nixpkgs, since this package is not a patch to NixOS kernels.
+
+[On disk format](https://www.patreon.com/posts/disk-format-for-49169499) has changed and requires the use of the [compat-branch](https://evilpiepirate.org/git/bcachefs-tools.git/log/?h=compat) tools to fsck and upgrade your disk format, this is only a major issue if you run bcachefs on root, as your system will fail to boot without first upgrading the disk format. compat-branch will need to be included as a transitional tool for a while (1-2 years?).
+
+My proposal:
+
+* Adapt to a patch on NixOS kernel, this way we can get the latest version of the kernel and not be stuck on x.x.0
+
+* Remove hard dependency on specific kernel package, so users can select what kernel package they want to use.
+
+* package both compat and master branches of bcachefs-tools.
+
+* Use evilpiepirate git source because it's more up to date.
+
+***
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: bcachefs-tools, linuxPackages_testing_bcachefs
+
+current version: 5.9.0 kernel, 2020.11.20
+desired version: flexible kernel, open to suggestions on maintaining
+
+###### Notify maintainers
+
+maintainers: @davidak @chiiruno
+
+***
+
+https://discourse.nixos.org/t/systemd-random-seed-service-constantly-fails/12137
+
+@hyperfekt made this [script here](https://raw.githubusercontent.com/hyperfekt/nix-exp/master/config/bcachefs-support.nix) which we can probably adapt to be a more robust solution.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/121767
