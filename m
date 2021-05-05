@@ -1,32 +1,32 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calibre-web: fix build
-Date: Wed, 05 May 2021 12:28:05 +0000
-Message-ID: <121796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calibre-web: fix build
+Date: Wed, 05 May 2021 12:28:06 +0000
+Message-ID: <121796.patch.387258853754@nixpkgs.nixlore.dev>
+In-Reply-To: <121796@nixpkgs.nixlore.dev>
+References: <121796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121796/commits/387258853754c9abf0ed4061d4461737ea2df8f8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/121717
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121796
-base-commit: ff5fdec09358341fd2cc4a2069f0defd6529451a
+ pkgs/servers/calibre-web/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/servers/calibre-web/default.nix b/pkgs/servers/calibre-web/default.nix
+index 53db5f7ed0b9..32868886af2a 100644
+--- a/pkgs/servers/calibre-web/default.nix
++++ b/pkgs/servers/calibre-web/default.nix
+@@ -18,7 +18,9 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   prePatch = ''
+     substituteInPlace setup.cfg \
++        --replace "singledispatch>=3.4.0.0,<3.5.0.0" "" \
+         --replace "requests>=2.11.1,<2.25.0" "requests>=2.11.1,<2.26.0" \
++        --replace "unidecode>=0.04.19,<1.2.0" "unidecode>=0.04.19" \
+         --replace "cps = calibreweb:main" "calibre-web = calibreweb:main"
+   '';
+ 
