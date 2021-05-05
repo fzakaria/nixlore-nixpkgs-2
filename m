@@ -1,17 +1,22 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: remove worldofpeace from meta.maintainers
-Date: Wed, 05 May 2021 11:20:44 +0000
-Message-ID: <121780.c832610286@nixpkgs.nixlore.dev>
-In-Reply-To: <121780@nixpkgs.nixlore.dev>
-References: <121780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pg8000: 1.19.2 -> 1.19.4
+Date: Wed, 05 May 2021 11:21:09 +0000
+Message-ID: <121790.c832610481@nixpkgs.nixlore.dev>
+In-Reply-To: <121790@nixpkgs.nixlore.dev>
+References: <121790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121780#issuecomment-832610286
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121790#issuecomment-832610481
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  _Sometimes we have just ghosts in the lists, e.g. in this case @ lethalman AFAIK._
+Result of `nixpkgs-review pr 121790` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That reminds me... we should remove him from the maintainers attribute in all packages he is listed in because he left this community **long** ago.
+  4 packages built:
+
+- python38Packages.pg8000
+- python38Packages.testing-postgresql
+- python39Packages.pg8000
+- python39Packages.testing-postgresql
