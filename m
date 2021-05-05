@@ -1,46 +1,33 @@
-From: "Sander van der Burg" <svanderburg@gmail.com>
+From: "evalexpr" <evalexpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] dydisnix: 2020-07-04 -> 2020-11-02
-Date: Wed, 05 May 2021 18:24:39 +0000
-Message-ID: <121823.patch.9f120c34e674@nixpkgs.nixlore.dev>
-In-Reply-To: <121823@nixpkgs.nixlore.dev>
-References: <121823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] altair-graphql-client: init at version 4.0.2
+Date: Wed, 05 May 2021 18:27:19 +0000
+Message-ID: <121824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121823/commits/9f120c34e67432e5c929f93ee8294528760add1f
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121824
+X-GitHub-Login: evalexpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package-management/disnix/dydisnix/default.nix     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/package-management/disnix/dydisnix/default.nix b/pkgs/tools/package-management/disnix/dydisnix/default.nix
-index b4c3851a50ff..653def890278 100644
---- a/pkgs/tools/package-management/disnix/dydisnix/default.nix
-+++ b/pkgs/tools/package-management/disnix/dydisnix/default.nix
-@@ -1,18 +1,18 @@
--{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool , pkg-config, glib, libxml2, libxslt, getopt, libiconv, gettext, nix, disnix, libnixxml }:
-+{ lib, stdenv, fetchFromGitHub, autoconf, automake, libtool , pkg-config, glib, libxml2, libxslt, getopt, libiconv, gettext, nix, disnix }:
- 
- stdenv.mkDerivation rec {
--  version="2020-07-04";
-+  version="2020-11-02";
-   name = "dydisnix-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "svanderburg";
-     repo = "dydisnix";
--    rev = "e99091f1c2329d562097e35faedee80622d387f0";
--    sha256 = "sha256-XKab2hNGtWDkIEMxE1vMvqQBTP9BvHTabBVfzpH57h0=";
-+    rev = "12ca1516bc1e5d161ac68f5d8252a0a2f353c8cf";
-+    sha256 = "00f341274hwwil8mlgcgq331vfca9sscvpdbgkxsjvbhcqd8qa52";
-   };
- 
-   nativeBuildInputs = [ pkg-config autoconf automake libtool ];
--  buildInputs = [ glib libxml2 libxslt getopt nix disnix libiconv gettext libnixxml ];
-+  buildInputs = [ glib libxml2 libxslt getopt nix disnix libiconv gettext ];
-   preConfigure = ''
-     ./bootstrap
-   '';
+Adds a nice GraphQL Client frontend similar to GraphiQL which was a package that users were looking for: https://github.com/NixOS/nixpkgs/issues/56404. GraphiQL seems unmaintained and this is a replacement I've been using for a while - so I decided to add it to nixpkgs.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121824
+base-commit: b3ea6461fa5e265f6ccc11561fa26a6af3c9d5a7
