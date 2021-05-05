@@ -1,32 +1,33 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aqbanking: 6.2.10 -> 6.3.0
-Date: Wed, 05 May 2021 16:26:54 +0000
-Message-ID: <121815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aqbanking: 6.2.10 -> 6.3.0
+Date: Wed, 05 May 2021 16:26:55 +0000
+Message-ID: <121815.patch.1a78bf2dd4fd@nixpkgs.nixlore.dev>
+In-Reply-To: <121815@nixpkgs.nixlore.dev>
+References: <121815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121815/commits/1a78bf2dd4fd9f0f9d5d48a835903d8fcd368255
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121815
-base-commit: e349b77943ff6ae572aa65ba132079820b40a161
+ pkgs/development/libraries/aqbanking/sources.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/aqbanking/sources.nix b/pkgs/development/libraries/aqbanking/sources.nix
+index a3c953b8a305..60f61324e650 100644
+--- a/pkgs/development/libraries/aqbanking/sources.nix
++++ b/pkgs/development/libraries/aqbanking/sources.nix
+@@ -5,7 +5,7 @@
+   libchipcard.version = "5.0.4";
+   libchipcard.sha256 = "0fj2h39ll4kiv28ch8qgzdbdbnzs8gl812qnm660bw89rynpjnnj";
+   libchipcard.releaseId = "158";
+-  aqbanking.version = "6.2.10";
+-  aqbanking.sha256 = "13dbpi58mw09gnsza11pxy5c8j99r11nkyg2j53y4lqk47rmyhvq";
+-  aqbanking.releaseId = "368";
++  aqbanking.version = "6.3.0";
++  aqbanking.sha256 = "1k2mhdnk0jc0inq1hmp74m3y7azxrjm8r07x5k1pp4ic0yi5vs50";
++  aqbanking.releaseId = "372";
+ }
