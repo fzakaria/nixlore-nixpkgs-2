@@ -1,15 +1,27 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 78.10.0 -> 78.10.1
-Date: Wed, 05 May 2021 09:12:37 +0000
-Message-ID: <121748.merged.1620205957@nixpkgs.nixlore.dev>
-In-Reply-To: <121748@nixpkgs.nixlore.dev>
-References: <121748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] maintainers/scripts/haskell/hydra-report.hs: init
+Date: Wed, 05 May 2021 09:14:42 +0000
+Message-ID: <121713.rc626403761@nixpkgs.nixlore.dev>
+In-Reply-To: <121713.patch.a521f93741bc@nixpkgs.nixlore.dev>
+References: <121713@nixpkgs.nixlore.dev> <121713.patch.a521f93741bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121748
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121713#discussion_r626403761
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a97e2669584a9f4362e074f8e1f2d6b333c8f66.
+> diff --git a/maintainers/scripts/haskell/hydra-report.hs b/maintainers/scripts/haskell/hydra-report.hs
+> @@ -0,0 +1,233 @@
+> [...]
+> +
+> +getMaintainerMap :: IO MaintainerMap
+> +getMaintainerMap = do
+> +   nixOutput <- readProcess command params maintainersQuery
+> +   pure $ fromMaybe (error "Failed to decode MaintainerMap") (decodeStrict' (ByteString.pack nixOutput))
+> +
+> +buildSummary :: MaintainerMap -> Seq Build -> StatusSummary
+> +buildSummary maintainerMap = foldMap toSummary
+
+This means we can't ping maintainers of top-level packages who have a maintainer? Some packages use the `haskellPackages` infrastructure, but have a dedicated nix expression outside of `haskellPackages`.
