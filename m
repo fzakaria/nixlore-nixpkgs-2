@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jenkins: 2.277.3 -> 2.277.4
-Date: Wed, 05 May 2021 16:22:50 +0000
-Message-ID: <121814.patch.0b7e2e46b61f@nixpkgs.nixlore.dev>
-In-Reply-To: <121814@nixpkgs.nixlore.dev>
-References: <121814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aqbanking: 6.2.10 -> 6.3.0
+Date: Wed, 05 May 2021 16:26:54 +0000
+Message-ID: <121815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121814/commits/0b7e2e46b61ff36037465ecc1142bbd3e85b3229
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121815
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-index 5373b2d359ba..67074d435435 100644
---- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
-+++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jenkins";
--  version = "2.277.3";
-+  version = "2.277.4";
- 
-   src = fetchurl {
-     url = "http://mirrors.jenkins.io/war-stable/${version}/jenkins.war";
--    sha256 = "1awixb55bkpqcvf2s59aph3kxdd70g9x1a5s5kly33kwrplcf8iy";
-+    sha256 = "19z72d0rkxpvl03aqz102in9ln08r9831lj3ymsgmglk8c37ici6";
-   };
- 
-   buildCommand = ''
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121815
+base-commit: e349b77943ff6ae572aa65ba132079820b40a161
