@@ -1,48 +1,29 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "diogox" <diogox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "lib/modules: Issue type deprecation warnings recursively"
-Date: Wed, 05 May 2021 16:55:41 +0000
-Message-ID: <121816.patch.a36e6760e9be@nixpkgs.nixlore.dev>
-In-Reply-To: <121816@nixpkgs.nixlore.dev>
-References: <121816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frugal: 3.14.3 -> 3.14.4
+Date: Wed, 05 May 2021 16:57:08 +0000
+Message-ID: <121817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121816/commits/a36e6760e9be0ec260b637a06d751d39e2a78e4e
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121817
+X-GitHub-Login: diogox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 4b54aedee5e05aaf2838f6d951508b83e33d2baa.
----
- lib/modules.nix | 17 ++++-------------
- 1 file changed, 4 insertions(+), 13 deletions(-)
+###### Things done
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 04b65d791b58..d515ee24d16e 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -515,20 +515,11 @@ rec {
-       # yield a value computed from the definitions
-       value = if opt ? apply then opt.apply res.mergedValue else res.mergedValue;
- 
--      # Issue deprecation warnings recursively over all nested types of the
--      # given type. But don't recurse if a type with the same name was already
--      # visited before in order to prevent infinite recursion. So this only
--      # warns once per type name.
--      # Returns the new set of visited type names
--      recursiveWarn = visited: type:
--        let
--          maybeWarn = warnIf (type.deprecationMessage != null)
--            "The type `types.${type.name}' of option `${showOption loc}' defined in ${showFiles opt.declarations} is deprecated. ${type.deprecationMessage}";
--        in
--          if visited ? ${type.name} then visited
--          else lib.foldl' recursiveWarn (maybeWarn visited // { ${type.name} = null; }) (lib.attrValues type.nestedTypes);
-+      warnDeprecation =
-+        warnIf (opt.type.deprecationMessage != null)
-+          "The type `types.${opt.type.name}' of option `${showOption loc}' defined in ${showFiles opt.declarations} is deprecated. ${opt.type.deprecationMessage}";
- 
--    in builtins.seq (recursiveWarn {} opt.type) opt //
-+    in warnDeprecation opt //
-       { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
-         inherit (res.defsFinal') highestPrio;
-         definitions = map (def: def.value) res.defsFinal;
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121817
+base-commit: 2f6d1c7722113378b470fc4f9c2fcb38a6c1d155
