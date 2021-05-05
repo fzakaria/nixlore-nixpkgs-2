@@ -1,38 +1,23 @@
-From: "Jake-Gillberg" <Jake-Gillberg@users.noreply.github.com>
+From: "Jake Gillberg" <jake.gillberg@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] bump R packages
-Date: Wed, 05 May 2021 17:00:12 +0000
-Message-ID: <121819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] bump cran
+Date: Wed, 05 May 2021 17:00:13 +0000
+Message-ID: <121819.patch.f695a3eb1c15@nixpkgs.nixlore.dev>
+In-Reply-To: <121819@nixpkgs.nixlore.dev>
+References: <121819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121819/commits/f695a3eb1c15f86d41f4f23a89cc5bf74fd85bfd
 X-GitHub-Login: Jake-Gillberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump R cran packages
-
-Fixes https://github.com/NixOS/nixpkgs/issues/121808
-
-###### Things done
-Followed the steps here: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/r.section.md
-after un-applying this manual modification to cran-packages.nix: https://github.com/NixOS/nixpkgs/commit/c4d8bd324f2733d8706e932052bb3f2e50d64ed4#diff-c5bd73865d2247e00b3f9c7114f2a739324a6b69aa6981514ec922f740c25872
-
-Looks like this manual modification isn't needed anymore since the bump of cran bumped arrow to 4.0.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121819
-base-commit: 2f6d1c7722113378b470fc4f9c2fcb38a6c1d155
+ pkgs/development/r-modules/cran-packages.nix | 7155 ++++++++++--------
+ 1 file changed, 3908 insertions(+), 3247 deletions(-)
+
+[nixlore: this patch is 2998250 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/f695a3eb1c15f86d41f4f23a89cc5bf74fd85bfd.patch
