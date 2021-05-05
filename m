@@ -1,32 +1,32 @@
-From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] polkadot: add FlorianFranzen to maintainers
-Date: Wed, 05 May 2021 21:41:35 +0000
-Message-ID: <121850.patch.726bac1235af@nixpkgs.nixlore.dev>
-In-Reply-To: <121850@nixpkgs.nixlore.dev>
-References: <121850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hedgewars: use ffmpeg 4
+Date: Wed, 05 May 2021 21:42:24 +0000
+Message-ID: <121851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121850/commits/726bac1235afb89c7b7cb8f70175096b81023658
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121851
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/121850#pullrequestreview-652801467
----
- pkgs/applications/blockchains/polkadot/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+see #120705
 
-diff --git a/pkgs/applications/blockchains/polkadot/default.nix b/pkgs/applications/blockchains/polkadot/default.nix
-index 27bdbefdd624..d5c6a1a87955 100644
---- a/pkgs/applications/blockchains/polkadot/default.nix
-+++ b/pkgs/applications/blockchains/polkadot/default.nix
-@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage rec {
-     description = "Polkadot Node Implementation";
-     homepage = "https://polkadot.network";
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [ akru andresilva asymmetric RaghavSood ];
-+    maintainers = with maintainers; [ akru andresilva asymmetric FlorianFranzen RaghavSood ];
-     platforms = platforms.linux;
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121851
+base-commit: b3ea6461fa5e265f6ccc11561fa26a6af3c9d5a7
