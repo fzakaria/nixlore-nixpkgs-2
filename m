@@ -1,31 +1,29 @@
 From: "Jake Gillberg" <jake.gillberg@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] bump bioc in generate-r-packages
-Date: Wed, 05 May 2021 17:00:14 +0000
-Message-ID: <121819.patch.758b17a0f50f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] run generate-r-packages.R (cran and bioc*)
+Date: Wed, 05 May 2021 17:00:15 +0000
+Message-ID: <121819.patch.0ec4668924cb@nixpkgs.nixlore.dev>
 In-Reply-To: <121819@nixpkgs.nixlore.dev>
 References: <121819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121819/commits/758b17a0f50f1a4dd5ab762080f119a09f9d0b51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121819/commits/0ec4668924cb5c06508b677399a73fbae5d6e322
 X-GitHub-Login: Jake-Gillberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/generate-r-packages.R | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../r-modules/bioc-annotation-packages.nix    |  309 +-
+ .../r-modules/bioc-experiment-packages.nix    |  789 ++--
+ pkgs/development/r-modules/bioc-packages.nix  | 3808 +++++++++--------
+ pkgs/development/r-modules/cran-packages.nix  |  114 +-
+ 4 files changed, 2550 insertions(+), 2470 deletions(-)
 
-diff --git a/pkgs/development/r-modules/generate-r-packages.R b/pkgs/development/r-modules/generate-r-packages.R
-index 510eccd3f40a..da9e0970b0f4 100755
---- a/pkgs/development/r-modules/generate-r-packages.R
-+++ b/pkgs/development/r-modules/generate-r-packages.R
-@@ -3,7 +3,7 @@ library(data.table)
- library(parallel)
- cl <- makeCluster(10)
- 
--biocVersion <- 3.11
-+biocVersion <- 3.12
- snapshotDate <- Sys.Date()-1
- 
- mirrorUrls <- list( bioc=paste0("http://bioconductor.statistik.tu-dortmund.de/packages/", biocVersion, "/bioc/src/contrib/")
+[nixlore: this patch is 1118506 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/r-modules/bioc-annotation-packages.nix b/pkgs/development/r-modules/bioc-annotation-packages.nix
+diff --git a/pkgs/development/r-modules/bioc-experiment-packages.nix b/pkgs/development/r-modules/bioc-experiment-packages.nix
+diff --git a/pkgs/development/r-modules/bioc-packages.nix b/pkgs/development/r-modules/bioc-packages.nix
+diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/0ec4668924cb5c06508b677399a73fbae5d6e322.patch
