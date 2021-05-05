@@ -1,27 +1,27 @@
-From: "puddly" <puddly@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zigpy-znp: 0.4.0 -> 0.5.1
-Date: Wed, 05 May 2021 01:49:17 +0000
-Message-ID: <121743.rc626210615@nixpkgs.nixlore.dev>
-In-Reply-To: <121743.patch.c7b7ae485d8e@nixpkgs.nixlore.dev>
-References: <121743@nixpkgs.nixlore.dev> <121743.patch.c7b7ae485d8e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixes ssm-agent for 21.05
+Date: Wed, 05 May 2021 01:55:13 +0000
+Message-ID: <121758.rc626212251@nixpkgs.nixlore.dev>
+In-Reply-To: <121758.patch.4bacd485c0b1@nixpkgs.nixlore.dev>
+References: <121758@nixpkgs.nixlore.dev> <121758.patch.4bacd485c0b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121743#discussion_r626210615
-X-GitHub-Login: puddly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121758#discussion_r626212251
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zigpy-znp/default.nix b/pkgs/development/python-modules/zigpy-znp/default.nix
-> @@ -3,50 +3,53 @@
-> [...]
->    ];
+> diff --git a/pkgs/applications/networking/cluster/ssm-agent/default.nix b/pkgs/applications/networking/cluster/ssm-agent/default.nix
+> @@ -63,6 +63,9 @@ buildGoPackage rec {
+>      substituteInPlace agent/session/shell/shell_unix.go \
+>          --replace '"script"' '"${util-linux}/bin/script"'
 >  
-> +  pythonImportsCheck = [ "zigpy_znp" ];
-> +
->    meta = with lib; {
-> -    description = "A library for zigpy which communicates with TI ZNP radios";
-> +    description = "Python library for zigpy which communicates with TI ZNP radios";
->      homepage = "https://github.com/zha-ng/zigpy-znp";
+> +    substituteInPlace agent/appconfig/constants_unix.go \
+> +        --replace '"/etc/amazon/ssm/"' 'os.Getenv("SSM_AGENT_ETC") + "/"'
 
-The GitHub redirect is still valid for now but the correct URL is https://github.com/zigpy/zigpy-znp (the organization changed from `zha-ng` to `zigpy`). It seems like this would also apply to line 24 as well.
+I think this should work, and seems better than patching in a nonstandard env var.
+
+```suggestion
+        --replace '"/etc/amazon/ssm/"' '"${placeholder "out"}/etc/amazon/ssm/"'
+```
