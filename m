@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/attrsets: make toDerivation x always work when isStorePath x
-Date: Tue, 04 May 2021 13:11:00 +0000
-Message-ID: <119406.c831929928@nixpkgs.nixlore.dev>
-In-Reply-To: <119406@nixpkgs.nixlore.dev>
-References: <119406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] sourcehut: bump all versions
+Date: Wed, 05 May 2021 00:05:22 +0000
+Message-ID: <119517.merged.1620173122@nixpkgs.nixlore.dev>
+In-Reply-To: <119517@nixpkgs.nixlore.dev>
+References: <119517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119406#issuecomment-831929928
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119517
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done! Opted for a very simple extra check.
+Merged into master as 77e969952ec4759ceaf3a231dd1b1113c6291976.
