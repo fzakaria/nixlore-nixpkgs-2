@@ -1,34 +1,38 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcint: 4.3.0 -> 4.4.0
-Date: Wed, 05 May 2021 20:58:21 +0000
-Message-ID: <121840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcint: 4.3.0 -> 4.4.0
+Date: Wed, 05 May 2021 20:58:22 +0000
+Message-ID: <121840.patch.952a0034e880@nixpkgs.nixlore.dev>
+In-Reply-To: <121840@nixpkgs.nixlore.dev>
+References: <121840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121840/commits/952a0034e8802b8ff90c3723c23aef7a4afd6058
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump to latest version.
-https://github.com/sunqm/libcint/releases/tag/v4.4.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121840
-base-commit: d8ac07dd6b0db89172643af973d1d4a627e0ede3
+ pkgs/development/libraries/libcint/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libcint/default.nix b/pkgs/development/libraries/libcint/default.nix
+index b864c279d37a..a6f2e05d7361 100644
+--- a/pkgs/development/libraries/libcint/default.nix
++++ b/pkgs/development/libraries/libcint/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libcint";
+-  version = "4.3.0";
++  version = "4.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sunqm";
+     repo = "libcint";
+     rev = "v${version}";
+-    hash = "sha256-vJ4OyU9HYQvF1SWmniNGAuHQ7K/TfiK8C4celK5hjiA=";
++    hash = "sha256-nsIyosn8dBf217UmjXSKLTM2RhIQHCSvPlrvlqo5KLc=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
