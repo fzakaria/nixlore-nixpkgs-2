@@ -1,27 +1,27 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] maintainers/scripts/haskell/hydra-report.hs: init
-Date: Wed, 05 May 2021 10:17:10 +0000
-Message-ID: <121713.rc626442792@nixpkgs.nixlore.dev>
-In-Reply-To: <121713.rc626403761@nixpkgs.nixlore.dev>
-References: <121713@nixpkgs.nixlore.dev> <121713.rc626403761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ORY Kratos: init at v0.6.0-alpha.1
+Date: Wed, 05 May 2021 10:20:20 +0000
+Message-ID: <121706.rc626444687@nixpkgs.nixlore.dev>
+In-Reply-To: <121706.patch.5f42984b67ab@nixpkgs.nixlore.dev>
+References: <121706@nixpkgs.nixlore.dev> <121706.patch.5f42984b67ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121713#discussion_r626442792
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121706#discussion_r626444687
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/hydra-report.hs b/maintainers/scripts/haskell/hydra-report.hs
-> @@ -0,0 +1,233 @@
+> diff --git a/pkgs/applications/misc/kratos/default.nix b/pkgs/applications/misc/kratos/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
+> +    sha256 = "1jyhb5cs532msqfgnhn6bnnqw6d94g3pjgirklbrysd3z4f32f8g";
+> +  };
 > +
-> +getMaintainerMap :: IO MaintainerMap
-> +getMaintainerMap = do
-> +   nixOutput <- readProcess command params maintainersQuery
-> +   pure $ fromMaybe (error "Failed to decode MaintainerMap") (decodeStrict' (ByteString.pack nixOutput))
+> +  vendorSha256 = "1n5g6mrr5c8z6y3ncpkap971n6m5qimpfqkq8vjgl8jkih4m282x";
 > +
-> +buildSummary :: MaintainerMap -> Seq Build -> StatusSummary
-> +buildSummary maintainerMap = foldMap toSummary
+> +  subPackages = [ "." ];
+> +
+> +  buildInputs = [ stdenv ];
 
-Oh, btw. This goes actually back to the question I asked you in discord. The most principled way to do this would be to write a nix-expression that takes the job list from our test job, iterates over that and queries the maintainers for that. Than we can be sure that we know the maintainers for every job.
+I think this is not needed.
