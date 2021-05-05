@@ -1,33 +1,33 @@
-From: "Victor Luft" <victor@luft.io>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sublime-merge: 2047 -> 2056
-Date: Wed, 05 May 2021 13:38:34 +0000
-Message-ID: <121803.patch.b32f22110cd0@nixpkgs.nixlore.dev>
-In-Reply-To: <121803@nixpkgs.nixlore.dev>
-References: <121803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity-gtk3: re-introduce at 3.0.2
+Date: Wed, 05 May 2021 13:43:30 +0000
+Message-ID: <121788.c832698517@nixpkgs.nixlore.dev>
+In-Reply-To: <121788@nixpkgs.nixlore.dev>
+References: <121788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121803/commits/b32f22110cd08354b6212840462077abb95de867
-X-GitHub-Login: victorluft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121788#issuecomment-832698517
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/version-management/sublime-merge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Also some minor cleanups.
 
-diff --git a/pkgs/applications/version-management/sublime-merge/default.nix b/pkgs/applications/version-management/sublime-merge/default.nix
-index d55009c4ec8b..33716a48fb08 100644
---- a/pkgs/applications/version-management/sublime-merge/default.nix
-+++ b/pkgs/applications/version-management/sublime-merge/default.nix
-@@ -4,8 +4,8 @@ let
-   common = opts: callPackage (import ./common.nix opts);
- in {
-   sublime-merge = common {
--    buildVersion = "2047";
--    sha256 = "03a0whifhx9py25l96xpqhb4p6hi9qmnrk2bxz6gh02sinsp3mia";
-+    buildVersion = "2056";
-+    sha256 = "08472214kazx9fdw7y8gy0bp63mqxcpa79myn2w95wdp0mrlr119";
-   } {};
- 
-   sublime-merge-dev = common {
+If I may add to that, could we please make it more explicit that the patch is coming from a PR? If you append `.patch` to a PR commit URL and resolve that instead of copying it straight to your Nix file, then GitHub will change the URL from `…/pull/<PR-number>/commits/<commit-id>` to `.../commit/<commit-id>`. It's hard to associate the resulting link with the PR it came from because GitHub will now just tell you it's "not from this repository".
+
+![grafik](https://user-images.githubusercontent.com/23431373/117148682-c07cf580-adb6-11eb-8a1b-4b7fb08672c3.png)
+
+A comment with a link to the PR
+```nix
+# https://github.com/audacity/audacity/pull/831
+```
+or changing the url to the PR commit
+```nix
+url = "https://github.com/audacity/audacity/pull/831/commits/007852e51fcbb5f1f359d112f28b8984a604dac6.patch";
+```
+/ entire PR (includes all PR commits so may change more frequently)
+```nix
+url = "https://github.com/audacity/audacity/pull/831.patch";
+```
+would be alot nicer.
