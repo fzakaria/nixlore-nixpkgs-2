@@ -1,15 +1,15 @@
 From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.hashicorp.terraform: 2.10.1 -> 2.10.2
-Date: Wed, 05 May 2021 22:32:07 +0000
-Message-ID: <121843.merged.1620253927@nixpkgs.nixlore.dev>
-In-Reply-To: <121843@nixpkgs.nixlore.dev>
-References: <121843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/transmission: add a missing apparmor rule
+Date: Wed, 05 May 2021 22:33:29 +0000
+Message-ID: <121838.merged.1620254009@nixpkgs.nixlore.dev>
+In-Reply-To: <121838@nixpkgs.nixlore.dev>
+References: <121838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121838
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 056d272063bfef4f0a65da295ab85a114f94930b.
+Merged into master as 22bed3c9eea55c3afa30db64b6c502d9a64c79a2.
