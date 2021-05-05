@@ -1,32 +1,67 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php.packages.deployer: init at 6.8.0
-Date: Wed, 05 May 2021 12:28:45 +0000
-Message-ID: <121797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php.packages.deployer: init at 6.8.0
+Date: Wed, 05 May 2021 12:28:46 +0000
+Message-ID: <121797.patch.1c5c5be21b80@nixpkgs.nixlore.dev>
+In-Reply-To: <121797@nixpkgs.nixlore.dev>
+References: <121797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121797/commits/1c5c5be21b806999b21f673e92fcf9f0613a6368
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-this tool is missing from nixpkgs
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121797
-base-commit: ff5fdec09358341fd2cc4a2069f0defd6529451a
+ .../php-packages/deployer/default.nix         | 28 +++++++++++++++++++
+ pkgs/top-level/php-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/php-packages/deployer/default.nix
+
+diff --git a/pkgs/development/php-packages/deployer/default.nix b/pkgs/development/php-packages/deployer/default.nix
+new file mode 100644
+index 000000000000..2e24a98b0bfb
+--- /dev/null
++++ b/pkgs/development/php-packages/deployer/default.nix
+@@ -0,0 +1,28 @@
++{ mkDerivation, fetchurl, makeWrapper, lib, php }:
++
++mkDerivation rec {
++  pname = "deployer";
++  version = "6.8.0";
++
++  src = fetchurl {
++    url = "https://deployer.org/releases/v${version}/${pname}.phar";
++    sha256 = "09mxwfa7yszsiljbkxpsd4sghqngl08cn18v4g1fbsxp3ib3kxi5";
++  };
++
++  dontUnpack = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    install -D $src $out/libexec/deployer/deployer.phar
++    makeWrapper ${php}/bin/php $out/bin/dep --add-flags "$out/libexec/deployer/deployer.phar"
++  '';
++
++  meta = with lib; {
++    description = "A deployment tool for PHP";
++    license = licenses.mit;
++    homepage = "https://deployer.org/";
++    maintainers = with maintainers; teams.php.members;
++  };
++}
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 3bbcb453a3c8..6aa23a22713a 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -31,6 +31,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+ 
+     composer1 = callPackage ../development/php-packages/composer/1.x.nix { };
+ 
++    deployer = callPackage ../development/php-packages/deployer { };
++
+     php-cs-fixer = callPackage ../development/php-packages/php-cs-fixer { };
+ 
+     php-parallel-lint = callPackage ../development/php-packages/php-parallel-lint { };
