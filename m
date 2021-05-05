@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pythonPackages.drf-jwt: init at 1.19.0
-Date: Wed, 05 May 2021 18:33:16 +0000
-Message-ID: <121825.c832916151@nixpkgs.nixlore.dev>
+Date: Wed, 05 May 2021 18:34:22 +0000
+Message-ID: <121825.c832916884@nixpkgs.nixlore.dev>
 In-Reply-To: <121825@nixpkgs.nixlore.dev>
 References: <121825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121825#issuecomment-832916151
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121825#issuecomment-832916884
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we send @ivegotasthma an email before removing him?
+> Should we send @ivegotasthma an email before removing him?
+
+Please do.
