@@ -1,17 +1,29 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level/release-haskell.nix: also support aarch64-linux and x86_64-darwin
-Date: Wed, 05 May 2021 13:56:01 +0000
-Message-ID: <121798.c832708068@nixpkgs.nixlore.dev>
-In-Reply-To: <121798@nixpkgs.nixlore.dev>
-References: <121798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cartopy: 0.18.0 -> 0.19.0.post1
+Date: Wed, 05 May 2021 13:56:49 +0000
+Message-ID: <121782.rc626589576@nixpkgs.nixlore.dev>
+In-Reply-To: <121782.patch.82ab97445d89@nixpkgs.nixlore.dev>
+References: <121782@nixpkgs.nixlore.dev> <121782.patch.82ab97445d89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121798#issuecomment-832708068
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121782#discussion_r626589576
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no opinion on this. We just need to make sure that no one has an issue with us doing this.
+> diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
+> @@ -46,6 +38,9 @@ buildPythonPackage rec {
+>    disabledTests = [
+>      "test_nightshade_image"
+>      "background_img"
+> +
+> +    # Tries to create '/homeless-shelter'
+> +    "test_gridliner_labels_bbox_style"
 
-I mean yeah, most of those builds would happen sometime after the merge. But it would certainly not lead to less builds alltogether.
+Use
+```
+preCheck = ''
+  export HOME=$(mktemp -d)
+'';
+```
