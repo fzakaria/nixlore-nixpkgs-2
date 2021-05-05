@@ -1,17 +1,15 @@
-From: "kragniz" <kragniz@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hedgewars: use ffmpeg 4
-Date: Wed, 05 May 2021 22:05:00 +0000
-Message-ID: <121851.r652811021@nixpkgs.nixlore.dev>
-In-Reply-To: <121851@nixpkgs.nixlore.dev>
-References: <121851@nixpkgs.nixlore.dev>
+Subject: Re: bcachefs: EOL kernel, out of date, unstable.
+Date: Wed, 05 May 2021 22:05:20 +0000
+Message-ID: <121767.c833078211@nixpkgs.nixlore.dev>
+In-Reply-To: <121767@nixpkgs.nixlore.dev>
+References: <121767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121851#pullrequestreview-652811021
-X-GitHub-Login: kragniz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121767#issuecomment-833078211
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kragniz <kragniz@users.noreply.github.com>
+If you end up choosing to remove the bcachefs kernel from nixpkgs, it could be nice to do so before 21.05 is released.
