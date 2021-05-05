@@ -1,50 +1,61 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] peek: use ffmpeg 4
-Date: Wed, 05 May 2021 15:46:19 +0000
-Message-ID: <121812.patch.2fcba3a99958@nixpkgs.nixlore.dev>
-In-Reply-To: <121812@nixpkgs.nixlore.dev>
-References: <121812@nixpkgs.nixlore.dev>
+Subject: Content addressed mailutils fails to build
+Date: Wed, 05 May 2021 15:55:07 +0000
+Message-ID: <121813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121812/commits/2fcba3a99958855371e3d4c09b0f8ff2c32ceb19
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121813
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See migrate away from ffmpeg_3 #120705.
----
- pkgs/applications/video/peek/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/applications/video/peek/default.nix b/pkgs/applications/video/peek/default.nix
-index d4e8f9d21b29..edeb848867fb 100644
---- a/pkgs/applications/video/peek/default.nix
-+++ b/pkgs/applications/video/peek/default.nix
-@@ -16,7 +16,7 @@
- , glib
- , cairo
- , keybinder3
--, ffmpeg_3
-+, ffmpeg
- , python3
- , libxml2
- , gst_all_1
-@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   preFixup = ''
--    gappsWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ which ffmpeg_3 gifski ]})
-+    gappsWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ which ffmpeg gifski ]})
-   '';
- 
-   passthru = {
-@@ -79,7 +79,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     homepage = "https://github.com/phw/peek";
-     description = "Simple animated GIF screen recorder with an easy to use interface";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ puffnfresh ];
-     platforms = platforms.linux;
-   };
+After switching my NixOS configuration to use `contentAddressedByDefault = true;` the rebuild failed at rebuilding `mailutils`.
+Trying to rebuild again (continuing at `mailutils` again) caused the same issue.
+
+Tried `nix-build --experimental-features 'ca-references ca-derivations nix-command' -A mailutils` after setting `__contentAddressed = true;` in my local nixpkgs clone, and that has worked without errors.
+
+I've uploaded the log of `nix-build` to https://gist.github.com/SFrijters/a4feb2f618c1cc4281e77782fb78a293 . ~The `nixos-rebuild` has triggered a rebuild of other packages so I don't have a failing log available (yet).~
+EDIT: gist updated with nixos-rebuild log. Looks like there is a difference / error in the `guile-tools` detection.
+
+@regnat has been able to reproduce this (non-deterministically), so I'm curious what his easy reproducer is.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Easy reproducer TBD
+
+**Expected behavior**
+Package should build.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Metadata**
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/y2g5n52pljrmi7sy771njs1s8n58fjz3-bash-interactive-4.4-p23-dev
+copying path '/nix/store/y2g5n52pljrmi7sy771njs1s8n58fjz3-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.11.14, NixOS, 21.05.20210504.8a249aa (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210503_6d2553a`
+ - channels(frijters): `""`
+ - channels(root): `"nixos, nixos-unstable-20.09pre225264.683c68232e9"`
+ - nixpkgs: `/etc/nixpkgs`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+    - mailutils
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/121813
