@@ -1,29 +1,32 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fixes ssm-agent for 21.05
-Date: Wed, 05 May 2021 01:56:25 +0000
-Message-ID: <121758.rc626212552@nixpkgs.nixlore.dev>
-In-Reply-To: <121758.patch.4bacd485c0b1@nixpkgs.nixlore.dev>
-References: <121758@nixpkgs.nixlore.dev> <121758.patch.4bacd485c0b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/wmderland: remove stdenv.lib
+Date: Wed, 05 May 2021 02:01:10 +0000
+Message-ID: <121760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121758#discussion_r626212552
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121760
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/ssm-agent/default.nix b/pkgs/applications/networking/cluster/ssm-agent/default.nix
-> @@ -96,8 +99,14 @@ buildGoPackage rec {
-> [...]
-> +    mkdir -p $out/etc
-> +    cp ${src}/amazon-ssm-agent.json.template $out/etc/.
-> +    cp ${src}/seelog_unix.xml $out/seelog.xml.template
-> +  '';
-> +
->    postFixup = ''
-> -    wrapProgram $out/bin/amazon-ssm-agent --prefix PATH : ${bashInteractive}/bin
-> +    wrapProgram $out/bin/amazon-ssm-agent --set SSM_AGENT_ETC $out/etc --prefix PATH : ${bashInteractive}/bin
+###### Motivation for this change
+#108938
 
-```suggestion
-    wrapProgram $out/bin/amazon-ssm-agent --prefix PATH : ${bashInteractive}/bin
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121760
+base-commit: 77e969952ec4759ceaf3a231dd1b1113c6291976
