@@ -1,25 +1,33 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fixes ssm-agent for 21.05
-Date: Wed, 05 May 2021 02:22:56 +0000
-Message-ID: <121758.rc626218191@nixpkgs.nixlore.dev>
-In-Reply-To: <121758.rc626212251@nixpkgs.nixlore.dev>
-References: <121758@nixpkgs.nixlore.dev> <121758.rc626212251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oil: 0.8.8 -> 0.8.10
+Date: Wed, 05 May 2021 02:31:28 +0000
+Message-ID: <121763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121758#discussion_r626218191
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121763
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/ssm-agent/default.nix b/pkgs/applications/networking/cluster/ssm-agent/default.nix
-> @@ -63,6 +63,9 @@ buildGoPackage rec {
->      substituteInPlace agent/session/shell/shell_unix.go \
->          --replace '"script"' '"${util-linux}/bin/script"'
->  
-> +    substituteInPlace agent/appconfig/constants_unix.go \
-> +        --replace '"/etc/amazon/ssm/"' 'os.Getenv("SSM_AGENT_ETC") + "/"'
+###### Motivation for this change
 
-Is there a reason one would want to change this config?
+package update
 
-If so, this should probably be a patch to look in `$out/etc/amazon/ssm` when `SSM_AGENT_ETC` isn't set. By wrapping with `--set`, the override wouldn't work anyways (it would always take the value of the `--set` env var, AFAIK).
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121763
+base-commit: 9742ac3b1ba57438675be3a2c115cb6f58130be4
