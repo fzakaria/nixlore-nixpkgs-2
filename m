@@ -1,38 +1,101 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Deprecate deepspeech in favor of stt
-Date: Wed, 05 May 2021 14:52:46 +0000
-Message-ID: <121809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] deepspeech: rename to stt
+Date: Wed, 05 May 2021 14:52:47 +0000
+Message-ID: <121809.patch.33b0e0d79203@nixpkgs.nixlore.dev>
+In-Reply-To: <121809@nixpkgs.nixlore.dev>
+References: <121809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121809/commits/33b0e0d7920378f2d83dfe490eef0dabcea7b5bb
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-> Mozilla fired the team and they founded a new company to continue their work
-
-@davidak
-
-Did not adhere to https://github.com/NixOS/nixpkgs/pull/116475 entirely, since the package is not just deprecated, but essentially renamed - made only one commit for clarity.
-
-Closes https://github.com/NixOS/nixpkgs/issues/119496
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121809
-base-commit: 520b4a84967bc9290da418ecf7e5f6d8eb159e74
+ pkgs/misc/deepspeech/default.nix | 34 --------------------------------
+ pkgs/tools/audio/stt/default.nix | 34 ++++++++++++++++++++++++++++++++
+ 2 files changed, 34 insertions(+), 34 deletions(-)
+ delete mode 100644 pkgs/misc/deepspeech/default.nix
+ create mode 100644 pkgs/tools/audio/stt/default.nix
+
+diff --git a/pkgs/misc/deepspeech/default.nix b/pkgs/misc/deepspeech/default.nix
+deleted file mode 100644
+index eddeea6eb542..000000000000
+--- a/pkgs/misc/deepspeech/default.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{ stdenv, lib, fetchurl, autoPatchelfHook }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "deepspeech";
+-  version = "0.9.3";
+-
+-  src = fetchurl {
+-    url = "https://github.com/mozilla/DeepSpeech/releases/download/v${version}/native_client.amd64.cpu.linux.tar.xz";
+-    sha256 = "1qy2gspprcxi76jk06ljp028xl0wkk1m3mqaxyf5qbhhfbvvpfap";
+-  };
+-  setSourceRoot = "sourceRoot=`pwd`";
+-
+-  nativeBuildInputs = [
+-    autoPatchelfHook
+-  ];
+-
+-  buildInputs = [
+-    stdenv.cc.cc.lib
+-  ];
+-
+-  installPhase = ''
+-    install -D deepspeech $out/bin/deepspeech
+-    install -D deepspeech.h $out/include/deepspeech.h
+-    install -D libdeepspeech.so $out/lib/libdeepspeech.so
+-  '';
+-
+-  meta = with lib; {
+-    homepage = https://github.com/mozilla/DeepSpeech;
+-    description = "Open source embedded (offline, on-device) speech-to-text engine, which can run in real time on broad range of devices";
+-    license = licenses.mpl20;
+-    platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ rvolosatovs ];
+-  };
+-}
+diff --git a/pkgs/tools/audio/stt/default.nix b/pkgs/tools/audio/stt/default.nix
+new file mode 100644
+index 000000000000..eddeea6eb542
+--- /dev/null
++++ b/pkgs/tools/audio/stt/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv, lib, fetchurl, autoPatchelfHook }:
++
++stdenv.mkDerivation rec {
++  pname = "deepspeech";
++  version = "0.9.3";
++
++  src = fetchurl {
++    url = "https://github.com/mozilla/DeepSpeech/releases/download/v${version}/native_client.amd64.cpu.linux.tar.xz";
++    sha256 = "1qy2gspprcxi76jk06ljp028xl0wkk1m3mqaxyf5qbhhfbvvpfap";
++  };
++  setSourceRoot = "sourceRoot=`pwd`";
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++  ];
++
++  buildInputs = [
++    stdenv.cc.cc.lib
++  ];
++
++  installPhase = ''
++    install -D deepspeech $out/bin/deepspeech
++    install -D deepspeech.h $out/include/deepspeech.h
++    install -D libdeepspeech.so $out/lib/libdeepspeech.so
++  '';
++
++  meta = with lib; {
++    homepage = https://github.com/mozilla/DeepSpeech;
++    description = "Open source embedded (offline, on-device) speech-to-text engine, which can run in real time on broad range of devices";
++    license = licenses.mpl20;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ rvolosatovs ];
++  };
++}
