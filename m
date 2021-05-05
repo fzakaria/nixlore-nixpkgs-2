@@ -1,40 +1,57 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] firefox: use SHA512SUM in update.nix
-Date: Wed, 05 May 2021 02:09:07 +0000
-Message-ID: <121761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] firefox: use SHA512SUM in update.nix
+Date: Wed, 05 May 2021 02:09:08 +0000
+Message-ID: <121761.patch.92e7f0e42e8a@nixpkgs.nixlore.dev>
+In-Reply-To: <121761@nixpkgs.nixlore.dev>
+References: <121761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121761/commits/92e7f0e42e8af9241b1d4c36f3952866dd670990
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/121755#discussion_r626193224
-
-`update.nix` of `firefox` use generic `update-source-version` to compute the hash.  This PR makes `update.nix` to use `SHA512SUMS` file provided by Mozilla.
-This is based on `update.nix` of `firefox-bin`.
-
-This also fixes `update.nix` for ESR version.
-
-Fixes: #125662
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121761
-base-commit: 4df31757808eeebe5761bdc80481d0c0a473b4cf
+ .../networking/browsers/firefox/update.nix       | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/update.nix b/pkgs/applications/networking/browsers/firefox/update.nix
+index e12b552535d2..b297e9727b0d 100644
+--- a/pkgs/applications/networking/browsers/firefox/update.nix
++++ b/pkgs/applications/networking/browsers/firefox/update.nix
+@@ -6,6 +6,7 @@
+ , gnused
+ , gnugrep
+ , curl
++, gnupg
+ , attrPath
+ , runtimeShell
+ , baseUrl ? "http://archive.mozilla.org/pub/firefox/releases/"
+@@ -15,7 +16,12 @@
+ 
+ writeScript "update-${attrPath}" ''
+   #!${runtimeShell}
+-  PATH=${lib.makeBinPath [ common-updater-scripts coreutils curl gnugrep gnused xidel ]}
++  PATH=${lib.makeBinPath [ common-updater-scripts coreutils curl gnugrep gnupg gnused xidel ]}
++
++  set -eux
++  HOME=`mktemp -d`
++  export GNUPGHOME=`mktemp -d`
++  gpg --import ${../firefox-bin/mozilla.asc}
+ 
+   url=${baseUrl}
+ 
+@@ -31,5 +37,11 @@ writeScript "update-${attrPath}" ''
+            sort --version-sort | \
+            tail -n 1`
+ 
+-  update-source-version ${attrPath} "$version" "" "" --version-key=${versionKey}
++  curl --silent --show-error -o "$HOME"/shasums "$url$version/SHA512SUMS"
++  curl --silent --show-error -o "$HOME"/shasums.asc "$url$version/SHA512SUMS.asc"
++  gpgv --keyring="$GNUPGHOME"/pubring.kbx "$HOME"/shasums.asc "$HOME"/shasums
++
++  hash=$(grep '\.source\.tar\.xz$' "$HOME"/shasums | grep '^[^ ]*' -o)
++
++  update-source-version ${attrPath} "$version" "$hash" "" --version-key=${versionKey}
+ ''
