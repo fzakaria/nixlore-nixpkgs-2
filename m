@@ -1,17 +1,17 @@
-From: "LEXUGE" <LEXUGE@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_3.38_=E2=86=92_40?=
-Date: Tue, 04 May 2021 04:06:06 +0000
-Message-ID: <117081.c831670467@nixpkgs.nixlore.dev>
+Date: Wed, 05 May 2021 19:44:40 +0000
+Message-ID: <117081.c832959997@nixpkgs.nixlore.dev>
 In-Reply-To: <117081@nixpkgs.nixlore.dev>
 References: <117081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081#issuecomment-831670467
-X-GitHub-Login: LEXUGE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081#issuecomment-832959997
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, I will check it out today as soon as possible.
+I used the github UI to resolve the merge conflict. If it causes issues, feel to revert / drop it.
 
-@jtojnar I can confirm that I can use password to login now. The fprintd worked fine with `sudo` and other parts of the system, but not GDM. However, at least I can log in.
+Just wanted to start a nixpkgs-review
