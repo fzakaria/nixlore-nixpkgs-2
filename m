@@ -1,17 +1,17 @@
-From: "badmutex" <badmutex@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vivaldi: 3.7.2218.45-1 -> 3.8.2259.37-1
-Date: Wed, 05 May 2021 19:28:15 +0000
-Message-ID: <121598.c832950912@nixpkgs.nixlore.dev>
-In-Reply-To: <121598@nixpkgs.nixlore.dev>
-References: <121598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.surepy: 0.5.0 -> 0.6.0
+Date: Wed, 05 May 2021 19:29:26 +0000
+Message-ID: <121732.c832951550@nixpkgs.nixlore.dev>
+In-Reply-To: <121732@nixpkgs.nixlore.dev>
+References: <121732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121598#issuecomment-832950912
-X-GitHub-Login: badmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121732#issuecomment-832951550
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not entirely sure what happened but it's all working properly now! :)
+> The postPatch phase in surepy looks outdated.
 
-Glad it's working!
+Thanks, `postPatch` removed.
