@@ -1,17 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "evenbrenden" <evenbrenden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.astropy: unbreak multiple modules
-Date: Tue, 04 May 2021 21:23:30 +0000
-Message-ID: <120874.c832258092@nixpkgs.nixlore.dev>
-In-Reply-To: <120874@nixpkgs.nixlore.dev>
-References: <120874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidsynth: 2.0.6 -> 2.2.0
+Date: Wed, 05 May 2021 07:31:44 +0000
+Message-ID: <120560.closed.1620199904@nixpkgs.nixlore.dev>
+In-Reply-To: <120560@nixpkgs.nixlore.dev>
+References: <120560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120874#issuecomment-832258092
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120560
+X-GitHub-Login: evenbrenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It might be flaky?
-
-Could be. Local build of glymur is fine for me.
+Closed without merging.
