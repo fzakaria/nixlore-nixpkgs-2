@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: remove worldofpeace from meta.maintainers
-Date: Wed, 05 May 2021 09:34:08 +0000
-Message-ID: <121780.c832551111@nixpkgs.nixlore.dev>
-In-Reply-To: <121780@nixpkgs.nixlore.dev>
-References: <121780@nixpkgs.nixlore.dev>
+Subject: Re: bcachefs: EOL kernel, out of date, unstable.
+Date: Wed, 05 May 2021 09:36:03 +0000
+Message-ID: <121767.c832552095@nixpkgs.nixlore.dev>
+In-Reply-To: <121767@nixpkgs.nixlore.dev>
+References: <121767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121780#issuecomment-832551111
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121767#issuecomment-832552095
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is also an impulse for people to step up for `meta.maintainers`.  Various desktop stuff now got orphaned, from general ones e.g. `dbus` and `polkit`.  _Sometimes we have just ghosts in the lists, e.g. in this case @ lethalman AFAIK._
+Frankly if it was my choice I would have removed bcachefs support from NixOS and instead maintained a wiki page with exact instructions on how to set it up. Having it available normally implies a level of stability that simply isn't provided by upstream; and I don't see how someone would run bcachefs without closely watching what happens upstream anyway.
