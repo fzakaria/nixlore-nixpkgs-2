@@ -1,56 +1,20 @@
-From: "Pamplemousse" <xav.maso@gmail.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/modules/jenkins: Test the CLI
-Date: Wed, 05 May 2021 20:58:46 +0000
-Message-ID: <121841.patch.4f093b8fdb3e@nixpkgs.nixlore.dev>
-In-Reply-To: <121841@nixpkgs.nixlore.dev>
-References: <121841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/jenkins: add `withCli` option
+Date: Wed, 05 May 2021 20:59:14 +0000
+Message-ID: <121756.c833003242@nixpkgs.nixlore.dev>
+In-Reply-To: <121756@nixpkgs.nixlore.dev>
+References: <121756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121841/commits/4f093b8fdb3e6b7102ad99089712beca2ae49abb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121756#issuecomment-833003242
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Pamplemousse <xav.maso@gmail.com>
----
- nixos/tests/jenkins-cli.nix | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 nixos/tests/jenkins-cli.nix
+I made myself the same remark (point 2. of the original PR message), but I guess I did not look hard enough at the content of the `.war` file...
 
-diff --git a/nixos/tests/jenkins-cli.nix b/nixos/tests/jenkins-cli.nix
-new file mode 100644
-index 000000000000..f25e1604da33
---- /dev/null
-+++ b/nixos/tests/jenkins-cli.nix
-@@ -0,0 +1,30 @@
-+import ./make-test-python.nix ({ pkgs, ...} : rec {
-+  name = "jenkins-cli";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ pamplemousse ];
-+  };
-+
-+  nodes = {
-+    machine =
-+      { ... }:
-+      {
-+        services.jenkins = {
-+          enable = true;
-+          withCLI = true;
-+        };
-+      };
-+  };
-+
-+  testScript = ''
-+    start_all()
-+
-+    machine.wait_for_unit("jenkins")
-+
-+    assert "JENKINS_URL" in machine.succeed("env")
-+    assert "http://0.0.0.0:8080" in machine.succeed("echo $JENKINS_URL")
-+
-+    machine.succeed(
-+        "jenkins-cli -auth admin:$(cat /var/lib/jenkins/secrets/initialAdminPassword)"
-+    )
-+  '';
-+})
+Just checked it, by making sure that the `.war` file version corresponded to the one of my local running instance.
+And it's a match: `diff` shows my `curl`-ed and the one extracted from the release source to be the same files!
+
+Closing in favor of #121841 .
