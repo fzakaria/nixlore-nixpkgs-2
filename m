@@ -1,29 +1,25 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ORY Kratos: init at v0.6.0-alpha.1
-Date: Wed, 05 May 2021 09:20:39 +0000
-Message-ID: <121706.rc626407426@nixpkgs.nixlore.dev>
-In-Reply-To: <121706.patch.5f42984b67ab@nixpkgs.nixlore.dev>
-References: <121706@nixpkgs.nixlore.dev> <121706.patch.5f42984b67ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] treewide: remove worldofpeace from meta.maintainers
+Date: Wed, 05 May 2021 09:30:11 +0000
+Message-ID: <121780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121706#discussion_r626407426
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121780
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/kratos/default.nix b/pkgs/applications/misc/kratos/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    patchShebangs "''${files[@]}"
-> +
-> +    # patchShebangs doesn't work for this Makefile, do it manually
-> +    substituteInPlace Makefile --replace '/bin/bash' '${stdenv.shell}'
-> +  '';
-> +
-> +  meta = with lib; {
-> +    maintainer = with maintainers; [ mrmebelman ];
+(It was requested by them.)
+I left one case due to fetching from their personal repo:
+pkgs/desktops/pantheon/desktop/extra-elementary-contracts/default.nix
 
-```suggestion
-    maintainers = with maintainers; [ mrmebelman ];
-```
+Refs:
+https://discourse.nixos.org/t/walking-away-from-the-project/12320
+https://github.com/NixOS/nixpkgs/issues/121769#issuecomment-832495582
+
+**EDIT**: after discussion we added more `meta.maintainers` changes into the PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121780
+base-commit: 7ea6fae80235106e53fbda1cdc7845fe6778381f
