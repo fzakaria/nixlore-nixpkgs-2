@@ -1,27 +1,32 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] segger-jlink: init at 7.20
-Date: Wed, 05 May 2021 21:01:14 +0000
-Message-ID: <121601.rc626894353@nixpkgs.nixlore.dev>
-In-Reply-To: <121601.rc626802868@nixpkgs.nixlore.dev>
-References: <121601@nixpkgs.nixlore.dev> <121601.rc626802868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.hashicorp.terraform: 2.10.1 -> 2.10.2
+Date: Wed, 05 May 2021 21:01:15 +0000
+Message-ID: <121843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121601#discussion_r626894353
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121843
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/segger-jlink/default.nix b/pkgs/development/tools/misc/segger-jlink/default.nix
-> @@ -0,0 +1,128 @@
-> [...]
-> +  buildInputs = [ qt4 libudev ];
-> +
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    # Install all files to JLink first
-> +    mkdir -p $out/JLink
+###### Motivation for this change
 
-I would like to keep each block easily relocatable, as there is not guarantee to how the structure of the download will develop in the future. I am sure I could have combined various calls in this way, also by using `install` instead, but my main focus was really on keeping the install script easily readable.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121843
+base-commit: d8ac07dd6b0db89172643af973d1d4a627e0ede3
