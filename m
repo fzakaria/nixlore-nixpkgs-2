@@ -1,37 +1,35 @@
-From: "mode89" <mode89@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC 8.6.5 binary source URL has changed
-Date: Wed, 05 May 2021 14:15:14 +0000
-Message-ID: <121804.c832723538@nixpkgs.nixlore.dev>
-In-Reply-To: <121804@nixpkgs.nixlore.dev>
-References: <121804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] matrix-synapse: 1.32.2 -> 1.33.1
+Date: Wed, 05 May 2021 14:21:31 +0000
+Message-ID: <121805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121804#issuecomment-832723538
-X-GitHub-Login: mode89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121805
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used the following overlay as a workaround:
-```nix
-let
-  overlay = self: super:
-    let
-      ghc865 = super.haskell.compiler.ghc865Binary;
-    in {
-      haskell = super.haskell // {
-        compiler = super.haskell.compiler // {
-          ghc865Binary = ghc865.overrideAttrs (old: {
-            src = ghc865.src.overrideAttrs (old2: {
-              urls = [
-                "https://downloads.haskell.org/ghc/8.6.5/ghc-8.6.5-x86_64-fedora27-linux.tar.xz"
-              ];
-            });
-          });
-        };
-      };
-    };
-  pkgs = import <nixpkgs> { overlays = [ overlay ]; };
-in
-  pkgs.ghc
-```
+
+###### Motivation for this change
+ChangeLog: https://github.com/matrix-org/synapse/releases/tag/v1.33.0, https://github.com/matrix-org/synapse/releases/tag/v1.33.1
+
+Already running it on my server, but let's wait a bit with merging though given what happened to 1.32 :)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121805
+base-commit: 9ba09d80e1d6b302f97fe75fd419192b67bf50ec
