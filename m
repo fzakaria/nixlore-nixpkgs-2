@@ -1,15 +1,20 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "ahldr" <ahldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update ledger-autosync
-Date: Wed, 05 May 2021 19:38:47 +0000
-Message-ID: <121655.c832956667@nixpkgs.nixlore.dev>
-In-Reply-To: <121655@nixpkgs.nixlore.dev>
-References: <121655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] init nimbo at 0.2.4
+Date: Wed, 05 May 2021 19:39:02 +0000
+Message-ID: <121633.rc626846517@nixpkgs.nixlore.dev>
+In-Reply-To: <121633.rc625426595@nixpkgs.nixlore.dev>
+References: <121633@nixpkgs.nixlore.dev> <121633.rc625426595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121655#issuecomment-832956667
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121633#discussion_r626846517
+X-GitHub-Login: ahldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much for all your feedback. I hope I took care of everything.
+> diff --git a/pkgs/development/python-modules/nimbo/default.nix b/pkgs/development/python-modules/nimbo/default.nix
+> @@ -0,0 +1,35 @@
+> +{ lib, python3, fetchFromGitHub, awscli }:
+> +python3.pkgs.buildPythonApplication rec {
+
+understood, I'll try moving it out of python-modules now
