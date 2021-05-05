@@ -1,16 +1,17 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Jake-Gillberg" <Jake-Gillberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/jenkins: add `withCli` option
-Date: Wed, 05 May 2021 16:27:54 +0000
-Message-ID: <121756.c832832789@nixpkgs.nixlore.dev>
-In-Reply-To: <121756@nixpkgs.nixlore.dev>
-References: <121756@nixpkgs.nixlore.dev>
+Subject: Re: R package update not working
+Date: Wed, 05 May 2021 16:35:17 +0000
+Message-ID: <121808.c832837690@nixpkgs.nixlore.dev>
+In-Reply-To: <121808@nixpkgs.nixlore.dev>
+References: <121808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121756#issuecomment-832832789
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121808#issuecomment-832837690
+X-GitHub-Login: Jake-Gillberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Although, I am not too sure I should be creating a `jenkins-cli` wrapper script that prefills certain CLI parameters :thinking: 
-Any advice / feedback on that?
+Looks like this is what broke it: https://github.com/NixOS/nixpkgs/commit/c4d8bd324f2733d8706e932052bb3f2e50d64ed4#diff-c5bd73865d2247e00b3f9c7114f2a739324a6b69aa6981514ec922f740c25872
+
+@peti any ideas on how to make this change compatible with the cran refresh process?
