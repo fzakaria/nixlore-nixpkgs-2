@@ -1,68 +1,34 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hackage2nix: Split configuration, auto disable hydra builds
-Date: Wed, 05 May 2021 20:57:42 +0000
-Message-ID: <121839.patch.7f236bd4b245@nixpkgs.nixlore.dev>
-In-Reply-To: <121839@nixpkgs.nixlore.dev>
-References: <121839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcint: 4.3.0 -> 4.4.0
+Date: Wed, 05 May 2021 20:58:21 +0000
+Message-ID: <121840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121839/commits/7f236bd4b245b88c3111e627aa2654cb73be3d15
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121840
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We split configuration-hackage2nix.yaml into multiple files.  We bump
-cabal2nix-unstable to get support for multiple config files in
-hackage2nix.
+###### Motivation for this change
 
-* The file main.yaml is only supposed to be edited by humans.
-* The file stackage.yaml is only supposed to be updated by the
-  update-stackage.sh
-* The file broken.yaml can be edited by humans, but probably future
-  helpers will want to insert broken packages into this file based on
-  hydra reports.
-* The file transitive-broken.yaml is newly introduced to be generated
-  by regenerate-transitive-broken-packages.sh
+Bump to latest version.
+https://github.com/sunqm/libcint/releases/tag/v4.4.0
 
-regenerate-transitive-broken-packages.sh makes a nix query (in
-transitive-broken-packages.nix) which evaluates all haskellPackages
-once with and once without "allowBroken" this way it get's a list of
-packages which are broken by some transitive dependency, but does not
-disable packages which have eval errors not caused by a broken package.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../haskell/regenerate-hackage-packages.sh    |    20 +-
- .../regenerate-transitive-broken-packages.sh  |     3 +
- .../haskell/transitive-broken-packages.nix    |    21 +
- maintainers/scripts/haskell/update-hackage.sh |     2 +-
- .../scripts/haskell/update-stackage.sh        |    26 +-
- .../haskell-modules/cabal2nix-unstable.nix    |     6 +-
- .../configuration-hackage2nix.yaml            | 12015 ----------------
- .../configuration-hackage2nix/broken.yaml     |  8865 ++++++++++++
- .../configuration-hackage2nix/main.yaml       |   439 +
- .../configuration-hackage2nix/stackage.yaml   |  2694 ++++
- .../transitive-broken.yaml                    |   121 +
- 11 files changed, 12173 insertions(+), 12039 deletions(-)
- create mode 100755 maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh
- create mode 100644 maintainers/scripts/haskell/transitive-broken-packages.nix
- delete mode 100644 pkgs/development/haskell-modules/configuration-hackage2nix.yaml
- create mode 100644 pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
- create mode 100644 pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
- create mode 100644 pkgs/development/haskell-modules/configuration-hackage2nix/stackage.yaml
- create mode 100644 pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-
-[nixlore: this patch is 501039 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
-diff --git a/maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh b/maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh
-diff --git a/maintainers/scripts/haskell/transitive-broken-packages.nix b/maintainers/scripts/haskell/transitive-broken-packages.nix
-diff --git a/maintainers/scripts/haskell/update-hackage.sh b/maintainers/scripts/haskell/update-hackage.sh
-diff --git a/maintainers/scripts/haskell/update-stackage.sh b/maintainers/scripts/haskell/update-stackage.sh
-diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable.nix b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/stackage.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/stackage.yaml
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/7f236bd4b245b88c3111e627aa2654cb73be3d15.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/121840
+base-commit: d8ac07dd6b0db89172643af973d1d4a627e0ede3
