@@ -1,33 +1,40 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moonlight-embedded: build with ffmpeg 4
-Date: Wed, 05 May 2021 21:28:48 +0000
-Message-ID: <121849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moonlight-embedded: build with ffmpeg 4
+Date: Wed, 05 May 2021 21:28:49 +0000
+Message-ID: <121849.patch.a7b3087f75d7@nixpkgs.nixlore.dev>
+In-Reply-To: <121849@nixpkgs.nixlore.dev>
+References: <121849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121849/commits/a7b3087f75d7299a8c764873c7ad8c295b735af1
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 see #120705
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121849
-base-commit: 6c53939f1a0536a87a9a7a7d20b2176d1dc5d541
+ pkgs/applications/misc/moonlight-embedded/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/moonlight-embedded/default.nix b/pkgs/applications/misc/moonlight-embedded/default.nix
+index 9fa4089c4cdb..aa23f1879678 100644
+--- a/pkgs/applications/misc/moonlight-embedded/default.nix
++++ b/pkgs/applications/misc/moonlight-embedded/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, cmake, perl
+ , alsaLib, libevdev, libopus, udev, SDL2
+-, ffmpeg_3, pkg-config, xorg, libvdpau, libpulseaudio, libcec
++, ffmpeg, pkg-config, xorg, libvdpau, libpulseaudio, libcec
+ , curl, expat, avahi, enet, libuuid, libva
+ }:
+ 
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake perl ];
+   buildInputs = [
+     alsaLib libevdev libopus udev SDL2
+-    ffmpeg_3 pkg-config xorg.libxcb libvdpau libpulseaudio libcec
++    ffmpeg pkg-config xorg.libxcb libvdpau libpulseaudio libcec
+     xorg.libpthreadstubs curl expat avahi enet libuuid libva
+   ];
+ 
