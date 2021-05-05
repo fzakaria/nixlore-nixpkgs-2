@@ -1,27 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minipro: init at 0.5
-Date: Wed, 05 May 2021 06:18:56 +0000
-Message-ID: <121766.rc626276063@nixpkgs.nixlore.dev>
-In-Reply-To: <121766.patch.ffaa5312395e@nixpkgs.nixlore.dev>
-References: <121766@nixpkgs.nixlore.dev> <121766.patch.ffaa5312395e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-wlr: add slurp to the environment
+Date: Wed, 05 May 2021 06:20:36 +0000
+Message-ID: <121729.c832441891@nixpkgs.nixlore.dev>
+In-Reply-To: <121729@nixpkgs.nixlore.dev>
+References: <121729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121766#discussion_r626276063
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121729#issuecomment-832441891
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/minipro/default.nix b/pkgs/tools/misc/minipro/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  makeFlags = [ "DESTDIR=$(out)" "PREFIX=" "CC=cc" ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://gitlab.com/DavidGriffith/minipro";
-> +    description = "An open source program for controlling the MiniPRO TL866xx series of chip programmers";
-> +    license = licenses.gpl3;
-> +    maintainers = [ maintainers.bmwalters ];
-> +    platforms = platforms.all;
+```
+nixpkgs-review pr 121729
 
-Can be removed. This is the default.
+1 package built:
+xdg-desktop-portal-wlr
+```
