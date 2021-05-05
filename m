@@ -1,57 +1,30 @@
 From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] firefox: use SHA512SUM in update.nix
-Date: Wed, 05 May 2021 02:09:08 +0000
-Message-ID: <121761.patch.92e7f0e42e8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] firefox: fix parameter of update.nix for ESR version
+Date: Wed, 05 May 2021 02:09:09 +0000
+Message-ID: <121761.patch.f4fec143bb69@nixpkgs.nixlore.dev>
 In-Reply-To: <121761@nixpkgs.nixlore.dev>
 References: <121761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121761/commits/92e7f0e42e8af9241b1d4c36f3952866dd670990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121761/commits/f4fec143bb6950133cc93c06120e750452bc98be
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/firefox/update.nix       | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/update.nix b/pkgs/applications/networking/browsers/firefox/update.nix
-index e12b552535d2..b297e9727b0d 100644
---- a/pkgs/applications/networking/browsers/firefox/update.nix
-+++ b/pkgs/applications/networking/browsers/firefox/update.nix
-@@ -6,6 +6,7 @@
- , gnused
- , gnugrep
- , curl
-+, gnupg
- , attrPath
- , runtimeShell
- , baseUrl ? "http://archive.mozilla.org/pub/firefox/releases/"
-@@ -15,7 +16,12 @@
- 
- writeScript "update-${attrPath}" ''
-   #!${runtimeShell}
--  PATH=${lib.makeBinPath [ common-updater-scripts coreutils curl gnugrep gnused xidel ]}
-+  PATH=${lib.makeBinPath [ common-updater-scripts coreutils curl gnugrep gnupg gnused xidel ]}
-+
-+  set -eux
-+  HOME=`mktemp -d`
-+  export GNUPGHOME=`mktemp -d`
-+  gpg --import ${../firefox-bin/mozilla.asc}
- 
-   url=${baseUrl}
- 
-@@ -31,5 +37,11 @@ writeScript "update-${attrPath}" ''
-            sort --version-sort | \
-            tail -n 1`
- 
--  update-source-version ${attrPath} "$version" "" "" --version-key=${versionKey}
-+  curl --silent --show-error -o "$HOME"/shasums "$url$version/SHA512SUMS"
-+  curl --silent --show-error -o "$HOME"/shasums.asc "$url$version/SHA512SUMS.asc"
-+  gpgv --keyring="$GNUPGHOME"/pubring.kbx "$HOME"/shasums.asc "$HOME"/shasums
-+
-+  hash=$(grep '\.source\.tar\.xz$' "$HOME"/shasums | grep '^[^ ]*' -o)
-+
-+  update-source-version ${attrPath} "$version" "$hash" "" --version-key=${versionKey}
- ''
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index b4d87b859ae6..c7057c792440 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -51,6 +51,7 @@ rec {
+     tests = [ nixosTests.firefox-esr ];
+     updateScript = callPackage ./update.nix {
+       attrPath = "firefox-esr-78-unwrapped";
++      versionSuffix = "esr";
+       versionKey = "ffversion";
+     };
+   };
