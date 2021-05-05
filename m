@@ -1,12 +1,12 @@
 From: "Victor Luft" <victor@luft.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sublime-merge-dev: 2047 -> 2055
-Date: Wed, 05 May 2021 13:38:33 +0000
-Message-ID: <121803.patch.f45e3e90752a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sublime-merge: 2047 -> 2056
+Date: Wed, 05 May 2021 13:38:34 +0000
+Message-ID: <121803.patch.b32f22110cd0@nixpkgs.nixlore.dev>
 In-Reply-To: <121803@nixpkgs.nixlore.dev>
 References: <121803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121803/commits/f45e3e90752a2b637777ade733ee0ce8bb6bf8af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121803/commits/b32f22110cd08354b6212840462077abb95de867
 X-GitHub-Login: victorluft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/version-management/sublime-merge/default.nix b/pkgs/applications/version-management/sublime-merge/default.nix
-index 1ca04a1634a2..d55009c4ec8b 100644
+index d55009c4ec8b..33716a48fb08 100644
 --- a/pkgs/applications/version-management/sublime-merge/default.nix
 +++ b/pkgs/applications/version-management/sublime-merge/default.nix
-@@ -9,8 +9,8 @@ in {
+@@ -4,8 +4,8 @@ let
+   common = opts: callPackage (import ./common.nix opts);
+ in {
+   sublime-merge = common {
+-    buildVersion = "2047";
+-    sha256 = "03a0whifhx9py25l96xpqhb4p6hi9qmnrk2bxz6gh02sinsp3mia";
++    buildVersion = "2056";
++    sha256 = "08472214kazx9fdw7y8gy0bp63mqxcpa79myn2w95wdp0mrlr119";
    } {};
  
    sublime-merge-dev = common {
--    buildVersion = "2046";
--    sha256 = "04laygxr4vm6mawlfmdn2vj0dwj1swab39znsgb1d6rhysz62kjd";
-+    buildVersion = "2055";
-+    sha256 = "0f5qmxs5cqgdp7gav223ibjwbcrh8bszk1yg1a6hpz8s8j3icvdi";
-     dev = true;
-   } {};
- }
