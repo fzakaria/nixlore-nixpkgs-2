@@ -1,22 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pg8000: 1.19.2 -> 1.19.4
-Date: Wed, 05 May 2021 11:21:09 +0000
-Message-ID: <121790.c832610481@nixpkgs.nixlore.dev>
-In-Reply-To: <121790@nixpkgs.nixlore.dev>
-References: <121790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sudo: add option execWheelOnly
+Date: Wed, 05 May 2021 11:21:46 +0000
+Message-ID: <121791.c832610847@nixpkgs.nixlore.dev>
+In-Reply-To: <121791@nixpkgs.nixlore.dev>
+References: <121791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121790#issuecomment-832610481
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121791#issuecomment-832610847
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121790` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Oh, I forgot to mention that sudo will set the group to root automatically:
+```
+[rschuetz@kurt:~]$ sudo -i
 
-  4 packages built:
-
-- python38Packages.pg8000
-- python38Packages.testing-postgresql
-- python39Packages.pg8000
-- python39Packages.testing-postgresql
+[root@kurt:~]# id
+uid=0(root) gid=0(root) groups=0(root)
+```
