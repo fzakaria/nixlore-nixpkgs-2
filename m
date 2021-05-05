@@ -1,34 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pg8000: 1.19.2 -> 1.19.4
-Date: Wed, 05 May 2021 11:08:00 +0000
-Message-ID: <121790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pg8000: 1.19.2 -> 1.19.4
+Date: Wed, 05 May 2021 11:08:01 +0000
+Message-ID: <121790.patch.a62cd9276846@nixpkgs.nixlore.dev>
+In-Reply-To: <121790@nixpkgs.nixlore.dev>
+References: <121790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121790/commits/a62cd9276846a3af46dea3605228bf5d24f952e5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.19.4
-
-Change log: https://github.com/tlocke/pg8000#version-1-19-4-2021-05-03
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121790
-base-commit: ce93c98ce2243a8228419fcfbe97fd87f3c5f99e
+ pkgs/development/python-modules/pg8000/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pg8000/default.nix b/pkgs/development/python-modules/pg8000/default.nix
+index a03452d78628..958d3b765592 100644
+--- a/pkgs/development/python-modules/pg8000/default.nix
++++ b/pkgs/development/python-modules/pg8000/default.nix
+@@ -8,12 +8,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "pg8000";
+-  version = "1.19.2";
++  version = "1.19.4";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-RMu008kS8toWfKAr+YoAQPfpMmDk7xFMKNXWFSAS6gc=";
++    sha256 = "sha256-fJxtV1QbDyFT4jqNdZzrPXy5MIkY+6atnpL44OWpC8g=";
+   };
+ 
+   propagatedBuildInputs = [
