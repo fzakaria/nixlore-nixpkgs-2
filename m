@@ -1,22 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megapixels: 0.16.0 -> 1.0.1
-Date: Wed, 05 May 2021 19:05:08 +0000
-Message-ID: <121722.r652652837@nixpkgs.nixlore.dev>
-In-Reply-To: <121722@nixpkgs.nixlore.dev>
-References: <121722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update ledger-autosync
+Date: Wed, 05 May 2021 19:06:25 +0000
+Message-ID: <121655.rc626826669@nixpkgs.nixlore.dev>
+In-Reply-To: <121655.patch.47ee5ed23f0c@nixpkgs.nixlore.dev>
+References: <121655@nixpkgs.nixlore.dev> <121655.patch.47ee5ed23f0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121722#pullrequestreview-652652837
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121655#discussion_r626826669
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/ofxparse/default.nix b/pkgs/development/python-modules/ofxparse/default.nix
+> @@ -1,18 +1,22 @@
+> [...]
+>  , beautifulsoup4
+>  , lxml
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "ofxparse";
+> -  version = "0.20";
+> +  version = "0.20-3236cf";
 
-It's broken on my postmarketOS system now but I assume it would work on a mobile NixOS one.
-
-  Large screengrab
-![grafik](https://user-images.githubusercontent.com/23431373/117195186-457f0380-ade5-11eb-8b4b-c8017dddb63d.png)
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+I think we could instead define (or override) the required ofxparse in the ledger-autosync expression in order to expose a released version.
