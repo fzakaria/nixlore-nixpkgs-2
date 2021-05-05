@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] altair-graphql-client: init at version 4.0.2
-Date: Wed, 05 May 2021 21:13:49 +0000
-Message-ID: <121824.rc626901024@nixpkgs.nixlore.dev>
-In-Reply-To: <121824.patch.b02f31d32487@nixpkgs.nixlore.dev>
-References: <121824@nixpkgs.nixlore.dev> <121824.patch.b02f31d32487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python3Packages.johnnycanencrypt: fix build
+Date: Wed, 05 May 2021 21:14:13 +0000
+Message-ID: <121822.rc626901312@nixpkgs.nixlore.dev>
+In-Reply-To: <121822.patch.ae3f845c938c@nixpkgs.nixlore.dev>
+References: <121822@nixpkgs.nixlore.dev> <121822.patch.ae3f845c938c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121824#discussion_r626901024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121822#discussion_r626901312
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -31290,4 +31290,6 @@ in
->    xcolor = callPackage ../tools/graphics/xcolor { };
+> diff --git a/pkgs/development/python-modules/johnnycanencrypt/default.nix b/pkgs/development/python-modules/johnnycanencrypt/default.nix
+> @@ -39,7 +39,7 @@ buildPythonPackage rec {
 >  
->    zktree = callPackage ../applications/misc/zktree {};
-> +
-> +  altair = callPackage ../development/tools/altair-graphql-client { };
+>    cargoSha256 = "0ifvpdizcdp2c5x2x2j1bhhy5a75q0pk7a63dmh52mlpmh45fy6r";
+>  
+> -  LIBCLANG_PATH = llvmPackages.libclang + "/lib";
+> +  LIBCLANG_PATH = llvmPackages.libclang.lib + "/lib";
 
-Please sort this into a fitting category and sort there alphabetically.
+```suggestion
+  LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
+```
+
+Shouldn't this auto detect the right outout?
