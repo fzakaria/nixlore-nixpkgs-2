@@ -1,33 +1,43 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "Andrei Lapshin" <alapshin@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] androidStudioPackages.{stable,beta,canary}: update
-Date: Wed, 05 May 2021 05:50:50 +0000
-Message-ID: <121771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] androidStudioPackages.stable: 4.1.3.0 -> 4.2.1.0
+Date: Wed, 05 May 2021 05:50:51 +0000
+Message-ID: <121771.patch.bf5cc9ff7c5a@nixpkgs.nixlore.dev>
+In-Reply-To: <121771@nixpkgs.nixlore.dev>
+References: <121771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121771/commits/bf5cc9ff7c5a6681915820f72affc09dea27ec54
 X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update Android Studio packages to use latest available versions.
-Adjust package derivation to take into account changed path to `LLDBFrontend` binary in newest canary version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121771
-base-commit: 5d4a430472cafada97888cc80672fab255231f57
+ pkgs/applications/editors/android-studio/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
+index 466dfb2516e1..eab0a7a6f7fe 100644
+--- a/pkgs/applications/editors/android-studio/default.nix
++++ b/pkgs/applications/editors/android-studio/default.nix
+@@ -9,14 +9,14 @@ let
+     inherit buildFHSUserEnv;
+   };
+   stableVersion = {
+-    version = "4.1.3.0"; # "Android Studio 4.1.3"
+-    build = "201.7199119";
+-    sha256Hash = "06xwgk7bwcmljka8xa56cfwwg858r0bl0xp2jb9hdnkwljf796gm";
++    version = "4.2.1.0"; # "Android Studio 4.2.1"
++    build = "202.7351085";
++    sha256Hash = "074y6i0h8zamjgvvs882im44clds3g6aq8rssl7sq1wx6hrn5q36";
+   };
+   betaVersion = {
+-    version = "4.2.0.22"; # "Android Studio 4.2 Beta 6"
+-    build = "202.7188722";
+-    sha256Hash = "0mzwkx1csx194wzg7dc1cii3c16wbmlbq1jdv9ly4nmdxlvc2rxb";
++    version = "4.2.0.24"; # "Android Studio 4.2.0"
++    build = "202.7322048";
++    sha256Hash = "1ii1zf8mv7xyql56wwkcdj5l4g3zaprdszv6r9md9r5zh78k4ccz";
+   };
+   latestVersion = { # canary & dev
+     version = "2020.3.1.10"; # "Android Studio Arctic Fox (2020.3.1) Canary 10"
