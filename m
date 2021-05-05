@@ -1,10 +1,12 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gonic: fix transcoding support
-Date: Wed, 05 May 2021 11:05:45 +0000
-Message-ID: <121787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gonic: fix transcoding support
+Date: Wed, 05 May 2021 11:05:46 +0000
+Message-ID: <121787.patch.98f3dc52009f@nixpkgs.nixlore.dev>
+In-Reply-To: <121787@nixpkgs.nixlore.dev>
+References: <121787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121787/commits/98f3dc52009fc49975082b30aa3d62dbad77f1f0
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 ffmpeg is not needed as a library at build time, but rather as an
 executable at runtime.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121787
-base-commit: ce93c98ce2243a8228419fcfbe97fd87f3c5f99e
+ pkgs/servers/gonic/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/gonic/default.nix b/pkgs/servers/gonic/default.nix
+index fbefca063a84..b807a1ff757d 100644
+--- a/pkgs/servers/gonic/default.nix
++++ b/pkgs/servers/gonic/default.nix
+@@ -20,9 +20,19 @@ buildGoModule rec {
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ taglib alsaLib ] ++ lib.optionals transcodingSupport [ ffmpeg ];
++  buildInputs = [ taglib alsaLib ];
+   vendorSha256 = "0inxlqxnkglz4j14jav8080718a80nqdcl866lkql8r6zcxb4fm9";
+ 
++  # TODO(Profpatsch): write a test for transcoding support,
++  # since it is prone to break
++  postPatch = lib.optionalString transcodingSupport ''
++    substituteInPlace \
++      server/encode/encode.go \
++      --replace \
++        '"ffmpeg"' \
++        '"${lib.getBin ffmpeg}/bin/ffmpeg"'
++  '';
++
+   meta = {
+     homepage = "https://github.com/sentriz/gonic";
+     description = "Music streaming server / subsonic server API implementation";
