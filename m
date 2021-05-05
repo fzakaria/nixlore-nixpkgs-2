@@ -1,22 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre-web: fix build
-Date: Wed, 05 May 2021 12:47:25 +0000
-Message-ID: <121796.rc626532890@nixpkgs.nixlore.dev>
-In-Reply-To: <121796.rc626531431@nixpkgs.nixlore.dev>
-References: <121796@nixpkgs.nixlore.dev> <121796.rc626531431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 1.16.0 -> 1.17.1
+Date: Wed, 05 May 2021 12:47:53 +0000
+Message-ID: <121705.c832659356@nixpkgs.nixlore.dev>
+In-Reply-To: <121705@nixpkgs.nixlore.dev>
+References: <121705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121796#discussion_r626532890
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121705#issuecomment-832659356
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/calibre-web/default.nix b/pkgs/servers/calibre-web/default.nix
-> @@ -18,7 +18,9 @@ python3.pkgs.buildPythonApplication rec {
-> 
->    prePatch = ''
->      substituteInPlace setup.cfg \
-> +        --replace "singledispatch>=3.4.0.0,<3.5.0.0" "" \
-
-But actually, https://github.com/janeczku/calibre-web/pull/1977
+And updated to 1.17.1, removed colorlog, as that change was backported.
