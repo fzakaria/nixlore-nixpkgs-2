@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.datclasses-json: 0.5.2 -> 0.5.3
-Date: Wed, 05 May 2021 20:00:39 +0000
-Message-ID: <121821.rc626859405@nixpkgs.nixlore.dev>
-In-Reply-To: <121821.patch.0d3722b0cec2@nixpkgs.nixlore.dev>
-References: <121821@nixpkgs.nixlore.dev> <121821.patch.0d3722b0cec2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland{.bin,-scanner}: Add a pkg-config file for cross-compilation
+Date: Wed, 05 May 2021 20:03:18 +0000
+Message-ID: <121726.c832970629@nixpkgs.nixlore.dev>
+In-Reply-To: <121726@nixpkgs.nixlore.dev>
+References: <121726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121821#discussion_r626859405
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121726#issuecomment-832970629
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dataclasses-json/default.nix b/pkgs/development/python-modules/dataclasses-json/default.nix
-> @@ -21,10 +24,19 @@ buildPythonPackage rec {
->      marshmallow-enum
->    ];
->  
-> +  checkInputs = with python3Packages; [
+I'm wondering if it's really worth it to have a seperate wayland-scanner scanner output that just gets the `bin` output.  If I'm understanding correctly, when we just used the full Wayland package as a nativeBuildInput, we wouldn't have had this problem, right?
 
-The tests would be enabled with https://github.com/NixOS/nixpkgs/pull/115114/commits/4053c81e2991c933b775c524ebb8f2dd9717d41e in #115114.
+Wouldn't it be simpler to just go back to using `wayland`?
