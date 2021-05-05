@@ -1,30 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] fontconfig: adopt by the freedesktop team
-Date: Wed, 05 May 2021 09:30:16 +0000
-Message-ID: <121780.patch.07773b36daad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: remove worldofpeace from meta.maintainers
+Date: Wed, 05 May 2021 09:34:08 +0000
+Message-ID: <121780.c832551111@nixpkgs.nixlore.dev>
 In-Reply-To: <121780@nixpkgs.nixlore.dev>
 References: <121780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121780/commits/07773b36daad6c277229dbc3c73401ac2b1e1823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121780#issuecomment-832551111
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/fontconfig/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
-index e213f18dc86f..5eb180731f31 100644
---- a/pkgs/development/libraries/fontconfig/default.nix
-+++ b/pkgs/development/libraries/fontconfig/default.nix
-@@ -118,6 +118,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://fontconfig.org/";
-     license = licenses.bsd2; # custom but very bsd-like
-     platforms = platforms.all;
--    maintainers = [ ];
-+    maintainers = with maintainers; teams.freedesktop.members ++ [ ];
-   };
- }
+This is also an impulse for people to step up for `meta.maintainers`.  Various desktop stuff now got orphaned, from general ones e.g. `dbus` and `polkit`.  _Sometimes we have just ghosts in the lists, e.g. in this case @ lethalman AFAIK._
