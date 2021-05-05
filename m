@@ -1,45 +1,35 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gonic: fix transcoding support
-Date: Wed, 05 May 2021 11:05:46 +0000
-Message-ID: <121787.patch.98f3dc52009f@nixpkgs.nixlore.dev>
-In-Reply-To: <121787@nixpkgs.nixlore.dev>
-References: <121787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] audacity-gtk3: re-introduce at 3.0.2
+Date: Wed, 05 May 2021 11:05:56 +0000
+Message-ID: <121788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121787/commits/98f3dc52009fc49975082b30aa3d62dbad77f1f0
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121788
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ffmpeg is not needed as a library at build time, but rather as an
-executable at runtime.
----
- pkgs/servers/gonic/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/gonic/default.nix b/pkgs/servers/gonic/default.nix
-index fbefca063a84..b807a1ff757d 100644
---- a/pkgs/servers/gonic/default.nix
-+++ b/pkgs/servers/gonic/default.nix
-@@ -20,9 +20,19 @@ buildGoModule rec {
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ taglib alsaLib ] ++ lib.optionals transcodingSupport [ ffmpeg ];
-+  buildInputs = [ taglib alsaLib ];
-   vendorSha256 = "0inxlqxnkglz4j14jav8080718a80nqdcl866lkql8r6zcxb4fm9";
- 
-+  # TODO(Profpatsch): write a test for transcoding support,
-+  # since it is prone to break
-+  postPatch = lib.optionalString transcodingSupport ''
-+    substituteInPlace \
-+      server/encode/encode.go \
-+      --replace \
-+        '"ffmpeg"' \
-+        '"${lib.getBin ffmpeg}/bin/ffmpeg"'
-+  '';
-+
-   meta = {
-     homepage = "https://github.com/sentriz/gonic";
-     description = "Music streaming server / subsonic server API implementation";
+Although upstream recommends the gtk2 version, we previously had a gtk3 version as wall. Re-introduce that.
+
+Also some minor cleanups.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121788
+base-commit: 9ba09d80e1d6b302f97fe75fd419192b67bf50ec
