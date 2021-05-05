@@ -1,27 +1,34 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Do a number of no-op cleanups for cross and darwin
-Date: Wed, 05 May 2021 02:52:47 +0000
-Message-ID: <121654.rc626224601@nixpkgs.nixlore.dev>
-In-Reply-To: <121654.rc625525287@nixpkgs.nixlore.dev>
-References: <121654@nixpkgs.nixlore.dev> <121654.rc625525287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gfortran11, gnat11: init at 11.1.0
+Date: Wed, 05 May 2021 02:57:48 +0000
+Message-ID: <121759.c832381012@nixpkgs.nixlore.dev>
+In-Reply-To: <121759@nixpkgs.nixlore.dev>
+References: <121759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121654#discussion_r626224601
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121759#issuecomment-832381012
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-> @@ -1,27 +1,44 @@
-> [...]
-> +
-> +  apple_sdk = pkgs.callPackage ../os-specific/darwin/apple-sdk {
-> +    inherit (buildPackages.darwin) print-reexports;
-> +    inherit (self) darwin-stubs;
->    };
-> +in
-> +
-> +apple_sdk.frameworks // impure-cmds // apple-source-releases // {
+Result of `nixpkgs-review pr 121759` at 6ba5ac89 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done.
+  1 package failed to build:
+
+- gnat11 <https://gist.github.com/32e4188594aedb4f93d64d00c70a634d>
+
+  1 package built successfully:
+
+- gfortran11
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 121759` at 6ba5ac89 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- gfortran11
