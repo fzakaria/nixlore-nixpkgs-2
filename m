@@ -1,31 +1,34 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] maintainers/scripts/haskell/hydra-report.hs: init
-Date: Wed, 05 May 2021 10:06:16 +0000
-Message-ID: <121713.rc626436344@nixpkgs.nixlore.dev>
-In-Reply-To: <121713.rc626396177@nixpkgs.nixlore.dev>
-References: <121713@nixpkgs.nixlore.dev> <121713.rc626396177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nuclei: 2.3.4 -> 2.3.6
+Date: Wed, 05 May 2021 10:08:13 +0000
+Message-ID: <121783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121713#discussion_r626436344
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121783
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/hydra-report.hs b/maintainers/scripts/haskell/hydra-report.hs
-> @@ -0,0 +1,233 @@
-> [...]
-> +getBuildReports = runReq defaultHttpConfig $ do
-> +   -- GET request http response
-> +   now <- liftIO getCurrentTime
-> +   r <- req GET (https "hydra.nixos.org" /: "jobset" /: "nixpkgs" /: "haskell-updates" /: "evals") NoReqBody jsonResponse mempty
-> +   let eval = Seq.lookup 0 . evals $ (responseBody r :: JobsetEvals)
-> +   eval & maybe (liftIO $ putStrLn "No Evalution found") \eval -> do
-> +      (buildReports :: Seq Build) <- forM (builds eval) \buildId ->
-> +         responseBody <$> req GET (https "hydra.nixos.org" /: "build" /: showT buildId) NoReqBody jsonResponse mempty
+###### Motivation for this change
+Update to latest upstream release 2.3.6
 
-Interestingly this has never failed me until now.
+Change log: https://github.com/projectdiscovery/nuclei/releases/tag/v2.3.6
 
-Actually I realize now, what we want is to keep one connection open and query via that one. I have no clue if req does that. Need to look into that.
+###### Things done
 
-But retrying is certainly a good idea.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121783
+base-commit: ce93c98ce2243a8228419fcfbe97fd87f3c5f99e
