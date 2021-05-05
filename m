@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.motioneye-client: init at 0.3.6
-Date: Wed, 05 May 2021 22:27:06 +0000
-Message-ID: <121856.c833090262@nixpkgs.nixlore.dev>
-In-Reply-To: <121856@nixpkgs.nixlore.dev>
-References: <121856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight-embedded: build with ffmpeg 4
+Date: Wed, 05 May 2021 22:28:42 +0000
+Message-ID: <121849.merged.1620253722@nixpkgs.nixlore.dev>
+In-Reply-To: <121849@nixpkgs.nixlore.dev>
+References: <121849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121856#issuecomment-833090262
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121849
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121856` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.motioneye-client
-- python39Packages.motioneye-client
+Merged into master as 527d3ba49a43295dce692bcf0a140c2fa969f758.
