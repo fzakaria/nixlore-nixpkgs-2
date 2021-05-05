@@ -1,52 +1,26 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pymeteireann: init at 0.2
-Date: Wed, 05 May 2021 22:57:09 +0000
-Message-ID: <121853.c833101430@nixpkgs.nixlore.dev>
-In-Reply-To: <121853@nixpkgs.nixlore.dev>
-References: <121853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nmigen: unbreak
+Date: Wed, 05 May 2021 22:57:38 +0000
+Message-ID: <121846.c833101640@nixpkgs.nixlore.dev>
+In-Reply-To: <121846@nixpkgs.nixlore.dev>
+References: <121846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121853#issuecomment-833101430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121846#issuecomment-833101640
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121853` at 9f79927c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 121846` at 7e961480 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  8 packages built successfully:
 
-- python38Packages.pymeteireann
-- python39Packages.pymeteireann
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `dicttoxml`.
-Near pkgs/development/python-modules/pymeteireann/default.nix:5:3:
-```
-  |
-5 | , dicttoxml
-  |   ^
-```
---------
-
-Result of `nixpkgs-review pr 121853` at 9f79927c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.pymeteireann
-- python39Packages.pymeteireann
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `dicttoxml`.
-Near pkgs/development/python-modules/pymeteireann/default.nix:5:3:
-```
-  |
-5 | , dicttoxml
-  |   ^
-```
+- glasgow (python38Packages.glasgow)
+- python38Packages.nmigen
+- python38Packages.nmigen-boards
+- python38Packages.nmigen-soc
+- python39Packages.glasgow
+- python39Packages.nmigen
+- python39Packages.nmigen-boards
+- python39Packages.nmigen-soc
