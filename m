@@ -1,24 +1,21 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "cawilliamson" <cawilliamson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update ledger-autosync
-Date: Wed, 05 May 2021 19:18:01 +0000
-Message-ID: <121655.rc626833671@nixpkgs.nixlore.dev>
-In-Reply-To: <121655.rc625599929@nixpkgs.nixlore.dev>
-References: <121655@nixpkgs.nixlore.dev> <121655.rc625599929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vivaldi: 3.7.2218.45-1 -> 3.8.2259.37-1
+Date: Wed, 05 May 2021 19:24:12 +0000
+Message-ID: <121598.c832948744@nixpkgs.nixlore.dev>
+In-Reply-To: <121598@nixpkgs.nixlore.dev>
+References: <121598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121655#discussion_r626833671
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121598#issuecomment-832948744
+X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -855,7 +855,13 @@ self: super: {
->    swagger2 = if (pkgs.stdenv.hostPlatform.isAarch32 || pkgs.stdenv.hostPlatform.isAarch64) then dontHaddock (dontCheck super.swagger2) else super.swagger2;
->  
->    # hledger-lib requires the latest version of pretty-simple
-> -  hledger-lib = super.hledger-lib.override { pretty-simple = self.pretty-simple; };
-> +  hledger-lib = appendPatch
-> +    (super.hledger-lib.override { pretty-simple = self.pretty-simple; })
+> Oh no! Have you tried overriding the drv? I call vivaldi as `vivaldi.override{proprietaryCodecs=true; enableWidevine=true;}` in my nixos config and verified by following https://help.vivaldi.com/desktop/media/widevinecdm-eme-drm-netflix-amazon-spotify/ .
+> 
+> What version of vivaldi are you upgrading from?
 
-Fixed in a dedicated commit
+My sincere apologies - after relogging the machine - all works fine.
+
+Not entirely sure what happened but it's all working properly now! :)
