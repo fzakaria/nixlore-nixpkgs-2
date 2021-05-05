@@ -1,17 +1,15 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/jenkins: add `withCli` option
-Date: Wed, 05 May 2021 18:07:25 +0000
-Message-ID: <121756.c832899212@nixpkgs.nixlore.dev>
-In-Reply-To: <121756@nixpkgs.nixlore.dev>
-References: <121756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythia: 8.304 -> 8.305
+Date: Wed, 05 May 2021 18:12:34 +0000
+Message-ID: <121629.merged.1620238354@nixpkgs.nixlore.dev>
+In-Reply-To: <121629@nixpkgs.nixlore.dev>
+References: <121629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121756#issuecomment-832899212
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121629
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good idea to use `JENKINS_URL`.
-
-As for the `jenkins-cli` creation using `writeShellScriptBin`, it looks more nix-y, but only in appearance, as it creates a script in the store that relies on a file `jenkins-cli.jar` that is not...
+Merged into master as c1faa7a24dc3947c1a26e27532b5565f5ee86178.
