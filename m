@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [staging] autoconf: 2.70 -> 2.71
-Date: Wed, 05 May 2021 11:32:19 +0000
-Message-ID: <111431.c832616328@nixpkgs.nixlore.dev>
+Date: Wed, 05 May 2021 14:51:26 +0000
+Message-ID: <111431.c832752577@nixpkgs.nixlore.dev>
 In-Reply-To: <111431@nixpkgs.nixlore.dev>
 References: <111431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111431#issuecomment-832616328
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111431#issuecomment-832752577
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume that could even go directly to master ("independently").
+#121807
