@@ -1,21 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sudo: add option execWheelOnly
-Date: Wed, 05 May 2021 11:21:46 +0000
-Message-ID: <121791.c832610847@nixpkgs.nixlore.dev>
-In-Reply-To: <121791@nixpkgs.nixlore.dev>
-References: <121791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/monero: add dataDir option
+Date: Wed, 05 May 2021 11:23:42 +0000
+Message-ID: <121746.c832611896@nixpkgs.nixlore.dev>
+In-Reply-To: <121746@nixpkgs.nixlore.dev>
+References: <121746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121791#issuecomment-832610847
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121746#issuecomment-832611896
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I forgot to mention that sudo will set the group to root automatically:
-```
-[rschuetz@kurt:~]$ sudo -i
+@aanderse I would suppose so. I did however build my entire system flake from this branch and it works just fine.
 
-[root@kurt:~]# id
-uid=0(root) gid=0(root) groups=0(root)
+Replacing
+
+```diff
+- uid  = config.ids.uids.monero;
++ isSystemUser = true;
 ```
+
+before a rebuild also seems to work fine.
+
+Is there anything that should be done regarding the GID and UID in `/nixos/modules/misc/ids.nix`?
