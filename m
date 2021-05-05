@@ -1,43 +1,41 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] nixos/keycloak: Security fixes + misc
-Date: Wed, 05 May 2021 09:08:25 +0000
-Message-ID: <121778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] nixos/keycloak: Set the postgresql database password securely
+Date: Wed, 05 May 2021 09:08:26 +0000
+Message-ID: <121778.patch.d6727d28e1c1@nixpkgs.nixlore.dev>
+In-Reply-To: <121778@nixpkgs.nixlore.dev>
+References: <121778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121778/commits/d6727d28e1c11887c8dad6860c0c204a21054d57
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Security fixes for the `keycloak` module:
-
-- Set umask before copying sensitive files (see  #121293)
-- Set the postgres database password securely
-
-Miscellaneous improvements:
-- Implement better bash error handling
-- Move all `database*`-options into a `database` group / attribute
-- Split the `certificatePrivateKeyBundle` option into `sslCertificate` and `sslCertificateKey`
-- Improve readability by adding executables to PATH instead of referring to them directly
-- Test the HTTPS support
-- Add myself as module maintainer
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Feeding `psql` the password on the command line leaks it through the
+`psql` process' `/proc/<pid>/cmdline` file. Using `echo` to put the
+command in a file and then feeding `psql` the file should work around
+this, since `echo` is a bash builtin and thus shouldn't spawn a new
+process.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121778
-base-commit: d3ad6d42cad6660dae4364ad0436c60da6a5c5aa
+ nixos/modules/services/web-apps/keycloak.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
+index e2e6df41dfaa..073f793b4eda 100644
+--- a/nixos/modules/services/web-apps/keycloak.nix
++++ b/nixos/modules/services/web-apps/keycloak.nix
+@@ -592,8 +592,11 @@ in
+ 
+             PSQL=${config.services.postgresql.package}/bin/psql
+ 
+-            db_password="$(<'${cfg.databasePasswordFile}')"
+-            $PSQL -tAc "SELECT 1 FROM pg_roles WHERE rolname='keycloak'" | grep -q 1 || $PSQL -tAc "CREATE ROLE keycloak WITH LOGIN PASSWORD '$db_password' CREATEDB"
++            create_role="$(mktemp)"
++            trap 'rm -f "$create_role"' ERR EXIT
++
++            echo "CREATE ROLE keycloak WITH LOGIN PASSWORD '$(<'${cfg.databasePasswordFile}')' CREATEDB" > "$create_role"
++            $PSQL -tAc "SELECT 1 FROM pg_roles WHERE rolname='keycloak'" | grep -q 1 || $PSQL -tA --file="$create_role"
+             $PSQL -tAc "SELECT 1 FROM pg_database WHERE datname = 'keycloak'" | grep -q 1 || $PSQL -tAc 'CREATE DATABASE "keycloak" OWNER "keycloak"'
+           '';
+         };
