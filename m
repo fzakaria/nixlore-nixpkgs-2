@@ -1,15 +1,16 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "jackie-scholl" <jackie-scholl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.packages.deployer: init at 6.8.0
-Date: Wed, 05 May 2021 18:49:38 +0000
-Message-ID: <121797.merged.1620240578@nixpkgs.nixlore.dev>
-In-Reply-To: <121797@nixpkgs.nixlore.dev>
-References: <121797@nixpkgs.nixlore.dev>
+Subject: Allow Firefox telemetry
+Date: Wed, 05 May 2021 18:51:20 +0000
+Message-ID: <121826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121797
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121826
+X-GitHub-Login: jackie-scholl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 134994af8118d8424b2c2d8fffad9fee2719ea1a.
+I would like Firefox to send telemetry to Mozilla, so that my use case is counted in their analysis, but I don't want to make a custom Firefox build. This is currently impossible. Firefox says "Data reporting is disabled for this build configuration." I don't particularly care whether telemetry is on by default or not, but I'm frustrated that I'm forbidden from turning it on.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/121826
