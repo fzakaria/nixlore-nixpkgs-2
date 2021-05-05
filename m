@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "hennersz" <hennersz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] iso-image: Fix GRUB graphical menu on AArch64
-Date: Tue, 04 May 2021 23:36:40 +0000
-Message-ID: <119974.merged.1620171400@nixpkgs.nixlore.dev>
-In-Reply-To: <119974@nixpkgs.nixlore.dev>
-References: <119974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passExtensions.pass-import: install extension script and completion
+Date: Wed, 05 May 2021 18:21:36 +0000
+Message-ID: <119571.c832908464@nixpkgs.nixlore.dev>
+In-Reply-To: <119571@nixpkgs.nixlore.dev>
+References: <119571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119974
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119571#issuecomment-832908464
+X-GitHub-Login: hennersz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 385dc32fa80130b4506f368dddc748b901213cca.
+hey @SuperSandro2000 haven't gotten any response on this from the current maintainers. Anything else I need to do to get this merged?
