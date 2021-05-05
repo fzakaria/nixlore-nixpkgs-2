@@ -1,38 +1,33 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: I'm walking away from the project
-Date: Wed, 05 May 2021 06:40:50 +0000
-Message-ID: <121769.c832450948@nixpkgs.nixlore.dev>
-In-Reply-To: <121769@nixpkgs.nixlore.dev>
-References: <121769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cosign: 0.3.1 -> 0.4.0
+Date: Wed, 05 May 2021 06:45:25 +0000
+Message-ID: <121773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121769#issuecomment-832450948
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121773
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Best of luck of any of your other endeavours in life.My our paths cross
-again!
+###### Motivation for this change
 
-Was a pleasure bumping into you. Always kind and willing to help me with my
-obscure gnome problems in #nixos.
+Release notes: https://github.com/sigstore/cosign/releases/tag/v0.4.0
 
-On Wed, 5 May 2021, 07:47 WORLDofPEACE, ***@***.***> wrote:
+###### Things done
 
-> Noticing that u saw my goodbye on discourse @jtojnar
-> <https://github.com/jtojnar>, so I guess this will be a reminder. But I
-> will say it again here, really thank you. My interest in NixOS was "rocket
-> boosted" by you. Because of your detailed reviews and incredibly helpful
-> advice etc. It was all really valuable to me. Intellectually stimulating,
-> and I guess we could say an essence of playfulness from just being some
-> NixOS hackers. Most of all it was fun ✨
->
-> —
-> You are receiving this because you are on a team that was mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/121769#issuecomment-832428332>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAEZNIZOF5S43EFLFCNNVELTMDLYZANCNFSM44D7ZYNA>
-> .
->
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121773
+base-commit: 42f21db6a89863742a5e0c34d9681d462f9d0a59
