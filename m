@@ -1,36 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gretl: 2021a -> 2021b
-Date: Wed, 05 May 2021 13:32:08 +0000
-Message-ID: <121801.patch.78f1435a0e1b@nixpkgs.nixlore.dev>
-In-Reply-To: <121801@nixpkgs.nixlore.dev>
-References: <121801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.surepy: 0.5.0 -> 0.6.0
+Date: Wed, 05 May 2021 13:32:27 +0000
+Message-ID: <121732.c832690187@nixpkgs.nixlore.dev>
+In-Reply-To: <121732@nixpkgs.nixlore.dev>
+References: <121732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121801/commits/78f1435a0e1bd19bde90008b15ad991b72c68053
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121732#issuecomment-832690187
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/gretl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'll need this for the home-assistant bump later today, so I can't wait for a darwin reviewer to appear out of thin air I'm afraid.
 
-diff --git a/pkgs/applications/science/math/gretl/default.nix b/pkgs/applications/science/math/gretl/default.nix
-index cc9fe7c4d2ce..450021925bde 100644
---- a/pkgs/applications/science/math/gretl/default.nix
-+++ b/pkgs/applications/science/math/gretl/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gretl";
--  version = "2021a";
-+  version = "2021b";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/gretl/${pname}-${version}.tar.xz";
--    sha256 = "sha256-BDaTv6PORiBnsEaU7uXJIKuxTqIgpY44vUmSViyME0A=";
-+    sha256 = "sha256-3KSAA0UPx3cqMXf/G5nrlCfLjWcDiGtzvJe/syRyE6c=";
-   };
- 
-   buildInputs = [
+@GrahamcOfBorg build python3Packages.surepy
+
+Maybe ofBorgs darwin builder is in place?
