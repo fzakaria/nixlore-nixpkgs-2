@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.autobahn: 20.12.3 -> 21.3.1
-Date: Wed, 05 May 2021 05:53:48 +0000
-Message-ID: <112318.c832430902@nixpkgs.nixlore.dev>
+Date: Wed, 05 May 2021 06:40:02 +0000
+Message-ID: <112318.c832450593@nixpkgs.nixlore.dev>
 In-Reply-To: <112318@nixpkgs.nixlore.dev>
 References: <112318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112318#issuecomment-832430902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112318#issuecomment-832450593
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,11 @@ Content-Transfer-Encoding: 8bit
 
 Result of `nixpkgs-review pr 112318` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages failed to build:
+  28 packages built:
 
 - buildbot (python38Packages.buildbot)
 - buildbot-full (python38Packages.buildbot-full)
 - buildbot-ui (python38Packages.buildbot-ui)
-
-  25 packages built:
-
 - gnome-keysign
 - grab-site
 - magic-wormhole (python38Packages.magic-wormhole)
@@ -47,5 +44,3 @@ Result of `nixpkgs-review pr 112318` run on x86_64-linux [1](https://github.com/
 - python39Packages.py-ubjson
 - python39Packages.python-binance
 - python39Packages.txaio
-
-Tests are not rock-solid...
