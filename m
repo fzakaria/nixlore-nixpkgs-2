@@ -1,15 +1,15 @@
-From: "mtetreault" <mtetreault@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] segger-jlink: init at 7.20
-Date: Wed, 05 May 2021 18:41:52 +0000
-Message-ID: <121601.r652621369@nixpkgs.nixlore.dev>
-In-Reply-To: <121601@nixpkgs.nixlore.dev>
-References: <121601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.drf-jwt: init at 1.19.0
+Date: Wed, 05 May 2021 18:46:24 +0000
+Message-ID: <121825.c832924891@nixpkgs.nixlore.dev>
+In-Reply-To: <121825@nixpkgs.nixlore.dev>
+References: <121825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121601#pullrequestreview-652621369
-X-GitHub-Login: mtetreault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121825#issuecomment-832924891
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for submitting this, I had this on my todo list for some times already. Nice works, see comment below.
+Note that we can have maintainers who do not have a GitHub account, so it is possible the only change is removing their github handle.
