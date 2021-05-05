@@ -1,29 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pykoplenti: init at 1.0.0
-Date: Wed, 05 May 2021 23:02:31 +0000
-Message-ID: <121855.c833103383@nixpkgs.nixlore.dev>
-In-Reply-To: <121855@nixpkgs.nixlore.dev>
-References: <121855@nixpkgs.nixlore.dev>
+Subject: Re: Form Pantheon maintainers team
+Date: Wed, 05 May 2021 23:06:07 +0000
+Message-ID: <121827.c833104777@nixpkgs.nixlore.dev>
+In-Reply-To: <121827@nixpkgs.nixlore.dev>
+References: <121827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121855#issuecomment-833103383
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121827#issuecomment-833104777
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121855` at 4af22585 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.pykoplenti
-- python39Packages.pykoplenti
-
---------
-
-Result of `nixpkgs-review pr 121855` at 4af22585 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.pykoplenti
-- python39Packages.pykoplenti
+There's also specific code in elementary repositories that I maintained. session-settings and default-settings IIRC. @danrabbit just went to mention here that I'm also leaving the elementary org, but the code in elementary and such will be passed down to a new maintainer for NixOS in elementary.
