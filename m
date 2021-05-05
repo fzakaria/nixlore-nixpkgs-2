@@ -1,23 +1,24 @@
 From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Update ledger-autosync
-Date: Wed, 05 May 2021 19:17:28 +0000
-Message-ID: <121655.rc626833359@nixpkgs.nixlore.dev>
-In-Reply-To: <121655.rc625598885@nixpkgs.nixlore.dev>
-References: <121655@nixpkgs.nixlore.dev> <121655.rc625598885@nixpkgs.nixlore.dev>
+Date: Wed, 05 May 2021 19:18:01 +0000
+Message-ID: <121655.rc626833671@nixpkgs.nixlore.dev>
+In-Reply-To: <121655.rc625599929@nixpkgs.nixlore.dev>
+References: <121655@nixpkgs.nixlore.dev> <121655.rc625599929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121655#discussion_r626833359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121655#discussion_r626833671
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/ledger-autosync/default.nix b/pkgs/applications/office/ledger-autosync/default.nix
-> @@ -2,16 +2,24 @@
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -855,7 +855,13 @@ self: super: {
+>    swagger2 = if (pkgs.stdenv.hostPlatform.isAarch32 || pkgs.stdenv.hostPlatform.isAarch64) then dontHaddock (dontCheck super.swagger2) else super.swagger2;
 >  
->  python3Packages.buildPythonApplication rec {
->    pname = "ledger-autosync";
-> -  version = "1.0.2";
-> +  version = "1.0.2-0b674c";
+>    # hledger-lib requires the latest version of pretty-simple
+> -  hledger-lib = super.hledger-lib.override { pretty-simple = self.pretty-simple; };
+> +  hledger-lib = appendPatch
+> +    (super.hledger-lib.override { pretty-simple = self.pretty-simple; })
 
-You are right, fixed.
+Fixed in a dedicated commit
