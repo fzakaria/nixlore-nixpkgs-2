@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard: 2.5.6 -> 2.6.2
-Date: Wed, 05 May 2021 21:19:49 +0000
-Message-ID: <121744.merged.1620249589@nixpkgs.nixlore.dev>
-In-Reply-To: <121744@nixpkgs.nixlore.dev>
-References: <121744@nixpkgs.nixlore.dev>
+Subject: Update Pantheon to version 6
+Date: Wed, 05 May 2021 21:20:18 +0000
+Message-ID: <121847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121744
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121847
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37562a2295490c9a17d64ad00151100c8f04d688.
+## Issue description
+
+The elementary OS 6 Beta was released on Fri, Apr 30, 2021.
+
+https://blog.elementary.io/elementary-os-6-odin-beta/
+
+We could update the packages in a branch to test it out.
+
+Alternatively, we can wait until it is released, so we don't have to update everything twice.
+
+cc @NixOS/pantheon
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/121847
