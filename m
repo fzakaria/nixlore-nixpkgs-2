@@ -1,32 +1,44 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ucx: 1.9.0 -> 1.10.0
-Date: Wed, 05 May 2021 20:19:50 +0000
-Message-ID: <121833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ucx: 1.9.0 -> 1.10.0
+Date: Wed, 05 May 2021 20:19:51 +0000
+Message-ID: <121833.patch.8253affdceca@nixpkgs.nixlore.dev>
+In-Reply-To: <121833@nixpkgs.nixlore.dev>
+References: <121833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121833/commits/8253affdceca1d2b450ca8031855590d59d12c4c
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/openucx/ucx/releases
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121833
-base-commit: 1f9d30fc7b820ba4df263394b51448123a87cc80
+ pkgs/development/libraries/ucx/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/ucx/default.nix b/pkgs/development/libraries/ucx/default.nix
+index fae81276878e..6f46486e5498 100644
+--- a/pkgs/development/libraries/ucx/default.nix
++++ b/pkgs/development/libraries/ucx/default.nix
+@@ -2,17 +2,15 @@
+ , numactl, rdma-core, libbfd, libiberty, perl, zlib
+ }:
+ 
+-let
+-  version = "1.9.0";
+-
+-in stdenv.mkDerivation {
+-  name = "ucx-${version}";
++stdenv.mkDerivation rec {
++  pname = "ucx";
++  version = "1.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "openucx";
+     repo = "ucx";
+     rev = "v${version}";
+-    sha256 = "0i0ji5ivzxjqh3ys1m517ghw3am7cw1hvf40ma7hsq3wznsyx5s1";
++    sha256 = "1j2gfw4anixb5ajgiyn7bcca8pgjvsaf0y0b2xz88s9hdx0h6gs9";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook doxygen ];
