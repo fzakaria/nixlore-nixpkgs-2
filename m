@@ -1,27 +1,30 @@
-From: "ahldr" <ahldr@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] init nimbo at 0.2.4
-Date: Wed, 05 May 2021 19:43:36 +0000
-Message-ID: <121633.rc626849236@nixpkgs.nixlore.dev>
-In-Reply-To: <121633.rc625426819@nixpkgs.nixlore.dev>
-References: <121633@nixpkgs.nixlore.dev> <121633.rc625426819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/jenkins: add `withCli` option
+Date: Wed, 05 May 2021 19:45:09 +0000
+Message-ID: <121756.rc626850139@nixpkgs.nixlore.dev>
+In-Reply-To: <121756.patch.28c0fd1518f5@nixpkgs.nixlore.dev>
+References: <121756@nixpkgs.nixlore.dev> <121756.patch.28c0fd1518f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121633#discussion_r626849236
-X-GitHub-Login: ahldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121756#discussion_r626850139
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -7249,6 +7255,12 @@
+> diff --git a/nixos/modules/services/continuous-integration/jenkins/default.nix b/nixos/modules/services/continuous-integration/jenkins/default.nix
+> @@ -215,10 +237,21 @@ in {
 > [...]
->      name = "Andy Chun";
->    };
-> +  noreferences = {
-> +    email = "norkus@norkus.net";
-> +    github = "noreferences";
-> +    githubId = 13085275;
-> +    name = "Juozas Norkus";
-> +  };
+> +        __EOF__
+> +
+> +        chmod +x ${cfg.home}/jenkins-cli
+> +        chown ${cfg.user}:${cfg.group} ${cfg.home}/jenkins-cli*
+> +      '');
+> 
+>        serviceConfig = {
+>          User = cfg.user;
 
-I don't know if he's seen this, but he did consent in the previous PR: https://github.com/NixOS/nixpkgs/pull/121061#discussion_r622498157
+```suggestion
+        User = cfg.user;
+        Group = cfg.group;
+```
