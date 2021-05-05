@@ -1,15 +1,33 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tnat64: init at 0.05
-Date: Wed, 05 May 2021 20:47:51 +0000
-Message-ID: <121714.c832996682@nixpkgs.nixlore.dev>
-In-Reply-To: <121714@nixpkgs.nixlore.dev>
-References: <121714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minipro: init at 0.5
+Date: Wed, 05 May 2021 20:48:15 +0000
+Message-ID: <121836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121714#issuecomment-832996682
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121836
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that I get `AF_INET6` on my NixOS system. On my Darwin one running `nc` from Nixpkgs' `netcat-gnu` package (regular and `-openbsd` just exist immediately with return value `1`) doesn't seem to do anything different than running it without tnat64. `lsof -i` still says IPv4 and I don't know how to use `dtruss` to print any helpful syscall data like with `strace`.
+###### Motivation for this change
+
+Minipro is used to program flash devices with a tl866ii programmer.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121836
+base-commit: d8ac07dd6b0db89172643af973d1d4a627e0ede3
