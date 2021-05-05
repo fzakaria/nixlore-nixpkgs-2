@@ -1,49 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "90-008" <90-008@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxc: 4.0.8 -> 4.0.9
-Date: Wed, 05 May 2021 23:57:23 +0000
-Message-ID: <121861.c833123094@nixpkgs.nixlore.dev>
-In-Reply-To: <121861@nixpkgs.nixlore.dev>
-References: <121861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.hydrus: 436 -> 438
+Date: Wed, 05 May 2021 23:59:25 +0000
+Message-ID: <121863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121861#issuecomment-833123094
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121863
+X-GitHub-Login: 90-008
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121861` at 4901ca4f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update hydrus to v438
 
-  8 packages built successfully:
+###### Things done
 
-- anbox
-- haskellPackages.bindings-lxc
-- lxc
-- lxd
-- pipework
-- rubyPackages.ruby-lxc (rubyPackages_2_6.ruby-lxc)
-- rubyPackages_2_7.ruby-lxc
-- rubyPackages_3_0.ruby-lxc
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/os-specific/linux/lxc/default.nix:28:5:
-```
-   |
-28 |     ./support-db2x.patch
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 121861` at 4901ca4f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built successfully:
-
-- anbox
-- haskellPackages.bindings-lxc
-- lxc
-- lxd
-- pipework
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121863
+base-commit: 1374bfa2d39eff398147265ece138e0c3151b28d
