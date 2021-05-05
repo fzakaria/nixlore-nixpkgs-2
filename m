@@ -1,15 +1,17 @@
-From: "Vskilet" <Vskilet@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/peertube: init service
-Date: Wed, 05 May 2021 20:49:54 +0000
-Message-ID: <119110.c832997991@nixpkgs.nixlore.dev>
-In-Reply-To: <119110@nixpkgs.nixlore.dev>
-References: <119110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pykmtronic: 0.0.3 -> 0.3.0
+Date: Wed, 05 May 2021 21:31:25 +0000
+Message-ID: <119470.r652781715@nixpkgs.nixlore.dev>
+In-Reply-To: <119470@nixpkgs.nixlore.dev>
+References: <119470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-832997991
-X-GitHub-Login: Vskilet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119470#pullrequestreview-652781715
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have an sample config to test this ?
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
