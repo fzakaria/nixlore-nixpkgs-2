@@ -1,39 +1,34 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] igraph: 0.9.2 -> 0.9.3
-Date: Wed, 05 May 2021 13:17:26 +0000
-Message-ID: <121800.patch.69e7e4386f4b@nixpkgs.nixlore.dev>
-In-Reply-To: <121800@nixpkgs.nixlore.dev>
-References: <121800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.roombapy: 1.6.2-1 -> 1.6.3
+Date: Wed, 05 May 2021 13:17:59 +0000
+Message-ID: <121776.rc626556048@nixpkgs.nixlore.dev>
+In-Reply-To: <121776.patch.00427b462b82@nixpkgs.nixlore.dev>
+References: <121776@nixpkgs.nixlore.dev> <121776.patch.00427b462b82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121800/commits/69e7e4386f4bae83ceb2712eef0557876006e234
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121776#discussion_r626556048
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/igraph/igraph/releases/tag/0.9.3
----
- pkgs/development/libraries/igraph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/roombapy/default.nix b/pkgs/development/python-modules/roombapy/default.nix
+> @@ -1,31 +1,41 @@
+> [...]
+> +    amqtt
+> +    pytest-asyncio
+> +    pytestCheckHook
+> +  ];
+> +
+> +  pytestFlagsArray = [ "tests/" ];
+> +
+> +  disabledTestPaths = [ "tests/test_discovery.py" ];
 
-diff --git a/pkgs/development/libraries/igraph/default.nix b/pkgs/development/libraries/igraph/default.nix
-index 86b8b7130ff4..8dab59e99472 100644
---- a/pkgs/development/libraries/igraph/default.nix
-+++ b/pkgs/development/libraries/igraph/default.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "igraph";
--  version = "0.9.2";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "igraph";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-Ylw02Mz9H4wIWfq59za/X7xfhgW9o0DNU55nLFqeUeo=";
-+    sha256 = "sha256-StRXtP2PelPcS+l5O1AOVFkza3hiKFwCdp8XLal4grE=";
-   };
- 
-   # Normally, igraph wants us to call bootstrap.sh, which will call
+```suggestion
+  disabledTestPaths = [
+    # Requires network access
+    "tests/test_discovery.py"
+  ];
+```
+
+Disabling tests should always carry an explanatory comment, so if you find disabled tests without explanations it would be nice to make sure they're still relevant.
