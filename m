@@ -1,27 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] maintainers/scripts/haskell/hydra-report.hs: init
-Date: Wed, 05 May 2021 11:42:39 +0000
-Message-ID: <121713.rc626491820@nixpkgs.nixlore.dev>
-In-Reply-To: <121713.rc626403761@nixpkgs.nixlore.dev>
-References: <121713@nixpkgs.nixlore.dev> <121713.rc626403761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromiumDev: 92.0.4491.6 -> 92.0.4496.0
+Date: Wed, 05 May 2021 11:46:19 +0000
+Message-ID: <121733.merged.1620215179@nixpkgs.nixlore.dev>
+In-Reply-To: <121733@nixpkgs.nixlore.dev>
+References: <121733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121713#discussion_r626491820
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121733
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/hydra-report.hs b/maintainers/scripts/haskell/hydra-report.hs
-> @@ -0,0 +1,233 @@
-> [...]
-> +
-> +getMaintainerMap :: IO MaintainerMap
-> +getMaintainerMap = do
-> +   nixOutput <- readProcess command params maintainersQuery
-> +   pure $ fromMaybe (error "Failed to decode MaintainerMap") (decodeStrict' (ByteString.pack nixOutput))
-> +
-> +buildSummary :: MaintainerMap -> Seq Build -> StatusSummary
-> +buildSummary maintainerMap = foldMap toSummary
-
-Aaah, great!
+Merged into master as 25ab86aa3208e598065b5b95c7122d331a34e146.
