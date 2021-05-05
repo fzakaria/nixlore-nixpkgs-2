@@ -1,33 +1,39 @@
-From: "billksun" <billksun@users.noreply.github.com>
+From: "Bill Sun" <billksun@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chrysalis: 0.7.9 -> 0.8.4
-Date: Wed, 05 May 2021 00:15:02 +0000
-Message-ID: <121753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update to v0.8.4
+Date: Wed, 05 May 2021 00:15:03 +0000
+Message-ID: <121753.patch.6db745edda1e@nixpkgs.nixlore.dev>
+In-Reply-To: <121753@nixpkgs.nixlore.dev>
+References: <121753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121753/commits/6db745edda1eb047dc66076bcc6f1f757a257881
 X-GitHub-Login: billksun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest Chrysalis v0.8.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121753
-base-commit: 77e969952ec4759ceaf3a231dd1b1113c6291976
+ pkgs/applications/misc/chrysalis/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/chrysalis/default.nix b/pkgs/applications/misc/chrysalis/default.nix
+index e79d989e22d8..75267e90d1b4 100644
+--- a/pkgs/applications/misc/chrysalis/default.nix
++++ b/pkgs/applications/misc/chrysalis/default.nix
+@@ -2,13 +2,13 @@
+ 
+ let
+   pname = "chrysalis";
+-  version = "0.7.9";
++  version = "0.8.4";
+ in appimageTools.wrapType2 rec {
+   name = "${pname}-${version}-binary";
+ 
+   src = fetchurl {
+-    url = "https://github.com/keyboardio/${pname}/releases/download/${pname}-${version}/${pname}-${version}.AppImage";
+-    sha256 = "12w4vv7dwfpvxpc8kpfas90y7yy8mb8dj2096z3vw1bli5lrn3zi";
++    url = "https://github.com/keyboardio/${pname}/releases/download/v${version}/${pname}-${version}.AppImage";
++    sha256 = "b41f3e23dac855b1588cff141e3d317f96baff929a0543c79fccee0c6f095bc7";
+   };
+ 
+   multiPkgs = null;
