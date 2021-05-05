@@ -1,32 +1,33 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.gruntfuggly.todo-tree: 0.0.211 -> 0.0.213
-Date: Wed, 05 May 2021 21:06:01 +0000
-Message-ID: <121844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.gruntfuggly.todo-tree: 0.0.211 -> 0.0.213
+Date: Wed, 05 May 2021 21:06:02 +0000
+Message-ID: <121844.patch.83618d62eb32@nixpkgs.nixlore.dev>
+In-Reply-To: <121844@nixpkgs.nixlore.dev>
+References: <121844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121844/commits/83618d62eb324d25c707f0140849dcfa44b1e356
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121844
-base-commit: d8ac07dd6b0db89172643af973d1d4a627e0ede3
+ pkgs/misc/vscode-extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index ab8e19ca8fc3..b392e0348f86 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -496,8 +496,8 @@ let
+         mktplcRef = {
+           name = "todo-tree";
+           publisher = "Gruntfuggly";
+-          version = "0.0.211";
+-          sha256 = "1di2v1bhlhl1yi9rrmbq0r9gypiydl8xvj24yw64vsnkqs9yxbp3";
++          version = "0.0.213";
++          sha256 = "0fj7vvaqdldhbzm9dqh2plqlhg34jv5khd690xd87h418sv8rk95";
+         };
+         meta = with lib; {
+           license = licenses.mit;
