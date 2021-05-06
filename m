@@ -1,32 +1,53 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] ffmpeg_2: mark as insecure
-Date: Thu, 06 May 2021 11:54:08 +0000
-Message-ID: <121908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg_2: mark as insecure
+Date: Thu, 06 May 2021 11:54:09 +0000
+Message-ID: <121908.patch.3a5bdee5718a@nixpkgs.nixlore.dev>
+In-Reply-To: <121908@nixpkgs.nixlore.dev>
+References: <121908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121908/commits/3a5bdee5718a0a723b54aa206892b633ed6c39ab
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/120371
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 900fd5d09f7327071dce1471dad0a36bc5f2d70b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121908
-base-commit: eb7e1ef185f6c990cda5f71fdc4fb02e76ab06d5
+ pkgs/development/libraries/ffmpeg/2.8.nix     | 3 +++
+ pkgs/development/libraries/ffmpeg/generic.nix | 4 ++--
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ffmpeg/2.8.nix b/pkgs/development/libraries/ffmpeg/2.8.nix
+index 309cd2b3b356..6d94c2e9974b 100644
+--- a/pkgs/development/libraries/ffmpeg/2.8.nix
++++ b/pkgs/development/libraries/ffmpeg/2.8.nix
+@@ -4,4 +4,7 @@ callPackage ./generic.nix (rec {
+   version = "${branch}.17";
+   branch = "2.8";
+   sha256 = "05bnhvs2f82aq95z1wd3wr42sljdfq4kiyzqwhpji983mndx14vl";
++  knownVulnerabilities = [
++    "CVE-2021-30123"
++  ];
+ } // args)
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index d763fb513545..95f65c0af443 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -17,7 +17,7 @@
+ # Darwin frameworks
+ , Cocoa, darwinFrameworks ? [ Cocoa ]
+ # Inherit generics
+-, branch, sha256, version, patches ? [], ...
++, branch, sha256, version, patches ? [], knownVulnerabilities ? [], ...
+ }:
+ 
+ /* Maintainer notes:
+@@ -224,6 +224,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ codyopel ];
+-    inherit branch;
++    inherit branch knownVulnerabilities;
+   };
+ }
