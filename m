@@ -2,14 +2,14 @@ From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kitty: 0.20.2 -> 0.20.3
 Date: Thu, 06 May 2021 20:02:16 +0000
-Message-ID: <121953.c833822310@nixpkgs.nixlore.dev>
+Message-ID: <121953.closed.1620331336@nixpkgs.nixlore.dev>
 In-Reply-To: <121953@nixpkgs.nixlore.dev>
 References: <121953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121953#issuecomment-833822310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121953
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dup of #121928.
+Closed without merging.
