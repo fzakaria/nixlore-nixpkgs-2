@@ -1,22 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siege: 4.0.8 -> 4.0.9
-Date: Thu, 06 May 2021 16:36:32 +0000
-Message-ID: <121784.rc627592898@nixpkgs.nixlore.dev>
-In-Reply-To: <121784.rc626878762@nixpkgs.nixlore.dev>
-References: <121784@nixpkgs.nixlore.dev> <121784.rc626878762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.pyjwt: 2.0.1 -> 2.1.0
+Date: Thu, 06 May 2021 16:39:28 +0000
+Message-ID: <121891.rc627594851@nixpkgs.nixlore.dev>
+In-Reply-To: <121891.patch.28b5164fca61@nixpkgs.nixlore.dev>
+References: <121891@nixpkgs.nixlore.dev> <121891.patch.28b5164fca61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121784#discussion_r627592898
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121891#discussion_r627594851
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/siege/default.nix b/pkgs/tools/networking/siege/default.nix
-> @@ -32,8 +32,9 @@ stdenv.mkDerivation rec {
->  
->    meta = with lib; {
->      description = "HTTP load tester";
-> +    homepage = "    homepage = "https://github.com/Instagram/libcst";";
+> diff --git a/pkgs/development/python-modules/snowflake-connector-python/default.nix b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+> @@ -10,7 +11,6 @@
+>  , idna
+>  , ijson
+>  , isPy3k
 
-Ups, that went completely wrong.
+This argument (`isPy3k`) is unused.
