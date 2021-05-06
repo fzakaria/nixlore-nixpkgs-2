@@ -1,15 +1,20 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prism: init at 0.1.1
-Date: Thu, 06 May 2021 04:42:07 +0000
-Message-ID: <121869.r652952797@nixpkgs.nixlore.dev>
-In-Reply-To: <121869@nixpkgs.nixlore.dev>
-References: <121869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-ethereum: 1.10.2 -> 1.10.3
+Date: Thu, 06 May 2021 04:43:59 +0000
+Message-ID: <121882.c833219744@nixpkgs.nixlore.dev>
+In-Reply-To: <121882@nixpkgs.nixlore.dev>
+References: <121882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121869#pullrequestreview-652952797
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121882#issuecomment-833219744
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 121882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- bee-clef
+- go-ethereum
