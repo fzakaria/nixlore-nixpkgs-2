@@ -1,41 +1,33 @@
-From: "layday" <layday@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qemu: vmnet networking needs elevated permissions on darwin
-Date: Thu, 06 May 2021 11:08:46 +0000
-Message-ID: <121903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.timescaledb: 2.2.0 -> 2.2.1
+Date: Thu, 06 May 2021 11:13:16 +0000
+Message-ID: <121904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121903
-X-GitHub-Login: layday
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121904
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Qemu 6.0.0 builds fail on darwin because the `codesign` executable is not available in the build environment.  You can observe this on Hydra: https://hydra.nixos.org/build/142456539/nixlog/1
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-env -i qemu`
+###### Motivation for this change
+https://github.com/timescale/timescaledb/releases/tag/2.2.1
 
-**Notify maintainers**
-@eelco @alyssais
+###### Things done
 
-**Metadata**
- - system: `"x86_64-darwin"`
- - host os: `Darwin 20.4.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.10`
- - channels(layday): `"nixpkgs-21.05pre287094.c5173fe2085"`
- - nixpkgs: `/Users/layday/.nix-defexpr/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/121903
+GitHub: https://github.com/NixOS/nixpkgs/pull/121904
+base-commit: e32d4976232a4a4f00c104071524cb0b3b9f664e
