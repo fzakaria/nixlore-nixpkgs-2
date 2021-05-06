@@ -1,38 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/31] python3Packages.azure-mgmt-compute: 19.0.0 -> 20.0.0
-Date: Thu, 06 May 2021 06:52:01 +0000
-Message-ID: <121889.patch.c9d5e2c8e385@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/31] python3Packages.azure-mgmt-containerservice: 15.0.0 -> 15.1.0
+Date: Thu, 06 May 2021 06:52:02 +0000
+Message-ID: <121889.patch.a0c27a942555@nixpkgs.nixlore.dev>
 In-Reply-To: <121889@nixpkgs.nixlore.dev>
 References: <121889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121889/commits/c9d5e2c8e38507c43772c174352dd6b934cbab54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121889/commits/a0c27a942555934b241b0343e819f9c7da9856fc
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/azure-mgmt-compute/default.nix | 4 ++--
+ .../python-modules/azure-mgmt-containerservice/default.nix    | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-compute/default.nix b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-index 2bfa56dc81c5..c03855f816fd 100644
---- a/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-@@ -6,13 +6,13 @@
- }:
+diff --git a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
+index 8433025bbc04..76d5c11cb6fd 100644
+--- a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
+@@ -11,12 +11,12 @@
  
  buildPythonPackage rec {
--  version = "19.0.0";
-+  version = "20.0.0";
-   pname = "azure-mgmt-compute";
+   pname = "azure-mgmt-containerservice";
+-  version = "15.0.0";
++  version = "15.1.0";
  
    src = fetchPypi {
      inherit pname version;
      extension = "zip";
--    sha256 = "65afe759c6ee87dd89d65d59c8da4b2c04d197c07c1fbfdc56ef1aea468e4525";
-+    sha256 = "7920bea2e11d78fa616992813aea470a8fb50eab2e646e032e138f93d53b70e8";
+-    sha256 = "e205aada94bb630e1ba5ee57751849456e1535aec3f2173edf2cbf596b99c0d9";
++    sha256 = "51c64e01e614c9b88723b86b36b48f8417171610a098bf4690e39e71cefc32d9";
    };
  
    propagatedBuildInputs = [
