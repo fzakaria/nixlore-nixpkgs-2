@@ -1,27 +1,33 @@
-From: "kristoff3r" <kristoff3r@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pwntools: add bash completions
-Date: Thu, 06 May 2021 17:32:40 +0000
-Message-ID: <121907.rc627630296@nixpkgs.nixlore.dev>
-In-Reply-To: <121907.rc627610401@nixpkgs.nixlore.dev>
-References: <121907@nixpkgs.nixlore.dev> <121907.rc627610401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fedora-backgrounds.f34: init at 34.0.1
+Date: Thu, 06 May 2021 17:33:42 +0000
+Message-ID: <121938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121907#discussion_r627630296
-X-GitHub-Login: kristoff3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121938
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
-> @@ -58,7 +53,19 @@ buildPythonPackage rec {
-> [...]
-> +  doCheck = false;
-> +
-> +  # Upstream has set an upper bound on unicorn because of https://github.com/Gallopsled/pwntools/issues/1538,
-> +  # but since that is a niche use case and it requires extra work to get unicorn 1.0.2rc3 to work we relax
-> +  # the bound here. Check if this is still necessary when updating!
-> +  postPatch = ''
-> +    sed -i 's/unicorn>=1.0.2rc1,<1.0.2rc4/unicorn>=1.0.2rc1/' setup.py
-> +  '';
+###### Motivation for this change
 
-I have (almost) no preferences for how stuff is ordered in a derivation, but when you asked me to move the other one I thought it was more logical to group the phases. If you tell me how you want it then I'll do that.
+Tested dynamic background with GNOME.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121938
+base-commit: 28907d3bffaaf3e73e3f1c7ff59923c4b66afd38
