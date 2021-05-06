@@ -1,63 +1,65 @@
-From: "Michael Lingelbach" <m.j.lbach@gmail.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] pythonPackages.matrix-nio: 0.15.2 -> 0.18.0
-Date: Thu, 06 May 2021 17:58:39 +0000
-Message-ID: <121942.patch.76269d59b3ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3.pkgs.matrix-nio: enable tests
+Date: Thu, 06 May 2021 17:58:40 +0000
+Message-ID: <121942.patch.3f053cf4ab17@nixpkgs.nixlore.dev>
 In-Reply-To: <121942@nixpkgs.nixlore.dev>
 References: <121942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121942/commits/76269d59b3eef323bae5b634562db5da011763f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121942/commits/3f053cf4ab17d498b475e2fd270bd040e3c2ec51
 X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/matrix-nio/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../python-modules/matrix-nio/default.nix     | 22 ++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
-index 69774b58eb69..8615414f9b8a 100644
+index 8615414f9b8a..9f10510d243b 100644
 --- a/pkgs/development/python-modules/matrix-nio/default.nix
 +++ b/pkgs/development/python-modules/matrix-nio/default.nix
-@@ -2,9 +2,11 @@
- , buildPythonPackage
- , fetchFromGitHub
- , git
-+, poetry-core
- , attrs
- , future
- , aiohttp
-+, aiohttp-socks
- , aiofiles
- , h11
- , h2
-@@ -20,23 +22,26 @@
+@@ -18,6 +18,12 @@
+ , peewee
+ , cachetools
+ , atomicwrites
++, pytestCheckHook
++, faker
++, aioresponses
++, hypothesis
++, pytest-aiohttp
++, pytest-benchmark
+ }:
  
  buildPythonPackage rec {
-   pname = "matrix-nio";
--  version = "0.15.2";
-+  version = "0.18.0";
-+  format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "poljar";
-     repo = "matrix-nio";
-     rev = version;
--    sha256 = "190xw3cvk4amr9pl8ip2i7k3xdjd0231kn2zl6chny5axx22p1dv";
-+    sha256 = "1rn5lz81y4bvgjhxzd57qhr0lmkm5xljl4bj9w10lnm4f7ls0xdi";
-   };
- 
+@@ -35,6 +41,7 @@ buildPythonPackage rec {
    nativeBuildInputs = [
      git
-+    poetry-core
+     poetry-core
++    pytestCheckHook
    ];
  
    propagatedBuildInputs = [
-     attrs
-     future
-     aiohttp
-+    aiohttp-socks
-     aiofiles
-     h11
-     h2
+@@ -55,7 +62,20 @@ buildPythonPackage rec {
+     atomicwrites
+   ];
+ 
+-  doCheck = false;
++  checkInputs = [
++    faker
++    aioresponses
++    hypothesis
++    pytest-aiohttp
++    pytest-benchmark
++  ];
++
++  disabledTests = [
++    # touches network
++    "test_connect_wrapper"
++    # time dependent and flaky
++    "test_transfer_monitor_callbacks"
++  ];
+ 
+   meta = with lib; {
+     description = "A Python Matrix client library, designed according to sans I/O principles";
