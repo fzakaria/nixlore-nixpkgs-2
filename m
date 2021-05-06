@@ -1,15 +1,15 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rippled: unbreak build
-Date: Thu, 06 May 2021 20:10:29 +0000
-Message-ID: <121950.c833827419@nixpkgs.nixlore.dev>
-In-Reply-To: <121950@nixpkgs.nixlore.dev>
-References: <121950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] Disnix style fixes
+Date: Thu, 06 May 2021 20:27:38 +0000
+Message-ID: <121949.merged.1620332858@nixpkgs.nixlore.dev>
+In-Reply-To: <121949@nixpkgs.nixlore.dev>
+References: <121949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121950#issuecomment-833827419
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121949
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears that the way this derivation uses leaveDotGit is fundamentally unreliable, so it might need a bit of refactoring to get stable hashes.
+Merged into release-20.09 as 22612485a469d71df09b9434842767b1f4f2c063.
