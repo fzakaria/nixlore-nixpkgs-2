@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turbo-geth 2021.02.01 -> 2021.04.05
-Date: Thu, 06 May 2021 14:18:04 +0000
-Message-ID: <121621.c833560538@nixpkgs.nixlore.dev>
-In-Reply-To: <121621@nixpkgs.nixlore.dev>
-References: <121621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sway: Various improvements (package, module, and documentation)
+Date: Thu, 06 May 2021 14:18:29 +0000
+Message-ID: <121925.rc627463327@nixpkgs.nixlore.dev>
+In-Reply-To: <121925.patch.dd9774638836@nixpkgs.nixlore.dev>
+References: <121925@nixpkgs.nixlore.dev> <121925.patch.dd9774638836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121621#issuecomment-833560538
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121925#discussion_r627463327
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
+> @@ -87,20 +89,35 @@ in {
+> [...]
+> +          # dmenu replacements:
+> +          bemenu rofi
+> +          # Redshift
+> +          gammastep wlsunset
+> +          # Alternative terminals:
+> +          foot termite
+> +          # Backlight management:
+> +          brightnessctl light
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/517
+I guess it's highly debatable what to include here :o We could also leave this empty and maybe install `qt5.qtwayland` by default?
