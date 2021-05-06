@@ -1,27 +1,39 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/_6tunnel: init
-Date: Thu, 06 May 2021 09:09:01 +0000
-Message-ID: <121895.rc627229207@nixpkgs.nixlore.dev>
-In-Reply-To: <121895.rc627191294@nixpkgs.nixlore.dev>
-References: <121895@nixpkgs.nixlore.dev> <121895.rc627191294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appgate-sdp: 5.3.3 -> 5.4.0
+Date: Thu, 06 May 2021 09:09:09 +0000
+Message-ID: <121897.c833365968@nixpkgs.nixlore.dev>
+In-Reply-To: <121897@nixpkgs.nixlore.dev>
+References: <121897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121895#discussion_r627229207
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121897#issuecomment-833365968
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/6tunnel.nix b/nixos/modules/services/networking/6tunnel.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +        after = [ "network.target" ];
-> +        wantedBy = [ "multi-user.target" ];
-> +        serviceConfig = {
-> +          Restart = "always";
-> +          RuntimeMaxSec = mkIf (tunnel.restart != null) tunnel.restart;
-> +          User = user;
-> +        };
-> +        script = ''
+Result of `nixpkgs-review pr 121897` at 3f89a14b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Will do. Is there a particular reason?
+  1 package built successfully:
+
+- appgate-sdp
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/networking/appgate-sdp/default.nix:125:3:
+```
+    |
+125 |   installPhase = ''
+    |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 121897` at 3f89a14b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- appgate-sdp
