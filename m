@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bind: formatted with nixpkgs-fmt
-Date: Sat, 01 May 2021 18:20:39 +0000
-Message-ID: <95050.c830673657@nixpkgs.nixlore.dev>
-In-Reply-To: <95050@nixpkgs.nixlore.dev>
-References: <95050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: add hyperv driver
+Date: Thu, 06 May 2021 21:59:03 +0000
+Message-ID: <94599.closed.1620338343@nixpkgs.nixlore.dev>
+In-Reply-To: <94599@nixpkgs.nixlore.dev>
+References: <94599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95050#issuecomment-830673657
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94599
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm afraid this is now conflicting with master. Do you want me to give rebasing a try or would you prefer to pick this up yourself?
+Closed without merging.
