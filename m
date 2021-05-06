@@ -1,43 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylast: 4.2.0 -> 4.2.1
-Date: Thu, 06 May 2021 19:49:42 +0000
-Message-ID: <121948.c833814571@nixpkgs.nixlore.dev>
-In-Reply-To: <121948@nixpkgs.nixlore.dev>
-References: <121948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs: adapt to renamed native-comp variables
+Date: Thu, 06 May 2021 19:50:13 +0000
+Message-ID: <121954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121948#issuecomment-833814571
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121954
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121948` at 7ff5c726 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  9 packages built successfully:
+https://lists.gnu.org/archive/html/emacs-devel/2021-05/msg00271.html
 
-- beets
-- beetsExternalPlugins.alternatives
-- beetsExternalPlugins.copyartifacts
-- beetsExternalPlugins.extrafiles
-- lollypop
-- mopidy-scrobbler
-- pithos
-- python38Packages.pylast
-- python39Packages.pylast
+Note that `comp-trampoline-compile` was not renamed, probably since it's not as public as the other variables.
 
---------
+(Warning for testers: https://github.com/nix-community/emacs-overlay/issues/146 is an unrelated upstream problem currently causing visual bugs in emacs.)
 
-Result of `nixpkgs-review pr 121948` at 7ff5c726 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-  9 packages built successfully:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- beets
-- beetsExternalPlugins.alternatives
-- beetsExternalPlugins.copyartifacts
-- beetsExternalPlugins.extrafiles
-- lollypop
-- mopidy-scrobbler
-- pithos
-- python38Packages.pylast
-- python39Packages.pylast
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121954
+base-commit: 3b3671ba990cbaf46e007948a1aa2c51e479cdf8
