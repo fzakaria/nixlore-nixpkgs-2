@@ -1,37 +1,30 @@
-From: "Pacman99" <pachum99@gmail.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/top-level: specialArgs to specialisations
-Date: Thu, 06 May 2021 01:49:01 +0000
-Message-ID: <121870.patch.87c659ab94b9@nixpkgs.nixlore.dev>
-In-Reply-To: <121870@nixpkgs.nixlore.dev>
-References: <121870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anydesk: 6.1.0 -> 6.1.1
+Date: Thu, 06 May 2021 01:50:51 +0000
+Message-ID: <121871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121870/commits/87c659ab94b99d31dd5b121ca35a2855a8b85081
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121871
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/activation/top-level.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index 9dbca4e33f38..6751ca3f2ee7 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -1,4 +1,4 @@
--{ config, lib, pkgs, modules, baseModules, ... }:
-+{ config, lib, pkgs, modules, baseModules, specialArgs, ... }:
- 
- with lib;
- 
-@@ -13,7 +13,7 @@ let
-   # !!! fix this
-   children = mapAttrs (childName: childConfig:
-       (import ../../../lib/eval-config.nix {
--        inherit baseModules;
-+        inherit baseModules specialArgs;
-         system = config.nixpkgs.initialSystem;
-         modules =
-            (optionals childConfig.inheritParentConfig modules)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121871
+base-commit: 1374bfa2d39eff398147265ece138e0c3151b28d
