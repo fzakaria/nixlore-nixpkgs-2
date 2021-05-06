@@ -1,31 +1,36 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.09] Disnix style fixes
-Date: Thu, 06 May 2021 19:35:07 +0000
-Message-ID: <121949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dysnomia: make function header more readable
+Date: Thu, 06 May 2021 19:35:08 +0000
+Message-ID: <121949.patch.6bc5cfb9a644@nixpkgs.nixlore.dev>
+In-Reply-To: <121949@nixpkgs.nixlore.dev>
+References: <121949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121949/commits/6bc5cfb9a64491128a2ac99165a87cddeb9e7427
 X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 52c427b8be770ec47cee081173def88c194d922f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121949
-base-commit: eb7e1ef185f6c990cda5f71fdc4fb02e76ab06d5
+ pkgs/tools/package-management/disnix/dysnomia/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/package-management/disnix/dysnomia/default.nix b/pkgs/tools/package-management/disnix/dysnomia/default.nix
+index 72f52cf3cf94..06f12ddea878 100644
+--- a/pkgs/tools/package-management/disnix/dysnomia/default.nix
++++ b/pkgs/tools/package-management/disnix/dysnomia/default.nix
+@@ -1,5 +1,11 @@
+ { lib, stdenv, fetchurl, netcat
+-, systemd ? null, ejabberd ? null, mysql ? null, postgresql ? null, subversion ? null, mongodb ? null, mongodb-tools ? null, influxdb ? null, supervisor ? null, docker ? null, nginx ? null, s6-rc ? null, xinetd ? null
++
++# Optional packages
++, systemd ? null, ejabberd ? null, mysql ? null, postgresql ? null, subversion ? null
++, mongodb ? null, mongodb-tools ? null, influxdb ? null, supervisor ? null, docker ? null
++, nginx ? null, s6-rc ? null, xinetd ? null
++
++# Configuration flags
+ , enableApacheWebApplication ? false
+ , enableAxis2WebService ? false
+ , enableEjabberdDump ? false
