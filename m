@@ -1,21 +1,50 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hackage2nix: Split configuration, auto disable hydra builds
-Date: Thu, 06 May 2021 14:58:14 +0000
-Message-ID: <121839.rc627499406@nixpkgs.nixlore.dev>
-In-Reply-To: <121839.rc627341797@nixpkgs.nixlore.dev>
-References: <121839@nixpkgs.nixlore.dev> <121839.rc627341797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.20.2 -> 0.20.3
+Date: Thu, 06 May 2021 15:01:54 +0000
+Message-ID: <121928.c833594320@nixpkgs.nixlore.dev>
+In-Reply-To: <121928@nixpkgs.nixlore.dev>
+References: <121928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121839#discussion_r627499406
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121928#issuecomment-833594320
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/update-hackage.sh b/maintainers/scripts/haskell/update-hackage.sh
-> @@ -1,5 +1,5 @@
->  #! /usr/bin/env nix-shell
-> -#! nix-shell -i bash -p nix curl jq nix-prefetch-github -I nixpkgs=.
-> +#! nix-shell -i bash -p nix curl jq nix-prefetch-github git gnused -I nixpkgs=.
+Result of `nixpkgs-review pr 121928` at 00872b6a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I am not sure I understand. It’s a correct change. It’s just not super on topic for this PR. Should I put it into it’s own commit?
+  1 package built successfully:
+
+- kitty
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/terminal-emulators/kitty/default.nix:67:5:
+```
+   |
+67 |     ./fix-paths.patch
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 121928` at 00872b6a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- kitty
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/terminal-emulators/kitty/default.nix:67:5:
+```
+   |
+67 |     ./fix-paths.patch
+   |     ^
+```
