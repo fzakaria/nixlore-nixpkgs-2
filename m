@@ -1,17 +1,29 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vieb: 3.4.0 -> 4.5.1
-Date: Thu, 06 May 2021 08:24:43 +0000
-Message-ID: <121845.c833334729@nixpkgs.nixlore.dev>
-In-Reply-To: <121845@nixpkgs.nixlore.dev>
-References: <121845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/_6tunnel: init
+Date: Thu, 06 May 2021 08:26:25 +0000
+Message-ID: <121895.rc627191017@nixpkgs.nixlore.dev>
+In-Reply-To: <121895.patch.9c152d48f997@nixpkgs.nixlore.dev>
+References: <121895@nixpkgs.nixlore.dev> <121895.patch.9c152d48f997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121845#issuecomment-833334729
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121895#discussion_r627191017
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You should also update the electron version to 12 (in `all-packages.nix`).
+> diff --git a/nixos/modules/services/networking/6tunnel.nix b/nixos/modules/services/networking/6tunnel.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +      nameValuePair "6tunnel-${toString tunnel.port}" {
+> +        description = "6tunnel from ${toString tunnel.port} to ${tunnel.host}";
+> +        after = [ "network.target" ];
+> +        wantedBy = [ "multi-user.target" ];
+> +        serviceConfig = {
+> +          Restart = "always";
+> +          RuntimeMaxSec = mkIf (tunnel.restart != null) tunnel.restart;
+> +          User = user;
 
-Done. Testing now.
+`Group` should be set as well.
+
+Is there any reason to make the user configurable and not use `DynamicUser`?
