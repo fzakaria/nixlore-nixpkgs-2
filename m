@@ -1,47 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dogecoin: 1.14.2 -> 1.14.3
-Date: Thu, 06 May 2021 18:30:26 +0000
-Message-ID: <121941.c833760729@nixpkgs.nixlore.dev>
-In-Reply-To: <121941@nixpkgs.nixlore.dev>
-References: <121941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-appservice-slack: 1.7.0 -> 1.8.0
+Date: Thu, 06 May 2021 18:38:13 +0000
+Message-ID: <121943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121941#issuecomment-833760729
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121943
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121941` at 78ba154e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Bump of matrix-appservice-slack see https://github.com/matrix-org/matrix-appservice-slack/blob/develop/CHANGELOG.md
 
-  1 package skipped due to time constraints:
+###### Things done
 
-- dogecoin
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 package built successfully:
-
-- dogecoind
-
-  1 suggestion:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-util-linux is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/applications/blockchains/dogecoin.nix:20:3:
-```
-   |
-20 |   buildInputs = [ openssl db5 openssl util-linux
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 121941` at 78ba154e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package skipped due to time constraints:
-
-- dogecoin
-
-  1 package built successfully:
-
-- dogecoind
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121943
+base-commit: dfacb8329b2236688b9a1e705116203a213b283a
