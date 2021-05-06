@@ -1,53 +1,39 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/31] python3Packages.azure-mgmt-privatedns: 0.1.0 -> 1.0.0
-Date: Thu, 06 May 2021 06:52:13 +0000
-Message-ID: <121889.patch.1169d209cae0@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/31] python3Packages.azure-mgmt-resource: 16.0.0 -> 16.1.0
+Date: Thu, 06 May 2021 06:52:14 +0000
+Message-ID: <121889.patch.83df9fcf206c@nixpkgs.nixlore.dev>
 In-Reply-To: <121889@nixpkgs.nixlore.dev>
 References: <121889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121889/commits/1169d209cae0f9cc648bef8454518246286fdbd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121889/commits/83df9fcf206c3161efc27d5ec396fc635ffd104f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-privatedns/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../python-modules/azure-mgmt-resource/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-privatedns/default.nix b/pkgs/development/python-modules/azure-mgmt-privatedns/default.nix
-index 98855730ba34..c6ed92e0428d 100644
---- a/pkgs/development/python-modules/azure-mgmt-privatedns/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-privatedns/default.nix
-@@ -1,21 +1,27 @@
- { lib, buildPythonPackage, fetchPypi, isPy27
- , azure-common
-+, azure-mgmt-core
- , msrest
- , msrestazure
- }:
+diff --git a/pkgs/development/python-modules/azure-mgmt-resource/default.nix b/pkgs/development/python-modules/azure-mgmt-resource/default.nix
+index 5cbbee77ae8e..447b377715d8 100644
+--- a/pkgs/development/python-modules/azure-mgmt-resource/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-resource/default.nix
+@@ -8,14 +8,14 @@
+ 
  
  buildPythonPackage rec {
--  version = "0.1.0";
-+  version = "1.0.0";
-   pname = "azure-mgmt-privatedns";
-   disabled = isPy27;
+-  version = "16.0.0";
++  version = "16.1.0";
+   pname = "azure-mgmt-resource";
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "08wdvfkk8jh90m3l4nz7knd5vikgfvsx70lk7mkhcvl0xj6gv76j";
-+    sha256 = "b60f16e43f7b291582c5f57bae1b083096d8303e9d9958e2c29227a55cc27c45";
      extension = "zip";
+-    sha256 = "0bdbdc9c1ed2ef975d8dff45f358d1e06dc6761eace5b6817f13993447e48a68";
++    sha256 = "b814ee27b37f030fe69461ef6f514661340dc8b1f28736362541e1c0d31d90ae";
    };
  
--  propagatedBuildInputs = [ azure-common msrest msrestazure ];
-+  propagatedBuildInputs = [
-+    azure-common
-+    azure-mgmt-core
-+    msrest
-+    msrestazure
-+  ];
- 
-   # no tests included
-   doCheck = false;
+   propagatedBuildInputs = [
