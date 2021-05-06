@@ -1,31 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/_6tunnel: init
-Date: Thu, 06 May 2021 17:47:11 +0000
-Message-ID: <121895.rc627641504@nixpkgs.nixlore.dev>
-In-Reply-To: <121895.patch.b62f6a18f6cd@nixpkgs.nixlore.dev>
-References: <121895@nixpkgs.nixlore.dev> <121895.patch.b62f6a18f6cd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marwaita: 8.0 -> 9.0
+Date: Thu, 06 May 2021 17:47:43 +0000
+Message-ID: <121922.c833731148@nixpkgs.nixlore.dev>
+In-Reply-To: <121922@nixpkgs.nixlore.dev>
+References: <121922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121895#discussion_r627641504
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121922#issuecomment-833731148
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/6tunnel.nix b/nixos/tests/6tunnel.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    client.wait_for_unit("network.target")
-> +    tunnel.wait_for_unit("6tunnel-80")
-> +    tunnel.wait_for_unit("6tunnel-8080")
-> +    webhost.wait_for_unit("httpd")
-> +
-> +    # test if we can curl the webserver
-> +    client.succeed("curl http://tunnel:80/")
-> +    client.succeed("curl http://tunnel:8080/")
+Built with nixpkgs-review
 
-I'd like to add stuff like
-```
-client.fail("curl http://webhost:80/")
-```
-but apparently in NixOS tests ...
+1 package built:
+marwaita
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.112, NixOS, 20.09.20210430.be58d0f (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210326_dd77f71`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
