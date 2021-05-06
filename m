@@ -1,29 +1,32 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NULLx76" <NULLx76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/_6tunnel: init
-Date: Thu, 06 May 2021 12:18:53 +0000
-Message-ID: <121895.rc627366345@nixpkgs.nixlore.dev>
-In-Reply-To: <121895.patch.9c152d48f997@nixpkgs.nixlore.dev>
-References: <121895@nixpkgs.nixlore.dev> <121895.patch.9c152d48f997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radarr: 3.0.2.4552 -> 3.1.1.4954
+Date: Thu, 06 May 2021 12:18:56 +0000
+Message-ID: <121912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121895#discussion_r627366345
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121912
+X-GitHub-Login: NULLx76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/6tunnel.nix b/nixos/modules/services/networking/6tunnel.nix
-> @@ -0,0 +1,112 @@
-> [...]
-> +        { port = 443; remoteHost = "www.example.com"; }
-> +        { port = 8053; remoteHost = "dynamicip.example.com"; restart = "1h"; }
-> +      ];
-> +    };
-> +
-> +    openFirewall = mkOption {
-> +      default = true;
-> +      description = "Whether to open the ports in the firewall.";
+###### Motivation for this change
+https://github.com/Radarr/Radarr/releases/tag/v3.1.1.4954
 
-```suggestion
-      description = "Whether to open the local ports in the firewall.";
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121912
+base-commit: b418e17a4ccf42b1a99aa6eca2b86a5b552d081a
