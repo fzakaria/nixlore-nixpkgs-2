@@ -1,15 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] altair-graphql-client: init at version 4.0.2
-Date: Thu, 06 May 2021 21:14:34 +0000
-Message-ID: <121824.merged.1620335674@nixpkgs.nixlore.dev>
-In-Reply-To: <121824@nixpkgs.nixlore.dev>
-References: <121824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] optparse-bash: Init at 2021-06-13
+Date: Thu, 06 May 2021 21:15:01 +0000
+Message-ID: <121937.rc627769223@nixpkgs.nixlore.dev>
+In-Reply-To: <121937.patch.7fc7a59e3c9c@nixpkgs.nixlore.dev>
+References: <121937@nixpkgs.nixlore.dev> <121937.patch.7fc7a59e3c9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121937#discussion_r627769223
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a48a2e807beabe2a3c4b6fbe802b16abefcf2fe9.
+> diff --git a/pkgs/development/libraries/optparse-bash/default.nix b/pkgs/development/libraries/optparse-bash/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +, fetchFromGitHub
+> +, gnused
+> +}:
+> +let
+> +  pname = "optparse";
+> +  version = "unstable-20170611";
+> +in stdenvNoCC.mkDerivation {
+> +  inherit pname version;
+
+```suggestion
+stdenvNoCC.mkDerivation rec {
+  pname = "optparse";
+  version = "unstable-20170611";
+```
