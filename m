@@ -1,15 +1,27 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra: 4.0.6 -> 4.1.3
-Date: Thu, 06 May 2021 09:30:53 +0000
-Message-ID: <121893.c833381868@nixpkgs.nixlore.dev>
-In-Reply-To: <121893@nixpkgs.nixlore.dev>
-References: <121893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/_6tunnel: init
+Date: Thu, 06 May 2021 09:31:03 +0000
+Message-ID: <121895.rc627256135@nixpkgs.nixlore.dev>
+In-Reply-To: <121895.rc627191294@nixpkgs.nixlore.dev>
+References: <121895@nixpkgs.nixlore.dev> <121895.rc627191294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121893#issuecomment-833381868
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121895#discussion_r627256135
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@numinit could you briefly comment on the purpose of the 3 xf86videodummy patches? I'm not familiar enough with this code.
+> diff --git a/nixos/modules/services/networking/6tunnel.nix b/nixos/modules/services/networking/6tunnel.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +        after = [ "network.target" ];
+> +        wantedBy = [ "multi-user.target" ];
+> +        serviceConfig = {
+> +          Restart = "always";
+> +          RuntimeMaxSec = mkIf (tunnel.restart != null) tunnel.restart;
+> +          User = user;
+> +        };
+> +        script = ''
+
+`script` will run a shell which interprets this one line, so why not skip the shell part
