@@ -1,15 +1,15 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/anbox: use mainline drivers when available
-Date: Wed, 05 May 2021 14:57:42 +0000
-Message-ID: <102341.c832757594@nixpkgs.nixlore.dev>
-In-Reply-To: <102341@nixpkgs.nixlore.dev>
-References: <102341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pidgin: 2.13.0 -> 2.14.1
+Date: Thu, 06 May 2021 07:20:37 +0000
+Message-ID: <102318.c833292754@nixpkgs.nixlore.dev>
+In-Reply-To: <102318@nixpkgs.nixlore.dev>
+References: <102318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102341#issuecomment-832757594
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102318#issuecomment-833292754
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait for it to be merged, or patch it into your nixpkgs
+@vcunat Thanks!
