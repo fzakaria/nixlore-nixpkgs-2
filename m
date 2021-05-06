@@ -1,25 +1,27 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appgate-sdp: 5.3.3 -> 5.4.0
-Date: Thu, 06 May 2021 12:11:45 +0000
-Message-ID: <121909.rc627361599@nixpkgs.nixlore.dev>
-In-Reply-To: <121909.patch.8cdab19f7b5d@nixpkgs.nixlore.dev>
-References: <121909@nixpkgs.nixlore.dev> <121909.patch.8cdab19f7b5d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/_6tunnel: init
+Date: Thu, 06 May 2021 12:12:11 +0000
+Message-ID: <121895.rc627361849@nixpkgs.nixlore.dev>
+In-Reply-To: <121895.rc627308087@nixpkgs.nixlore.dev>
+References: <121895@nixpkgs.nixlore.dev> <121895.rc627308087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121909#discussion_r627361599
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121895#discussion_r627361849
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/appgate-sdp/default.nix b/pkgs/applications/networking/appgate-sdp/default.nix
-> @@ -170,9 +172,14 @@ stdenv.mkDerivation rec {
->        patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" --set-rpath "$ORIGIN:$out/opt/appgate/service/:$out/opt/appgate/:${rpath}" $binary
->      done
->  
-> +    # fail if there are missing dependencies
-> +    ldd $out/opt/appgate/appgate | grep -i 'not found' && exit 1
-> +    ldd $out/opt/appgate/service/appgateservice.bin | grep -i 'not found' && exit 1
-> +    ldd $out/opt/appgate/appgate-driver | grep -i 'not found' && exit 1
+> diff --git a/nixos/modules/services/networking/6tunnel.nix b/nixos/modules/services/networking/6tunnel.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +            ${pkgs._6tunnel}/bin/6tunnel -d ${toString tunnel.port} "${tunnel.host}" ${optionalString (tunnel.remotePort != null) (toString tunnel.remotePort)}
+> +          '';
+> +          Restart = "always";
+> +          RuntimeMaxSec = mkIf (tunnel.restart != null) tunnel.restart;
+> +          # Hardening
+> +          DynamicUser = true;
+> +          Group = "nogroup";
+> +          AmbientCapabilities = "CAP_NET_BIND_SERVICE";
 
-☝🏻 this should ideally next time indicate missing dependency without anyone having to build the derivation
+Will be my first test, I'll give it a shot.
