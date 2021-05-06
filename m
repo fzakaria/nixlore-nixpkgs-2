@@ -1,21 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pymeteireann: init at 0.2
-Date: Thu, 06 May 2021 18:46:26 +0000
-Message-ID: <121853.c833771271@nixpkgs.nixlore.dev>
-In-Reply-To: <121853@nixpkgs.nixlore.dev>
-References: <121853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/_6tunnel: init
+Date: Thu, 06 May 2021 18:48:58 +0000
+Message-ID: <121895.rc627682910@nixpkgs.nixlore.dev>
+In-Reply-To: <121895.rc627642202@nixpkgs.nixlore.dev>
+References: <121895@nixpkgs.nixlore.dev> <121895.rc627642202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121853#issuecomment-833771271
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121895#discussion_r627682910
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121853` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/tests/6tunnel.nix b/nixos/tests/6tunnel.nix
+> @@ -0,0 +1,41 @@
+> +import ./make-test-python.nix ({ pkgs, lib, ... } : {
+> +  name = "6tunnel";
+> +  meta.maintainers = with pkgs.lib.maintainers; [ ymarkus ];
+> +
+> +  nodes = {
+> +
+> +    client = { ... }: {
+> +      networking.enableIPv6 = false;
 
-  3 packages built:
-
-- home-assistant
-- python38Packages.pymeteireann
-- python39Packages.pymeteireann
+I tried doing a test like this:
+```
+client (IPv4 only) -> webhost (IPv6 only) fails
+client -> tunnel (both) -> webhost succeeds
+```
+but I couldn't make it work.
