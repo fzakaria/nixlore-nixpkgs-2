@@ -1,25 +1,30 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] netdata: 1.29.3 -> 1.30.1
-Date: Thu, 06 May 2021 08:10:07 +0000
-Message-ID: <121724.rc627179117@nixpkgs.nixlore.dev>
-In-Reply-To: <121724.rc626901930@nixpkgs.nixlore.dev>
-References: <121724@nixpkgs.nixlore.dev> <121724.rc626901930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mosquitto: fix escaping, types, allow multiple listeners
+Date: Thu, 06 May 2021 08:10:28 +0000
+Message-ID: <121888.rc627179352@nixpkgs.nixlore.dev>
+In-Reply-To: <121888.patch.729ec9f72e74@nixpkgs.nixlore.dev>
+References: <121888@nixpkgs.nixlore.dev> <121888.patch.729ec9f72e74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121724#discussion_r627179117
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121888#discussion_r627179352
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-> @@ -39,6 +40,11 @@ in stdenv.mkDerivation rec {
->      # required to prevent plugins from relying on /etc
->      # and /var
->      ./no-files-in-etc-and-var.patch
-> +    # cgroups: fix network interfaces detection when using virsh
-> +    (fetchpatch {
-> +      url = "https://patch-diff.githubusercontent.com/raw/netdata/netdata/pull/11096.patch";
-> +      sha256 = "0f2rd7kgbwbyq9wyn085d213ifvivnpl3qlx1gjrg42rkbi4n8jj";
+> diff --git a/nixos/modules/services/networking/mosquitto.nix b/nixos/modules/services/networking/mosquitto.nix
+> @@ -35,6 +35,29 @@ let
+> [...]
+> +          Address to listen on.
+> +        '';
+> +      };
+> +
+> +      port = mkOption {
+> +        default = port;
+> +        example = port;
+> +        type = types.int;
 
-This patch is already merged into master.
+```suggestion
+        type = types.port;
+```
+?
