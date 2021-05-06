@@ -1,17 +1,17 @@
-From: "nixinator" <nixinator@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SHA Sum of Ideamaker no longer correct
-Date: Thu, 06 May 2021 00:17:26 +0000
-Message-ID: <121185.c833132950@nixpkgs.nixlore.dev>
-In-Reply-To: <121185@nixpkgs.nixlore.dev>
-References: <121185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsclite: Remove the confdir configure option (fix #121088)
+Date: Thu, 06 May 2021 00:50:36 +0000
+Message-ID: <121247.c833146417@nixpkgs.nixlore.dev>
+In-Reply-To: <121247@nixpkgs.nixlore.dev>
+References: <121247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121185#issuecomment-833132950
-X-GitHub-Login: nixinator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121247#issuecomment-833146417
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sign, maybe ping upstream, and ask the nicely to sort out their releases, and perhaps tell them that the finger print of their binary downloads are changing.. either they will say, thanks we know, or thanks, we didn't know... 
+The issue here is that while the default confdir is `/etc/reader.conf.d` if not specified, when we're building it with the nix, that gets set to `$out/etc/reader.conf.d`.
 
-the latter being much more serious than the former.
+So the *real* fix would be to change it to that instead. Thanks for your patience @thblt - do you mind revising this PR?
