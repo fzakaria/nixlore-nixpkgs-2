@@ -1,74 +1,33 @@
-From: "Olli Helenius" <liff@iki.fi>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openconnect: fix paths to systemd tools in vpnc-script
-Date: Thu, 06 May 2021 12:45:44 +0000
-Message-ID: <121917.patch.7c9b7358c9e5@nixpkgs.nixlore.dev>
-In-Reply-To: <121917@nixpkgs.nixlore.dev>
-References: <121917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.xfce4-panel: 4.16.2 -> 4.16.3
+Date: Thu, 06 May 2021 13:08:23 +0000
+Message-ID: <121918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121917/commits/7c9b7358c9e5ca6c885102d574202e24f6900198
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121918
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #105020.
----
- pkgs/tools/networking/openconnect/default.nix | 37 +++++++++++++++----
- 1 file changed, 30 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/openconnect/default.nix b/pkgs/tools/networking/openconnect/default.nix
-index f42791664c50..6bb504f73883 100644
---- a/pkgs/tools/networking/openconnect/default.nix
-+++ b/pkgs/tools/networking/openconnect/default.nix
-@@ -1,12 +1,35 @@
--{ lib, stdenv, fetchurl, pkg-config, openssl ? null, gnutls ? null, gmp, libxml2, stoken, zlib, fetchgit, darwin } :
-+{ lib, stdenv, fetchurl, pkg-config, openssl ? null, gnutls ? null, gmp, libxml2, stoken, zlib, fetchgit, darwin, systemd } :
- 
- assert (openssl != null) == (gnutls == null);
- 
--let vpnc = fetchgit {
--  url = "git://git.infradead.org/users/dwmw2/vpnc-scripts.git";
--  rev = "c0122e891f7e033f35f047dad963702199d5cb9e";
--  sha256 = "11b1ls012mb704jphqxjmqrfbbhkdjb64j2q4k8wb5jmja8jnd14";
--};
-+let
-+
-+  vpnc-scripts = stdenv.mkDerivation {
-+    pname = "vpnc-scripts";
-+    version = "2021-03-31";
-+
-+    src = fetchgit {
-+      url = "git://git.infradead.org/users/dwmw2/vpnc-scripts.git";
-+      rev = "8fff06090ed193c4a7285e9a10b42e6679e8ecf3";
-+      sha256 = "14bzzpwz7kdmlbx825h6s4jjdml9q6ziyrq8311lp8caql68qdq1";
-+    };
-+
-+    buildPhase = ''
-+      runHook preBuild
-+      substituteInPlace vpnc-script \
-+        --replace "/usr/bin/resolvectl" "${systemd}/bin/resolvectl" \
-+        --replace "/usr/bin/busctl" "${systemd}/bin/busctl" \
-+        --replace "/sbin/resolvconf" "${systemd}/bin/resolvconf"
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+      mkdir $out
-+      cp vpnc-script $out/
-+      runHook postInstall
-+    '';
-+  };
- 
- in stdenv.mkDerivation rec {
-   pname = "openconnect";
-@@ -22,7 +45,7 @@ in stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" ];
- 
-   configureFlags = [
--    "--with-vpnc-script=${vpnc}/vpnc-script"
-+    "--with-vpnc-script=${vpnc-scripts}/vpnc-script"
-     "--disable-nls"
-     "--without-openssl-version-check"
-   ];
+Update to version [4.16.3](https://gitlab.xfce.org/xfce/xfce4-panel/-/tags/xfce4-panel-4.16.3)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121918
+base-commit: b418e17a4ccf42b1a99aa6eca2b86a5b552d081a
