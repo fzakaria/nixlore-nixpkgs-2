@@ -1,24 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "pmeiyu" <pmeiyu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test-utilities: version test
-Date: Thu, 06 May 2021 10:15:06 +0000
-Message-ID: <121896.rc627290358@nixpkgs.nixlore.dev>
-In-Reply-To: <121896.rc627269923@nixpkgs.nixlore.dev>
-References: <121896@nixpkgs.nixlore.dev> <121896.rc627269923@nixpkgs.nixlore.dev>
+Subject: Re: nixos/unbound: Impossible to specify multiple "include" directives.
+Date: Thu, 06 May 2021 10:16:50 +0000
+Message-ID: <121878.c833410129@nixpkgs.nixlore.dev>
+In-Reply-To: <121878@nixpkgs.nixlore.dev>
+References: <121878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121896#discussion_r627290358
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121878#issuecomment-833410129
+X-GitHub-Login: pmeiyu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-> @@ -241,6 +246,7 @@ let
->      platformCompat
->      stdenvAdapters
->      trivialBuilders
-> +    testUtilities
+> Could you provide me with the value you set the option to?
 
-That's definitely possible, but `trivialBuilders` already exports about 15 different utilities. Putting test utilities in their own file seemed more readable to me.
-
-Perhaps that was premature, and we should revisit thinking about splitting that file when we have some more test utilities (or find another axis to split `trivialBuilders` on). I'll put it in `trivialBuilders` for now.
+An example has been provided above. Simply set `services.unbound.settings.include` to a list of string. The service will fail, but it should work. You can try `services.unbound.settings.include = [ "/path/to/file/a" "/path/to/file/b" ]`
