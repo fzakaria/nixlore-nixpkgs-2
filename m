@@ -1,36 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cutemaze: 1.2.6 -> 1.3.0
-Date: Thu, 06 May 2021 22:56:14 +0000
-Message-ID: <121962.patch.a8ac0cfa632f@nixpkgs.nixlore.dev>
-In-Reply-To: <121962@nixpkgs.nixlore.dev>
-References: <121962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fx_cast_bridge: 0.0.7 -> 0.1.2
+Date: Thu, 06 May 2021 22:56:51 +0000
+Message-ID: <121963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121962/commits/a8ac0cfa632f7b7529e37a77892fb210ec5a308b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121963
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/cutemaze/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The prevision version was out-of-date and incompatible with the latest extension.
 
-diff --git a/pkgs/games/cutemaze/default.nix b/pkgs/games/cutemaze/default.nix
-index 0cd16e433dfa..44c48af5c29e 100644
---- a/pkgs/games/cutemaze/default.nix
-+++ b/pkgs/games/cutemaze/default.nix
-@@ -2,11 +2,11 @@
- 
- mkDerivation rec {
-   pname = "cutemaze";
--  version = "1.2.6";
-+  version = "1.3.0";
- 
-   src = fetchurl {
-     url = "https://gottcode.org/cutemaze/${pname}-${version}-src.tar.bz2";
--    sha256 = "0pw31j2i3ifndikhz9w684ia00r8zvcgnb66ign9w4lgs1zjgcrw";
-+    sha256 = "sha256-h7+H2E37ZVSnlPa6ID+lNEvFtU5PfdMSlBjqBumojoU=";
-   };
- 
-   nativeBuildInputs = [ qmake qttools ];
+This also updates to build from source. It requires setting up two node_modules folders but it works.
+
+Right now we also ship the devDependencies of the bridge due to limitations in node2nix.
+
+###### Motivation for this change
+
+Get up to date.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121963
+base-commit: b6475a8f907053a9e742fab46d34c123876d18fd
