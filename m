@@ -1,27 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/_6tunnel: init
-Date: Thu, 06 May 2021 21:01:01 +0000
-Message-ID: <121895.rc627761878@nixpkgs.nixlore.dev>
-In-Reply-To: <121895.rc627641504@nixpkgs.nixlore.dev>
-References: <121895@nixpkgs.nixlore.dev> <121895.rc627641504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.20.2 -> 0.20.3
+Date: Thu, 06 May 2021 21:05:36 +0000
+Message-ID: <121928.c833866192@nixpkgs.nixlore.dev>
+In-Reply-To: <121928@nixpkgs.nixlore.dev>
+References: <121928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121895#discussion_r627761878
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121928#issuecomment-833866192
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/6tunnel.nix b/nixos/tests/6tunnel.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    client.wait_for_unit("network.target")
-> +    tunnel.wait_for_unit("6tunnel-80")
-> +    tunnel.wait_for_unit("6tunnel-8080")
-> +    webhost.wait_for_unit("httpd")
-> +
-> +    # test if we can curl the webserver
-> +    client.succeed("curl http://tunnel:80/")
-> +    client.succeed("curl http://tunnel:8080/")
-
-Doesn't curl need the --fail param to actually fail measurably?
+@ShamrockLee if you think you found a bug in kitty, you should report it in the [kitty repo](https://github.com/kovidgoyal/kitty).
