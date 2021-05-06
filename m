@@ -1,28 +1,34 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland{.bin,-scanner}: Add a pkg-config file for cross-compilation
-Date: Thu, 06 May 2021 08:49:14 +0000
-Message-ID: <121726.c833352217@nixpkgs.nixlore.dev>
-In-Reply-To: <121726@nixpkgs.nixlore.dev>
-References: <121726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/_6tunnel: init
+Date: Thu, 06 May 2021 08:52:14 +0000
+Message-ID: <121895.rc627210360@nixpkgs.nixlore.dev>
+In-Reply-To: <121895.rc627191017@nixpkgs.nixlore.dev>
+References: <121895@nixpkgs.nixlore.dev> <121895.rc627191017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121726#issuecomment-833352217
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121895#discussion_r627210360
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If I'm understanding correctly, when we just used the full Wayland package as a nativeBuildInput, we wouldn't have had this problem, right?
+> diff --git a/nixos/modules/services/networking/6tunnel.nix b/nixos/modules/services/networking/6tunnel.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +      nameValuePair "6tunnel-${toString tunnel.port}" {
+> +        description = "6tunnel from ${toString tunnel.port} to ${tunnel.host}";
+> +        after = [ "network.target" ];
+> +        wantedBy = [ "multi-user.target" ];
+> +        serviceConfig = {
+> +          Restart = "always";
+> +          RuntimeMaxSec = mkIf (tunnel.restart != null) tunnel.restart;
+> +          User = user;
 
-Yes and currently it's still possible to use the `wayland` package.
+> `Group` should be set as well.
 
-> Wouldn't it be simpler to just go back to using wayland?
+Can I just set it to `nogroup`?
 
-If simplicity is the goal then sure (but then it wouldn't make sense to use multiple outputs in general).
+> Is there any reason to make the user configurable and not use `DynamicUser`?
 
-> I'm wondering if it's really worth it to have a seperate wayland-scanner scanner output that just gets the bin output.
-
-That's the important questions. Unfortunately there wasn't much (/any) feedback in #118406.
-For some people it was confusing to have `wayland` in both `nativeBuildInputs` and `buildInputs`. The `$bin` output is also often used in general (but without a pkg-config file), `wayland-scanner` could be added to the list for [build-tools-in-build-inputs.md](https://github.com/jtojnar/nixpkgs-hammering/blob/97a0b25f86cff114692fd68d767cd1f38fc7ed6e/explanations/build-tools-in-build-inputs.md), could be used to reduce closure sizes a bit, and we have other hacky uses of multiple outputs (e.g. [Mesa](https://github.com/NixOS/nixpkgs/blob/77b82f3535a627a11972035e2c22154a8068d14b/pkgs/development/libraries/mesa/default.nix#L90)).
-
-Anyway, that's in important question but would require some discussion.
+IIRC, if you want to port to ports lower than some number (I'm unsure which one), you'd need root privileges, don't you?
+`DynamicUser` is actually a great concept, I didn't know it existed. Thanks!
