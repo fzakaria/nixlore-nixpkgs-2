@@ -1,34 +1,40 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rippled: unbreak build
-Date: Thu, 06 May 2021 19:38:38 +0000
-Message-ID: <121950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rippled: unbreak build
+Date: Thu, 06 May 2021 19:38:39 +0000
+Message-ID: <121950.patch.5abef89eb719@nixpkgs.nixlore.dev>
+In-Reply-To: <121950@nixpkgs.nixlore.dev>
+References: <121950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121950/commits/5abef89eb719f2b2187c70979dbf86bf3acf5e67
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I noticed this was failing on hydra: https://hydra.nixos.org/build/142482975.
-
-Can anyone else confirm that these are the right hashes? Did they... change? I'm not sure why these would have been outdated/wrong.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121950
-base-commit: 5af7d3ebbda6d9db0c7c5f98a6a135887ed6848a
+ pkgs/servers/rippled/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/rippled/default.nix b/pkgs/servers/rippled/default.nix
+index 8c5f5c0e4024..0655668429a1 100644
+--- a/pkgs/servers/rippled/default.nix
++++ b/pkgs/servers/rippled/default.nix
+@@ -32,7 +32,7 @@ let
+   nudb = fetchgit rec {
+     url = "https://github.com/CPPAlliance/NuDB.git";
+     rev = "2.0.5";
+-    sha256 = "02zbd07qvdjjsm4ivvhxah5n466bncvm6m03vmq0qdbbrlnp6s37";
++    sha256 = "07dwvglhyzpqnhzd33a2vs80wrdxy55a3sirnd739xp1k5v8s2fx";
+     leaveDotGit = true;
+     fetchSubmodules = true;
+     postFetch = "cd $out && git tag ${rev}";
+@@ -41,7 +41,7 @@ let
+   rocksdb = fetchgit rec {
+     url = "https://github.com/facebook/rocksdb.git";
+     rev = "v6.7.3";
+-    sha256 = "16qb636qs2yxqmz30hmvq8mllf038s80p37b0vyc0bazwlr93d9z";
++    sha256 = "0dzn5jg3i2mnnjj24dn9lzi3aajj5ga2akjf64lybyj481lq445k";
+     deepClone = true;
+     fetchSubmodules = false;
+     leaveDotGit = true;
