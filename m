@@ -1,33 +1,59 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fedora-backgrounds.f34: init at 34.0.1
-Date: Thu, 06 May 2021 17:33:42 +0000
-Message-ID: <121938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fedora-backgrounds.f34: init at 34.0.1
+Date: Thu, 06 May 2021 17:33:43 +0000
+Message-ID: <121938.patch.c234c5b16dc9@nixpkgs.nixlore.dev>
+In-Reply-To: <121938@nixpkgs.nixlore.dev>
+References: <121938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121938/commits/c234c5b16dc9a1a66d9bda38dcd8e1eb034e74a3
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tested dynamic background with GNOME.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121938
-base-commit: 28907d3bffaaf3e73e3f1c7ff59923c4b66afd38
+ pkgs/data/misc/fedora-backgrounds/default.nix       | 11 +++++++++++
+ .../misc/fedora-backgrounds/f34-fix-xfce-path.patch | 13 +++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/data/misc/fedora-backgrounds/f34-fix-xfce-path.patch
+
+diff --git a/pkgs/data/misc/fedora-backgrounds/default.nix b/pkgs/data/misc/fedora-backgrounds/default.nix
+index 31bc28a9f9c1..3089e721a7c9 100644
+--- a/pkgs/data/misc/fedora-backgrounds/default.nix
++++ b/pkgs/data/misc/fedora-backgrounds/default.nix
+@@ -20,4 +20,15 @@ in {
+     # Fix broken symlinks in the Xfce background directory.
+     patches = [ ./f33-fix-xfce-path.patch ];
+   };
++
++  f34 = fedoraBackground rec {
++    version = "34.0.1";
++    src = fetchurl {
++      url = "https://github.com/fedoradesign/backgrounds/releases/download/v${version}/f${lib.versions.major version}-backgrounds-${version}.tar.xz";
++      hash = "sha256-0gotgQ4N0yE8WZbsu7B3jmUIZrycbqjEMxZl01JcJj4=";
++    };
++    # Fix broken symlinks in the Xfce background directory.
++    patches = [ ./f34-fix-xfce-path.patch ];
++  };
++
+ }
+diff --git a/pkgs/data/misc/fedora-backgrounds/f34-fix-xfce-path.patch b/pkgs/data/misc/fedora-backgrounds/f34-fix-xfce-path.patch
+new file mode 100644
+index 000000000000..847927667133
+--- /dev/null
++++ b/pkgs/data/misc/fedora-backgrounds/f34-fix-xfce-path.patch
+@@ -0,0 +1,13 @@
++diff --git a/default/Makefile b/default/Makefile
++index 172d5d9..540a1c0 100644
++--- a/default/Makefile
+++++ b/default/Makefile
++@@ -1,7 +1,7 @@
++ WP_NAME=f34
++ WP_BIGNAME=F34
++ WP_DIR=$(DESTDIR)/usr/share/backgrounds/$(WP_NAME)
++-WP_DIR_LN=/usr/share/backgrounds/$(WP_NAME)
+++WP_DIR_LN=$(DESTDIR)/usr/share/backgrounds/$(WP_NAME)
++ GNOME_BG_DIR=$(DESTDIR)/usr/share/gnome-background-properties
++ KDE_BG_DIR=$(DESTDIR)/usr/share/wallpapers
++ MATE_BG_DIR=$(DESTDIR)/usr/share/mate-background-properties
