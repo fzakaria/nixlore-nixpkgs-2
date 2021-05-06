@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unbound: Coerce all single settings values to lists
-Date: Thu, 06 May 2021 00:47:20 +0000
-Message-ID: <121864.c833145355@nixpkgs.nixlore.dev>
-In-Reply-To: <121864@nixpkgs.nixlore.dev>
-References: <121864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bump R packages
+Date: Thu, 06 May 2021 00:48:47 +0000
+Message-ID: <121819.c833145860@nixpkgs.nixlore.dev>
+In-Reply-To: <121819@nixpkgs.nixlore.dev>
+References: <121819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121864#issuecomment-833145355
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121819#issuecomment-833145860
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as said on irc, we don't think this is a good idea. some keys have list semantics and some have last-occurence semantics, but it would be prohibitive to encode that in the nix module. the best approach may be to extend the documentation somewhat with a larger example that includes the incantations necessary to merge multiple definitions somewhat safely.
+Can you bump bioconductor to 3.12 (line 6 of `generate-r-packages.R`) and regenerate the bioc package sets? That's the correct version to use against our R 4.0.4 and would be good to update bioc aswell so that we have versions matching.
