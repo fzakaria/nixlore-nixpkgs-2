@@ -1,33 +1,31 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nginx: some http3 module fixes
-Date: Thu, 06 May 2021 04:28:40 +0000
-Message-ID: <121880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nginx: fix alt-svc for h3
+Date: Thu, 06 May 2021 04:28:41 +0000
+Message-ID: <121880.patch.0f31fb2db25a@nixpkgs.nixlore.dev>
+In-Reply-To: <121880@nixpkgs.nixlore.dev>
+References: <121880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121880/commits/0f31fb2db25a11a27e0cde0cb1f3b27f8b17b49e
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Make it better
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121880
-base-commit: 0c2ad9135fad023a7e543faf13c28647ee51c783
+ nixos/modules/services/web-servers/nginx/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index d811879b7b1e..206cc68b5e88 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -254,7 +254,7 @@ let
+           # UDP listener for **QUIC+HTTP/3
+           listen ${addr}:${toString port} http3 reuseport;
+           # Advertise that HTTP/3 is available
+-          add_header Alt-Svc 'h3=":443"';
++          add_header Alt-Svc 'h3-29=":443"; ma=86400';
+           # Sent when QUIC was used
+           add_header QUIC-Status $quic;
+           '' else "");
