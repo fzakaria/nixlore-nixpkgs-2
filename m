@@ -1,32 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] optparse-bash: Init at 2021-06-13
-Date: Thu, 06 May 2021 21:17:43 +0000
-Message-ID: <121937.rc627770537@nixpkgs.nixlore.dev>
-In-Reply-To: <121937.patch.7fc7a59e3c9c@nixpkgs.nixlore.dev>
-References: <121937@nixpkgs.nixlore.dev> <121937.patch.7fc7a59e3c9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.fritzconnection: 1.4.2 -> 1.5.0
+Date: Thu, 06 May 2021 21:17:55 +0000
+Message-ID: <121956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121937#discussion_r627770537
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121956
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/optparse-bash/default.nix b/pkgs/development/libraries/optparse-bash/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +  outputs = [ "out" "lib" ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $lib/libexec
-> +    mv optparse.bash $lib/libexec/
-> +    mkdir -p $out/bin
-> +    ln -s $lib/libexec/optparse.bash $out/bin/optparse.bash
+###### Motivation for this change
+Update to latest upstream release 1.5.0
 
-```suggestion
-    ln -s $lib/libexec/optparse.bash $out/bin/optparse
-```
+Change log: https://fritzconnection.readthedocs.io/en/1.5.0/sources/changes.html#id1
 
+###### Things done
 
-file in bin have usually no extension.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121956
+base-commit: a48a2e807beabe2a3c4b6fbe802b16abefcf2fe9
