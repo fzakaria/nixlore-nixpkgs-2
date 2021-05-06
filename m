@@ -1,36 +1,27 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openttd: 1.11.1 -> 1.11.2
-Date: Thu, 06 May 2021 12:17:50 +0000
-Message-ID: <121911.patch.af3425becafe@nixpkgs.nixlore.dev>
-In-Reply-To: <121911@nixpkgs.nixlore.dev>
-References: <121911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/_6tunnel: init
+Date: Thu, 06 May 2021 12:18:00 +0000
+Message-ID: <121895.rc627365743@nixpkgs.nixlore.dev>
+In-Reply-To: <121895.rc627308087@nixpkgs.nixlore.dev>
+References: <121895@nixpkgs.nixlore.dev> <121895.rc627308087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121911/commits/af3425becafe22b0d8bbef476246fb3a519664e6
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121895#discussion_r627365743
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/openttd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/6tunnel.nix b/nixos/modules/services/networking/6tunnel.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +            ${pkgs._6tunnel}/bin/6tunnel -d ${toString tunnel.port} "${tunnel.host}" ${optionalString (tunnel.remotePort != null) (toString tunnel.remotePort)}
+> +          '';
+> +          Restart = "always";
+> +          RuntimeMaxSec = mkIf (tunnel.restart != null) tunnel.restart;
+> +          # Hardening
+> +          DynamicUser = true;
+> +          Group = "nogroup";
+> +          AmbientCapabilities = "CAP_NET_BIND_SERVICE";
 
-diff --git a/pkgs/games/openttd/default.nix b/pkgs/games/openttd/default.nix
-index 34de043a6585..5c77e8a2c181 100644
---- a/pkgs/games/openttd/default.nix
-+++ b/pkgs/games/openttd/default.nix
-@@ -29,11 +29,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "openttd";
--  version = "1.11.1";
-+  version = "1.11.2";
- 
-   src = fetchurl {
-     url = "https://cdn.openttd.org/openttd-releases/${version}/${pname}-${version}-source.tar.xz";
--    sha256 = "sha256-qZGeLkKbsI+in+jme6m8dckOnvb6ZCSOs0IjoyXUAKM=";
-+    sha256 = "sha256-D7qTWiqBX0/ozW3C4q4z9ydpU4cxIo+EimOzpulILm0=";
-   };
- 
-   nativeBuildInputs = [ cmake makeWrapper ];
+Thanks! If it doesn't work out, I can also write it. Shouldn't be much work.
