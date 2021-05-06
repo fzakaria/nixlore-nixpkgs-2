@@ -1,33 +1,34 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "Marc 'risson' Schmitt" <marc.schmitt@risson.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/unbound: allow list of strings in top-level settings option type
-Date: Thu, 06 May 2021 14:13:59 +0000
-Message-ID: <121927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/unbound: allow list of strings in top-level settings option type
+Date: Thu, 06 May 2021 14:14:00 +0000
+Message-ID: <121927.patch.0340cd2abe6f@nixpkgs.nixlore.dev>
+In-Reply-To: <121927@nixpkgs.nixlore.dev>
+References: <121927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121927/commits/0340cd2abe6ff967e563ead467455ffa396ffb62
 X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes #121878
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Marc 'risson' Schmitt <marc.schmitt@risson.space>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121927
-base-commit: b65155098b6720bec7a54d469fd7cfde3152296f
+ nixos/modules/services/networking/unbound.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
+index a8747e244a9c..09aef9a1dcf1 100644
+--- a/nixos/modules/services/networking/unbound.nix
++++ b/nixos/modules/services/networking/unbound.nix
+@@ -102,8 +102,8 @@ in {
+           freeformType = let
+             validSettingsPrimitiveTypes = oneOf [ int str bool float ];
+             validSettingsTypes = oneOf [ validSettingsPrimitiveTypes (listOf validSettingsPrimitiveTypes) ];
+-            settingsType = (attrsOf validSettingsTypes);
+-          in attrsOf (oneOf [ string settingsType (listOf settingsType) ])
++            settingsType = oneOf [ str (attrsOf validSettingsTypes) ];
++          in attrsOf (oneOf [ settingsType (listOf settingsType) ])
+               // { description = ''
+                 unbound.conf configuration type. The format consist of an attribute
+                 set of settings. Each settings can be either one value, a list of
