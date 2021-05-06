@@ -1,17 +1,27 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bump R packages
-Date: Thu, 06 May 2021 23:01:56 +0000
-Message-ID: <121819.c833931216@nixpkgs.nixlore.dev>
-In-Reply-To: <121819@nixpkgs.nixlore.dev>
-References: <121819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/botamusique: init
+Date: Thu, 06 May 2021 23:02:36 +0000
+Message-ID: <121626.rc627818368@nixpkgs.nixlore.dev>
+In-Reply-To: <121626.rc625392880@nixpkgs.nixlore.dev>
+References: <121626@nixpkgs.nixlore.dev> <121626.rc625392880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121819#issuecomment-833931216
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121626#discussion_r627818368
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a test expression in `test-expression.nix` and a [section](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/r.section.md#testing-if-the-nix-expression-could-be-evaluated) in the docs describing it. It actually fails on this pull request, so there's some fixing to be done. Normally I think we just make sure everything evaluates fine and don't explicitly check everything builds (hence the `--dry-run`).
+> diff --git a/nixos/modules/services/audio/botamusique.nix b/nixos/modules/services/audio/botamusique.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +        host = lib.mkDefault cfg.host;
+> +        port = lib.mkDefault cfg.port;
+> +        channel = lib.mkDefault cfg.channel;
+> +      };
+> +      bot = {
+> +        username = lib.mkDefault cfg.username;
+> +        comment = lib.mkDefault cfg.comment;
+> +      };
 
-Otherwise though, hydra could build  them, not  sure why it doesn't.
+Is your last paragraph a question? If so, I'm not really sure what you're asking
