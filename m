@@ -1,35 +1,60 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumBeta: 91.0.4472.27 -> 91.0.4472.38
-Date: Thu, 06 May 2021 12:27:07 +0000
-Message-ID: <121914.patch.6f6ec9e6f008@nixpkgs.nixlore.dev>
-In-Reply-To: <121914@nixpkgs.nixlore.dev>
-References: <121914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pwntools: add bash completions
+Date: Thu, 06 May 2021 12:27:13 +0000
+Message-ID: <121907.c833482103@nixpkgs.nixlore.dev>
+In-Reply-To: <121907@nixpkgs.nixlore.dev>
+References: <121907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121914/commits/6f6ec9e6f008e86b769f29023ed0d0e618fb3ea6
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121907#issuecomment-833482103
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 121907` at d1d671c0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 7a4f82e2204a..3b41f63351bc 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -18,9 +18,9 @@
-     }
-   },
-   "beta": {
--    "version": "91.0.4472.27",
--    "sha256": "09mhrzfza9a2zfsnxskbdbk9cwxnswgprhnyv3pj0f215cva20sq",
--    "sha256bin64": "1iwjf993pmhm9r92h4hskfxqc9fhky3aabvmdsqys44251j3hvwg",
-+    "version": "91.0.4472.38",
-+    "sha256": "13kikqyxs7p25j7mxnr42614y92vmwsjqfd51dwdjh7wc2hb644a",
-+    "sha256bin64": "1kjawp7q6r1r50h69jwrw84gqrya1jc8bq6x7bdplxlzgvy9qs3z",
-     "deps": {
-       "gn": {
-         "version": "2021-04-06",
+  2 packages built successfully:
+
+- pwntools (python38Packages.pwntools)
+- python39Packages.pwntools
+
+  4 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `makeWrapper`.
+Near pkgs/development/python-modules/pwntools/default.nix:7:3:
+```
+  |
+7 | , makeWrapper
+  |   ^
+```
+- warning: unused-argument
+
+Unused argument: `isPy3k`.
+Near pkgs/development/python-modules/pwntools/default.nix:5:3:
+```
+  |
+5 | , isPy3k
+  |   ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/pwntools/default.nix:79:0:
+```
+   |
+79 |     description = "CTF framework and exploit development library";
+   | ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/development/python-modules/pwntools/default.nix:23:3:
+```
+   |
+23 | , fetchpatch
+   |   ^
+```
