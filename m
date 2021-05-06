@@ -1,41 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hackage2nix: Split configuration, auto disable hydra builds
-Date: Thu, 06 May 2021 11:35:30 +0000
-Message-ID: <121839.rc627338911@nixpkgs.nixlore.dev>
-In-Reply-To: <121839.patch.7f236bd4b245@nixpkgs.nixlore.dev>
-References: <121839@nixpkgs.nixlore.dev> <121839.patch.7f236bd4b245@nixpkgs.nixlore.dev>
+Subject: Re: python2Packages.PyJWT fails to build
+Date: Thu, 06 May 2021 11:37:02 +0000
+Message-ID: <121883.c833454060@nixpkgs.nixlore.dev>
+In-Reply-To: <121883@nixpkgs.nixlore.dev>
+References: <121883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121839#discussion_r627338911
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121883#issuecomment-833454060
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/transitive-broken-packages.nix b/maintainers/scripts/haskell/transitive-broken-packages.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +    builtins.filter (x: !isNull x) (
-> +      lib.mapAttrsToList (
-> +        k: v: if (builtins.tryEval (v.outPath or null)).success && lib.isDerivation v && !v.meta.broken then k else null
-> +      ) x
-> +    );
-> +  brokenDeps = lib.subtractLists
-> +    (getEvaluating pkgs.haskellPackages)
-> +    (getEvaluating (nixpkgs { config.allowBroken = true; }).haskellPackages);
+> Is the actual bug that `nixops` depends on python2 `adal` when it shouldn't?
 
-You can implement this much simpler:
-
-```nix
-let
-  brokenDeps = builtins.attrNames (
-    lib.filterAttrs (
-      _: v: !((builtins.tryEval (v.outPath or null)).success)
-         && lib.isDerivation v
-         && !v.meta.broken
-    ) haskellPackages
-  );
-in # …
-```
-
-The approach is to filter out all packages that fail to evaluate *despite* not being marked as broken.
+No, `nixops` refers to version 1.7 which uses Python 2 while `nixopsUnstable` refers to version 2.0 which uses Python 3.
