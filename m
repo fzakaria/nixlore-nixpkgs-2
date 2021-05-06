@@ -1,31 +1,188 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nym: 0.8.1 -> 0.10.0
-Date: Thu, 06 May 2021 15:57:24 +0000
-Message-ID: <121932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nym: 0.8.1 -> 0.10.0
+Date: Thu, 06 May 2021 15:57:25 +0000
+Message-ID: <121932.patch.9c6599f89b1a@nixpkgs.nixlore.dev>
+In-Reply-To: <121932@nixpkgs.nixlore.dev>
+References: <121932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121932/commits/9c6599f89b1a511f4d3a45ebe377016da4f650e8
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121932
-base-commit: 8e84cafcd9350ce11e3f630003b859d4c70a483a
+ pkgs/applications/networking/nym/default.nix  |  16 +--
+ .../nym/ignore-networking-tests.patch         | 123 ++++++++++++++++++
+ 2 files changed, 127 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/applications/networking/nym/ignore-networking-tests.patch
+
+diff --git a/pkgs/applications/networking/nym/default.nix b/pkgs/applications/networking/nym/default.nix
+index 528db85092c0..675cc81f20de 100644
+--- a/pkgs/applications/networking/nym/default.nix
++++ b/pkgs/applications/networking/nym/default.nix
+@@ -9,30 +9,22 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "nym";
+-  version = "0.8.1";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nymtech";
+     repo = "nym";
+     rev = "v${version}";
+-    sha256 = "0wzk9qzjyax73lfjbbag412vw1fgk2wmhhry5hdlvdbkim42m5bn";
++    sha256 = "sha256-7x+B+6T0cnEOjXevA5n1k/SY1Q2tcu0bbZ9gIGoljw0=";
+   };
+ 
+-  # fix outdated Cargo.lock
+-  cargoPatches = [ (writeText "fix-nym-cargo-lock.patch" ''
+-    --- a/Cargo.lock
+-    +++ b/Cargo.lock
+-    @@ -1826 +1826 @@
+-    -version = "0.8.0"
+-    +version = "0.8.1"
+-  '') ];
+-
+-  cargoSha256 = "0zr5nzmglmvn6xfqgvipbzy8nw5cl3nf7zjmghkqdwi6zj9p9272";
++  cargoSha256 = "0a7yja0ihjc66fqlshlaxpnpcpdy7h7gbv6120w2cr605qdnqvkx";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ openssl ];
+ 
++  patches = [ ./ignore-networking-tests.patch ];
+   checkType = "debug";
+ 
+   passthru.updateScript = ./update.sh;
+diff --git a/pkgs/applications/networking/nym/ignore-networking-tests.patch b/pkgs/applications/networking/nym/ignore-networking-tests.patch
+new file mode 100644
+index 000000000000..e971557e7ce0
+--- /dev/null
++++ b/pkgs/applications/networking/nym/ignore-networking-tests.patch
+@@ -0,0 +1,123 @@
++diff --git a/service-providers/network-requester/src/allowed_hosts.rs b/service-providers/network-requester/src/allowed_hosts.rs
++index 3026b4ee..fd156682 100644
++--- a/service-providers/network-requester/src/allowed_hosts.rs
+++++ b/service-providers/network-requester/src/allowed_hosts.rs
++@@ -306,6 +306,7 @@ mod tests {
++         }
++ 
++         #[test]
+++        #[ignore]
++         fn leaves_a_com_alone() {
++             let filter = setup();
++             assert_eq!(
++@@ -315,6 +316,7 @@ mod tests {
++         }
++ 
++         #[test]
+++        #[ignore]
++         fn trims_subdomains_from_com() {
++             let filter = setup();
++             assert_eq!(
++@@ -324,6 +326,7 @@ mod tests {
++         }
++ 
++         #[test]
+++        #[ignore]
++         fn works_for_non_com_roots() {
++             let filter = setup();
++             assert_eq!(
++@@ -333,6 +336,7 @@ mod tests {
++         }
++ 
++         #[test]
+++        #[ignore]
++         fn works_for_non_com_roots_with_subdomains() {
++             let filter = setup();
++             assert_eq!(
++@@ -342,12 +346,14 @@ mod tests {
++         }
++ 
++         #[test]
+++        #[ignore]
++         fn returns_none_on_garbage() {
++             let filter = setup();
++             assert_eq!(None, filter.get_domain_root("::/&&%@"));
++         }
++ 
++         #[test]
+++        #[ignore]
++         fn returns_none_on_nonsense_domains() {
++             let filter = setup();
++             assert_eq!(None, filter.get_domain_root("flappappa"));
++@@ -368,6 +374,7 @@ mod tests {
++         }
++ 
++         #[test]
+++        #[ignore]
++         fn are_not_allowed() {
++             let host = "unknown.com";
++             let mut filter = setup();
++@@ -375,6 +382,7 @@ mod tests {
++         }
++ 
++         #[test]
+++        #[ignore]
++         fn get_appended_once_to_the_unknown_hosts_list() {
++             let host = "unknown.com";
++             let mut filter = setup();
++@@ -405,6 +413,7 @@ mod tests {
++         }
++ 
++         #[test]
+++        #[ignore]
++         fn are_allowed() {
++             let host = "nymtech.net";
++ 
++@@ -413,6 +422,7 @@ mod tests {
++         }
++ 
++         #[test]
+++        #[ignore]
++         fn are_allowed_for_subdomains() {
++             let host = "foomp.nymtech.net";
++ 
++@@ -421,6 +431,7 @@ mod tests {
++         }
++ 
++         #[test]
+++        #[ignore]
++         fn are_not_appended_to_file() {
++             let mut filter = setup(&["nymtech.net"]);
++ 
++@@ -436,6 +447,7 @@ mod tests {
++         }
++ 
++         #[test]
+++        #[ignore]
++         fn are_allowed_for_ipv4_addresses() {
++             let address_good = "1.1.1.1";
++             let address_good_port = "1.1.1.1:1234";
++@@ -448,6 +460,7 @@ mod tests {
++         }
++ 
++         #[test]
+++        #[ignore]
++         fn are_allowed_for_ipv6_addresses() {
++             let ip_v6_full = "2001:0db8:85a3:0000:0000:8a2e:0370:7334";
++             let ip_v6_full_rendered = "2001:0db8:85a3::8a2e:0370:7334";
++@@ -477,6 +490,7 @@ mod tests {
++         }
++ 
++         #[test]
+++        #[ignore]
++         fn are_allowed_for_ipv4_address_ranges() {
++             let range1 = "127.0.0.1/32";
++             let range2 = "1.2.3.4/24";
++@@ -495,6 +509,7 @@ mod tests {
++         }
++ 
++         #[test]
+++        #[ignore]
++         fn are_allowed_for_ipv6_address_ranges() {
++             let range = "2620:0:2d0:200::7/32";
++ 
