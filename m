@@ -1,16 +1,16 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hashcat: fixup opencl support
-Date: Thu, 06 May 2021 22:34:15 +0000
-Message-ID: <121961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hashcat: fixup opencl support
+Date: Thu, 06 May 2021 22:34:16 +0000
+Message-ID: <121961.patch.9f1a4c279238@nixpkgs.nixlore.dev>
+In-Reply-To: <121961@nixpkgs.nixlore.dev>
+References: <121961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121961/commits/9f1a4c279238c3dd8c571ecc39c8d5c98f5d7d57
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 This fixes the following compilation error:
 ```
@@ -29,22 +29,23 @@ from macro 'COMPARE_M'
 Error: Failed to compile opencl source (from CL or HIP source to LLVM
 IR).
 ```
-see #113968
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121961
-base-commit: 63586475587d7e0e078291ad4b49b6f6a6885100
+ pkgs/tools/security/hashcat/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/security/hashcat/default.nix b/pkgs/tools/security/hashcat/default.nix
+index 173fdc8b18d2..ba46fbde2d62 100644
+--- a/pkgs/tools/security/hashcat/default.nix
++++ b/pkgs/tools/security/hashcat/default.nix
+@@ -28,7 +28,9 @@ stdenv.mkDerivation rec {
+ 
+   preFixup = ''
+     for f in $out/share/hashcat/OpenCL/*.cl; do
++      # Rewrite files to be included for compilation at runtime for opencl offload
+       sed "s|#include \"\(.*\)\"|#include \"$out/share/hashcat/OpenCL/\1\"|g" -i "$f"
++      sed "s|#define COMPARE_\([SM]\) \"\(.*\.cl\)\"|#define COMPARE_\1 \"$out/share/hashcat/OpenCL/\2\"|g" -i "$f"
+     done
+   '';
+ 
