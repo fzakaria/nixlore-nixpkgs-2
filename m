@@ -1,28 +1,23 @@
-From: "kristoff3r" <kristoff3r@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pwntools: add bash completions
-Date: Thu, 06 May 2021 16:00:19 +0000
-Message-ID: <121907.c833639512@nixpkgs.nixlore.dev>
-In-Reply-To: <121907@nixpkgs.nixlore.dev>
-References: <121907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/modules: pass specialArgs to modules
+Date: Thu, 06 May 2021 16:01:09 +0000
+Message-ID: <121870.rc627555771@nixpkgs.nixlore.dev>
+In-Reply-To: <121870.rc627035028@nixpkgs.nixlore.dev>
+References: <121870@nixpkgs.nixlore.dev> <121870.rc627035028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121907#issuecomment-833639512
-X-GitHub-Login: kristoff3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121870#discussion_r627555771
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM, and builds fine.
->
-> But I am not too sure how to test this.
-> @kristoff3r Could you provide the expression with `mkShell` you used please?
-```
-{ pkgs ? import <nixpkgs> {}}:
+> diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
+> @@ -66,7 +66,7 @@ in rec {
+>    # These are the extra arguments passed to every module.  In
+>    # particular, Nixpkgs is passed through the "pkgs" argument.
+>    extraArgs = extraArgs_ // {
+> -    inherit baseModules extraModules modules;
+> +    inherit specialArgs baseModules extraModules modules;
 
-pkgs.mkShell {
-  nativeBuildInputs = with pkgs; [
-    python3Packages.pwntools
-  ];
-}
-```
-Then run it with `nix-shell -I nixpkgs=<path-to-checked-out-pr>` and try e.g. `shellcraft -f <TAB>`. I don't know if there's a way to get the PR via url, that would be handy.
+I switched to that method, let me know if its okay to do it like that
