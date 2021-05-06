@@ -1,35 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitleaks: 7.4.1 -> 7.5.0
-Date: Thu, 06 May 2021 06:58:14 +0000
-Message-ID: <121879.r653025149@nixpkgs.nixlore.dev>
-In-Reply-To: <121879@nixpkgs.nixlore.dev>
-References: <121879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update ledger-autosync
+Date: Thu, 06 May 2021 06:58:28 +0000
+Message-ID: <121655.rc627134215@nixpkgs.nixlore.dev>
+In-Reply-To: <121655.rc626826669@nixpkgs.nixlore.dev>
+References: <121655@nixpkgs.nixlore.dev> <121655.rc626826669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121879#pullrequestreview-653025149
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121655#discussion_r627134215
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/ofxparse/default.nix b/pkgs/development/python-modules/ofxparse/default.nix
+> @@ -1,18 +1,22 @@
+> [...]
+>  , beautifulsoup4
+>  , lxml
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "ofxparse";
+> -  version = "0.20";
+> +  version = "0.20-3236cf";
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/121879#issuecomment-833277423)
-- [ ] all depending packages build
-- [x] tested on x86_64
+@sternenseemann hm ok. I don't have any idea of the cost of a fixpoint evaluation:/
+However, you don't need to override the `pythonPackages` set: you could use your `ofxparse` directly in the `propagatedBuildInputs` list (i assume `ofxparse` is only a direct dependency of `ledger-autosync`).
 
-```bash
-...ew/pr-121879]$ ./results/gitleaks/bin/gitleaks -h
-Usage:
-  gitleaks [OPTIONS]
+Since this `ofxparse` package is only used for this application, i don't think it's pertinent to expose it. Currently, there is no `*-unstable` packages in the Python package set. 
 
-Application Options:
-  -v, --verbose             Show verbose output from scan
-  -q, --quiet               Sets log level to error and only output leaks, one json object per line
-  -r, --repo-url=           Repository URL                                                                                                                                                           
-[...]                
-```
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+@sternenseemann would you agree with this?
