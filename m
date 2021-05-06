@@ -1,38 +1,31 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dasel: 1.14.0 -> 1.15.0
-Date: Thu, 06 May 2021 17:46:44 +0000
-Message-ID: <121939.patch.ad8d85080d13@nixpkgs.nixlore.dev>
-In-Reply-To: <121939@nixpkgs.nixlore.dev>
-References: <121939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/_6tunnel: init
+Date: Thu, 06 May 2021 17:47:11 +0000
+Message-ID: <121895.rc627641504@nixpkgs.nixlore.dev>
+In-Reply-To: <121895.patch.b62f6a18f6cd@nixpkgs.nixlore.dev>
+References: <121895@nixpkgs.nixlore.dev> <121895.patch.b62f6a18f6cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121939/commits/ad8d85080d1374b04b5f56376395d394c04b47f2
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121895#discussion_r627641504
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dasel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/6tunnel.nix b/nixos/tests/6tunnel.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    client.wait_for_unit("network.target")
+> +    tunnel.wait_for_unit("6tunnel-80")
+> +    tunnel.wait_for_unit("6tunnel-8080")
+> +    webhost.wait_for_unit("httpd")
+> +
+> +    # test if we can curl the webserver
+> +    client.succeed("curl http://tunnel:80/")
+> +    client.succeed("curl http://tunnel:8080/")
 
-diff --git a/pkgs/applications/misc/dasel/default.nix b/pkgs/applications/misc/dasel/default.nix
-index 3f4e77bdd042..ded30233d4cb 100644
---- a/pkgs/applications/misc/dasel/default.nix
-+++ b/pkgs/applications/misc/dasel/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "dasel";
--  version = "1.14.1";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "TomWright";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0nxdyd0zg4w1zr8p9z2x88h36vbn7ryk7160zszdiwh5qmdlv47v";
-+    sha256 = "sha256-XJSWdXGa1qkkMfETUV8xx9oaMdNVFdO27/GvDvczjG8=";
-   };
- 
-   vendorSha256 = "sha256-BdX4DO77mIf/+aBdkNVFUzClsIml1UMcgvikDbbdgcY=";
+I'd like to add stuff like
+```
+client.fail("curl http://webhost:80/")
+```
+but apparently in NixOS tests ...
