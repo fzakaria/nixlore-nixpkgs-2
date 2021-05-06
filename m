@@ -1,19 +1,122 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pwntools: add bash completions
-Date: Thu, 06 May 2021 20:02:19 +0000
-Message-ID: <121907.r653846198@nixpkgs.nixlore.dev>
-In-Reply-To: <121907@nixpkgs.nixlore.dev>
-References: <121907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform_0_15: 0.15.2 -> 0.15.3
+Date: Thu, 06 May 2021 20:03:06 +0000
+Message-ID: <121952.c833822809@nixpkgs.nixlore.dev>
+In-Reply-To: <121952@nixpkgs.nixlore.dev>
+References: <121952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121907#pullrequestreview-653846198
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121952#issuecomment-833822809
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 121952` at 31ba37e1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Now the diff looks very neat. Thanks for bearing with me and sorry for the nitpicks!
+  1 package built successfully:
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+- terraform_0_15
+
+  5 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:142:9:
+```
+    |
+142 |         ./provider-path.patch
+    |         ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:154:17:
+```
+    |
+154 |     patches = [ ./provider-path.patch ];
+    |                 ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:162:17:
+```
+    |
+162 |     patches = [ ./provider-path.patch ];
+    |                 ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:143:9:
+```
+    |
+143 |         (fetchpatch {
+    |         ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:170:17:
+```
+    |
+170 |     patches = [ ./provider-path-0_15.patch ];
+    |                 ^
+```
+--------
+
+Result of `nixpkgs-review pr 121952` at 31ba37e1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- terraform_0_15
+
+  5 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:154:17:
+```
+    |
+154 |     patches = [ ./provider-path.patch ];
+    |                 ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:170:17:
+```
+    |
+170 |     patches = [ ./provider-path-0_15.patch ];
+    |                 ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:142:9:
+```
+    |
+142 |         ./provider-path.patch
+    |         ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:143:9:
+```
+    |
+143 |         (fetchpatch {
+    |         ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/applications/networking/cluster/terraform/default.nix:162:17:
+```
+    |
+162 |     patches = [ ./provider-path.patch ];
+    |                 ^
+```
