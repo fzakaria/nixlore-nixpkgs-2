@@ -1,83 +1,38 @@
-From: "Yannick Markus" <ym@ymarkus.dev>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/_6tunnel: add test
-Date: Thu, 06 May 2021 08:16:43 +0000
-Message-ID: <121895.patch.b62f6a18f6cd@nixpkgs.nixlore.dev>
-In-Reply-To: <121895@nixpkgs.nixlore.dev>
-References: <121895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] test-utilities: version test
+Date: Thu, 06 May 2021 08:17:16 +0000
+Message-ID: <121896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121895/commits/b62f6a18f6cddbe29797f6d725208aef837fa339
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121896
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/6tunnel.nix   | 45 +++++++++++++++++++++++++++++++++++++++
- nixos/tests/all-tests.nix |  1 +
- 2 files changed, 46 insertions(+)
- create mode 100644 nixos/tests/6tunnel.nix
+###### Motivation for this change
 
-diff --git a/nixos/tests/6tunnel.nix b/nixos/tests/6tunnel.nix
-new file mode 100644
-index 000000000000..fb966c9d4579
---- /dev/null
-+++ b/nixos/tests/6tunnel.nix
-@@ -0,0 +1,45 @@
-+import ./make-test-python.nix ({ pkgs, lib, ... } : {
-+  name = "6tunnel";
-+  meta.maintainers = with pkgs.lib.maintainers; [ ymarkus ];
-+
-+  nodes = {
-+
-+    client = { ... }: {
-+      networking.enableIPv6 = false;
-+    };
-+
-+    tunnel = { ... }: {
-+      services._6tunnel = {
-+        tunnels = [
-+          # to check if CAP_NET_BIND_SERVICE works
-+          { port = 80; remoteHost = "webhost"; }
-+          # to check if "remotePort" works
-+          { port = 8080; remoteHost = "webhost"; remotePort = 80; }
-+        ];
-+        openFirewall = true;
-+      };
-+    };
-+
-+    webhost = { ... }: {
-+      networking.firewall.enable = false;
-+      services.httpd = {
-+        enable = true;
-+        adminAddr = "foo@example.org";
-+      };
-+    };
-+
-+  };
-+
-+  testScript = ''
-+    start_all()
-+
-+    client.wait_for_unit("network.target")
-+    tunnel.wait_for_unit("6tunnel-80")
-+    tunnel.wait_for_unit("6tunnel-8080")
-+    webhost.wait_for_unit("httpd")
-+
-+    # test if we can curl the webserver
-+    client.succeed("curl http://tunnel:80/")
-+    client.succeed("curl http://tunnel:8080/")
-+  '';
-+})
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index e39c525a604a..4b98ae818bd4 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -22,6 +22,7 @@ let
- in
- {
-   _3proxy = handleTest ./3proxy.nix {};
-+  _6tunnel = handleTest ./6tunnel.nix {};
-   acme = handleTest ./acme.nix {};
-   agda = handleTest ./agda.nix {};
-   airsonic = handleTest ./airsonic.nix {};
+Make adding version tests more likely by making it easier, as
+discussed in https://github.com/NixOS/nixpkgs/pull/119636#issuecomment-826137021
+
+Long-term I hope 'upstreaming' the tests could replace the functionality
+in nixpkgs-update as discussed in
+https://github.com/ryantm/nixpkgs-update/issues/260
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121896
+base-commit: f24368660b732e94e5b36c6b8be98bcd637678f6
