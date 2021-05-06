@@ -1,15 +1,25 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Do a number of no-op cleanups for cross and darwin
-Date: Thu, 06 May 2021 15:38:09 +0000
-Message-ID: <121654.merged.1620315489@nixpkgs.nixlore.dev>
-In-Reply-To: <121654@nixpkgs.nixlore.dev>
-References: <121654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pwntools: add bash completions
+Date: Thu, 06 May 2021 15:40:23 +0000
+Message-ID: <121907.rc627535214@nixpkgs.nixlore.dev>
+In-Reply-To: <121907.patch.65a5b34b5825@nixpkgs.nixlore.dev>
+References: <121907@nixpkgs.nixlore.dev> <121907.patch.65a5b34b5825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121654
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121907#discussion_r627535214
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e84cafcd9350ce11e3f630003b859d4c70a483a.
+> diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
+> @@ -2,9 +2,7 @@
+>  , buildPythonPackage
+>  , debugger
+>  , fetchPypi
+> -, isPy3k
+>  , Mako
+> -, makeWrapper
+
+Mmmh, I tried and it works, but I do not understand why...
+I thought you needed to have `makeWrapper` passed to the `nativeBuildInputs` to be able to use it in `postFixup`...
