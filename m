@@ -1,33 +1,37 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bcachefs: EOL kernel, out of date, unstable.
-Date: Thu, 06 May 2021 01:32:07 +0000
-Message-ID: <121767.c833159938@nixpkgs.nixlore.dev>
-In-Reply-To: <121767@nixpkgs.nixlore.dev>
-References: <121767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lib/modules: pass specialArgs to modules
+Date: Thu, 06 May 2021 01:48:59 +0000
+Message-ID: <121870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121767#issuecomment-833159938
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121870
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->When you specify boot.supportedFilesystems = [ "bcachefs" ]; it pulls in Kent's 5.9.0, which hasn't had any commits in 5 months, it's on a kernel that's even older, this is what I mean by "hardcoded",
+###### Motivation for this change
+To do evaluations within the module system you also need to know the specialArgs. So here specialArgs itself is passed to nixos modules as a module argument.
 
-@YellowOnion i see. unlike other distros, nixos provides tools to customize packages. so you can update the package in your config without changing nixpkgs. i'm not sure what the best method is right now, i used `nixpkgs.config.packageOverrides` last time. maybe the documentation helps you or have a look in the forum, chat or wiki https://nixos.wiki/wiki/Overlays#Examples_of_overlays
+The alternative to this change is to get all arguments with `args@{ config, ... }:`, but that is really hacky. You have to manually remove lots of arguments from `args` to ensure you don't mess with the module system arguments.
 
->It should be easy enough to provide patches for 5.9.x, 5.10.x, and 5.11.x, with the NixOS kernel on the various branches Kent has provided.
+fixes #97255
 
-i don't think we have the resources to maintain 3 kernels when the one we have is that outdated ;)
+And should help with nixos/mobile-nixos#353
+###### Things done
 
->I'm new to NixOS so just struggling to understand the plumbing of a lot of this stuff.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-it's actually quiet easy. i have never compiled a custom kernel and was able to package the initial package. have a look at the commits https://github.com/NixOS/nixpkgs/commits/a8758fdce5c95a1d20f599b4a6b11f862db1252f/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-
->I guess I should go investigate how to contribute to nixpkgs.
-
-yes. i think most users will come to the point where they become contributors, even it the contributions are small, like updating a package. i think such contributions are easier here than in other distros. just create a pull request on github
-
-it is extremely empowering when you can just fix the issue that bothers you yourself or just update the package that wasn't touched by the maintainers for 6 months ;) everyone is allowed to improve packages, not only the official maintainers
-
-and when you are a user of bcachefs and regularly update it, feel free to add yourself as a maintainer and help keep it up to date :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121870
+base-commit: 63586475587d7e0e078291ad4b49b6f6a6885100
