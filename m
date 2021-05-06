@@ -1,33 +1,21 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test-utilities: version test
-Date: Thu, 06 May 2021 23:47:10 +0000
-Message-ID: <121896.rc627834097@nixpkgs.nixlore.dev>
-In-Reply-To: <121896.patch.b68130fd2cb8@nixpkgs.nixlore.dev>
-References: <121896@nixpkgs.nixlore.dev> <121896.patch.b68130fd2cb8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/modules: pass specialArgs to modules
+Date: Thu, 06 May 2021 23:54:42 +0000
+Message-ID: <121870.c833953981@nixpkgs.nixlore.dev>
+In-Reply-To: <121870@nixpkgs.nixlore.dev>
+References: <121870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121896#discussion_r627834097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121870#issuecomment-833953981
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -541,4 +541,31 @@ rec {
->        phases = "unpackPhase patchPhase installPhase";
->        installPhase = "cp -R ./ $out";
->      };
-> +
-> +  /* Checks the command output contains the specified version
-> +   *
+> still have to pass `specialArgs` to the submodule.
 
-```suggestion
-  /* Checks the command output contains the specified version.
-   *
-   * Although simplistic, this test assures that the main program
-   * can run. While there's no substitute for a real test case,
-   * it does catch dynamic linking errors and such.
-   *
-```
+You're right! I was trying to think of a nicer way to capture what's going on in that code, but indeed you'd need to pass it to `submoduleWith`, so it's an orthogonal issue.
 
-Clarify the purpose, or at least why I would use it.
+> Wouldn't this change still be necessary even if its a submodule?
+
+No question about it.
