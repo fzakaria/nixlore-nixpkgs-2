@@ -1,15 +1,22 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: I'm walking away from the project
-Date: Thu, 06 May 2021 16:33:19 +0000
-Message-ID: <121769.c833669262@nixpkgs.nixlore.dev>
-In-Reply-To: <121769@nixpkgs.nixlore.dev>
-References: <121769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siege: 4.0.8 -> 4.0.9
+Date: Thu, 06 May 2021 16:36:32 +0000
+Message-ID: <121784.rc627592898@nixpkgs.nixlore.dev>
+In-Reply-To: <121784.rc626878762@nixpkgs.nixlore.dev>
+References: <121784@nixpkgs.nixlore.dev> <121784.rc626878762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121769#issuecomment-833669262
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121784#discussion_r627592898
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @worldofpeace! Your contributions have helped me on many occasions and we've been very fortunate to have you as part of our community.
+> diff --git a/pkgs/tools/networking/siege/default.nix b/pkgs/tools/networking/siege/default.nix
+> @@ -32,8 +32,9 @@ stdenv.mkDerivation rec {
+>  
+>    meta = with lib; {
+>      description = "HTTP load tester";
+> +    homepage = "    homepage = "https://github.com/Instagram/libcst";";
+
+Ups, that went completely wrong.
