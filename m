@@ -1,24 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test-utilities: version test
-Date: Thu, 06 May 2021 10:40:51 +0000
-Message-ID: <121896.rc627306136@nixpkgs.nixlore.dev>
-In-Reply-To: <121896.rc627263380@nixpkgs.nixlore.dev>
-References: <121896@nixpkgs.nixlore.dev> <121896.rc627263380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia-mono: 0.035 -> 0.037
+Date: Thu, 06 May 2021 10:41:03 +0000
+Message-ID: <121866.r653265265@nixpkgs.nixlore.dev>
+In-Reply-To: <121866@nixpkgs.nixlore.dev>
+References: <121866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121896#discussion_r627306136
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121866#pullrequestreview-653265265
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/test-utilities.nix b/pkgs/build-support/test-utilities.nix
-> @@ -0,0 +1,8 @@
-> +{ runCommand }:
-> +
-> +{
-> +    testVersion = command: args: version: runCommand "test-version" { meta.timeout = 60; } ''
+Approved.
 
-> What about something like
-
-Good idea, iterated on it a bit further.
+Reviewed-by: suhr <suhr@users.noreply.github.com>
