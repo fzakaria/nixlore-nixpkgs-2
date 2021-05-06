@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pwntools: add bash completions
-Date: Thu, 06 May 2021 17:52:08 +0000
-Message-ID: <121907.rc627644631@nixpkgs.nixlore.dev>
-In-Reply-To: <121907.rc627610401@nixpkgs.nixlore.dev>
-References: <121907@nixpkgs.nixlore.dev> <121907.rc627610401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.qiskit: 0.25.0 -> 0.26.2
+Date: Thu, 06 May 2021 17:53:35 +0000
+Message-ID: <121606.c833735142@nixpkgs.nixlore.dev>
+In-Reply-To: <121606@nixpkgs.nixlore.dev>
+References: <121606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121907#discussion_r627644631
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121606#issuecomment-833735142
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
-> @@ -58,7 +53,19 @@ buildPythonPackage rec {
-> [...]
-> +  doCheck = false;
-> +
-> +  # Upstream has set an upper bound on unicorn because of https://github.com/Gallopsled/pwntools/issues/1538,
-> +  # but since that is a niche use case and it requires extra work to get unicorn 1.0.2rc3 to work we relax
-> +  # the bound here. Check if this is still necessary when updating!
-> +  postPatch = ''
-> +    sed -i 's/unicorn>=1.0.2rc1,<1.0.2rc4/unicorn>=1.0.2rc1/' setup.py
-> +  '';
-
-Actually, let's have check stuff before install stuff cause we don't want to move stuff around.
+Whoops, missed the stdenv import. Fixed with latest force-push.
