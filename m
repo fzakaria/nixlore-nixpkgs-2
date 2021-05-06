@@ -1,15 +1,31 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bump R packages
-Date: Thu, 06 May 2021 00:48:47 +0000
-Message-ID: <121819.c833145860@nixpkgs.nixlore.dev>
-In-Reply-To: <121819@nixpkgs.nixlore.dev>
-References: <121819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] julia-mono: 0.035 -> 0.037
+Date: Thu, 06 May 2021 00:55:22 +0000
+Message-ID: <121866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121819#issuecomment-833145860
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121866
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you bump bioconductor to 3.12 (line 6 of `generate-r-packages.R`) and regenerate the bioc package sets? That's the correct version to use against our R 4.0.4 and would be good to update bioc aswell so that we have versions matching.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121866
+base-commit: 1374bfa2d39eff398147265ece138e0c3151b28d
