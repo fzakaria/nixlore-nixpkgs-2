@@ -1,47 +1,45 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] plexamp: 3.4.4 -> 3.4.5
-Date: Thu, 06 May 2021 06:33:03 +0000
-Message-ID: <121887.patch.3d352408f1e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] plexamp: add update script to passthru.updateScript
+Date: Thu, 06 May 2021 06:33:04 +0000
+Message-ID: <121887.patch.14bb04ba62f5@nixpkgs.nixlore.dev>
 In-Reply-To: <121887@nixpkgs.nixlore.dev>
 References: <121887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121887/commits/3d352408f1e8448e730fbc08c158e0ca34e509bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121887/commits/14bb04ba62f5f65d25ba2293ad2a6617f1d93d49
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/plexamp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/plexamp/default.nix       | 2 ++
+ pkgs/applications/audio/plexamp/update-plexamp.sh | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/audio/plexamp/default.nix b/pkgs/applications/audio/plexamp/default.nix
-index 47b74cc865b4..f8597798610a 100644
+index f8597798610a..25bf4ba66574 100644
 --- a/pkgs/applications/audio/plexamp/default.nix
 +++ b/pkgs/applications/audio/plexamp/default.nix
-@@ -2,13 +2,13 @@
+@@ -29,6 +29,8 @@ in appimageTools.wrapType2 {
+       --replace 'Exec=AppRun' 'Exec=${pname}'
+   '';
  
- let
-   pname = "plexamp";
--  version = "3.4.4";
-+  version = "3.4.5";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://plexamp.plex.tv/plexamp.plex.tv/desktop/Plexamp-${version}.AppImage";
-     name="${pname}-${version}.AppImage";
--    sha256 = "1iz6qi12ljafb49l73rba5rwi5sdbd8ck5h2r6jiy260lgr2iiyk";
-+    sha512 = "VE6hgBgEyARP7gAm9YGxHIJbqux2+PmXvprgO5IL9kuF3RuW2dvZZOkRy12/JwUfpAAyxq22EV3tgabg2dTKow==";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
-@@ -32,7 +32,7 @@ in appimageTools.wrapType2 {
++  passthru.updateScript = ./update-plexamp.sh;
++
    meta = with lib; {
      description = "A beautiful Plex music player for audiophiles, curators, and hipsters";
      homepage = "https://plexamp.com/";
--    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/26";
-+    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/27";
-     license = licenses.unfree;
-     maintainers = with maintainers; [ killercup synthetica ];
-     platforms = [ "x86_64-linux" ];
+diff --git a/pkgs/applications/audio/plexamp/update-plexamp.sh b/pkgs/applications/audio/plexamp/update-plexamp.sh
+index 64a15c5928f5..b6b8def1e310 100755
+--- a/pkgs/applications/audio/plexamp/update-plexamp.sh
++++ b/pkgs/applications/audio/plexamp/update-plexamp.sh
+@@ -38,7 +38,7 @@ sed -i "s@version = .*;@version = \"$VERSION\";@g" "$WORKING_NIX"
+ 
+ if diff "$DEFAULT_NIX" "$WORKING_NIX"; then
+   echo "WARNING: no changes"
+-  exit 1
++  exit 0
+ fi
+ 
+ # update sha hash (convenietly provided)
