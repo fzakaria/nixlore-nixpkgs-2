@@ -1,36 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.plugwise: 0.9.3 -> 0.9.4
-Date: Thu, 06 May 2021 22:27:57 +0000
-Message-ID: <121960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.plugwise: 0.9.3 -> 0.9.4
+Date: Thu, 06 May 2021 22:27:58 +0000
+Message-ID: <121960.patch.a8a2a2362b75@nixpkgs.nixlore.dev>
+In-Reply-To: <121960@nixpkgs.nixlore.dev>
+References: <121960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121960/commits/a8a2a2362b75750335687b3d9c4f1af6a744461b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.9.4
-
-Change log: https://github.com/plugwise/python-plugwise/releases/tag/0.9.4
-
-Incl. cleaning up and Home Assistant test.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121960
-base-commit: 94a52465b720592dc2bd5f336d6be1ccb261431d
+ .../python-modules/plugwise/default.nix       | 23 +++++++++----------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
+index 289f1871f338..d62c2e8bb72b 100644
+--- a/pkgs/development/python-modules/plugwise/default.nix
++++ b/pkgs/development/python-modules/plugwise/default.nix
+@@ -1,31 +1,31 @@
+ { lib
+-, buildPythonPackage
+-, fetchFromGitHub
+ , aiohttp
+ , async-timeout
++, buildPythonPackage
+ , crcmod
+ , defusedxml
+-, pyserial
+-, pytz
+-, python-dateutil
+-, semver
++, fetchFromGitHub
+ , jsonpickle
++, munch
+ , mypy
++, pyserial
+ , pytest-aiohttp
+ , pytest-asyncio
+-, pytest-cov
+ , pytestCheckHook
++, python-dateutil
++, pytz
++, semver
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "plugwise";
+-  version = "0.9.3";
++  version = "0.9.4";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = "python-plugwise";
+     rev = version;
+-    sha256 = "sha256-MZ4R55vGUyWmR0Md83eNerzsgtYMch1vfQ3sqbm12bM=";
++    sha256 = "sha256-5r+Xe3EKLjuR7mPGEPOKzhE7G6OzNEClf847Px9VdWU=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -33,9 +33,10 @@ buildPythonPackage rec {
+     async-timeout
+     crcmod
+     defusedxml
++    munch
+     pyserial
+-    pytz
+     python-dateutil
++    pytz
+     semver
+   ];
+ 
+@@ -44,8 +45,6 @@ buildPythonPackage rec {
+     mypy
+     pytest-aiohttp
+     pytest-asyncio
+-    pytest-cov
+-    pytest-asyncio
+     pytestCheckHook
+   ];
+ 
