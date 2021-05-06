@@ -1,66 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.oauthenticator: 0.13.0 -> 14.0.0
-Date: Thu, 06 May 2021 07:21:06 +0000
-Message-ID: <121891.patch.cc9e009e79b9@nixpkgs.nixlore.dev>
-In-Reply-To: <121891@nixpkgs.nixlore.dev>
-References: <121891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] azure-cli,python3Packages.azure*: bump
+Date: Thu, 06 May 2021 07:21:44 +0000
+Message-ID: <121889.c833293435@nixpkgs.nixlore.dev>
+In-Reply-To: <121889@nixpkgs.nixlore.dev>
+References: <121889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121891/commits/cc9e009e79b9e0abdb671b911a610cbba34e4e24
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121889#issuecomment-833293435
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/oauthenticator/default.nix | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+`snowflake-connector-python` is already broken, and they need to update to the latest `idna`
+```
+  ERROR: Could not find a version that satisfies the requirement idna<3,>=2.5 (from snowflake-connector-python)
+  ERROR: No matching distribution found for idna<3,>=2.5
+```
+```
+https://github.com/NixOS/nixpkgs/pull/121889
 
-diff --git a/pkgs/development/python-modules/oauthenticator/default.nix b/pkgs/development/python-modules/oauthenticator/default.nix
-index 839582e87f0d..25e81c89c255 100644
---- a/pkgs/development/python-modules/oauthenticator/default.nix
-+++ b/pkgs/development/python-modules/oauthenticator/default.nix
-@@ -14,20 +14,18 @@
- 
- buildPythonPackage rec {
-   pname = "oauthenticator";
--  version = "0.13.0";
-+  version = "14.0.0";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5202adcd96ddbbccbc267da02f2d14e977300c81291aaa77be4fd9f2e27cfa37";
-+    sha256 = "1zfcl3dq9ladqg7fnpx6kgxf1ckjzlc8v3j6wa8w6iwglm40ax4r";
-   };
- 
-   propagatedBuildInputs = [
-     jupyterhub
-   ];
- 
--  pytestFlagsArray = [ "oauthenticator/tests" ];
--
-   checkInputs = [
-     google-api-python-client
-     google-auth-oauthlib
-@@ -38,6 +36,20 @@ buildPythonPackage rec {
-     requests-mock
-   ];
- 
-+  postPatch = ''
-+  # The constraint was removed. No longer needed for > 14.0.0
-+  # https://github.com/jupyterhub/oauthenticator/pull/431
-+    substituteInPlace test-requirements.txt --replace "pyjwt>=1.7,<2.0" "pyjwt"
-+  '';
-+
-+  disabledTests = [
-+    # Test are outdated, https://github.com/jupyterhub/oauthenticator/issues/432
-+    "test_azuread"
-+    "test_mediawiki"
-+  ];
-+
-+  pythonImportsCheck = [ "oauthenticator" ];
-+
-   meta = with lib; {
-     description = "Authenticate JupyterHub users with common OAuth providers, including GitHub, Bitbucket, and more.";
-     homepage =  "https://github.com/jupyterhub/oauthenticator";
+4 packages failed to build:
+python38Packages.snowflake-connector-python python38Packages.snowflake-sqlalchemy python39Packages.snowflake-connector-python python39Packages.snowflake-sqlalchemy
+
+219 packages built:
+appdaemon azure-cli dvc-with-remotes python38Packages.azure-appconfiguration python38Packages.azure-applicationinsights python38Packages.azure-batch python38Packages.azure-common python38Packages.azure-core python38Packages.azure-cosmosdb-table python38Packages.azure-datalake-store python38Packages.azure-eventgrid python38Packages.azure-graphrbac python38Packages.azure-identity python38Packages.azure-keyvault python38Packages.azure-keyvault-administration python38Packages.azure-keyvault-certificates python38Packages.azure-keyvault-keys python38Packages.azure-keyvault-secrets python38Packages.azure-loganalytics python38Packages.azure-mgmt-advisor python38Packages.azure-mgmt-apimanagement python38Packages.azure-mgmt-appconfiguration python38Packages.azure-mgmt-applicationinsights python38Packages.azure-mgmt-authorization python38Packages.azure-mgmt-batch python38Packages.azure-mgmt-batchai python38Packages.azure-mgmt-billing python38Packages.azure-mgmt-botservice python38Packages.azure-mgmt-cdn python38Packages.azure-mgmt-cognitiveservices python38Packages.azure-mgmt-commerce python38Packages.azure-mgmt-common python38Packages.azure-mgmt-compute python38Packages.azure-mgmt-consumption python38Packages.azure-mgmt-containerinstance python38Packages.azure-mgmt-containerregistry python38Packages.azure-mgmt-containerservice python38Packages.azure-mgmt-core python38Packages.azure-mgmt-cosmosdb python38Packages.azure-mgmt-databoxedge python38Packages.azure-mgmt-datafactory python38Packages.azure-mgmt-datalake-analytics python38Packages.azure-mgmt-datalake-store python38Packages.azure-mgmt-datamigration python38Packages.azure-mgmt-deploymentmanager python38Packages.azure-mgmt-devspaces python38Packages.azure-mgmt-devtestlabs python38Packages.azure-mgmt-dns python38Packages.azure-mgmt-eventgrid python38Packages.azure-mgmt-eventhub python38Packages.azure-mgmt-hanaonazure python38Packages.azure-mgmt-hdinsight python38Packages.azure-mgmt-imagebuilder python38Packages.azure-mgmt-iotcentral python38Packages.azure-mgmt-iothub python38Packages.azure-mgmt-iothubprovisioningservices python38Packages.azure-mgmt-keyvault python38Packages.azure-mgmt-kusto python38Packages.azure-mgmt-loganalytics python38Packages.azure-mgmt-logic python38Packages.azure-mgmt-machinelearningcompute python38Packages.azure-mgmt-managedservices python38Packages.azure-mgmt-managementgroups python38Packages.azure-mgmt-managementpartner python38Packages.azure-mgmt-maps python38Packages.azure-mgmt-marketplaceordering python38Packages.azure-mgmt-media python38Packages.azure-mgmt-monitor python38Packages.azure-mgmt-msi python38Packages.azure-mgmt-netapp python38Packages.azure-mgmt-network python38Packages.azure-mgmt-notificationhubs python38Packages.azure-mgmt-policyinsights python38Packages.azure-mgmt-powerbiembedded python38Packages.azure-mgmt-privatedns python38Packages.azure-mgmt-rdbms python38Packages.azure-mgmt-recoveryservices python38Packages.azure-mgmt-recoveryservicesbackup python38Packages.azure-mgmt-redhatopenshift python38Packages.azure-mgmt-redis python38Packages.azure-mgmt-relay python38Packages.azure-mgmt-reservations python38Packages.azure-mgmt-resource python38Packages.azure-mgmt-scheduler python38Packages.azure-mgmt-search python38Packages.azure-mgmt-security python38Packages.azure-mgmt-servicebus python38Packages.azure-mgmt-servicefabric python38Packages.azure-mgmt-servicefabricmanagedclusters python38Packages.azure-mgmt-signalr python38Packages.azure-mgmt-sql python38Packages.azure-mgmt-sqlvirtualmachine python38Packages.azure-mgmt-storage python38Packages.azure-mgmt-subscription python38Packages.azure-mgmt-synapse python38Packages.azure-mgmt-trafficmanager python38Packages.azure-mgmt-web python38Packages.azure-multiapi-storage python38Packages.azure-servicebus python38Packages.azure-servicefabric python38Packages.azure-servicemanagement-legacy python38Packages.azure-storage python38Packages.azure-storage-blob python38Packages.azure-storage-common python38Packages.azure-storage-file python38Packages.azure-storage-file-share python38Packages.azure-storage-queue python38Packages.azure-synapse-accesscontrol python38Packages.azure-synapse-artifacts python38Packages.azure-synapse-spark python38Packages.uamqp python39Packages.azure-appconfiguration python39Packages.azure-applicationinsights python39Packages.azure-batch python39Packages.azure-common python39Packages.azure-core python39Packages.azure-cosmosdb-table python39Packages.azure-datalake-store python39Packages.azure-eventgrid python39Packages.azure-graphrbac python39Packages.azure-identity python39Packages.azure-keyvault python39Packages.azure-keyvault-administration python39Packages.azure-keyvault-certificates python39Packages.azure-keyvault-keys python39Packages.azure-keyvault-secrets python39Packages.azure-loganalytics python39Packages.azure-mgmt-advisor python39Packages.azure-mgmt-apimanagement python39Packages.azure-mgmt-appconfiguration python39Packages.azure-mgmt-applicationinsights python39Packages.azure-mgmt-authorization python39Packages.azure-mgmt-batch python39Packages.azure-mgmt-batchai python39Packages.azure-mgmt-billing python39Packages.azure-mgmt-botservice python39Packages.azure-mgmt-cdn python39Packages.azure-mgmt-cognitiveservices python39Packages.azure-mgmt-commerce python39Packages.azure-mgmt-common python39Packages.azure-mgmt-compute python39Packages.azure-mgmt-consumption python39Packages.azure-mgmt-containerinstance python39Packages.azure-mgmt-containerregistry python39Packages.azure-mgmt-containerservice python39Packages.azure-mgmt-core python39Packages.azure-mgmt-cosmosdb python39Packages.azure-mgmt-databoxedge python39Packages.azure-mgmt-datafactory python39Packages.azure-mgmt-datalake-analytics python39Packages.azure-mgmt-datalake-store python39Packages.azure-mgmt-datamigration python39Packages.azure-mgmt-deploymentmanager python39Packages.azure-mgmt-devspaces python39Packages.azure-mgmt-devtestlabs python39Packages.azure-mgmt-dns python39Packages.azure-mgmt-eventgrid python39Packages.azure-mgmt-eventhub python39Packages.azure-mgmt-hanaonazure python39Packages.azure-mgmt-hdinsight python39Packages.azure-mgmt-imagebuilder python39Packages.azure-mgmt-iotcentral python39Packages.azure-mgmt-iothub python39Packages.azure-mgmt-iothubprovisioningservices python39Packages.azure-mgmt-keyvault python39Packages.azure-mgmt-kusto python39Packages.azure-mgmt-loganalytics python39Packages.azure-mgmt-logic python39Packages.azure-mgmt-machinelearningcompute python39Packages.azure-mgmt-managedservices python39Packages.azure-mgmt-managementgroups python39Packages.azure-mgmt-managementpartner python39Packages.azure-mgmt-maps python39Packages.azure-mgmt-marketplaceordering python39Packages.azure-mgmt-media python39Packages.azure-mgmt-monitor python39Packages.azure-mgmt-msi python39Packages.azure-mgmt-netapp python39Packages.azure-mgmt-network python39Packages.azure-mgmt-notificationhubs python39Packages.azure-mgmt-policyinsights python39Packages.azure-mgmt-powerbiembedded python39Packages.azure-mgmt-privatedns python39Packages.azure-mgmt-rdbms python39Packages.azure-mgmt-recoveryservices python39Packages.azure-mgmt-recoveryservicesbackup python39Packages.azure-mgmt-redhatopenshift python39Packages.azure-mgmt-redis python39Packages.azure-mgmt-relay python39Packages.azure-mgmt-reservations python39Packages.azure-mgmt-resource python39Packages.azure-mgmt-scheduler python39Packages.azure-mgmt-search python39Packages.azure-mgmt-security python39Packages.azure-mgmt-servicebus python39Packages.azure-mgmt-servicefabric python39Packages.azure-mgmt-servicefabricmanagedclusters python39Packages.azure-mgmt-signalr python39Packages.azure-mgmt-sql python39Packages.azure-mgmt-sqlvirtualmachine python39Packages.azure-mgmt-storage python39Packages.azure-mgmt-subscription python39Packages.azure-mgmt-synapse python39Packages.azure-mgmt-trafficmanager python39Packages.azure-mgmt-web python39Packages.azure-multiapi-storage python39Packages.azure-servicebus python39Packages.azure-servicefabric python39Packages.azure-servicemanagement-legacy python39Packages.azure-storage python39Packages.azure-storage-blob python39Packages.azure-storage-common python39Packages.azure-storage-file python39Packages.azure-storage-file-share python39Packages.azure-storage-queue python39Packages.azure-synapse-accesscontrol python39Packages.azure-synapse-artifacts python39Packages.azure-synapse-spark python39Packages.uamqp
+```
