@@ -1,21 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "lapp0" <lapp0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.django: fix CVE-2021-32052
-Date: Thu, 06 May 2021 14:22:02 +0000
-Message-ID: <121920.r653483305@nixpkgs.nixlore.dev>
-In-Reply-To: <121920@nixpkgs.nixlore.dev>
-References: <121920@nixpkgs.nixlore.dev>
+Subject: Re: python2Packages.PyJWT fails to build
+Date: Thu, 06 May 2021 14:25:16 +0000
+Message-ID: <121883.c833566133@nixpkgs.nixlore.dev>
+In-Reply-To: <121883@nixpkgs.nixlore.dev>
+References: <121883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121920#pullrequestreview-653483305
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121883#issuecomment-833566133
+X-GitHub-Login: lapp0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-For the record, nixpkgs is not [yet] affected by this CVE as we do not ship python-3.9.5+.
-
-Reviewed-by: lsix <lsix@users.noreply.github.com>
+Thanks! Seems like they're quite close to 2.0's release. https://github.com/NixOS/nixops/issues/1242
