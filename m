@@ -1,38 +1,58 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/unbound: Coerce all single settings values to lists
-Date: Thu, 06 May 2021 00:18:56 +0000
-Message-ID: <121864.patch.2fc0588e6df4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unbound: Coerce all single settings values to lists
+Date: Thu, 06 May 2021 00:24:10 +0000
+Message-ID: <121864.c833136674@nixpkgs.nixlore.dev>
 In-Reply-To: <121864@nixpkgs.nixlore.dev>
 References: <121864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121864/commits/2fc0588e6df4c218c76e15408fc397373285d843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121864#issuecomment-833136674
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes composability much better, as it allows mixing single values
-together without having to declare them as lists
----
- nixos/modules/services/networking/unbound.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Note that the `mkMerge` there is just a way to specify multiple definitions for the same option in the same file. Alternatively this would have the same effect:
 
-diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
-index a8747e244a9c..3b0096e20000 100644
---- a/nixos/modules/services/networking/unbound.nix
-+++ b/nixos/modules/services/networking/unbound.nix
-@@ -101,9 +101,10 @@ in {
- 
-           freeformType = let
-             validSettingsPrimitiveTypes = oneOf [ int str bool float ];
--            validSettingsTypes = oneOf [ validSettingsPrimitiveTypes (listOf validSettingsPrimitiveTypes) ];
--            settingsType = (attrsOf validSettingsTypes);
--          in attrsOf (oneOf [ string settingsType (listOf settingsType) ])
-+            coercedList = t: coercedTo t singleton (listOf t);
-+            validSettingsTypes = coercedList validSettingsPrimitiveTypes;
-+            settingsType = coercedList (attrsOf validSettingsTypes);
-+          in attrsOf (oneOf [ string settingsType ])
-               // { description = ''
-                 unbound.conf configuration type. The format consist of an attribute
-                 set of settings. Each settings can be either one value, a list of
+```nix
+{
+  imports = [ ./a.nix ./b.nix ];
+  services.unbound.enable = true;
+}
+```
+
+`a.nix`:
+```nix
+{
+  services.unbound.settings.server = {
+    local-zone = ''"local." static'';
+    local-zone-tag = ''"local." "local_net"'';
+    local-data = [
+      "router.local. IN A 10.0.0.1"
+      "server.local. IN A 10.0.0.10"
+    ];
+    local-data-ptr = [
+      "10.0.0.1 router.local."
+      "10.0.0.10 server.local."
+    ];
+  };
+}
+```
+
+`b.nix`:
+```nix
+{
+  services.unbound.settings.server = {
+    local-zone = ''"foo." static'';
+    local-zone-tag = ''"foo." "local_net"'';
+    local-data = [
+      "router.foo. IN A 10.0.0.2"
+      "server.foo. IN A 10.0.0.20"
+    ];
+    local-data-ptr = [
+      "10.0.0.2 router.foo."
+      "10.0.0.20 server.foo."
+    ];
+  };
+}
+```
