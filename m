@@ -1,27 +1,19 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test-utilities: version test
-Date: Thu, 06 May 2021 13:59:14 +0000
-Message-ID: <121896.rc627446598@nixpkgs.nixlore.dev>
-In-Reply-To: <121896.rc627429692@nixpkgs.nixlore.dev>
-References: <121896@nixpkgs.nixlore.dev> <121896.rc627429692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polkadot: 0.8.30 -> 0.9.0
+Date: Thu, 06 May 2021 14:02:23 +0000
+Message-ID: <121850.c833548659@nixpkgs.nixlore.dev>
+In-Reply-To: <121850@nixpkgs.nixlore.dev>
+References: <121850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121896#discussion_r627446598
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121850#issuecomment-833548659
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -541,4 +541,31 @@ rec {
-> [...]
-> +   *   command = "KeY --help";
-> +   *   # Wrong '2.5' version in the code. Drop on next version.
-> +   *   version = "2.5";
-> +   * };
-> +   */
-> +  testVersion =
-> +    { package,
-> +      command ? "${package.pname or package.name} --version",
+Result of `nixpkgs-review pr 121850` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-ooh I didn't know about that, that's great, added :+1:
+  1 package built:
+
+- polkadot
