@@ -1,34 +1,24 @@
-From: "Marc 'risson' Schmitt" <marc.schmitt@risson.space>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/unbound: allow list of strings in top-level settings option type
-Date: Thu, 06 May 2021 14:14:00 +0000
-Message-ID: <121927.patch.0340cd2abe6f@nixpkgs.nixlore.dev>
-In-Reply-To: <121927@nixpkgs.nixlore.dev>
-References: <121927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sway: Various improvements (package, module, and documentation)
+Date: Thu, 06 May 2021 14:14:26 +0000
+Message-ID: <121925.rc627459682@nixpkgs.nixlore.dev>
+In-Reply-To: <121925.patch.dd9774638836@nixpkgs.nixlore.dev>
+References: <121925@nixpkgs.nixlore.dev> <121925.patch.dd9774638836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121927/commits/0340cd2abe6ff967e563ead467455ffa396ffb62
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121925#discussion_r627459682
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marc 'risson' Schmitt <marc.schmitt@risson.space>
----
- nixos/modules/services/networking/unbound.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
+> @@ -38,9 +38,7 @@ in {
+>        Sway, the i3-compatible tiling Wayland compositor. You can manually launch
+>        Sway by executing "exec sway" on a TTY. Copy /etc/sway/config to
+>        ~/.config/sway/config to modify the default configuration. See
+> -      https://github.com/swaywm/sway/wiki and "man 5 sway" for more information.
+> -      Please have a look at the "extraSessionCommands" example for running
+> -      programs natively under Wayland'';
 
-diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
-index a8747e244a9c..09aef9a1dcf1 100644
---- a/nixos/modules/services/networking/unbound.nix
-+++ b/nixos/modules/services/networking/unbound.nix
-@@ -102,8 +102,8 @@ in {
-           freeformType = let
-             validSettingsPrimitiveTypes = oneOf [ int str bool float ];
-             validSettingsTypes = oneOf [ validSettingsPrimitiveTypes (listOf validSettingsPrimitiveTypes) ];
--            settingsType = (attrsOf validSettingsTypes);
--          in attrsOf (oneOf [ string settingsType (listOf settingsType) ])
-+            settingsType = oneOf [ str (attrsOf validSettingsTypes) ];
-+          in attrsOf (oneOf [ settingsType (listOf settingsType) ])
-               // { description = ''
-                 unbound.conf configuration type. The format consist of an attribute
-                 set of settings. Each settings can be either one value, a list of
+Reason for removal: Most applications should default to Wayland by now.
