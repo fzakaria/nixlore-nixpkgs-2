@@ -1,33 +1,46 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Julian Stecklina" <js@alien8.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tailscale: 1.6.0 -> 1.8.0
-Date: Thu, 06 May 2021 19:27:30 +0000
-Message-ID: <121946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tailscale: 1.6.0 -> 1.8.0
+Date: Thu, 06 May 2021 19:27:31 +0000
+Message-ID: <121946.patch.5686421c0ae8@nixpkgs.nixlore.dev>
+In-Reply-To: <121946@nixpkgs.nixlore.dev>
+References: <121946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121946/commits/5686421c0ae8d4ec8f10f7d4192cc6eef5d3e665
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR updates tailscale to the latest stable version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121946
-base-commit: ac36e938f2d7616a516390e2621b849dac319bc7
+ pkgs/servers/tailscale/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+index d051395027b3..a645977f8a32 100644
+--- a/pkgs/servers/tailscale/default.nix
++++ b/pkgs/servers/tailscale/default.nix
+@@ -2,20 +2,20 @@
+ 
+ buildGoModule rec {
+   pname = "tailscale";
+-  version = "1.6.0";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tailscale";
+     repo = "tailscale";
+     rev = "v${version}";
+-    sha256 = "07dzcqd98nsrdv72wp93q6f23mn3pfmpyyi61dx6c26w0j5n4r0p";
++    sha256 = "urgXbfXEVu5ES140pIAZnQTjU3xWkkk9MPDmlRXa544=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   CGO_ENABLED = 0;
+ 
+-  vendorSha256 = "0wbw9pc0cv05bw2gsps3099zipwjj3r23vyf87qy6g21r08xrrm8";
++  vendorSha256 = "NBdPGCmUyGKNr76CKwkXmqSVo502ZVrsbboNc+xnB04=";
+ 
+   doCheck = false;
+ 
