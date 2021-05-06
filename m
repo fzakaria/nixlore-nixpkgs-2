@@ -1,15 +1,33 @@
-From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] btcpayserver: 1.0.7.2 -> 1.1.1
-Date: Thu, 06 May 2021 13:52:06 +0000
-Message-ID: <121680.c833540989@nixpkgs.nixlore.dev>
-In-Reply-To: <121680@nixpkgs.nixlore.dev>
-References: <121680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex: 1.22.2.4282-a97b03fad -> 1.23.0.4482-62106842a
+Date: Thu, 06 May 2021 13:53:07 +0000
+Message-ID: <121923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121680#issuecomment-833540989
-X-GitHub-Login: nixbitcoin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121923
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done
+###### Motivation for this change
+
+Update plex to the latest version :) - and it's now running already on our nas. Would appreciate someone to test on aarch64-linux tho
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121923
+base-commit: b418e17a4ccf42b1a99aa6eca2b86a5b552d081a
