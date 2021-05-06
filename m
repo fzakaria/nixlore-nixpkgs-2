@@ -1,31 +1,42 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] polkadot: 0.8.30 -> 0.9.0
-Date: Thu, 06 May 2021 12:42:10 +0000
-Message-ID: <121915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] polkadot: 0.8.30 -> 0.9.0
+Date: Thu, 06 May 2021 12:42:11 +0000
+Message-ID: <121915.patch.5ba55c233525@nixpkgs.nixlore.dev>
+In-Reply-To: <121915@nixpkgs.nixlore.dev>
+References: <121915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121915/commits/5ba55c23352559bf51db0b2978e4d84ef4bfc151
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121915
-base-commit: b418e17a4ccf42b1a99aa6eca2b86a5b552d081a
+ pkgs/applications/blockchains/polkadot/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/polkadot/default.nix b/pkgs/applications/blockchains/polkadot/default.nix
+index abe7ab56431c..3171f6537ab0 100644
+--- a/pkgs/applications/blockchains/polkadot/default.nix
++++ b/pkgs/applications/blockchains/polkadot/default.nix
+@@ -7,16 +7,16 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "polkadot";
+-  version = "0.8.30";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "paritytech";
+     repo = "polkadot";
+     rev = "v${version}";
+-    sha256 = "sha256-9GCk1gqlQJhuoiKRi7J1qcJlZjlq2ObGicp5tGGDhrY=";
++    sha256 = "sha256-Y52VFTjRFyC38ZNt6NMtVRA2pn6Y4B/NC4EEuDvIFQQ=";
+   };
+ 
+-  cargoSha256 = "sha256-pWqbcargCEkisdGnj08VQdRqjocR7zZhWukhYjfZDqI=";
++  cargoSha256 = "0j22shzhwlnf26p2znr46gnq741j719mxasmg1zz3f5s6v3w8snh";
+ 
+   nativeBuildInputs = [ clang ];
+ 
