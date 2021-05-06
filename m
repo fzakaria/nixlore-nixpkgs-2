@@ -1,24 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pwntools: add bash completions
-Date: Thu, 06 May 2021 12:21:20 +0000
-Message-ID: <121907.rc627368039@nixpkgs.nixlore.dev>
-In-Reply-To: <121907.patch.65a5b34b5825@nixpkgs.nixlore.dev>
-References: <121907@nixpkgs.nixlore.dev> <121907.patch.65a5b34b5825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wezterm: update to 2021-04-07
+Date: Thu, 06 May 2021 12:22:08 +0000
+Message-ID: <121898.rc627368577@nixpkgs.nixlore.dev>
+In-Reply-To: <121898.patch.4416eeb2b5db@nixpkgs.nixlore.dev>
+References: <121898@nixpkgs.nixlore.dev> <121898.patch.4416eeb2b5db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121907#discussion_r627368039
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121898#discussion_r627368577
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
-> @@ -39,6 +40,14 @@ buildPythonPackage rec {
->      sed -i 's/unicorn>=1.0.2rc1,<1.0.2rc4/unicorn>=1.0.2rc1/' setup.py
->    '';
-> 
-> +  postInstall = ''
-> +    installShellCompletion --bash extra/bash_completion.d/shellcraft
-> +  '';
+> diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
+> @@ -58,13 +58,13 @@ in
+> [...]
+> +  version = "20210502-154244-3f7122cb";
+>  
+>    src = fetchFromGitHub {
+>      owner = "wez";
+>      repo = pname;
+> -    rev = "d2419fb99e567e3b260980694cc840a1a3b86922";
+> -    sha256 = "4tVjrdDlrDPKzcbTYK9vRlzfC9tfvkD+D0aN19A8RWE=";
+> +    rev = "3f7122cb3f9d2fd92fb836e2f4b2aa7b839b6c86";
 
-This should be moved further down.
+```suggestion
+    rev = version;
+```
