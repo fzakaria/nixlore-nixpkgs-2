@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazelisk: 1.8.0 -> 1.8.1
-Date: Thu, 06 May 2021 00:57:34 +0000
-Message-ID: <121867.patch.78b416f66266@nixpkgs.nixlore.dev>
-In-Reply-To: <121867@nixpkgs.nixlore.dev>
-References: <121867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vultr-cli: 2.4.0 -> 2.4.1
+Date: Thu, 06 May 2021 01:02:19 +0000
+Message-ID: <121868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121867/commits/78b416f662661a617fdf79f6f4896093a4080eab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121868
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/bazelisk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Updating to the latest version.
 
-diff --git a/pkgs/development/tools/bazelisk/default.nix b/pkgs/development/tools/bazelisk/default.nix
-index ab73b8cd8f31..b676213d09c0 100644
---- a/pkgs/development/tools/bazelisk/default.nix
-+++ b/pkgs/development/tools/bazelisk/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "bazelisk";
--  version = "1.8.0";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "bazelbuild";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-bD04wqmtBgdNlPGXz7/4kYQ97r9EthFfGExxOjt8u7k=";
-+    sha256 = "sha256-w2YCqFkZLsTddj9OPOIdFPgXcXapCGWkc5RaH7RHg24=";
-   };
- 
-   vendorSha256 = "sha256-IkW13y51NhKflAeHLu8k7DxRqYVnfMHSnfFuT6H/flo=";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121868
+base-commit: 1374bfa2d39eff398147265ece138e0c3151b28d
