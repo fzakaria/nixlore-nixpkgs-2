@@ -1,34 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mcstatus: 5.1.4 -> 5.2.0
-Date: Thu, 06 May 2021 20:30:04 +0000
-Message-ID: <121955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mcstatus: 5.1.4 -> 5.2.0
+Date: Thu, 06 May 2021 20:30:05 +0000
+Message-ID: <121955.patch.1966c73fa44f@nixpkgs.nixlore.dev>
+In-Reply-To: <121955@nixpkgs.nixlore.dev>
+References: <121955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121955/commits/1966c73fa44f3ea56cfe6e74830d2c6660d66c8d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 5.2.0
-
-Change log: https://github.com/Dinnerbone/mcstatus/releases/tag/v5.2.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121955
-base-commit: ae58a56abb2b35379aef37c55a646d1cbff68103
+ pkgs/development/python-modules/mcstatus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mcstatus/default.nix b/pkgs/development/python-modules/mcstatus/default.nix
+index 1ea14c35510c..cf61eb2fa386 100644
+--- a/pkgs/development/python-modules/mcstatus/default.nix
++++ b/pkgs/development/python-modules/mcstatus/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "mcstatus";
+-  version = "5.1.4";
++  version = "5.2.0";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "Dinnerbone";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1k8hjv965svbm95m7jaawlhdbxqpkjchlwvjwn1n7z90dfgn5kih";
++    sha256 = "sha256-RlqzeixaHgyIl/7mMRkZAEsqJEP79Bz1bDGAU8PIetU=";
+   };
+ 
+   propagatedBuildInputs = [
