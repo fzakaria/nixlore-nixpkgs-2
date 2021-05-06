@@ -1,38 +1,93 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.pyflume: fix build
-Date: Thu, 06 May 2021 07:21:04 +0000
-Message-ID: <121891.patch.2789f04fbe06@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.snowflake-connector-python: 2.4.1 -> 2.4.3
+Date: Thu, 06 May 2021 07:21:05 +0000
+Message-ID: <121891.patch.28b5164fca61@nixpkgs.nixlore.dev>
 In-Reply-To: <121891@nixpkgs.nixlore.dev>
 References: <121891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121891/commits/2789f04fbe068d501313b52d7c18d869b7b61c65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121891/commits/28b5164fca6135cb545ad9fd3baa04f193b7f20a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyflume/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../snowflake-connector-python/default.nix    | 34 +++++++++++--------
+ 1 file changed, 19 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyflume/default.nix b/pkgs/development/python-modules/pyflume/default.nix
-index 5c79cd4d2579..7c80aab59cda 100644
---- a/pkgs/development/python-modules/pyflume/default.nix
-+++ b/pkgs/development/python-modules/pyflume/default.nix
-@@ -41,6 +41,15 @@ buildPythonPackage rec {
-     pytestCheckHook
+diff --git a/pkgs/development/python-modules/snowflake-connector-python/default.nix b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+index fdf984563ea0..237f36e201b6 100644
+--- a/pkgs/development/python-modules/snowflake-connector-python/default.nix
++++ b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+@@ -1,5 +1,6 @@
+-{ buildPythonPackage
+-, isPy27
++{ lib
++, buildPythonPackage
++, pythonOlder
+ , asn1crypto
+ , azure-storage-blob
+ , boto3
+@@ -10,7 +11,6 @@
+ , idna
+ , ijson
+ , isPy3k
+-, lib
+ , oscrypto
+ , pyarrow
+ , pyasn1-modules
+@@ -25,20 +25,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "snowflake-connector-python";
+-  version = "2.4.1";
+-  disabled = isPy27;
++  version = "2.4.3";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "5c9180e61202a7beb1df83231688423091ca0a04ee559d2a78ff77f9c727baae";
++    sha256 = "sha256-+jAfUwaofWM5Ef1kk4AEAbBM/UES8/ZzLd4QJfkEQsM=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "'pyOpenSSL>=16.2.0,<20.0.0'," "'pyOpenSSL'," \
+-      --replace 'pytz<2021.0' 'pytz'
+-  '';
+-
+   propagatedBuildInputs = [
+     azure-storage-blob
+     asn1crypto
+@@ -55,16 +49,26 @@ buildPythonPackage rec {
+     pytz
+     requests
+     six
+-  ] ++ lib.optionals (!isPy3k) [
+     pyarrow
+     pyasn1-modules
+     urllib3
    ];
  
+-  # tests require encrypted secrets, see
 +  postPatch = ''
-+    # https://github.com/ChrisMandich/PyFlume/issues/18
++    # https://github.com/snowflakedb/snowflake-connector-python/issues/705
 +    substituteInPlace setup.py \
-+      --replace "pyjwt==2.0.1" "pyjwt>=2.0.1" \
-+      --replace "ratelimit==2.2.1" "ratelimit>=2.2.1" \
-+      --replace "pytz==2019.2" "pytz>=2019.2" \
-+      --replace "requests==2.24.0" "requests>=2.24.0"
++      --replace "idna>=2.5,<3" "idna" \
++      --replace "chardet>=3.0.2,<4" "chardet"
 +  '';
 +
-   pythonImportsCheck = [ "pyflume" ];
++  # Tests require encrypted secrets, see
+   # https://github.com/snowflakedb/snowflake-connector-python/tree/master/.github/workflows/parameters
+   doCheck = false;
+-  pythonImportsCheck = [ "snowflake" "snowflake.connector" ];
++
++  pythonImportsCheck = [
++    "snowflake"
++    "snowflake.connector"
++  ];
  
    meta = with lib; {
+     description = "Snowflake Connector for Python";
