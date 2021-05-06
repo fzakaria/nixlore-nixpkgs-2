@@ -1,44 +1,27 @@
-From: "feijoas" <feijoas@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: texlive.combined.scheme-full: texlive-aalok-0.2': No such file or directory
-Date: Thu, 06 May 2021 06:17:54 +0000
-Message-ID: <121885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vultr-cli: 2.4.0 -> 2.4.1
+Date: Thu, 06 May 2021 06:25:44 +0000
+Message-ID: <121868.r652996819@nixpkgs.nixlore.dev>
+In-Reply-To: <121868@nixpkgs.nixlore.dev>
+References: <121868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121885
-X-GitHub-Login: feijoas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121868#pullrequestreview-652996819
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-On unstable, the package `texlive.combined.scheme-full` cannot be installed. If fails with 
+Approved.
 
-`error: getting attributes of path '/nix/store/xd1jx5x3835wz17y8rh6qx2vm92x73i1-texlive-aalok-0.2': No such file or directory`
+Result of `nixpkgs-review pr 121868` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**To Reproduce**
-Steps to reproduce the behavior:
-```
-environment.systemPackages = with pkgs; [
-    texlive.combined.scheme-full
-];
-```
-`sudo nixos-rebuild --upgrade test`
+  1 package built:
 
+- vultr-cli
 
-**Additional context**
-I worked before the upgrade.
+----
 
-**Notify maintainers**
-@vcunat  @jwiegley
+Run `vultr-cli` from within the nixpkgs-review shell and it worked.
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.107, NixOS, 21.05pre285574.8e4fe32876c (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-21.05pre287001.39e6bf76474"`
- - channels(mschneider): `"home-manager"`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/121885
+Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>
