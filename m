@@ -1,29 +1,41 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchgit: document --fetch-lfs flag
-Date: Thu, 06 May 2021 11:32:15 +0000
-Message-ID: <121905.c833451481@nixpkgs.nixlore.dev>
-In-Reply-To: <121905@nixpkgs.nixlore.dev>
-References: <121905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hackage2nix: Split configuration, auto disable hydra builds
+Date: Thu, 06 May 2021 11:35:30 +0000
+Message-ID: <121839.rc627338911@nixpkgs.nixlore.dev>
+In-Reply-To: <121839.patch.7f236bd4b245@nixpkgs.nixlore.dev>
+References: <121839@nixpkgs.nixlore.dev> <121839.patch.7f236bd4b245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121905#issuecomment-833451481
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121839#discussion_r627338911
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Plain git doesn't know the 'lfs' subcommand, so this doesn't work.
+> diff --git a/maintainers/scripts/haskell/transitive-broken-packages.nix b/maintainers/scripts/haskell/transitive-broken-packages.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +    builtins.filter (x: !isNull x) (
+> +      lib.mapAttrsToList (
+> +        k: v: if (builtins.tryEval (v.outPath or null)).success && lib.isDerivation v && !v.meta.broken then k else null
+> +      ) x
+> +    );
+> +  brokenDeps = lib.subtractLists
+> +    (getEvaluating pkgs.haskellPackages)
+> +    (getEvaluating (nixpkgs { config.allowBroken = true; }).haskellPackages);
 
+You can implement this much simpler:
+
+```nix
+let
+  brokenDeps = builtins.attrNames (
+    lib.filterAttrs (
+      _: v: !((builtins.tryEval (v.outPath or null)).success)
+         && lib.isDerivation v
+         && !v.meta.broken
+    ) haskellPackages
+  );
+in # …
 ```
-$ ./result/bin/nix-prefetch-git --fetch-lfs https://github.com/nixos/nix
-git: 'lfs' is not a git command. See 'git --help'.
 
-The most similar command is
-        log
-```
-
-(Yes, I know nix doesn't have LFS files, but the point is that git doesn't understand the 'lfs' subcommand.)
-
-Should we add 'git-lfs' by default for nix-prefetch-git (and pkgs.fetchgit), or extend the documentation with examples on how to set it up (ugh?).
-
-CC @jonringer
+The approach is to filter out all packages that fail to evaluate *despite* not being marked as broken.
