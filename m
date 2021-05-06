@@ -1,70 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.graphite-web: fix build
-Date: Thu, 06 May 2021 14:06:00 +0000
-Message-ID: <121921.c833551340@nixpkgs.nixlore.dev>
-In-Reply-To: <121921@nixpkgs.nixlore.dev>
-References: <121921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pomegranate: 0.11.2 -> 0.13.5
+Date: Thu, 06 May 2021 14:08:10 +0000
+Message-ID: <121924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121921#issuecomment-833551340
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121924
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121921` at 1c95d631 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Fix a [build failure on hydra](https://hydra.nixos.org/build/142024543) caused by an API change in a recent update to a dependency (joblib). I bumped this package to its latest version, and then added the necessary patch from the unreleased master branch.
 
-  2 packages built successfully:
+###### Things done
 
-- python38Packages.graphite-web
-- python39Packages.graphite-web
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 suggestions:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/graphite-web/default.nix:65:0:
-```
-   |
-65 |     description = "Enterprise scalable realtime graphing";
-   | ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/python-modules/graphite-web/default.nix:28:5:
-```
-   |
-28 |     ./update-django-tagging.patch
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 121921` at 1c95d631 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.graphite-web
-- python39Packages.graphite-web
-
-  2 suggestions:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/graphite-web/default.nix:65:0:
-```
-   |
-65 |     description = "Enterprise scalable realtime graphing";
-   | ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Please add a comment on the line above, explaining the purpose of this patch.
-Near pkgs/development/python-modules/graphite-web/default.nix:28:5:
-```
-   |
-28 |     ./update-django-tagging.patch
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121924
+base-commit: 34e037b6360641928afd16b3ee4110c04d07b326
