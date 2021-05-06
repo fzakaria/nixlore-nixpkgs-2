@@ -1,17 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsclite: Remove the confdir configure option (fix #121088)
-Date: Thu, 06 May 2021 00:50:36 +0000
-Message-ID: <121247.c833146417@nixpkgs.nixlore.dev>
-In-Reply-To: <121247@nixpkgs.nixlore.dev>
-References: <121247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oathToolkit: 2.6.6 -> 2.6.7
+Date: Thu, 06 May 2021 01:38:28 +0000
+Message-ID: <121491.c833161864@nixpkgs.nixlore.dev>
+In-Reply-To: <121491@nixpkgs.nixlore.dev>
+References: <121491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121247#issuecomment-833146417
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121491#issuecomment-833161864
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue here is that while the default confdir is `/etc/reader.conf.d` if not specified, when we're building it with the nix, that gets set to `$out/etc/reader.conf.d`.
-
-So the *real* fix would be to change it to that instead. Thanks for your patience @thblt - do you mind revising this PR?
+I would rather not. The tarballs from GitLab do not contain a configure script, so the build gets more complicated. (see 483200692b134c3e8ec0a25d38dd3759f7e4f092 or what was removed in cf9bf19bf32f8866b19fca02705e02be204a601d)
