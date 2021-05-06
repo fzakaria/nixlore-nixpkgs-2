@@ -1,15 +1,27 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/_6tunnel: init
-Date: Thu, 06 May 2021 11:56:09 +0000
-Message-ID: <121895.c833464311@nixpkgs.nixlore.dev>
-In-Reply-To: <121895@nixpkgs.nixlore.dev>
-References: <121895@nixpkgs.nixlore.dev>
+Date: Thu, 06 May 2021 11:59:38 +0000
+Message-ID: <121895.rc627353697@nixpkgs.nixlore.dev>
+In-Reply-To: <121895.rc627308933@nixpkgs.nixlore.dev>
+References: <121895@nixpkgs.nixlore.dev> <121895.rc627308933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121895#issuecomment-833464311
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121895#discussion_r627353697
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've reordered them by their occurrance in https://www.freedesktop.org/software/systemd/man/systemd.exec.html and included your changes.
+> diff --git a/nixos/modules/services/networking/6tunnel.nix b/nixos/modules/services/networking/6tunnel.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +          DynamicUser = true;
+> +          Group = "nogroup";
+> +          AmbientCapabilities = "CAP_NET_BIND_SERVICE";
+> +          ProtectSystem = "strict";
+> +          ProtectHome = true;
+> +          PrivateTmp = true;
+> +          PrivateDevices = true;
+> +          PrivateNetwork = false; # needs full network access
+
+Okay, totally up to you as maintainer.
