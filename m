@@ -1,55 +1,286 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/services/jenkins: Introduce declarative credentials management
-Date: Thu, 06 May 2021 21:49:29 +0000
-Message-ID: <121958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/services/jenkins: Add a `.credentials` option
+Date: Thu, 06 May 2021 21:49:30 +0000
+Message-ID: <121958.patch.46180e30bf8e@nixpkgs.nixlore.dev>
+In-Reply-To: <121958@nixpkgs.nixlore.dev>
+References: <121958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121958/commits/46180e30bf8e1d5c515b7025a5e1f2ed8457e444
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Pamplemousse <xav.maso@gmail.com>
-
-###### Motivation for this change
-
-Allow declarative management of credentials for Jenkins!
-Depends on #121841 (I included its commits in this PR for the `.credentials` option to be reviewable - work).
-
-There is a plugin to manage credentials: https://plugins.jenkins.io/credentials/. Useful to get stuff from SCMs, sign releases, and so on.
-
-This my first "real" contribution to the `nixos/modules` side of things.
-In particular, I took a very naive approach regarding the management of "secrets", which might be insecure:
-  - Created credentials content lies in a file `/var/lib/jenkins/credentials/<ID>/credentials.xml`
-  (However, the `jenkins` user already has means to read/write the content of credentials through the API anyway - i.e. I don't think this is effectively widening the attack surface.);
-  - I am not too sure how much of it is put into the `/nix/store` either.
-
-Also, as is, here are known limitations:
-  - It only manages credentials for the system user (`jenkins` by default);
-  - It only manages credentials for the "(global)" scope;
-  - It only manages Username / Password credentials (but not other [credentials types](https://github.com/jenkinsci/credentials-plugin/blob/master/docs/user.adoc#credentials-types));
-  - It relies on the https://plugins.jenkins.io/credentials/ plugin to be installed, but as [jenkinsPlugins2nix](https://search.nixos.org/packages?channel=20.09&show=haskellPackages.jenkinsPlugins2nix&from=0&size=50&sort=relevance&query=jenkinsPlugins2nix) is broken, I did not know how to add it to the configuration...
-
-I had to start somewhere, and because it's somewhat my first time in this area of the repo, I was not shooting for a "perfect" solution.
-
-Feedback appreciated! :pray:
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-Signed-off-by: Pamplemousse <xav.maso@gmail.com>
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121958
-base-commit: 302d7c656544e35d0e53edbf40197d895428109d
+ nixos/modules/module-list.nix                 |   1 +
+ .../jenkins/credentials.nix                   | 247 ++++++++++++++++++
+ 2 files changed, 248 insertions(+)
+ create mode 100644 nixos/modules/services/continuous-integration/jenkins/credentials.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 980e7027c98c..47345a174014 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -306,6 +306,7 @@
+   ./services/continuous-integration/gocd-agent/default.nix
+   ./services/continuous-integration/gocd-server/default.nix
+   ./services/continuous-integration/jenkins/default.nix
++  ./services/continuous-integration/jenkins/credentials.nix
+   ./services/continuous-integration/jenkins/job-builder.nix
+   ./services/continuous-integration/jenkins/slave.nix
+   ./services/databases/aerospike.nix
+diff --git a/nixos/modules/services/continuous-integration/jenkins/credentials.nix b/nixos/modules/services/continuous-integration/jenkins/credentials.nix
+new file mode 100644
+index 000000000000..39fe464f3c73
+--- /dev/null
++++ b/nixos/modules/services/continuous-integration/jenkins/credentials.nix
+@@ -0,0 +1,247 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  jenkinsCfg = config.services.jenkins;
++  cfg = config.services.jenkins.credentials;
++
++  _credentialsType = types.submodule {
++    options = {
++      id = mkOption {
++        type = types.str;
++        example = "my-credentials-id";
++        description = ''
++          The internal unique ID by which the credentials to create will be identified from jobs and other configuration.
++        '';
++      };
++      username = mkOption {
++        type = types.str;
++        example = "pamplemousse";
++        description = ''
++          The username part of the credentials to create.
++        '';
++      };
++      password = mkOption {
++        type = types.str;
++        example = "";
++        description = ''
++          The password part of the credentials to create.
++        '';
++      };
++      description = mkOption {
++        type = types.str;
++        default = "";
++        example = "My new credentials.";
++        description = ''
++          The descriptive text associated with the credentials to create.
++        '';
++      };
++    };
++  };
++in
++{
++  options = {
++    services.jenkins.credentials = {
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether or not to enable declarative management of Jenkins' credentials.
++
++          Credentials managed through the Jenkins WebUI (or by other means) are left unchanged.
++
++          Note that it really is declarative configuration;
++          if you remove a previously defined credentials, the corresponding credentials will be deleted.
++
++          Please see the Jenkins Credentials plugin documentation for more info:
++          <link xlink:href="https://plugins.jenkins.io/credentials">
++          https://plugins.jenkins.io/credentials</link>
++        '';
++      };
++
++      accessUser = mkOption {
++        default = "";
++        type = types.str;
++        description = ''
++          User id in Jenkins used to reload config.
++        '';
++      };
++
++      accessToken = mkOption {
++        default = "";
++        type = types.str;
++        description = ''
++          User token in Jenkins used to reload config.
++          WARNING: This token will be world readable in the Nix store. To keep
++          it secret, use the <option>accessTokenFile</option> option instead.
++        '';
++      };
++
++      accessTokenFile = mkOption {
++        default = "";
++        type = types.str;
++        example = "/run/keys/jenkins-credentials-access-token";
++        description = ''
++          File containing the API token for the <option>accessUser</option>
++          user.
++        '';
++      };
++
++      credentials = mkOption {
++        default = [];
++        type = types.listOf _credentialsType;
++        description = ''
++          The list of credentials to create.
++        '';
++      };
++    };
++  };
++
++  config = mkIf (jenkinsCfg.enable && cfg.enable) {
++    assertions = [
++      { assertion = jenkinsCfg.withCLI;
++        message = ''
++          The jenkins CLI is required for declarative credentials management.
++          Current value:
++            services.jenkins.withCli = "${jenkinsCfg.withCLI}"
++        '';
++      }
++      { assertion =
++          if cfg.accessUser != ""
++          then (cfg.accessToken != "" && cfg.accessTokenFile == "") ||
++               (cfg.accessToken == "" && cfg.accessTokenFile != "")
++          else true;
++        message = ''
++          One of accessToken and accessTokenFile options must be non-empty
++          strings, but not both. Current values:
++            services.jenkins.credentials.accessToken = "${cfg.accessToken}"
++            services.jenkins.credentials.accessTokenFile = "${cfg.accessTokenFile}"
++        '';
++      }
++    ];
++
++    systemd.services.jenkins-credentials = {
++      description = "Jenkins Credentials Management";
++      after = [ "jenkins.service" ];
++      wantedBy = [ "multi-user.target" ];
++
++      # Make the commands `jenkins-cli` and `xmllint` available.
++      path = with pkgs; [ jenkins libxml2 ];
++
++      # Implicit URL parameter for `jenkins-cli`.
++      environment = {
++        JENKINS_URL =
++          "http://${jenkinsCfg.listenAddress}:${toString jenkinsCfg.port}${jenkinsCfg.prefix}";
++      };
++
++      script =
++        let
++          _jenkinsCLI = {
++            auth = "-auth admin:\"$(cat ${jenkinsCfg.home}/secrets/initialAdminPassword)\"";
++            domain = "\"(global)\"";
++            user = "system::system::jenkins";
++          };
++
++          # Arguments passed to this functions are of `_credentialsType`.
++          _credentialsXMLData = credentials: with credentials; ''
++              <com.cloudbees.plugins.credentials.impl.UsernamePasswordCredentialsImpl plugin="credentials@2.1.14">
++                <scope>GLOBAL</scope>
++                <id>${id}</id>
++                <description>${description}</description>
++                <username>${username}</username>
++                <password>${password}</password>
++              </com.cloudbees.plugins.credentials.impl.UsernamePasswordCredentialsImpl>'';
++
++          _currentlyDeclaredCredentials = "/run/jenkins-credentials/declarative-credentials";
++        in
++        ''
++          # For truly declarative management of credentials, we follow:
++          #   - Any declared credentials will have an associated file: `~/credentials/<ID of the credentials>/credentials.xml`;
++          #   - `${_currentlyDeclaredCredentials}` will have one currently declared credentials' ID per line;
++          #   - `existingCredentialsIDs` is the list of credentials that are actually registered in Jenkins;
++          #   - Declared credentials not in this list are created, the one that are are updated;
++          #   - Credentials that are present in `~/credentials/` but not currently declared are removed.
++
++          if [ -f "${_currentlyDeclaredCredentials}" ]; then
++            rm ${_currentlyDeclaredCredentials}
++          fi
++          touch ${_currentlyDeclaredCredentials}
++
++          generatedCredentialsDir="${jenkinsCfg.home}/credentials"
++
++          #
++          # Generate data files for all declared credentials
++          #
++          echo "Generating files for declared credentials"
++
++          ${lib.concatMapStringsSep "\n" (x:
++          ''
++          credentialsID="${x.id}"
++          credentialsDir="$generatedCredentialsDir/$credentialsID"
++          echo -e "\tGenerating file for \"$credentialsID\""
++          mkdir -p "$credentialsDir"
++
++          cat << __EOF__ > "$credentialsDir/credentials.xml"
++          ${_credentialsXMLData x}
++          __EOF__
++
++          echo "$credentialsID" >> ${_currentlyDeclaredCredentials}
++          ''
++          ) cfg.credentials}
++
++          #
++          # Create new credentials
++          # Update existing credentials
++          #
++          existingCredentialsIDs="$(jenkins-cli ${_jenkinsCLI.auth} list-credentials-as-xml ${_jenkinsCLI.user} | xmllint --xpath '//credentials//id/text()' -)"
++
++          echo "Updating existing credentials"
++
++          for credentialsID in $existingCredentialsIDs; do
++            file="$generatedCredentialsDir/$credentialsID/credentials.xml"
++
++            if [ -f "$file" ]; then
++              echo -e "\tUpdating credentials \"$credentialsID\""
++              jenkins-cli ${_jenkinsCLI.auth} update-credentials-by-xml ${_jenkinsCLI.user} ${_jenkinsCLI.domain} "$credentialsID" < "$file"
++            fi
++          done
++
++          echo "Creating new credentials"
++
++          for credentialsID in $(cat ${_currentlyDeclaredCredentials}); do
++            if ! echo $existingCredentialsIDs | grep --quiet $credentialsID; then
++              echo -e "\tCreating credentials \"$credentialsID\""
++
++              file="$generatedCredentialsDir/$credentialsID/credentials.xml"
++              jenkins-cli ${_jenkinsCLI.auth} create-credentials-by-xml ${_jenkinsCLI.user} ${_jenkinsCLI.domain} < "$file"
++            fi
++          done
++
++          #
++          # Remove stale credentials
++          #
++          echo "Removing stale credentials"
++
++          for file in "$generatedCredentialsDir"/*/credentials.xml; do
++              credentialsIDFolder="$(dirname "$file")"
++              credentialsID="$(basename "$credentialsIDFolder")"
++
++              # Don't remove it is from the latest declaration.
++              grep --quiet --line-regexp "$credentialsID" ${_currentlyDeclaredCredentials} 2>/dev/null && continue
++
++              echo -e "\tRemoving credentials \"$credentialsID\""
++
++              jenkins-cli ${_jenkinsCLI.auth} delete-credentials ${_jenkinsCLI.user} ${_jenkinsCLI.domain} "$credentialsID"
++
++              rm -R "$credentialsIDFolder"
++          done
++        '';
++
++      serviceConfig = {
++        User = jenkinsCfg.user;
++        RuntimeDirectory = "jenkins-credentials";
++      };
++    };
++  };
++}
