@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-synapse: 1.32.2 -> 1.33.1
-Date: Thu, 06 May 2021 14:20:33 +0000
-Message-ID: <121805.c833562404@nixpkgs.nixlore.dev>
-In-Reply-To: <121805@nixpkgs.nixlore.dev>
-References: <121805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sway: Various improvements (package, module, and documentation)
+Date: Thu, 06 May 2021 14:20:52 +0000
+Message-ID: <121925.rc627465440@nixpkgs.nixlore.dev>
+In-Reply-To: <121925.r653474145@nixpkgs.nixlore.dev>
+References: <121925@nixpkgs.nixlore.dev> <121925.r653474145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121805#issuecomment-833562404
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121925#discussion_r627465440
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes.
+> diff --git a/pkgs/applications/window-managers/sway/wrapper.nix b/pkgs/applications/window-managers/sway/wrapper.nix
+> @@ -15,6 +15,8 @@ let
+>       set -o errexit
+>       if [ ! "$_SWAY_WRAPPER_ALREADY_EXECUTED" ]; then
+>         ${extraSessionCommands}
+> +       export XDG_SESSION_TYPE=wayland
+> +       export XDG_CURRENT_DESKTOP=sway
+
+If there's a reason not to set those modifying the default for `extraSessionCommands` would be better (but only works on NixOS, etc.). Or maybe before `extraSessionCommands` so one can use `unset` instead of setting `_SWAY_WRAPPER_ALREADY_EXECUTED` and (re)`exec`.
