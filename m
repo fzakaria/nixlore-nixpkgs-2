@@ -1,21 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hackage2nix: Split configuration, auto disable hydra builds
-Date: Thu, 06 May 2021 18:16:46 +0000
-Message-ID: <121839.rc627660853@nixpkgs.nixlore.dev>
-In-Reply-To: <121839.rc627341797@nixpkgs.nixlore.dev>
-References: <121839@nixpkgs.nixlore.dev> <121839.rc627341797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sway: Various improvements (package, module, and documentation)
+Date: Thu, 06 May 2021 18:18:38 +0000
+Message-ID: <121925.rc627661941@nixpkgs.nixlore.dev>
+In-Reply-To: <121925.rc627463327@nixpkgs.nixlore.dev>
+References: <121925@nixpkgs.nixlore.dev> <121925.rc627463327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121839#discussion_r627660853
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121925#discussion_r627661941
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/update-hackage.sh b/maintainers/scripts/haskell/update-hackage.sh
-> @@ -1,5 +1,5 @@
->  #! /usr/bin/env nix-shell
-> -#! nix-shell -i bash -p nix curl jq nix-prefetch-github -I nixpkgs=.
-> +#! nix-shell -i bash -p nix curl jq nix-prefetch-github git gnused -I nixpkgs=.
+> diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
+> @@ -87,20 +89,35 @@ in {
+> [...]
+> +          # dmenu replacements:
+> +          bemenu rofi
+> +          # Redshift
+> +          gammastep wlsunset
+> +          # Alternative terminals:
+> +          foot termite
+> +          # Backlight management:
+> +          brightnessctl light
 
-nvm
+It's just an example I guess, so don't think this is controversial in any way.
