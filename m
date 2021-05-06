@@ -1,52 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-appservice-slack: 1.7.0 -> 1.8.0
-Date: Thu, 06 May 2021 19:32:54 +0000
-Message-ID: <121943.c833803821@nixpkgs.nixlore.dev>
-In-Reply-To: <121943@nixpkgs.nixlore.dev>
-References: <121943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pylast: 4.2.0 -> 4.2.1
+Date: Thu, 06 May 2021 19:33:18 +0000
+Message-ID: <121948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121943#issuecomment-833803821
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121948
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121943` at 7242fa1c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 4.2.1
 
-  1 package built successfully:
+Change log: https://github.com/pylast/pylast/releases/tag/4.2.1
 
-- matrix-appservice-slack
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/50193
+- Target Home Assistant release: current
 
-  3 suggestions:
+###### Things done
 
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-util-linux is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/development/node-packages/node-env.nix:401:7:
-```
-    |
-401 |       buildInputs = [ tarWrapper python nodejs ]
-    |       ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/development/node-packages/node-env.nix:409:14:
-```
-    |
-409 |       inherit dontNpmInstall preRebuild unpackPhase buildPhase;
-    |              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall`.
-
-Near pkgs/development/node-packages/node-env.nix:416:7:
-```
-    |
-416 |       installPhase = ''
-    |       ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121948
+base-commit: 5af7d3ebbda6d9db0c7c5f98a6a135887ed6848a
