@@ -1,27 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sway: Various improvements (package, module, and documentation)
-Date: Thu, 06 May 2021 18:18:38 +0000
-Message-ID: <121925.rc627661941@nixpkgs.nixlore.dev>
-In-Reply-To: <121925.rc627463327@nixpkgs.nixlore.dev>
-References: <121925@nixpkgs.nixlore.dev> <121925.rc627463327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.motioneye-client: init at 0.3.6
+Date: Thu, 06 May 2021 18:19:37 +0000
+Message-ID: <121856.c833753214@nixpkgs.nixlore.dev>
+In-Reply-To: <121856@nixpkgs.nixlore.dev>
+References: <121856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121925#discussion_r627661941
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121856#issuecomment-833753214
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
-> @@ -87,20 +89,35 @@ in {
-> [...]
-> +          # dmenu replacements:
-> +          bemenu rofi
-> +          # Redshift
-> +          gammastep wlsunset
-> +          # Alternative terminals:
-> +          foot termite
-> +          # Backlight management:
-> +          brightnessctl light
+I have been eyeying this one, but sadly motioneye is still stuck on python2.7.
 
-It's just an example I guess, so don't think this is controversial in any way.
+https://github.com/ccrisan/motioneye/blob/795616d15caa24fd35f1d41b37668086e1ce4049/setup.py#L58-L59
