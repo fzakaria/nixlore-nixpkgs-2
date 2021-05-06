@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.6.0 -> 1.8.0
-Date: Thu, 06 May 2021 20:56:09 +0000
-Message-ID: <121946.merged.1620334569@nixpkgs.nixlore.dev>
-In-Reply-To: <121946@nixpkgs.nixlore.dev>
-References: <121946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/_6tunnel: init
+Date: Thu, 06 May 2021 21:01:01 +0000
+Message-ID: <121895.rc627761878@nixpkgs.nixlore.dev>
+In-Reply-To: <121895.rc627641504@nixpkgs.nixlore.dev>
+References: <121895@nixpkgs.nixlore.dev> <121895.rc627641504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121946
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121895#discussion_r627761878
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5837b993c20aaa7d28c30575398499ac539f9dce.
+> diff --git a/nixos/tests/6tunnel.nix b/nixos/tests/6tunnel.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    client.wait_for_unit("network.target")
+> +    tunnel.wait_for_unit("6tunnel-80")
+> +    tunnel.wait_for_unit("6tunnel-8080")
+> +    webhost.wait_for_unit("httpd")
+> +
+> +    # test if we can curl the webserver
+> +    client.succeed("curl http://tunnel:80/")
+> +    client.succeed("curl http://tunnel:8080/")
+
+Doesn't curl need the --fail param to actually fail measurably?
