@@ -1,21 +1,25 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] v8: Fix darwin build
-Date: Thu, 06 May 2021 18:59:32 +0000
-Message-ID: <120936.c833782659@nixpkgs.nixlore.dev>
-In-Reply-To: <120936@nixpkgs.nixlore.dev>
-References: <120936@nixpkgs.nixlore.dev>
+Date: Thu, 06 May 2021 21:09:34 +0000
+Message-ID: <120936.rc627766453@nixpkgs.nixlore.dev>
+In-Reply-To: <120936.patch.360abc8e2a66@nixpkgs.nixlore.dev>
+References: <120936@nixpkgs.nixlore.dev> <120936.patch.360abc8e2a66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120936#issuecomment-833782659
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120936#discussion_r627766453
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 120936` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/v8/default.nix b/pkgs/development/libraries/v8/default.nix
+> @@ -75,16 +80,24 @@ stdenv.mkDerivation rec {
+>      chmod u+w -R .
+>    '';
+>  
+> -  postPatch = lib.optionalString stdenv.isAarch64 ''
+> +  postPatch = (lib.optionalString stdenv.isAarch64 ''
 
-  3 packages failed to build:
-
-- gollum
-- rq
-- v8
+```suggestion
+  postPatch = lib.optionalString stdenv.isAarch64 ''
+```
