@@ -1,39 +1,60 @@
-From: "Yusuf Bera Ertan" <y.bera003.06@protonmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.hydrus: 436 -> 438
-Date: Wed, 05 May 2021 23:59:26 +0000
-Message-ID: <121863.patch.c8ae77dbf344@nixpkgs.nixlore.dev>
-In-Reply-To: <121863@nixpkgs.nixlore.dev>
-References: <121863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/unbound: Coerce all single settings values to lists
+Date: Thu, 06 May 2021 00:18:55 +0000
+Message-ID: <121864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121863/commits/c8ae77dbf3442d8bbdef6ad03c6b543404b05a99
-X-GitHub-Login: 90-008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121864
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/hydrus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Makes composability much better, as it allows mixing single values together without having to declare them as lists. This allows the following to work:
 
-diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
-index 56ebbeb37228..c7d4a77ea2a9 100644
---- a/pkgs/applications/graphics/hydrus/default.nix
-+++ b/pkgs/applications/graphics/hydrus/default.nix
-@@ -9,14 +9,14 @@
- 
- pythonPackages.buildPythonPackage rec {
-   pname = "hydrus";
--  version = "436";
-+  version = "438";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "hydrusnetwork";
-     repo = "hydrus";
-     rev = "v${version}";
--    sha256 = "sha256-FXm8VUEY0OZ6/dc/qNwOXekhv5H2C9jjg/eNDoMvMn0==";
-+    sha256 = "sha256-iBJkbVUlsjt26SbDe92eIrWKQwWBhkjjeLM14Pm/obc=";
-   };
- 
-   nativeBuildInputs = [
+```nix
+{
+  services.unbound = {
+    enable = true;
+    settings.server = lib.mkMerge [
+      {
+        local-zone = ''"local." static'';
+        local-zone-tag = ''"local." "local_net"'';
+        local-data = [
+          "router.local. IN A 10.0.0.1"
+          "server.local. IN A 10.0.0.10"
+        ];
+        local-data-ptr = [
+          "10.0.0.1 router.local."
+          "10.0.0.10 server.local."
+        ];
+      }
+      {
+        local-zone = ''"foo." static'';
+        local-zone-tag = ''"foo." "local_net"'';
+        local-data = [
+         "router.foo. IN A 10.0.0.2"
+          "server.foo. IN A 10.0.0.20"
+        ];
+        local-data-ptr = [
+          "10.0.0.2 router.foo."
+          "10.0.0.20 server.foo."
+        ];
+      }
+    ];
+  };
+}
+```
+
+I was motivated to improve this after @pennae and @andir had some complaints on IRC :)
+
+The `settings` approach was introduced in #89572, ping @rissson @lovesegfault 
+
+###### Things done
+
+I have not tested this other than making sure that above configuration evaluates properly. I'd like to defer testing to @pennae and @andir as they are actually using this module.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121864
+base-commit: 1374bfa2d39eff398147265ece138e0c3151b28d
