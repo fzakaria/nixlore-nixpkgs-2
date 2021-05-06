@@ -1,42 +1,61 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "Michael Lingelbach" <m.j.lbach@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] pythonPackages.matrix-nio: 0.15.2 -> 0.18.0, update build system and dependencies
-Date: Thu, 06 May 2021 17:58:35 +0000
-Message-ID: <121942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] pythonPackages.python-socks: init at 1.2.4
+Date: Thu, 06 May 2021 17:58:36 +0000
+Message-ID: <121942.patch.8c934146d792@nixpkgs.nixlore.dev>
+In-Reply-To: <121942@nixpkgs.nixlore.dev>
+References: <121942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121942/commits/8c934146d792272248b369220910d4fefae28eaa
 X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I added an upstream patch for matrix-nio so that it can A) be used for dendrite (generally) and B) can be used for nixos tests for dendrite (and synapse) since the python matrix SDK is not actively maintained.
-
-I'm happy to split this PR out into multiple PRs, but the changes are all linked together.
-
-###### Things done
-1. add python-socks, a new depdency of aiohttp-socks
-2. update aiohttp-socks
-3. update unpaddedbase64, update build system to poetry
-3. update matrix-nio, update build system to poetry
-
-cc:
-matrix-weechat maintainers @tilpner @emily
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [] macOS
-   -  [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121942
-base-commit: a014b77adeb2dad67d72be0e22f1dfe9686e82c4
+ .../python-modules/python-socks/default.nix   | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-socks/default.nix
+
+diff --git a/pkgs/development/python-modules/python-socks/default.nix b/pkgs/development/python-modules/python-socks/default.nix
+new file mode 100644
+index 000000000000..dcf268808275
+--- /dev/null
++++ b/pkgs/development/python-modules/python-socks/default.nix
+@@ -0,0 +1,22 @@
++{ lib, buildPythonPackage, trio, curio, async-timeout, fetchPypi, pythonOlder }:
++
++buildPythonPackage rec {
++  pname = "python-socks";
++  version = "1.2.4";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1n6xb18jy41ybgkmamakg6psp3qididd45qknxiggngaiibz43kx";
++  };
++
++  disabled = pythonOlder "3.6.1";
++
++  propagatedBuildInputs = [ trio curio async-timeout ];
++
++  meta = with lib; {
++    description = "Core proxy client (SOCKS4, SOCKS5, HTTP) functionality for Python";
++    homepage = "https://github.com/romis2012/python-socks";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ mjlbach ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 33559777930e..34e2f79264e3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6634,6 +6634,8 @@ in {
+ 
+   python-socketio_4 = callPackage ../development/python-modules/python-socketio/4.nix { };
+ 
++  python-socks = callPackage ../development/python-modules/python-socks { };
++
+   python-sql = callPackage ../development/python-modules/python-sql { };
+ 
+   python-stdnum = callPackage ../development/python-modules/python-stdnum { };
