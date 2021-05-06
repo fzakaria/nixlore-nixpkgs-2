@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-language-server: 2020-06-19 -> 2020-10-08
-Date: Thu, 06 May 2021 15:32:51 +0000
-Message-ID: <121522.c833619215@nixpkgs.nixlore.dev>
-In-Reply-To: <121522@nixpkgs.nixlore.dev>
-References: <121522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3b: ffmpeg_3 -> ffmpeg
+Date: Thu, 06 May 2021 15:34:27 +0000
+Message-ID: <121256.r653575422@nixpkgs.nixlore.dev>
+In-Reply-To: <121256@nixpkgs.nixlore.dev>
+References: <121256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121522#issuecomment-833619215
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121256#pullrequestreview-653575422
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/518
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
