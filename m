@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3b: ffmpeg_3 -> ffmpeg
-Date: Thu, 06 May 2021 15:34:37 +0000
-Message-ID: <121256.c833620547@nixpkgs.nixlore.dev>
-In-Reply-To: <121256@nixpkgs.nixlore.dev>
-References: <121256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clementine: fetchpatch to fix execution on wayland; some cleanup
+Date: Thu, 06 May 2021 15:47:21 +0000
+Message-ID: <121493.c833629599@nixpkgs.nixlore.dev>
+In-Reply-To: <121493@nixpkgs.nixlore.dev>
+References: <121493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121256#issuecomment-833620547
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121493#issuecomment-833629599
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@ttuegel seems likely you missed this
