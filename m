@@ -1,20 +1,17 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mullvad 2021.1 cannot connect to server
-Date: Thu, 06 May 2021 06:47:40 +0000
-Message-ID: <113589.c833272682@nixpkgs.nixlore.dev>
-In-Reply-To: <113589@nixpkgs.nixlore.dev>
-References: <113589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wpa_supplicant: allow both imperative and declarative networks
+Date: Thu, 06 May 2021 09:01:30 +0000
+Message-ID: <113716.c833360643@nixpkgs.nixlore.dev>
+In-Reply-To: <113716@nixpkgs.nixlore.dev>
+References: <113716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113589#issuecomment-833272682
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113716#issuecomment-833360643
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So, I've found a fix. Setting `networking.firewall.checkReversePath = "loose"` will allow connection.
-> @thefloweringash As you were the last one to edit the firewall module, I'm pinging you: Is there a security implication if this module sets reverse path filtering to `loose`?
+I'm going to merge this now.
 
-There's precedent for disabling this when it breaks vpn modules, see [wg-quick][]. I don't want to make strong claims about security here. The reverse path filter is a security feature so disabling it necessarily affects security. If what wg-quick does is ok, then it should be ok here too.
-
-[wg-quick]: https://github.com/NixOS/nixpkgs/blob/8284fc30c84ea47e63209d1a892aca1dfcd6bdf3/nixos/modules/services/networking/wg-quick.nix#L307-L309
+I discussed a bit about the patch with my colleague Linus last week and we agreed that even though I'm not very confident that this will be merged into upstream, I'll give it a try and file a patch: https://lists.infradead.org/pipermail/hostap/2021-May/039618.html
