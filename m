@@ -1,27 +1,41 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "layday" <layday@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update ledger-autosync
-Date: Thu, 06 May 2021 11:06:05 +0000
-Message-ID: <121655.rc627321283@nixpkgs.nixlore.dev>
-In-Reply-To: <121655.rc626826669@nixpkgs.nixlore.dev>
-References: <121655@nixpkgs.nixlore.dev> <121655.rc626826669@nixpkgs.nixlore.dev>
+Subject: qemu: vmnet networking needs elevated permissions on darwin
+Date: Thu, 06 May 2021 11:08:46 +0000
+Message-ID: <121903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121655#discussion_r627321283
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121903
+X-GitHub-Login: layday
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ofxparse/default.nix b/pkgs/development/python-modules/ofxparse/default.nix
-> @@ -1,18 +1,22 @@
-> [...]
->  , beautifulsoup4
->  , lxml
->  }:
->  
->  buildPythonPackage rec {
->    pname = "ofxparse";
-> -  version = "0.20";
-> +  version = "0.20-3236cf";
+**Describe the bug**
+Qemu 6.0.0 builds fail on darwin because the `codesign` executable is not available in the build environment.  You can observe this on Hydra: https://hydra.nixos.org/build/142456539/nixlog/1
 
-Due to `ofxclient` probably. I'd be in favor of just updating `ofxparse` globally or applying the necessary patches.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-env -i qemu`
+
+**Notify maintainers**
+@eelco @alyssais
+
+**Metadata**
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 20.4.0, macOS 10.16`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(layday): `"nixpkgs-21.05pre287094.c5173fe2085"`
+ - nixpkgs: `/Users/layday/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/121903
