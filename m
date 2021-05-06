@@ -1,24 +1,31 @@
-From: "kristoff3r" <kristoff3r@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pwntools: add bash completions
-Date: Thu, 06 May 2021 15:55:33 +0000
-Message-ID: <121907.rc627549685@nixpkgs.nixlore.dev>
-In-Reply-To: <121907.rc627535214@nixpkgs.nixlore.dev>
-References: <121907@nixpkgs.nixlore.dev> <121907.rc627535214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nym: 0.8.1 -> 0.10.0
+Date: Thu, 06 May 2021 15:57:24 +0000
+Message-ID: <121932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121907#discussion_r627549685
-X-GitHub-Login: kristoff3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121932
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
-> @@ -2,9 +2,7 @@
->  , buildPythonPackage
->  , debugger
->  , fetchPypi
-> -, isPy3k
->  , Mako
-> -, makeWrapper
+###### Motivation for this change
 
-According to https://nixos.org/manual/nixpkgs/stable/#ssec-stdenv-functions it seems to be included in the standard build environment, but I've also seen a lot of places import it manually so I don't if that was always the case. In this case it wasn't even given to `nativeBuildInputs`, which is why the PR review bot detected it as dead code.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121932
+base-commit: 8e84cafcd9350ce11e3f630003b859d4c70a483a
