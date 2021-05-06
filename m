@@ -1,42 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python3Packages.pyjwt: 2.0.1 -> 2.1.0
-Date: Thu, 06 May 2021 07:20:59 +0000
-Message-ID: <121891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.pyjwt: cleanup
+Date: Thu, 06 May 2021 07:21:00 +0000
+Message-ID: <121891.patch.d5bec7737967@nixpkgs.nixlore.dev>
+In-Reply-To: <121891@nixpkgs.nixlore.dev>
+References: <121891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121891/commits/d5bec77379672caf60e18af5d0d432336465de6c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.1.0
-
-Change log: https://github.com/jpadilla/pyjwt/blob/master/CHANGELOG.rst#v210
-
-- With 2.0.0 support for Python 2 [was dropped](https://github.com/jpadilla/pyjwt/blob/master/CHANGELOG.rst#v200).
-- Switch to `pytestCheckHook`
-- Run all tests
-
-Related to #121883
-
-ZHF: #122042
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121891
-base-commit: 92c9d7975a828bce3bc8597a83b0bd091fd1ab72
+ .../python-modules/pyjwt/default.nix          | 31 +++++++++++--------
+ 1 file changed, 18 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyjwt/default.nix b/pkgs/development/python-modules/pyjwt/default.nix
+index c33f2b068087..c4c8c3c1bec5 100644
+--- a/pkgs/development/python-modules/pyjwt/default.nix
++++ b/pkgs/development/python-modules/pyjwt/default.nix
+@@ -1,6 +1,12 @@
+-{ lib, buildPythonPackage, fetchPypi
+-, cryptography, ecdsa
+-, pytestrunner, pytestcov, pytest }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, cryptography
++, ecdsa
++, pytest-cov
++, pytestCheckHook
++, pythonOlder
++}:
+ 
+ buildPythonPackage rec {
+   pname = "PyJWT";
+@@ -11,18 +17,17 @@ buildPythonPackage rec {
+     sha256 = "a5c70a06e1f33d81ef25eecd50d50bd30e34de1ca8b2b9fa3fe0daaabcf69bf7";
+   };
+ 
+-  propagatedBuildInputs = [ cryptography ecdsa ];
++  propagatedBuildInputs = [
++    cryptography
++    ecdsa
++  ];
+ 
+-  checkInputs = [ pytestrunner pytestcov pytest ];
++  checkInputs = [
++    pytest-cov
++    pytestCheckHook
++  ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py --replace "pytest>=4.0.1,<5.0.0" "pytest"
+-  '';
+-
+-  # ecdsa changed internal behavior
+-  checkPhase = ''
+-    pytest tests -k 'not ec_verify_should_return_false_if_signature_invalid'
+-  '';
++  pythonImportsCheck = [ "jwt" ];
+ 
+   meta = with lib; {
+     description = "JSON Web Token implementation in Python";
