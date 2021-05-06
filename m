@@ -1,33 +1,60 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfce4-panel: 4.16.2 -> 4.16.3
-Date: Thu, 06 May 2021 13:08:23 +0000
-Message-ID: <121918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-panel: 4.16.2 -> 4.16.3
+Date: Thu, 06 May 2021 13:08:24 +0000
+Message-ID: <121918.patch.95b47511b35a@nixpkgs.nixlore.dev>
+In-Reply-To: <121918@nixpkgs.nixlore.dev>
+References: <121918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121918/commits/95b47511b35ad85cb44a1b1ffc78d6ff977b9e7f
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [4.16.3](https://gitlab.xfce.org/xfce/xfce4-panel/-/tags/xfce4-panel-4.16.3)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121918
-base-commit: b418e17a4ccf42b1a99aa6eca2b86a5b552d081a
+ pkgs/desktops/xfce/core/xfce4-panel/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/core/xfce4-panel/default.nix b/pkgs/desktops/xfce/core/xfce4-panel/default.nix
+index 0a08d3882386..d0b1862c3f7c 100644
+--- a/pkgs/desktops/xfce/core/xfce4-panel/default.nix
++++ b/pkgs/desktops/xfce/core/xfce4-panel/default.nix
+@@ -1,7 +1,6 @@
+ { mkXfceDerivation
+ , exo
+ , garcon
+-, gettext
+ , glib
+ , gobject-introspection
+ , gtk3
+@@ -17,9 +16,9 @@
+ mkXfceDerivation {
+   category = "xfce";
+   pname = "xfce4-panel";
+-  version = "4.16.2";
++  version = "4.16.3";
+ 
+-  sha256 = "0wy66viwjnp1c0lgf90fp3vyqy0f1m1kbfdym8a0yrv2b6sn3958";
++  sha256 = "085hxllsf792sgi8nn0qjfj5vclbrw2dgrgzl6gy55lxcbhkml9x";
+ 
+   nativeBuildInputs = [
+     gobject-introspection
+@@ -45,9 +44,6 @@ mkXfceDerivation {
+   patches = [ ./xfce4-panel-datadir.patch ];
+ 
+   postPatch = ''
+-    for f in $(find . -name \*.sh); do
+-      substituteInPlace $f --replace gettext ${gettext}/bin/gettext
+-    done
+     substituteInPlace plugins/clock/clock.c \
+        --replace "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
+   '';
+@@ -56,6 +52,6 @@ mkXfceDerivation {
+   NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
+ 
+   meta = {
+-    description = "Xfce's panel";
++    description = "Panel for the Xfce desktop environment";
+   };
+ }
