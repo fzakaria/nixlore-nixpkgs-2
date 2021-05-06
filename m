@@ -1,36 +1,31 @@
 From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dysnomia: make function header more readable
-Date: Thu, 06 May 2021 19:35:08 +0000
-Message-ID: <121949.patch.6bc5cfb9a644@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/disnix: configure the remote client by default, if multi-user mode has been enabled
+Date: Thu, 06 May 2021 19:35:09 +0000
+Message-ID: <121949.patch.6fdbcf939f64@nixpkgs.nixlore.dev>
 In-Reply-To: <121949@nixpkgs.nixlore.dev>
 References: <121949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121949/commits/6bc5cfb9a64491128a2ac99165a87cddeb9e7427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121949/commits/6fdbcf939f64af95408ee5bae8f89e7d5617e57c
 X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52c427b8be770ec47cee081173def88c194d922f)
+(cherry picked from commit 77295e7e6b366d593dc25cdbf3b1b44ccd6e2007)
 ---
- pkgs/tools/package-management/disnix/dysnomia/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ nixos/modules/services/misc/disnix.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/package-management/disnix/dysnomia/default.nix b/pkgs/tools/package-management/disnix/dysnomia/default.nix
-index 72f52cf3cf94..06f12ddea878 100644
---- a/pkgs/tools/package-management/disnix/dysnomia/default.nix
-+++ b/pkgs/tools/package-management/disnix/dysnomia/default.nix
-@@ -1,5 +1,11 @@
- { lib, stdenv, fetchurl, netcat
--, systemd ? null, ejabberd ? null, mysql ? null, postgresql ? null, subversion ? null, mongodb ? null, mongodb-tools ? null, influxdb ? null, supervisor ? null, docker ? null, nginx ? null, s6-rc ? null, xinetd ? null
-+
-+# Optional packages
-+, systemd ? null, ejabberd ? null, mysql ? null, postgresql ? null, subversion ? null
-+, mongodb ? null, mongodb-tools ? null, influxdb ? null, supervisor ? null, docker ? null
-+, nginx ? null, s6-rc ? null, xinetd ? null
-+
-+# Configuration flags
- , enableApacheWebApplication ? false
- , enableAxis2WebService ? false
- , enableEjabberdDump ? false
+diff --git a/nixos/modules/services/misc/disnix.nix b/nixos/modules/services/misc/disnix.nix
+index 41483d80a2dd..b30ac9840dda 100644
+--- a/nixos/modules/services/misc/disnix.nix
++++ b/nixos/modules/services/misc/disnix.nix
+@@ -53,6 +53,7 @@ in
+ 
+     environment.systemPackages = [ pkgs.disnix ] ++ optional cfg.useWebServiceInterface pkgs.DisnixWebService;
+     environment.variables.PATH = lib.optionals cfg.enableProfilePath (map (profileName: "/nix/var/nix/profiles/disnix/${profileName}/bin" ) cfg.profiles);
++    environment.variables.DISNIX_REMOTE_CLIENT = lib.optionalString (cfg.enableMultiUser) "disnix-client";
+ 
+     services.dbus.enable = true;
+     services.dbus.packages = [ pkgs.disnix ];
