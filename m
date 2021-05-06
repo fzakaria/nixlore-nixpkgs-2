@@ -1,26 +1,36 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtorrent-jesec: init at 0.9.8-r11
-Date: Thu, 06 May 2021 22:06:57 +0000
-Message-ID: <121058.rc627795941@nixpkgs.nixlore.dev>
-In-Reply-To: <121058.patch.0c6b4f2c75e5@nixpkgs.nixlore.dev>
-References: <121058@nixpkgs.nixlore.dev> <121058.patch.0c6b4f2c75e5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [20.09] tailscale: 1.4.4 -> 1.8.3
+Date: Thu, 06 May 2021 22:12:01 +0000
+Message-ID: <121400.c833905745@nixpkgs.nixlore.dev>
+In-Reply-To: <121400@nixpkgs.nixlore.dev>
+References: <121400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121058#discussion_r627795941
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121400#issuecomment-833905745
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5955,6 +5955,8 @@ in
->  
->    libtorrent = callPackage ../tools/networking/p2p/libtorrent { };
->  
-> +  jesec-libtorrent = callPackage ../tools/networking/p2p/jesec-libtorrent { };
+Mmh. Backporting the 1.8 version fails to build:
 
-Wouldn't
-```suggestion
-  libtorrent-jesec = callPackage ../tools/networking/p2p/libtorrent-jesec { };
 ```
-make more sense given there is `libtorrent-rasterbar`? What was your reasoning behind the name?
+Building subPackage ./cmd/tailscale
+cmd/tailscale/cli/web.go:10:2: cannot find package "." in:
+        /build/source/vendor/embed
+error: builder for '/nix/store/cpfnky7vnj4sil9bx9c631mlki65xz07-tailscale-1.8.0.drv' failed with exit code 1;
+       last 10 log lines:
+       > unpacking sources
+       > unpacking source archive /nix/store/62b3wvqwxb0f3bvxfnn1pnri7nki4n3p-source
+       > source root is source
+       > setting SOURCE_DATE_EPOCH to timestamp 1620323390 of file source/wgengine/winnet/winnet_windows.go
+       > patching sources
+       > configuring
+       > building
+       > Building subPackage ./cmd/tailscale
+       > cmd/tailscale/cli/web.go:10:2: cannot find package "." in:
+       >   /build/source/vendor/embed
+       For full logs, run 'nix log /nix/store/cpfnky7vnj4sil9bx9c631mlki65xz07-tailscale-1.8.0.drv'.
+```
+
+@danderson Do you have any idea what could have gone wrong here? Especially, how is the go packaging different on 20.09 compared to unstable? I'm confused. :)
