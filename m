@@ -1,33 +1,79 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] plexamp: 3.4.4 -> 3.4.6
-Date: Thu, 06 May 2021 06:33:01 +0000
-Message-ID: <121887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] plexamp: add update script
+Date: Thu, 06 May 2021 06:33:02 +0000
+Message-ID: <121887.patch.edac11aefaa9@nixpkgs.nixlore.dev>
+In-Reply-To: <121887@nixpkgs.nixlore.dev>
+References: <121887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121887/commits/edac11aefaa91095c587a7ded159841e45f4b2a4
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Also added update script, hope to add this to nixpkgs-upkeep.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121887
-base-commit: b418e17a4ccf42b1a99aa6eca2b86a5b552d081a
+ .../audio/plexamp/update-plexamp.sh           | 54 +++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100755 pkgs/applications/audio/plexamp/update-plexamp.sh
+
+diff --git a/pkgs/applications/audio/plexamp/update-plexamp.sh b/pkgs/applications/audio/plexamp/update-plexamp.sh
+new file mode 100755
+index 000000000000..64a15c5928f5
+--- /dev/null
++++ b/pkgs/applications/audio/plexamp/update-plexamp.sh
+@@ -0,0 +1,54 @@
++#! /usr/bin/env nix-shell
++#! nix-shell -p yq bash curl bc ripgrep
++#! nix-shell -i bash
++
++set -Eeuxo pipefail
++
++cleanup() {
++    rm -rf "$TMPDIR"
++}
++
++trap cleanup EXIT
++
++ROOT="$(dirname "$(readlink -f "$0")")"
++if [ ! -f "$ROOT/default.nix" ]; then
++  echo "ERROR: cannot find default.nix in $ROOT"
++  exit 1
++fi
++
++if [ "$(basename "$ROOT")" != plexamp ]; then
++  echo "ERROR: folder not named plexamp"
++  exit 1
++fi
++
++TMPDIR="$(mktemp -d)"
++
++VERSION_FILE="$TMPDIR/version.yml"
++VERSION_URL="https://plexamp.plex.tv/plexamp.plex.tv/desktop/latest-linux.yml"
++curl "$VERSION_URL" -o "$VERSION_FILE"
++
++VERSION="$(yq -r .version "$VERSION_FILE")"
++SHA512="$(yq -r .sha512 "$VERSION_FILE")"
++
++DEFAULT_NIX="$ROOT/default.nix"
++WORKING_NIX="$TMPDIR/default.nix"
++cp "$DEFAULT_NIX" "$WORKING_NIX"
++
++sed -i "s@version = .*;@version = \"$VERSION\";@g" "$WORKING_NIX"
++
++if diff "$DEFAULT_NIX" "$WORKING_NIX"; then
++  echo "WARNING: no changes"
++  exit 1
++fi
++
++# update sha hash (convenietly provided)
++sed -i "s@sha.* = .*;@sha512 = \"$SHA512\";@g" "$WORKING_NIX"
++
++# update the changelog ("just" increment the number)
++CHANGELOG_URL=$(rg --only-matching 'changelog = "(.+)";' --replace '$1' $WORKING_NIX)
++CHANGELOG_NUMBER=$(rg --only-matching '.*/([0-9]+)' --replace '$1' <<< $CHANGELOG_URL)
++NEXT_CHANGELOG=$(($CHANGELOG_NUMBER + 1))
++NEXT_URL=$(rg --only-matching '(.*)/[0-9]+' --replace "\$1/$NEXT_CHANGELOG" <<< $CHANGELOG_URL)
++sed -i "s@changelog = \".*\";@changelog = \"$NEXT_URL\";@" $WORKING_NIX
++
++mv $WORKING_NIX $DEFAULT_NIX
