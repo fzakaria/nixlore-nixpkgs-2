@@ -1,32 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.23.71 -> 1.24.82
-Date: Thu, 06 May 2021 09:08:23 +0000
-Message-ID: <121894.c833365429@nixpkgs.nixlore.dev>
-In-Reply-To: <121894@nixpkgs.nixlore.dev>
-References: <121894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/_6tunnel: init
+Date: Thu, 06 May 2021 09:09:01 +0000
+Message-ID: <121895.rc627229207@nixpkgs.nixlore.dev>
+In-Reply-To: <121895.rc627191294@nixpkgs.nixlore.dev>
+References: <121895@nixpkgs.nixlore.dev> <121895.rc627191294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121894#issuecomment-833365429
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121895#discussion_r627229207
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121894` at 8888b5be run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/6tunnel.nix b/nixos/modules/services/networking/6tunnel.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +        after = [ "network.target" ];
+> +        wantedBy = [ "multi-user.target" ];
+> +        serviceConfig = {
+> +          Restart = "always";
+> +          RuntimeMaxSec = mkIf (tunnel.restart != null) tunnel.restart;
+> +          User = user;
+> +        };
+> +        script = ''
 
-  1 package built successfully:
-
-- brave
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/networking/browsers/brave/default.nix:111:3:
-```
-    |
-111 |   installPhase = ''
-    |   ^
-```
+Will do. Is there a particular reason?
