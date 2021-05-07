@@ -1,31 +1,35 @@
-From: "L3afMe" <L3afMe@users.noreply.github.com>
+From: "L3af" <L3afMeAlon3@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tsukae: init at unstable-2021-04-19
-Date: Fri, 07 May 2021 11:52:36 +0000
-Message-ID: <122020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add l3eaf
+Date: Fri, 07 May 2021 11:52:37 +0000
+Message-ID: <122020.patch.f8108be127b4@nixpkgs.nixlore.dev>
+In-Reply-To: <122020@nixpkgs.nixlore.dev>
+References: <122020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122020/commits/f8108be127b4fdfe250c640a8f35ecb8c763bc1a
 X-GitHub-Login: L3afMe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122020
-base-commit: 958855d30c43bd73ed863b98bfae513729afff20
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e9d5e811149f..39a4eec211ff 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5497,6 +5497,12 @@
+     }];
+     name = "Las Safin";
+   };
++  l3af = {
++    email = "L3afMeAlon3@gmail.com";
++    github = "L3afMe";
++    githubId = 72546287;
++    name = "L3af";
++  };
+   laikq = {
+     email = "gwen@quasebarth.de";
+     github = "laikq";
