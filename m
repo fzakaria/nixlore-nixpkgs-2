@@ -1,54 +1,87 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: 2021.5.0 -> 2021.5.1
-Date: Fri, 07 May 2021 17:22:46 +0000
-Message-ID: <122054.patch.57f2828dca7c@nixpkgs.nixlore.dev>
-In-Reply-To: <122054@nixpkgs.nixlore.dev>
-References: <122054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnustep.make: 2.8.0 -> 2.9.0
+Date: Fri, 07 May 2021 17:24:37 +0000
+Message-ID: <122045.c834637776@nixpkgs.nixlore.dev>
+In-Reply-To: <122045@nixpkgs.nixlore.dev>
+References: <122045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122054/commits/57f2828dca7c91101f815f0214f4a6f72b150943
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122045#issuecomment-834637776
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- pkgs/servers/home-assistant/default.nix            | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 122045` at 15261016 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index cdd00d07d868..fd0d808feea1 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
- 
- {
--  version = "2021.5.0";
-+  version = "2021.5.1";
-   components = {
-     "abode" = ps: with ps; [ abodepy ];
-     "accuweather" = ps: with ps; [ accuweather ];
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index f61040ae939b..2a83f1432b6f 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -105,7 +105,7 @@ let
-   extraBuildInputs = extraPackages py.pkgs;
- 
-   # Don't forget to run parse-requirements.py after updating
--  hassVersion = "2021.5.0";
-+  hassVersion = "2021.5.1";
- 
- in with py.pkgs; buildPythonApplication rec {
-   pname = "homeassistant";
-@@ -124,7 +124,7 @@ in with py.pkgs; buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     rev = version;
--    sha256 = "1kwx0bq2i76p9gbx5kkzkjxd88vzf2daccm0wf123693isk1nwzs";
-+    sha256 = "0bipjfkz4zqhy84jgrn3qxvs4nxya3j08lcsq3xa31xfz8wnpxwj";
-   };
- 
-   # leave this in, so users don't have to constantly update their downstream patch handling
+  1 package failed to build:
+
+- openvpn-auth-ldap <https://gist.github.com/af7826d91339ed52076536223c8ace93>
+
+  13 packages built successfully:
+
+- bookworm
+- gnustep.back
+- gnustep.base
+- gnustep.gorm
+- gnustep.gui
+- gnustep.gworkspace
+- gnustep.make
+- gnustep.projectcenter
+- gnustep.system_preferences
+- pikopixel
+- sogo
+- sope
+- unar
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Please add a comment on the line above, explaining the purpose of this patch.
+Near pkgs/desktops/gnustep/make/default.nix:30:15:
+```
+   |
+30 |   patches = [ ./fixup-paths.patch ];
+   |               ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
+
+--------
+
+Result of `nixpkgs-review pr 122045` at 15261016 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- openvpn-auth-ldap <https://gist.github.com/039b3b1220a0885d4bb995c641ff5d3e>
+
+  13 packages built successfully:
+
+- bookworm
+- gnustep.back
+- gnustep.base
+- gnustep.gorm
+- gnustep.gui
+- gnustep.gworkspace
+- gnustep.make
+- gnustep.projectcenter
+- gnustep.system_preferences
+- pikopixel
+- sogo
+- sope
+- unar
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/desktops/gnustep/make/default.nix:30:15:
+```
+   |
+30 |   patches = [ ./fixup-paths.patch ];
+   |               ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
