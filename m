@@ -1,26 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ahldr" <ahldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pgspecial: add missing check input
-Date: Fri, 07 May 2021 16:59:04 +0000
-Message-ID: <122046.r654687240@nixpkgs.nixlore.dev>
-In-Reply-To: <122046@nixpkgs.nixlore.dev>
-References: <122046@nixpkgs.nixlore.dev>
+Subject: pythonPackages.rich: out of date
+Date: Fri, 07 May 2021 16:59:29 +0000
+Message-ID: <122048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122046#pullrequestreview-654687240
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122048
+X-GitHub-Login: ahldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation
+I would be happy to update this and submit a PR myself, but MacOS has other plans and I'm having some issues getting the tests to work due to some allegedly missing python files.
+###### Checklist
 
-LGTM
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-Result of nixpkgs-review pr 122046 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-- pgcli
-- python38Packages.pgspecial
-- python39Packages.pgcli
-- python39Packages.pgspecial
+###### Project name
+`nix search` name: rich
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+current version: 9.13.0
+desired version: 10.1.0
+
+###### Notify maintainers
+
+maintainers: @risicle
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/122048
