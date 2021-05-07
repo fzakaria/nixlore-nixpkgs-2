@@ -1,19 +1,31 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/71] Native support for Apple Silicon
-Date: Thu, 06 May 2021 14:37:12 +0000
-Message-ID: <105026.c833575286@nixpkgs.nixlore.dev>
-In-Reply-To: <105026@nixpkgs.nixlore.dev>
-References: <105026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] wordlists: init at unstable-2020-11-23
+Date: Fri, 07 May 2021 10:24:22 +0000
+Message-ID: <104712.rc628099083@nixpkgs.nixlore.dev>
+In-Reply-To: <104712.rc626616233@nixpkgs.nixlore.dev>
+References: <104712@nixpkgs.nixlore.dev> <104712.rc626616233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-833575286
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#discussion_r628099083
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I believe the /nix partition somehow caused latest osx bigsur 11.3.1 to kill my apple silicon M1 computer entierly.
-> 
-> As a counterpoint, I'm running Nix on an M1 MacBook Pro 13" and the update to 11.3.1 did not have any impact on my machine. FileVault is enabled on this machine, FWIW.
+> diff --git a/pkgs/tools/security/wordlists/default.nix b/pkgs/tools/security/wordlists/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +
+> +      name = "${pname}-${version}";
+> +
+> +      paths = wordlistPackages;
+> +
+> +      dontUnpack = true;
+> +
+> +      propagatedBuildInputs = [ tree ];
 
-very comforting. I had filevault, apfs encryption too (on /data and /Machintosh HD, apfs was the /nix partition from disk utils).
+My reasoning for this:
+ * `tree` is referenced directly in the builder, so we don't need to specify it at build-time.
+ * `tree` is present in cleartext in `$out`, so nix will find that reference and correctly deal with it.
+
+Thus we don't need to specify it in `propagatedBuildInputs`
