@@ -1,44 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Jake-Gillberg" <Jake-Gillberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluxcd: 0.13.2 -> 0.13.3
-Date: Fri, 07 May 2021 03:17:42 +0000
-Message-ID: <121980.patch.83b7a7eb771e@nixpkgs.nixlore.dev>
-In-Reply-To: <121980@nixpkgs.nixlore.dev>
-References: <121980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bump R packages
+Date: Fri, 07 May 2021 03:23:27 +0000
+Message-ID: <121819.c834034660@nixpkgs.nixlore.dev>
+In-Reply-To: <121819@nixpkgs.nixlore.dev>
+References: <121819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121980/commits/83b7a7eb771e1f3152f63ae12e8882314c0a5f18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121819#issuecomment-834034660
+X-GitHub-Login: Jake-Gillberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/fluxcd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Okay, `--dry-run` is working now. Thanks for the pointer! I confirmed that all of the lines I deleted in `default.nix` were references to packages that were removed from the CRAN repository. (https://cran.microsoft.com/web/packages/rpg/index.html, etc.)
 
-diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
-index 4a338ac9a42f..0bb4c57e089d 100644
---- a/pkgs/applications/networking/cluster/fluxcd/default.nix
-+++ b/pkgs/applications/networking/cluster/fluxcd/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoModule, fetchFromGitHub, fetchzip, installShellFiles }:
- 
- let
--  version = "0.13.2";
-+  version = "0.13.3";
- 
-   manifests = fetchzip {
-     url = "https://github.com/fluxcd/flux2/releases/download/v${version}/manifests.tar.gz";
-@@ -19,10 +19,10 @@ buildGoModule rec {
-     owner = "fluxcd";
-     repo = "flux2";
-     rev = "v${version}";
--    sha256 = "sha256-yWcoHUHEiRp4YxTDxi+inJkpb8dnTVTwSO3MgFyhvps=";
-+    sha256 = "sha256-RaQOefVqDPHvTF1qMtgAFNpA1Gx7Vo2JKiwteePsGyo=";
-   };
- 
--  vendorSha256 = "sha256-hSnTM89s3R7UDn1gLlb1gu6rhTPqVKJpWKCz1SDyfmg=";
-+  vendorSha256 = "sha256-GR40BgNMHi3TXVQVN1FaPNVi0HXYVm3vbg4NTXfYBes=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Should be good to merge if the standard isn't to build all of these packages?
+
+Also, as for the hydra process, I opened a post on discourse that you might want to chime in on: https://discourse.nixos.org/t/automated-package-updates/12908 . I'm a bit new around here, so I didn't quite understand @jonringer's response fully. Have been meaning to dive in and try to understand it to the point of asking more meaningful questions :)
