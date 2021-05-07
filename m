@@ -1,48 +1,30 @@
-From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.Markups: disable some failing tests
-Date: Fri, 07 May 2021 15:26:45 +0000
-Message-ID: <122038.patch.78e778320d55@nixpkgs.nixlore.dev>
-In-Reply-To: <122038@nixpkgs.nixlore.dev>
-References: <122038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kinect-audio-setup: init at 0.5
+Date: Fri, 07 May 2021 15:27:11 +0000
+Message-ID: <121881.rc628309590@nixpkgs.nixlore.dev>
+In-Reply-To: <121881.patch.100a01c27277@nixpkgs.nixlore.dev>
+References: <121881@nixpkgs.nixlore.dev> <121881.patch.100a01c27277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122038/commits/78e778320d55db256c9665475640d3d0f4304fb5
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121881#discussion_r628309590
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/Markups/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/kinect-audio-setup/default.nix b/pkgs/os-specific/linux/kinect-audio-setup/default.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +, pkg-config
+> +, libusb1
+> +, p7zip
+> +}:
+> +
+> +let
+> +  firmwareUrl = "http://download.microsoft.com/download/F/9/9/F99791F2-D5BE-478A-B77A-830AD14950C3/KinectSDK-v1.0-beta2-x86.msi";
+> +  licenseUrl = "http://research.microsoft.com/en-us/um/legal/kinectsdk-tou_noncommercial.htm";
 
-diff --git a/pkgs/development/python-modules/Markups/default.nix b/pkgs/development/python-modules/Markups/default.nix
-index 012f31c266b2..c7f9463ef4bc 100644
---- a/pkgs/development/python-modules/Markups/default.nix
-+++ b/pkgs/development/python-modules/Markups/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , python-markdown-math
-+, pytestCheckHook
- , markdown
- , docutils
- , pygments
-@@ -16,9 +17,16 @@ buildPythonPackage rec {
-     sha256 = "e309d79dde0935576ce1def6752f2127a12e2c2ea2ae8b0c69f99ff8bc12181d";
-   };
- 
--  checkInputs = [ markdown docutils pygments ];
-   propagatedBuildInputs = [ python-markdown-math ];
- 
-+  checkInputs = [ pytestCheckHook markdown docutils pygments ];
-+  disabledTests = [
-+    # these tests fail on the current version
-+    "test_extensions_txt_file"
-+    "test_extensions_yaml_file"
-+    "test_extensions_yaml_file_invalid"
-+  ];
-+
-   meta = {
-     description = "A wrapper around various text markup languages.";
-     homepage = "https://github.com/retext-project/pymarkups";
+```suggestion
+  firmwareUrl = "https://download.microsoft.com/download/F/9/9/F99791F2-D5BE-478A-B77A-830AD14950C3/KinectSDK-v1.0-beta2-x86.msi";
+  licenseUrl = "https://research.microsoft.com/en-us/um/legal/kinectsdk-tou_noncommercial.htm";
+```
