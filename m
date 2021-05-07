@@ -1,35 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] systemd: fix build
-Date: Fri, 07 May 2021 18:00:01 +0000
-Message-ID: <122068.patch.a7dd5ca90f1f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_055/100]_Merge_pull_request_#111487_from_Ericson2314/llv?= =?utf-8?q?m-outputs-and-cross-co=E2=80=A6?=
+Date: Fri, 07 May 2021 18:00:02 +0000
+Message-ID: <122068.patch.17305d2df00f@nixpkgs.nixlore.dev>
 In-Reply-To: <122068@nixpkgs.nixlore.dev>
 References: <122068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068/commits/a7dd5ca90f1ffbee6033bc4d65e9d43e9a956bb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068/commits/17305d2df00f3200694a05bfd98bb589d70cb56f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index bd7c646c9200..1971f6ad1c68 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -151,6 +151,12 @@ stdenv.mkDerivation {
-     ./0017-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
-     ./0018-logind-seat-debus-show-CanMultiSession-again.patch
-     ./0019-pkg-config-derive-prefix-from-prefix.patch
-+
-+    # Fix -Werror=format.
-+    (fetchpatch {
-+      url = "https://github.com/systemd/systemd/commit/ab1aa6368a883bce88e3162fee2bea14aacedf23.patch";
-+      sha256 = "1b280l5jrjsg8qhsang199mpqjhkpix4c8bm3blknjnq9iv43add";
-+    })
-   ];
- 
-   postPatch = ''
+[nixlore: commit 17305d2df00f3200694a05bfd98bb589d70cb56f is a merge and has no patch of its own.]
