@@ -1,47 +1,33 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: XEmbed tray icons on MATE became broken
-Date: Fri, 07 May 2021 17:18:40 +0000
-Message-ID: <122053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] home-assistant: 2021.5.0 -> 2021.5.1
+Date: Fri, 07 May 2021 17:22:44 +0000
+Message-ID: <122054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122053
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122054
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-One of recent packages updates broke XEmbed tray icons on MATE, they lost transparency and have other graphical artifacts. SNI tray icons displayed by the same applet seem to work fine at the same time.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install MATE on NixOS unstable
-2. Probably nothing else?
+https://github.com/home-assistant/core/releases/tag/2021.5.1
 
-**Expected behavior**
-No graphical artifacts
+###### Things done
 
-**Screenshots**
-![изображение](https://user-images.githubusercontent.com/17829319/117485409-dd9cfa00-af57-11eb-80e1-d2e7909c8ac4.png)
-
-**Notify maintainers**
-@romildo
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.11.16-zen1, NixOS, 21.05pre-git (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - nixpkgs: `/run/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: mate.mate-panel
-# a list of nixos modules affected by the problem
-module: services.xserver.desktopManager.mate
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/122053
+GitHub: https://github.com/NixOS/nixpkgs/pull/122054
+base-commit: bd064d4d18dd8e025862512edc324ec86a875b47
