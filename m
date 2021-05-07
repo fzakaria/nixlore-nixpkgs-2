@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] routino: fix on darwin
-Date: Fri, 07 May 2021 10:45:29 +0000
-Message-ID: <121959.merged.1620384329@nixpkgs.nixlore.dev>
-In-Reply-To: <121959@nixpkgs.nixlore.dev>
-References: <121959@nixpkgs.nixlore.dev>
+Subject: Re: C compiler doesn't find xmmintrin.h on aarch64 when compiling haskellPackages.crc32c
+Date: Fri, 07 May 2021 10:45:39 +0000
+Message-ID: <122014.c834258758@nixpkgs.nixlore.dev>
+In-Reply-To: <122014@nixpkgs.nixlore.dev>
+References: <122014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121959
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122014#issuecomment-834258758
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edb9e32ff1efc186d5709339b1946ee29803b86d.
+Similar issue with `blake3`: <https://hydra.nixos.org/build/142559589/nixlog/1>
