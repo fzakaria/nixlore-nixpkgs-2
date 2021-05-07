@@ -1,57 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.netdisco: 2.8.2 -> 2.8.3
-Date: Fri, 07 May 2021 17:29:59 +0000
-Message-ID: <122012.c834640962@nixpkgs.nixlore.dev>
-In-Reply-To: <122012@nixpkgs.nixlore.dev>
-References: <122012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treefmt: 0.1.1 -> 0.2.0
+Date: Fri, 07 May 2021 17:30:10 +0000
+Message-ID: <122055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122012#issuecomment-834640962
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122055
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122012` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  39 packages built:
+update!
 
-- calibre
-- catt
-- cinnamon.warpinator
-- cura
-- curaLulzbot
-- dpt-rp1-py
-- expliot
-- gnomecast
-- home-assistant
-- home-assistant-cli
-- mkchromecast
-- octoprint
-- python38Packages.HAP-python
-- python38Packages.PyChromecast
-- python38Packages.aioesphomeapi
-- python38Packages.aiohomekit
-- python38Packages.devolo-home-control-api
-- python38Packages.libpurecool
-- python38Packages.libsoundtouch
-- python38Packages.netdisco
-- python38Packages.openwebifpy
-- python38Packages.pyatv
-- python38Packages.python-miio
-- python38Packages.pyvizio
-- python38Packages.webthing
-- python38Packages.zeroconf
-- python39Packages.HAP-python
-- python39Packages.PyChromecast
-- python39Packages.aioesphomeapi
-- python39Packages.devolo-home-control-api
-- python39Packages.libpurecool
-- python39Packages.libsoundtouch
-- python39Packages.netdisco
-- python39Packages.openwebifpy
-- python39Packages.pyatv
-- python39Packages.python-miio
-- python39Packages.pyvizio
-- python39Packages.webthing
-- python39Packages.zeroconf
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122055
+base-commit: e41af2b3e2aa992e589e48ef0ad3e642a0080ba3
