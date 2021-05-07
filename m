@@ -1,30 +1,17 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/check-hydra-by-maintainer: use `pkgs.hydra-check` from package set itself
-Date: Fri, 07 May 2021 17:39:50 +0000
-Message-ID: <122060.patch.acb7b55d925c@nixpkgs.nixlore.dev>
-In-Reply-To: <122060@nixpkgs.nixlore.dev>
-References: <122060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cagebreak: 1.7.0 -> 1.7.1
+Date: Fri, 07 May 2021 17:40:54 +0000
+Message-ID: <122059.c834647093@nixpkgs.nixlore.dev>
+In-Reply-To: <122059@nixpkgs.nixlore.dev>
+References: <122059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122060/commits/acb7b55d925c81648674eab9efe5fb55548fe6b3
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122059#issuecomment-834647093
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/check-hydra-by-maintainer.nix | 1 +
- 1 file changed, 1 insertion(+)
+Hello, @berbiche ! I have taken the liberty of removing the contrib output. It contained a single file with low impact.
 
-diff --git a/maintainers/scripts/check-hydra-by-maintainer.nix b/maintainers/scripts/check-hydra-by-maintainer.nix
-index cecf65ec66dc..326aae47f8c5 100644
---- a/maintainers/scripts/check-hydra-by-maintainer.nix
-+++ b/maintainers/scripts/check-hydra-by-maintainer.nix
-@@ -48,6 +48,7 @@ let
- in
- pkgs.stdenv.mkDerivation {
-   name = "nixpkgs-update-script";
-+  buildInputs = [ pkgs.hydra-check ];
-   buildCommand = ''
-     echo ""
-     echo "----------------------------------------------------------------"
+If there is some reason to split it, tell me and I will revert the last commit.
