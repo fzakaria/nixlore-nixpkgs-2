@@ -1,17 +1,31 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "queezle42" <queezle42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libsForQt5.qtfeedback: init at unstable-2018-09-03
-Date: Fri, 07 May 2021 08:52:40 +0000
-Message-ID: <121934.c834185120@nixpkgs.nixlore.dev>
-In-Reply-To: <121934@nixpkgs.nixlore.dev>
-References: <121934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zfs: Add defaultText for 'boot.zfs.package'-option
+Date: Fri, 07 May 2021 08:54:44 +0000
+Message-ID: <122001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121934#issuecomment-834185120
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122001
+X-GitHub-Login: queezle42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> useful for #121345
+I noticed that `boot.zfs.package` had a default value of `"zfs-user-2.0.4"`, which seemed very specific. Looking at the source shows that the value actually depends on `config.boot.zfs.enableUnstable`. This commit documents that by adding a `defaultText` attribute.
 
-And #108366, I put it directly into the Qt5 package sets there (https://github.com/NixOS/nixpkgs/pull/108366/commits/b3ee7558475d47907cc25124b850eac61bfeac34). Dunno if it fits better there or as a separate library.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122001
+base-commit: 63586475587d7e0e078291ad4b49b6f6a6885100
