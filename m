@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go1_16: 1.16.3 -> 1.16.4, go1_15: 1.15.11 -> 1.15.12
-Date: Fri, 07 May 2021 21:03:21 +0000
-Message-ID: <121951.merged.1620421401@nixpkgs.nixlore.dev>
-In-Reply-To: <121951@nixpkgs.nixlore.dev>
-References: <121951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zellij: 0.6.0 -> 0.8.0
+Date: Fri, 07 May 2021 21:09:03 +0000
+Message-ID: <121935.c834781491@nixpkgs.nixlore.dev>
+In-Reply-To: <121935@nixpkgs.nixlore.dev>
+References: <121935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121951
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121935#issuecomment-834781491
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a916ffbb2752be32b1d44cf40bed4dbc1974da62.
+Thanks @happysalada.
+
+Strange, a local build was successful, and now with 0.8.0 the failure is gone.
