@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fritzconnection: 1.4.2 -> 1.5.0
-Date: Fri, 07 May 2021 15:19:27 +0000
-Message-ID: <121434.c834514712@nixpkgs.nixlore.dev>
-In-Reply-To: <121434@nixpkgs.nixlore.dev>
-References: <121434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glcontext: init at 2.3.3 and add as moderngl dep
+Date: Fri, 07 May 2021 16:43:08 +0000
+Message-ID: <121439.c834611025@nixpkgs.nixlore.dev>
+In-Reply-To: <121439@nixpkgs.nixlore.dev>
+References: <121439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121434#issuecomment-834514712
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121439#issuecomment-834611025
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works after adding `pytest-mock`, reported at https://github.com/home-assistant/core/issues/50253.
+@fridelino Since this fixes an existing package, I think (once you've made all the changes you want, if any) it's appropriate to mention the ZHF issue to draw some attention to this PR.
