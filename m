@@ -1,68 +1,36 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] doptopenjdk: set CLASSPATH
-Date: Fri, 07 May 2021 18:00:31 +0000
-Message-ID: <122068.patch.5ec403bf3f28@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] libxkbcommon: 1.2.1 -> 1.3.0
+Date: Fri, 07 May 2021 18:00:32 +0000
+Message-ID: <122068.patch.42df1f8b9839@nixpkgs.nixlore.dev>
 In-Reply-To: <122068@nixpkgs.nixlore.dev>
 References: <122068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068/commits/5ec403bf3f289496bd5b3704cd5e32a32e4189f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068/commits/42df1f8b9839ff8a11d5bb29fde41f5255049572
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: #106716.
 ---
- .../compilers/adoptopenjdk-bin/jdk-darwin-base.nix           | 5 +++++
- .../compilers/adoptopenjdk-bin/jdk-linux-base.nix            | 5 +++++
- 2 files changed, 10 insertions(+)
+ pkgs/development/libraries/libxkbcommon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
-index 262e52c25217..71a55c68290c 100644
---- a/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
-+++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk-darwin-base.nix
-@@ -3,6 +3,7 @@
- { swingSupport ? true # not used for now
- , lib, stdenv
- , fetchurl
-+, setJavaClassPath
- }:
+diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
+index a4e1b125e644..b738089c853f 100644
+--- a/pkgs/development/libraries/libxkbcommon/default.nix
++++ b/pkgs/development/libraries/libxkbcommon/default.nix
+@@ -20,11 +20,11 @@
  
- let cpuName = stdenv.hostPlatform.parsed.cpu.name;
-@@ -30,7 +31,11 @@ let cpuName = stdenv.hostPlatform.parsed.cpu.name;
+ stdenv.mkDerivation rec {
+   pname = "libxkbcommon";
+-  version = "1.2.1";
++  version = "1.3.0";
  
-     ln -s $out/Contents/Home/* $out/
+   src = fetchurl {
+     url = "https://xkbcommon.org/download/${pname}-${version}.tar.xz";
+-    sha256 = "1cqzd4vd5jw3ghibmdqvy90mb1h8vvazc81bxgavk6sc0b9sfcz8";
++    sha256 = "0ysynzzgzd9jdrh1321r4bgw8wd5zljrlyn5y1a31g39xacf02bv";
+   };
  
-+    # Propagate the setJavaClassPath setup hook from the JDK so that
-+    # any package that depends on the JDK has $CLASSPATH set up
-+    # properly.
-     mkdir -p $out/nix-support
-+    printWords ${setJavaClassPath} > $out/nix-support/propagated-build-inputs
- 
-     # Set JAVA_HOME automatically.
-     cat <<EOF >> $out/nix-support/setup-hook
-diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
-index a433a2f13215..e304f67bd754 100644
---- a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
-+++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
-@@ -5,6 +5,7 @@
- , fetchurl
- , autoPatchelfHook
- , makeWrapper
-+, setJavaClassPath
- # minimum dependencies
- , alsaLib
- , fontconfig
-@@ -74,7 +75,11 @@ let result = stdenv.mkDerivation rec {
-     # https://github.com/NixOS/nixpkgs/issues/57733
-     find "$out" -name 'libfreetype.so*' -delete
- 
-+    # Propagate the setJavaClassPath setup hook from the JDK so that
-+    # any package that depends on the JDK has $CLASSPATH set up
-+    # properly.
-     mkdir -p $out/nix-support
-+    printWords ${setJavaClassPath} > $out/nix-support/propagated-build-inputs
- 
-     # Set JAVA_HOME automatically.
-     cat <<EOF >> "$out/nix-support/setup-hook"
+   outputs = [ "out" "dev" "doc" ];
