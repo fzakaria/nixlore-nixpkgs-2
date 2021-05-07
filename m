@@ -1,59 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xjobs: init at 20200726
-Date: Fri, 07 May 2021 08:39:24 +0000
-Message-ID: <121999.c834176677@nixpkgs.nixlore.dev>
-In-Reply-To: <121999@nixpkgs.nixlore.dev>
-References: <121999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.graphite-web: fix build
+Date: Fri, 07 May 2021 08:49:19 +0000
+Message-ID: <121921.rc628039720@nixpkgs.nixlore.dev>
+In-Reply-To: <121921.patch.955cf497adbc@nixpkgs.nixlore.dev>
+References: <121921@nixpkgs.nixlore.dev> <121921.patch.955cf497adbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121999#issuecomment-834176677
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121921#discussion_r628039720
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121999` at 9956e14e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/graphite-web/default.nix b/pkgs/development/python-modules/graphite-web/default.nix
+> @@ -28,6 +28,12 @@ buildPythonPackage rec {
+>      ./update-django-tagging.patch
+>    ];
+> 
+> +  postPatch = ''
+> +    # https://github.com/graphite-project/graphite-web/pull/2701
+> +    substituteInPlace setup.py \
+> +      --replace 'scandir' 'scandir; python_version < "3.5"'
 
-  1 package built successfully:
+Hi,
 
-- xjobs
+This looks good. I just fear that when your MR lands upstream, this substitute will still match and produce a bad substitution.
 
-  3 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/misc/xjobs/default.nix:27:3:
+Maybe something like this could prevent this:
+```sh
+substituteInPlace setup.py \
+  --replace "'scandir'" "'scandir; python < \"3.5\"'"
 ```
-   |
-27 |   installPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
-
-Near pkgs/tools/misc/xjobs/default.nix:23:3:
-```
-   |
-23 |   checkPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/misc/xjobs/default.nix:37:5:
-```
-   |
-37 |     license = licenses.gpl2;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 121999` at 6507851b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- xjobs
