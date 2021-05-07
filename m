@@ -1,32 +1,33 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.spidev: set platforms to linux only
-Date: Fri, 07 May 2021 19:35:45 +0000
-Message-ID: <122091.patch.74fecec74d1b@nixpkgs.nixlore.dev>
-In-Reply-To: <122091@nixpkgs.nixlore.dev>
-References: <122091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloc: 1.88 -> 1.90
+Date: Fri, 07 May 2021 19:36:22 +0000
+Message-ID: <122092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122091/commits/74fecec74d1b62bffbe5cb9acbb90d26052dbb9c
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122092
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The module interfaces with the linux kernel and its sysfs, so it is
-unsupported on anything but Linux.
----
- pkgs/development/python-modules/spidev/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/spidev/default.nix b/pkgs/development/python-modules/spidev/default.nix
-index 0d0fd582363e..90ca839bc1e0 100644
---- a/pkgs/development/python-modules/spidev/default.nix
-+++ b/pkgs/development/python-modules/spidev/default.nix
-@@ -19,6 +19,7 @@ buildPythonPackage rec {
-     description = "Python bindings for Linux SPI access through spidev";
-     license = licenses.mit;
-     maintainers = with maintainers; [ hexa ];
-+    platforms = platforms.linux;
-   };
- 
- }
+Version bump
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122092
+base-commit: 87f9307b94ac24724f6b4330d7ed570812025c42
