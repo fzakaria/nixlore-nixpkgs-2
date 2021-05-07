@@ -1,23 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igraph: don't enable LTO on darwin
-Date: Fri, 07 May 2021 19:29:39 +0000
-Message-ID: <122058.rc628459728@nixpkgs.nixlore.dev>
-In-Reply-To: <122058.rc628435100@nixpkgs.nixlore.dev>
-References: <122058@nixpkgs.nixlore.dev> <122058.rc628435100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mirakurun: add polkit rule for smart card access
+Date: Fri, 07 May 2021 19:30:43 +0000
+Message-ID: <122066.c834720309@nixpkgs.nixlore.dev>
+In-Reply-To: <122066@nixpkgs.nixlore.dev>
+References: <122066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122058#discussion_r628459728
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122066#issuecomment-834720309
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/igraph/default.nix b/pkgs/development/libraries/igraph/default.nix
-> @@ -86,7 +86,7 @@ stdenv.mkDerivation rec {
->  
->    preCheck = ''
->      # needed to find libigraph.so
-> -    export LD_LIBRARY_PATH="$PWD/src"
-> +    export LD_LIBRARY_PATH="${lib.getLib blas}/lib:$PWD/src"
-
-Integrated.
+@wakira Could you test if this fixes your issue?
