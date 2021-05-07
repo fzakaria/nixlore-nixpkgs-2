@@ -1,23 +1,31 @@
-From: "shlok" <shlok@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.streamly-archive: unbreak
-Date: Fri, 07 May 2021 13:13:45 +0000
-Message-ID: <122023.rc628199934@nixpkgs.nixlore.dev>
-In-Reply-To: <122023.rc628193738@nixpkgs.nixlore.dev>
-References: <122023@nixpkgs.nixlore.dev> <122023.rc628193738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskell.compiler: misc cleanups for hydra aarch64 builds
+Date: Fri, 07 May 2021 13:15:49 +0000
+Message-ID: <122026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122023#discussion_r628199934
-X-GitHub-Login: shlok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122026
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1867,4 +1867,7 @@ self: super: {
->    # https://github.com/travitch/haggle/issues/4
->    haggle = doJailbreak super.haggle;
->  
-> +  # Pass the correct libarchive into the package.
-> +  streamly-archive = super.streamly-archive.override { archive = pkgs.libarchive; };
+###### Motivation for this change
 
-Thanks; I have moved the override.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122026
+base-commit: 7ea6fae80235106e53fbda1cdc7845fe6778381f
