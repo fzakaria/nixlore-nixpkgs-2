@@ -1,23 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.monty: add missing pydanctic and tqdm dependencies
-Date: Fri, 07 May 2021 21:44:15 +0000
-Message-ID: <122097.rc628551455@nixpkgs.nixlore.dev>
-In-Reply-To: <122097.rc628483597@nixpkgs.nixlore.dev>
-References: <122097@nixpkgs.nixlore.dev> <122097.rc628483597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] masterpdfeditor: fix url
+Date: Fri, 07 May 2021 21:46:15 +0000
+Message-ID: <122102.merged.1620423975@nixpkgs.nixlore.dev>
+In-Reply-To: <122102@nixpkgs.nixlore.dev>
+References: <122102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122097#discussion_r628551455
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122102
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/monty/default.nix b/pkgs/development/python-modules/monty/default.nix
-> @@ -27,14 +29,7 @@ buildPythonPackage rec {
->    };
->  
->    checkInputs = [ lsof nose numpy msgpack coverage coveralls pymongo];
-
-https://github.com/materialsvirtuallab/monty/search?q=tqdm
-
-tqdm is used outside of tests.
+Merged into release-20.09 as ead1fde35bba2371c06b32f474cc4ae765bc478b.
