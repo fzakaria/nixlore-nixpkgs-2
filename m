@@ -1,34 +1,38 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] Deterministic stdenv (#120775)
-Date: Fri, 07 May 2021 17:59:48 +0000
-Message-ID: <122068.patch.17a8c9c4bfd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] kube3d: 4.4.2 -> 4.4.3
+Date: Fri, 07 May 2021 17:59:49 +0000
+Message-ID: <122068.patch.39805ad19ccb@nixpkgs.nixlore.dev>
 In-Reply-To: <122068@nixpkgs.nixlore.dev>
 References: <122068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068/commits/17a8c9c4bfd9042b92b1d07d638a3dc1157b11d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068/commits/39805ad19ccb2b89ed2382a0fe98dfb802bb599c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Atemu <atemu.main@gmail.com>
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/top-level/all-packages.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/networking/cluster/kube3d/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 13a25f865207..328358c6e90a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10320,6 +10320,9 @@ in
-   gcc9Stdenv = overrideCC gccStdenv buildPackages.gcc9;
-   gcc10Stdenv = overrideCC gccStdenv buildPackages.gcc10;
+diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
+index decb586045d7..1265448fc61d 100644
+--- a/pkgs/applications/networking/cluster/kube3d/default.nix
++++ b/pkgs/applications/networking/cluster/kube3d/default.nix
+@@ -2,13 +2,13 @@
  
-+  # This is not intended for use in nixpkgs but for providing a faster-running
-+  # compiler to nixpkgs users by building gcc with reproducibility-breaking
-+  # profile-guided optimizations
-   fastStdenv = overrideCC gccStdenv (wrapNonDeterministicGcc gccStdenv buildPackages.gcc10);
+ buildGoModule rec {
+   pname = "kube3d";
+-  version = "4.4.2";
++  version = "4.4.3";
  
-   wrapCCMulti = cc:
+   src = fetchFromGitHub {
+     owner = "rancher";
+     repo = "k3d";
+     rev = "v${version}";
+-    sha256 = "sha256-6BDetNPWyAVZOsnCWs90HljVpfUlAytFDPQ/SqPxwgg=";
++    sha256 = "sha256-G8oaJtfsbSi5WaJobxUpNu9DchHfzbkpPvq23GYM99s=";
+   };
+ 
+   vendorSha256 = null;
