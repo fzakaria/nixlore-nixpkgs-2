@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.atlassian-python-api: switch to fetching from GitHub
+Subject: Re: [PATCH 0/1] python3Packages.cvxpy: fix Darwin build
 Date: Fri, 07 May 2021 22:15:44 +0000
-Message-ID: <122094.r654902635@nixpkgs.nixlore.dev>
-In-Reply-To: <122094@nixpkgs.nixlore.dev>
-References: <122094@nixpkgs.nixlore.dev>
+Message-ID: <122100.r654902636@nixpkgs.nixlore.dev>
+In-Reply-To: <122100@nixpkgs.nixlore.dev>
+References: <122100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122094#pullrequestreview-654902635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122100#pullrequestreview-654902636
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,6 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 122094 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.atlassian-python-api
-- python39Packages.atlassian-python-api
+Result of nixpkgs-review pr 122100 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
