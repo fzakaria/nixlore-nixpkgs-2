@@ -1,30 +1,32 @@
-From: "Nicolas Berbiche" <nicolas@normie.dev>
+From: "alekna" <alekna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wayst: add meta.mainProgram
-Date: Fri, 07 May 2021 19:52:26 +0000
-Message-ID: <122098.patch.3d264a88d111@nixpkgs.nixlore.dev>
-In-Reply-To: <122098@nixpkgs.nixlore.dev>
-References: <122098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/docker: ensure ipv4 forwarding is enabled
+Date: Fri, 07 May 2021 19:55:21 +0000
+Message-ID: <122099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122098/commits/3d264a88d11153bde285ac27fafadbc1976bde3a
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122099
+X-GitHub-Login: alekna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/terminal-emulators/wayst/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+Fixes #118656
 
-diff --git a/pkgs/applications/terminal-emulators/wayst/default.nix b/pkgs/applications/terminal-emulators/wayst/default.nix
-index c26a46c4a3b8..c6f39effed62 100644
---- a/pkgs/applications/terminal-emulators/wayst/default.nix
-+++ b/pkgs/applications/terminal-emulators/wayst/default.nix
-@@ -83,6 +83,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "A simple terminal emulator";
-+    mainProgram = "wayst";
-     homepage = "https://github.com/91861/wayst";
-     license = licenses.mit;
-     platforms = platforms.linux;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122099
+base-commit: b65155098b6720bec7a54d469fd7cfde3152296f
