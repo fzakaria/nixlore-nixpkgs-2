@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_3.38_=E2=86=92_40?=
-Date: Fri, 07 May 2021 10:13:11 +0000
-Message-ID: <117081.merged.1620382391@nixpkgs.nixlore.dev>
-In-Reply-To: <117081@nixpkgs.nixlore.dev>
-References: <117081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] spidermonkey_1_8_5: drop
+Date: Fri, 07 May 2021 16:55:50 +0000
+Message-ID: <117094.merged.1620406550@nixpkgs.nixlore.dev>
+In-Reply-To: <117094@nixpkgs.nixlore.dev>
+References: <117094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117081
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117094
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9468b073267c9159d79b89686fabd09367f74ac3.
+Merged into master as cd609e7a1c48e324c1779a6845ef0f7e6face24e.
