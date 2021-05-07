@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vorta: add borgbackup to $PATH
-Date: Fri, 07 May 2021 14:38:39 +0000
-Message-ID: <122018.r654530577@nixpkgs.nixlore.dev>
-In-Reply-To: <122018@nixpkgs.nixlore.dev>
-References: <122018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.streamly-archive: unbreak
+Date: Fri, 07 May 2021 14:39:44 +0000
+Message-ID: <122023.c834466963@nixpkgs.nixlore.dev>
+In-Reply-To: <122023@nixpkgs.nixlore.dev>
+References: <122023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122018#pullrequestreview-654530577
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122023#issuecomment-834466963
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@shlok Thank you for testing the script!
 
-diff LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Huh, that seems worth investigating. Do you think it would be smart to set that variable in the beginning of the script to prevent this from happening for other users?
