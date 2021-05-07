@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging] tracker: 3.0.3 -> 3.1.1
-Date: Fri, 07 May 2021 14:29:21 +0000
-Message-ID: <118365.c834455828@nixpkgs.nixlore.dev>
-In-Reply-To: <118365@nixpkgs.nixlore.dev>
-References: <118365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] mate: update packages
+Date: Fri, 07 May 2021 15:53:45 +0000
+Message-ID: <118367.c834562508@nixpkgs.nixlore.dev>
+In-Reply-To: <118367@nixpkgs.nixlore.dev>
+References: <118367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118365#issuecomment-834455828
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118367#issuecomment-834562508
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Am I the one who experience such a bug after upgrade?
+> ![изображение](https://user-images.githubusercontent.com/17829319/117358314-863e5180-aea5-11eb-930a-c65652641ce1.png)
 
-https://discourse.nixos.org/t/cannot-make-nixpkgs-overlays-work-with-environment-systempackages/12948/2
+I am also experiencing problems with the icons on the notification area of the mate panel.
+
+I have verified on my system that the issue persists even after reverting this PR. Therefore I think the issue was not introduced by this PR.
