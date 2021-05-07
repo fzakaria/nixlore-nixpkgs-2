@@ -1,37 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyclimacell: 0.18.0 -> 0.18.2
-Date: Fri, 07 May 2021 14:56:10 +0000
-Message-ID: <122036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyclimacell: 0.18.0 -> 0.18.2
+Date: Fri, 07 May 2021 14:56:11 +0000
+Message-ID: <122036.patch.1b950bab2b06@nixpkgs.nixlore.dev>
+In-Reply-To: <122036@nixpkgs.nixlore.dev>
+References: <122036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122036/commits/1b950bab2b060f5f401a26443e3e19ba07903cd4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.18.2
-
-Change log: no change log available
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/50200
-- Target Home Assistant release: 2021.5.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122036
-base-commit: cbfd088d28e2b4b1d44a126823ae55c6a463e3dd
+ pkgs/development/python-modules/pyclimacell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyclimacell/default.nix b/pkgs/development/python-modules/pyclimacell/default.nix
+index c9eb0f0353f6..7f5703585c43 100644
+--- a/pkgs/development/python-modules/pyclimacell/default.nix
++++ b/pkgs/development/python-modules/pyclimacell/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyclimacell";
+-  version = "0.18.0";
++  version = "0.18.2";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "raman325";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0pxlh3lwd1az6v7vbaz9kv6ngqxf34iddp7vr0d0p8apbvinwrha";
++    sha256 = "sha256-jWHjnebg4Aar48gid7bB7XYXOQtSqbmVmASsZd0YoPc=";
+   };
+ 
+   propagatedBuildInputs = [
