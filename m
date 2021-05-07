@@ -1,42 +1,42 @@
-From: "David Terry" <me@xwvvvvwx.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turbo-geth: 2021.04.05 -> 2021.05.01
-Date: Fri, 07 May 2021 10:50:54 +0000
-Message-ID: <122015.patch.f457a68867d3@nixpkgs.nixlore.dev>
-In-Reply-To: <122015@nixpkgs.nixlore.dev>
-References: <122015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: fix cargoSha256/cargoHash
+Date: Fri, 07 May 2021 11:03:39 +0000
+Message-ID: <122016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122015/commits/f457a68867d3844afca25df349c5702fa9c2d6c4
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122016
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/turbo-geth.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/blockchains/turbo-geth.nix b/pkgs/applications/blockchains/turbo-geth.nix
-index a43feff97a3a..1c3b816750e5 100644
---- a/pkgs/applications/blockchains/turbo-geth.nix
-+++ b/pkgs/applications/blockchains/turbo-geth.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "turbo-geth";
--  version = "2021.04.05";
-+  version = "2021.05.01";
- 
-   src = fetchFromGitHub {
-     owner = "ledgerwatch";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-RTPNJASNFyZ6tDJj0WOqALyxRsOLJzPy0qA1c2sSxys=";
-+    sha256 = "sha256-zvxtBK0/6fShxAZfU4gTV0XiP6TzhKFNsADSZA9gv0Y=";
-   };
- 
--  vendorSha256 = "01c7lb6n00ws60dfybir0z5dbn6h68p5s4hbq0ga2g7drf3l3y0p";
-+  vendorSha256 = "0c8p6djs0zcci8sh4zgzky89155mr4cfqlax025618x8vngrsxf2";
-   runVend = true;
- 
-   subPackages = [
+Rust 1.50.0 incorporated a Cargo change (rust-lang/cargo#8937) in
+which cargo vendor erroneously changed permissions of vendored
+crates. This was fixed in Rust
+1.51.0 (rust-lang/cargo#9131). Unfortunately, this means that all
+cargoSha256/cargoHashes produced during the Rust 1.50.0 cycle are
+potentially broken.
+
+This change updates cargoSha256/cargoHash tree-wide.
+
+Fixes #121994.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122016
+base-commit: 3494be83655119b8e0550d6c92b71a8cbfe208d9
