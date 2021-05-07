@@ -1,21 +1,19 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/87] Update haskellPackages including a bump of Hackage and Stackage pin
-Date: Fri, 07 May 2021 11:07:08 +0000
-Message-ID: <121627.c834273885@nixpkgs.nixlore.dev>
-In-Reply-To: <121627@nixpkgs.nixlore.dev>
-References: <121627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 12.0.4 -> 13.0.0
+Date: Fri, 07 May 2021 11:11:08 +0000
+Message-ID: <121985.r654344644@nixpkgs.nixlore.dev>
+In-Reply-To: <121985@nixpkgs.nixlore.dev>
+References: <121985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121627#issuecomment-834273885
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121985#pullrequestreview-654344644
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A heads up for anyone interested. There has been the new release of haskell-language-server which is not part of this PR.
+Approved.
 
-So my plan for the next 7 days:
+The tests pass and upgrading an instance to it worked well in my manual testing.
 
-1. Merge this PR soon.
-2. Quickly stabilize a next PR with new hls and merge it.
-3. Hopefully by that point https://github.com/NixOS/nixpkgs/pull/121839 is merged. Because I would like to do a full let’s try to build all packages and then mark everything remaining broken sweep.
+Reviewed-by: talyz <talyz@users.noreply.github.com>
