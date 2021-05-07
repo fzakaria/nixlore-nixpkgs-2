@@ -1,45 +1,34 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cagebreak: merge contrib output with regular output
-Date: Fri, 07 May 2021 17:38:41 +0000
-Message-ID: <122059.patch.9309f19ea26d@nixpkgs.nixlore.dev>
-In-Reply-To: <122059@nixpkgs.nixlore.dev>
-References: <122059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/check-hydra-by-maintainer: use `pkgs.hydra-check` from package set itself
+Date: Fri, 07 May 2021 17:39:49 +0000
+Message-ID: <122060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122059/commits/9309f19ea26d2824d404c83687f7325e6578aad2
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122060
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/cagebreak/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/cagebreak/default.nix b/pkgs/applications/window-managers/cagebreak/default.nix
-index 260d94fd80a2..d88bc0cdbdfe 100644
---- a/pkgs/applications/window-managers/cagebreak/default.nix
-+++ b/pkgs/applications/window-managers/cagebreak/default.nix
-@@ -53,11 +53,6 @@ stdenv.mkDerivation rec {
-     wlroots
-   ];
- 
--  outputs = [
--    "out"
--    "contrib"
--  ];
--
-   mesonFlags = [
-     "-Dman-pages=true"
-     "-Dversion_override=${version}"
-@@ -70,8 +65,8 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postInstall = ''
--    install -d $contrib/share/cagebreak/
--    install -m644 $src/examples/config $contrib/share/cagebreak/
-+    install -d $out/share/cagebreak/
-+    install -m644 $src/examples/config $out/share/cagebreak/
-   '';
- 
-   postFixup = lib.optionalString withXwayland ''
+###### Motivation for this change
+
+Helpful so that one doesn't have to install it on their own for instance.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122060
+base-commit: 2b1cc5092e0ef6cfa7e0a5a10443550749de8500
