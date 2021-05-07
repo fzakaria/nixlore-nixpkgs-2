@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 21.05
-Date: Fri, 07 May 2021 17:40:49 +0000
-Message-ID: <122042.c834647052@nixpkgs.nixlore.dev>
-In-Reply-To: <122042@nixpkgs.nixlore.dev>
-References: <122042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.Markups: disable some failing tests
+Date: Fri, 07 May 2021 17:47:51 +0000
+Message-ID: <122038.rc628400818@nixpkgs.nixlore.dev>
+In-Reply-To: <122038.rc628394758@nixpkgs.nixlore.dev>
+References: <122038@nixpkgs.nixlore.dev> <122038.rc628394758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122042#issuecomment-834647052
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122038#discussion_r628400818
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/release-engineers would you all be okay with me changing the wording to have you all pinged for each ZHF PR. I don't want to overload individuals
+> diff --git a/pkgs/development/python-modules/Markups/default.nix b/pkgs/development/python-modules/Markups/default.nix
+> @@ -16,9 +17,16 @@ buildPythonPackage rec {
+> [...]
+>    };
+>  
+> -  checkInputs = [ markdown docutils pygments ];
+>    propagatedBuildInputs = [ python-markdown-math ];
+>  
+> +  checkInputs = [ pytestCheckHook markdown docutils pygments ];
+> +  disabledTests = [
+> +    # these tests fail on the current version
+
+@SuperSandro2000 Did you look into these tests?
