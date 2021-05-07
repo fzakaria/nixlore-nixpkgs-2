@@ -1,29 +1,31 @@
-From: "fortuneteller2k" <lythe1107@gmail.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kile-wl: add meta.mainProgram
-Date: Fri, 07 May 2021 12:14:10 +0000
-Message-ID: <122021.patch.55619fd85e25@nixpkgs.nixlore.dev>
-In-Reply-To: <122021@nixpkgs.nixlore.dev>
-References: <122021@nixpkgs.nixlore.dev>
+Subject: Re: C compiler doesn't find xmmintrin.h on aarch64 when compiling haskellPackages.crc32c
+Date: Fri, 07 May 2021 12:15:41 +0000
+Message-ID: <122014.c834321871@nixpkgs.nixlore.dev>
+In-Reply-To: <122014@nixpkgs.nixlore.dev>
+References: <122014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122021/commits/55619fd85e25e193507629fa0f2f16ec8aadc8a6
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122014#issuecomment-834321871
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/kile-wl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+FYI, it does appear that `crc32c` supports ARM, so it should work, in theory. The only mention of `xmmintrin.h` is in that `crc32c_prefetch.h` file here:
 
-diff --git a/pkgs/applications/misc/kile-wl/default.nix b/pkgs/applications/misc/kile-wl/default.nix
-index 333f008fedc1..479c5bf1d8d1 100644
---- a/pkgs/applications/misc/kile-wl/default.nix
-+++ b/pkgs/applications/misc/kile-wl/default.nix
-@@ -22,5 +22,6 @@ rustPlatform.buildRustPackage rec {
-     license = licenses.mit;
-     platforms = platforms.linux; # It's meant for river, a wayland compositor
-     maintainers = with maintainers; [ fortuneteller2k ];
-+    mainProgram = "kile";
-   };
- }
+https://github.com/leptonyu/crc32c/blob/0e9e5559553b5cae8d71e0bec4fd8bc22a86f2c1/include/crc32c_prefetch.h#L18
+
+So if you could figure out why it's trying to include that file (and why `HAVE_MM_PREFETCH` is defined) you could probably get it working on `aarch64-linux`.
+
+ref:
+
+https://github.com/leptonyu/crc32c/blob/0e9e5559553b5cae8d71e0bec4fd8bc22a86f2c1/crc32c_config.h#L15
+https://github.com/leptonyu/crc32c/blob/master/include/crc32c_arm64_linux_check.h
+https://github.com/leptonyu/crc32c/blob/master/include/crc32c_arm64.h
+
+Here is the bit of Cabal that seems relevant:
+
+https://github.com/leptonyu/crc32c/blob/0e9e5559553b5cae8d71e0bec4fd8bc22a86f2c1/crc32c.cabal#L55
+
+Are you trying to cross-compile this package, by any chance?
