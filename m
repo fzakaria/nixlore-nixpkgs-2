@@ -1,36 +1,44 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pykerberos: 1.2.1 -> 1.2.3.dev0
-Date: Fri, 07 May 2021 22:10:33 +0000
-Message-ID: <122119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pykerberos: 1.2.1 -> 1.2.3.dev0
+Date: Fri, 07 May 2021 22:10:34 +0000
+Message-ID: <122119.patch.0e6309da09fb@nixpkgs.nixlore.dev>
+In-Reply-To: <122119@nixpkgs.nixlore.dev>
+References: <122119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122119/commits/0e6309da09fb4d0e62f5ed2c9f1379cbf6c39301
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-1. Noticed requests-kerberos failing: https://nix-cache.s3.amazonaws.com/log/l5apq8lx0zaag6d109xsmsg2w1msiadk-python3.8-requests-kerberos-0.12.0.drv
-2. The bug was actually in pykerberos, https://github.com/02strich/pykerberos/issues/37.
-3. Upgraded to the latest pypi release to fix, and added an import check
-
-ZHF: #122042
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122119
-base-commit: 958855d30c43bd73ed863b98bfae513729afff20
+ pkgs/development/python-modules/pykerberos/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pykerberos/default.nix b/pkgs/development/python-modules/pykerberos/default.nix
+index 13d7a4fd2483..fd4c0088b08c 100644
+--- a/pkgs/development/python-modules/pykerberos/default.nix
++++ b/pkgs/development/python-modules/pykerberos/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pykerberos";
+-  version = "1.2.1";
++  version = "1.2.3.dev0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0v47p840myqgc7hr4lir72xshcfpa0w8j9n077h3njpqyn6wlbag";
++    sha256 = "17zjiw6rqgfic32px86qls1i3z7anp15dgb3sprbdvywy98alryn";
+   };
+ 
+   nativeBuildInputs = [ krb5 ]; # for krb5-config
+@@ -15,6 +15,7 @@ buildPythonPackage rec {
+ 
+   # there are no tests
+   doCheck = false;
++  pythonImportsCheck = [ "kerberos" ];
+ 
+   meta = with lib; {
+     description = "High-level interface to Kerberos";
