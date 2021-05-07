@@ -1,35 +1,47 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestions from code review
-Date: Fri, 07 May 2021 01:33:58 +0000
-Message-ID: <121971.patch.8e1c42f74d33@nixpkgs.nixlore.dev>
-In-Reply-To: <121971@nixpkgs.nixlore.dev>
-References: <121971@nixpkgs.nixlore.dev>
+Subject: 21.05 Feature Freeze
+Date: Fri, 07 May 2021 01:36:00 +0000
+Message-ID: <121972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121971/commits/8e1c42f74d3342f3170b322b198d428fb98f9a69
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121972
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/fioctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Pinging all language, framework, and ecosystem owners to consolidate feature freeze items for the 21.05 release.
 
-diff --git a/pkgs/tools/admin/fioctl/default.nix b/pkgs/tools/admin/fioctl/default.nix
-index dab461db1095..c27b18ac6d5d 100644
---- a/pkgs/tools/admin/fioctl/default.nix
-+++ b/pkgs/tools/admin/fioctl/default.nix
-@@ -8,10 +8,10 @@ buildGoModule rec {
-     owner = "foundriesio";
-     repo = "fioctl";
-     rev = "v${version}";
--    sha256 = "sha256:1mm62piih7x2886wpgqd8ks22vpmrjgxs4alskiqz61bgshks9vw";
-+    sha256 = "1mm62piih7x2886wpgqd8ks22vpmrjgxs4alskiqz61bgshks9vw";
-   };
- 
--  vendorSha256 = "sha256:170z5a1iwwcpz890nficqnz7rr7yzdxr5jx9pa7s31z17lr8kbz9";
-+  vendorSha256 = "170z5a1iwwcpz890nficqnz7rr7yzdxr5jx9pa7s31z17lr8kbz9";
- 
-   runVend = true;
- 
+Please mention any items you see blocking the 21.05 release in your given domains. The branch off date will be the on the 21st of May. So there is still some time to address these items.
+
+Nix/nix-cli ecosystem: @edolstra @grahamc @nbp @Profpatsch
+Mobile: @samueldr
+Nixos Modules / internals : @Infinisil @matthewbauer @Ericson2314 @orivej
+Nixos tests: @tfc
+Marketing: @garbas 
+
+Emacs: @adisbladis
+Erlang: @gleber @NixOS/beam 
+Go: @kalbasit @Mic92 @zowoq
+Haskell: @NixOS/haskell  
+Python: @FRidh
+Perl: @stigtsp
+php: @NixOS/php
+Ruby: @alyssais
+rust: @bhipple @Mic92 @andir @LnL7
+
+Darwin: @NixOS/darwin-maintainers
+
+bazel: @mboes
+blockchains @mmahut
+podman: @NixOS/podman
+Gnome: @jtojnar @NixOS/gnome
+Qt / KDE: @ttuegel @NixOS/qt-kde 
+Postgres: @thoughtpolice
+
+in case I forgot anyone: @NixOS/nixpkgs-committers 
+
+Anyone is free to propose potential blockers, but I would ask that you remember that this is a volunteer organization. Unless someone is likely to "pick up" the work and address the concern in the coming weeks, please only state critical issues. Or if anyone is active in a given ecosystem and I did not mention them, then they are free to state that there's unlikely to be any concerns as well.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/121972
