@@ -1,36 +1,36 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_vulkan:_1.2.162.0_=E2=86=92_1.2.176.0?=
-Date: Fri, 07 May 2021 17:52:54 +0000
-Message-ID: <122061.rc628403676@nixpkgs.nixlore.dev>
-In-Reply-To: <122061.patch.9392457a75f6@nixpkgs.nixlore.dev>
-References: <122061@nixpkgs.nixlore.dev> <122061.patch.9392457a75f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-redis-lock: disable failing test
+Date: Fri, 07 May 2021 17:58:30 +0000
+Message-ID: <122067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122061#discussion_r628403676
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122067
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
-> @@ -1,23 +1,22 @@
-> [...]
->      repo = "Vulkan-Loader";
->      rev = "sdk-${version}";
-> -    sha256 = "0w9i2pliw4ccmjyfzff4i2f3hxwsfd54jg7ahv2v634qmx59bsbi";
-> +    sha256 = "0b0gn4p1nz4m1lmfm8hf8xyw2fkk6c7iq6c9lg57i8z0l8crwa57";
->    };
->  
-> -  nativeBuildInputs = [ pkg-config cmake ];
-> -  buildInputs = [ python3 xlibsWrapper libxcb libXrandr libXext wayland ];
 
-I replaced `xlibsWrapper` with `libX11` in these Vulkan projects. `xlibsWrapper` includes additional unnecessary dependencies. See: https://github.com/MetaDark/nixpkgs/blob/b392cbe6fca6e3760cba470d0865c2e6e30f824a/pkgs/top-level/all-packages.nix#L18133-L18139:
-```nix
-  # Avoid using this. It isn't really a wrapper anymore, but we keep the name.
-  xlibsWrapper = callPackage ../development/libraries/xlibs-wrapper {
-    packages = [
-      freetype fontconfig xorg.xorgproto xorg.libX11 xorg.libXt
-      xorg.libXft xorg.libXext xorg.libSM xorg.libICE
-    ];
-  };
-```
+###### Motivation for this change
+
+https://github.com/ionelmc/python-redis-lock/issues/86
+
+ZHF: #122042
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122067
+base-commit: 4f09b04320acc96ee773f3faac590b850567022d
