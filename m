@@ -1,8 +1,8 @@
 From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tensorflow-haskell: Unbreak / update to Tensorflow 2.4
-Date: Fri, 07 May 2021 21:55:27 +0000
-Message-ID: <119411.closed.1620424527@nixpkgs.nixlore.dev>
+Date: Fri, 07 May 2021 22:23:37 +0000
+Message-ID: <119411.reopened.1620426217@nixpkgs.nixlore.dev>
 In-Reply-To: <119411@nixpkgs.nixlore.dev>
 References: <119411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
