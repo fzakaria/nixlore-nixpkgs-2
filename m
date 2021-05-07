@@ -1,30 +1,35 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] netbsd.libcurses: fix build
-Date: Fri, 07 May 2021 18:00:00 +0000
-Message-ID: <122068.patch.f27de651fd13@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] systemd: fix build
+Date: Fri, 07 May 2021 18:00:01 +0000
+Message-ID: <122068.patch.a7dd5ca90f1f@nixpkgs.nixlore.dev>
 In-Reply-To: <122068@nixpkgs.nixlore.dev>
 References: <122068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068/commits/f27de651fd1370fa1bac906a48e13ade6db38c92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068/commits/a7dd5ca90f1ffbee6033bc4d65e9d43e9a956bb4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/bsd/netbsd/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/os-specific/linux/systemd/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index ae5091a6a49e..c6e4d0c95fde 100644
---- a/pkgs/os-specific/bsd/netbsd/default.nix
-+++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -621,6 +621,7 @@ in lib.makeScopeWithSplicing
-     ] ++ lib.optional stdenv.isDarwin "-D__strong_alias(a,b)=";
-     propagatedBuildInputs = with self; compatIfNeeded;
-     MKDOC = "no"; # missing vfontedpr
-+    makeFlags = [ "LIBDO.terminfo=${self.libterminfo}/lib" ];
-     postPatch = lib.optionalString (!stdenv.isDarwin) ''
-       substituteInPlace printw.c \
-         --replace "funopen(win, NULL, __winwrite, NULL, NULL)" NULL \
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index bd7c646c9200..1971f6ad1c68 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -151,6 +151,12 @@ stdenv.mkDerivation {
+     ./0017-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
+     ./0018-logind-seat-debus-show-CanMultiSession-again.patch
+     ./0019-pkg-config-derive-prefix-from-prefix.patch
++
++    # Fix -Werror=format.
++    (fetchpatch {
++      url = "https://github.com/systemd/systemd/commit/ab1aa6368a883bce88e3162fee2bea14aacedf23.patch";
++      sha256 = "1b280l5jrjsg8qhsang199mpqjhkpix4c8bm3blknjnq9iv43add";
++    })
+   ];
+ 
+   postPatch = ''
