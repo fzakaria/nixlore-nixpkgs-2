@@ -1,47 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packaegs.sphinx-autobuild: add missing colorama dependency
-Date: Fri, 07 May 2021 19:24:33 +0000
-Message-ID: <122089.patch.80466be2512a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sphinx-autobuild: init from python3Packages.sphinx-autobuild
+Date: Fri, 07 May 2021 19:24:34 +0000
+Message-ID: <122089.patch.b672992e2c69@nixpkgs.nixlore.dev>
 In-Reply-To: <122089@nixpkgs.nixlore.dev>
 References: <122089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122089/commits/80466be2512a0694c1d472a4e3de26d5e4e1de12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122089/commits/b672992e2c6913801968d6b12e827e442ac08c36
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinx-autobuild/default.nix           | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/sphinx-autobuild/default.nix b/pkgs/development/python-modules/sphinx-autobuild/default.nix
-index 7d4629be50c7..379dbdd0b3da 100644
---- a/pkgs/development/python-modules/sphinx-autobuild/default.nix
-+++ b/pkgs/development/python-modules/sphinx-autobuild/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, colorama
- , sphinx
- , livereload
- }:
-@@ -14,10 +15,15 @@ buildPythonPackage rec {
-     sha256 = "de1ca3b66e271d2b5b5140c35034c89e47f263f2cd5db302c9217065f7443f05";
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a4b86795539a..3b61508448d1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17665,6 +17665,8 @@ in
  
--  propagatedBuildInputs = [ sphinx livereload ];
-+  propagatedBuildInputs = [
-+    colorama
-+    sphinx
-+    livereload
-+  ];
+   sphinx = with python3Packages; toPythonApplication sphinx;
  
-   # No tests included.
-   doCheck = false;
++  sphinx-autobuild = with python3Packages; toPythonApplication sphinx-autobuild;
 +
-   pythonImportsCheck = [ "sphinx_autobuild" ];
+   sphinx-serve = with python3Packages; toPythonApplication sphinx-serve;
  
-   meta = with lib; {
+   sphinxbase = callPackage ../development/libraries/sphinxbase { };
