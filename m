@@ -1,23 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: remove worldofpeace from meta.maintainers
-Date: Fri, 07 May 2021 13:19:54 +0000
-Message-ID: <121780.rc628204077@nixpkgs.nixlore.dev>
-In-Reply-To: <121780.rc626486577@nixpkgs.nixlore.dev>
-References: <121780@nixpkgs.nixlore.dev> <121780.rc626486577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.netdisco: 2.8.2 -> 2.8.3
+Date: Fri, 07 May 2021 13:32:22 +0000
+Message-ID: <122012.c834392605@nixpkgs.nixlore.dev>
+In-Reply-To: <122012@nixpkgs.nixlore.dev>
+References: <122012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121780#discussion_r628204077
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122012#issuecomment-834392605
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
-> @@ -266,5 +266,5 @@ in
->        } // mapAttrs' appConfigToINICompatible cfg.appConfig);
->    };
->  
-> -  meta.maintainers = with lib.maintainers; [ worldofpeace ];
-> +  meta.maintainers = with lib.maintainers; [ ];
+Related Home Assistant changes (as a reference for us):
 
-I see @7c6f434c: are you OK with that?
+- https://github.com/home-assistant/core/pull/50130
+- https://github.com/home-assistant/core/pull/50212
