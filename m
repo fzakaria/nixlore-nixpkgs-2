@@ -1,39 +1,29 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/32] kmenuedit: remove kdelibs4support dependency
-Date: Fri, 07 May 2021 14:21:13 +0000
-Message-ID: <122032.patch.9e59d5e67141@nixpkgs.nixlore.dev>
-In-Reply-To: <122032@nixpkgs.nixlore.dev>
-References: <122032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] base16-universal-manager: init at 1.0
+Date: Fri, 07 May 2021 14:21:14 +0000
+Message-ID: <121995.rc628249126@nixpkgs.nixlore.dev>
+In-Reply-To: <121995.patch.dab5fdee8171@nixpkgs.nixlore.dev>
+References: <121995@nixpkgs.nixlore.dev> <121995.patch.dab5fdee8171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122032/commits/9e59d5e671417a2ddea59f755d00b6416e4274c3
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121995#discussion_r628249126
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/plasma-5/kmenuedit.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/base16-universal-manager/default.nix b/pkgs/applications/misc/base16-universal-manager/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +    sha256 = "11kal7x0lajzydbc2cvbsix9ympinsiqzfib7dg4b3xprqkyb9zl";
+> +	};
+> +  vendorSha256 = "19rba689319w3wf0b10yafydyz01kqg8b051vnijcyjyk0khwvsk";
+> +  meta = with lib; {
+> +    description = "A universal manager to set base16 themes for any supported application";
+> +    homepage = "https://github.com/pinpox/base16-universal-manager";
+> +    license = licenses.mit;
+> +    maintainers = [ "Joakim Holm <joakimholm@protonmail.com>" ];
 
-diff --git a/pkgs/desktops/plasma-5/kmenuedit.nix b/pkgs/desktops/plasma-5/kmenuedit.nix
-index 016ea940d99b..c0cfebcdc0c2 100644
---- a/pkgs/desktops/plasma-5/kmenuedit.nix
-+++ b/pkgs/desktops/plasma-5/kmenuedit.nix
-@@ -1,7 +1,7 @@
- {
-   mkDerivation,
-   extra-cmake-modules, kdoctools,
--  kdbusaddons, kdelibs4support, khotkeys, ki18n, kiconthemes, kio, kxmlgui,
-+  kdbusaddons, khotkeys, ki18n, kiconthemes, kio, kxmlgui,
-   sonnet
- }:
- 
-@@ -9,6 +9,6 @@ mkDerivation {
-   name = "kmenuedit";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    kdbusaddons kdelibs4support khotkeys ki18n kiconthemes kio kxmlgui sonnet
-+    kdbusaddons khotkeys ki18n kiconthemes kio kxmlgui sonnet
-   ];
- }
+please add yourself to `maintainers/maintainer-list.nix`, commit that as its own commit, then rebase on top of that. 
+
+It should look like 33682a80a10a67866849325e5d2bbc9866a66689 if you need an example.
