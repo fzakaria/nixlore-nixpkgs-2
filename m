@@ -1,27 +1,33 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "ymeister" <ymeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] maintainers/scripts/haskell/hydra-report.hs: init
-Date: Fri, 07 May 2021 12:30:43 +0000
-Message-ID: <121713.rc628171525@nixpkgs.nixlore.dev>
-In-Reply-To: <121713.rc626405803@nixpkgs.nixlore.dev>
-References: <121713@nixpkgs.nixlore.dev> <121713.rc626405803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rss-bridge: 2020-11-10 -> 2021-04-25
+Date: Fri, 07 May 2021 12:32:37 +0000
+Message-ID: <122022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121713#discussion_r628171525
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122022
+X-GitHub-Login: ymeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/hydra-report.hs b/maintainers/scripts/haskell/hydra-report.hs
-> @@ -0,0 +1,233 @@
-> [...]
-> +   args <- getArgs
-> +   case args of
-> +      ["get-report"] -> getBuildReports
-> +      ["ping-maintainers"] -> printMaintainerPing
-> +      ["mark-broken-list"] -> printMarkBrokenList
-> +      _ -> putStrLn "Usage: get-report | ping-maintainers | mark-broken-list"
-> +
-> +reportFileName = "haskell-updates-build-report.json"
+###### Motivation for this change
 
-directory exports xdgDirectory and is bundled with ghc. So everything great here!
+https://github.com/RSS-Bridge/rss-bridge/releases/tag/2021-04-25
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122022
+base-commit: 51e20564dfa32a945c4d22e286b65812d9feeffb
