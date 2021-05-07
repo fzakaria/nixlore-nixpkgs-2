@@ -1,22 +1,31 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "L3afMe" <L3afMe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 21.05 Feature Freeze
-Date: Fri, 07 May 2021 11:46:54 +0000
-Message-ID: <121972.c834300916@nixpkgs.nixlore.dev>
-In-Reply-To: <121972@nixpkgs.nixlore.dev>
-References: <121972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] tsukae: init at unstable-2021-04-19
+Date: Fri, 07 May 2021 11:52:36 +0000
+Message-ID: <122020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121972#issuecomment-834300916
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122020
+X-GitHub-Login: L3afMe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to get [this](https://github.com/NixOS/nixpkgs/pull/119540) in, which fixes:
+###### Motivation for this change
 
-```
-nixos-rebuild switch --target-host monitor --build-host monitor --flake .#monitor
-don't know how to build these paths:
-  /nix/store/1km1lnysmjmbmad94l6bhm8v6x9xr9bm-nixos-system-monitor-20.09.20210123.a058d00
-error: path '/nix/store/1km1lnysmjmbmad94l6bhm8v6x9xr9bm-nixos-system-monitor-20.09.20210123.a058d00' does not exist and cannot be created
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122020
+base-commit: 958855d30c43bd73ed863b98bfae513729afff20
