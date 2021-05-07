@@ -1,24 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiomysql: fix dependency on PyMySQL
-Date: Fri, 07 May 2021 23:21:51 +0000
-Message-ID: <122126.rc628606580@nixpkgs.nixlore.dev>
-In-Reply-To: <122126.rc628599792@nixpkgs.nixlore.dev>
-References: <122126@nixpkgs.nixlore.dev> <122126.rc628599792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyvex: fix on darwin
+Date: Fri, 07 May 2021 23:21:57 +0000
+Message-ID: <122116.c834855892@nixpkgs.nixlore.dev>
+In-Reply-To: <122116@nixpkgs.nixlore.dev>
+References: <122116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122126#discussion_r628606580
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122116#issuecomment-834855892
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiomysql/default.nix b/pkgs/development/python-modules/aiomysql/default.nix
-> @@ -18,6 +19,13 @@ buildPythonPackage rec {
->      sha256 = "1qvy3phbsxp55161dnppjfx2m1kn82v0irc3xzqw0adfd81vaiad";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://github.com/aio-libs/aiomysql/commit/919b997a9de7f53d721af76762fba425e306531e.patch";
+Result of `nixpkgs-review pr 122116` at 8bdfc34a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Which is why I suggested adding the link to the pull request.
+  10 packages built successfully:
+
+- python38Packages.ailment
+- python38Packages.angr
+- python38Packages.angrop
+- python38Packages.cle
+- python38Packages.pyvex
+- python39Packages.ailment
+- python39Packages.angr
+- python39Packages.angrop
+- python39Packages.cle
+- python39Packages.pyvex
