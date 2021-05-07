@@ -1,24 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.runway-python: fix build, enable tests
-Date: Fri, 07 May 2021 18:57:00 +0000
-Message-ID: <122076.r654783769@nixpkgs.nixlore.dev>
-In-Reply-To: <122076@nixpkgs.nixlore.dev>
-References: <122076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igraph: don't enable LTO on darwin
+Date: Fri, 07 May 2021 18:58:39 +0000
+Message-ID: <122058.rc628440711@nixpkgs.nixlore.dev>
+In-Reply-To: <122058.rc628435100@nixpkgs.nixlore.dev>
+References: <122058@nixpkgs.nixlore.dev> <122058.rc628435100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122076#pullrequestreview-654783769
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122058#discussion_r628440711
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/igraph/default.nix b/pkgs/development/libraries/igraph/default.nix
+> @@ -86,7 +86,7 @@ stdenv.mkDerivation rec {
+>  
+>    preCheck = ''
+>      # needed to find libigraph.so
+> -    export LD_LIBRARY_PATH="$PWD/src"
+> +    export LD_LIBRARY_PATH="${lib.getLib blas}/lib:$PWD/src"
 
-LGTM
-
-Result of nixpkgs-review pr 122076 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.runway-python
-- python39Packages.runway-python
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Applied.
