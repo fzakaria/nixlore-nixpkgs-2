@@ -1,15 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] Merge staging-next into staging
-Date: Fri, 07 May 2021 17:59:08 +0000
-Message-ID: <122068.patch.655989d7b32f@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] btrfs-progs: 5.11 -> 5.11.1
+Date: Fri, 07 May 2021 17:59:09 +0000
+Message-ID: <122068.patch.8252d032c59a@nixpkgs.nixlore.dev>
 In-Reply-To: <122068@nixpkgs.nixlore.dev>
 References: <122068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068/commits/655989d7b32f8311bd77e0e0dab5d6cdd04ed07d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068/commits/8252d032c59a6e50b39dc7ba9e71ce618cc7a5a1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 655989d7b32f8311bd77e0e0dab5d6cdd04ed07d is a merge and has no patch of its own.]
+---
+ pkgs/tools/filesystems/btrfs-progs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
+index 0e135d41a4be..9a05a0d67fec 100644
+--- a/pkgs/tools/filesystems/btrfs-progs/default.nix
++++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "btrfs-progs";
+-  version = "5.11";
++  version = "5.11.1";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v${version}.tar.xz";
+-    sha256 = "sha256-1BlhsKkhYMgPiUrZoYgoIoicLh0ITL8+CLjCFKXPATc=";
++    sha256 = "sha256-46rMxHVuxOVQLLKp+Ftn1SiWZE9MPA+IprxZjHC96/4=";
+   };
+ 
+   nativeBuildInputs = [
