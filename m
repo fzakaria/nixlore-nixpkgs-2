@@ -1,33 +1,40 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.disable-unredirect: unstable-2021-01-17 -> unstable-2021-04-13
-Date: Fri, 07 May 2021 17:33:40 +0000
-Message-ID: <122056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.disable-unredirect: unstable-2021-01-17 -> unstable-2021-04-13
+Date: Fri, 07 May 2021 17:33:41 +0000
+Message-ID: <122056.patch.c94643ac4de8@nixpkgs.nixlore.dev>
+In-Reply-To: <122056@nixpkgs.nixlore.dev>
+References: <122056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122056/commits/c94643ac4de83a0f01281c270b84d13d0c2060b0
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Enables support for GNOME 40
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122056
-base-commit: f240b1f9aafed80b8beed88bde39a5b532b2603b
+ .../gnome/extensions/disable-unredirect/default.nix         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/extensions/disable-unredirect/default.nix b/pkgs/desktops/gnome/extensions/disable-unredirect/default.nix
+index 0a9145de3db3..166ab61565f8 100644
+--- a/pkgs/desktops/gnome/extensions/disable-unredirect/default.nix
++++ b/pkgs/desktops/gnome/extensions/disable-unredirect/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-extension-disable-unredirect";
+-  version = "unstable-2021-01-17";
++  version = "unstable-2021-04-13";
+ 
+   src = fetchFromGitHub {
+     owner = "kazysmaster";
+     repo = "gnome-shell-extension-disable-unredirect";
+-    rev = "2ecb2f489ea3316b77d04f03a0c885f322c67e79";
+-    sha256 = "1rjyrg8qya0asndxr7189a9npww0rcxk02wkxrxjy7fdp5m89p7y";
++    rev = "2a4c0e6a7a7a5f1aad9907ee2cf43d0725e10c19";
++    sha256 = "06hbyy20xz0bvzg0vs5w4092nyfpg372c86cdm1akcjm72m5sim9";
+   };
+ 
+   uuid = "unredirect@vaina.lt";
