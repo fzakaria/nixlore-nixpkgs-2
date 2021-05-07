@@ -1,23 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome: rename from gnome3
-Date: Fri, 07 May 2021 21:32:34 +0000
-Message-ID: <122107.rc628544141@nixpkgs.nixlore.dev>
-In-Reply-To: <122107.patch.cabf8b054974@nixpkgs.nixlore.dev>
-References: <122107@nixpkgs.nixlore.dev> <122107.patch.cabf8b054974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.dask-image ignore more flake8 failures
+Date: Fri, 07 May 2021 21:34:00 +0000
+Message-ID: <122101.c834795429@nixpkgs.nixlore.dev>
+In-Reply-To: <122101@nixpkgs.nixlore.dev>
+References: <122101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122107#discussion_r628544141
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122101#issuecomment-834795429
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
-> @@ -27,7 +27,7 @@
->      <para>The default Linux kernel was updated to the 5.10 LTS series, coming from the 5.4 LTS series.</para>
->     </listitem>
->     <listitem>
-> -    <para>GNOME desktop environment was upgraded to 40, see the release notes for <link xlink:href="https://help.gnome.org/misc/release-notes/40.0/">40.0</link> and <link xlink:href="https://help.gnome.org/misc/release-notes/3.38/">3.38</link>.</para>
-> +    <para>GNOME desktop environment was upgraded to 40, see the release notes for <link xlink:href="https://help.gnome.org/misc/release-notes/40.0/">40.0</link> and <link xlink:href="https://help.gnome.org/misc/release-notes/3.38/">3.38</link>. The `gnome3` attribute set has been renamed to `gnome` and so have been the NixOS options.</para>
+Result of `nixpkgs-review pr 122101` at 7ccaa52d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Also mentioned the rename in the current RN.
+  2 packages failed to build:
+
+- python38Packages.dask-image <https://gist.github.com/dbe83b92fb5aa18965b5113717512cba>
+- python39Packages.dask-image <https://gist.github.com/5e000fa13931cd7b83575bd5c4d35d4d>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 122101` at 7ccaa52d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.dask-image
+- python39Packages.dask-image
