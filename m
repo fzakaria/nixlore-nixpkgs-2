@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-miio: 0.5.5.2 -> 0.5.6
-Date: Fri, 07 May 2021 13:49:24 +0000
-Message-ID: <122028.c834412574@nixpkgs.nixlore.dev>
-In-Reply-To: <122028@nixpkgs.nixlore.dev>
-References: <122028@nixpkgs.nixlore.dev>
+Subject: Re: scikit: random segmentation faults in hydra (
+Date: Fri, 07 May 2021 13:50:37 +0000
+Message-ID: <121988.c834413885@nixpkgs.nixlore.dev>
+In-Reply-To: <121988@nixpkgs.nixlore.dev>
+References: <121988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122028#issuecomment-834412574
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121988#issuecomment-834413885
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122028` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant
-- python38Packages.python-miio
-- python39Packages.python-miio
+Good find with the '.' counting! Were you able to determine if it happens only on certain hydra machines? They might be old machines missing certain x86_64 ISA features?
