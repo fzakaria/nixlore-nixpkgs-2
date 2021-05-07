@@ -1,39 +1,37 @@
-From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@inria.fr>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix derivations setting createFindlibDestdir in nix-shell
-Date: Fri, 07 May 2021 06:59:36 +0000
-Message-ID: <121992.patch.fe5fb4ffd565@nixpkgs.nixlore.dev>
-In-Reply-To: <121992@nixpkgs.nixlore.dev>
-References: <121992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiohue: 2.2.0 -> 2.3.0
+Date: Fri, 07 May 2021 07:05:41 +0000
+Message-ID: <121993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121992/commits/fe5fb4ffd565e23d4d2ff739fa1b319aa6a09394
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121993
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/findlib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 2.3.0
 
-diff --git a/pkgs/development/tools/ocaml/findlib/default.nix b/pkgs/development/tools/ocaml/findlib/default.nix
-index 2286c0945fcf..33d0448e5ae3 100644
---- a/pkgs/development/tools/ocaml/findlib/default.nix
-+++ b/pkgs/development/tools/ocaml/findlib/default.nix
-@@ -39,7 +39,9 @@ stdenv.mkDerivation rec {
-         fi
-         export OCAMLFIND_DESTDIR="''$out/lib/ocaml/${ocaml.version}/site-lib/"
-         if test -n "''${createFindlibDestdir-}"; then
--          mkdir -p $OCAMLFIND_DESTDIR
-+          preInstall () {
-+            mkdir -p $OCAMLFIND_DESTDIR
-+          }
-         fi
-     }
- 
-@@ -57,5 +59,3 @@ stdenv.mkDerivation rec {
-     ];
-   };
- }
--
--
+Change log: https://github.com/home-assistant-libs/aiohue/releases/tag/2.3.0
+
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/50217
+- Target Home Assistant release: 2021.5.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/121993
+base-commit: fc8162a69bafc6d71a53c35c6470ee57ece4c66d
