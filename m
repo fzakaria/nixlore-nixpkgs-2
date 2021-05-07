@@ -1,38 +1,45 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "Konstantin Alekseev" <mail@kalekseev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiomysql: fix dependency on PyMySQL
-Date: Fri, 07 May 2021 23:01:35 +0000
-Message-ID: <122126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiomysql: fix dependency on PyMySQL
+Date: Fri, 07 May 2021 23:01:36 +0000
+Message-ID: <122126.patch.5942750a3946@nixpkgs.nixlore.dev>
+In-Reply-To: <122126@nixpkgs.nixlore.dev>
+References: <122126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122126/commits/5942750a3946ad719435ef78b97f810df8d80d28
 X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-pythonPackages.databases tests break on import error https://hydra.nixos.org/build/142623477
-ZHF: #122042
-
-Applied patch from https://github.com/aio-libs/aiomysql/pull/554/commits/919b997a9de7f53d721af76762fba425e306531e that just copy paste from:
-1. https://github.com/PyMySQL/PyMySQL/blob/37fd1e1b0126d75d80eef59c053f80634b09bd75/pymysql/connections.py#L96-L113
-2. https://github.com/PyMySQL/PyMySQL/blob/v0.10.1/pymysql/util.py
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122126
-base-commit: de87f98700cd6de5f276dd8d0ad78c1740ea9079
+ pkgs/development/python-modules/aiomysql/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/python-modules/aiomysql/default.nix b/pkgs/development/python-modules/aiomysql/default.nix
+index 803f642406c8..3432931f9356 100644
+--- a/pkgs/development/python-modules/aiomysql/default.nix
++++ b/pkgs/development/python-modules/aiomysql/default.nix
+@@ -4,6 +4,7 @@
+ , pymysql
+ , pytest
+ , isPy27
++, fetchpatch
+ }:
+ 
+ buildPythonPackage rec {
+@@ -18,6 +19,14 @@ buildPythonPackage rec {
+     sha256 = "1qvy3phbsxp55161dnppjfx2m1kn82v0irc3xzqw0adfd81vaiad";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # vendor functions previously provided by pymysql.util
++      url = "https://github.com/aio-libs/aiomysql/pull/554/commits/919b997a9de7f53d721af76762fba425e306531e.patch";
++      sha256 = "V1VYyqr6RwTXoVoGVyMuJst6uqTuuHbpMOpLoVZO1XA=";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     pymysql
+   ];
