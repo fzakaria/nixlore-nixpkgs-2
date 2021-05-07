@@ -1,43 +1,33 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ugrep: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 21:48:46 +0000
-Message-ID: <602061.patch.ec34cbf36728@nixpkgs.nixlore.dev>
-In-Reply-To: <602061@nixpkgs.nixlore.dev>
-References: <602061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.disable-unredirect: unstable-2021-01-17 -> unstable-2021-04-13
+Date: Fri, 07 May 2021 17:33:40 +0000
+Message-ID: <122056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602061/commits/ec34cbf367282351f121521312143cb0f7c954a2
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122056
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ug/ugrep/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/by-name/ug/ugrep/package.nix b/pkgs/by-name/ug/ugrep/package.nix
-index 1a71b5121fab..3beff0722c44 100644
---- a/pkgs/by-name/ug/ugrep/package.nix
-+++ b/pkgs/by-name/ug/ugrep/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  bashNonInteractive,
-   boost,
-   brotli,
-   bzip2,
-@@ -48,9 +49,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-KLVSsl8I4plrKVHfPD1rFumun4Bo2DEV+mGLS95U9WE=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-   nativeBuildInputs = [ makeWrapper ];
- 
-   buildInputs = [
-+    bashNonInteractive # Shebangs of ug+ and ugrep+
-     boost
-     brotli
-     bzip2
+Enables support for GNOME 40
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122056
+base-commit: f240b1f9aafed80b8beed88bde39a5b532b2603b
