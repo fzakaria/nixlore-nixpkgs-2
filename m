@@ -1,34 +1,37 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnuapl: Fix build
-Date: Fri, 07 May 2021 19:01:56 +0000
-Message-ID: <122085.patch.12d8a92dccef@nixpkgs.nixlore.dev>
-In-Reply-To: <122085@nixpkgs.nixlore.dev>
-References: <122085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arc-theme: 20210127 -> 20210412, switch to meson
+Date: Fri, 07 May 2021 19:02:45 +0000
+Message-ID: <122086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122085/commits/12d8a92dccef338a79f30eb6138478165f55b2cb
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122086
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One instance of this error/warning comes up during the build.
-According to the comment in the code they know what they are doing,
-so this can be ignored.
----
- pkgs/development/interpreters/gnu-apl/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/gnu-apl/default.nix b/pkgs/development/interpreters/gnu-apl/default.nix
-index 9ae373ff7a81..abfa74bb67d3 100644
---- a/pkgs/development/interpreters/gnu-apl/default.nix
-+++ b/pkgs/development/interpreters/gnu-apl/default.nix
-@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
-     "-Wno-error=class-memaccess"
-     "-Wno-error=restrict"
-     "-Wno-error=format-truncation"
-+    # Needed with GCC 10
-+    "-Wno-error=maybe-uninitialized"
-    ]) ++ optional stdenv.cc.isClang "-Wno-error=null-dereference");
- 
-   patchPhase = lib.optionalString stdenv.isDarwin ''
+It looks like it needs an update for GNOME 40.
+
+~~doesn't build yet = draft~~
+
+now it builds, but I haven't tested it yet.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122086
+base-commit: f070de253cf7bf071f313a8a1a0222d2adaee59f
