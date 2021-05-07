@@ -1,15 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] Merge staging-next into staging
-Date: Fri, 07 May 2021 17:59:14 +0000
-Message-ID: <122068.patch.70093bbd4403@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] dpkg: 1.20.7.1 -> 1.20.9
+Date: Fri, 07 May 2021 17:59:15 +0000
+Message-ID: <122068.patch.8fb7796a4631@nixpkgs.nixlore.dev>
 In-Reply-To: <122068@nixpkgs.nixlore.dev>
 References: <122068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068/commits/70093bbd4403f76884abf8a45ca4519a0a9909e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068/commits/8fb7796a463126da39c8fff147ad56271593f790
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 70093bbd4403f76884abf8a45ca4519a0a9909e9 is a merge and has no patch of its own.]
+---
+ pkgs/tools/package-management/dpkg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/dpkg/default.nix b/pkgs/tools/package-management/dpkg/default.nix
+index 0026dd37ca43..a4e9ef41fc96 100644
+--- a/pkgs/tools/package-management/dpkg/default.nix
++++ b/pkgs/tools/package-management/dpkg/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dpkg";
+-  version = "1.20.7.1";
++  version = "1.20.9";
+ 
+   src = fetchurl {
+     url = "mirror://debian/pool/main/d/dpkg/dpkg_${version}.tar.xz";
+-    sha256 = "sha256-Cq0t5of3l++OvavHuv0W3BSX8c4jvZFG+apz85alY28=";
++    sha256 = "sha256-XOJCgw8hO1Yg8I5sQYOtse9Nydoo0xmIonyHxx/lNM4=";
+   };
+ 
+   configureFlags = [
