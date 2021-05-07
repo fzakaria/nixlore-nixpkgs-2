@@ -1,27 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.qiskit: 0.25.0 -> 0.26.2
-Date: Fri, 07 May 2021 20:21:34 +0000
-Message-ID: <121606.rc628490635@nixpkgs.nixlore.dev>
-In-Reply-To: <121606.patch.2d90781e4d78@nixpkgs.nixlore.dev>
-References: <121606@nixpkgs.nixlore.dev> <121606.patch.2d90781e4d78@nixpkgs.nixlore.dev>
+Date: Fri, 07 May 2021 20:31:57 +0000
+Message-ID: <121606.r654844897@nixpkgs.nixlore.dev>
+In-Reply-To: <121606@nixpkgs.nixlore.dev>
+References: <121606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121606#discussion_r628490635
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121606#pullrequestreview-654844897
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
-> @@ -61,16 +74,10 @@ buildPythonPackage rec {
-> [...]
-> -    substituteInPlace setup.py --replace "'cmake!=3.17,!=3.17.0'," ""
-> -  '';
-> -
->    # Disable using conan for build
->    preBuild = ''
->      export DISABLE_CONAN=1
->    '';
-> -
+Approved.
 
-Why delete random stuff?
+Result of `nixpkgs-review pr 121606` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages marked as broken and skipped:
+
+- python38Packages.qiskit
+- python38Packages.qiskit-aer
+- python38Packages.qiskit-aqua
+- python38Packages.qiskit-ibmq-provider
+- python38Packages.qiskit-ignis
+- python39Packages.qiskit
+- python39Packages.qiskit-aer
+- python39Packages.qiskit-aqua
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.qiskit-ignis
+
+  6 packages built:
+
+- python38Packages.qiskit-terra
+- python38Packages.retworkx
+- python38Packages.yfinance
+- python39Packages.qiskit-terra
+- python39Packages.retworkx
+- python39Packages.yfinance
+
+Reviewed-by: rmcgibbo <rmcgibbo@users.noreply.github.com>
