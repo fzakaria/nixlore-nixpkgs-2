@@ -1,42 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terrascan: 1.4.0 -> 1.5.1
-Date: Fri, 07 May 2021 23:21:03 +0000
-Message-ID: <122129.patch.352a0e58948f@nixpkgs.nixlore.dev>
-In-Reply-To: <122129@nixpkgs.nixlore.dev>
-References: <122129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiomysql: fix dependency on PyMySQL
+Date: Fri, 07 May 2021 23:21:51 +0000
+Message-ID: <122126.rc628606580@nixpkgs.nixlore.dev>
+In-Reply-To: <122126.rc628599792@nixpkgs.nixlore.dev>
+References: <122126@nixpkgs.nixlore.dev> <122126.rc628599792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122129/commits/352a0e58948f8eeccf56e1f34e3867dcc8f8dbf8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122126#discussion_r628606580
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/terrascan/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/aiomysql/default.nix b/pkgs/development/python-modules/aiomysql/default.nix
+> @@ -18,6 +19,13 @@ buildPythonPackage rec {
+>      sha256 = "1qvy3phbsxp55161dnppjfx2m1kn82v0irc3xzqw0adfd81vaiad";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/aio-libs/aiomysql/commit/919b997a9de7f53d721af76762fba425e306531e.patch";
 
-diff --git a/pkgs/tools/security/terrascan/default.nix b/pkgs/tools/security/terrascan/default.nix
-index 0d7c3d2863cf..e8d080a132cf 100644
---- a/pkgs/tools/security/terrascan/default.nix
-+++ b/pkgs/tools/security/terrascan/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "terrascan";
--  version = "1.4.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "accurics";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-YUrvdleH332fWDgq8AwUdXkFC7m9ap+OVuQhKlxZfII=";
-+    sha256 = "sha256-pQuCVDXO9sXqCayoSAuxnzUBURJN+W2MZlzC/nV0wUc=";
-   };
- 
--  vendorSha256 = "sha256-CzJ83MsBetrzbBT+fmz8F8MjdrManJAd4xpykh/2938=";
-+  vendorSha256 = "sha256-W3RXjjR90nfidkUldKNK0QAmI78SvtgHrZTWMzpqtMs=";
- 
-   # tests want to download a vulnerable Terraform project
-   doCheck = false;
+Which is why I suggested adding the link to the pull request.
