@@ -1,33 +1,42 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treefmt: 0.1.1 -> 0.2.0
-Date: Fri, 07 May 2021 17:30:10 +0000
-Message-ID: <122055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treefmt: 0.1.1 -> 0.2.0
+Date: Fri, 07 May 2021 17:30:11 +0000
+Message-ID: <122055.patch.805164bbfb8e@nixpkgs.nixlore.dev>
+In-Reply-To: <122055@nixpkgs.nixlore.dev>
+References: <122055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122055/commits/805164bbfb8e24eab8f58590d07818b774c48fa5
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-update!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122055
-base-commit: e41af2b3e2aa992e589e48ef0ad3e642a0080ba3
+ pkgs/development/tools/treefmt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/treefmt/default.nix b/pkgs/development/tools/treefmt/default.nix
+index c90492c6aeca..9b426882fe54 100644
+--- a/pkgs/development/tools/treefmt/default.nix
++++ b/pkgs/development/tools/treefmt/default.nix
+@@ -1,16 +1,16 @@
+ { lib, rustPlatform, fetchFromGitHub }:
+ rustPlatform.buildRustPackage rec {
+   pname = "treefmt";
+-  version = "0.1.1";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "numtide";
+     repo = "treefmt";
+     rev = "v${version}";
+-    sha256 = "0a4yikkqppawii1q0kzsxwfp1aid688wa0lixjwfsl279lr69css";
++    sha256 = "10mv18hsyz5kd001i6cgk0xag4yk7rhxvs09acp2s68qni1v8vx2";
+   };
+ 
+-  cargoSha256 = "08k60gd23yanfraxpbw9hi7jbqgsxz9mv1ci6q9piis5742zlj9s";
++  cargoSha256 = "02455sk8n900j8qr79mrchk7m0gb4chhw0saa280p86vn56flvs0";
+ 
+   meta = {
+     description = "one CLI to format the code tree";
