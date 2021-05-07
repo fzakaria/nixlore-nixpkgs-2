@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ondilo: 0.2.0 -> 0.3.0
-Date: Fri, 07 May 2021 00:11:54 +0000
-Message-ID: <121957.merged.1620346314@nixpkgs.nixlore.dev>
-In-Reply-To: <121957@nixpkgs.nixlore.dev>
-References: <121957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-m17n: 5.0.4 -> 5.0.5
+Date: Fri, 07 May 2021 00:14:46 +0000
+Message-ID: <121930.merged.1620346486@nixpkgs.nixlore.dev>
+In-Reply-To: <121930@nixpkgs.nixlore.dev>
+References: <121930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121957
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121930
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 934212224da3bf7737af65a246781876673884e6.
+Merged into master as b340268600a0ef2cea41b75e60743f41d40f17cd.
