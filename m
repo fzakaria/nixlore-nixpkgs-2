@@ -1,20 +1,17 @@
-From: "ahldr" <ahldr@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] init nimbo at 0.2.4
-Date: Fri, 07 May 2021 09:00:06 +0000
-Message-ID: <121633.c834190136@nixpkgs.nixlore.dev>
-In-Reply-To: <121633@nixpkgs.nixlore.dev>
-References: <121633@nixpkgs.nixlore.dev>
+Subject: Re: Recompute all cargoSha256/cargoHash
+Date: Fri, 07 May 2021 09:00:19 +0000
+Message-ID: <121994.c834190297@nixpkgs.nixlore.dev>
+In-Reply-To: <121994@nixpkgs.nixlore.dev>
+References: <121994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121633#issuecomment-834190136
-X-GitHub-Login: ahldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121994#issuecomment-834190297
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've moved the package to `applications/misc` from `development/python-modules` and removed the `callPackage` line from `python-packages.nix`, it's now just
-```
-nimbo = with python3Packages; callPackage ../applications/misc/nimbo { };
-```
-in `all-packages.nix`
-Is this use of `with python3Packages;` allowed? Otherwise the python dependency arguments don't get resolved, but I appreciate that I've been told (three?) times now that you're not allowed to use `with python3Packages;` or similar.
+> We have 1.51.0, but some hashes were computed with 1.50.0.
+
+Indeed. One of my machines is currently recomputing all the hashes. So hopefully I'll be able to do a PR later today.
