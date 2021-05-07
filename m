@@ -1,27 +1,33 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.databases: 0.2.6 -> 0.4.3
-Date: Fri, 07 May 2021 23:15:00 +0000
-Message-ID: <122125.rc628603243@nixpkgs.nixlore.dev>
-In-Reply-To: <122125.rc628597589@nixpkgs.nixlore.dev>
-References: <122125@nixpkgs.nixlore.dev> <122125.rc628597589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.jq: 1.1.2 -> 1.1.3
+Date: Fri, 07 May 2021 23:17:38 +0000
+Message-ID: <122127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122125#discussion_r628603243
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122127
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/databases/default.nix b/pkgs/development/python-modules/databases/default.nix
-> @@ -4,41 +4,47 @@
-> [...]
-> -  # some tests are better than no tests
-> -  checkPhase = ''
-> -    pytest --ignore=tests/test_integration.py --ignore=tests/test_databases.py
-> -  '';
-> +  disabledTestPaths = [
-> +    # imports pymysql.util, which doesn't exist in pymysql>1.0
-> +    # https://github.com/encode/databases/issues/330
-> +    "tests/test_connection_options.py"
+###### Motivation for this change
+https://nix-cache.s3.amazonaws.com/log/jk2sj5dcihjkz5kzwpfb3cz9asr643pl-python3.8-jq-1.1.2.drv
+ZHF: #122042
 
-Yes it's not pulled but if you install databases with pip then aiomysql will require PyMySQL < 1.0. That issue is caused by this patch https://github.com/NixOS/nixpkgs/blob/029d5b2fc2b9db1f401a89c1c242024fcbc36d47/pkgs/development/python-modules/aiomysql/default.nix#L37-L40
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122127
+base-commit: 31c1a6613354ecb774e28f80dfcdbbd1e0eba51c
