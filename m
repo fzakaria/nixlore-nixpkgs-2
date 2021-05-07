@@ -1,36 +1,82 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "Matt Melling" <mattmelling@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.spacy: Add dependencies for 3.0.5
-Date: Fri, 07 May 2021 21:48:50 +0000
-Message-ID: <122112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pathy: init at 0.5.2
+Date: Fri, 07 May 2021 21:48:51 +0000
+Message-ID: <122112.patch.8df7785b40b7@nixpkgs.nixlore.dev>
+In-Reply-To: <122112@nixpkgs.nixlore.dev>
+References: <122112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122112/commits/8df7785b40b76ef09a21ec6afdbc7759a7a9768c
 X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nix-cache.s3.amazonaws.com/log/a19dxg5y85pl6i7lqkiayfg5nam2bs2s-python3.8-spacy-3.0.5.drv
-
-Adds dependencies required for spaCy 3.0.5.
-
-ZHF: #122042
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-  - [X] NixOS
-  - [ ] macOS
-  - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122112
-base-commit: 71af6ab197cc31d66b4b2c32a4aea29b26907f1c
+ .../python-modules/pathy/default.nix          | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pathy/default.nix
+
+diff --git a/pkgs/development/python-modules/pathy/default.nix b/pkgs/development/python-modules/pathy/default.nix
+new file mode 100644
+index 000000000000..c65741654911
+--- /dev/null
++++ b/pkgs/development/python-modules/pathy/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++, typer
++, dataclasses
++, smart_open
++, pytest
++, mock
++, google-cloud-storage
++}:
++
++buildPythonPackage rec {
++  pname = "pathy";
++  version = "0.5.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-nb8my/5rkc7thuHnXZHe1Hg8j+sLBlYyJcLHWrrKZ5M=";
++  };
++
++  propagatedBuildInputs = [ smart_open typer google-cloud-storage ];
++
++  postPatch = ''
++    substituteInPlace requirements.txt --replace "smart-open>=2.2.0,<4.0.0" "smart-open>=2.2.0"
++  '';
++
++  checkInputs = [ pytestCheckHook mock ];
++
++  # Exclude tests that require provider credentials
++  pytestFlagsArray = [
++    "--ignore=pathy/_tests/test_clients.py"
++    "--ignore=pathy/_tests/test_gcs.py"
++    "--ignore=pathy/_tests/test_s3.py"
++  ];
++
++  meta = with lib; {
++    description = "A Path interface for local and cloud bucket storage";
++    homepage = "https://github.com/justindujardin/pathy";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ melling ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1ec810b84acd..50d3ab976f66 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4827,6 +4827,8 @@ in {
+ 
+   pathvalidate = callPackage ../development/python-modules/pathvalidate { };
+ 
++  pathy = callPackage ../development/python-modules/pathy/default.nix { };
++
+   patiencediff = callPackage ../development/python-modules/patiencediff { };
+ 
+   patool = callPackage ../development/python-modules/patool { };
