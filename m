@@ -1,15 +1,24 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "trevorriles" <trevorriles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.streamly-archive: unbreak
-Date: Fri, 07 May 2021 13:50:44 +0000
-Message-ID: <122023.c834414015@nixpkgs.nixlore.dev>
-In-Reply-To: <122023@nixpkgs.nixlore.dev>
-References: <122023@nixpkgs.nixlore.dev>
+Subject: r8125 ethernet driver
+Date: Fri, 07 May 2021 13:55:46 +0000
+Message-ID: <122029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122023#issuecomment-834414015
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122029
+X-GitHub-Login: trevorriles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This builds fine for me. If you sqash this I can merge it. I would love if you could run the above mentioned script from the root of your nixpkgs repo as part of your commit. But I can run it afterwards if you want.
+**Project description**
+Package the r8125 ethernet driver.
+
+**Metadata**
+
+* homepage URL: https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-gigabit-ethernet-pci-express-software
+* source URL: https://github.com/trevorriles/r8125
+* license: gpl2
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/122029
