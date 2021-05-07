@@ -1,37 +1,61 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiohue: 2.2.0 -> 2.3.0
-Date: Fri, 07 May 2021 07:05:41 +0000
-Message-ID: <121993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiohue: 2.2.0 -> 2.3.0
+Date: Fri, 07 May 2021 07:05:42 +0000
+Message-ID: <121993.patch.444862ee28d4@nixpkgs.nixlore.dev>
+In-Reply-To: <121993@nixpkgs.nixlore.dev>
+References: <121993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121993/commits/444862ee28d457f2e1115d3204c3d3e09f1378ae
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.3.0
-
-Change log: https://github.com/home-assistant-libs/aiohue/releases/tag/2.3.0
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/50217
-- Target Home Assistant release: 2021.5.1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121993
-base-commit: fc8162a69bafc6d71a53c35c6470ee57ece4c66d
+ .../python-modules/aiohue/default.nix         | 26 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiohue/default.nix b/pkgs/development/python-modules/aiohue/default.nix
+index b495bf4df463..cb34cc42338b 100644
+--- a/pkgs/development/python-modules/aiohue/default.nix
++++ b/pkgs/development/python-modules/aiohue/default.nix
+@@ -1,19 +1,31 @@
+-{ lib, buildPythonPackage, fetchPypi, aiohttp }:
++{ lib
++, aiohttp
++, buildPythonPackage
++, fetchPypi
++}:
+ 
+ buildPythonPackage rec {
+   pname = "aiohue";
+-  version = "2.2.0";
++  version = "2.3.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "35696d04d6eb0328b7031ea3c0a3cfe5d83dfcf62f920522e4767d165c6bc529";
++    sha256 = "sha256-02+ld0cZG5LnfInEU8eS8Tua+PfKlhC7S7RvJjalNvY=";
+   };
+ 
+-  propagatedBuildInputs = [ aiohttp ];
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "aiohue" ];
+ 
+   meta = with lib; {
+-    description = "asyncio package to talk to Philips Hue";
+-    homepage = "https://github.com/balloob/aiohue";
+-    license = licenses.asl20;
++    description = "Python package to talk to Philips Hue";
++    homepage = "https://github.com/home-assistant-libs/aiohue";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ fab ];
+   };
+ }
