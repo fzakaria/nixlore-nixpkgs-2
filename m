@@ -1,15 +1,40 @@
-From: "trevorriles" <trevorriles@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: r8125 ethernet driver
-Date: Fri, 07 May 2021 14:13:17 +0000
-Message-ID: <122029.closed.1620396797@nixpkgs.nixlore.dev>
-In-Reply-To: <122029@nixpkgs.nixlore.dev>
-References: <122029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumBeta: Add curl as dependency to fix the build
+Date: Fri, 07 May 2021 14:14:03 +0000
+Message-ID: <122030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122029
-X-GitHub-Login: trevorriles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122030
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This fixes the following build error:
+[14969/46739] CXX obj/third_party/crashpad/crashpad/util/util/http_transport_libcurl.o[KK[K.o[KKy_reader.or.od.ooor_linux.mojom-shared.o
+FAILED: obj/third_party/crashpad/crashpad/util/util/http_transport_libcurl.o
+clang++ [...]
+../../third_party/crashpad/crashpad/util/net/http_transport_libcurl.cc:17:10: fatal error: 'curl/curl.h' file not found
+#include <curl/curl.h>
+         ^~~~~~~~~~~~~
+1 error generated.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122030
+base-commit: 316b82563a7793a4a88bed9e41adb936d9adc969
