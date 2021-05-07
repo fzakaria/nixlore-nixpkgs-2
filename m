@@ -1,39 +1,30 @@
 From: "Nicolas Berbiche" <nicolas@normie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wayst: unstable-2020-10-12 -> unstable-2021-04-05
-Date: Fri, 07 May 2021 19:52:25 +0000
-Message-ID: <122098.patch.caada121eebe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wayst: add meta.mainProgram
+Date: Fri, 07 May 2021 19:52:26 +0000
+Message-ID: <122098.patch.3d264a88d111@nixpkgs.nixlore.dev>
 In-Reply-To: <122098@nixpkgs.nixlore.dev>
 References: <122098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122098/commits/caada121eebe40650c64aaf7b2f345abab426e67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122098/commits/3d264a88d11153bde285ac27fafadbc1976bde3a
 X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/terminal-emulators/wayst/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/terminal-emulators/wayst/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/terminal-emulators/wayst/default.nix b/pkgs/applications/terminal-emulators/wayst/default.nix
-index dc79e48b24fb..c26a46c4a3b8 100644
+index c26a46c4a3b8..c6f39effed62 100644
 --- a/pkgs/applications/terminal-emulators/wayst/default.nix
 +++ b/pkgs/applications/terminal-emulators/wayst/default.nix
-@@ -34,13 +34,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "wayst";
--  version = "unstable-2020-10-12";
-+  version = "unstable-2021-04-05";
+@@ -83,6 +83,7 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner = "91861";
-     repo = pname;
--    rev = "b8c7ca00a785a748026ed1ba08bf3d19916ced18";
--    hash = "sha256-wHAU1yxukxApzhLLLctZ/AYqF7t21HQc5omPBZyxra0=";
-+    rev = "e72ca78ef72c7b1e92473a98d435a3c85d7eab98";
-+    hash = "sha256-UXAVSfVpk/8KSg4oMw2tVWImD6HqJ7gEioR2MqhUUoQ=";
-   };
- 
-   makeFlags = [ "INSTALL_DIR=\${out}/bin" ];
+   meta = with lib; {
+     description = "A simple terminal emulator";
++    mainProgram = "wayst";
+     homepage = "https://github.com/91861/wayst";
+     license = licenses.mit;
+     platforms = platforms.linux;
