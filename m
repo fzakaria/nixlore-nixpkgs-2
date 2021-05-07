@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix cargoSha256/cargoHash
-Date: Fri, 07 May 2021 22:45:24 +0000
-Message-ID: <122016.r654912399@nixpkgs.nixlore.dev>
-In-Reply-To: <122016@nixpkgs.nixlore.dev>
-References: <122016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upwork: 5.5.0.1 -> 5.5.0.11
+Date: Fri, 07 May 2021 23:00:59 +0000
+Message-ID: <121852.merged.1620428459@nixpkgs.nixlore.dev>
+In-Reply-To: <121852@nixpkgs.nixlore.dev>
+References: <121852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122016#pullrequestreview-654912399
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121852
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I would like to run a review, but that might take a while. If you've built a few packages and feel confident about them, then we can merge.
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 736a3fe3a835b8d6d5857be052f21ef2c3ea67b4.
