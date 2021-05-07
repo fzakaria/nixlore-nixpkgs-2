@@ -1,17 +1,15 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tsukae: init at unstable-2021-04-19
-Date: Fri, 07 May 2021 12:06:59 +0000
-Message-ID: <122020.r654385021@nixpkgs.nixlore.dev>
-In-Reply-To: <122020@nixpkgs.nixlore.dev>
-References: <122020@nixpkgs.nixlore.dev>
+Subject: Re: C compiler doesn't find xmmintrin.h on aarch64 when compiling haskellPackages.crc32c
+Date: Fri, 07 May 2021 12:09:04 +0000
+Message-ID: <122014.c834317191@nixpkgs.nixlore.dev>
+In-Reply-To: <122014@nixpkgs.nixlore.dev>
+References: <122014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122020#pullrequestreview-654385021
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122014#issuecomment-834317191
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>
+Oh thank you, I wasn't aware of that. I'll just restrict those packages to x86 platforms then.
