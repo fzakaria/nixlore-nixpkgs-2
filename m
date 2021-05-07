@@ -1,20 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.adafruit-platformdetect: 3.8.0 -> 3.10.0
-Date: Fri, 07 May 2021 22:29:01 +0000
-Message-ID: <122104.c834825094@nixpkgs.nixlore.dev>
-In-Reply-To: <122104@nixpkgs.nixlore.dev>
-References: <122104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gweled: unstable-2018-02-15 -> unstable-2021-02-11
+Date: Fri, 07 May 2021 22:32:52 +0000
+Message-ID: <122114.rc628580725@nixpkgs.nixlore.dev>
+In-Reply-To: <122114.patch.99e4fd867f3c@nixpkgs.nixlore.dev>
+References: <122114@nixpkgs.nixlore.dev> <122114.patch.99e4fd867f3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122104#issuecomment-834825094
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122114#discussion_r628580725
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122104` at 8e0bd863 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/games/gweled/default.nix b/pkgs/games/gweled/default.nix
+> @@ -1,22 +1,26 @@
+> [...]
+> +  postPatch = ''
+> +    substituteInPlace configure.ac --replace "AM_GNU_GETTEXT_VERSION([0.19.8])" "AM_GNU_GETTEXT_VERSION([${gettext.version}])"
+> +  '';
+> +
+>    nativeBuildInputs = [ wrapGAppsHook intltool autoreconfHook pkg-config ];
+>  
+> -  buildInputs = [ gtk2 libmikmod librsvg hicolor-icon-theme libcanberra-gtk2 ];
+> +  buildInputs = [ gtk2 libmikmod librsvg hicolor-icon-theme libcanberra-gtk2 gettext ];
 
-  2 packages built successfully:
-
-- python38Packages.adafruit-platformdetect
-- python39Packages.adafruit-platformdetect
+gettext should go in nativeBuildInputs. Usually just needs to be ran as part of a build.
