@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Fri, 07 May 2021 18:00:11 +0000
-Message-ID: <119398.c834658970@nixpkgs.nixlore.dev>
-In-Reply-To: <119398@nixpkgs.nixlore.dev>
-References: <119398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tensorflow-haskell: Unbreak / update to Tensorflow 2.4
+Date: Fri, 07 May 2021 21:55:27 +0000
+Message-ID: <119411.closed.1620424527@nixpkgs.nixlore.dev>
+In-Reply-To: <119411@nixpkgs.nixlore.dev>
+References: <119411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119398#issuecomment-834658970
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119411
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Next iteration, after the irregular one with GNOME 40: https://github.com/NixOS/nixpkgs/pull/122068
+Closed without merging.
