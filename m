@@ -1,38 +1,37 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] kube3d: 4.4.2 -> 4.4.3
-Date: Fri, 07 May 2021 17:59:49 +0000
-Message-ID: <122068.patch.39805ad19ccb@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] apacheHttpd: 2.4.46 -> 2.4.47
+Date: Fri, 07 May 2021 17:59:50 +0000
+Message-ID: <122068.patch.fe563d71a37c@nixpkgs.nixlore.dev>
 In-Reply-To: <122068@nixpkgs.nixlore.dev>
 References: <122068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068/commits/39805ad19ccb2b89ed2382a0fe98dfb802bb599c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068/commits/fe563d71a37c2d05ebfc3d73b67e4758d781a61c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/kube3d/default.nix | 4 ++--
+ pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
-index decb586045d7..1265448fc61d 100644
---- a/pkgs/applications/networking/cluster/kube3d/default.nix
-+++ b/pkgs/applications/networking/cluster/kube3d/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
+index 46e1d7643d52..164293a5b5e3 100644
+--- a/pkgs/servers/http/apache-httpd/2.4.nix
++++ b/pkgs/servers/http/apache-httpd/2.4.nix
+@@ -16,12 +16,12 @@ assert ldapSupport -> aprutil.ldapSupport && openldap != null;
+ assert http2Support -> nghttp2 != null;
  
- buildGoModule rec {
-   pname = "kube3d";
--  version = "4.4.2";
-+  version = "4.4.3";
+ stdenv.mkDerivation rec {
+-  version = "2.4.46";
++  version = "2.4.47";
+   pname = "apache-httpd";
  
-   src = fetchFromGitHub {
-     owner = "rancher";
-     repo = "k3d";
-     rev = "v${version}";
--    sha256 = "sha256-6BDetNPWyAVZOsnCWs90HljVpfUlAytFDPQ/SqPxwgg=";
-+    sha256 = "sha256-G8oaJtfsbSi5WaJobxUpNu9DchHfzbkpPvq23GYM99s=";
+   src = fetchurl {
+     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
+-    sha256 = "1sj1rwgbcjgkzac3ybjy7j68c9b3dv3ap71m48mrjhf6w7vds3kl";
++    sha256 = "sha256-I9AG28jleBFqETj6RX7qgkBIRY6JyECHIZ8DcogMA8o=";
    };
  
-   vendorSha256 = null;
+   # FIXME: -dev depends on -doc
