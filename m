@@ -1,20 +1,42 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: C compiler doesn't find xmmintrin.h on aarch64 when compiling haskellPackages.crc32c
-Date: Fri, 07 May 2021 12:00:19 +0000
-Message-ID: <122014.c834310688@nixpkgs.nixlore.dev>
-In-Reply-To: <122014@nixpkgs.nixlore.dev>
-References: <122014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitterBootstrap: 4.6.0 -> 5.0.0
+Date: Fri, 07 May 2021 12:04:50 +0000
+Message-ID: <122004.c834313882@nixpkgs.nixlore.dev>
+In-Reply-To: <122004@nixpkgs.nixlore.dev>
+References: <122004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122014#issuecomment-834310688
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122004#issuecomment-834313882
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a guess, but `xmmintrin` implies to me "XMM intrinsics," where "XMM" is the old name for the x86 SIMD instruction set(s) (SSE, SSE2, SSE3, AVX, etc.). So my guess is that the build thinks its on an x86 platform when actually it's on ARM.
+Result of `nixpkgs-review pr 122004` at aec67362 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Indeed if you search the GCC code base, there are 2 archs with an `xmmintrin.h` file:
+  1 package built successfully:
 
-https://github.com/gcc-mirror/gcc/blob/master/gcc/config/i386/xmmintrin.h
-https://github.com/gcc-mirror/gcc/blob/master/gcc/config/rs6000/xmmintrin.h
+- twitterBootstrap
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/web/twitter-bootstrap/default.nix:15:3:
+```
+   |
+15 |   installPhase = ''
+   |   ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/web/twitter-bootstrap/default.nix:20:3:
+```
+   |
+20 |   meta = {
+   |   ^
+```
