@@ -1,31 +1,45 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.netdisco: 2.8.2 -> 2.8.3
-Date: Fri, 07 May 2021 10:16:11 +0000
-Message-ID: <122012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.zeroconf: 0.29.0 -> 0.30.0
+Date: Fri, 07 May 2021 10:16:12 +0000
+Message-ID: <122012.patch.b9006fcfe93f@nixpkgs.nixlore.dev>
+In-Reply-To: <122012@nixpkgs.nixlore.dev>
+References: <122012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122012/commits/b9006fcfe93f364e94fea90054ce7c48f368b70c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122012
-base-commit: 9468b073267c9159d79b89686fabd09367f74ac3
+ pkgs/development/python-modules/zeroconf/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
+index 5105cbfff021..80a503fbb8a4 100644
+--- a/pkgs/development/python-modules/zeroconf/default.nix
++++ b/pkgs/development/python-modules/zeroconf/default.nix
+@@ -9,12 +9,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "zeroconf";
+-  version = "0.29.0";
++  version = "0.30.0";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-eu+7ZYtFKx/X5REkNk+TjG9eQtbqiT+iVXvqjAbFQK8=";
++    sha256 = "sha256-elpjZq4FpI2wTf1ciILumKE/LQ4fxtCaXxvQo9HRCcc=";
+   };
+ 
+   propagatedBuildInputs = [ ifaddr ];
+@@ -25,6 +25,7 @@ buildPythonPackage rec {
+ 
+   disabledTests = [
+     # disable tests that expect some sort of networking in the build container
++    "test_close_multiple_times"
+     "test_launch_and_close"
+     "test_launch_and_close_v4_v6"
+     "test_launch_and_close_v6_only"
