@@ -1,15 +1,28 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.mirakurun: access to smartcards denied by policykit
-Date: Fri, 07 May 2021 16:14:49 +0000
-Message-ID: <122039.c834584076@nixpkgs.nixlore.dev>
-In-Reply-To: <122039@nixpkgs.nixlore.dev>
-References: <122039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kinect-audio-setup: init at 0.5
+Date: Fri, 07 May 2021 16:15:40 +0000
+Message-ID: <121881.rc628346518@nixpkgs.nixlore.dev>
+In-Reply-To: <121881.rc628309590@nixpkgs.nixlore.dev>
+References: <121881@nixpkgs.nixlore.dev> <121881.rc628309590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122039#issuecomment-834584076
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121881#discussion_r628346518
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wakira Just in case, could you check if #121246 solves your problem? I unfortunately don't have the means of testing pcscd at the moment.
+> diff --git a/pkgs/os-specific/linux/kinect-audio-setup/default.nix b/pkgs/os-specific/linux/kinect-audio-setup/default.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +, pkg-config
+> +, libusb1
+> +, p7zip
+> +}:
+> +
+> +let
+> +  firmwareUrl = "http://download.microsoft.com/download/F/9/9/F99791F2-D5BE-478A-B77A-830AD14950C3/KinectSDK-v1.0-beta2-x86.msi";
+> +  licenseUrl = "http://research.microsoft.com/en-us/um/legal/kinectsdk-tou_noncommercial.htm";
+
+By the way, this link redirects to <https://www.microsoft.com/en-us/legal/intellectualproperty/copyright>.
+Alternatively, I found this link: <https://download.microsoft.com/download/0/D/C/0DC5308E-36A7-4DCD-B299-B01CDFC8E345/SDK-EULA-English.pdf>
