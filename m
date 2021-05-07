@@ -1,12 +1,12 @@
 From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] liquidctl: 1.5.1 -> 1.6.1; fix build and polish package a bit
-Date: Fri, 07 May 2021 18:59:08 +0000
-Message-ID: <121402.rc628441339@nixpkgs.nixlore.dev>
+Date: Fri, 07 May 2021 19:01:23 +0000
+Message-ID: <121402.rc628444158@nixpkgs.nixlore.dev>
 In-Reply-To: <121402.rc624539168@nixpkgs.nixlore.dev>
 References: <121402@nixpkgs.nixlore.dev> <121402.rc624539168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121402#discussion_r628441339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121402#discussion_r628444158
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # AssertionError: Could not get a suitable place to store runtime data
 > +  #pythonImportsCheck = [ "liquidctl" ];
 
-done, works, thanks
+(also managed to get the included tests to work)
