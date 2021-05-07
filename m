@@ -1,61 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igraph: don't enable LTO on darwin
-Date: Fri, 07 May 2021 18:53:00 +0000
-Message-ID: <122058.c834691621@nixpkgs.nixlore.dev>
-In-Reply-To: <122058@nixpkgs.nixlore.dev>
-References: <122058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] superTuxKart: Fix aarch64-linux build
+Date: Fri, 07 May 2021 18:53:20 +0000
+Message-ID: <122082.rc628436540@nixpkgs.nixlore.dev>
+In-Reply-To: <122082.patch.de7a477e9a82@nixpkgs.nixlore.dev>
+References: <122082@nixpkgs.nixlore.dev> <122082.patch.de7a477e9a82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122058#issuecomment-834691621
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122082#discussion_r628436540
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122058` at 48c084a3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/games/super-tux-kart/default.nix b/pkgs/games/super-tux-kart/default.nix
+> @@ -100,15 +104,13 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>    cmakeFlags = [
+>      "-DBUILD_RECORDER=OFF" # libopenglrecorder is not in nixpkgs
+> -    "-DUSE_SYSTEM_ANGELSCRIPT=OFF" # doesn't work with 2.31.2 or 2.32.0
+> +    "-DUSE_SYSTEM_ANGELSCRIPT=OFF" # doesn't work with our 2.35.0 on aarch64-linux
+>      "-DCHECK_ASSETS=OFF"
+>      "-DUSE_SYSTEM_WIIUSE=ON"
+> -    "-DUSE_SYSTEM_ANGELSCRIPT=ON"
 
-  2 packages failed to build:
-
-- python38Packages.kmapper <https://gist.github.com/9a76497bdbb8868bfebe85364dc37f2c>
-- python39Packages.kmapper <https://gist.github.com/7a0b69e516faa1574483698c4a9fe7d9>
-
-  1 package skipped due to time constraints:
-
-- python38Packages.scikit-tda
-
-  6 packages built successfully:
-
-- hal-hardware-analyzer
-- igraph
-- python38Packages.cozy
-- python38Packages.python-igraph
-- python39Packages.cozy
-- python39Packages.python-igraph
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
-
---------
-
-Result of `nixpkgs-review pr 122058` at cbe9ec66 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python38Packages.kmapper <https://gist.github.com/1a5b62d76598ac483dc974097d42da0d>
-- python39Packages.kmapper <https://gist.github.com/667baec2ef767009a34e4f2328ab235a>
-
-  1 package skipped due to time constraints:
-
-- python38Packages.scikit-tda
-
-  6 packages built successfully:
-
-- hal-hardware-analyzer
-- igraph
-- python38Packages.cozy
-- python38Packages.python-igraph
-- python39Packages.cozy
-- python39Packages.python-igraph
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement.
+this is also removing for x86, should we just use a `optionals stdenv.isAarch64` to opt-out of the cmake flags?
