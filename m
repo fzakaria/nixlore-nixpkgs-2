@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix cargoSha256/cargoHash
-Date: Fri, 07 May 2021 19:47:12 +0000
-Message-ID: <122016.c834730384@nixpkgs.nixlore.dev>
-In-Reply-To: <122016@nixpkgs.nixlore.dev>
-References: <122016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upwork: 5.5.0.1 -> 5.5.0.11
+Date: Fri, 07 May 2021 19:55:07 +0000
+Message-ID: <121852.c834735138@nixpkgs.nixlore.dev>
+In-Reply-To: <121852@nixpkgs.nixlore.dev>
+References: <121852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122016#issuecomment-834730384
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121852#issuecomment-834735138
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danieldk Would you mind publishing the script you did this with? And did you also check `cargoDeps`?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/372
