@@ -1,35 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat-extras: fix build on Darwin
-Date: Fri, 07 May 2021 18:52:14 +0000
-Message-ID: <122069.c834691076@nixpkgs.nixlore.dev>
-In-Reply-To: <122069@nixpkgs.nixlore.dev>
-References: <122069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igraph: don't enable LTO on darwin
+Date: Fri, 07 May 2021 18:52:52 +0000
+Message-ID: <122058.c834691559@nixpkgs.nixlore.dev>
+In-Reply-To: <122058@nixpkgs.nixlore.dev>
+References: <122058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122069#issuecomment-834691076
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122058#issuecomment-834691559
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122069` at 05358426 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> We can merge when darwin ofborg build succeeds
 
-  5 packages built successfully:
-
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batwatch
-- bat-extras.prettybat
-
---------
-
-Result of `nixpkgs-review pr 122069` at 05358426 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built successfully:
-
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batwatch
-- bat-extras.prettybat
+I think ofborg doesn't build on Darwin anymore
