@@ -1,37 +1,47 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packaegs.sphinx-autobuild: add missing colorama dependency
-Date: Fri, 07 May 2021 19:24:32 +0000
-Message-ID: <122089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packaegs.sphinx-autobuild: add missing colorama dependency
+Date: Fri, 07 May 2021 19:24:33 +0000
+Message-ID: <122089.patch.80466be2512a@nixpkgs.nixlore.dev>
+In-Reply-To: <122089@nixpkgs.nixlore.dev>
+References: <122089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122089/commits/80466be2512a0694c1d472a4e3de26d5e4e1de12
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://nix-cache.s3.amazonaws.com/log/wlgvk8b5hf2bnxx3d667gmds80cc0f3w-python3.8-sphinx-autobuild-2021.3.14.drv
-
-Also, since there is $out/bin, I added a toplevel attribute.
-
-ZHF #122042
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122089
-base-commit: 4f64f6d889b6d83f0c55ea37b87a1d4219b105da
+ .../python-modules/sphinx-autobuild/default.nix           | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/sphinx-autobuild/default.nix b/pkgs/development/python-modules/sphinx-autobuild/default.nix
+index 7d4629be50c7..379dbdd0b3da 100644
+--- a/pkgs/development/python-modules/sphinx-autobuild/default.nix
++++ b/pkgs/development/python-modules/sphinx-autobuild/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, colorama
+ , sphinx
+ , livereload
+ }:
+@@ -14,10 +15,15 @@ buildPythonPackage rec {
+     sha256 = "de1ca3b66e271d2b5b5140c35034c89e47f263f2cd5db302c9217065f7443f05";
+   };
+ 
+-  propagatedBuildInputs = [ sphinx livereload ];
++  propagatedBuildInputs = [
++    colorama
++    sphinx
++    livereload
++  ];
+ 
+   # No tests included.
+   doCheck = false;
++
+   pythonImportsCheck = [ "sphinx_autobuild" ];
+ 
+   meta = with lib; {
