@@ -1,19 +1,23 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sd_image_raspberrypi4: Remove, as planned initially
-Date: Fri, 07 May 2021 20:06:43 +0000
-Message-ID: <121834.c834742080@nixpkgs.nixlore.dev>
-In-Reply-To: <121834@nixpkgs.nixlore.dev>
-References: <121834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kile-wl: add meta.mainProgram
+Date: Fri, 07 May 2021 20:07:26 +0000
+Message-ID: <122021.c834742448@nixpkgs.nixlore.dev>
+In-Reply-To: <122021@nixpkgs.nixlore.dev>
+References: <122021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121834#issuecomment-834742080
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122021#issuecomment-834742448
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The nice thing is that we don't need to ship a board-specific image anymore. The generic image is enough to allow end-users to get a foothold on their Raspberry Pi 4.
-> 
-> Does that mean that in the future i would download this image, iron it over a usb stick and boot the pi from it, then configure it with the rpi4 kernel and that's it (or alternatively build my own image which is the default aarch64 image but with rpi4 kernel)?
+`pname` is IIRC an implementation detail of `nixpkgs` and `name` is the attribute exposed via the `builtins.derivation` primitive, hence the issue.
 
-My understanding is that you'd need to include a few profiles. I'll document that as I write a tutorial for https://nix.dev
+But unless I'm missing something, this isn't needed on every package you just touched, e.g. `exa`:
+
+```
+→ nix run nixpkgs#exa
+COPYING      doc        lib          nixos  README.md  result-1    result-doc       vde1.ctl
+default.nix  flake.nix  maintainers  pkgs   result     result-dev  result-terminfo
+```
