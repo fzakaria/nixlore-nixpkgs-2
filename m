@@ -1,44 +1,84 @@
-From: "Mrinal Purohit" <github@mrinalpurohit.in>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-cloud-sdk: 336.0.0 -> 339.0.0
-Date: Fri, 07 May 2021 16:43:07 +0000
-Message-ID: <122043.patch.9af1ed8888f4@nixpkgs.nixlore.dev>
-In-Reply-To: <122043@nixpkgs.nixlore.dev>
-References: <122043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add a few KDE applications
+Date: Fri, 07 May 2021 16:43:39 +0000
+Message-ID: <122040.c834611521@nixpkgs.nixlore.dev>
+In-Reply-To: <122040@nixpkgs.nixlore.dev>
+References: <122040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122043/commits/9af1ed8888f49135935e132d29018bf039488617
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122040#issuecomment-834611521
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/google-cloud-sdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 122040` at f7291299 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
-index f89e02c8593b..ac4d2799e49b 100644
---- a/pkgs/tools/admin/google-cloud-sdk/default.nix
-+++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
-@@ -21,18 +21,18 @@ let
-   sources = name: system: {
-     x86_64-darwin = {
-       url = "${baseUrl}/${name}-darwin-x86_64.tar.gz";
--      sha256 = "0fb0bw16idj810si32fxqx1nl057bdsjk3pvkgzpf7j96v2lkw71";
-+      sha256 = "1xb6s78q0fba45595d868vmbxdb41060jbygypfa5hvvcz8d8ayk";
-     };
- 
-     x86_64-linux = {
-       url = "${baseUrl}/${name}-linux-x86_64.tar.gz";
--      sha256 = "0gnnp8whcx6ada8a4xs8kxrbza97zivk57r9qzv0q5arg4xslagr";
-+      sha256 = "19ywvp7nm91rc32r7dzb6yf3ss74m3s01fh2xqnmdg382jjlzdby";
-     };
-   }.${system};
- 
- in stdenv.mkDerivation rec {
-   pname = "google-cloud-sdk";
--  version = "336.0.0";
-+  version = "339.0.0";
- 
-   src = fetchurl (sources "${pname}-${version}" stdenv.hostPlatform.system);
- 
+  4 packages marked as broken and skipped:
+
+- libsForQt512.akonadi-calendar-tools
+- libsForQt512.kaccounts-providers
+- libsForQt512.kio-gdrive
+- libsForQt514.akonadi-calendar-tools
+
+  5 packages built successfully:
+
+- libsForQt5.akonadi-calendar-tools (libsForQt515.akonadi-calendar-tools ,plasma5Packages.akonadi-calendar-tools)
+- libsForQt5.kaccounts-providers (libsForQt515.kaccounts-providers ,plasma5Packages.kaccounts-providers)
+- libsForQt5.kio-gdrive (libsForQt515.kio-gdrive ,plasma5Packages.kio-gdrive)
+- libsForQt514.kaccounts-providers
+- libsForQt514.kio-gdrive
+
+  2 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/kde/akonadi-calendar-tools.nix:14:5:
+```
+   |
+14 |     license = with lib.licenses; [ gpl2 lgpl21 ];
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/kde/akonadi-calendar-tools.nix:14:5:
+```
+   |
+14 |     license = with lib.licenses; [ gpl2 lgpl21 ];
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 122040` at 490ed2ca run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- libsForQt512.akonadi-calendar-tools
+- libsForQt512.kaccounts-providers
+- libsForQt512.kio-gdrive
+- libsForQt514.akonadi-calendar-tools
+
+  5 packages built successfully:
+
+- libsForQt5.akonadi-calendar-tools (libsForQt515.akonadi-calendar-tools ,plasma5Packages.akonadi-calendar-tools)
+- libsForQt5.kaccounts-providers (libsForQt515.kaccounts-providers ,plasma5Packages.kaccounts-providers)
+- libsForQt5.kio-gdrive (libsForQt515.kio-gdrive ,plasma5Packages.kio-gdrive)
+- libsForQt514.kaccounts-providers
+- libsForQt514.kio-gdrive
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/kde/akonadi-calendar-tools.nix:14:5:
+```
+   |
+14 |     license = with lib.licenses; [ gpl2 cc0 ];
+   |     ^
+```
