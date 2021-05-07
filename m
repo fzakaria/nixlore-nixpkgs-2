@@ -1,29 +1,40 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] base16-universal-manager: init at 1.0
+Subject: [PATCH 27/32] kscreenlocker: remove kdelibs4support dependency
 Date: Fri, 07 May 2021 14:21:14 +0000
-Message-ID: <121995.rc628249126@nixpkgs.nixlore.dev>
-In-Reply-To: <121995.patch.dab5fdee8171@nixpkgs.nixlore.dev>
-References: <121995@nixpkgs.nixlore.dev> <121995.patch.dab5fdee8171@nixpkgs.nixlore.dev>
+Message-ID: <122032.patch.8f5efe211531@nixpkgs.nixlore.dev>
+In-Reply-To: <122032@nixpkgs.nixlore.dev>
+References: <122032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121995#discussion_r628249126
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122032/commits/8f5efe211531757a5ead8b0a1c79ed46e29700ab
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/base16-universal-manager/default.nix b/pkgs/applications/misc/base16-universal-manager/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +    sha256 = "11kal7x0lajzydbc2cvbsix9ympinsiqzfib7dg4b3xprqkyb9zl";
-> +	};
-> +  vendorSha256 = "19rba689319w3wf0b10yafydyz01kqg8b051vnijcyjyk0khwvsk";
-> +  meta = with lib; {
-> +    description = "A universal manager to set base16 themes for any supported application";
-> +    homepage = "https://github.com/pinpox/base16-universal-manager";
-> +    license = licenses.mit;
-> +    maintainers = [ "Joakim Holm <joakimholm@protonmail.com>" ];
+---
+ pkgs/desktops/plasma-5/kscreenlocker.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-please add yourself to `maintainers/maintainer-list.nix`, commit that as its own commit, then rebase on top of that. 
-
-It should look like 33682a80a10a67866849325e5d2bbc9866a66689 if you need an example.
+diff --git a/pkgs/desktops/plasma-5/kscreenlocker.nix b/pkgs/desktops/plasma-5/kscreenlocker.nix
+index 2fc26216bf41..f9b8bb5cfc1d 100644
+--- a/pkgs/desktops/plasma-5/kscreenlocker.nix
++++ b/pkgs/desktops/plasma-5/kscreenlocker.nix
+@@ -1,7 +1,7 @@
+ {
+   mkDerivation, lib,
+   extra-cmake-modules, kdoctools,
+-  kcmutils, kcrash, kdeclarative, kdelibs4support, kglobalaccel, kidletime,
++  kcmutils, kcrash, kdeclarative, kglobalaccel, kidletime,
+   kwayland, libXcursor, pam, plasma-framework, qtbase, qtdeclarative, qtx11extras,
+   wayland,
+ }:
+@@ -10,7 +10,7 @@ mkDerivation {
+   name = "kscreenlocker";
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+   buildInputs = [
+-    kcmutils kcrash kdeclarative kdelibs4support kglobalaccel kidletime kwayland
++    kcmutils kcrash kdeclarative kglobalaccel kidletime kwayland
+     libXcursor pam plasma-framework qtdeclarative qtx11extras wayland
+   ];
+   outputs = [ "out" "dev" ];
