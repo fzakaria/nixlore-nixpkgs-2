@@ -1,16 +1,17 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.qiskit: 0.25.0 -> 0.26.2
-Date: Fri, 07 May 2021 19:59:23 +0000
-Message-ID: <121606.c834737736@nixpkgs.nixlore.dev>
-In-Reply-To: <121606@nixpkgs.nixlore.dev>
-References: <121606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go1_16: 1.16.3 -> 1.16.4, go1_15: 1.15.11 -> 1.15.12
+Date: Fri, 07 May 2021 19:59:56 +0000
+Message-ID: <121951.c834738041@nixpkgs.nixlore.dev>
+In-Reply-To: <121951@nixpkgs.nixlore.dev>
+References: <121951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121606#issuecomment-834737736
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121951#issuecomment-834738041
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Labeling as ZHF b/c of the (hopefully) fixed Darwin build of ``retworkx``, which fixes all the downstream ``qiskit`` packages. Don't have a Darwin machine to use for testing.
-ZHF: #122042
+@GrahamcOfBorg build go-ethereum vault kubernetes prometheus galene
+
+(test building a few select important Go packages, both go 1.15 and 1.16)
