@@ -1,40 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnustep.make: 2.8.0 -> 2.9.0
-Date: Fri, 07 May 2021 16:53:53 +0000
-Message-ID: <122045.patch.15261016a11f@nixpkgs.nixlore.dev>
-In-Reply-To: <122045@nixpkgs.nixlore.dev>
-References: <122045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pgspecial: add missing check input
+Date: Fri, 07 May 2021 16:55:02 +0000
+Message-ID: <122046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122045/commits/15261016a11fe87ffe5b4f9c276c437dcf6fec6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122046
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnustep/make/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Reformat, convert to pytestCheckHook, fixes the build.
 
-diff --git a/pkgs/desktops/gnustep/make/default.nix b/pkgs/desktops/gnustep/make/default.nix
-index f571a3c48629..f96eb7388b3d 100644
---- a/pkgs/desktops/gnustep/make/default.nix
-+++ b/pkgs/desktops/gnustep/make/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchurl, clang, which, libobjc }:
- 
- let
--  version = "2.8.0";
-+  version = "2.9.0";
- in
- 
- stdenv.mkDerivation {
-@@ -10,7 +10,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "ftp://ftp.gnustep.org/pub/gnustep/core/gnustep-make-${version}.tar.gz";
--    sha256 = "0pfaylrr3xgn5026anmja4rv4l7nzzaqsrkxycyi0p4lvm12kklz";
-+    sha256 = "sha256-oLBmwRJXh5x8hTEd6mnGf23HQe8znbZRT4W2SZLEDSo=";
-   };
- 
-   configureFlags = [
+###### Motivation for this change
+
+https://nix-cache.s3.amazonaws.com/log/bm5kwb9kjc0l3wy65y31kjplyv7z8b5i-python3.8-pgspecial-1.12.1.drv
+
+Fixes pgcli.
+
+ZHF: #122042
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122046
+base-commit: 5186e965ffa51af67be9993c96040b140e40781f
