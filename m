@@ -1,26 +1,35 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unbound: allow list of strings in top-level settings option type
-Date: Fri, 07 May 2021 14:17:52 +0000
-Message-ID: <121927.rc628246738@nixpkgs.nixlore.dev>
-In-Reply-To: <121927.rc628088646@nixpkgs.nixlore.dev>
-References: <121927@nixpkgs.nixlore.dev> <121927.rc628088646@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/32] KDE Frameworks 5.81
+Date: Fri, 07 May 2021 14:20:47 +0000
+Message-ID: <122032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121927#discussion_r628246738
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122032
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
-> @@ -102,8 +102,8 @@ in {
->            freeformType = let
->              validSettingsPrimitiveTypes = oneOf [ int str bool float ];
->              validSettingsTypes = oneOf [ validSettingsPrimitiveTypes (listOf validSettingsPrimitiveTypes) ];
-> -            settingsType = (attrsOf validSettingsTypes);
-> -          in attrsOf (oneOf [ string settingsType (listOf settingsType) ])
-> +            settingsType = oneOf [ string (attrsOf validSettingsTypes) ];
+###### Motivation for this change
 
-The intermediate types could also use a human readable description to avoid gollum showing up in error messages:
+This is a scheduled update of KDE Frameworks.
 
-error: A definition for option `services.unbound.settings.include.[definition 1-entry 1]` is not of type `attribute set of signed integer or string or boolean or floating point number or list of signed integer or string or boolean or floating point numberss`.
+Attn: @NixOS/qt-kde
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122032
+base-commit: e2cf4749869c315f740179790a49ba35f07e3fee
