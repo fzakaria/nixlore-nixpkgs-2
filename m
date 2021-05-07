@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fritzconnection: 1.4.2 -> 1.5.0
-Date: Fri, 07 May 2021 00:13:15 +0000
-Message-ID: <121434.c833962466@nixpkgs.nixlore.dev>
-In-Reply-To: <121434@nixpkgs.nixlore.dev>
-References: <121434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libthreadar: 1.3.1 -> 1.3.2
+Date: Fri, 07 May 2021 01:13:12 +0000
+Message-ID: <121317.merged.1620349992@nixpkgs.nixlore.dev>
+In-Reply-To: <121317@nixpkgs.nixlore.dev>
+References: <121317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121434#issuecomment-833962466
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121317
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What were the home-assistant test issues with the fritz component? Something fixable, reportable, etc.?
+Merged into master as a87f97a4074a1370ae7586ff9f1122eb29070689.
