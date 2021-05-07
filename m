@@ -1,106 +1,367 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ZERO Hydra Failures 21.05
-Date: Fri, 07 May 2021 16:20:28 +0000
-Message-ID: <122042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: 0.3.13 -> 0.3.15
+Date: Fri, 07 May 2021 16:20:37 +0000
+Message-ID: <122035.c834588973@nixpkgs.nixlore.dev>
+In-Reply-To: <122035@nixpkgs.nixlore.dev>
+References: <122035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122042
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122035#issuecomment-834588973
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Update
-**I have updated the steps to reflect the new backport workflow. Please review, if not familiar with the process.**
+Result of `nixpkgs-review pr 122035` at 85445514 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-## Mission
-Every time we branch off a release we stabilize the release branch.
-Our goal here is to get as little as possible jobs failing on the trunk/master jobsets.
-I'd like to heighten, while it's great to focus on zero as our goal, it's essentially to
-have all deliverables that worked in the previous release work here also.
+  231 packages marked as broken and skipped:
 
-**NOTE:** ZHF for this release will be significantly different from past ZHFs, with the
-changes included in [RFC 85](https://github.com/NixOS/rfcs/blob/master/rfcs/0085-nixos-release-stablization.md).
-Most significantly, branch off will occur on May 21st; prior to that date, ZHF will be conducted
-on master; after that date, ZHF will be conducted on the release channel using a backport
-workflow similar to previous ZHFs.
+- bareos
+- belle-sip
+- blastem
+- bonfire
+- cassandra_2_1
+- cassandra_2_2
+- clmagma
+- coq_8_5
+- coq_8_6
+- cura_stable
+- ...
 
-## Jobsets
-[trunk Jobset](https://hydra.nixos.org/jobset/nixpkgs/trunk) (includes linux, darwin, and aarch64-linux builds)
-[nixos/combined Jobset](https://hydra.nixos.org/jobset/nixos/trunk-combined) (includes many nixos tests)
+  9 packages failed to build:
 
-## How many failing jobs are there?
-At the opening of this issue we have the main `x86_64-linux` jobset at [**643**](https://hydra.nixos.org/eval/1668017?filter=x86_64-linux&compare=1667845&full=#tabs-still-fail) failing jobs, `x86_64-darwin` at [**1251**](https://hydra.nixos.org/eval/1668134?filter=x86_64-darwin&compare=1668069&full=#tabs-still-fail), and `aarch64-linux` at [**1067**](https://hydra.nixos.org/eval/1668134?filter=aarch64-linux&compare=1668069&full=#tabs-still-fail).
+- arpack <https://gist.github.com/6c90a931fb36119df0b50a11fe081287>
+- python38Packages.hickle <https://gist.github.com/378228438f2f91612eb56ed980c7975e>
+- python38Packages.monty <https://gist.github.com/e1fced15d2f27f6a69228a17e788621d>
+- python38Packages.pytools <https://gist.github.com/10ca72f0cc3841238a097b8bd840a255>
+- python38Packages.uncertainties <https://gist.github.com/b854369922b31033cecb4344f6702b15>
+- python39Packages.hickle <https://gist.github.com/4c0cdabe5c8adb86c1f4d7b2b3a15a0f>
+- python39Packages.monty <https://gist.github.com/210d1b9cf1ed8990c0c7d847537d0dfc>
+- python39Packages.pytools <https://gist.github.com/4e0cec776545c874da3dfa78619ef353>
+- python39Packages.uncertainties <https://gist.github.com/a9541f982efc49d311628c82d4ec263d>
 
-Thanks to [nix-review-tools](https://github.com/nix-community/nix-review-tools) we know which dependencies are causing the most jobs to fail in these individual jobsets:
+  2539 packages skipped due to time constraints:
 
-- [nixos/release-21.05](https://shells.darmstadt.ccc.de/~hexa/1673059.html)
-- [nixos/release-21.05-aarch64](https://shells.darmstadt.ccc.de/~hexa/1673054.html)
-- [nixpkgs:nixpkgs-21.05-darwin](https://shells.darmstadt.ccc.de/~hexa/1673137.html)
-- [nixpkgs/staging-next-21.05](https://shells.darmstadt.ccc.de/~hexa/1672799.html)
+- DisnixWebService
+- MACS2
+- MIDIVisualizer
+- R
+- abcl
+- actdiag (python38Packages.actdiag)
+- adapta-gtk-theme
+- adoptopenjdk-icedtea-web
+- aiodnsbrute
+- alloy (alloy5)
+- ...
 
-### Previous releases first evals
-[19.09](https://hydra.nixos.org/eval/1541512) had **1654** failing jobs
-[20.03](https://hydra.nixos.org/eval/1570712) had **1204** failing jobs
-[20.09](https://hydra.nixos.org/eval/1570712) had **1153** failing jobs
-[21.05](https://hydra.nixos.org/eval/1668017?filter=linux&compare=1667845&full=#tabs-still-fail) had **789** failing jobs
-So we're actually getting better at maintaining a more stable "unstable" channel.
+  128 packages built successfully:
 
-## How to help (textual)
-1. Select an evaluation of the [trunk jobset](https://hydra.nixos.org/jobset/nixpkgs/trunk)
-![Screenshot](https://user-images.githubusercontent.com/7673602/117478795-701baa00-af14-11eb-8a82-8a846b464cce.png)
+- black (python38Packages.black)
+- blas
+- csdp
+- lapack
+- openblas (openblasCompat)
+- python38Packages.Rtree
+- python38Packages.aiohttp
+- python38Packages.aiohttp-cors
+- python38Packages.aioresponses
+- python38Packages.arrayqueues
+- python38Packages.backports_functools_lru_cache
+- python38Packages.bokeh
+- python38Packages.boto
+- python38Packages.bottleneck
+- python38Packages.brotlipy
+- python38Packages.cheroot
+- python38Packages.colorcet
+- python38Packages.colorspacious
+- python38Packages.construct
+- python38Packages.emcee
+- python38Packages.fsspec
+- python38Packages.google-api-core
+- python38Packages.google-auth
+- python38Packages.google-auth-oauthlib
+- python38Packages.h5py
+- python38Packages.httpbin
+- python38Packages.httplib2
+- python38Packages.httpretty
+- python38Packages.imagecodecs-lite
+- python38Packages.imageio
+- python38Packages.jaraco_collections
+- python38Packages.jaraco_functools
+- python38Packages.jaraco_text
+- python38Packages.keras-applications
+- python38Packages.lightparam
+- python38Packages.matplotlib
+- python38Packages.nose-randomly
+- python38Packages.numba
+- python38Packages.numexpr
+- python38Packages.numpy
+- python38Packages.oauth2client
+- python38Packages.pillow
+- python38Packages.poetry
+- python38Packages.portend
+- python38Packages.pyerfa
+- python38Packages.pykdtree
+- python38Packages.pyls-black
+- python38Packages.pyopengl
+- python38Packages.pyrr
+- python38Packages.soundfile (python38Packages.pysoundfile)
+- python38Packages.pytest-arraydiff
+- python38Packages.pytest-black
+- python38Packages.pytest-doctestplus
+- python38Packages.pytest-filter-subpackage
+- python38Packages.pytest-httpbin
+- python38Packages.pytest-mpl
+- python38Packages.pytest-randomly
+- python38Packages.pytest-vcr
+- python38Packages.pywavelets
+- python38Packages.qimage2ndarray
+- python38Packages.reportlab
+- python38Packages.rich
+- python38Packages.rtmixer
+- python38Packages.shapely
+- python38Packages.smart_open
+- python38Packages.sounddevice
+- python38Packages.spglib
+- python38Packages.tables
+- python38Packages.tempora
+- python38Packages.tifffile
+- python38Packages.traits
+- python38Packages.vcrpy
+- python38Packages.zeep
+- python39Packages.aiohttp
+- python39Packages.aiohttp-cors
+- python39Packages.aioresponses
+- python39Packages.backports_functools_lru_cache
+- python39Packages.black
+- python39Packages.bokeh
+- python39Packages.bottleneck
+- python39Packages.brotlipy
+- python39Packages.colorcet
+- python39Packages.construct
+- python39Packages.emcee
+- python39Packages.fsspec
+- python39Packages.google-api-core
+- python39Packages.google-auth
+- python39Packages.google-auth-oauthlib
+- python39Packages.h5py
+- python39Packages.httpbin
+- python39Packages.httplib2
+- python39Packages.httpretty
+- python39Packages.imagecodecs-lite
+- python39Packages.imageio
+- python39Packages.jaraco_collections
+- python39Packages.jaraco_functools
+- python39Packages.jaraco_text
+- python39Packages.keras-applications
+- python39Packages.matplotlib
+- python39Packages.nose-randomly
+- python39Packages.numexpr
+- python39Packages.numpy
+- python39Packages.oauth2client
+- python39Packages.pillow
+- python39Packages.poetry
+- python39Packages.portend
+- python39Packages.pyerfa
+- python39Packages.pykdtree
+- python39Packages.soundfile (python39Packages.pysoundfile)
+- python39Packages.pytest-arraydiff
+- python39Packages.pytest-black
+- python39Packages.pytest-doctestplus
+- python39Packages.pytest-filter-subpackage
+- python39Packages.pytest-httpbin
+- python39Packages.pytest-mpl
+- python39Packages.pytest-randomly
+- python39Packages.pytest-vcr
+- python39Packages.pywavelets
+- python39Packages.reportlab
+- python39Packages.rich
+- python39Packages.shapely
+- python39Packages.spglib
+- python39Packages.tables
+- python39Packages.tempora
+- python39Packages.tifffile
+- python39Packages.traits
+- python39Packages.vcrpy
+- qrupdate
 
-2.  Find a failed job ❌️ , you can use the filter field to scope packages to your platform, or search for packages that are relevant to you.
-![Screenshot from 2020-02-08 15 26 47](https://user-images.githubusercontent.com/28888242/74192277-3978b600-4c23-11ea-9f35-19a3988dd502.png)
+  1 suggestion:
 
-3. Search to see if a PR is not already open for the package. It there is one, please help review it.
+- warning: unused-argument
 
-4. If there is no open PR, troubleshoot why it's failing and fix it.
-
-5. Create a Pull Request with the fix targeting master, wait for it to be merged.
-If your PR causes around 500+ rebuilds, it's preferred to target `staging` to avoid compute and storage churn.
-
-6. After your PR to master or staging has occured. Please follow [backporting steps](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes) and target the `release-21.05` branch if the original PR landed in `master` or `staging-21.05` if the PR landed in `staging`. Be sure to do `git cherry-pick -x <rev>` on the commits that landed in unstable. I created [a video covering the backport process](https://www.youtube.com/watch?v=4Zb3GpIc6vk&t=520s).
-
-Always reference this issue in the body of your PR:
+Unused argument: `fetchpatch`.
+Near pkgs/development/libraries/science/math/openblas/default.nix:1:33:
 ```
-ZHF: #122042
+  |
+1 | { lib, stdenv, fetchFromGitHub, fetchpatch, perl, which
+  |                                 ^
 ```
-Please ping @NixOS/nixos-release-managers on the PR.
-If you're unable to because you're not a member of the NixOS org please ping @jonringer
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
 
-## How can I easily check packages that I maintain?
-You're able to check failing packages that you maintain by running:
-```
-# from root of nixpkgs
-nix-build maintainers/scripts/build.nix --argstr maintainer <name>
-```
-## New to nixpkgs?
-I created some videos to help get people started with nixpkgs:
-- [Packaging a basic C application](https://www.youtube.com/watch?v=LiEqN8r-BRw)
-- [Python nix packaging](https://www.youtube.com/watch?v=jXd-hkP4xnU)
-- [Adding a package to nixpkgs](https://www.youtube.com/watch?v=fvj8H5yUKu8)
+--------
 
-Also be sure to check out other resources at: https://github.com/nix-community/awesome-nix
+Result of `nixpkgs-review pr 122035` at 1c26edbf run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-## Packages that don't get fixed
-The remaining packages will be marked as broken before the release (on the failing platforms).
-You can do this like:
-```nix
-meta = {
-  # ref to issue/explanation
-  # `true` is for everything
-  broken = stdenv.isDarwin; 
-};
-```
-## Closing
-This is a great way to help NixOS, and it is a great time for new contributors to start their nixpkgs adventure.  :partying_face:
+  174 packages marked as broken and skipped:
 
-cc @NixOS/nixpkgs-committers @NixOS/nixpkgs-maintainers
+- bareos
+- blastem
+- bonfire
+- cassandra_2_1
+- cassandra_2_2
+- curaByDagoma
+- cura_stable
+- displaycal
+- dockbarx
+- gimpPlugins.exposureBlend
+- ...
 
-## Related Issues
-- Timeline: [Discourse: 21.05 Release Timeline](https://discourse.nixos.org/t/21-05-release-schedule/12528)
-- Feature Freeze Items: ##121972
+  2 packages failed to build:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/122042
+- python38Packages.monty <https://gist.github.com/46061566f5630eea293a3ec8d57d6115>
+- python39Packages.monty <https://gist.github.com/c7d605e939b10521da9ead2e02ad8b01>
+
+  2859 packages skipped due to time constraints:
+
+- DisnixWebService
+- MACS2
+- MIDIVisualizer
+- R
+- abcl
+- actdiag (python38Packages.actdiag)
+- adapta-gtk-theme
+- adoptopenjdk-icedtea-web
+- aiodnsbrute
+- alloy (alloy5)
+- ...
+
+  124 packages built successfully:
+
+- arpack
+- auditBlasHook
+- black (python38Packages.black)
+- blas
+- csdp
+- lapack
+- openblas
+- openblasCompat
+- python38Packages.Rtree
+- python38Packages.aiohttp
+- python38Packages.aiohttp-cors
+- python38Packages.aioresponses
+- python38Packages.arrayqueues
+- python38Packages.backports_functools_lru_cache
+- python38Packages.bokeh
+- python38Packages.boto
+- python38Packages.bottleneck
+- python38Packages.brotlipy
+- python38Packages.cheroot
+- python38Packages.colorcet
+- python38Packages.colorspacious
+- python38Packages.construct
+- python38Packages.emcee
+- python38Packages.fsspec
+- python38Packages.google-api-core
+- python38Packages.google-auth
+- python38Packages.google-auth-oauthlib
+- python38Packages.httpbin
+- python38Packages.httplib2
+- python38Packages.httpretty
+- python38Packages.imagecodecs-lite
+- python38Packages.imageio
+- python38Packages.jaraco_collections
+- python38Packages.jaraco_functools
+- python38Packages.jaraco_text
+- python38Packages.matplotlib
+- python38Packages.nose-randomly
+- python38Packages.numba
+- python38Packages.numexpr
+- python38Packages.numpy
+- python38Packages.oauth2client
+- python38Packages.pillow
+- python38Packages.poetry
+- python38Packages.portend
+- python38Packages.pybigwig
+- python38Packages.pyerfa
+- python38Packages.pyopengl
+- python38Packages.pyrr
+- python38Packages.soundfile (python38Packages.pysoundfile)
+- python38Packages.pytest-arraydiff
+- python38Packages.pytest-black
+- python38Packages.pytest-doctestplus
+- python38Packages.pytest-filter-subpackage
+- python38Packages.pytest-httpbin
+- python38Packages.pytest-mpl
+- python38Packages.pytest-randomly
+- python38Packages.pytest-vcr
+- python38Packages.pytools
+- python38Packages.qimage2ndarray
+- python38Packages.reportlab
+- python38Packages.rich
+- python38Packages.shapely
+- python38Packages.smart_open
+- python38Packages.sounddevice
+- python38Packages.spglib
+- python38Packages.tables
+- python38Packages.tempora
+- python38Packages.tifffile
+- python38Packages.traits
+- python38Packages.uncertainties
+- python38Packages.vcrpy
+- python39Packages.aiohttp
+- python39Packages.aiohttp-cors
+- python39Packages.aioresponses
+- python39Packages.backports_functools_lru_cache
+- python39Packages.black
+- python39Packages.bokeh
+- python39Packages.bottleneck
+- python39Packages.brotlipy
+- python39Packages.colorcet
+- python39Packages.construct
+- python39Packages.emcee
+- python39Packages.fsspec
+- python39Packages.google-api-core
+- python39Packages.google-auth
+- python39Packages.google-auth-oauthlib
+- python39Packages.httpbin
+- python39Packages.httplib2
+- python39Packages.httpretty
+- python39Packages.imagecodecs-lite
+- python39Packages.jaraco_collections
+- python39Packages.jaraco_functools
+- python39Packages.jaraco_text
+- python39Packages.matplotlib
+- python39Packages.nose-randomly
+- python39Packages.numexpr
+- python39Packages.numpy
+- python39Packages.oauth2client
+- python39Packages.pillow
+- python39Packages.poetry
+- python39Packages.portend
+- python39Packages.pyerfa
+- python39Packages.soundfile (python39Packages.pysoundfile)
+- python39Packages.pytest-arraydiff
+- python39Packages.pytest-black
+- python39Packages.pytest-doctestplus
+- python39Packages.pytest-filter-subpackage
+- python39Packages.pytest-httpbin
+- python39Packages.pytest-mpl
+- python39Packages.pytest-randomly
+- python39Packages.pytest-vcr
+- python39Packages.pytools
+- python39Packages.rich
+- python39Packages.shapely
+- python39Packages.spglib
+- python39Packages.tables
+- python39Packages.tempora
+- python39Packages.tifffile
+- python39Packages.traits
+- python39Packages.uncertainties
+- python39Packages.vcrpy
+- qrupdate
+- suitesparse (suitesparse_5_3)
+- sundials
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement.
