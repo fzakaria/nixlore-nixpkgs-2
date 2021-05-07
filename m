@@ -1,15 +1,47 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] Merge pull request #120988 from r-ryantm/auto-update/dpkg
-Date: Fri, 07 May 2021 17:59:46 +0000
-Message-ID: <122068.patch.5a2519d5e6d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] k9s: 0.24.6 -> 0.24.8
+Date: Fri, 07 May 2021 17:59:47 +0000
+Message-ID: <122068.patch.332402884f84@nixpkgs.nixlore.dev>
 In-Reply-To: <122068@nixpkgs.nixlore.dev>
 References: <122068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068/commits/5a2519d5e6d19e9ead2bdeb4f2af435f02ac1d12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068/commits/332402884f8448dbd2aaae966a00e32d1b41040f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5a2519d5e6d19e9ead2bdeb4f2af435f02ac1d12 is a merge and has no patch of its own.]
+---
+ pkgs/applications/networking/cluster/k9s/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
+index ee16f923b788..8d515528a026 100644
+--- a/pkgs/applications/networking/cluster/k9s/default.nix
++++ b/pkgs/applications/networking/cluster/k9s/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "k9s";
+-  version = "0.24.6";
++  version = "0.24.8";
+ 
+   src = fetchFromGitHub {
+     owner  = "derailed";
+     repo   = "k9s";
+     rev    = "v${version}";
+-    sha256 = "sha256-uqtjAvtsF+4cz3M60Xj9sCNotaoPzaeeTKnXQUB4CIo=";
++    sha256 = "sha256-6RGm2uiYvsdpWdhNwDTw4z1O6uNErkWTuyOiwKIvXOY=";
+   };
+ 
+   buildFlagsArray = ''
+@@ -18,7 +18,7 @@ buildGoModule rec {
+       -X github.com/derailed/k9s/cmd.commit=${src.rev}
+   '';
+ 
+-  vendorSha256 = "sha256-/4Aof09MYHPc4VJJV2EyB7T9zNFtYY4JeDGJi67FQic=";
++  vendorSha256 = "sha256-lzxGTubm+qQes5QKaamfmSkXs4qquHHjIhts8YmKlYI=";
+ 
+   doCheck = false;
+ 
