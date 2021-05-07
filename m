@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colobot: Fix build
-Date: Fri, 07 May 2021 18:14:39 +0000
-Message-ID: <122064.r654742853@nixpkgs.nixlore.dev>
-In-Reply-To: <122064@nixpkgs.nixlore.dev>
-References: <122064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-annotate: mark as broken
+Date: Fri, 07 May 2021 18:15:00 +0000
+Message-ID: <122063.r654743093@nixpkgs.nixlore.dev>
+In-Reply-To: <122063@nixpkgs.nixlore.dev>
+References: <122063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122064#pullrequestreview-654742853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122063#pullrequestreview-654743093
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,10 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 122064 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+```
+https://github.com/NixOS/nixpkgs/pull/122063
 
-- colobot
+$ nix-shell /home/jon/.cache/nixpkgs-review/pr-122063/shell.nix
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
