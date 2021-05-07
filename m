@@ -1,48 +1,58 @@
 From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/31] hackage2nix configuration: remove duplicate entries
-Date: Fri, 07 May 2021 22:01:58 +0000
-Message-ID: <122117.patch.76d2dc403e2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/31] haskellPackages.haskell-language-server: Fix build
+Date: Fri, 07 May 2021 22:01:59 +0000
+Message-ID: <122117.patch.6b43d3d8f622@nixpkgs.nixlore.dev>
 In-Reply-To: <122117@nixpkgs.nixlore.dev>
 References: <122117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122117/commits/76d2dc403e2ecb708feb5606b0c0b603766e7f64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122117/commits/6b43d3d8f62266a6d0d8fc71e8b0259877439b8f
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix/main.yaml      | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ .../haskell-modules/configuration-hackage2nix/main.yaml   | 8 --------
+ 2 files changed, 1 insertion(+), 9 deletions(-)
 
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index f84e4d048731..a84c34df7b07 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1452,7 +1452,7 @@ self: super: {
+   });
+ 
+   # 2021-03-09: Overrides because nightly is to old for hls 1.0.0
+-  lsp-test = doDistribute (dontCheck self.lsp-test_0_13_0_0);
++  lsp-test = doDistribute (dontCheck self.lsp-test_0_14_0_0);
+ 
+   # 2021-03-21 Test hangs
+   # https://github.com/haskell/haskell-language-server/issues/1562
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index edc4fa3ac56c..b7076b0ac3f2 100644
+index b7076b0ac3f2..fe22ee7ea6de 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -259,7 +259,6 @@ unsupported-platforms:
-   gnome-keyring:                                [ x86_64-darwin ]
-   gtk-mac-integration:                          [ i686-linux, x86_64-linux, aarch64-linux, armv7l-linux ]
-   gtk-sni-tray:                                 [ x86_64-darwin ]
--  gtk-sni-tray:                                 [ x86_64-darwin ]
-   haskell-snake:                                [ x86_64-darwin ]
-   hcwiid:                                       [ x86_64-darwin ]
-   HFuse:                                        [ x86_64-darwin ]
-@@ -269,7 +268,6 @@ unsupported-platforms:
-   iwlib:                                        [ x86_64-darwin ]
-   libmodbus:                                    [ x86_64-darwin ]
-   libsystemd-journal:                           [ x86_64-darwin ]
--  libsystemd-journal:                           [ x86_64-darwin ]
-   libtelnet:                                    [ x86_64-darwin ]
-   libzfs:                                       [ x86_64-darwin ]
-   linearEqSolver:                               [ aarch64-linux ]
-@@ -302,8 +300,7 @@ unsupported-platforms:
-   udev:                                         [ x86_64-darwin ]
-   vrpn:                                         [ x86_64-darwin ]
-   vulkan:                                       [ i686-linux, armv7l-linux, x86_64-darwin ]
--  VulkanMemoryAllocator:                        [ i686-linux, armv7l-linux ]
--  VulkanMemoryAllocator:                        [ x86_64-darwin ]
-+  VulkanMemoryAllocator:                        [ i686-linux, armv7l-linux, x86_64-darwin ]
-   vulkan-utils:                                 [ x86_64-darwin ]
-   webkit2gtk3-javascriptcore:                   [ x86_64-darwin ]
-   Win32-console:                                [ i686-linux, x86_64-linux, x86_64-darwin, aarch64-linux, armv7l-linux ]
+@@ -77,13 +77,6 @@ default-package-overrides:
+   - gi-javascriptcore < 4.0.23 #
+   - gi-soup < 2.4.24 #
+   - gi-webkit2 < 4.0.27 #
+-  # To stay hls 1.0 compatible
+-  - ghcide < 1.1
+-  - hls-retrie-plugin < 1.0.0.1
+-  - lsp < 1.2
+-  - lsp-types < 1.2
+-  - hls-plugin-api < 1.1.0.0
+-  - hls-explicit-imports-plugin < 1.0.0.1
+ 
+ extra-packages:
+   - base16-bytestring < 1               # required for cabal-install etc.
+@@ -102,7 +95,6 @@ extra-packages:
+   - hinotify == 0.3.9                   # for xmonad-0.26: https://github.com/kolmodin/hinotify/issues/29
+   - hlint < 3.3                         # We don‘t have ghc-lib-parser 9.0.X yet.
+   - immortal == 0.2.2.1                 # required by Hasura 1.3.1, 2020-08-20
+-  - lsp-test < 0.14                     # needed for hls 1.0.0
+   - mmorph == 1.1.3                     # Newest working version of mmorph on ghc 8.6.5. needed for hls
+   - network == 2.6.3.1                  # required by pkgs/games/hedgewars/default.nix, 2020-11-15
+   - optparse-applicative < 0.16         # needed for niv-0.2.19
