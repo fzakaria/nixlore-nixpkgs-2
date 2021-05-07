@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 90: ffmpeg-2.8.17: 41 advisories [9.8]
-Date: Fri, 30 Apr 2021 14:29:16 +0000
-Message-ID: <93984.closed.1619792956@nixpkgs.nixlore.dev>
-In-Reply-To: <93984@nixpkgs.nixlore.dev>
-References: <93984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r-modules: add GitHub only r packages
+Date: Fri, 07 May 2021 17:48:14 +0000
+Message-ID: <93883.c834651487@nixpkgs.nixlore.dev>
+In-Reply-To: <93883@nixpkgs.nixlore.dev>
+References: <93883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93984
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93883#issuecomment-834651487
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/automated-package-updates/12908/9
