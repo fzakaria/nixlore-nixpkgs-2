@@ -1,38 +1,22 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audacity: unvendor sqlite
-Date: Fri, 07 May 2021 11:46:14 +0000
-Message-ID: <122019.patch.6f2aef024c4f@nixpkgs.nixlore.dev>
-In-Reply-To: <122019@nixpkgs.nixlore.dev>
-References: <122019@nixpkgs.nixlore.dev>
+Subject: Re: 21.05 Feature Freeze
+Date: Fri, 07 May 2021 11:46:54 +0000
+Message-ID: <121972.c834300916@nixpkgs.nixlore.dev>
+In-Reply-To: <121972@nixpkgs.nixlore.dev>
+References: <121972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122019/commits/6f2aef024c4fc88fe49bcf6ab5ec60e3ed4e8dfa
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121972#issuecomment-834300916
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/audacity/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+I would like to get [this](https://github.com/NixOS/nixpkgs/pull/119540) in, which fixes:
 
-diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
-index 1bbed0613c8e..1a47451ad76b 100644
---- a/pkgs/applications/audio/audacity/default.nix
-+++ b/pkgs/applications/audio/audacity/default.nix
-@@ -15,6 +15,7 @@
- , lilv
- , serd
- , sord
-+, sqlite
- , sratom
- , suil
- , alsaLib
-@@ -130,6 +131,7 @@ stdenv.mkDerivation rec {
-     sord
-     soundtouch
-     soxr
-+    sqlite
-     sratom
-     suil
-     twolame
+```
+nixos-rebuild switch --target-host monitor --build-host monitor --flake .#monitor
+don't know how to build these paths:
+  /nix/store/1km1lnysmjmbmad94l6bhm8v6x9xr9bm-nixos-system-monitor-20.09.20210123.a058d00
+error: path '/nix/store/1km1lnysmjmbmad94l6bhm8v6x9xr9bm-nixos-system-monitor-20.09.20210123.a058d00' does not exist and cannot be created
+```
