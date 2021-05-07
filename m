@@ -1,23 +1,20 @@
-From: "evalexpr" <evalexpr@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pycm: add two necessary dependencies
-Date: Fri, 07 May 2021 17:58:48 +0000
-Message-ID: <122062.rc628407063@nixpkgs.nixlore.dev>
-In-Reply-To: <122062.patch.721eb02660f7@nixpkgs.nixlore.dev>
-References: <122062@nixpkgs.nixlore.dev> <122062.patch.721eb02660f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Staging next
+Date: Fri, 07 May 2021 17:59:07 +0000
+Message-ID: <122068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122062#discussion_r628407063
-X-GitHub-Login: evalexpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycm/default.nix b/pkgs/development/python-modules/pycm/default.nix
-> @@ -20,6 +20,8 @@ buildPythonPackage rec {
->    '';
->  
->    checkInputs = [ pytest ];
-> +
-> +  buildInputs = [ matplotlib seaborn ];
+https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents  (soon)
 
-Should these be propagated? these are technically runtime deps I suppose if you try to call `cm.plot()` without either of these libraries you'll get an error from pycm telling you to `pip install matplotlib`
+- - -
+Note that we're in special freezing mode now.  I glanced at the first-parent log and noticed nothing dangerous (smelling of "breaking change").  The original plan for this staging-next iteration was to last from yesterday and merge a week afterwards; perhaps we can get it close.  [ZHF](https://github.com/NixOS/nixpkgs/issues/122042) has started on master in the meantime.  Schedule details: https://discourse.nixos.org/t/21-05-release-schedule/12528
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122068
+base-commit: 805825cc524058526e3a5b9d1583ba317319fe2a
