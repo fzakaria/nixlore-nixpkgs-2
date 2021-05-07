@@ -1,58 +1,37 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openblas: 0.3.13 -> 0.3.15
-Date: Fri, 07 May 2021 14:56:04 +0000
-Message-ID: <122035.patch.1c26edbf8daf@nixpkgs.nixlore.dev>
-In-Reply-To: <122035@nixpkgs.nixlore.dev>
-References: <122035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pyclimacell: 0.18.0 -> 0.18.2
+Date: Fri, 07 May 2021 14:56:10 +0000
+Message-ID: <122036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122035/commits/1c26edbf8daf56a319a01836c9f2596bfa26a65e
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122036
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/math/openblas/default.nix  | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.18.2
 
-diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-index f464a755f6e4..ccb37d295bff 100644
---- a/pkgs/development/libraries/science/math/openblas/default.nix
-+++ b/pkgs/development/libraries/science/math/openblas/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, perl, which
-+{ lib, stdenv, fetchFromGitHub, perl, which
- # Most packages depending on openblas expect integer width to match
- # pointer width, but some expect to use 32-bit integers always
- # (for compatibility with reference BLAS).
-@@ -116,7 +116,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "openblas";
--  version = "0.3.13";
-+  version = "0.3.15";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -124,19 +124,9 @@ stdenv.mkDerivation rec {
-     owner = "xianyi";
-     repo = "OpenBLAS";
-     rev = "v${version}";
--    sha256 = "14jxh0v3jfbw4mfjx4mcz4dd51lyq7pqvh9k8dg94539ypzjr2lj";
-+    sha256 = "1qjr02cqncv20abdp1yzr55n7smhx6h9chqvb0xbp18byynvj87w";
-   };
- 
--  # apply https://github.com/xianyi/OpenBLAS/pull/3060 to fix a crash on arm
--  # remove this when updating to 0.3.14 or newer
--  patches = [
--    (fetchpatch {
--      name = "label-get_cpu_ftr-as-volatile.patch";
--      url = "https://github.com/xianyi/OpenBLAS/commit/6fe0f1fab9d6a7f46d71d37ebb210fbf56924fbc.diff";
--      sha256 = "06gwh73k4sas1ap2fi3jvpifbjkys2vhmnbj4mzrsvj279ljsfdk";
--    })
--  ];
--
-   inherit blas64;
- 
-   # Some hardening features are disabled due to sporadic failures in
+Change log: no change log available
+
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/50200
+- Target Home Assistant release: 2021.5.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122036
+base-commit: cbfd088d28e2b4b1d44a126823ae55c6a463e3dd
