@@ -1,15 +1,21 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hercules-ci-agent: updates
-Date: Fri, 07 May 2021 13:48:34 +0000
-Message-ID: <121702.merged.1620395314@nixpkgs.nixlore.dev>
-In-Reply-To: <121702@nixpkgs.nixlore.dev>
-References: <121702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-miio: 0.5.5.2 -> 0.5.6
+Date: Fri, 07 May 2021 13:49:24 +0000
+Message-ID: <122028.c834412574@nixpkgs.nixlore.dev>
+In-Reply-To: <122028@nixpkgs.nixlore.dev>
+References: <122028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121702
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122028#issuecomment-834412574
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 316b82563a7793a4a88bed9e41adb936d9adc969.
+Result of `nixpkgs-review pr 122028` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant
+- python38Packages.python-miio
+- python39Packages.python-miio
