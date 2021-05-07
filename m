@@ -1,15 +1,33 @@
-From: "evalexpr" <evalexpr@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.dask-image ignore more flake8 failures
-Date: Fri, 07 May 2021 21:38:37 +0000
-Message-ID: <122101.c834797883@nixpkgs.nixlore.dev>
-In-Reply-To: <122101@nixpkgs.nixlore.dev>
-References: <122101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust: 1.51.0 -> 1.52.0
+Date: Fri, 07 May 2021 21:42:06 +0000
+Message-ID: <122110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122101#issuecomment-834797883
-X-GitHub-Login: evalexpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122110
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting failures, I guess that's why it had `--ignore=tests/test_dask_image/` before... I'll have pick this back up tomorrow
+###### Motivation for this change
+
+- update rustc to 1.52.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122110
+base-commit: 3494be83655119b8e0550d6c92b71a8cbfe208d9
