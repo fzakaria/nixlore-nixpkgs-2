@@ -1,38 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-mockery: 2.7.4 -> 2.7.5
-Date: Fri, 07 May 2021 04:00:17 +0000
-Message-ID: <121982.patch.22f90370f9e8@nixpkgs.nixlore.dev>
-In-Reply-To: <121982@nixpkgs.nixlore.dev>
-References: <121982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flow: 0.150.0 -> 0.150.1
+Date: Fri, 07 May 2021 04:10:01 +0000
+Message-ID: <121979.c834049446@nixpkgs.nixlore.dev>
+In-Reply-To: <121979@nixpkgs.nixlore.dev>
+References: <121979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121982/commits/22f90370f9e84802e305f7406a630cfb8c3628fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121979#issuecomment-834049446
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/go-mockery/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 121979` at da5b1592 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/go-mockery/default.nix b/pkgs/development/tools/go-mockery/default.nix
-index a65a9276add4..6f86900edf52 100644
---- a/pkgs/development/tools/go-mockery/default.nix
-+++ b/pkgs/development/tools/go-mockery/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "go-mockery";
--  version = "2.7.4";
-+  version = "2.7.5";
- 
-   src = fetchFromGitHub {
-     owner = "vektra";
-     repo = "mockery";
-     rev = "v${version}";
--    sha256 = "sha256-St8QgUZUU7THM9H8i7Z+bgKu9LhXhUqH/B14LGmDCn0=";
-+    sha256 = "sha256-RdXViEEJR8yud2coSmAUfIe1mTCHiZHALrcGRslNfEg=";
-   };
- 
-   vendorSha256 = "sha256-//V3ia3YP1hPgC1ipScURZ5uXU4A2keoG6dGuwaPBcA=";
+  1 package built successfully:
+
+- flow
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/analysis/flow/default.nix:14:3:
+```
+   |
+14 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 121979` at da5b1592 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- flow
