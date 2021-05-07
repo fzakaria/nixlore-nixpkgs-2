@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pycocotools: init at 2.0.0
-Date: Thu, 22 Apr 2021 23:09:27 +0000
-Message-ID: <90127.c825241718@nixpkgs.nixlore.dev>
-In-Reply-To: <90127@nixpkgs.nixlore.dev>
-References: <90127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] haskell: Make haskellPackages.callPackage overridable
+Date: Fri, 07 May 2021 21:55:25 +0000
+Message-ID: <90271.closed.1620424525@nixpkgs.nixlore.dev>
+In-Reply-To: <90271@nixpkgs.nixlore.dev>
+References: <90271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90127#issuecomment-825241718
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90271
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #120276
+Closed without merging.
