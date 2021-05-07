@@ -1,19 +1,35 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "kennyballou" <kennyballou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python3Packages.johnnycanencrypt: fix build
-Date: Fri, 07 May 2021 15:38:48 +0000
-Message-ID: <121822.r654615099@nixpkgs.nixlore.dev>
-In-Reply-To: <121822@nixpkgs.nixlore.dev>
-References: <121822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Add a few KDE applications
+Date: Fri, 07 May 2021 16:02:07 +0000
+Message-ID: <122040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121822#pullrequestreview-654615099
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122040
+X-GitHub-Login: kennyballou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Thanks
+Add several KDE applications to bring some parity between Gnome and KDE/Plasma environments, specifically, `kaccounts-providers` and `kio-gdrive`.
 
-Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
+These changes were ported out of NixOS/nixpkgs#98212.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122040
+base-commit: a420acab1e197c0c4a2f2b960f3bf1e6b8043caa
