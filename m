@@ -1,49 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svtplay-dl: 3.6 -> 3.7
-Date: Fri, 07 May 2021 22:18:15 +0000
-Message-ID: <122109.c834819591@nixpkgs.nixlore.dev>
-In-Reply-To: <122109@nixpkgs.nixlore.dev>
-References: <122109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Patch arrow version
+Date: Fri, 07 May 2021 22:18:23 +0000
+Message-ID: <122105.rc628572324@nixpkgs.nixlore.dev>
+In-Reply-To: <122105.patch.c36cc78da936@nixpkgs.nixlore.dev>
+References: <122105@nixpkgs.nixlore.dev> <122105.patch.c36cc78da936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122109#issuecomment-834819591
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122105#discussion_r628572324
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122109` at 0db341dd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/admin/oci-cli/default.nix b/pkgs/tools/admin/oci-cli/default.nix
+> @@ -46,7 +46,8 @@ python3Packages.buildPythonApplication rec {
+>        --replace "cryptography==3.2.1" "cryptography" \
+>        --replace "pyOpenSSL==19.1.0" "pyOpenSSL" \
+>        --replace "PyYAML==5.3.1" "PyYAML" \
+> -      --replace "six==1.14.0" "six"
+> +      --replace "six==1.14.0" "six" \
+> +      --replace "arrow==0.17.0" "arrow"
 
-  1 package built successfully:
-
-- svtplay-dl
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
-
-Near pkgs/tools/misc/svtplay-dl/default.nix:41:3:
+To comply with [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes) please have the commit message name be of the format
 ```
-   |
-41 |   checkPhase = ''
-   |   ^
+<pkg-name>: <subject-line>
 ```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+for more examples, please look at https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes
 
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/tools/misc/svtplay-dl/default.nix:45:3:
+in your case, the commit message should be:
 ```
-   |
-45 |   meta = with lib; {
-   |   ^
+oci-cli: patch arrow version
 ```
---------
-
-Result of `nixpkgs-review pr 122109` at 0db341dd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- svtplay-dl
