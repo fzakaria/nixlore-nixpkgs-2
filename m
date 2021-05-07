@@ -1,62 +1,38 @@
-From: "Jonathan Wilkins" <jonathan@wilkins.tech>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.pushbullet: add missing dependency
-Date: Fri, 07 May 2021 18:46:19 +0000
-Message-ID: <122080.patch.b18029900478@nixpkgs.nixlore.dev>
-In-Reply-To: <122080@nixpkgs.nixlore.dev>
-References: <122080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avian: remove
+Date: Fri, 07 May 2021 18:47:43 +0000
+Message-ID: <122081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122080/commits/b18029900478af1bdce1dc887c88642778605df7
-X-GitHub-Login: evalexpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122081
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also switch to pytestCheckHook
----
- .../python-modules/pushbullet/default.nix     | 26 +++++++++++++------
- 1 file changed, 18 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pushbullet/default.nix b/pkgs/development/python-modules/pushbullet/default.nix
-index 68c9d9180dc8..43cab7db6756 100644
---- a/pkgs/development/python-modules/pushbullet/default.nix
-+++ b/pkgs/development/python-modules/pushbullet/default.nix
-@@ -1,6 +1,12 @@
--{ lib, buildPythonPackage, fetchPypi
--, requests, websocket_client, python_magic
--, pytest, mock }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, requests
-+, websocket_client
-+, python_magic
-+, cryptography
-+, pytestCheckHook
-+}:
- 
- buildPythonPackage rec {
-   pname = "pushbullet.py";
-@@ -11,13 +17,17 @@ buildPythonPackage rec {
-     sha256 = "917883e1af4a0c979ce46076b391e0243eb8fe0a81c086544bcfa10f53e5ae64";
-   };
- 
--  propagatedBuildInputs = [ requests websocket_client python_magic ];
-+  propagatedBuildInputs = [ cryptography requests websocket_client python_magic ];
- 
--  checkInputs = [ pytest mock ];
--
--  checkPhase = ''
--    PUSHBULLET_API_KEY="" py.test -k "not test_e2e and not test_auth"
-+  preCheck = ''
-+    export PUSHBULLET_API_KEY=""
-   '';
-+  checkInputs = [ pytestCheckHook ];
-+  disabledTests = [
-+    "test_auth_fail"
-+    "test_auth_success"
-+    "test_decryption"
-+  ];
- 
-   meta = with lib; {
-     description = "A simple python client for pushbullet.com";
+###### Motivation for this change
+ZHF #122042
+
+Doesn't compile anymore[1] and isn't supported by upstream[2].
+
+[1] https://hydra.nixos.org/build/142613769
+[2] https://github.com/ReadyTalk/avian/blob/0871979b298add320ca63f65060acb7532c8a0dd/README.md
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122081
+base-commit: ceae57eeb423c918367d2a38085ee05602ca8b60
