@@ -1,19 +1,20 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: C compiler doesn't find xmmintrin.h on aarch64 when compiling haskellPackages.crc32c
-Date: Fri, 07 May 2021 15:23:30 +0000
-Message-ID: <122014.c834518756@nixpkgs.nixlore.dev>
-In-Reply-To: <122014@nixpkgs.nixlore.dev>
-References: <122014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pychannels: 1.2.2 -> 1.2.3
+Date: Fri, 07 May 2021 15:25:06 +0000
+Message-ID: <122037.c834520304@nixpkgs.nixlore.dev>
+In-Reply-To: <122037@nixpkgs.nixlore.dev>
+References: <122037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122014#issuecomment-834518756
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122037#issuecomment-834520304
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > (Personally I think I've seen enough that I would probably not use this library, as checksums are often quite important and this library does not seem well-organized or well-tested.)
-> 
-> I agree. It may be more productive to mark `crc32c` as broken on `aarch64` and move on…
+Result of `nixpkgs-review pr 122037` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That does seem like a safe default until upstream has addressed the issues themselves.
+  2 packages built:
+
+- python38Packages.pychannels
+- python39Packages.pychannels
