@@ -1,38 +1,33 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "jshholland" <jshholland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.chalice: add missing inquirer dependency
-Date: Fri, 07 May 2021 17:06:30 +0000
-Message-ID: <122049.patch.19d0f910001f@nixpkgs.nixlore.dev>
-In-Reply-To: <122049@nixpkgs.nixlore.dev>
-References: <122049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.stgit: 1.0 -> 1.1
+Date: Fri, 07 May 2021 17:08:26 +0000
+Message-ID: <122050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122049/commits/19d0f910001ff5edddc8ce4dadc39dc60536d8e7
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122050
+X-GitHub-Login: jshholland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/chalice/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/chalice/default.nix b/pkgs/development/python-modules/chalice/default.nix
-index e99f321df37f..70aa31a0d8bf 100644
---- a/pkgs/development/python-modules/chalice/default.nix
-+++ b/pkgs/development/python-modules/chalice/default.nix
-@@ -7,6 +7,7 @@
- , click
- , enum-compat
- , hypothesis
-+, inquirer
- , jmespath
- , mock
- , mypy-extensions
-@@ -35,6 +36,7 @@ buildPythonPackage rec {
-     botocore
-     click
-     enum-compat
-+    inquirer
-     jmespath
-     mypy-extensions
-     pip
+New package released. Also update `license` to a clearer value and add myself to maintainers.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122050
+base-commit: 2fa6935e01232284c7a6cb1e87aad3041efdd6d9
