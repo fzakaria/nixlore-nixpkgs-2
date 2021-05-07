@@ -1,15 +1,32 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] python3Packages.django: 2.2.20 -> 2.2.22
-Date: Fri, 07 May 2021 12:10:41 +0000
-Message-ID: <122009.merged.1620389441@nixpkgs.nixlore.dev>
-In-Reply-To: <122009@nixpkgs.nixlore.dev>
-References: <122009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kile-wl: add meta.mainProgram
+Date: Fri, 07 May 2021 12:14:09 +0000
+Message-ID: <122021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122009
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122021
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-20.09 as c500bb198cc1326b9ed820de8ed442e6e6f51d34.
+###### Motivation for this change
+So `nix run` works for `kile-wl`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122021
+base-commit: c9fb926b3db4766ee85eb4a6441f7913a785b11e
