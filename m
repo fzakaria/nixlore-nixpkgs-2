@@ -1,19 +1,29 @@
-From: "NULLx76" <NULLx76@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nimlsp: 0.2.6 -> 0.3.2
-Date: Fri, 07 May 2021 14:26:27 +0000
-Message-ID: <121969.c834452721@nixpkgs.nixlore.dev>
-In-Reply-To: <121969@nixpkgs.nixlore.dev>
-References: <121969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: unvendor sqlite
+Date: Fri, 07 May 2021 14:28:37 +0000
+Message-ID: <122019.r654519852@nixpkgs.nixlore.dev>
+In-Reply-To: <122019@nixpkgs.nixlore.dev>
+References: <122019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121969#issuecomment-834452721
-X-GitHub-Login: NULLx76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122019#pullrequestreview-654519852
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121969` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Slightly smaller output :tada: 
 
-- nimlsp
+```
+before
+nix path-info -shf. audacity
+/nix/store/0156a23290wx9zzn3zmabqf05fpsjjn3-audacity-3.0.2        49.9M
+
+after
+nix path-info -shf. audacity
+/nix/store/08nvxb7k24vf6pg5zmhw8876khqqrzwb-audacity-3.0.2        48.8M
+```
+
+Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
