@@ -1,17 +1,36 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: C compiler doesn't find xmmintrin.h on aarch64 when compiling haskellPackages.crc32c
-Date: Fri, 07 May 2021 15:20:49 +0000
-Message-ID: <122014.c834516009@nixpkgs.nixlore.dev>
-In-Reply-To: <122014@nixpkgs.nixlore.dev>
-References: <122014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pychannels: 1.2.2 -> 1.2.3
+Date: Fri, 07 May 2021 15:22:37 +0000
+Message-ID: <122037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122014#issuecomment-834516009
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122037
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (Personally I think I've seen enough that I would probably not use this library, as checksums are often quite important and this library does not seem well-organized or well-tested.)
+###### Motivation for this change
+Update to latest upstream release 1.2.3
 
-I agree. It may be more productive to mark `crc32c` as broken on `aarch64` and move on…
+Change log: https://github.com/fancybits/pychannels/releases/tag/1.2.3
+
+- Target Home Assistant release: current, only dependency update no changes
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122037
+base-commit: 3f77710aae6de042580a00f24775c047edd2fbb7
