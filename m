@@ -1,35 +1,26 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tld: fix on darwin
-Date: Fri, 07 May 2021 22:25:33 +0000
-Message-ID: <122122.patch.27238f244204@nixpkgs.nixlore.dev>
-In-Reply-To: <122122@nixpkgs.nixlore.dev>
-References: <122122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustracer: 2.1.40 -> 2.1.44
+Date: Fri, 07 May 2021 22:25:38 +0000
+Message-ID: <122093.r654906117@nixpkgs.nixlore.dev>
+In-Reply-To: <122093@nixpkgs.nixlore.dev>
+References: <122093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122122/commits/27238f24420409e5927a4164c055920d9f61f47e
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122093#pullrequestreview-654906117
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tld/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/tld/default.nix b/pkgs/development/python-modules/tld/default.nix
-index 13f23edaad15..ed601a2620c8 100644
---- a/pkgs/development/python-modules/tld/default.nix
-+++ b/pkgs/development/python-modules/tld/default.nix
-@@ -26,6 +26,12 @@ buildPythonPackage rec {
-     tox
-   ];
- 
-+  # these tests require network access, but disabledTestPaths doesn't work.
-+  # the file needs to be `import`ed by another python test file, so it
-+  # can't simply be removed.
-+  preCheck = ''
-+    echo > src/tld/tests/test_commands.py
-+  '';
-   pythonImportsCheck = [ "tld" ];
- 
-   meta = with lib; {
+LGTM
+
+```
+https://github.com/NixOS/nixpkgs/pull/122093
+
+1 package built:
+rustracer
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
