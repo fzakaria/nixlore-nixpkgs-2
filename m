@@ -1,32 +1,71 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/31] haskellPackages.hashable: remove arm override
-Date: Fri, 07 May 2021 22:02:11 +0000
-Message-ID: <122117.patch.b71c39384199@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/31] haskellPackages: disable more failing doctests on aarch64
+Date: Fri, 07 May 2021 22:02:12 +0000
+Message-ID: <122117.patch.e155ff4a7fa9@nixpkgs.nixlore.dev>
 In-Reply-To: <122117@nixpkgs.nixlore.dev>
 References: <122117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122117/commits/b71c393841998fc35d4a7281ad6885642c599c62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122117/commits/e155ff4a7fa924138f59f49ecae1f11e75cb7fb2
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The linked issue has been fixed upstream and has been released in
-1.3.0.0 which we have in haskellPackages at the moment.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 1 -
- 1 file changed, 1 deletion(-)
+ .../haskell-modules/configuration-common.nix  | 42 +++++++++++++++++++
+ 1 file changed, 42 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index de2df666ed11..f6d66c960a34 100644
+index f6d66c960a34..8637de9495f9 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -854,7 +854,6 @@ self: super: {
+@@ -1885,6 +1885,48 @@ self: super: {
+   vinyl = overrideCabal super.vinyl {
+     doCheck = !pkgs.stdenv.hostPlatform.isAarch64;
+   };
++  BNFC = overrideCabal super.BNFC {
++    doCheck = !pkgs.stdenv.hostPlatform.isAarch64;
++  };
++  C-structs = overrideCabal super.C-structs {
++    doCheck = !pkgs.stdenv.hostPlatform.isAarch64;
++  };
++  accelerate = overrideCabal super.accelerate {
++    doCheck = !pkgs.stdenv.hostPlatform.isAarch64;
++  };
++  focuslist = overrideCabal super.focuslist {
++    doCheck = !pkgs.stdenv.hostPlatform.isAarch64;
++  };
++  flight-kml = overrideCabal super.flight-kml {
++    doCheck = !pkgs.stdenv.hostPlatform.isAarch64;
++  };
++  exact-real = overrideCabal super.exact-real {
++    doCheck = !pkgs.stdenv.hostPlatform.isAarch64;
++  };
++  autoapply = overrideCabal super.autoapply {
++    doCheck = !pkgs.stdenv.hostPlatform.isAarch64;
++  };
++  hint = overrideCabal super.hint {
++    doCheck = !pkgs.stdenv.hostPlatform.isAarch64;
++  };
++  hgeometry = overrideCabal super.hgeometry {
++    doCheck = !pkgs.stdenv.hostPlatform.isAarch64;
++  };
++  headroom = overrideCabal super.headroom {
++    doCheck = !pkgs.stdenv.hostPlatform.isAarch64;
++  };
++  haskell-time-range = overrideCabal super.haskell-time-range {
++    doCheck = !pkgs.stdenv.hostPlatform.isAarch64;
++  };
++  hsakamai = overrideCabal super.hsakamai {
++    doCheck = !pkgs.stdenv.hostPlatform.isAarch64;
++  };
++  hsemail-ns = overrideCabal super.hsemail-ns {
++    doCheck = !pkgs.stdenv.hostPlatform.isAarch64;
++  };
++  openapi3 = overrideCabal super.openapi3 {
++    doCheck = !pkgs.stdenv.hostPlatform.isAarch64;
++  };
  
-   # aarch64 and armv7l fixes.
-   happy = if (pkgs.stdenv.hostPlatform.isAarch32 || pkgs.stdenv.hostPlatform.isAarch64) then dontCheck super.happy else super.happy; # Similar to https://ghc.haskell.org/trac/ghc/ticket/13062
--  hashable = if (pkgs.stdenv.hostPlatform.isAarch32 || pkgs.stdenv.hostPlatform.isAarch64) then dontCheck super.hashable else super.hashable; # https://github.com/tibbe/hashable/issues/95
-   servant-docs =
-     let
-       f = if (pkgs.stdenv.hostPlatform.isAarch32 || pkgs.stdenv.hostPlatform.isAarch64)
+   # Tests need to lookup target triple x86_64-unknown-linux
+   # https://github.com/llvm-hs/llvm-hs/issues/334
