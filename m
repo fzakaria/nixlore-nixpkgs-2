@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.Markups: disable some failing tests
-Date: Fri, 07 May 2021 18:55:34 +0000
-Message-ID: <122038.rc628437678@nixpkgs.nixlore.dev>
-In-Reply-To: <122038.rc628394758@nixpkgs.nixlore.dev>
-References: <122038@nixpkgs.nixlore.dev> <122038.rc628394758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compiler-rt: Fix build by passing resource dir
+Date: Fri, 07 May 2021 19:01:56 +0000
+Message-ID: <122044.c834697052@nixpkgs.nixlore.dev>
+In-Reply-To: <122044@nixpkgs.nixlore.dev>
+References: <122044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122038#discussion_r628437678
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122044#issuecomment-834697052
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/Markups/default.nix b/pkgs/development/python-modules/Markups/default.nix
-> @@ -16,9 +17,16 @@ buildPythonPackage rec {
-> [...]
->    };
->  
-> -  checkInputs = [ markdown docutils pygments ];
->    propagatedBuildInputs = [ python-markdown-math ];
->  
-> +  checkInputs = [ pytestCheckHook markdown docutils pygments ];
-> +  disabledTests = [
-> +    # these tests fail on the current version
+@sternenseemann Ah that is because the RT OS dir thing. Maybe I should stop passing that...
 
-I thought we agreed, that disabling tests should come with some mild investigation. There is always the chance that it is an indicator that something is going wrong with the package.
+This at least improves it so I'll merge.
