@@ -1,66 +1,63 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.torf: init at 3.1.3
-Date: Fri, 07 May 2021 06:35:26 +0000
-Message-ID: <121989.patch.6ed637dd6d75@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] torf-cli: init at 3.4.0
+Date: Fri, 07 May 2021 06:35:27 +0000
+Message-ID: <121989.patch.1cfa17245c5a@nixpkgs.nixlore.dev>
 In-Reply-To: <121989@nixpkgs.nixlore.dev>
 References: <121989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121989/commits/6ed637dd6d7579ca6cbc3b64bb00c2d93e616da9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121989/commits/1cfa17245c5a45c39e08b405d50ca44c378687e7
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/torf/default.nix           | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/torf/default.nix
+ pkgs/tools/misc/torf-cli/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/misc/torf-cli/default.nix
 
-diff --git a/pkgs/development/python-modules/torf/default.nix b/pkgs/development/python-modules/torf/default.nix
+diff --git a/pkgs/tools/misc/torf-cli/default.nix b/pkgs/tools/misc/torf-cli/default.nix
 new file mode 100644
-index 000000000000..dc7eebe9e6d5
+index 000000000000..91498ff3ecc5
 --- /dev/null
-+++ b/pkgs/development/python-modules/torf/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, lib, fetchFromGitHub, buildPythonPackage, pythonOlder, flatbencode
-+, pytest }:
++++ b/pkgs/tools/misc/torf-cli/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, lib, python3Packages, fetchFromGitHub }:
 +
-+buildPythonPackage rec {
-+  pname = "torf";
-+  version = "3.1.3";
++python3Packages.buildPythonApplication rec {
++  pname = "torf-cli";
++  version = "3.4.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "rndusr";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "0l9j45parz13xgsl40bf58zib0js6fs22fssx6x457q6drw7a2zg";
++    sha256 = "1ad6swad8wpvxlivbrydhjrgjl82xd6pppjl88c6xfkzndydp15c";
 +  };
 +
-+  propagatedBuildInputs = [ flatbencode ];
-+  checkInputs = [ pytest ];
++  propagatedBuildInputs = with python3Packages; [ torf pyxdg ];
 +
-+  disabled = pythonOlder "3.6";
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description =
-+      "Python module to create, parse and edit torrent files and magnet links";
-+    homepage = "https://github.com/rndusr/torf";
++    description = "CLI tool for creating, reading and editing torrent files";
++    homepage = "https://github.com/rndusr/torf-cli";
 +    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ synthetica ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c1b61e2f2146..07c09c407131 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8119,6 +8119,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 63de087f73fe..6452ac22e849 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8950,6 +8950,8 @@ in
  
-   torchvision = callPackage ../development/python-modules/torchvision { };
+   tor-browser-bundle-bin = callPackage ../applications/networking/browsers/tor-browser-bundle-bin { };
  
-+  torf = callPackage ../development/python-modules/torf { };
++  torf-cli = callPackage ../tools/misc/torf-cli { };
 +
-   tornado = callPackage ../development/python-modules/tornado { };
+   touchegg = callPackage ../tools/inputmethods/touchegg { };
  
-   # Used by circus and grab-site, 2020-08-29
+   torsocks = callPackage ../tools/security/tor/torsocks.nix { };
