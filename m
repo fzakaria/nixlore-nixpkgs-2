@@ -1,40 +1,27 @@
-From: "nbren12" <nbren12@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: scikit: random segmentation faults in hydra (
-Date: Fri, 07 May 2021 05:54:23 +0000
-Message-ID: <121988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/_6tunnel: init
+Date: Fri, 07 May 2021 05:59:50 +0000
+Message-ID: <121895.rc627947150@nixpkgs.nixlore.dev>
+In-Reply-To: <121895.rc627641504@nixpkgs.nixlore.dev>
+References: <121895@nixpkgs.nixlore.dev> <121895.rc627641504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121988
-X-GitHub-Login: nbren12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121895#discussion_r627947150
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/nixos/tests/6tunnel.nix b/nixos/tests/6tunnel.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    client.wait_for_unit("network.target")
+> +    tunnel.wait_for_unit("6tunnel-80")
+> +    tunnel.wait_for_unit("6tunnel-8080")
+> +    webhost.wait_for_unit("httpd")
+> +
+> +    # test if we can curl the webserver
+> +    client.succeed("curl http://tunnel:80/")
+> +    client.succeed("curl http://tunnel:8080/")
 
-Hydra builds for scikitlearn give a segmentation fault intermittently in [darwin](https://hydra.nixos.org/build/141980325/nixlog/2) and [linux](https://hydra.nixos.org/build/138158666).
-
-The issue happens 100% of the time for Darwin, but only rarely for Linux, and occurs about 72% of the way through the test suite. Since it's a segfault, the offending test is not shown. I suspect we'll need to enable verbose logging to figure out which test to disable.
-
-**To Reproduce**
-
-Unfortunately (?), the builds work locally in a sandbox so this seems specific to the hydra environment, which I have no idea how to debug.
-
-**Expected behavior**
-
-scikitlearn builds in hydra and is in the cache.
-
-**Notify maintainers**
-
-@rmcgibbo 
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/121988
+I think you only need that to fail if there's an actual answer like 404. If curl gets any answer - even a "html error" it succeeds. If it can't reach the webserver at all (which is what we are testing here) it fails.
