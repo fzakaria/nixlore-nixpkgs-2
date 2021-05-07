@@ -1,67 +1,37 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coq: default to version 8.13
-Date: Fri, 07 May 2021 14:35:59 +0000
-Message-ID: <121997.c834463059@nixpkgs.nixlore.dev>
-In-Reply-To: <121997@nixpkgs.nixlore.dev>
-References: <121997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add meta.mainProgram to dbeaver and jellyfin-media-player
+Date: Fri, 07 May 2021 14:36:22 +0000
+Message-ID: <122034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121997#issuecomment-834463059
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122034
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121997` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+```sh
+❯ nix run .#dbeaver
+error: unable to execute '/nix/store/...-dbeaver-ce-21.0.4/bin/dbeaver-ce': No such file or directory
 
-  49 packages built:
+❯ nix run .#jellyfin-media-player
+error: unable to execute '/nix/store/...-jellyfin-media-player-1.5.0/bin/jellyfin-media-player': No such file or directory
+```
+###### Things done
 
-- compcert
-- coq (coqPackages.coq)
-- coqPackages.Cheerios
-- coqPackages.CoLoR
-- coqPackages.ITree
-- coqPackages.InfSeqExt
-- coqPackages.QuickChick
-- coqPackages.StructTact
-- coqPackages.VST
-- coqPackages.Verdi
-- coqPackages.bignums
-- coqPackages.coq-bits
-- coqPackages.coq-elpi
-- coqPackages.coq-ext-lib
-- coqPackages.coqeal
-- coqPackages.coqhammer
-- coqPackages.coqprime
-- coqPackages.coqtail-math
-- coqPackages.coquelicot
-- coqPackages.dpdgraph
-- coqPackages.equations
-- coqPackages.flocq
-- coqPackages.fourcolor
-- coqPackages.gappalib
-- coqPackages.hierarchy-builder
-- coqPackages.interval
-- coqPackages.iris
-- coqPackages.mathcomp
-- coqPackages.mathcomp-abel
-- coqPackages.mathcomp-algebra
-- coqPackages.mathcomp-analysis
-- coqPackages.mathcomp-bigenough
-- coqPackages.mathcomp-character
-- coqPackages.mathcomp-field
-- coqPackages.mathcomp-fingroup
-- coqPackages.mathcomp-finmap
-- coqPackages.mathcomp-real-closed
-- coqPackages.mathcomp-solvable
-- coqPackages.ssreflect (coqPackages.mathcomp-ssreflect)
-- coqPackages.metalib
-- coqPackages.multinomials
-- coqPackages.odd-order
-- coqPackages.paco
-- coqPackages.paramcoq
-- coqPackages.simple-io
-- coqPackages.stdpp
-- coqPackages.tlc
-- framac
-- why3
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122034
+base-commit: 501da89713d99393220b731179606ec87a986cf3
