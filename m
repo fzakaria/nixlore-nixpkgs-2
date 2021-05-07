@@ -1,25 +1,36 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: eukleides: (How) is mktexlsr(.pl) in texlive supposed to be invoked?
-Date: Fri, 07 May 2021 22:08:01 +0000
-Message-ID: <122118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pykerberos: 1.2.1 -> 1.2.3.dev0
+Date: Fri, 07 May 2021 22:10:33 +0000
+Message-ID: <122119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122118
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122119
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+1. Noticed requests-kerberos failing: https://nix-cache.s3.amazonaws.com/log/l5apq8lx0zaag6d109xsmsg2w1msiadk-python3.8-requests-kerberos-0.12.0.drv
+2. The bug was actually in pykerberos, https://github.com/02strich/pykerberos/issues/37.
+3. Upgraded to the latest pypi release to fix, and added an import check
 
-While looking into the `eukleides` package for ZHF, it looks like the build has started failing after the texlive update from 2019 to 2020.
+ZHF: #122042
 
-In its Makefile, `eukleides` calls mktexlsr, which, in texlive-2019, is on the PATH and lives below the `texlive-combined-2019` store directory.
-However, in texlive-2020, `mktexlsr.pl` resides in a separate `texlive-texlive-scripts-56579` directory.
-Is this script supposed to be called from other derivations, or would that not work with the way Nix handles TeX anyway?
-If it should work, how can I access the right path from another derivation?
+###### Things done
 
-@veprbl
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/122118
+GitHub: https://github.com/NixOS/nixpkgs/pull/122119
+base-commit: 958855d30c43bd73ed863b98bfae513729afff20
