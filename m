@@ -1,33 +1,88 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cagebreak: 1.7.0 -> 1.7.1
-Date: Fri, 07 May 2021 17:38:39 +0000
-Message-ID: <122059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cagebreak: 1.7.0 -> 1.7.1
+Date: Fri, 07 May 2021 17:38:40 +0000
+Message-ID: <122059.patch.732c69861400@nixpkgs.nixlore.dev>
+In-Reply-To: <122059@nixpkgs.nixlore.dev>
+References: <122059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122059/commits/732c69861400981492bf1159e95e71d845e0b4e0
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New version with scdoc support.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Now it uses scdoc as manpage generator.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122059
-base-commit: 65706590a9008204403b8dbd2185d54ccca1ad07
+ .../window-managers/cagebreak/default.nix     | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/cagebreak/default.nix b/pkgs/applications/window-managers/cagebreak/default.nix
+index de996f080e76..260d94fd80a2 100644
+--- a/pkgs/applications/window-managers/cagebreak/default.nix
++++ b/pkgs/applications/window-managers/cagebreak/default.nix
+@@ -9,7 +9,6 @@
+ , meson
+ , ninja
+ , nixosTests
+-, pandoc
+ , pango
+ , pixman
+ , pkg-config
+@@ -23,20 +22,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cagebreak";
+-  version = "1.7.0";
++  version = "1.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "project-repo";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-HpAjJHu5sxZKof3ydnU3wcP5GpnH6Ax8m1T1vVoq+oI=";
++    hash = "sha256-1IztedN5/I/4TDKHLJ26fSrDsvJ5QAr+cbzS2PQITDE=";
+   };
+ 
+   nativeBuildInputs = [
+     makeWrapper
+     meson
+     ninja
+-    pandoc
+     pkg-config
+     scdoc
+     wayland
+@@ -66,26 +64,27 @@ stdenv.mkDerivation rec {
+     "-Dxwayland=${lib.boolToString withXwayland}"
+   ];
+ 
++  # TODO: investigate why is this happening
+   postPatch = ''
+     sed -i -e 's|<drm_fourcc.h>|<libdrm/drm_fourcc.h>|' *.c
+   '';
+ 
+   postInstall = ''
+-    mkdir -p $contrib/share/cagebreak
+-    cp $src/examples/config $contrib/share/cagebreak/config
++    install -d $contrib/share/cagebreak/
++    install -m644 $src/examples/config $contrib/share/cagebreak/
+   '';
+ 
+   postFixup = lib.optionalString withXwayland ''
+     wrapProgram $out/bin/cagebreak --prefix PATH : "${xwayland}/bin"
+   '';
+ 
+-  passthru.tests.basic = nixosTests.cagebreak;
+-
+   meta = with lib; {
+-    description = "A Wayland tiling compositor inspired by ratpoison";
+     homepage = "https://github.com/project-repo/cagebreak";
++    description = "A Wayland tiling compositor inspired by ratpoison";
+     license = licenses.mit;
+-    platforms = platforms.linux;
+     maintainers = with maintainers; [ berbiche ];
++    platforms = platforms.linux;
+   };
++
++  passthru.tests.basic = nixosTests.cagebreak;
+ }
