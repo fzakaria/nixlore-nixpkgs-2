@@ -1,15 +1,16 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "pinkisemils" <pinkisemils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: mullvad 2021.1 cannot connect to server
-Date: Thu, 06 May 2021 11:28:32 +0000
-Message-ID: <113589.c833449443@nixpkgs.nixlore.dev>
+Date: Fri, 07 May 2021 10:25:47 +0000
+Message-ID: <113589.c834246554@nixpkgs.nixlore.dev>
 In-Reply-To: <113589@nixpkgs.nixlore.dev>
 References: <113589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113589#issuecomment-833449443
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113589#issuecomment-834246554
+X-GitHub-Login: pinkisemils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback. I've opened a PR which acknowledges the potential security issue.
+Have you tried our latest release? 
+Regardless, I don't believe RPF done via iptables is any better than RPF done via the kernel, but I must assume that iptables allows for a more flexible configuration.  Ideally, iptables RP filter would consider the packet mark during evaluation.
