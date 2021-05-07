@@ -1,35 +1,33 @@
 From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `nix-shell -A ocamlPackages.X` doesn't work if `X` contains `createFindlibDestdir = true`
-Date: Fri, 07 May 2021 06:58:13 +0000
-Message-ID: <121991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix derivations setting `createFindlibDestdir` in `nix-shell`
+Date: Fri, 07 May 2021 06:59:35 +0000
+Message-ID: <121992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121992
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-Any package depending on `findlib` and which sets `createFindlibDestdir = true` will trigger the following line of the setup hook:
-https://github.com/NixOS/nixpkgs/blob/fc8162a69bafc6d71a53c35c6470ee57ece4c66d/pkgs/development/tools/ocaml/findlib/default.nix#L42
+Fix #121991
 
-Unfortunately, this setup hook is also called when running `nix-shell -A`. This makes the latter unusable, even though this is one of the essential features of NIx.
+###### Things done
 
-If you have already built the derivation for a given package, then the directory will already be there and you won't notice the error.
-
-**To Reproduce**
-
-Take a derivation you have not built locally, which depends on `findlib` and sets `createFindlibDestdir = true` and run `nix-shell -A`. E.g., `nix-shell -A ocamlPackages.process`.
-
-It fails with: `mkdir: cannot create directory ‘/nix/store/wa3qhw038klf5fqnhndgzpchvqj0awn4-ocaml4.10.2-process-0.2.1’: Read-only file system`.
-
-**Additional context**
-
-We initially detected this problem with @CohenCyril when working with the Coq derivation. But we are not the first ones to notice it. For instance, @vbgl mentioned the problem in 2018: https://github.com/coq/coq/pull/8602#discussion_r222996538.
-
-I'm self-assigning because there is an easy "quick fix", which is to allow `mkdir` to fail, and I will open a PR with it.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/121991
+GitHub: https://github.com/NixOS/nixpkgs/pull/121992
+base-commit: eb4372d68fc3df484d4858ad8b0b59e09415c3b9
