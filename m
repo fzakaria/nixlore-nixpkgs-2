@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.cxxfilt: fix on darwin
-Date: Fri, 07 May 2021 22:53:12 +0000
-Message-ID: <122124.rc628592050@nixpkgs.nixlore.dev>
-In-Reply-To: <122124.patch.31d83714424d@nixpkgs.nixlore.dev>
-References: <122124@nixpkgs.nixlore.dev> <122124.patch.31d83714424d@nixpkgs.nixlore.dev>
+Date: Fri, 07 May 2021 22:57:43 +0000
+Message-ID: <122124.rc628594329@nixpkgs.nixlore.dev>
+In-Reply-To: <122124.rc628592050@nixpkgs.nixlore.dev>
+References: <122124@nixpkgs.nixlore.dev> <122124.rc628592050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122124#discussion_r628592050
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122124#discussion_r628594329
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = let
 > +    soext = if stdenv.isDarwin then ".dylib" else ".so";
 
-Basically `stdenv.hostPlatform.extensions.sharedLibrary` :wink:
+aha! thanks
