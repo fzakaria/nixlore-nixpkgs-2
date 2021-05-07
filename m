@@ -1,25 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.graphite-web: fix build
-Date: Fri, 07 May 2021 09:48:04 +0000
-Message-ID: <121921.rc628077366@nixpkgs.nixlore.dev>
-In-Reply-To: <121921.rc628039720@nixpkgs.nixlore.dev>
-References: <121921@nixpkgs.nixlore.dev> <121921.rc628039720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.plexapi: 4.5.1 -> 4.5.2
+Date: Fri, 07 May 2021 09:50:15 +0000
+Message-ID: <122007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121921#discussion_r628077366
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122007
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/graphite-web/default.nix b/pkgs/development/python-modules/graphite-web/default.nix
-> @@ -28,6 +28,12 @@ buildPythonPackage rec {
->      ./update-django-tagging.patch
->    ];
-> 
-> +  postPatch = ''
-> +    # https://github.com/graphite-project/graphite-web/pull/2701
-> +    substituteInPlace setup.py \
-> +      --replace 'scandir' 'scandir; python_version < "3.5"'
+###### Motivation for this change
+Update to latest upstream release 4.5.2
 
-I also prefer patches, but it doesn't apply cleanly in this case.
+Change log: https://github.com/pkkid/python-plexapi/releases/tag/4.5.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122007
+base-commit: d93bcc481bb985e65f5f33f3a2512a326dd4be81
