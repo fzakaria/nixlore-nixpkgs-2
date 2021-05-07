@@ -1,15 +1,15 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-watch: from 7.6.1 to 7.8.0 + fix builds
-Date: Fri, 07 May 2021 22:53:25 +0000
-Message-ID: <120953.closed.1620428005@nixpkgs.nixlore.dev>
-In-Reply-To: <120953@nixpkgs.nixlore.dev>
-References: <120953@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.cargo-watch fails to compile on macOS Catalina
+Date: Fri, 07 May 2021 22:53:57 +0000
+Message-ID: <120688.c834838081@nixpkgs.nixlore.dev>
+In-Reply-To: <120688@nixpkgs.nixlore.dev>
+References: <120688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120688#issuecomment-834838081
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed via #121347 and #121974
