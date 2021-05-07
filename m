@@ -1,15 +1,52 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: C compiler doesn't find xmmintrin.h on aarch64 when compiling haskellPackages.crc32c
-Date: Fri, 07 May 2021 12:41:45 +0000
-Message-ID: <122014.c834342773@nixpkgs.nixlore.dev>
-In-Reply-To: <122014@nixpkgs.nixlore.dev>
-References: <122014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] keycloak: 12.0.4 -> 13.0.0
+Date: Fri, 07 May 2021 12:43:43 +0000
+Message-ID: <122017.c834344479@nixpkgs.nixlore.dev>
+In-Reply-To: <122017@nixpkgs.nixlore.dev>
+References: <122017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122014#issuecomment-834342773
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122017#issuecomment-834344479
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it may be easiest to just patch the `crc32c_config.h` file for now and open an upstream issue in the hopes that they figure the config header out with some preprocessor cursed-ness.
+Result of `nixpkgs-review pr 122017` at 68824e16 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- keycloak
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/keycloak/default.nix:14:3:
+```
+   |
+14 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 122017` at 68824e16 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- keycloak
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/keycloak/default.nix:14:3:
+```
+   |
+14 |   installPhase = ''
+   |   ^
+```
