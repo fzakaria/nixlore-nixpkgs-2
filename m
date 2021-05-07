@@ -1,35 +1,33 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: 23.3.2 -> 23.3.3
-Date: Fri, 07 May 2021 16:51:25 +0000
-Message-ID: <122024.c834617651@nixpkgs.nixlore.dev>
-In-Reply-To: <122024@nixpkgs.nixlore.dev>
-References: <122024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] compiler-rt: Fix build by passing resource dir
+Date: Fri, 07 May 2021 16:51:50 +0000
+Message-ID: <122044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122024#issuecomment-834617651
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122044
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122024` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  17 packages built:
+CC @s1341
 
-- elixir (elixir_1_11)
-- elixir_1_10
-- elixir_1_7
-- elixir_1_8
-- elixir_1_9
-- elixir_ls
-- erlang (erlangR23)
-- erlang_javac
-- erlang_nox
-- erlang_odbc
-- erlang_odbc_javac
-- mercury
-- rabbitmq-server
-- rebar
-- rebar3
-- relxExe
-- tsung
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122044
+base-commit: de2e256a29314b33d3aca105b26e3800934d7606
