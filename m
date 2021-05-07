@@ -1,30 +1,17 @@
-From: "Jens Nolte" <jens@nightmarestudio.de>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/zfs: Add defaultText for 'boot.zfs.package'-option
-Date: Fri, 07 May 2021 09:00:45 +0000
-Message-ID: <122002.patch.5b632d846149@nixpkgs.nixlore.dev>
-In-Reply-To: <122002@nixpkgs.nixlore.dev>
-References: <122002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix derivations setting `createFindlibDestdir` in `nix-shell`
+Date: Fri, 07 May 2021 09:03:07 +0000
+Message-ID: <121992.c834192165@nixpkgs.nixlore.dev>
+In-Reply-To: <121992@nixpkgs.nixlore.dev>
+References: <121992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122002/commits/5b632d84614912c845efb8d9fb546054e54dce0b
-X-GitHub-Login: queezle42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121992#issuecomment-834192165
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/filesystems/zfs.nix | 1 +
- 1 file changed, 1 insertion(+)
+I think it'd be preferrable to inject this feature into the `installPhase` (by appending to the `preCheck` hook maybe?) rather than doing something in the setup hook at all times and ignoring it when it fails.
 
-diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index 21c30305188b..376d6530f363 100644
---- a/nixos/modules/tasks/filesystems/zfs.nix
-+++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -103,6 +103,7 @@ in
-         readOnly = true;
-         type = types.package;
-         default = if config.boot.zfs.enableUnstable then pkgs.zfsUnstable else pkgs.zfs;
-+        defaultText = "if config.boot.zfs.enableUnstable then pkgs.zfsUnstable else pkgs.zfs";
-         description = "Configured ZFS userland tools package.";
-       };
- 
+This is especially an issue since you can get a [`nix-shell` which can write to `/nix/store`](https://github.com/NixOS/nix/issues/4337)
