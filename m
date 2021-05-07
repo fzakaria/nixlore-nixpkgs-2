@@ -1,71 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.simplisafe-python: 9.6.10 -> 10.0.0
-Date: Fri, 07 May 2021 06:54:07 +0000
-Message-ID: <121990.patch.1f7fb676bfcb@nixpkgs.nixlore.dev>
-In-Reply-To: <121990@nixpkgs.nixlore.dev>
-References: <121990@nixpkgs.nixlore.dev>
+Subject: `nix-shell -A ocamlPackages.X` doesn't work if `X` contains `createFindlibDestdir = true`
+Date: Fri, 07 May 2021 06:58:13 +0000
+Message-ID: <121991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121990/commits/1f7fb676bfcb4b189d02e52f92757dcb1fdcadc8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121991
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/simplisafe-python/default.nix   | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/development/python-modules/simplisafe-python/default.nix b/pkgs/development/python-modules/simplisafe-python/default.nix
-index 9592d37fed0a..e66ae595be6e 100644
---- a/pkgs/development/python-modules/simplisafe-python/default.nix
-+++ b/pkgs/development/python-modules/simplisafe-python/default.nix
-@@ -6,45 +6,37 @@
- , fetchFromGitHub
- , poetry-core
- , pytest-asyncio
--, pytest-cov
- , pytestCheckHook
--, python-engineio
--, python-socketio
- , pythonOlder
- , pytz
- , voluptuous
--, websockets
- }:
- 
- buildPythonPackage rec {
-   pname = "simplisafe-python";
--  version = "9.6.10";
-+  version = "10.0.0";
-   format = "pyproject";
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "bachya";
-     repo = pname;
-     rev = version;
--    sha256 = "0cc5kxxishxhkg1nqmgbh36yxs8yjfynmimzjnaqkqfrs9iq46mr";
-+    sha256 = "sha256-VF8R+dty54GuWvYs/OqWhfGtOVieuxtfndQUxHhu5lc=";
-   };
- 
-   nativeBuildInputs = [ poetry-core ];
- 
-   propagatedBuildInputs = [
-     aiohttp
--    python-engineio
--    python-socketio
-     pytz
-     voluptuous
--    websockets
-   ];
- 
-   checkInputs = [
-     aresponses
-     asynctest
-     pytest-asyncio
--    pytest-cov
-     pytestCheckHook
-   ];
- 
+Any package depending on `findlib` and which sets `createFindlibDestdir = true` will trigger the following line of the setup hook:
+https://github.com/NixOS/nixpkgs/blob/fc8162a69bafc6d71a53c35c6470ee57ece4c66d/pkgs/development/tools/ocaml/findlib/default.nix#L42
+
+Unfortunately, this setup hook is also called when running `nix-shell -A`. This makes the latter unusable, even though this is one of the essential features of NIx.
+
+If you have already built the derivation for a given package, then the directory will already be there and you won't notice the error.
+
+**To Reproduce**
+
+Take a derivation you have not built locally, which depends on `findlib` and sets `createFindlibDestdir = true` and run `nix-shell -A`. E.g., `nix-shell -A ocamlPackages.process`.
+
+It fails with: `mkdir: cannot create directory ‘/nix/store/wa3qhw038klf5fqnhndgzpchvqj0awn4-ocaml4.10.2-process-0.2.1’: Read-only file system`.
+
+**Additional context**
+
+We initially detected this problem with @CohenCyril when working with the Coq derivation. But we are not the first ones to notice it. For instance, @vbgl mentioned the problem in 2018: https://github.com/coq/coq/pull/8602#discussion_r222996538.
+
+I'm self-assigning because there is an easy "quick fix", which is to allow `mkdir` to fail, and I will open a PR with it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/121991
