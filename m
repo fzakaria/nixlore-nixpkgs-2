@@ -1,56 +1,36 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] superTuxKart: Fix aarch64-linux build
-Date: Fri, 07 May 2021 18:48:48 +0000
-Message-ID: <122082.patch.de7a477e9a82@nixpkgs.nixlore.dev>
-In-Reply-To: <122082@nixpkgs.nixlore.dev>
-References: <122082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.hercules-ci-optparse-applicative: 2021-03-05 -> 2021-03-18
+Date: Fri, 07 May 2021 18:48:58 +0000
+Message-ID: <122083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122082/commits/de7a477e9a82e0b85e2331e8722fee2539ca14e6
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122083
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/super-tux-kart/default.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/games/super-tux-kart/default.nix b/pkgs/games/super-tux-kart/default.nix
-index 35143028a275..7998e13817d8 100644
---- a/pkgs/games/super-tux-kart/default.nix
-+++ b/pkgs/games/super-tux-kart/default.nix
-@@ -54,7 +54,12 @@ let
-     "libsquish"
-     # Not packaged to this date
-     "sheenbidi"
--  ];
-+  ]
-+  # Our system angelscript causes linking error on ARM
-+  # ld: libangelscript.so: undefined reference to
-+  # `CallSystemFunctionNative(asCContext*, asCScriptFunction*, void*, unsigned int*, void*, unsigned long&, void*)'
-+  # Bundled angelscript compiles fine
-+  ++ lib.optional stdenv.hostPlatform.isAarch64 "angelscript";
- in
- stdenv.mkDerivation rec {
- 
-@@ -100,15 +105,15 @@ stdenv.mkDerivation rec {
-     harfbuzz
-     mcpp
-     wiiuse
--    angelscript
--  ];
-+  ]
-+  ++ lib.optional (!stdenv.hostPlatform.isAarch64) angelscript;
- 
-   cmakeFlags = [
-     "-DBUILD_RECORDER=OFF" # libopenglrecorder is not in nixpkgs
--    "-DUSE_SYSTEM_ANGELSCRIPT=OFF" # doesn't work with 2.31.2 or 2.32.0
-+    # doesn't work with our 2.35.0 on aarch64-linux
-+    "-DUSE_SYSTEM_ANGELSCRIPT=${if !stdenv.hostPlatform.isAarch64 then "ON" else "OFF"}"
-     "-DCHECK_ASSETS=OFF"
-     "-DUSE_SYSTEM_WIIUSE=ON"
--    "-DUSE_SYSTEM_ANGELSCRIPT=ON"
-     "-DOpenGL_GL_PREFERENCE=GLVND"
-   ];
- 
+###### Motivation for this change
+
+Fix the Hercules CI CLI build.
+
+For context, no other packages use this fork of optparse-applicative.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122083
+base-commit: 5ae90276c38faec9c1e18b5e7b71af9eebd1b2af
