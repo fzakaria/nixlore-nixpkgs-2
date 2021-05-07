@@ -1,21 +1,17 @@
-From: "shlok" <shlok@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.streamly-archive: unbreak
-Date: Fri, 07 May 2021 15:17:26 +0000
-Message-ID: <122023.c834512034@nixpkgs.nixlore.dev>
-In-Reply-To: <122023@nixpkgs.nixlore.dev>
-References: <122023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: document --fetch-lfs flag
+Date: Fri, 07 May 2021 15:17:27 +0000
+Message-ID: <121905.c834512045@nixpkgs.nixlore.dev>
+In-Reply-To: <121905@nixpkgs.nixlore.dev>
+References: <121905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122023#issuecomment-834512034
-X-GitHub-Login: shlok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121905#issuecomment-834512045
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's thrown by `hackage2nix`:
+> Should we add 'git-lfs' by default for nix-prefetch-git (and pkgs.fetchgit), or extend the documentation with examples on how to set it up (ugh?).
 
-    hackage2nix: /home/user/nixpkgs/pkgs/development/haskell-modules/hackage-packages.nix: commitBuffer: invalid argument (invalid character)
-
-(I added `export LC_ALL=C.UTF-8` just before the `hackage2nix` line to "fix" the issue.)
-
-By the way, I just noticed that `LC_ALL` is not set at all before my `export` line. It however is set on my local machine, so I guess this is a nix-shell thing.
+Would this mean we pull in go?
