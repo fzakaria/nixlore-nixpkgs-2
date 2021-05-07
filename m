@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 21.05 Feature Freeze
-Date: Fri, 07 May 2021 18:23:26 +0000
-Message-ID: <121972.c834673018@nixpkgs.nixlore.dev>
-In-Reply-To: <121972@nixpkgs.nixlore.dev>
-References: <121972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: document --fetch-lfs flag
+Date: Fri, 07 May 2021 18:23:40 +0000
+Message-ID: <121905.r654749277@nixpkgs.nixlore.dev>
+In-Reply-To: <121905@nixpkgs.nixlore.dev>
+References: <121905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121972#issuecomment-834673018
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121905#pullrequestreview-654749277
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd love to get #110893 reviewed so we can have gdb debugging for cpython in for 21.05.
+Let's not document something that doesn't work.
