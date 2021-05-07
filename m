@@ -1,39 +1,60 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pgspecial: add missing check input
-Date: Fri, 07 May 2021 16:55:02 +0000
-Message-ID: <122046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pgspecial: add missing check input
+Date: Fri, 07 May 2021 16:55:03 +0000
+Message-ID: <122046.patch.894a5bacf8ca@nixpkgs.nixlore.dev>
+In-Reply-To: <122046@nixpkgs.nixlore.dev>
+References: <122046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122046/commits/894a5bacf8ca4a66b602570554ca639f06903241
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Reformat, convert to pytestCheckHook, fixes the build.
-
-###### Motivation for this change
-
-https://nix-cache.s3.amazonaws.com/log/bm5kwb9kjc0l3wy65y31kjplyv7z8b5i-python3.8-pgspecial-1.12.1.drv
-
-Fixes pgcli.
-
-ZHF: #122042
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122046
-base-commit: 5186e965ffa51af67be9993c96040b140e40781f
+ .../python-modules/pgspecial/default.nix      | 25 +++++++++++++------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pgspecial/default.nix b/pkgs/development/python-modules/pgspecial/default.nix
+index d0cbf5bafe41..c49d6bae313c 100644
+--- a/pkgs/development/python-modules/pgspecial/default.nix
++++ b/pkgs/development/python-modules/pgspecial/default.nix
+@@ -1,4 +1,12 @@
+-{ lib, buildPythonPackage, fetchPypi, pytest, psycopg2, click, sqlparse }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++, psycopg2
++, click
++, configobj
++, sqlparse
++}:
+ 
+ buildPythonPackage rec {
+   pname = "pgspecial";
+@@ -9,13 +17,16 @@ buildPythonPackage rec {
+     sha256 = "b68feb0005f57861573d3fbb82c5c777950decfbb2d1624af57aec825db02c02";
+   };
+ 
+-  checkInputs = [ pytest ];
+-  propagatedBuildInputs = [ click sqlparse psycopg2 ];
++  propagatedBuildInputs = [
++    click
++    sqlparse
++    psycopg2
++  ];
+ 
+-  checkPhase = ''
+-    find tests -name \*.pyc -delete
+-    py.test tests
+-  '';
++  checkInputs = [
++    configobj
++    pytestCheckHook
++  ];
+ 
+   meta = with lib; {
+     description = "Meta-commands handler for Postgres Database";
