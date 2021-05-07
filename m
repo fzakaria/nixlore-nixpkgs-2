@@ -1,24 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chalice: add missing inquirer dependency
-Date: Fri, 07 May 2021 17:37:46 +0000
-Message-ID: <122049.r654716127@nixpkgs.nixlore.dev>
-In-Reply-To: <122049@nixpkgs.nixlore.dev>
-References: <122049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.Markups: disable some failing tests
+Date: Fri, 07 May 2021 17:39:09 +0000
+Message-ID: <122038.rc628395987@nixpkgs.nixlore.dev>
+In-Reply-To: <122038.rc628394758@nixpkgs.nixlore.dev>
+References: <122038@nixpkgs.nixlore.dev> <122038.rc628394758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122049#pullrequestreview-654716127
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122038#discussion_r628395987
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/Markups/default.nix b/pkgs/development/python-modules/Markups/default.nix
+> @@ -16,9 +17,16 @@ buildPythonPackage rec {
+> [...]
+>    };
+>  
+> -  checkInputs = [ markdown docutils pygments ];
+>    propagatedBuildInputs = [ python-markdown-math ];
+>  
+> +  checkInputs = [ pytestCheckHook markdown docutils pygments ];
+> +  disabledTests = [
+> +    # these tests fail on the current version
 
-LGTM
-
-Result of nixpkgs-review pr 122049 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.chalice
-- python39Packages.chalice
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/121017#issuecomment-834485828
