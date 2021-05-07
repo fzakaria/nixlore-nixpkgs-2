@@ -1,30 +1,31 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/31] haskellPackages.llvm-hs: note reason for llvm 9 pin
-Date: Fri, 07 May 2021 22:02:16 +0000
-Message-ID: <122117.patch.9232dcb0e5e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/31] haskellPackages.paramtree: disable flaky test suite
+Date: Fri, 07 May 2021 22:02:17 +0000
+Message-ID: <122117.patch.6a0d9e5242ea@nixpkgs.nixlore.dev>
 In-Reply-To: <122117@nixpkgs.nixlore.dev>
 References: <122117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122117/commits/9232dcb0e5e09b001be7a71638417ec344303a81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122117/commits/6a0d9e5242ea97fd0ae6e1294df2a6414a0a0d39
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index f804b8288bde..c5d8b418b512 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -238,6 +238,7 @@ self: super: builtins.intersectAttrs super {
-   # Uses OpenGL in testing
-   caramia = dontCheck super.caramia;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 8637de9495f9..1ef615584dc1 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1946,4 +1946,8 @@ self: super: {
+   # https://github.com/enomsg/science-constants-dimensional/pull/1
+   science-constants-dimensional = doJailbreak super.science-constants-dimensional;
  
-+  # requires llvm 9 specifically https://github.com/llvm-hs/llvm-hs/#building-from-source
-   llvm-hs = super.llvm-hs.override { llvm-config = pkgs.llvm_9; };
- 
-   # Needs help finding LLVM.
++  # Tests are flaky on busy machines
++  # https://github.com/merijn/paramtree/issues/4
++  paramtree = dontCheck super.paramtree;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
