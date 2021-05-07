@@ -1,32 +1,40 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "nbren12" <nbren12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 12.0.4 -> 13.0.0
-Date: Fri, 07 May 2021 05:43:50 +0000
-Message-ID: <121985.c834083707@nixpkgs.nixlore.dev>
-In-Reply-To: <121985@nixpkgs.nixlore.dev>
-References: <121985@nixpkgs.nixlore.dev>
+Subject: scikit: random segmentation faults in hydra (
+Date: Fri, 07 May 2021 05:54:23 +0000
+Message-ID: <121988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121985#issuecomment-834083707
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121988
+X-GitHub-Login: nbren12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121985` at 4922556d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
 
-  1 package built successfully:
+Hydra builds for scikitlearn give a segmentation fault intermittently in [darwin](https://hydra.nixos.org/build/141980325/nixlog/2) and [linux](https://hydra.nixos.org/build/138158666).
 
-- keycloak
+The issue happens 100% of the time for Darwin, but only rarely for Linux, and occurs about 72% of the way through the test suite. Since it's a segfault, the offending test is not shown. I suspect we'll need to enable verbose logging to figure out which test to disable.
 
-  1 suggestion:
+**To Reproduce**
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+Unfortunately (?), the builds work locally in a sandbox so this seems specific to the hydra environment, which I have no idea how to debug.
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+**Expected behavior**
 
-Near pkgs/servers/keycloak/default.nix:30:3:
+scikitlearn builds in hydra and is in the cache.
+
+**Notify maintainers**
+
+@rmcgibbo 
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
 ```
-   |
-30 |   installPhase = ''
-   |   ^
-```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/121988
