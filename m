@@ -1,33 +1,56 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: 2021.5.0 -> 2021.5.1
-Date: Fri, 07 May 2021 17:22:44 +0000
-Message-ID: <122054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.aiohue: 2.2.0 -> 2.3.0
+Date: Fri, 07 May 2021 17:22:45 +0000
+Message-ID: <122054.patch.a061e0a034b9@nixpkgs.nixlore.dev>
+In-Reply-To: <122054@nixpkgs.nixlore.dev>
+References: <122054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122054/commits/a061e0a034b9e6e70c05c41a8711fb5dcca09587
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/home-assistant/core/releases/tag/2021.5.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122054
-base-commit: bd064d4d18dd8e025862512edc324ec86a875b47
+ .../python-modules/aiohue/default.nix         | 22 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiohue/default.nix b/pkgs/development/python-modules/aiohue/default.nix
+index b495bf4df463..7b7bce8ac420 100644
+--- a/pkgs/development/python-modules/aiohue/default.nix
++++ b/pkgs/development/python-modules/aiohue/default.nix
+@@ -1,15 +1,29 @@
+-{ lib, buildPythonPackage, fetchPypi, aiohttp }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, aiohttp
++}:
+ 
+ buildPythonPackage rec {
+   pname = "aiohue";
+-  version = "2.2.0";
++  version = "2.3.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "35696d04d6eb0328b7031ea3c0a3cfe5d83dfcf62f920522e4767d165c6bc529";
++    sha256 = "1xinllv2cvxl9fxi15nayzw9lfzijb3m7i49gkkr46qr8xvsavyk";
+   };
+ 
+-  propagatedBuildInputs = [ aiohttp ];
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  pythonImportsCheck = [
++    "aiohue"
++    "aiohue.discovery"
++  ];
++
++  # has no tests
++  doCheck = false;
+ 
+   meta = with lib; {
+     description = "asyncio package to talk to Philips Hue";
