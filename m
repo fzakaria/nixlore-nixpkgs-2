@@ -1,15 +1,15 @@
-From: "ydlr" <ydlr@users.noreply.github.com>
+From: "239" <239@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rebar3: add rebar3WithPlugins
-Date: Fri, 07 May 2021 14:01:13 +0000
-Message-ID: <119452.c834425260@nixpkgs.nixlore.dev>
-In-Reply-To: <119452@nixpkgs.nixlore.dev>
-References: <119452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin: 1.4.21 -> 1.4.32
+Date: Fri, 07 May 2021 15:51:08 +0000
+Message-ID: <119410.c834559675@nixpkgs.nixlore.dev>
+In-Reply-To: <119410@nixpkgs.nixlore.dev>
+References: <119410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119452#issuecomment-834425260
-X-GitHub-Login: ydlr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119410#issuecomment-834559675
+X-GitHub-Login: 239
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should the buildPlugins attribute be removed from the buildRebar3 function as part of this?
+@SuperSandro2000 Should I close this and submit the update to 1.5.0 instead?
