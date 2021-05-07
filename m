@@ -1,37 +1,81 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] base16-universal-manager: init at 1.0
-Date: Fri, 07 May 2021 14:24:58 +0000
-Message-ID: <121995.r654503457@nixpkgs.nixlore.dev>
-In-Reply-To: <121995@nixpkgs.nixlore.dev>
-References: <121995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rss-bridge: 2020-11-10 -> 2021-04-25
+Date: Fri, 07 May 2021 14:25:17 +0000
+Message-ID: <122022.c834451370@nixpkgs.nixlore.dev>
+In-Reply-To: <122022@nixpkgs.nixlore.dev>
+References: <122022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121995#pullrequestreview-654503457
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122022#issuecomment-834451370
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 122022` at bdd21fa1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-##### Reviewed points
+  1 package built successfully:
 
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64-linux
-- [x] executables tested on x86_64-linux
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.platforms` is set
-- [x] `meta.maintainers` is set
-- [x] build time only dependencies are declared in `nativeBuildInputs`
-- [x] source is fetched using the appropriate function
-- [x] phases are respected **NA**
-- [x] patches that are remotely available are fetched with `fetchpatch` **NA**
+- rss-bridge
 
-##### Possible improvements
-- please see review comments
-- according to the CI there are tabs in your file.  i suggest running [nixpkgs-fmt](https://github.com/nix-community/nixpkgs-fmt) if you to automate out these concerns.
+  4 suggestions:
 
-##### Comments
+- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
+
+`patchPhase` should not be overridden, use `postPatch` instead.
+
+Near pkgs/servers/web-apps/rss-bridge/default.nix:14:3:
+```
+   |
+14 |   patchPhase = ''
+   |   ^
+```
+- warning: unused-argument
+
+Unused argument: `pkgs`.
+Near pkgs/servers/web-apps/rss-bridge/default.nix:1:16:
+```
+  |
+1 | { config, lib, pkgs, fetchFromGitHub, stdenv, ... }:
+  |                ^
+```
+- warning: unused-argument
+
+Unused argument: `config`.
+Near pkgs/servers/web-apps/rss-bridge/default.nix:1:3:
+```
+  |
+1 | { config, lib, pkgs, fetchFromGitHub, stdenv, ... }:
+  |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/web-apps/rss-bridge/default.nix:21:3:
+```
+   |
+21 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 122022` at b601a32d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- rss-bridge
+- rss-bridge-cli
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/web-apps/rss-bridge/default.nix:14:3:
+```
+   |
+14 |   installPhase = ''
+   |   ^
+```
