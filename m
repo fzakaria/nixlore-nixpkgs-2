@@ -1,31 +1,48 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] netbsd.libedit: fix build
-Date: Fri, 07 May 2021 18:00:18 +0000
-Message-ID: <122068.patch.29271ef915bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] pythonPackages.cffi: use pytestCheckHook
+Date: Fri, 07 May 2021 18:00:19 +0000
+Message-ID: <122068.patch.506fa8baf0f8@nixpkgs.nixlore.dev>
 In-Reply-To: <122068@nixpkgs.nixlore.dev>
 References: <122068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068/commits/29271ef915bc7d62a208f3160d204d9dd99b5d1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068/commits/506fa8baf0f89a4f273fceeb4a4a60887f8caad1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/bsd/netbsd/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/cffi/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index c6e4d0c95fde..261704cba69f 100644
---- a/pkgs/os-specific/bsd/netbsd/default.nix
-+++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -570,6 +570,8 @@ in lib.makeScopeWithSplicing
-     sha256 = "0pmqh2mkfp70bwchiwyrkdyq9jcihx12g1awd6alqi9bpr3f9xmd";
-     buildInputs = with self; [ libterminfo libcurses ];
-     propagatedBuildInputs = with self; compatIfNeeded;
-+    SHLIBINSTALLDIR = "$(out)/lib";
-+    makeFlags = [ "LIBDO.terminfo=${self.libterminfo}/lib" ];
-     postPatch = ''
-       sed -i '1i #undef bool_t' el.h
-       substituteInPlace config.h \
+diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
+index afd9cfdc2950..496124bfa113 100644
+--- a/pkgs/development/python-modules/cffi/default.nix
++++ b/pkgs/development/python-modules/cffi/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, buildPythonPackage, isPyPy, fetchPypi, libffi, pycparser, pytest }:
++{ lib, stdenv, buildPythonPackage, isPyPy, fetchPypi, libffi, pycparser, pytestCheckHook }:
+ 
+ if isPyPy then null else buildPythonPackage rec {
+   pname = "cffi";
+@@ -12,7 +12,6 @@ if isPyPy then null else buildPythonPackage rec {
+   outputs = [ "out" "dev" ];
+ 
+   propagatedBuildInputs = [ libffi pycparser ];
+-  checkInputs = [ pytest ];
+ 
+   # On Darwin, the cffi tests want to hit libm a lot, and look for it in a global
+   # impure search path. It's obnoxious how much repetition there is, and how difficult
+@@ -33,9 +32,8 @@ if isPyPy then null else buildPythonPackage rec {
+     "-Wno-unused-command-line-argument -Wno-unreachable-code";
+ 
+   doCheck = !stdenv.hostPlatform.isMusl && !stdenv.isDarwin; # TODO: Investigate
+-  checkPhase = ''
+-    py.test -k "not test_char_pointer_conversion"
+-  '';
++
++  checkInputs = [ pytestCheckHook ];
+ 
+   meta = with lib; {
+     maintainers = with maintainers; [ domenkozar lnl7 ];
