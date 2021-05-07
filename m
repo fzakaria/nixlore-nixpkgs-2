@@ -1,33 +1,42 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fioctl: 0.15 -> 0.16
-Date: Fri, 07 May 2021 01:33:56 +0000
-Message-ID: <121971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fioctl: v0.15 -> v0.16
+Date: Fri, 07 May 2021 01:33:57 +0000
+Message-ID: <121971.patch.1fcb1e6d88f3@nixpkgs.nixlore.dev>
+In-Reply-To: <121971@nixpkgs.nixlore.dev>
+References: <121971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121971/commits/1fcb1e6d88f35784d66319a09b57dd1df13a4a5c
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bumps Fioctl from v0.15 to v0.16
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/121971
-base-commit: e62feb3bf4a603e26755238303bda0c24651e155
+ pkgs/tools/admin/fioctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/fioctl/default.nix b/pkgs/tools/admin/fioctl/default.nix
+index bd8b74f8bc88..dab461db1095 100644
+--- a/pkgs/tools/admin/fioctl/default.nix
++++ b/pkgs/tools/admin/fioctl/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "fioctl";
+-  version = "0.15";
++  version = "0.16";
+ 
+   src = fetchFromGitHub {
+     owner = "foundriesio";
+     repo = "fioctl";
+     rev = "v${version}";
+-    sha256 = "0gmh32h9j6wpkdxxg7vj158lsaxq30x7hjsc9gwpip3bff278hw4";
++    sha256 = "sha256:1mm62piih7x2886wpgqd8ks22vpmrjgxs4alskiqz61bgshks9vw";
+   };
+ 
+-  vendorSha256 = "170z5a1iwwcpz890nficqnz7rr7yzdxr5jx9pa7s31z17lr8kbz9";
++  vendorSha256 = "sha256:170z5a1iwwcpz890nficqnz7rr7yzdxr5jx9pa7s31z17lr8kbz9";
+ 
+   runVend = true;
+ 
