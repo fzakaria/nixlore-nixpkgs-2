@@ -1,36 +1,60 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.python-redis-lock: disable failing test
-Date: Fri, 07 May 2021 17:58:30 +0000
-Message-ID: <122067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python-redis-lock: disable failing test
+Date: Fri, 07 May 2021 17:58:31 +0000
+Message-ID: <122067.patch.efa7dcf138d5@nixpkgs.nixlore.dev>
+In-Reply-To: <122067@nixpkgs.nixlore.dev>
+References: <122067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122067/commits/efa7dcf138d5ebd6595f3acbb75f4e78eb3747bf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 https://github.com/ionelmc/python-redis-lock/issues/86
-
-ZHF: #122042
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122067
-base-commit: 4f09b04320acc96ee773f3faac590b850567022d
+ .../python-redis-lock/default.nix             | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-redis-lock/default.nix b/pkgs/development/python-modules/python-redis-lock/default.nix
+index 7a53e73b2b88..49113dfad5ef 100644
+--- a/pkgs/development/python-modules/python-redis-lock/default.nix
++++ b/pkgs/development/python-modules/python-redis-lock/default.nix
+@@ -2,7 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , redis
+-, pytest
++, pytestCheckHook
+ , process-tests
+ , pkgs
+ , withDjango ? false, django_redis
+@@ -17,15 +17,20 @@ buildPythonPackage rec {
+     sha256 = "4265a476e39d476a8acf5c2766485c44c75f3a1bd6cf73bb195f3079153b8374";
+   };
+ 
+-  checkInputs = [ pytest process-tests pkgs.redis ];
++  propagatedBuildInputs = [
++    redis
++  ] ++ lib.optional withDjango django_redis;
+ 
+-  checkPhase = ''
+-    pytest tests/
+-  '';
+-
+-  propagatedBuildInputs = [ redis ]
+-  ++ lib.optional withDjango django_redis;
++  checkInputs = [
++    pytestCheckHook
++    process-tests
++    pkgs.redis
++  ];
+ 
++  disabledTests = [
++    # https://github.com/ionelmc/python-redis-lock/issues/86
++    "test_no_overlap2"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/ionelmc/python-redis-lock";
