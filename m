@@ -1,24 +1,37 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cxxfilt: fix on darwin
-Date: Fri, 07 May 2021 22:57:43 +0000
-Message-ID: <122124.rc628594329@nixpkgs.nixlore.dev>
-In-Reply-To: <122124.rc628592050@nixpkgs.nixlore.dev>
-References: <122124@nixpkgs.nixlore.dev> <122124.rc628592050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.databases: 0.2.6 -> 0.4.3
+Date: Fri, 07 May 2021 22:57:49 +0000
+Message-ID: <122125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122124#discussion_r628594329
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122125
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cxxfilt/default.nix b/pkgs/development/python-modules/cxxfilt/default.nix
-> @@ -12,9 +13,11 @@ buildPythonPackage rec {
->      sha256 = "ef6810e76d16c95c11b96371e2d8eefd1d270ec03f9bcd07590e8dcc2c69e92b";
->    };
->  
-> -  postPatch = ''
-> +  postPatch = let
-> +    soext = if stdenv.isDarwin then ".dylib" else ".so";
+Aaaaand fix the tests.
 
-aha! thanks
+###### Motivation for this change
+
+Also fixes starlette.
+
+ZHF #122042
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122125
+base-commit: 2e8f6e0d9358ec78df4d0dcd8a5519eadfd72de9
