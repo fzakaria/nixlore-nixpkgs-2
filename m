@@ -1,23 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.streamly-archive: unbreak
-Date: Fri, 07 May 2021 13:04:26 +0000
-Message-ID: <122023.rc628193738@nixpkgs.nixlore.dev>
-In-Reply-To: <122023@nixpkgs.nixlore.dev>
-References: <122023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.20.2 -> 0.20.3
+Date: Fri, 07 May 2021 13:05:07 +0000
+Message-ID: <121928.c834364395@nixpkgs.nixlore.dev>
+In-Reply-To: <121928@nixpkgs.nixlore.dev>
+References: <121928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122023#discussion_r628193738
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121928#issuecomment-834364395
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1867,4 +1867,7 @@ self: super: {
->    # https://github.com/travitch/haggle/issues/4
->    haggle = doJailbreak super.haggle;
->  
-> +  # Pass the correct libarchive into the package.
-> +  streamly-archive = super.streamly-archive.override { archive = pkgs.libarchive; };
-
-This override should go into `configuration-nix.nix`.
+@Luflosi Got it.
