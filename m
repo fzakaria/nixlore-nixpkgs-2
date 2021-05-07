@@ -1,31 +1,27 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/32] kontactinterface: propagate kparts dependency
-Date: Fri, 07 May 2021 14:21:19 +0000
-Message-ID: <122032.patch.93b27100c894@nixpkgs.nixlore.dev>
-In-Reply-To: <122032@nixpkgs.nixlore.dev>
-References: <122032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] base16-universal-manager: init at 1.0
+Date: Fri, 07 May 2021 14:21:32 +0000
+Message-ID: <121995.rc628249351@nixpkgs.nixlore.dev>
+In-Reply-To: <121995.patch.dab5fdee8171@nixpkgs.nixlore.dev>
+References: <121995@nixpkgs.nixlore.dev> <121995.patch.dab5fdee8171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122032/commits/93b27100c8941f223bc046cc2b282e22acd41483
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121995#discussion_r628249351
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/kontactinterface.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/base16-universal-manager/default.nix b/pkgs/applications/misc/base16-universal-manager/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +	};
+> +  vendorSha256 = "19rba689319w3wf0b10yafydyz01kqg8b051vnijcyjyk0khwvsk";
+> +  meta = with lib; {
+> +    description = "A universal manager to set base16 themes for any supported application";
+> +    homepage = "https://github.com/pinpox/base16-universal-manager";
+> +    license = licenses.mit;
+> +    maintainers = [ "Joakim Holm <joakimholm@protonmail.com>" ];
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-diff --git a/pkgs/applications/kde/kontactinterface.nix b/pkgs/applications/kde/kontactinterface.nix
-index b7e033deb0a0..858addcd3ffa 100644
---- a/pkgs/applications/kde/kontactinterface.nix
-+++ b/pkgs/applications/kde/kontactinterface.nix
-@@ -12,6 +12,7 @@ mkDerivation {
-   };
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    kiconthemes kparts kwindowsystem kxmlgui
-+    kiconthemes kwindowsystem kxmlgui
-   ];
-+  propagatedBuildInputs = [ kparts ];
- }
+would `platform.unix` or `platforms.all` make sense?
