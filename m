@@ -1,33 +1,39 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloc: 1.88 -> 1.90
-Date: Fri, 07 May 2021 19:36:22 +0000
-Message-ID: <122092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloc: 1.88 -> 1.90
+Date: Fri, 07 May 2021 19:36:23 +0000
+Message-ID: <122092.patch.8fe68b9e41f6@nixpkgs.nixlore.dev>
+In-Reply-To: <122092@nixpkgs.nixlore.dev>
+References: <122092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122092/commits/8fe68b9e41f6bbf2e9abcfde10ae804dc2ff1823
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122092
-base-commit: 87f9307b94ac24724f6b4330d7ed570812025c42
+ pkgs/tools/misc/cloc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/cloc/default.nix b/pkgs/tools/misc/cloc/default.nix
+index 3e18d3f4b54e..939c9f744f49 100644
+--- a/pkgs/tools/misc/cloc/default.nix
++++ b/pkgs/tools/misc/cloc/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cloc";
+-  version = "1.88";
++  version = "1.90";
+ 
+   src = fetchFromGitHub {
+     owner = "AlDanial";
+     repo = "cloc";
+-    rev = version;
+-    sha256 = "1ixgswzbzv63bl50gb2kgaqr0jcicjz6w610hi9fal1i7744zraw";
++    rev = "v${version}";
++    sha256 = "0ic9q6qqw5f1wafp9lpmhr0miasbdb9zr59c0jlymnzffdmnliyc";
+   };
+ 
+   setSourceRoot = ''
