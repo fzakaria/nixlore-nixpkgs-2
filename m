@@ -1,24 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome: rename from gnome3
-Date: Fri, 07 May 2021 21:55:06 +0000
-Message-ID: <122107.rc628558202@nixpkgs.nixlore.dev>
-In-Reply-To: <122107.rc628536207@nixpkgs.nixlore.dev>
-References: <122107@nixpkgs.nixlore.dev> <122107.rc628536207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.monty: add missing pydanctic and tqdm dependencies
+Date: Fri, 07 May 2021 21:58:11 +0000
+Message-ID: <122097.rc628560056@nixpkgs.nixlore.dev>
+In-Reply-To: <122097.rc628483597@nixpkgs.nixlore.dev>
+References: <122097@nixpkgs.nixlore.dev> <122097.rc628483597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122107#discussion_r628558202
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122097#discussion_r628560056
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -138,8 +138,8 @@ in
->    gitolite = handleTest ./gitolite.nix {};
->    gitolite-fcgiwrap = handleTest ./gitolite-fcgiwrap.nix {};
->    glusterfs = handleTest ./glusterfs.nix {};
-> -  gnome3 = handleTest ./gnome3.nix {};
-> -  gnome3-xorg = handleTest ./gnome3-xorg.nix {};
-> +  gnome = handleTest ./gnome.nix {};
+> diff --git a/pkgs/development/python-modules/monty/default.nix b/pkgs/development/python-modules/monty/default.nix
+> @@ -27,14 +29,7 @@ buildPythonPackage rec {
+>    };
+>  
+>    checkInputs = [ lsof nose numpy msgpack coverage coveralls pymongo];
 
-This should be fine (as I see you updated the `tested` job, too).  It will be like removing the gnome3 job and adding a gnome job; I don't think there's any way around that.  Well, overall I rather see more potential costs from these mass "renamings" in code.
+True. I thought I had searched for both.
