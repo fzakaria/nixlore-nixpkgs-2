@@ -1,24 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.51.0 -> 1.52.0
-Date: Sat, 08 May 2021 11:52:07 +0000
-Message-ID: <122110.rc628741384@nixpkgs.nixlore.dev>
-In-Reply-To: <122110.rc628713387@nixpkgs.nixlore.dev>
-References: <122110@nixpkgs.nixlore.dev> <122110.rc628713387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-manual: lib.attrsets.mapAttrsToList returns a list
+Date: Sat, 08 May 2021 11:55:11 +0000
+Message-ID: <122179.merged.1620474911@nixpkgs.nixlore.dev>
+In-Reply-To: <122179@nixpkgs.nixlore.dev>
+References: <122179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122110#discussion_r628741384
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122179
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -117,7 +118,9 @@ stdenv.mkDerivation ((removeAttrs args ["depsExtraArgs"]) // lib.optionalAttrs u
->      rustc
->    ];
->  
-> -  buildInputs = buildInputs ++ lib.optional stdenv.hostPlatform.isMinGW windows.pthreads;
-> +  buildInputs = buildInputs
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ]
-
-I am trying to figure out which `fd`/`ripgrep` dependencies require `libiconv` and to fix it via addition to `pkgs/build-support/rust/default-crate-overrides.nix` but I fail. Any hints about how to proceed?
+Merged into master as 3452a739d14dcee962479852760dddd661ba01a0.
