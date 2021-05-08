@@ -1,19 +1,25 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/testing: Switch from black to pyflakes
-Date: Sat, 08 May 2021 19:31:28 +0000
-Message-ID: <122201.c835483461@nixpkgs.nixlore.dev>
-In-Reply-To: <122201@nixpkgs.nixlore.dev>
-References: <122201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wayst: unstable-2020-10-12 -> unstable-2021-04-05
+Date: Sat, 08 May 2021 19:31:49 +0000
+Message-ID: <122098.rc628787630@nixpkgs.nixlore.dev>
+In-Reply-To: <122098.patch.3d264a88d111@nixpkgs.nixlore.dev>
+References: <122098@nixpkgs.nixlore.dev> <122098.patch.3d264a88d111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201#issuecomment-835483461
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122098#discussion_r628787630
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```console
-$ MYPREFIX=e NIXPKGS_ALLOW_INSECURE=1 NIXPKGS_ALLOW_UNFREE=1; nix-build --expr 'let pkgs = import ./. { config.allowUnfree = true; }; in pkgs.lib.mapAttrs (k: v: if pkgs.lib.strings.hasPrefix "'${MYPREFIX}'" k && v?driver then v.driver else null) pkgs.nixosTests'
-[1]    96595 segmentation fault (core dumped)  nix-build --expr
+> diff --git a/pkgs/applications/terminal-emulators/wayst/default.nix b/pkgs/applications/terminal-emulators/wayst/default.nix
+> @@ -83,6 +83,7 @@ stdenv.mkDerivation rec {
+>  
+>    meta = with lib; {
+>      description = "A simple terminal emulator";
+> +    mainProgram = "wayst";
+
+```suggestion
 ```
-(I'll keep posting them 1 by 1 in this case)
+
+thats the default.
