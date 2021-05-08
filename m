@@ -1,24 +1,21 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] nixos/testing: Switch from black to pyflakes
-Date: Sat, 08 May 2021 16:06:50 +0000
-Message-ID: <122201.rc628767338@nixpkgs.nixlore.dev>
-In-Reply-To: <122201.rc628766691@nixpkgs.nixlore.dev>
-References: <122201@nixpkgs.nixlore.dev> <122201.rc628766691@nixpkgs.nixlore.dev>
+Date: Sat, 08 May 2021 16:07:01 +0000
+Message-ID: <122201.c835414313@nixpkgs.nixlore.dev>
+In-Reply-To: <122201@nixpkgs.nixlore.dev>
+References: <122201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201#discussion_r628767338
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201#issuecomment-835414313
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
-> @@ -161,7 +161,12 @@ rec {
->  
->              echo -n "$testScript" > $out/test-script
->              ${lib.optionalString (!skipLint) ''
-> -              ${python3Packages.pyflakes}/bin/pyflakes $out/test-script
-> +              ( # Define the variables
-> +                echo "def testScript(subtest, start_all, ${lib.concatStringsSep ", " nodeNames}):"
+Ok, ofborg was a bad idea for this PR.
+I'm testing this now:
+```
+NIXPKGS_ALLOW_INSECURE=1 NIXPKGS_ALLOW_UNFREE=1 nix-build --expr 'let pkgs = import ./. { config.allowUnfree = true; }; in pkgs.lib.mapAttrs (k: v: if pkgs.lib.strings.hasPrefix "a" k && v?driver then v.driver else null) pkgs.nixosTests'
+```
 
-One issue with this is that line numbers are no longer accurate.
+Still need to watch out for tests in nested attrs though.
