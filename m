@@ -1,36 +1,39 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "Matt Melling" <mattmelling@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pika: add gevent to checkInputs
-Date: Sat, 08 May 2021 18:56:11 +0000
-Message-ID: <122229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pika: add gevent to checkInputs
+Date: Sat, 08 May 2021 18:56:12 +0000
+Message-ID: <122229.patch.2b694f50a945@nixpkgs.nixlore.dev>
+In-Reply-To: <122229@nixpkgs.nixlore.dev>
+References: <122229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122229/commits/2b694f50a945eafa4d2ff5396186ffba97f6ae84
 X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fix unit test dependencies
-
-https://nix-cache.s3.amazonaws.com/log/hv2sdrz3k6mpgqfsx9kzjdamgw3q82jw-python3.8-pika-1.2.0.drv
-
-ZHF: #122042
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122229
-base-commit: 2079c339ac97d756a7b1f5575b1489d0dd46ce89
+ pkgs/development/python-modules/pika/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pika/default.nix b/pkgs/development/python-modules/pika/default.nix
+index ef3250732164..0851f5c71ef7 100644
+--- a/pkgs/development/python-modules/pika/default.nix
++++ b/pkgs/development/python-modules/pika/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, gevent
+ , nose
+ , mock
+ , twisted
+@@ -16,7 +17,7 @@ buildPythonPackage rec {
+     sha256 = "f023d6ac581086b124190cb3dc81dd581a149d216fa4540ac34f9be1e3970b89";
+   };
+ 
+-  checkInputs = [ nose mock twisted tornado ];
++  checkInputs = [ nose mock twisted tornado gevent ];
+ 
+   meta = with lib; {
+     description = "Pure-Python implementation of the AMQP 0-9-1 protocol";
