@@ -1,33 +1,44 @@
-From: "Hedtke, Moritz" <Moritz.Hedtke@t-online.de>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/containers: Increase startup timeout for imperative containers
-Date: Sat, 08 May 2021 15:27:11 +0000
-Message-ID: <122203.patch.7a80d281ed1f@nixpkgs.nixlore.dev>
-In-Reply-To: <122203@nixpkgs.nixlore.dev>
-References: <122203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests: move makeWrapper to nativeBuildInputs
+Date: Sat, 08 May 2021 15:27:58 +0000
+Message-ID: <122204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122203/commits/7a80d281ed1f17fce051db29d2a39feb059cc9d9
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122204
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed the startup timeout from 15 seconds to one minute as 15 seconds is really low.
-Also it's currently not possible to change it without editing your system configuration.
----
- nixos/modules/virtualisation/nixos-containers.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-index a158509a77ac..f3f318412df1 100644
---- a/nixos/modules/virtualisation/nixos-containers.nix
-+++ b/nixos/modules/virtualisation/nixos-containers.nix
-@@ -428,7 +428,7 @@ let
-       extraVeths = {};
-       additionalCapabilities = [];
-       ephemeral = false;
--      timeoutStartSec = "15s";
-+      timeoutStartSec = "1min";
-       allowedDevices = [];
-       hostAddress = null;
-       hostAddress6 = null;
+The main piece was cherry-picked into #122201.
+Only a small maintenance commit remains, for strictDeps.
+
+Original description:
+
+With this you can check most scripts with something like
+```
+nix-build -A nixosTests.foo.driver
+```
+(I've tried to `mapAttrs`, but it eats too much memory to be practical)
+
+cc @aszlig ~
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122204
+base-commit: 36c5cea0f6af3c86af3933da4c74e038a7b63569
