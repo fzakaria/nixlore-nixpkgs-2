@@ -1,15 +1,29 @@
 From: "mathiascode" <mathiascode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nicotine-plus: 1.4.1 -> 3.0.6
-Date: Sat, 08 May 2021 14:33:35 +0000
-Message-ID: <110888.r654997018@nixpkgs.nixlore.dev>
-In-Reply-To: <110888@nixpkgs.nixlore.dev>
-References: <110888@nixpkgs.nixlore.dev>
+Date: Sat, 08 May 2021 14:50:50 +0000
+Message-ID: <110888.rc628759730@nixpkgs.nixlore.dev>
+In-Reply-To: <110888.patch.2046783e0cdd@nixpkgs.nixlore.dev>
+References: <110888@nixpkgs.nixlore.dev> <110888.patch.2046783e0cdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110888#pullrequestreview-654997018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110888#discussion_r628759730
 X-GitHub-Login: mathiascode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for updating the Nicotine+ package!
+> diff --git a/pkgs/applications/networking/soulseek/nicotine-plus/default.nix b/pkgs/applications/networking/soulseek/nicotine-plus/default.nix
+> @@ -1,44 +1,40 @@
+> [...]
+>    '';
+>  
+> +  doCheck = false;
+> +
+>    meta = {
+>      description = "A graphical client for the SoulSeek peer-to-peer system";
+>      homepage = "https://www.nicotine-plus.org";
+>      license = licenses.gpl3;
+
+```suggestion
+    license = licenses.gpl3Plus;
+```
