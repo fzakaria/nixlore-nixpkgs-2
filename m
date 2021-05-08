@@ -1,24 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.51.0 -> 1.52.0
-Date: Sat, 08 May 2021 09:55:43 +0000
-Message-ID: <122110.rc628730073@nixpkgs.nixlore.dev>
-In-Reply-To: <122110.rc628713387@nixpkgs.nixlore.dev>
-References: <122110@nixpkgs.nixlore.dev> <122110.rc628713387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mwoauth: remve restriction PyJWT < 2.0.0
+Date: Sat, 08 May 2021 09:58:53 +0000
+Message-ID: <122173.c835259011@nixpkgs.nixlore.dev>
+In-Reply-To: <122173@nixpkgs.nixlore.dev>
+References: <122173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122110#discussion_r628730073
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122173#issuecomment-835259011
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -117,7 +118,9 @@ stdenv.mkDerivation ((removeAttrs args ["depsExtraArgs"]) // lib.optionalAttrs u
->      rustc
->    ];
->  
-> -  buildInputs = buildInputs ++ lib.optional stdenv.hostPlatform.isMinGW windows.pthreads;
-> +  buildInputs = buildInputs
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ]
-
-Prior discussion: https://github.com/NixOS/nixpkgs/pull/95556
+Also enabled tests now
