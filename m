@@ -1,31 +1,64 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qmediathekview: 2019-01-06 -> 0.2.1
-Date: Sat, 08 May 2021 11:42:21 +0000
-Message-ID: <122185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qmediathekview: 2019-01-06 -> 0.2.1
+Date: Sat, 08 May 2021 11:42:22 +0000
+Message-ID: <122185.patch.4a214a74ce61@nixpkgs.nixlore.dev>
+In-Reply-To: <122185@nixpkgs.nixlore.dev>
+References: <122185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122185/commits/4a214a74ce619a2a49c718b7afa4db930cab1328
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122185
-base-commit: 54fa457b258fb1ca4ad65554abdb6e382a8db815
+ .../video/qmediathekview/default.nix           | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/video/qmediathekview/default.nix b/pkgs/applications/video/qmediathekview/default.nix
+index d0f414135703..e37a8b1ed4ae 100644
+--- a/pkgs/applications/video/qmediathekview/default.nix
++++ b/pkgs/applications/video/qmediathekview/default.nix
+@@ -1,13 +1,22 @@
+-{ mkDerivation, lib, fetchFromGitHub, qtbase, qttools, xz, boost, qmake, pkg-config }:
++{ lib
++, stdenv
++, mkDerivation
++, fetchFromGitHub
++, boost
++, qtbase
++, xz
++, qmake
++, pkg-config
++}:
+ 
+ mkDerivation rec {
+   pname = "QMediathekView";
+-  version = "2019-01-06";
++  version = "0.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "adamreichold";
+     repo = pname;
+-    rev = "e098aaec552ec4e367078bf19953a08067316b4b";
++    rev = "v${version}";
+     sha256 = "0i9hac9alaajbra3lx23m0iiq6ww4is00lpbzg5x70agjrwj0nd6";
+   };
+ 
+@@ -16,7 +25,7 @@ mkDerivation rec {
+       --replace /usr ""
+   '';
+ 
+-  buildInputs = [ qtbase qttools xz boost ];
++  buildInputs = [ qtbase xz boost ];
+ 
+   nativeBuildInputs = [ qmake pkg-config ];
+ 
+@@ -28,5 +37,6 @@ mkDerivation rec {
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ dotlambda ];
++    broken = stdenv.isAarch64;
+   };
+ }
