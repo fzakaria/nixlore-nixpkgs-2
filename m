@@ -1,40 +1,40 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] falcon: fix the build
-Date: Sat, 08 May 2021 09:15:19 +0000
-Message-ID: <122167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] falcon: fix the build
+Date: Sat, 08 May 2021 09:15:20 +0000
+Message-ID: <122167.patch.9b619a344362@nixpkgs.nixlore.dev>
+In-Reply-To: <122167@nixpkgs.nixlore.dev>
+References: <122167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122167/commits/9b619a344362cd51ad70bd4e46750ee9e72ff616
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042 @NixOS/nixos-release-managers
-See also #108040
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- falcon
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122167
-base-commit: 080cd658ca716e4d26505d01f1829ffbbb8927f7
+ pkgs/development/interpreters/falcon/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/falcon/default.nix b/pkgs/development/interpreters/falcon/default.nix
+index ecac643f1ea9..2b14c9b489d2 100644
+--- a/pkgs/development/interpreters/falcon/default.nix
++++ b/pkgs/development/interpreters/falcon/default.nix
+@@ -11,12 +11,16 @@ stdenv.mkDerivation {
+     sha256 = "1x3gdcz1gqhi060ngqi0ghryf69v8bn50yrbzfad8bhblvhzzdlf";
+   };
+ 
++  # -Wnarrowing is enabled by default in recent GCC versions,
++  # causing compilation to fail.
++  NIX_CFLAGS_COMPILE = "-Wno-narrowing";
++
+   nativeBuildInputs = [ cmake pkg-config ];
+   buildInputs = [ pcre zlib sqlite ];
+ 
+   meta = with lib; {
+     description = "Programming language with macros and syntax at once";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Only;
+     maintainers = with maintainers; [ pSub ];
+     platforms = with platforms; linux;
+   };
