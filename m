@@ -1,30 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] base16-universal-manager: init at 1.0
-Date: Sat, 08 May 2021 19:38:33 +0000
-Message-ID: <121995.rc628788307@nixpkgs.nixlore.dev>
-In-Reply-To: <121995.patch.dab5fdee8171@nixpkgs.nixlore.dev>
-References: <121995@nixpkgs.nixlore.dev> <121995.patch.dab5fdee8171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.roombapy: 1.6.2-1 -> 1.6.3
+Date: Sat, 08 May 2021 19:48:55 +0000
+Message-ID: <121776.r655017687@nixpkgs.nixlore.dev>
+In-Reply-To: <121776@nixpkgs.nixlore.dev>
+References: <121776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121995#discussion_r628788307
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121776#pullrequestreview-655017687
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/base16-universal-manager/default.nix b/pkgs/applications/misc/base16-universal-manager/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +  };
-> +  vendorSha256 = "19rba689319w3wf0b10yafydyz01kqg8b051vnijcyjyk0khwvsk";
-> +  meta = with lib; {
-> +    description = "A universal manager to set base16 themes for any supported application";
-> +    homepage = "https://github.com/pinpox/base16-universal-manager";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ jo1gi ];
-> +    platforms = platforms.unix;
+Approved.
 
-```suggestion
-```
-
-buildGoModule defaults to the right subset of unix.
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
