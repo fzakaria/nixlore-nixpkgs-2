@@ -1,36 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mofrim" <mofrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] liquidctl: 1.5.1 -> 1.6.1; fix build and polish package a bit
-Date: Sat, 08 May 2021 20:23:35 +0000
-Message-ID: <121402.r655019752@nixpkgs.nixlore.dev>
-In-Reply-To: <121402@nixpkgs.nixlore.dev>
-References: <121402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glcontext: init at 2.3.3 and add as moderngl dep
+Date: Sat, 08 May 2021 20:52:28 +0000
+Message-ID: <121439.c835508720@nixpkgs.nixlore.dev>
+In-Reply-To: <121439@nixpkgs.nixlore.dev>
+References: <121439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121402#pullrequestreview-655019752
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121439#issuecomment-835508720
+X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks a lot @tpwrules, your solution really looks like the way to do it! Now tests succeed in a nix-shell without any additional `$LD_LIBRARY_PATH` setting. If i run the tests during build i still have to add something like
+```
+  checkPhase = ''
+    export LD_LIBRARY_PATH=./build/lib.linux-x86_64-3.8/glcontext:$LD_LIBRARY_PATH
+    pytest -v tests/
+  '';
+```
+in order to make it to the point where opening display fails. Otherwise pytest fails with
+```
+E       Exception: libGL.so.1 not found in /lib, /usr/lib or LD_LIBRARY_PATH
+```
+If you completely omit `checkPhase`  pytest fails with
+```
+E       ImportError: cannot import name 'x11' from 'glcontext' (/build/source/glcontext/__init__.py)
+```
+So it doesn't even find the x11 extension ?! I wish i could understand this, one day...
+However just posting this for completeness' sake.
 
-LGTM
-
-Result of nixpkgs-review pr 121402 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages marked as broken and skipped:
-
-- libsForQt512.powerdevil
-- libsForQt514.powerdevil    11 packages built:
-
-- clight
-- clightd
-- ddcui
-- ddcutil
-- enlightenment.enlightenment
-- i2c-tools
-- libsForQt5.powerdevil (libsForQt515.powerdevil ,plasma5Packages.powerdevil)
-- liquidctl (python38Packages.liquidctl)
-- python38Packages.i2c-tools
-- python39Packages.i2c-tools
-- python39Packages.liquidctl
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Will use your solution with `postPatch`, remove dummy `checkPhase` as @collares suggested and add reference to the discussion in comment.
