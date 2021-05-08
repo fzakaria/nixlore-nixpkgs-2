@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xneur: fix build with gcc10
-Date: Sat, 08 May 2021 15:01:36 +0000
-Message-ID: <122154.merged.1620486096@nixpkgs.nixlore.dev>
-In-Reply-To: <122154@nixpkgs.nixlore.dev>
-References: <122154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.science-constants-dimensional: patch dependency requirements
+Date: Sat, 08 May 2021 15:04:35 +0000
+Message-ID: <122198.c835395510@nixpkgs.nixlore.dev>
+In-Reply-To: <122198@nixpkgs.nixlore.dev>
+References: <122198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122154
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122198#issuecomment-835395510
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1dff38cae5b9764b467196d60520e1e3be419a93.
+Full jail break is a nice tool, assuming compile&test is enough to verify compatibility most of the time. Small downside seems to be not always having an explicit list of broken bounds.
+
+Updated PR to use configuration-common.nix
