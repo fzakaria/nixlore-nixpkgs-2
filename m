@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pomegranate: 0.11.2 -> 0.13.5
-Date: Sat, 08 May 2021 20:17:59 +0000
-Message-ID: <121924.rc628792053@nixpkgs.nixlore.dev>
-In-Reply-To: <121924.patch.5cae20fd0c33@nixpkgs.nixlore.dev>
-References: <121924@nixpkgs.nixlore.dev> <121924.patch.5cae20fd0c33@nixpkgs.nixlore.dev>
+Date: Sat, 08 May 2021 20:20:16 +0000
+Message-ID: <121924.rc628792211@nixpkgs.nixlore.dev>
+In-Reply-To: <121924.rc628792053@nixpkgs.nixlore.dev>
+References: <121924@nixpkgs.nixlore.dev> <121924.rc628792053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121924#discussion_r628792053
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121924#discussion_r628792211
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  patches = [
 
-this isn't standard, but I've started doing this to allow for automatic updates to still complete successfully.
-```suggestion
-  patches = lib.versionOlder version "13.6" [
-```
+Oh good idea.
