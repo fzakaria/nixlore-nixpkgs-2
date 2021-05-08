@@ -1,20 +1,35 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/build: enable cross builds
-Date: Sat, 08 May 2021 12:05:38 +0000
-Message-ID: <122177.c835330121@nixpkgs.nixlore.dev>
-In-Reply-To: <122177@nixpkgs.nixlore.dev>
-References: <122177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.systemd-confinement: fix script formatting
+Date: Sat, 08 May 2021 12:05:49 +0000
+Message-ID: <122187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122177#issuecomment-835330121
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122187
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new argument forwarding also has the advantage to allow passing
-```
-{  config = {};  overlays = []; }
-```
-to the pkgs import to avoid building local drvs.
-Maybe we should document this or even set it as a default.
+https://hydra.nixos.org/build/142591177/nixlog/30
+
+ZHF: #122042
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122187
+base-commit: 3452a739d14dcee962479852760dddd661ba01a0
