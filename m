@@ -1,15 +1,33 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level/release-haskell.nix: merge jobs using lib.recursiveUpdate
-Date: Sat, 08 May 2021 23:44:18 +0000
-Message-ID: <122212.merged.1620517458@nixpkgs.nixlore.dev>
-In-Reply-To: <122212@nixpkgs.nixlore.dev>
-References: <122212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.crate: fix build
+Date: Sat, 08 May 2021 23:44:35 +0000
+Message-ID: <122271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122212
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122271
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 4fc931999bfc1e9df337662eaa79fa03375b07cf.
+###### Motivation for this change
+https://nix-cache.s3.amazonaws.com/log/jmbk647sxlwn3a6c4sm1wxw80ikcyhn7-python3.8-crate-0.26.0.drv
+ZHF: #122042
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122271
+base-commit: 3a9d159ed1b41ca18523b2c95c7edb3845c1b411
