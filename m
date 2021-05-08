@@ -1,17 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/testing: Switch from black to pyflakes
-Date: Sat, 08 May 2021 19:38:29 +0000
-Message-ID: <122201.c835485312@nixpkgs.nixlore.dev>
-In-Reply-To: <122201@nixpkgs.nixlore.dev>
-References: <122201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python38Packages.pika: add missing test input gevent
+Date: Sat, 08 May 2021 19:38:52 +0000
+Message-ID: <122170.rc628788337@nixpkgs.nixlore.dev>
+In-Reply-To: <122170.rc628733825@nixpkgs.nixlore.dev>
+References: <122170@nixpkgs.nixlore.dev> <122170.rc628733825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201#issuecomment-835485312
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122170#discussion_r628788337
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@blaggacao Are you running `nixUnstable`? That one is known to be unstable in that sense as well. `nix-shell -p nix` probably won't help because of a change in the protocol that breaks logging to Nix 2.3...
+> diff --git a/pkgs/development/python-modules/pika/default.nix b/pkgs/development/python-modules/pika/default.nix
+> @@ -16,7 +17,7 @@ buildPythonPackage rec {
+>      sha256 = "f023d6ac581086b124190cb3dc81dd581a149d216fa4540ac34f9be1e3970b89";
+>    };
+>  
+> -  checkInputs = [ nose mock twisted tornado ];
+> +  checkInputs = [ gevent nose mock twisted tornado ];
 
-`nix-build` isn't _great_ for concurrent logs, so you may want to take a clue from the final line (which drvs failed) and work from there.
+We should use `fetchFromGitHub` then.
