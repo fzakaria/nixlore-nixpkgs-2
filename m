@@ -1,51 +1,32 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mamba: 1.8 -> 2.2
-Date: Sat, 08 May 2021 13:18:26 +0000
-Message-ID: <122193.patch.28657effeb52@nixpkgs.nixlore.dev>
-In-Reply-To: <122193@nixpkgs.nixlore.dev>
-References: <122193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxlsxwriter: 1.0.3 -> 1.0.4
+Date: Sat, 08 May 2021 13:26:41 +0000
+Message-ID: <122194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122193/commits/28657effeb527b54178265828cce3f11ac62a39d
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122194
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mamba/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
+https://github.com/jmcnamara/libxlsxwriter/releases/tag/RELEASE_1.0.4
 
-diff --git a/pkgs/applications/audio/mamba/default.nix b/pkgs/applications/audio/mamba/default.nix
-index 022b41007c14..04d5bb0a6dd9 100644
---- a/pkgs/applications/audio/mamba/default.nix
-+++ b/pkgs/applications/audio/mamba/default.nix
-@@ -1,6 +1,7 @@
- { lib, stdenv
- , fetchFromGitHub
- , pkg-config
-+, xxd
- , cairo
- , fluidsynth
- , libX11
-@@ -13,17 +14,17 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mamba";
--  version = "1.8";
-+  version = "2.2";
- 
-   src = fetchFromGitHub {
-     owner = "brummer10";
-     repo = "Mamba";
-     rev = "v${version}";
--    sha256 = "049gvdvvv3hkh1b47h0bia02g1p71agwh6g7q0n4yxz4d81b8kha";
-+    sha256 = "1885qxyfkpslzk0aaaaws0x73b10h9nbr04jkk7xhkya25gf280m";
-     fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [ pkg-config xxd ];
-   buildInputs = [ cairo fluidsynth libX11 libjack2 alsaLib liblo libsigcxx libsmf ];
- 
-   makeFlags = [ "PREFIX=$(out)" ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122194
+base-commit: 20b83c6de66af6dfe9ef33630c0feb848bb8e3de
