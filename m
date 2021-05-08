@@ -1,30 +1,34 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] nixosTests.custom-ca: lint
-Date: Sat, 08 May 2021 15:08:14 +0000
-Message-ID: <122201.patch.b782440a6287@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] nixos/tests/yggdrasil: Fix linting error
+Date: Sat, 08 May 2021 15:08:15 +0000
+Message-ID: <122201.patch.62a518b904a2@nixpkgs.nixlore.dev>
 In-Reply-To: <122201@nixpkgs.nixlore.dev>
 References: <122201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201/commits/b782440a62879f1ea9cfe3b9be4475de924c9a51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201/commits/62a518b904a235709b30293a08caffa202b7cbb2
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/custom-ca.nix | 1 +
- 1 file changed, 1 insertion(+)
+Linter error was: f-string is missing placeholders
 
-diff --git a/nixos/tests/custom-ca.nix b/nixos/tests/custom-ca.nix
-index 31909188d3a7..7ce1101911db 100644
---- a/nixos/tests/custom-ca.nix
-+++ b/nixos/tests/custom-ca.nix
-@@ -112,6 +112,7 @@ in
-     };
+Signed-off-by: aszlig <aszlig@nix.build>
+---
+ nixos/tests/yggdrasil.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/yggdrasil.nix b/nixos/tests/yggdrasil.nix
+index 0b58ad29aa2b..0e75ed54db28 100644
+--- a/nixos/tests/yggdrasil.nix
++++ b/nixos/tests/yggdrasil.nix
+@@ -147,7 +147,7 @@ in import ./make-test-python.nix ({ pkgs, ...} : {
+       # If Alice can talk to Carol, then Bob's outbound peering and Carol's
+       # local peering have succeeded and everybody is connected.
+       alice.wait_until_succeeds(f"ping -c 1 {carol_ip6}")
+-      alice.succeed(f"ping -c 1 ${bobIp6}")
++      alice.succeed("ping -c 1 ${bobIp6}")
  
-   testScript = ''
-+    from typing import Tuple
-     def execute_as(user: str, cmd: str) -> Tuple[int, str]:
-         """
-         Run a shell command as a specific user.
+       bob.succeed("ping -c 1 ${aliceIp6}")
+       bob.succeed(f"ping -c 1 {carol_ip6}")
