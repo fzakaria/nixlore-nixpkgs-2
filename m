@@ -1,38 +1,35 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptodev: 1.11 -> 1.12
-Date: Sat, 08 May 2021 16:00:30 +0000
-Message-ID: <122182.c835412194@nixpkgs.nixlore.dev>
-In-Reply-To: <122182@nixpkgs.nixlore.dev>
-References: <122182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mlrose: fix build
+Date: Sat, 08 May 2021 16:02:33 +0000
+Message-ID: <122207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122182#issuecomment-835412194
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122207
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122182` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+https://nix-cache.s3.amazonaws.com/log/x0w9lb5sbwvi808ba82pk678zxhvrzns-python3.9-mlrose-1.3.0.drv
+ZHF: #122042
 
-  4 packages marked as broken and skipped:
+Requires pulling a patch from a PR. The upstream is not too actively maintained anymore, it seems.
 
-- linuxPackages-libre.cryptodev
-- linuxPackages_hardkernel_4_14.cryptodev
-- linuxPackages_hardkernel_latest.cryptodev
-- linuxPackages_latest-libre.cryptodev
+###### Things done
 
-  13 packages built:
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- cryptodev (linuxPackages_4_9.cryptodev)
-- linuxPackages.cryptodev (linuxPackages_5_10.cryptodev)
-- linuxPackages_4_14.cryptodev
-- linuxPackages_4_19.cryptodev
-- linuxPackages_4_4.cryptodev
-- linuxPackages_5_11.cryptodev (linuxPackages_latest.cryptodev)
-- linuxPackages_5_4.cryptodev
-- linuxPackages_hardened.cryptodev
-- linuxPackages_latest_hardened.cryptodev
-- linuxPackages_lqx.cryptodev
-- linuxPackages_testing_bcachefs.cryptodev
-- linuxPackages_xanmod.cryptodev
-- linuxPackages_zen.cryptodev
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122207
+base-commit: 8268e64d0e791ee88feaa6cae43cf68b0755aef8
