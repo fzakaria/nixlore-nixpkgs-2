@@ -1,37 +1,80 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.databases: 0.2.6 -> 0.4.3
-Date: Sat, 08 May 2021 00:30:11 +0000
-Message-ID: <122137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.databases: 0.2.6 -> 0.4.3
+Date: Sat, 08 May 2021 00:30:12 +0000
+Message-ID: <122137.patch.c38af23f9e94@nixpkgs.nixlore.dev>
+In-Reply-To: <122137@nixpkgs.nixlore.dev>
+References: <122137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122137/commits/c38af23f9e94b3cbd7360bf36290a7a3838c0b25
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-2019/11 -> 2021/03
-
-https://github.com/encode/databases/releases
-
-The future!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122137
-base-commit: b76bf3c624fb271cd8c550c5ce1e5299377a6e77
+ .../python-modules/databases/default.nix      | 27 +++++++++++--------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/databases/default.nix b/pkgs/development/python-modules/databases/default.nix
+index f5a7c52ef8e5..3a1da0697c0d 100644
+--- a/pkgs/development/python-modules/databases/default.nix
++++ b/pkgs/development/python-modules/databases/default.nix
+@@ -4,7 +4,8 @@
+ , sqlalchemy
+ , aiocontextvars
+ , isPy27
+-, pytest
++, pytestCheckHook
++, pymysql
+ , asyncpg
+ , aiomysql
+ , aiosqlite
+@@ -12,33 +13,37 @@
+ 
+ buildPythonPackage rec {
+   pname = "databases";
+-  version = "0.2.6";
++  version = "0.4.3";
+   disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+     owner = "encode";
+     repo = pname;
+     rev = version;
+-    sha256 = "0cdb4vln4zdmqbbcj7711b81b2l64jg1miihqcg8gpi35v404h2q";
++    sha256 = "0aq88k7d9036cy6qvlfv9p2dxd6p6fic3j0az43gn6k1ardhdsgf";
+   };
+ 
+   propagatedBuildInputs = [
+-    sqlalchemy
+     aiocontextvars
++    sqlalchemy
+   ];
+ 
+   checkInputs = [
+-    pytest
+-    asyncpg
+     aiomysql
+     aiosqlite
++    asyncpg
++    pymysql
++    pytestCheckHook
+   ];
+ 
+-  # big chunk to tests depend on existing posgresql and mysql databases
+-  # some tests are better than no tests
+-  checkPhase = ''
+-    pytest --ignore=tests/test_integration.py --ignore=tests/test_databases.py
+-  '';
++  disabledTestPaths = [
++    # ModuleNotFoundError: No module named 'aiopg'
++    "tests/test_connection_options.py"
++    # circular dependency on starlette
++    "tests/test_integration.py"
++    # TEST_DATABASE_URLS is not set.
++    "tests/test_databases.py"
++  ];
+ 
+   meta = with lib; {
+     description = "Async database support for Python";
