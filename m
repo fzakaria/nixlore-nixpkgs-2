@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-containers: Increase startup timeout for imperative containers
-Date: Sat, 08 May 2021 18:53:01 +0000
-Message-ID: <122203.c835470489@nixpkgs.nixlore.dev>
-In-Reply-To: <122203@nixpkgs.nixlore.dev>
-References: <122203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipbt: 20190601.d1519e0 -> 20210215.5a9cb02
+Date: Sat, 08 May 2021 18:53:49 +0000
+Message-ID: <122213.merged.1620500029@nixpkgs.nixlore.dev>
+In-Reply-To: <122213@nixpkgs.nixlore.dev>
+References: <122213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122203#issuecomment-835470489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122213
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you put a services like hound which have a high startup time into a container, it usually fails to reach multi-user target within the timeout and the container gets killed. I think this might fix it.
+Merged into master as 2079c339ac97d756a7b1f5575b1489d0dd46ce89.
