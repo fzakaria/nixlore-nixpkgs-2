@@ -1,27 +1,50 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gweled: unstable-2018-02-15 -> unstable-2021-02-11
-Date: Sat, 08 May 2021 07:23:07 +0000
-Message-ID: <122114.rc628715006@nixpkgs.nixlore.dev>
-In-Reply-To: <122114.rc628580725@nixpkgs.nixlore.dev>
-References: <122114@nixpkgs.nixlore.dev> <122114.rc628580725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] multus-cni: init at 3.7.1
+Date: Sat, 08 May 2021 07:24:24 +0000
+Message-ID: <122157.c835169478@nixpkgs.nixlore.dev>
+In-Reply-To: <122157@nixpkgs.nixlore.dev>
+References: <122157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122114#discussion_r628715006
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122157#issuecomment-835169478
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/gweled/default.nix b/pkgs/games/gweled/default.nix
-> @@ -1,22 +1,26 @@
-> [...]
-> +  postPatch = ''
-> +    substituteInPlace configure.ac --replace "AM_GNU_GETTEXT_VERSION([0.19.8])" "AM_GNU_GETTEXT_VERSION([${gettext.version}])"
-> +  '';
-> +
->    nativeBuildInputs = [ wrapGAppsHook intltool autoreconfHook pkg-config ];
->  
-> -  buildInputs = [ gtk2 libmikmod librsvg hicolor-icon-theme libcanberra-gtk2 ];
-> +  buildInputs = [ gtk2 libmikmod librsvg hicolor-icon-theme libcanberra-gtk2 gettext ];
+Result of `nixpkgs-review pr 122157` at 9c3b51ea run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oops, fixed. Also removed `intltool` since `gettext` replaced it.
+  1 package built successfully:
+
+- multus-cni
+
+  1 suggestion:
+
+- warning: no-uri-literals <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-uri-literals.md>
+
+URI literals are deprecated.
+Near pkgs/applications/networking/cluster/multus-cni/default.nix:30:16:
+```
+   |
+30 |     homepage = https://github.com/k8snetworkplumbingwg/multus-cni;
+   |                ^
+```
+--------
+
+Result of `nixpkgs-review pr 122157` at 9c3b51ea run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- multus-cni
+
+  1 suggestion:
+
+- warning: no-uri-literals <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-uri-literals.md>
+
+URI literals are deprecated.
+Near pkgs/applications/networking/cluster/multus-cni/default.nix:30:16:
+```
+   |
+30 |     homepage = https://github.com/k8snetworkplumbingwg/multus-cni;
+   |                ^
+```
