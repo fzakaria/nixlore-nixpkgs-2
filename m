@@ -1,32 +1,36 @@
-From: "J. Neto" <jnetod@tuta.io>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unfs3: mark as broken
-Date: Sat, 08 May 2021 18:54:47 +0000
-Message-ID: <122228.patch.11d5ce4d73a5@nixpkgs.nixlore.dev>
-In-Reply-To: <122228@nixpkgs.nixlore.dev>
-References: <122228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pika: add gevent to checkInputs
+Date: Sat, 08 May 2021 18:56:11 +0000
+Message-ID: <122229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122228/commits/11d5ce4d73a5cfc5b3c3e8e5d3bab973b1bd701e
-X-GitHub-Login: jnetod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122229
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: https://github.com/unfs3/unfs3/issues/13
----
- pkgs/servers/unfs3/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
+fix unit test dependencies
 
-diff --git a/pkgs/servers/unfs3/default.nix b/pkgs/servers/unfs3/default.nix
-index 257bb21b42bc..4e1e25f19e8d 100644
---- a/pkgs/servers/unfs3/default.nix
-+++ b/pkgs/servers/unfs3/default.nix
-@@ -29,5 +29,8 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.unix;
-     maintainers = [ ];
-+
-+    # https://github.com/unfs3/unfs3/issues/13
-+    broken = true;
-   };
- }
+https://nix-cache.s3.amazonaws.com/log/hv2sdrz3k6mpgqfsx9kzjdamgw3q82jw-python3.8-pika-1.2.0.drv
+
+ZHF: #122042
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122229
+base-commit: 2079c339ac97d756a7b1f5575b1489d0dd46ce89
