@@ -1,40 +1,39 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] linuxPackages.bcc: fix llvm build
-Date: Sat, 08 May 2021 23:44:47 +0000
-Message-ID: <122272.patch.981829db7348@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] spirv-llvm-translator: fix llvm build
+Date: Sat, 08 May 2021 23:44:48 +0000
+Message-ID: <122272.patch.12bc56fb3571@nixpkgs.nixlore.dev>
 In-Reply-To: <122272@nixpkgs.nixlore.dev>
 References: <122272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122272/commits/981829db7348df5c88757fc6d6c54aa7db1d43f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122272/commits/12bc56fb3571f6f4ecf3ef2200213ab7bdf68cad
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/bcc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/spirv-llvm-translator/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/bcc/default.nix b/pkgs/os-specific/linux/bcc/default.nix
-index 4235ecb38d34..5053a4d5f37e 100644
---- a/pkgs/os-specific/linux/bcc/default.nix
-+++ b/pkgs/os-specific/linux/bcc/default.nix
-@@ -19,7 +19,7 @@ python.pkgs.buildPythonApplication rec {
-   format = "other";
+diff --git a/pkgs/development/compilers/spirv-llvm-translator/default.nix b/pkgs/development/compilers/spirv-llvm-translator/default.nix
+index 324e0b07ad87..e4549a7d65d7 100644
+--- a/pkgs/development/compilers/spirv-llvm-translator/default.nix
++++ b/pkgs/development/compilers/spirv-llvm-translator/default.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv
+ , fetchFromGitHub
+ , cmake
++, pkg-config
  
-   buildInputs = with llvmPackages; [
--    llvm clang-unwrapped kernel
-+    llvm llvm.dev libclang kernel
-     elfutils luajit netperf iperf
-     systemtap.stapBuild flex bash
-     libbpf
-@@ -32,7 +32,7 @@ python.pkgs.buildPythonApplication rec {
-   ];
+ , lit
+ , llvm_8
+@@ -17,7 +18,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0hxalc3fkliqs61hpr97phbm3qsx4b8vgnlg30aimzr6aas403r5";
+   };
  
-   propagatedBuildInputs = [ python.pkgs.netaddr ];
--  nativeBuildInputs = [ makeWrapper cmake flex bison ]
-+  nativeBuildInputs = [ makeWrapper cmake flex bison llvmPackages.llvm.dev ]
-     # libelf is incompatible with elfutils-libelf
-     ++ lib.filter (x: x != libelf) kernel.moduleBuildDependencies;
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [ pkg-config cmake llvm_8.dev ];
+ 
+   buildInputs = [ llvm_8 ];
  
