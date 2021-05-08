@@ -1,39 +1,33 @@
-From: "David Arnold" <dar@xoe.solutions>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix: fetchdocker call signature
-Date: Sat, 08 May 2021 22:00:34 +0000
-Message-ID: <122248.patch.14e4f9abd63d@nixpkgs.nixlore.dev>
-In-Reply-To: <122248@nixpkgs.nixlore.dev>
-References: <122248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dask-image: 0.5.0 -> 0.6.0
+Date: Sat, 08 May 2021 22:01:04 +0000
+Message-ID: <122249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122248/commits/14e4f9abd63d1bf7189ba4ce083028535ed2c468
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122249
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchdocker/fetchDockerConfig.nix | 2 +-
- pkgs/build-support/fetchdocker/fetchDockerLayer.nix  | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://nix-cache.s3.amazonaws.com/log/5x44a5wd2d6vc9g4q1k2nkpcs79xpqdn-python3.9-dask-image-0.5.0.drv
+ZHF: #122042
 
-diff --git a/pkgs/build-support/fetchdocker/fetchDockerConfig.nix b/pkgs/build-support/fetchdocker/fetchDockerConfig.nix
-index e8b2403d8f33..9fd813bfa575 100644
---- a/pkgs/build-support/fetchdocker/fetchDockerConfig.nix
-+++ b/pkgs/build-support/fetchdocker/fetchDockerConfig.nix
-@@ -1,4 +1,4 @@
--pkgargs@{ lib, haskellPackages, writeText, gawk }:
-+pkgargs@{ stdenv, lib, haskellPackages, writeText, gawk }:
- let
-   generic-fetcher =
-     import ./generic-fetcher.nix pkgargs;
-diff --git a/pkgs/build-support/fetchdocker/fetchDockerLayer.nix b/pkgs/build-support/fetchdocker/fetchDockerLayer.nix
-index 0fbbc078efc3..869ba637429c 100644
---- a/pkgs/build-support/fetchdocker/fetchDockerLayer.nix
-+++ b/pkgs/build-support/fetchdocker/fetchDockerLayer.nix
-@@ -1,4 +1,4 @@
--pkgargs@{ lib, haskellPackages, writeText, gawk }:
-+pkgargs@{ stdenv, lib, haskellPackages, writeText, gawk }:
- let
-   generic-fetcher =
-     import ./generic-fetcher.nix pkgargs;
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122249
+base-commit: 78c97f07c8b912373b2cb957e6478b0d80ca3bf6
