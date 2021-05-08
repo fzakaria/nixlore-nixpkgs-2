@@ -1,27 +1,26 @@
-From: "bhankas" <bhankas@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pmbootstrap: init at 1.30.0
-Date: Sat, 08 May 2021 09:53:14 +0000
-Message-ID: <118444.rc628729824@nixpkgs.nixlore.dev>
-In-Reply-To: <118444.rc606758370@nixpkgs.nixlore.dev>
-References: <118444@nixpkgs.nixlore.dev> <118444.rc606758370@nixpkgs.nixlore.dev>
+Date: Sat, 08 May 2021 20:50:41 +0000
+Message-ID: <118444.rc628795063@nixpkgs.nixlore.dev>
+In-Reply-To: <118444.patch.ea3137a66b37@nixpkgs.nixlore.dev>
+References: <118444@nixpkgs.nixlore.dev> <118444.patch.ea3137a66b37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118444#discussion_r628729824
-X-GitHub-Login: bhankas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118444#discussion_r628795063
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/misc/pmbootstrap/default.nix b/pkgs/tools/misc/pmbootstrap/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    sha256 = "sha256-uHN3nplQOMuBeQIxAocCVqwnmJUQZL67+iXLhQ7onps=";
+> @@ -0,0 +1,46 @@
+> +{ lib, git, openssl, makeWrapper, buildPythonApplication, pytest, pytestCheckHook, sudo, ps
+> +, setuptools, fetchPypi }:
+> +# let pmb_test = callPackage ./pmb_test.nix {};
+> +let
+> +  repo = builtins.fetchGit {
+> +    url = "https://gitlab.com/postmarketOS/pmbootstrap.git";
+> +    rev = "a9e100ebcc9d328493695f5ad619d8993e65d537";
 > +  };
-> +
-> +  buildInputs = [ ];
-> +
-> +  propagatedBuildInputs = [ git openssl ];
-> +
-> +  doCheck = false;
 
-I added directory to PYTHON_PATH, but many tests require sudo and network access. We may have to disable them after all. Please refer to 'experiment' commit in latest revision to verify if possible.
+Please use fetchFromGitLab.
