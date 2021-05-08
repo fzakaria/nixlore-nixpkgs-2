@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/monero: add dataDir option
-Date: Sat, 08 May 2021 15:44:07 +0000
-Message-ID: <121746.c835407233@nixpkgs.nixlore.dev>
-In-Reply-To: <121746@nixpkgs.nixlore.dev>
-References: <121746@nixpkgs.nixlore.dev>
+Subject: Re: 21.05 Feature Freeze
+Date: Sat, 08 May 2021 15:45:02 +0000
+Message-ID: <121972.c835407489@nixpkgs.nixlore.dev>
+In-Reply-To: <121972@nixpkgs.nixlore.dev>
+References: <121972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121746#issuecomment-835407233
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121972#issuecomment-835407489
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your contribution @j0hax :tada:
+I will spend some time upgrading the packages Repology is complaining.
