@@ -1,26 +1,15 @@
-From: "jnetod" <jnetod@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xneur: fix build with gcc10
-Date: Sat, 08 May 2021 14:56:35 +0000
-Message-ID: <122154.rc628760342@nixpkgs.nixlore.dev>
-In-Reply-To: <122154.rc628706586@nixpkgs.nixlore.dev>
-References: <122154@nixpkgs.nixlore.dev> <122154.rc628706586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dvdstyler: unbreak
+Date: Sat, 08 May 2021 14:57:41 +0000
+Message-ID: <122151.merged.1620485861@nixpkgs.nixlore.dev>
+In-Reply-To: <122151@nixpkgs.nixlore.dev>
+References: <122151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122154#discussion_r628760342
-X-GitHub-Login: jnetod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122151
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/xneur/default.nix b/pkgs/applications/misc/xneur/default.nix
-> @@ -21,6 +21,14 @@ stdenv.mkDerivation {
->      gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good
->    ];
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      name = "gcc-10.patch";
-> +      url = "https://salsa.debian.org/debian/xneur/-/raw/da38ad9c8e1bf4e349f5ed4ad909f810fdea44c9/debian/patches/gcc-10.patch";
-> +      sha256 = "0sgwb6iab5i9krar22g90rm294c3a99hlnszyr5gca9fbqqcrb95";
-
-Done
+Merged into master as f7ad86329fa337fda05c9790084cf6a421fae223.
