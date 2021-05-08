@@ -1,32 +1,38 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/testing: Switch from black to pyflakes
-Date: Sat, 08 May 2021 15:59:18 +0000
-Message-ID: <122201.rc628766691@nixpkgs.nixlore.dev>
-In-Reply-To: <122201.patch.56d9637119ef@nixpkgs.nixlore.dev>
-References: <122201@nixpkgs.nixlore.dev> <122201.patch.56d9637119ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptodev: 1.11 -> 1.12
+Date: Sat, 08 May 2021 16:00:30 +0000
+Message-ID: <122182.c835412194@nixpkgs.nixlore.dev>
+In-Reply-To: <122182@nixpkgs.nixlore.dev>
+References: <122182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201#discussion_r628766691
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122182#issuecomment-835412194
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
-> @@ -161,7 +161,12 @@ rec {
->  
->              echo -n "$testScript" > $out/test-script
->              ${lib.optionalString (!skipLint) ''
-> -              ${python3Packages.pyflakes}/bin/pyflakes $out/test-script
-> +              ( # Define the variables
-> +                echo "def testScript(subtest, start_all, ${lib.concatStringsSep ", " nodeNames}):"
+Result of `nixpkgs-review pr 122182` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hm, I wonder whether there is a more elegant way to define this, since this could case all kinds of trouble we probably aren't aware of right now. One (pretty bad) example would be if you were doing something like this:
+  4 packages marked as broken and skipped:
 
-```nix
-{
-  testScript = ''
-    machine.succeed('something
-      where spaces are important')
-  '';
-}
+- linuxPackages-libre.cryptodev
+- linuxPackages_hardkernel_4_14.cryptodev
+- linuxPackages_hardkernel_latest.cryptodev
+- linuxPackages_latest-libre.cryptodev
+
+  13 packages built:
+
+- cryptodev (linuxPackages_4_9.cryptodev)
+- linuxPackages.cryptodev (linuxPackages_5_10.cryptodev)
+- linuxPackages_4_14.cryptodev
+- linuxPackages_4_19.cryptodev
+- linuxPackages_4_4.cryptodev
+- linuxPackages_5_11.cryptodev (linuxPackages_latest.cryptodev)
+- linuxPackages_5_4.cryptodev
+- linuxPackages_hardened.cryptodev
+- linuxPackages_latest_hardened.cryptodev
+- linuxPackages_lqx.cryptodev
+- linuxPackages_testing_bcachefs.cryptodev
+- linuxPackages_xanmod.cryptodev
+- linuxPackages_zen.cryptodev
