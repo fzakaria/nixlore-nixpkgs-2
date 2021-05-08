@@ -1,20 +1,24 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/testing: Switch from black to pyflakes
-Date: Sat, 08 May 2021 22:47:14 +0000
-Message-ID: <122201.c835554958@nixpkgs.nixlore.dev>
-In-Reply-To: <122201@nixpkgs.nixlore.dev>
-References: <122201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygmt: fix build
+Date: Sat, 08 May 2021 22:52:01 +0000
+Message-ID: <122260.r655026928@nixpkgs.nixlore.dev>
+In-Reply-To: <122260@nixpkgs.nixlore.dev>
+References: <122260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201#issuecomment-835554958
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122260#pullrequestreview-655026928
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```console
-$ MYPREFIX=q NIXPKGS_ALLOW_INSECURE=1 NIXPKGS_ALLOW_UNFREE=1; nix-build --expr 'let pkgs = import ./. { config.allowUnfree = true; }; in pkgs.lib.mapAttrs (k: v: if pkgs.lib.strings.hasPrefix "'${MYPREFIX}'" k && v?driver then v.driver else null) pkgs.nixosTests' --show-trace
-[ ... ]
-/nix/store/3r4xy6ls10g6aikc6zgcs6hjyr9sx9hi-nixos-test-driver-qboot
-/nix/store/jasmbny696k9ibgh4hk88mhpjlrj5wbp-nixos-test-driver-quorum
-```
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 122260 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python38Packages.pygmt
+- python39Packages.pygmt
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
