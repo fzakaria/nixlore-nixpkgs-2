@@ -1,39 +1,39 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.Markups: fix tests by providing PyYAML
-Date: Sat, 08 May 2021 22:15:36 +0000
-Message-ID: <122254.patch.0f954c98231d@nixpkgs.nixlore.dev>
-In-Reply-To: <122254@nixpkgs.nixlore.dev>
-References: <122254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxd: 4.13 -> 4.14
+Date: Sat, 08 May 2021 22:15:44 +0000
+Message-ID: <122245.c835542157@nixpkgs.nixlore.dev>
+In-Reply-To: <122245@nixpkgs.nixlore.dev>
+References: <122245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122254/commits/0f954c98231dbc03ba69ced8dba5697be3aa8fb4
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122245#issuecomment-835542157
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/Markups/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 122245` at 197657d1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/Markups/default.nix b/pkgs/development/python-modules/Markups/default.nix
-index 012f31c266b2..d997b120d3bf 100644
---- a/pkgs/development/python-modules/Markups/default.nix
-+++ b/pkgs/development/python-modules/Markups/default.nix
-@@ -5,6 +5,7 @@
- , markdown
- , docutils
- , pygments
-+, pyyaml
- }:
- 
- buildPythonPackage rec {
-@@ -16,7 +17,7 @@ buildPythonPackage rec {
-     sha256 = "e309d79dde0935576ce1def6752f2127a12e2c2ea2ae8b0c69f99ff8bc12181d";
-   };
- 
--  checkInputs = [ markdown docutils pygments ];
-+  checkInputs = [ markdown docutils pygments pyyaml ];
-   propagatedBuildInputs = [ python-markdown-math ];
- 
-   meta = {
+  1 package built successfully:
+
+- lxd
+
+  1 suggestion:
+
+- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
+
+`buildFlags` cannot contain spaces, please use `buildFlagsArray` in Bash.
+
+Near pkgs/tools/admin/lxd/default.nix:43:3:
+```
+   |
+43 |   buildFlags = [ "-tags libsqlite3" ];
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 122245` at 197657d1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- lxd
