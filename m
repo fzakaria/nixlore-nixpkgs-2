@@ -1,73 +1,39 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgbadger: init at 11.5
-Date: Sat, 08 May 2021 16:19:28 +0000
-Message-ID: <122209.patch.3633df88c221@nixpkgs.nixlore.dev>
-In-Reply-To: <122209@nixpkgs.nixlore.dev>
-References: <122209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.phonetic-languages-phonetics-basics: fix haddockPhase
+Date: Sat, 08 May 2021 16:27:42 +0000
+Message-ID: <122210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122209/commits/3633df88c221dffb163915e5566f6a9c6e2dfb5d
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122210
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pgbadger/default.nix | 34 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/tools/misc/pgbadger/default.nix
+haddock 2.24.0 rejects double doc-comments on module
+https://hydra.nixos.org/build/142423054/nixlog/2
 
-diff --git a/pkgs/tools/misc/pgbadger/default.nix b/pkgs/tools/misc/pgbadger/default.nix
-new file mode 100644
-index 000000000000..0b0f793b479f
---- /dev/null
-+++ b/pkgs/tools/misc/pgbadger/default.nix
-@@ -0,0 +1,34 @@
-+{ lib, perlPackages, buildPerlPackage, fetchFromGitHub, which, bzip2 }:
-+buildPerlPackage rec {
-+    pname = "pgbadger";
-+    version = "11.5";
-+    src = fetchFromGitHub {
-+        owner = "darold";
-+        repo = "pgbadger";
-+        rev = "v${version}";
-+        sha256 = "sha256-9c5GAVDNACVzqpXjR8HwI3YU4Wz6ATB7Qxgq4YlEzQk=";
-+    };
-+
-+    postPatch = ''
-+      patchShebangs ./pgbadger
-+    '';
-+
-+    outputs = [ "out" ];
-+
-+    DESTDIR = placeholder "out";
-+
-+    buildInputs = [
-+      which bzip2
-+    ];
-+
-+    propagatedBuildInputs = with perlPackages; [
-+        JSONXS TextCSV
-+    ];
-+
-+    meta = {
-+        homepage = "https://github.com/darold/pgbadger";
-+        description = "A fast PostgreSQL Log Analyzer";
-+        license = lib.licenses.postgresql;
-+        maintainers = lib.teams.determinatesystems.members;
-+    };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a9fe3a786b2d..1d8f7e7ba9f9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7024,6 +7024,8 @@ in
- 
-   pasystray = callPackage ../tools/audio/pasystray { };
- 
-+  pgbadger = callPackage ../tools/misc/pgbadger { };
-+
-   phash = callPackage ../development/libraries/phash { };
- 
-   pnmixer = callPackage ../tools/audio/pnmixer { };
+Haven't found upstream repository so patching in-place (@OleksandrZhabenko is it on github?)
+https://hackage.haskell.org/package/phonetic-languages-phonetics-basics
+
+ZHF: #122042
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122210
+base-commit: 0f495b5fe1bf8b044e3461a0f379bbe12306bd83
