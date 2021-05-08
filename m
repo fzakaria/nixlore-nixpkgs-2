@@ -1,36 +1,54 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] [staging-next] More llvm fixes
-Date: Sat, 08 May 2021 23:44:43 +0000
-Message-ID: <122272@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] cvis: fix llvm build
+Date: Sat, 08 May 2021 23:44:44 +0000
+Message-ID: <122272.patch.e696a0230b65@nixpkgs.nixlore.dev>
+In-Reply-To: <122272@nixpkgs.nixlore.dev>
+References: <122272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122272/commits/e696a0230b658954bad72ab3478085ba8144c73a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Attempt to fix more regressions from #111487
-
-cc @Ericson2314
-
-related: #122042
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122272
-base-commit: 6d46d8a9b9bc7fbb9e0d341ee7d3fed503236ebb
+ pkgs/development/tools/misc/cvise/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix               | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/cvise/default.nix b/pkgs/development/tools/misc/cvise/default.nix
+index fe33df530cfd..e24c133e8b90 100644
+--- a/pkgs/development/tools/misc/cvise/default.nix
++++ b/pkgs/development/tools/misc/cvise/default.nix
+@@ -1,5 +1,5 @@
+ { lib, buildPythonApplication, fetchFromGitHub, cmake, flex
+-, clang-unwrapped, llvm, unifdef
++, libclang, llvm, unifdef
+ , pebble, psutil, pytestCheckHook, pytest-flake8
+ }:
+ 
+@@ -19,8 +19,8 @@ buildPythonApplication rec {
+     ./unifdef.patch
+   ];
+ 
+-  nativeBuildInputs = [ cmake flex ];
+-  buildInputs = [ clang-unwrapped llvm unifdef ];
++  nativeBuildInputs = [ cmake flex llvm.dev ];
++  buildInputs = [ libclang llvm llvm.dev unifdef ];
+   propagatedBuildInputs = [ pebble psutil ];
+   checkInputs = [ pytestCheckHook pytest-flake8 unifdef ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 99034889e34b..2bbbc903aa8a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12768,7 +12768,7 @@ in
+   css-html-js-minify = with python3Packages; toPythonApplication css-html-js-minify;
+ 
+   cvise = python3Packages.callPackage ../development/tools/misc/cvise {
+-    inherit (llvmPackages_11) llvm clang-unwrapped;
++    inherit (llvmPackages_11) llvm libclang;
+   };
+ 
+   libcxx = llvmPackages.libcxx;
