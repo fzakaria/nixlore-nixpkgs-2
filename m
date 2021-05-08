@@ -1,32 +1,36 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lvm2: 2.03.11 -> 2.03.12
-Date: Sat, 08 May 2021 00:07:15 +0000
-Message-ID: <122133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lvm2: 2.03.11 -> 2.03.12
+Date: Sat, 08 May 2021 00:07:16 +0000
+Message-ID: <122133.patch.79d25c07e0af@nixpkgs.nixlore.dev>
+In-Reply-To: <122133@nixpkgs.nixlore.dev>
+References: <122133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122133/commits/79d25c07e0af3eb521e2828d51fc0a9c8fdc0b5d
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/lvmteam/lvm2/blob/v2_03_12/WHATS_NEW
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change: `installer.lvm`
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122133
-base-commit: 85f96822a05180cbfd5195e7034615b427f78f01
+ pkgs/os-specific/linux/lvm2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
+index 3db9c5e9eb6b..d822ceed714c 100644
+--- a/pkgs/os-specific/linux/lvm2/default.nix
++++ b/pkgs/os-specific/linux/lvm2/default.nix
+@@ -16,11 +16,11 @@ assert enableDmeventd -> enableCmdlib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "lvm2" + lib.optionalString enableDmeventd "with-dmeventd";
+-  version = "2.03.11";
++  version = "2.03.12";
+ 
+   src = fetchurl {
+     url = "https://mirrors.kernel.org/sourceware/lvm2/LVM2.${version}.tgz";
+-    sha256 = "1m4xpda8vbyd89ca0w8nacvnl4j34yzsa625gn990fb5sh84ab44";
++    sha256 = "1shczwfd0888dchjiaqzd48ampm6f8y0ngsqd99fy4nxlbr5q1vn";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
