@@ -1,31 +1,47 @@
-From: "birlorg" <birlorg@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] spiped: 1.5.0 -> 1.6.1
-Date: Sat, 08 May 2021 22:26:56 +0000
-Message-ID: <122237.rc628803696@nixpkgs.nixlore.dev>
-In-Reply-To: <122237.rc628802923@nixpkgs.nixlore.dev>
-References: <122237@nixpkgs.nixlore.dev> <122237.rc628802923@nixpkgs.nixlore.dev>
+Subject: Failing test: nixosTests.unit-php
+Date: Sat, 08 May 2021 22:29:06 +0000
+Message-ID: <122257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122237#discussion_r628803696
-X-GitHub-Login: birlorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122257
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/spiped/default.nix b/pkgs/tools/networking/spiped/default.nix
-> @@ -2,33 +2,30 @@
-> [...]
-> -      --replace ">/dev/stderr" ">stderr.log" \
->        --replace "2>/dev/null" "2>stderr.log"
->  
-> -    substituteInPlace POSIX/posix-cflags.sh  \
-> -      --replace "rm" "${coreutils}/bin/rm"   \
-> -      --replace ">/dev/stderr" ">stderr.log" \
-> -      --replace "2>/dev/null" "2>stderr.log"
-> -  '';
+**Describe the bug**
+```console
+nix-build -A nixosTests.unit-php
+error:
+       Failed assertions:
+       - Exactly one of users.users.testuser.isSystemUser and users.users.testuser.isNormalUser must be set.
+(use '--show-trace' to show detailed location information)
+```
+**Additional context**
+Detected in the context of: https://github.com/NixOS/nixpkgs/pull/122201
 
-You are correct, Sorry.  I have it working locally, but I don't have a way to push from my nixos machine into Github land, so I'm editing the file directly in the Github UI, which is less than ideal, and leads to these typos like this.  I guess I should have copy/pasted the entire file, instead of trying to surgically edit.
+**Notify maintainers**
 
-It appears to squash commits, requires me to be able to push from a local git clone, which I'm unable to do.  Unless you know of a way to do it in the GitHub Web UI?
+**Metadata**
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.8.0-7642-generic, Pop!_OS, 20.10`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210308_1c0e3e4`
+ - channels(blaggacao): `"nixpkgs-20.09.3454.60b18a066e8, home-manager-20.09"`
+ - nixpkgs: `/home/blaggacao/.nix-defexpr/channels/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+- nixosTests.unit-php
+# a list of nixos modules affected by the problem
+module:
+```
 
-Anyways, this latest commit puts back the '';
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/122257
