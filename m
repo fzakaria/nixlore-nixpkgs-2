@@ -1,51 +1,36 @@
-From: "srid" <srid@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fractal crashes on GNOME 40
-Date: Sat, 08 May 2021 02:41:02 +0000
-Message-ID: <122146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa: Add support for building the Zink driver
+Date: Sat, 08 May 2021 02:53:04 +0000
+Message-ID: <122147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122146
-X-GitHub-Login: srid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122147
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I updated to nixos-unstable at a revision pushed to master branch today, so as to get GNOME 40, and then installed [Fractal](https://wiki.gnome.org/Apps/Fractal) which fails to launch,
 
-```
-❯ RUST_BACKTRACE=1 fractal 
-/nix/store/gc3d980x8npagswg2indyv2k4n390n4z-glib-networking-2.68.1/lib/gio/modules/libgiognutls.so: undefined symbol: g_tls_channel_binding_error_quark
-Failed to load module: /nix/store/gc3d980x8npagswg2indyv2k4n390n4z-glib-networking-2.68.1/lib/gio/modules/libgiognutls.so
+###### Motivation for this change
+I wanted to test out the new Zink driver, which implements OpenGL on top of Vulkan. However, it requires vulkan-loader to build.
 
-(fractal:83029): Gtk-WARNING **: 22:37:14.613: Could not load a pixbuf from icon theme.
-This may indicate that pixbuf loaders or the mime database could not be found.
-**
-Gtk:ERROR:../gtk/gtkiconhelper.c:494:ensure_surface_for_gicon: assertion failed (error == NULL): Failed to load /nix/store/a66zzi1h8qskysf7gil7mc1didy7a1gn-adwaita-icon-theme-40.1.1/share/icons/Adwaita/16x16/status/image-missing.png: Unrecognized image file format (gdk-pixbuf-error-quark, 3)
-Bail out! Gtk:ERROR:../gtk/gtkiconhelper.c:494:ensure_surface_for_gicon: assertion failed (error == NULL): Failed to load /nix/store/a66zzi1h8qskysf7gil7mc1didy7a1gn-adwaita-icon-theme-40.1.1/share/icons/Adwaita/16x16/status/image-missing.png: Unrecognized image file format (gdk-pixbuf-error-quark, 3)
-Aborted (core dumped)
-```
+###### Things done
+Enable vulkan-loader when Zink is explicitally specified as a build target.
+This does not change the derivation when using the default mesa configuration.
+I tested that this builds and executes on x86_64-linux and i686-linux. I also verified that Zink (and other drivers like panfrost and swrast) build when cross-compiled with `crossSystem = "aarch64-linux"` and when compiled with qemu-aarch64 using `localSystem = "aarch64-linux"`. Unfortunately I do not have any ARM devices with a capable GPU so far.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Using [this nix config](https://github.com/srid/nixos-config/commit/700724433e58f77e9e84921a6c8f3b05fac21c75)
-1. `nix-shell -p fractal --run fractal`
-
-
-**Notify maintainers**
-
-@dtzWill @worldofpeace 
-
-**Metadata**
-```
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.11.16, NixOS, 21.05.20210507.9468b07 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210503_6d2553a`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/122146
+GitHub: https://github.com/NixOS/nixpkgs/pull/122147
+base-commit: bf139d83eca3ef5442aa875458193d44ddf9dc6c
