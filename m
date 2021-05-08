@@ -1,31 +1,24 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xine-ui: unbreak
-Date: Sat, 08 May 2021 03:02:41 +0000
-Message-ID: <122149.patch.8c8f85e28dd8@nixpkgs.nixlore.dev>
-In-Reply-To: <122149@nixpkgs.nixlore.dev>
-References: <122149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tld: fix on darwin
+Date: Sat, 08 May 2021 03:02:45 +0000
+Message-ID: <122122.rc628689090@nixpkgs.nixlore.dev>
+In-Reply-To: <122122.patch.27238f244204@nixpkgs.nixlore.dev>
+References: <122122@nixpkgs.nixlore.dev> <122122.patch.27238f244204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122149/commits/8c8f85e28dd8ceb6fb44c3a077cd31d001b5eca9
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122122#discussion_r628689090
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/xine-ui/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/tld/default.nix b/pkgs/development/python-modules/tld/default.nix
+> @@ -26,6 +26,10 @@ buildPythonPackage rec {
+>      tox
+>    ];
+>  
+> +  preCheck = ''
+> +    # these tests require network access, but disabledTestPaths doesn't work
+> +    echo > src/tld/tests/test_commands.py
 
-diff --git a/pkgs/applications/video/xine-ui/default.nix b/pkgs/applications/video/xine-ui/default.nix
-index 0a206befaf10..ed60fad56c3b 100644
---- a/pkgs/applications/video/xine-ui/default.nix
-+++ b/pkgs/applications/video/xine-ui/default.nix
-@@ -46,8 +46,6 @@ stdenv.mkDerivation rec {
-     xorgproto
-   ]);
- 
--  postPatch = "sed -e '/curl\/types\.h/d' -i src/xitk/download.c";
--
-   configureFlags = [ "--with-readline=${readline.dev}" ];
- 
-   LIRC_CFLAGS="-I${lirc}/include";
+I would rather rm the file, as that's more explicit to what you're doing.
