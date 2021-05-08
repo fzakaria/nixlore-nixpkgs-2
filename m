@@ -1,24 +1,25 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/testing: Switch from black to pyflakes
-Date: Sat, 08 May 2021 17:42:53 +0000
-Message-ID: <122201.rc628776867@nixpkgs.nixlore.dev>
-In-Reply-To: <122201.rc628775658@nixpkgs.nixlore.dev>
-References: <122201@nixpkgs.nixlore.dev> <122201.rc628775658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/docker: ensure ipv4 forwarding is enabled
+Date: Sat, 08 May 2021 17:45:05 +0000
+Message-ID: <122099.r655009799@nixpkgs.nixlore.dev>
+In-Reply-To: <122099@nixpkgs.nixlore.dev>
+References: <122099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201#discussion_r628776867
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122099#pullrequestreview-655009799
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
-> @@ -159,7 +171,10 @@ rec {
->  
->              echo -n "$testScript" > $out/test-script
->              ${lib.optionalString (!skipLint) ''
-> -              ${python3Packages.black}/bin/black --check --diff $out/test-script
-> +              PYFLAKES_BUILTINS="$(
-> +                echo -n ${lib.escapeShellArg (lib.concatStringsSep "," nodeNames)},
+Approved.
 
-It's not great. Having two namespace is nice though if you want hostnames with `.`'s in them, but that's not even supported now. Something for later.
+I manually confirmed that these options are set by docker and are also not persisted properly when reloading `systemd-sysctl`.
+
+Also @alekna you provided great steps for easily reproducing the bug.
+
+I also manually confirmed that this fixes the problem. I would consider this a proper fix although I must say that I don't know docker nor networking that well.
+
+Edit: I think this should get into the next stable release as this would break docker subtly on rebuilding your system.
+
+Reviewed-by: mohe2015 <mohe2015@users.noreply.github.com>
