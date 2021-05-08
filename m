@@ -1,12 +1,12 @@
 From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] vimPlugins.markdown-preview-nvim: init at 2021-03-10
-Date: Sat, 08 May 2021 04:07:43 +0000
-Message-ID: <122152.patch.4d2dcc673077@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] vimPlugins.diffview-nvim: init at 2021-05-06
+Date: Sat, 08 May 2021 04:07:44 +0000
+Message-ID: <122152.patch.a23e01022538@nixpkgs.nixlore.dev>
 In-Reply-To: <122152@nixpkgs.nixlore.dev>
 References: <122152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122152/commits/4d2dcc673077f01e42d7b3c386dc4d5e8674e60e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122152/commits/a23e010225387640282f0322640221e30a4d600e
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,41 +14,55 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/overrides.nix    |  2 +-
  pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+ 3 files changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index c7f092b06528..b9a6cc8217c6 100644
+index b9a6cc8217c6..26670c0065e2 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2470,6 +2470,18 @@ let
-     meta.homepage = "https://github.com/mkasa/lushtags/";
+@@ -1218,6 +1218,18 @@ let
+     meta.homepage = "https://github.com/nvim-lua/diagnostic-nvim/";
    };
  
-+  markdown-preview-nvim = buildVimPluginFrom2Nix {
-+    pname = "markdown-preview-nvim";
-+    version = "2021-03-10";
++  diffview-nvim = buildVimPluginFrom2Nix {
++    pname = "diffview-nvim";
++    version = "2021-05-06";
 +    src = fetchFromGitHub {
-+      owner = "iamcco";
-+      repo = "markdown-preview.nvim";
-+      rev = "e5bfe9b89dc9c2fbd24ed0f0596c85fd0568b143";
-+      sha256 = "0bfkcfjqg2jqm4ss16ks1mfnlnpyg1l4l18g7pagw1dfka14y8fg";
++      owner = "sindrets";
++      repo = "diffview.nvim";
++      rev = "dac6553c175937e8f9b795e1fb4fea9fa7caf555";
++      sha256 = "0p0h1rqzg3gxbwr3d0n2al8lxv307dmfvanvcgiaq3md7xhfm4gf";
 +    };
-+    meta.homepage = "https://github.com/iamcco/markdown-preview.nvim/";
++    meta.homepage = "https://github.com/sindrets/diffview.nvim/";
 +  };
 +
-   matchit-zip = buildVimPluginFrom2Nix {
-     pname = "matchit-zip";
-     version = "2010-10-18";
+   direnv-vim = buildVimPluginFrom2Nix {
+     pname = "direnv-vim";
+     version = "2020-11-20";
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 73f6edb77afe..f9801c5895ad 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -605,7 +605,7 @@ self: super: {
+             libiconv
+           ];
+ 
+-          cargoSha256 = "1c8bwvwd23d7c3bk1ky1i8xgfz10dr8nqqcvp20g8rldjl8p2r08";
++          cargoSha256 = "sha256-Jy8ThtcdPV4fMGcQbJJnibwb3o5iEHNn54831OI9adc=";
+         };
+       in
+       ''
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 218255f82b3d..6a0b086d4779 100644
+index 6a0b086d4779..052822493c64 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -189,6 +189,7 @@ hrsh7th/vim-vsnip-integ
- hsanson/vim-android
- hsitz/VimOrganizer
- iamcco/coc-spell-checker
-+iamcco/markdown-preview.nvim
- ianks/vim-tsx
- idanarye/vim-merginal
- idris-hackers/idris-vim
+@@ -578,6 +578,7 @@ sickill/vim-pasta
+ SidOfc/mkdx
+ simnalamburt/vim-mundo
+ simrat39/rust-tools.nvim
++sindrets/diffview.nvim@main
+ SirVer/ultisnips
+ sjl/gundo.vim
+ sjl/splice.vim
