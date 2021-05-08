@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hottext: init at 1.3
-Date: Sat, 08 May 2021 11:19:11 +0000
-Message-ID: <122178.rc628738123@nixpkgs.nixlore.dev>
+Date: Sat, 08 May 2021 11:21:47 +0000
+Message-ID: <122178.rc628738397@nixpkgs.nixlore.dev>
 In-Reply-To: <122178.rc628736921@nixpkgs.nixlore.dev>
 References: <122178@nixpkgs.nixlore.dev> <122178.rc628736921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122178#discussion_r628738123
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122178#discussion_r628738397
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ ehmry ];
 > +    inherit (SDL2.meta) platforms;
 
-Why?
+There's no point: `SDL2` is in the inputs so `hottext` can only be built where `SDL2` can anyway.
