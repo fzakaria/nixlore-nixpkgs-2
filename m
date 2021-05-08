@@ -1,21 +1,31 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "sayanarijit" <sayanarijit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4 USB boot support
-Date: Sat, 08 May 2021 17:47:06 +0000
-Message-ID: <122130.c835445036@nixpkgs.nixlore.dev>
-In-Reply-To: <122130@nixpkgs.nixlore.dev>
-References: <122130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xplr: 0.5.12 -> 0.7.2
+Date: Sat, 08 May 2021 17:47:34 +0000
+Message-ID: <122220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122130#issuecomment-835445036
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122220
+X-GitHub-Login: sayanarijit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is known that "board revision 1.4", introduced with the 8GB variant changes how USB works. This is why we can see an SD boot work, and USB does not work once booted in the Linux system. That is another issue to be investigated, but is nice having confirmation that on the equivalent setup with another board variant USB works in Linux.
+###### Motivation for this change
 
-* * *
+###### Things done
 
-> Attempting to boot with the USB stick however results in being stuck at the loading kernel screen forever:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-This is pretty much expected, as required modules are not present in the built image; the PR adding them has been merged only yesterday. I probably should have stated in the initial post to wait a bit for testing "full" USB boot, or build your own images :smile:.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122220
+base-commit: 7564a45b3df888de28d0c5953be5ea5f510ea68a
