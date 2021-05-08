@@ -1,31 +1,21 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/znc: fix example
-Date: Sat, 08 May 2021 20:51:48 +0000
-Message-ID: <122241.patch.314a64a026a6@nixpkgs.nixlore.dev>
-In-Reply-To: <122241@nixpkgs.nixlore.dev>
-References: <122241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timew-sync-server: init at 1.0.0
+Date: Sat, 08 May 2021 20:52:10 +0000
+Message-ID: <122168.rc628795261@nixpkgs.nixlore.dev>
+In-Reply-To: <122168.patch.d7e62a766cf6@nixpkgs.nixlore.dev>
+References: <122168@nixpkgs.nixlore.dev> <122168.patch.d7e62a766cf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122241/commits/314a64a026a6129f46eff294af0b70cd61e07b8c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122168#discussion_r628795261
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/znc/options.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/timew-sync-server/default.nix b/pkgs/applications/misc/timew-sync-server/default.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, buildGoPackage, fetchFromGitHub }:
+> +
+> +buildGoPackage rec {
 
-diff --git a/nixos/modules/services/networking/znc/options.nix b/nixos/modules/services/networking/znc/options.nix
-index 048dbd738630..7a43b45fabba 100644
---- a/nixos/modules/services/networking/znc/options.nix
-+++ b/nixos/modules/services/networking/znc/options.nix
-@@ -44,7 +44,7 @@ let
-       modules = mkOption {
-         type = types.listOf types.str;
-         default = [ "simple_away" ];
--        example = literalExample "[ simple_away sasl ]";
-+        example = literalExample ''[ "simple_away" "sasl" ]'';
-         description = ''
-           ZNC network modules to load.
-         '';
+Please use buildGoModule.
