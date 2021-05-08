@@ -1,29 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ipympl: fix build
-Date: Sat, 08 May 2021 23:51:28 +0000
-Message-ID: <122266.c835579675@nixpkgs.nixlore.dev>
-In-Reply-To: <122266@nixpkgs.nixlore.dev>
-References: <122266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.importlib-metadata: 3.7.3 -> 4.0.1
+Date: Sat, 08 May 2021 23:53:45 +0000
+Message-ID: <122252.c835580355@nixpkgs.nixlore.dev>
+In-Reply-To: <122252@nixpkgs.nixlore.dev>
+References: <122252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122266#issuecomment-835579675
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122252#issuecomment-835580355
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122266` at 3bd8d334 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.ipympl
-- python39Packages.ipympl
-
---------
-
-Result of `nixpkgs-review pr 122266` at 3bd8d334 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.ipympl
-- python39Packages.ipympl
+Wow, I'm extremely surprised that @r-rmcgibbo got no failures. There's still probably a lot out there though, but wow.
