@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timew-sync-server: init at 1.0.0
-Date: Sat, 08 May 2021 20:52:17 +0000
-Message-ID: <122168.r655021340@nixpkgs.nixlore.dev>
-In-Reply-To: <122168@nixpkgs.nixlore.dev>
-References: <122168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] superTuxKart: Fix aarch64-linux build
+Date: Sat, 08 May 2021 20:52:34 +0000
+Message-ID: <122082.r655021365@nixpkgs.nixlore.dev>
+In-Reply-To: <122082@nixpkgs.nixlore.dev>
+References: <122082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122168#pullrequestreview-655021340
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122082#pullrequestreview-655021365
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 122082 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- superTuxKart
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
