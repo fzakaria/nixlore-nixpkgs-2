@@ -1,33 +1,61 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyaftership: fix build
-Date: Sat, 08 May 2021 23:00:47 +0000
-Message-ID: <122262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyaftership: fix build
+Date: Sat, 08 May 2021 23:00:48 +0000
+Message-ID: <122262.patch.cabc110f27a8@nixpkgs.nixlore.dev>
+In-Reply-To: <122262@nixpkgs.nixlore.dev>
+References: <122262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122262/commits/cabc110f27a85497b2803b1210fec31a30b1ba79
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nix-cache.s3.amazonaws.com/log/hgm701pwhspvgwl28i8y57rm67sf6b0p-python3.9-pyaftership-21.1.0.drv
-ZHF: #122042
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122262
-base-commit: e7296ab998deda5c525f1d9516e2b9ac733b4195
+ .../python-modules/pyaftership/default.nix    | 24 +++++++++++++------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyaftership/default.nix b/pkgs/development/python-modules/pyaftership/default.nix
+index e65812cb3133..6253d9511183 100644
+--- a/pkgs/development/python-modules/pyaftership/default.nix
++++ b/pkgs/development/python-modules/pyaftership/default.nix
+@@ -1,4 +1,13 @@
+-{ aiohttp, async-timeout, buildPythonPackage, fetchPypi, isPy3k, lib }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, isPy3k
++, aiohttp
++, async-timeout
++, aresponses
++, pytest-asyncio
++, pytestCheckHook
++}:
+ 
+ buildPythonPackage rec {
+   pname = "pyaftership";
+@@ -6,16 +15,17 @@ buildPythonPackage rec {
+ 
+   disabled = !isPy3k;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "28b62c323d06492399b60d8135a58d6feaa1d60837eddc14e57ea2b69d356c0a";
++  src = fetchFromGitHub {
++    owner = "ludeeus";
++    repo = pname;
++    rev = version;
++    sha256 = "0jyzgwaijkp80whi58a0hgjzmnlczmd9vwn11z2m0j01kbdwznn5";
+   };
+ 
+   propagatedBuildInputs = [ aiohttp async-timeout ];
+ 
+-  # No tests
+-  doCheck = false;
+-  pythonImportsCheck = [ "pyaftership.tracker" ];
++  checkInputs = [ pytestCheckHook aresponses pytest-asyncio ];
++  pythonImportsCheck = [ "pyaftership" ];
+ 
+   meta = with lib; {
+     description = "Python wrapper package for the AfterShip API";
