@@ -1,26 +1,15 @@
 From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Update vscode python
-Date: Sat, 08 May 2021 17:26:30 +0000
-Message-ID: <121072.rc628775193@nixpkgs.nixlore.dev>
-In-Reply-To: <121072.rc628768072@nixpkgs.nixlore.dev>
-References: <121072@nixpkgs.nixlore.dev> <121072.rc628768072@nixpkgs.nixlore.dev>
+Date: Sat, 08 May 2021 17:26:37 +0000
+Message-ID: <121072.merged.1620494797@nixpkgs.nixlore.dev>
+In-Reply-To: <121072@nixpkgs.nixlore.dev>
+References: <121072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121072#discussion_r628775193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121072
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-> @@ -718,6 +724,18 @@ let
->          };
->        };
->  
-> +      ms-toolsai.jupyter = buildVscodeMarketplaceExtension {
-> +        mktplcRef = {
-> +          name = "jupyter";
-> +          publisher = "ms-toolsai";
-> +          version = "2021.5.745244803";
-
-Aight, let's ship this then.
+Merged into master as b2544d1ad274a342620a07b3c795552fab2cc479.
