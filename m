@@ -1,37 +1,322 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: =?utf-8?q?Hl=C3=B6=C3=B0ver_Sigur=C3=B0sson?= <hlolli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goku: 0.3.6 -> 0.3.11
-Date: Sat, 08 May 2021 20:50:19 +0000
-Message-ID: <122240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goku: 0.3.6 -> 0.3.11
+Date: Sat, 08 May 2021 20:50:20 +0000
+Message-ID: <122240.patch.5a2e3109d05d@nixpkgs.nixlore.dev>
+In-Reply-To: <122240@nixpkgs.nixlore.dev>
+References: <122240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122240/commits/5a2e3109d05d3b79356953e4618a26843f0a7a70
 X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently goku depends on joker in an impure fashion. The only way to patch this problem away was to build from sources. Which also fixes impure call to watchexec.
-
-###### Things done
-
-Added generated clojure deps file.
-Build from sources with graalvm.
-Added myself as maintainer.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122240
-base-commit: ac0a134cae19829ddd504cfa18ca7365feef55a6
+ pkgs/os-specific/darwin/goku/default.nix   |  49 +++--
+ pkgs/os-specific/darwin/goku/goku.deps.edn |  13 ++
+ pkgs/os-specific/darwin/goku/goku.deps.nix | 203 +++++++++++++++++++++
+ 3 files changed, 253 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/os-specific/darwin/goku/goku.deps.edn
+ create mode 100644 pkgs/os-specific/darwin/goku/goku.deps.nix
+
+diff --git a/pkgs/os-specific/darwin/goku/default.nix b/pkgs/os-specific/darwin/goku/default.nix
+index c729ee6010c5..fbe2e63ba04e 100644
+--- a/pkgs/os-specific/darwin/goku/default.nix
++++ b/pkgs/os-specific/darwin/goku/default.nix
+@@ -1,29 +1,54 @@
+-{lib, stdenv, fetchurl }:
++{ lib, stdenv, fetchMavenArtifact, fetchFromGitHub, fetchgit, graalvm11, clojure, joker,
++  watchexec, runtimeShell, zlib }:
+ 
+-stdenv.mkDerivation rec {
++let cljdeps = import ./goku.deps.nix { inherit fetchMavenArtifact fetchgit lib; };
++    classp = cljdeps.makeClasspaths {};
++    clojureGraal = clojure.override { jdk = graalvm11; };
++
++in stdenv.mkDerivation rec {
+   pname = "goku";
+-  version = "0.3.6";
++  version = "0.3.11";
++
++  buildInputs = [ clojureGraal zlib ];
+ 
+-  src = fetchurl {
+-    url = "https://github.com/yqrashawn/GokuRakuJoudo/releases/download/v${version}/goku.tar.gz";
+-    sha256 = "1pss1k2slbqzpfynik50pdk4jsaiag4abhmr6kadmaaj18mfz7ai";
++  src = fetchFromGitHub {
++    owner = "yqrashawn";
++    repo = "GokuRakuJoudo";
++    rev = "v${version}";
++    sha256 = "0j9lk194a4fva866c3q6nhblcb9zfl6nz0gb6zymnsalkp56pfzn";
+   };
+ 
+-  sourceRoot = ".";
++  patchPhase = ''
++    substituteInPlace src/karabiner_configurator/core.clj \
++      --replace 'shell/sh joker-bin' 'shell/sh "${joker}/bin/joker"'
++  '';
++
++  buildPhase = ''
++    HOME=$(pwd) \
++    clojure \
++      -Scp 'src:${classp}' \
++      -m clj.native-image karabiner-configurator.core \
++      --initialize-at-build-time \
++      --report-unsupported-elements-at-runtime \
++      -H:-CheckToolchain -H:+ReportExceptionStackTraces
++  '';
+ 
+   installPhase = ''
+-    chmod +x goku
+-    chmod +x gokuw
+     mkdir -p $out/bin
+-    cp goku $out/bin
+-    cp gokuw $out/bin
++    cp karabiner_configurator.core $out/bin/goku
++
++    # https://github.com/yqrashawn/GokuRakuJoudo/blob/a9016fe1ffd700365b1929a87a15c90132903640/.github/workflows/build-and-release.yaml#L34-L38
++    echo "#!${runtimeShell}" >> $out/bin/gokuw
++    echo '${watchexec}/bin/watchexec -r -w `[[ -z $GOKU_EDN_CONFIG_FILE ]] && echo ~/.config/karabiner.edn || echo $GOKU_EDN_CONFIG_FILE`' \
++          $out/bin/goku >> $out/bin/gokuw
++    chmod +x $out/bin/gokuw
+   '';
+ 
+   meta = with lib; {
+     description = "Karabiner configurator";
+     homepage = "https://github.com/yqrashawn/GokuRakuJoudo";
+     license = licenses.gpl3;
+-    maintainers = [ maintainers.nikitavoloboev ];
++    maintainers = with maintainers; [ nikitavoloboev hlolli ];
+     platforms = platforms.darwin;
+   };
+ }
+diff --git a/pkgs/os-specific/darwin/goku/goku.deps.edn b/pkgs/os-specific/darwin/goku/goku.deps.edn
+new file mode 100644
+index 000000000000..80784f151b9e
+--- /dev/null
++++ b/pkgs/os-specific/darwin/goku/goku.deps.edn
+@@ -0,0 +1,13 @@
++;; re-generate goku.deps.nix:
++;; $ nix run github:hlolli/clj2nix -- goku.deps.edn goku.deps.nix
++
++{:mvn/repos
++   {"bintray" {:url "http://jcenter.bintray.com"}
++    "central" {:url "https://repo1.maven.org/maven2/"}
++    "clojars" {:url "https://repo.clojars.org/"}}
++ :deps
++ {org.clojure/clojure {:mvn/version "1.10.1"}
++  org.clojure/tools.cli {:mvn/version "1.0.194"}
++  me.raynes/fs {:mvn/version "1.4.6"}
++  cheshire {:mvn/version "5.10.0"}
++  environ {:mvn/version "1.2.0"}}}
+diff --git a/pkgs/os-specific/darwin/goku/goku.deps.nix b/pkgs/os-specific/darwin/goku/goku.deps.nix
+new file mode 100644
+index 000000000000..3eca30656d7b
+--- /dev/null
++++ b/pkgs/os-specific/darwin/goku/goku.deps.nix
+@@ -0,0 +1,203 @@
++# generated by clj2nix-1.1.0-rc
++{ fetchMavenArtifact, fetchgit, lib }:
++
++let repos = [
++        "http://jcenter.bintray.com"
++        "https://repo1.maven.org/maven2/"
++        "https://repo.clojars.org/" ];
++
++  in rec {
++      makePaths = {extraClasspaths ? []}:
++        if (builtins.typeOf extraClasspaths != "list")
++        then builtins.throw "extraClasspaths must be of type 'list'!"
++        else (lib.concatMap (dep:
++          builtins.map (path:
++            if builtins.isString path then
++              path
++            else if builtins.hasAttr "jar" path then
++              path.jar
++            else if builtins.hasAttr "outPath" path then
++              path.outPath
++            else
++              path
++            )
++          dep.paths)
++        packages) ++ extraClasspaths;
++      makeClasspaths = {extraClasspaths ? []}:
++       if (builtins.typeOf extraClasspaths != "list")
++       then builtins.throw "extraClasspaths must be of type 'list'!"
++       else builtins.concatStringsSep ":" (makePaths {inherit extraClasspaths;});
++      packageSources = builtins.map (dep: dep.src) packages;
++      packages = [
++  rec {
++    name = "clojure/org.clojure";
++    src = fetchMavenArtifact {
++      inherit repos;
++      artifactId = "clojure";
++      groupId = "org.clojure";
++      sha512 = "f28178179483531862afae13e246386f8fda081afa523d3c4ea3a083ab607d23575d38ecb9ec0ee7f4d65cbe39a119f680e6de4669bc9cf593aa92be0c61562b";
++      version = "1.10.1";
++      
++    };
++    paths = [ src ];
++  }
++
++  rec {
++    name = "commons-compress/org.apache.commons";
++    src = fetchMavenArtifact {
++      inherit repos;
++      artifactId = "commons-compress";
++      groupId = "org.apache.commons";
++      sha512 = "f3e077ff7f69992961d744dc513eca93606e472e3733657636808a7f50c17f39e3de8367a1af7972cb158f05725808627b6232585a81f197c0da3eff0336913e";
++      version = "1.8";
++      
++    };
++    paths = [ src ];
++  }
++
++  rec {
++    name = "core.specs.alpha/org.clojure";
++    src = fetchMavenArtifact {
++      inherit repos;
++      artifactId = "core.specs.alpha";
++      groupId = "org.clojure";
++      sha512 = "348c0ea0911bc0dcb08655e61b97ba040649b4b46c32a62aa84d0c29c245a8af5c16d44a4fa5455d6ab076f4bb5bbbe1ad3064a7befe583f13aeb9e32a169bf4";
++      version = "0.2.44";
++      
++    };
++    paths = [ src ];
++  }
++
++  rec {
++    name = "xz/org.tukaani";
++    src = fetchMavenArtifact {
++      inherit repos;
++      artifactId = "xz";
++      groupId = "org.tukaani";
++      sha512 = "c5c130bf22f24f61b57fc0c6243e7f961ca2a8928416e8bb288aec6650c1c1c06ace4383913cd1277fc6785beb9a74458807ea7e3d6b2e09189cfaf2fb9ab7e1";
++      version = "1.5";
++      
++    };
++    paths = [ src ];
++  }
++
++  rec {
++    name = "spec.alpha/org.clojure";
++    src = fetchMavenArtifact {
++      inherit repos;
++      artifactId = "spec.alpha";
++      groupId = "org.clojure";
++      sha512 = "18c97fb2b74c0bc2ff4f6dc722a3edec539f882ee85d0addf22bbf7e6fe02605d63f40c2b8a2905868ccd6f96cfc36a65f5fb70ddac31c6ec93da228a456edbd";
++      version = "0.2.176";
++      
++    };
++    paths = [ src ];
++  }
++
++  rec {
++    name = "tools.cli/org.clojure";
++    src = fetchMavenArtifact {
++      inherit repos;
++      artifactId = "tools.cli";
++      groupId = "org.clojure";
++      sha512 = "7071cef2a92ad2d245c4fa5ec625f489738df2c320e8e50ceffb23d9927f006805b632e3086e9fd514ca7ff59ad0a7a2d98f3b0e5773258a71978053d0b85d6f";
++      version = "1.0.194";
++      
++    };
++    paths = [ src ];
++  }
++
++  rec {
++    name = "jackson-dataformat-cbor/com.fasterxml.jackson.dataformat";
++    src = fetchMavenArtifact {
++      inherit repos;
++      artifactId = "jackson-dataformat-cbor";
++      groupId = "com.fasterxml.jackson.dataformat";
++      sha512 = "575a00fec1760571403aaadbe0aa6c74f8bb01f40feae00741df6604e7c2bf199ac739a789bbd5d83af75ec6d9fcc55f5a1515b05aef33e0d3cc3046acad9e89";
++      version = "2.10.2";
++      
++    };
++    paths = [ src ];
++  }
++
++  rec {
++    name = "environ/environ";
++    src = fetchMavenArtifact {
++      inherit repos;
++      artifactId = "environ";
++      groupId = "environ";
++      sha512 = "e318da117facf51a27b9ae39279363c4d824393215ce63fa69e5bdb65a910d1f8632d712598ad0c3f4248d0ab9274a97161859393d265d74d50ad2a4cdbddf41";
++      version = "1.2.0";
++      
++    };
++    paths = [ src ];
++  }
++
++  rec {
++    name = "jackson-core/com.fasterxml.jackson.core";
++    src = fetchMavenArtifact {
++      inherit repos;
++      artifactId = "jackson-core";
++      groupId = "com.fasterxml.jackson.core";
++      sha512 = "5055943790cea2c3abbacbe91e63634e6d2e977cd59b08ce102c0ee7d859995eb5d150d530da3848235b2b1b751a8df55cff2c33d43da695659248187ddf1bff";
++      version = "2.10.2";
++      
++    };
++    paths = [ src ];
++  }
++
++  rec {
++    name = "cheshire/cheshire";
++    src = fetchMavenArtifact {
++      inherit repos;
++      artifactId = "cheshire";
++      groupId = "cheshire";
++      sha512 = "5b2a339f8d90951a80105729a080b841e0de671f576bfa164a78bccc08691d548cff6a7124224444f7b3a267c9aca69c18e347657f1d66e407167c9b5b8b52cb";
++      version = "5.10.0";
++      
++    };
++    paths = [ src ];
++  }
++
++  rec {
++    name = "tigris/tigris";
++    src = fetchMavenArtifact {
++      inherit repos;
++      artifactId = "tigris";
++      groupId = "tigris";
++      sha512 = "fdff4ef5e7175a973aaef98de4f37dee8e125fc711c495382e280aaf3e11341fe8925d52567ca60f3f1795511ade11bc23461c88959632dfae3cf50374d02bf6";
++      version = "0.1.2";
++      
++    };
++    paths = [ src ];
++  }
++
++  rec {
++    name = "fs/me.raynes";
++    src = fetchMavenArtifact {
++      inherit repos;
++      artifactId = "fs";
++      groupId = "me.raynes";
++      sha512 = "b72af0093c1feccf78ea0632ba523eca89436b0575abc0af484e03570011aa89f429f9820a9fc27f60da113d728d2bbc09ba26d3a0cdd63d9d9c7775643f6852";
++      version = "1.4.6";
++      
++    };
++    paths = [ src ];
++  }
++
++  rec {
++    name = "jackson-dataformat-smile/com.fasterxml.jackson.dataformat";
++    src = fetchMavenArtifact {
++      inherit repos;
++      artifactId = "jackson-dataformat-smile";
++      groupId = "com.fasterxml.jackson.dataformat";
++      sha512 = "8998346f7039df868f3387d219efa0c04fc022a948d098296f3d7ac3f7a9a82bde6ec4a8f83b11994ad50318b5aca37781faacb1f20a65ba2ecc6d6d6eb9468e";
++      version = "2.10.2";
++      
++    };
++    paths = [ src ];
++  }
++
++  ];
++  }
++  
+\ No newline at end of file
