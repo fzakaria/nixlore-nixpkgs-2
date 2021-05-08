@@ -1,24 +1,21 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.51.0 -> 1.52.0
-Date: Sat, 08 May 2021 19:05:35 +0000
-Message-ID: <122110.rc628785010@nixpkgs.nixlore.dev>
-In-Reply-To: <122110.rc628713387@nixpkgs.nixlore.dev>
-References: <122110@nixpkgs.nixlore.dev> <122110.rc628713387@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4 USB boot support
+Date: Sat, 08 May 2021 19:06:08 +0000
+Message-ID: <122130.c835475268@nixpkgs.nixlore.dev>
+In-Reply-To: <122130@nixpkgs.nixlore.dev>
+References: <122130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122110#discussion_r628785010
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122130#issuecomment-835475268
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -117,7 +118,9 @@ stdenv.mkDerivation ((removeAttrs args ["depsExtraArgs"]) // lib.optionalAttrs u
->      rustc
->    ];
->  
-> -  buildInputs = buildInputs ++ lib.optional stdenv.hostPlatform.isMinGW windows.pthreads;
-> +  buildInputs = buildInputs
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ]
+In a Nixpkgs checkout, on an aarch64 machine. (E.g. your raspberry pi)
 
-Proposed PR to remove the dependency #122231.
+```
+ $ nix-build nixos/release.nix -A sd_image_new_kernel.aarch64-linux
+```
+
+If there's not much to build, only assembling the final bits, it won't be as long. It probably will still take a while if it's building on an I/O starved storage media (e.g. SD cards).
