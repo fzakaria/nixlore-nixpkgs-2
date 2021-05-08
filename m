@@ -1,34 +1,39 @@
-From: "happysalada" <raphael@megzari.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nushell: mark tests broken on darwin
-Date: Sat, 08 May 2021 00:56:30 +0000
-Message-ID: <122144.patch.a497dedde277@nixpkgs.nixlore.dev>
-In-Reply-To: <122144@nixpkgs.nixlore.dev>
-References: <122144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] async-profiler: fix darwin build
+Date: Sat, 08 May 2021 01:27:20 +0000
+Message-ID: <122131.c834936178@nixpkgs.nixlore.dev>
+In-Reply-To: <122131@nixpkgs.nixlore.dev>
+References: <122131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122144/commits/a497dedde277e57aea1e203afe023355a00d70fa
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122131#issuecomment-834936178
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nushell/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Result of `nixpkgs-review pr 122131` at 6856a1a9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index 24cb26324473..7d4b04d3c94b 100644
---- a/pkgs/shells/nushell/default.nix
-+++ b/pkgs/shells/nushell/default.nix
-@@ -38,6 +38,11 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoBuildFlags = lib.optional withStableFeatures "--features stable";
- 
-+  # TODO investigate why tests are broken on darwin
-+  # failures show that tests try to write to paths
-+  # outside of TMPDIR
-+  doCheck = ! stdenv.isDarwin;
-+
-   checkPhase = ''
-     runHook preCheck
-     echo "Running cargo test"
+  1 package built successfully:
+
+- async-profiler
+
+  1 suggestion:
+
+- warning: fixup-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/fixup-phase.md>
+
+`fixupPhase` should not be overridden, use `postFixup` instead.
+
+Near pkgs/development/tools/async-profiler/default.nix:30:3:
+```
+   |
+30 |   fixupPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 122131` at 6856a1a9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- async-profiler
