@@ -1,35 +1,116 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] eid-mw: 4.4.27 -> 5.0.21
-Date: Sat, 08 May 2021 21:59:34 +0000
-Message-ID: <122247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] eid-mw: 4.4.27 -> 5.0.14
+Date: Sat, 08 May 2021 21:59:35 +0000
+Message-ID: <122247.patch.cdc5953d3886@nixpkgs.nixlore.dev>
+In-Reply-To: <122247@nixpkgs.nixlore.dev>
+References: <122247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122247/commits/cdc5953d38868ddd51ecc2a912716e59b33e25ba
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package bump. I also added myself as a maintainer, since I actively use this package and want to commit to keeping it up to date. Note that this is currently not the latest version (that would be 5.0.19), but unfortunately there is a failing test in the latest version.
-
-EDIT: Actually, they do something weird with their releases. Each tag is a release for a specific OS. 5.0.14 is the latest tag for Linux, so I've changed it to that.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122247
-base-commit: efee454783c5c14ae78687439077c1d3f0544d97
+ pkgs/tools/security/eid-mw/default.nix | 65 +++++++++++++++-----------
+ 1 file changed, 38 insertions(+), 27 deletions(-)
+
+diff --git a/pkgs/tools/security/eid-mw/default.nix b/pkgs/tools/security/eid-mw/default.nix
+index cbe56694da14..d943274a98e9 100644
+--- a/pkgs/tools/security/eid-mw/default.nix
++++ b/pkgs/tools/security/eid-mw/default.nix
+@@ -1,24 +1,36 @@
+-{ lib, stdenv, fetchFromGitHub
+-, autoreconfHook, pkg-config
+-, gtk3, nssTools, pcsclite
+-, libxml2, libproxy
+-, openssl, curl
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, autoconf-archive
++, pkg-config
+ , makeWrapper
+-, substituteAll }:
++, curl
++, gtk3
++, libassuan
++, libbsd
++, libproxy
++, libxml2
++, openssl
++, p11-kit
++, pcsclite
++, nssTools
++, substituteAll
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "eid-mw";
+-  version = "4.4.27";
++  version = "5.0.14";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+-    sha256 = "17lw8iwp7h5cs3db80sysr84ffi333cf2vrhncs9l6hy6glfl2v1";
++    sha256 = "1hyxsbxjjn9hh5p7jlcfb5yplf3n8dg49dfgi8fjp95phis3gbd4";
+     repo = "eid-mw";
+     owner = "Fedict";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook pkg-config makeWrapper ];
+-  buildInputs = [ gtk3 pcsclite libxml2 libproxy curl openssl ];
++  nativeBuildInputs = [ autoreconfHook autoconf-archive pkg-config makeWrapper ];
++  buildInputs = [ curl gtk3 libassuan libbsd libproxy libxml2 openssl p11-kit pcsclite ];
+   preConfigure = ''
+     mkdir openssl
+     ln -s ${openssl.out}/lib openssl
+@@ -27,30 +39,29 @@ stdenv.mkDerivation rec {
+     export SSL_PREFIX=$(realpath openssl)
+     substituteInPlace plugins_tools/eid-viewer/Makefile.in \
+       --replace "c_rehash" "openssl rehash"
+-    '';
++  '';
++  configureFlags = [ "--disable-pinentry" ];
+ 
+   postPatch = ''
+     sed 's@m4_esyscmd_s(.*,@[${version}],@' -i configure.ac
+   '';
+ 
+-  configureFlags = [ "--enable-dialogs=yes" ];
+-
+   postInstall =
+-  let
+-    eid-nssdb-in = substituteAll {
+-      inherit (stdenv) shell;
+-      isExecutable = true;
+-      src = ./eid-nssdb.in;
+-    };
+-  in
+-  ''
+-    install -D ${eid-nssdb-in} $out/bin/eid-nssdb
+-    substituteInPlace $out/bin/eid-nssdb \
+-      --replace "modutil" "${nssTools}/bin/modutil"
++    let
++      eid-nssdb-in = substituteAll {
++        inherit (stdenv) shell;
++        isExecutable = true;
++        src = ./eid-nssdb.in;
++      };
++    in
++    ''
++      install -D ${eid-nssdb-in} $out/bin/eid-nssdb
++      substituteInPlace $out/bin/eid-nssdb \
++        --replace "modutil" "${nssTools}/bin/modutil"
+ 
+-    rm $out/bin/about-eid-mw
+-    wrapProgram $out/bin/eid-viewer --prefix XDG_DATA_DIRS : "$out/share/gsettings-schemas/$name"
+-  '';
++      rm $out/bin/about-eid-mw
++      wrapProgram $out/bin/eid-viewer --prefix XDG_DATA_DIRS : "$out/share/gsettings-schemas/$name"
++    '';
+ 
+   enableParallelBuilding = true;
+ 
