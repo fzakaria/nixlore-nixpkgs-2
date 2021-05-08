@@ -1,10 +1,12 @@
-From: "divanorama" <divanorama@users.noreply.github.com>
+From: "Dmitry Ivankov" <divanorama@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.Frames-streamly: fix build
-Date: Sat, 08 May 2021 18:54:13 +0000
-Message-ID: <122227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.Frames-streamly: fix build
+Date: Sat, 08 May 2021 18:54:14 +0000
+Message-ID: <122227.patch.dea507675c4d@nixpkgs.nixlore.dev>
+In-Reply-To: <122227@nixpkgs.nixlore.dev>
+References: <122227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122227/commits/dea507675c4d53780fae8a2a2ff3b7467eb4cc4f
 X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +18,25 @@ Content-Transfer-Encoding: 8bit
 https://hydra.nixos.org/build/142525099/nixlog/1
 
 ZHF: #122042
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122227
-base-commit: 2079c339ac97d756a7b1f5575b1489d0dd46ce89
+ .../development/haskell-modules/configuration-common.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index e595b4ece8fa..40510482e968 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1901,4 +1901,13 @@ self: super: {
+ 
+   phonetic-languages-phonetics-basics = appendPatch super.phonetic-languages-phonetics-basics ./patches/phonetic-languages-phonetics-basics-haddock.patch;
+ 
++  Frames-streamly = overrideCabal (super.Frames-streamly.override { relude = super.relude_1_0_0_1; }) (drv: {
++    # https://github.com/adamConnerSax/Frames-streamly/issues/1
++    patchPhase = ''
++cat > example_data/acs100k.csv <<EOT
++"YEAR","REGION","STATEFIP","DENSITY","METRO","PUMA","PERWT","SEX","AGE","RACE","RACED","HISPAN","HISPAND","CITIZEN","LANGUAGE","LANGUAGED","SPEAKENG","EDUC","EDUCD","GRADEATT","GRADEATTD","EMPSTAT","EMPSTATD","INCTOT","INCSS","POVERTY"
++2006,32,1,409.6,3,2300,87.0,1,47,1,100,0,0,0,1,100,3,6,65,0,0,1,12,36000,0,347
++EOT
++    ''; });
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
