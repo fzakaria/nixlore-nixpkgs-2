@@ -1,27 +1,33 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/testing: Switch from black to pyflakes
-Date: Sat, 08 May 2021 22:43:53 +0000
-Message-ID: <122201.c835553641@nixpkgs.nixlore.dev>
-In-Reply-To: <122201@nixpkgs.nixlore.dev>
-References: <122201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qtwebkit: fix linux build with glib 2.68
+Date: Sat, 08 May 2021 22:44:14 +0000
+Message-ID: <122259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201#issuecomment-835553641
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122259
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- except for: https://github.com/NixOS/nixpkgs/issues/122257
-- with: https://github.com/xoe-labs/nixpkgs/commit/26b0c2a5578c51a0e014daf79febb8356e5beb11 (please cherry-pick)
+###### Motivation for this change
 
-```console
-$ MYPREFIX=u NIXPKGS_ALLOW_INSECURE=1 NIXPKGS_ALLOW_UNFREE=1; nix-build --expr 'let pkgs = import ./. { config.allowUnfree = true; }; in pkgs.lib.mapAttrs (k: v: if pkgs.lib.strings.hasPrefix "'${MYPREFIX}'" k && v?driver then v.driver else null) pkgs.nixosTests' --show-trace
-[ ... ]
-/nix/store/1r16rvb06nmzfqsfv6giyqgq1i9x4jw2-nixos-test-driver-ucg
-/nix/store/v2714kvxqlwq52hsqhza89qw358xl6qb-nixos-test-driver-udisks2
-/nix/store/fq63axq30skvx3ffd3s43vf73mwszgci-nixos-test-driver-unbound
-/nix/store/7gkidkv91viyddlx2z70snqfm2hkcfkh-nixos-test-driver-upnp
-/nix/store/8m5n1sgqq7pgc4vh9lrxjp1i8kvalf3r-nixos-test-driver-usbguard
-/nix/store/qrf89q55jbkmkj412gy6b3adrmbb03h8-nixos-test-driver-uwsgi
-```
+Fixes building QtWebKit on Linux. On Darwin it was not broken by the Glib update.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122259
+base-commit: 08b00c20e0f05f32348048e0ef8deaf0366456b7
