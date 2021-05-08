@@ -1,33 +1,33 @@
-From: "jnetod" <jnetod@users.noreply.github.com>
+From: "J. Neto" <jnetod@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] urweb: build with icu67
-Date: Sat, 08 May 2021 18:10:40 +0000
-Message-ID: <122223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] urweb: build with icu67
+Date: Sat, 08 May 2021 18:10:41 +0000
+Message-ID: <122223.patch.3a15dd773660@nixpkgs.nixlore.dev>
+In-Reply-To: <122223@nixpkgs.nixlore.dev>
+References: <122223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122223/commits/3a15dd7736603c635be974fab26366262392e7f8
 X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122223
-base-commit: 03aa75f46d14e3323d03262ca424b2e7f0aab99c
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7644936b2a09..2daa78f922f6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11654,7 +11654,9 @@ in
+ 
+   urn = callPackage ../development/compilers/urn { };
+ 
+-  urweb = callPackage ../development/compilers/urweb { };
++  urweb = callPackage ../development/compilers/urweb {
++    icu = icu67;
++  };
+ 
+   vlang = callPackage ../development/compilers/vlang { };
+ 
