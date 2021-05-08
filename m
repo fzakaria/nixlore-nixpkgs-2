@@ -1,28 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.databases: 0.2.6 -> 0.4.3
-Date: Sat, 08 May 2021 05:33:08 +0000
-Message-ID: <122137.r654960677@nixpkgs.nixlore.dev>
-In-Reply-To: <122137@nixpkgs.nixlore.dev>
-References: <122137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aioamqp: fix dependency pamqp
+Date: Sat, 08 May 2021 05:33:33 +0000
+Message-ID: <122156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122137#pullrequestreview-654960677
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122156
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+ZHF: #122042
 
-LGTM
-```
-https://github.com/NixOS/nixpkgs/pull/122137
+aioamqp depends on pamqp < 3, but pamqp was upgraded to >3.
+aioamqp is definitely not compatible with pamqp >= 3 until this is merged: https://github.com/Polyconseil/aioamqp/pull/219
 
-2 packages failed to build:
-python38Packages.fastapi python39Packages.fastapi
+Therefore I added `pamqp_2` into the package set.
 
-8 packages built:
-python38Packages.databases python38Packages.orm python38Packages.slack-sdk python38Packages.starlette python39Packages.databases python39Packages.orm python39Packages.slack-sdk python39Packages.starlette
-```
+Should this better be done via override?
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122156
+base-commit: 51e20564dfa32a945c4d22e286b65812d9feeffb
