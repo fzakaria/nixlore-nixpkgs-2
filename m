@@ -1,29 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.gi-gtk-declarative: loosen haskell-gi version bound
-Date: Sat, 08 May 2021 19:33:48 +0000
-Message-ID: <122233.c835484099@nixpkgs.nixlore.dev>
-In-Reply-To: <122233@nixpkgs.nixlore.dev>
-References: <122233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-deus: init at 2021-03-28
+Date: Sat, 08 May 2021 19:35:21 +0000
+Message-ID: <122079.merged.1620502521@nixpkgs.nixlore.dev>
+In-Reply-To: <122079@nixpkgs.nixlore.dev>
+References: <122079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122233#issuecomment-835484099
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122079
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122233` at c0ae086d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- haskellPackages.gi-gtk-declarative
-- haskellPackages.gi-gtk-declarative-app-simple
-
---------
-
-Result of `nixpkgs-review pr 122233` at c0ae086d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- haskellPackages.gi-gtk-declarative
-- haskellPackages.gi-gtk-declarative-app-simple
+Merged into master as 1b844ebaf54fee92cac0db761ed933746f1643a6.
