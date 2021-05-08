@@ -1,48 +1,31 @@
-From: "David Arnold" <dar@xoe.solutions>
+From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] nixos/testing: lint jellyfin test
-Date: Sat, 08 May 2021 15:08:19 +0000
-Message-ID: <122201.patch.6ad2e41269db@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] nixos/tests/unbound: Remove unused 'json' import
+Date: Sat, 08 May 2021 15:08:20 +0000
+Message-ID: <122201.patch.74bff4e6678a@nixpkgs.nixlore.dev>
 In-Reply-To: <122201@nixpkgs.nixlore.dev>
 References: <122201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201/commits/6ad2e41269db0d68aaf92440ad44d354e9608ff0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201/commits/74bff4e6678a90934a37ab7d912c480fd313a588
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: aszlig <aszlig@nix.build>
 ---
- nixos/tests/jellyfin.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ nixos/tests/unbound.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/tests/jellyfin.nix b/nixos/tests/jellyfin.nix
-index f8c2429a7b8d..cae31a719258 100644
---- a/nixos/tests/jellyfin.nix
-+++ b/nixos/tests/jellyfin.nix
-@@ -24,7 +24,6 @@ import ./make-test-python.nix ({ lib, pkgs, ... }:
-       in
-       ''
-         import json
--        import time
-         from urllib.parse import urlencode
+diff --git a/nixos/tests/unbound.nix b/nixos/tests/unbound.nix
+index e24c3ef6c99d..fcfa222299c8 100644
+--- a/nixos/tests/unbound.nix
++++ b/nixos/tests/unbound.nix
+@@ -192,7 +192,6 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
  
-         machine.wait_for_unit("jellyfin.service")
-@@ -101,7 +100,7 @@ import ./make-test-python.nix ({ lib, pkgs, ... }:
+     testScript = { nodes, ... }: ''
+       import typing
+-      import json
  
- 
-         def is_refreshed(_):
--            folders = machine.succeed(api_get(f"/Library/VirtualFolders"))
-+            folders = machine.succeed(api_get("/Library/VirtualFolders"))
-             folders = json.loads(folders)
-             print(folders)
-             return all(folder["RefreshStatus"] == "Idle" for folder in folders)
-@@ -141,7 +140,7 @@ import ./make-test-python.nix ({ lib, pkgs, ... }:
-                 "ffmpeg"
-                 + f" -headers 'X-Emby-Authorization:{auth_header}'"
-                 + f" -i http://localhost:8096/Videos/{video}/master.m3u8?mediaSourceId={media_source_id}"
--                + f" /tmp/test.mkv"
-+                + " /tmp/test.mkv"
-             )
- 
-             duration = machine.succeed(
+       zone = "example.local."
+       records = [("AAAA", "abcd::eeff"), ("A", "1.2.3.4")]
