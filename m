@@ -1,21 +1,33 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jnetod" <jnetod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/testing-python.nix: Add skipFormatter
-Date: Sat, 08 May 2021 14:49:16 +0000
-Message-ID: <122197.rc628759591@nixpkgs.nixlore.dev>
-In-Reply-To: <122197.rc628758316@nixpkgs.nixlore.dev>
-References: <122197@nixpkgs.nixlore.dev> <122197.rc628758316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vbam: fix build with SDL 2.0.14
+Date: Sat, 08 May 2021 14:50:32 +0000
+Message-ID: <122200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122197#discussion_r628759591
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122200
+X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
-> @@ -158,7 +160,7 @@ rec {
->              mkdir -p $out/bin
->  
->              echo -n "$testScript" > $out/test-script
+###### Motivation for this change
 
-Giving this a shot here https://github.com/NixOS/nixpkgs/pull/122199
+ZHF: #122042
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122200
+base-commit: 741262da76c17894188f2b4c072fe9ce998f7e3e
