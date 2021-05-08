@@ -1,58 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-repo: 2.13.1 -> 2.14.5
-Date: Sat, 08 May 2021 03:32:29 +0000
-Message-ID: <122145.c835047763@nixpkgs.nixlore.dev>
-In-Reply-To: <122145@nixpkgs.nixlore.dev>
-References: <122145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dvdstyler: unbreak
+Date: Sat, 08 May 2021 03:34:20 +0000
+Message-ID: <122151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122145#issuecomment-835047763
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122151
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122145` at 8f755641 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+ZHF: #122042
 
-- gitRepo
+commit based on:
+#122149
+#122148
 
-  3 suggestions:
+###### Things done
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/version-management/git-repo/default.nix:16:15:
-```
-   |
-16 |   patches = [ ./import-ssl-module.patch ];
-   |               ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/version-management/git-repo/default.nix:48:5:
-```
-   |
-48 |     maintainers = [ ];
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/version-management/git-repo/default.nix:27:3:
-```
-   |
-27 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 122145` at 8f755641 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- gitRepo
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122151
+base-commit: bf9b6b1ef3dffa6f08ed16003630e1ce94361c1e
