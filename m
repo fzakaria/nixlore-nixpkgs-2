@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t-rec: init at 0.5.2
-Date: Sat, 08 May 2021 12:16:18 +0000
-Message-ID: <121699.c835334532@nixpkgs.nixlore.dev>
-In-Reply-To: <121699@nixpkgs.nixlore.dev>
-References: <121699@nixpkgs.nixlore.dev>
+Subject: Re: Can't startup epiphany: can't bind mount
+Date: Sat, 08 May 2021 12:37:18 +0000
+Message-ID: <121603.c835342936@nixpkgs.nixlore.dev>
+In-Reply-To: <121603@nixpkgs.nixlore.dev>
+References: <121603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121699#issuecomment-835334532
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121603#issuecomment-835342936
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks again @Hoverbear! 🎉
+The output got cut off there, unfortunately. Maybe you could just attach the text file directly to your reply?
