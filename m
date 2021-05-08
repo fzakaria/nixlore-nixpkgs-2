@@ -1,34 +1,36 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] nixosTests.chromium: lint
-Date: Sat, 08 May 2021 15:08:11 +0000
-Message-ID: <122201.patch.774aba102a84@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] nixosTests.containers-custom-pkgs: lint
+Date: Sat, 08 May 2021 15:08:12 +0000
+Message-ID: <122201.patch.fc76a44d0f9c@nixpkgs.nixlore.dev>
 In-Reply-To: <122201@nixpkgs.nixlore.dev>
 References: <122201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201/commits/774aba102a842c60c635fdc583ba871cf1dea8cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201/commits/fc76a44d0f9cc43a496b0bb4afb5b628b8fb250e
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: I didn't execute it entirely because I'd have to build chromium
-for this, but the diff appears fine.
----
- nixos/tests/chromium.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+The new linter basically does
 
-diff --git a/nixos/tests/chromium.nix b/nixos/tests/chromium.nix
-index 8429d932ae69..60ecf986d6ee 100644
---- a/nixos/tests/chromium.nix
-+++ b/nixos/tests/chromium.nix
-@@ -54,7 +54,8 @@ mapAttrs (channel: chromiumPkg: makeTest rec {
-     in "${pkgs.xdotool}/bin/xdotool ${xdoScript}";
-   in ''
-     import shlex
--    from contextlib import contextmanager, _GeneratorContextManager
-+    import re
-+    from contextlib import contextmanager
+   def testScript
+      # ...
+
+before calling `pyflakes`. As this test-script is empty, it would lead
+to a syntax-error unless `pass` is added.
+---
+ nixos/tests/containers-custom-pkgs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/containers-custom-pkgs.nix b/nixos/tests/containers-custom-pkgs.nix
+index c050e49bc29d..1627a2c70c3c 100644
+--- a/nixos/tests/containers-custom-pkgs.nix
++++ b/nixos/tests/containers-custom-pkgs.nix
+@@ -30,5 +30,5 @@ in {
+   };
  
- 
-     # Run as user alice
+   # This test only consists of evaluating the test machine
+-  testScript = "";
++  testScript = "pass";
+ })
