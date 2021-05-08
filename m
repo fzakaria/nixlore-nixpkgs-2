@@ -1,56 +1,35 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/docker-tools*: remove useless formatter
-Date: Sat, 08 May 2021 13:11:58 +0000
-Message-ID: <122192.patch.4035049af3e4@nixpkgs.nixlore.dev>
-In-Reply-To: <122192@nixpkgs.nixlore.dev>
-References: <122192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mamba: 1.8 -> 2.2
+Date: Sat, 08 May 2021 13:18:25 +0000
+Message-ID: <122193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122192/commits/4035049af3e45554ffc4d8b4c30fd43ae9cd328a
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122193
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/docker-tools-cross.nix   | 3 +++
- nixos/tests/docker-tools-overlay.nix | 3 +++
- nixos/tests/docker-tools.nix         | 3 +++
- 3 files changed, 9 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/tests/docker-tools-cross.nix b/nixos/tests/docker-tools-cross.nix
-index a7a6a31475d6..91a6c9540080 100644
---- a/nixos/tests/docker-tools-cross.nix
-+++ b/nixos/tests/docker-tools-cross.nix
-@@ -73,4 +73,7 @@ in {
-             "docker rmi ${hello2.imageName}",
-         )
-   '';
-+
-+  # Remove when the formatter has been removed and a linter has been added
-+  skipLint = true;
- })
-diff --git a/nixos/tests/docker-tools-overlay.nix b/nixos/tests/docker-tools-overlay.nix
-index 6781388e639b..b4504032019f 100644
---- a/nixos/tests/docker-tools-overlay.nix
-+++ b/nixos/tests/docker-tools-overlay.nix
-@@ -30,4 +30,7 @@ import ./make-test-python.nix ({ pkgs, ... }:
-       # drw------- 99 0 0 100 Apr 14 11:36 /nix/store
-       docker.succeed("docker run --rm -u 1000:1000 ${pkgs.dockerTools.examples.bash.imageName} bash --version")
-     '';
-+
-+  # Remove when the formatter has been removed and a linter has been added
-+  skipLint = true;
- })
-diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
-index 39b97b4cb997..650648fe724a 100644
---- a/nixos/tests/docker-tools.nix
-+++ b/nixos/tests/docker-tools.nix
-@@ -365,4 +365,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-             "docker run --rm ${examples.layeredImageWithFakeRootCommands.imageName} sh -c 'stat -c '%u' /home/jane | grep -E ^1000$'"
-         )
-   '';
-+
-+  # Remove when the formatter has been removed and a linter has been added
-+  skipLint = true;
- })
+Fixes recent build failure due to glib update.
+
+Depends on `xxd` from vim during the build: `cd ../xputty/resources/ && xxd -i approved.png > ../../Build/approved.c`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122193
+base-commit: 1b844ebaf54fee92cac0db761ed933746f1643a6
