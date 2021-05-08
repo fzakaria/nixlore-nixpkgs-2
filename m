@@ -1,33 +1,68 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtwebkit: fix linux build with glib 2.68
-Date: Sat, 08 May 2021 22:44:14 +0000
-Message-ID: <122259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtwebkit: fix linux build with glib 2.68
+Date: Sat, 08 May 2021 22:44:15 +0000
+Message-ID: <122259.patch.36754fb70eef@nixpkgs.nixlore.dev>
+In-Reply-To: <122259@nixpkgs.nixlore.dev>
+References: <122259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122259/commits/36754fb70eefd64fc2f2addb207cd105eec5e4da
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes building QtWebKit on Linux. On Darwin it was not broken by the Glib update.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122259
-base-commit: 08b00c20e0f05f32348048e0ef8deaf0366456b7
+ pkgs/development/libraries/qt-5/5.12/default.nix | 5 +++++
+ pkgs/development/libraries/qt-5/5.14/default.nix | 5 +++++
+ pkgs/development/libraries/qt-5/5.15/default.nix | 5 +++++
+ 3 files changed, 15 insertions(+)
+
+diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
+index 63e893ea69ff..fcb6297f5191 100644
+--- a/pkgs/development/libraries/qt-5/5.12/default.nix
++++ b/pkgs/development/libraries/qt-5/5.12/default.nix
+@@ -98,6 +98,11 @@ let
+         url = "https://github.com/qtwebkit/qtwebkit/commit/d92b11fea65364fefa700249bd3340e0cd4c5b31.patch";
+         sha256 = "0h8ymfnwgkjkwaankr3iifiscsvngqpwb91yygndx344qdiw9y0n";
+       })
++      (fetchpatch {
++        name = "qtwebkit-glib-2.68.patch";
++        url = "https://github.com/qtwebkit/qtwebkit/pull/1058/commits/5b698ba3faffd4e198a45be9fe74f53307395e4b.patch";
++        sha256 = "0a3xv0h4lv8wggckgy8cg8xnpkg7n9h45312pdjdnnwy87xvzss0";
++      })
+       ./qtwebkit.patch
+       ./qtwebkit-icu68.patch
+ 
+diff --git a/pkgs/development/libraries/qt-5/5.14/default.nix b/pkgs/development/libraries/qt-5/5.14/default.nix
+index 3e3790ed1a4c..02b170e0eb17 100644
+--- a/pkgs/development/libraries/qt-5/5.14/default.nix
++++ b/pkgs/development/libraries/qt-5/5.14/default.nix
+@@ -111,6 +111,11 @@ let
+         url = "https://github.com/qtwebkit/qtwebkit/commit/d92b11fea65364fefa700249bd3340e0cd4c5b31.patch";
+         sha256 = "0h8ymfnwgkjkwaankr3iifiscsvngqpwb91yygndx344qdiw9y0n";
+       })
++      (fetchpatch {
++        name = "qtwebkit-glib-2.68.patch";
++        url = "https://github.com/qtwebkit/qtwebkit/pull/1058/commits/5b698ba3faffd4e198a45be9fe74f53307395e4b.patch";
++        sha256 = "0a3xv0h4lv8wggckgy8cg8xnpkg7n9h45312pdjdnnwy87xvzss0";
++      })
+       ./qtwebkit.patch
+       ./qtwebkit-icu68.patch
+     ] ++ optionals stdenv.isDarwin [
+diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+index f969254b5952..9712914c9ec2 100644
+--- a/pkgs/development/libraries/qt-5/5.15/default.nix
++++ b/pkgs/development/libraries/qt-5/5.15/default.nix
+@@ -135,6 +135,11 @@ let
+         url = "https://github.com/qtwebkit/qtwebkit/commit/d92b11fea65364fefa700249bd3340e0cd4c5b31.patch";
+         sha256 = "0h8ymfnwgkjkwaankr3iifiscsvngqpwb91yygndx344qdiw9y0n";
+       })
++      (fetchpatch {
++        name = "qtwebkit-glib-2.68.patch";
++        url = "https://github.com/qtwebkit/qtwebkit/pull/1058/commits/5b698ba3faffd4e198a45be9fe74f53307395e4b.patch";
++        sha256 = "0a3xv0h4lv8wggckgy8cg8xnpkg7n9h45312pdjdnnwy87xvzss0";
++      })
+       ./qtwebkit.patch
+       ./qtwebkit-icu68.patch
+     ] ++ optionals stdenv.isDarwin [
