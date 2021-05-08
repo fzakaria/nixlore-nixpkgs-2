@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/build: enable cross builds
-Date: Sat, 08 May 2021 17:19:16 +0000
-Message-ID: <122177.r655008352@nixpkgs.nixlore.dev>
-In-Reply-To: <122177@nixpkgs.nixlore.dev>
-References: <122177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [ZHF] texlive.bin.core-big: fix parallel build
+Date: Sat, 08 May 2021 17:20:41 +0000
+Message-ID: <122150.r655008459@nixpkgs.nixlore.dev>
+In-Reply-To: <122150@nixpkgs.nixlore.dev>
+References: <122150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122177#pullrequestreview-655008352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122150#pullrequestreview-655008459
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +14,8 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks like a great improvement. Thanks :)
+I was able to build this locally last night on master, but I may have just got lucky.
+
+Doesn't seem to be harmful
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
