@@ -1,24 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "leotaku" <leotaku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.51.0 -> 1.52.0
-Date: Sat, 08 May 2021 07:07:25 +0000
-Message-ID: <122110.rc628713387@nixpkgs.nixlore.dev>
-In-Reply-To: <122110.patch.5e7f22aeccd5@nixpkgs.nixlore.dev>
-References: <122110@nixpkgs.nixlore.dev> <122110.patch.5e7f22aeccd5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [ZHF] texlive.bin.core-big: fix parallel build
+Date: Sat, 08 May 2021 07:08:10 +0000
+Message-ID: <122150.c835161145@nixpkgs.nixlore.dev>
+In-Reply-To: <122150@nixpkgs.nixlore.dev>
+References: <122150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122110#discussion_r628713387
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122150#issuecomment-835161145
+X-GitHub-Login: leotaku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -117,7 +118,9 @@ stdenv.mkDerivation ((removeAttrs args ["depsExtraArgs"]) // lib.optionalAttrs u
->      rustc
->    ];
->  
-> -  buildInputs = buildInputs ++ lib.optional stdenv.hostPlatform.isMinGW windows.pthreads;
-> +  buildInputs = buildInputs
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ]
-
-After the update, I tried to build `fd` and `ripgrep`. They both failed on missing libiconv error. Rather than adding `libiconv` to `buildInputs` of thousands of individual rust packages, I feel this is the better way to go.
+@veprbl Thanks, I was just about to make a PR addressing the problem and saw that you had already fixed it. Sorry for overlooking this in my initial PR.
