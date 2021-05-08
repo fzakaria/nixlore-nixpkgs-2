@@ -1,24 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tld: fix on darwin
-Date: Sat, 08 May 2021 03:02:45 +0000
-Message-ID: <122122.rc628689090@nixpkgs.nixlore.dev>
-In-Reply-To: <122122.patch.27238f244204@nixpkgs.nixlore.dev>
-References: <122122@nixpkgs.nixlore.dev> <122122.patch.27238f244204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2Packages.pyjwt: init at 1.7.1
+Date: Sat, 08 May 2021 03:05:55 +0000
+Message-ID: <122142.r654951270@nixpkgs.nixlore.dev>
+In-Reply-To: <122142@nixpkgs.nixlore.dev>
+References: <122142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122122#discussion_r628689090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122142#pullrequestreview-654951270
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tld/default.nix b/pkgs/development/python-modules/tld/default.nix
-> @@ -26,6 +26,10 @@ buildPythonPackage rec {
->      tox
->    ];
->  
-> +  preCheck = ''
-> +    # these tests require network access, but disabledTestPaths doesn't work
-> +    echo > src/tld/tests/test_commands.py
+Approved.
 
-I would rather rm the file, as that's more explicit to what you're doing.
+LGTM
+
+Result of nixpkgs-review pr 122142 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- nixops
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
