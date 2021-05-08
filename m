@@ -1,21 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgbadger: init at 11.5
-Date: Sat, 08 May 2021 19:36:24 +0000
-Message-ID: <122222.rc628788125@nixpkgs.nixlore.dev>
-In-Reply-To: <122222.rc628778376@nixpkgs.nixlore.dev>
-References: <122222@nixpkgs.nixlore.dev> <122222.rc628778376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/testing: Switch from black to pyflakes
+Date: Sat, 08 May 2021 19:38:29 +0000
+Message-ID: <122201.c835485312@nixpkgs.nixlore.dev>
+In-Reply-To: <122201@nixpkgs.nixlore.dev>
+References: <122201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122222#discussion_r628788125
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201#issuecomment-835485312
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pgbadger/default.nix b/pkgs/tools/misc/pgbadger/default.nix
-> @@ -0,0 +1,35 @@
-> +{ lib, perlPackages, buildPerlPackage, fetchFromGitHub, which, bzip2 }:
-> +buildPerlPackage rec {
-> +    pname = "pgbadger";
+@blaggacao Are you running `nixUnstable`? That one is known to be unstable in that sense as well. `nix-shell -p nix` probably won't help because of a change in the protocol that breaks logging to Nix 2.3...
 
-I'm surprised the editorconfig check didn't catch this.
+`nix-build` isn't _great_ for concurrent logs, so you may want to take a clue from the final line (which drvs failed) and work from there.
