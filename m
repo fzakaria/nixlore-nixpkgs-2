@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] awscli2: 2.1.35 -> 2.2.1
-Date: Sat, 08 May 2021 21:46:56 +0000
-Message-ID: <121643.c835529995@nixpkgs.nixlore.dev>
-In-Reply-To: <121643@nixpkgs.nixlore.dev>
-References: <121643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] init nimbo at 0.2.4
+Date: Sat, 08 May 2021 21:47:38 +0000
+Message-ID: <121633.c835530281@nixpkgs.nixlore.dev>
+In-Reply-To: <121633@nixpkgs.nixlore.dev>
+References: <121633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121643#issuecomment-835529995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121633#issuecomment-835530281
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
