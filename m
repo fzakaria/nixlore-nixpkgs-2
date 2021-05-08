@@ -1,23 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terrascan: 1.4.0 -> 1.5.1
-Date: Sat, 08 May 2021 08:10:24 +0000
-Message-ID: <122129.r654971420@nixpkgs.nixlore.dev>
-In-Reply-To: <122129@nixpkgs.nixlore.dev>
-References: <122129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc-theme: 20210127 -> 20210412
+Date: Sat, 08 May 2021 08:10:27 +0000
+Message-ID: <122103.r654971424@nixpkgs.nixlore.dev>
+In-Reply-To: <122103@nixpkgs.nixlore.dev>
+References: <122103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122129#pullrequestreview-654971420
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122103#pullrequestreview-654971424
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM
+> Currently broken as install fails due to mysteriously missing AUTHORS file
 
-Result of nixpkgs-review pr 122129 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+```nix
+postInstall = ''
+  install -Dm644 -t $out/share/doc/${pname} $src/AUTHORS $src/*.md
+'';
+```
+This should fix the build.
 
-- terrascan
+`AUTHORS` and the various Markdown files aren't in the Meson build directory, so we copy them from `src`.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Also, ZHF #122042
