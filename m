@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superTuxKart: Fix aarch64-linux build
-Date: Sat, 08 May 2021 20:52:34 +0000
-Message-ID: <122082.r655021365@nixpkgs.nixlore.dev>
-In-Reply-To: <122082@nixpkgs.nixlore.dev>
-References: <122082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pykerberos: 1.2.1 -> 1.2.3.dev0
+Date: Sat, 08 May 2021 20:53:03 +0000
+Message-ID: <122119.r655021398@nixpkgs.nixlore.dev>
+In-Reply-To: <122119@nixpkgs.nixlore.dev>
+References: <122119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122082#pullrequestreview-655021365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122119#pullrequestreview-655021398
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,18 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 122082 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/122119
 
-- superTuxKart
+1 package marked as broken and skipped:
+nagstamon
+
+2 packages failed to build:
+python38Packages.exchangelib python39Packages.exchangelib
+
+8 packages built:
+aws-adfs python38Packages.jenkinsapi python38Packages.pykerberos python38Packages.requests-kerberos python39Packages.aws-adfs python39Packages.jenkinsapi python39Packages.pykerberos python39Packages.requests-kerberos
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
