@@ -1,21 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python3Packages.sphinx: fix build, enable tests, cleanup
-Date: Sat, 08 May 2021 15:47:04 +0000
-Message-ID: <122189.c835408107@nixpkgs.nixlore.dev>
-In-Reply-To: <122189@nixpkgs.nixlore.dev>
-References: <122189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtl8812au: 5.6.4.2 -> 5.9.3.2
+Date: Sat, 08 May 2021 15:49:12 +0000
+Message-ID: <122188.c835408776@nixpkgs.nixlore.dev>
+In-Reply-To: <122188@nixpkgs.nixlore.dev>
+References: <122188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122189#issuecomment-835408107
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122188#issuecomment-835408776
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I think we should drop their maintainership.
->
-> Let's send an email first just to be sure.
+Result of `nixpkgs-review pr 122188` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> May  8 17:45:44 mail postfix/smtp[2926410]: 1214C4392: to=<nando@hex7.com>, relay=aspmx.l.google.com[172.253.120.27]:25, delay=1.4, delays=0.39/0.06/0.73/0.27, dsn=2.0.0, status=sent (250 2.0.0 OK  1620488744 g8si10298638wrh.48 - gsmtp)
+  4 packages marked as broken and skipped:
 
-Done
+- linuxPackages-libre.rtl8812au
+- linuxPackages_hardkernel_4_14.rtl8812au
+- linuxPackages_hardkernel_latest.rtl8812au
+- linuxPackages_latest-libre.rtl8812au
+
+  2 packages failed to build:
+
+- linuxPackages_hardened.rtl8812au
+- linuxPackages_latest_hardened.rtl8812au
+
+  11 packages built:
+
+- linuxPackages.rtl8812au (linuxPackages_5_10.rtl8812au)
+- linuxPackages_4_14.rtl8812au
+- linuxPackages_4_19.rtl8812au
+- linuxPackages_4_4.rtl8812au
+- linuxPackages_4_9.rtl8812au
+- linuxPackages_5_11.rtl8812au (linuxPackages_latest.rtl8812au)
+- linuxPackages_5_4.rtl8812au
+- linuxPackages_lqx.rtl8812au
+- linuxPackages_testing_bcachefs.rtl8812au
+- linuxPackages_xanmod.rtl8812au
+- linuxPackages_zen.rtl8812au
