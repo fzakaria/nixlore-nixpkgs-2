@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwm-status: 1.7.1 -> unstable-2021-05-04
-Date: Sat, 08 May 2021 06:11:58 +0000
-Message-ID: <122155.r654963244@nixpkgs.nixlore.dev>
-In-Reply-To: <122155@nixpkgs.nixlore.dev>
-References: <122155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] async-profiler: fix darwin build
+Date: Sat, 08 May 2021 06:23:28 +0000
+Message-ID: <122131.r654964055@nixpkgs.nixlore.dev>
+In-Reply-To: <122131@nixpkgs.nixlore.dev>
+References: <122131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122155#pullrequestreview-654963244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122131#pullrequestreview-654964055
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 122155 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 122131 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- dwm-status
+- async-profiler
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
