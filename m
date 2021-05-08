@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacity: unvendor sqlite
-Date: Sat, 08 May 2021 08:32:30 +0000
-Message-ID: <122019.c835209626@nixpkgs.nixlore.dev>
-In-Reply-To: <122019@nixpkgs.nixlore.dev>
-References: <122019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openhomedevice: 1.0.0 -> 2.0.1
+Date: Sat, 08 May 2021 08:36:20 +0000
+Message-ID: <122011.r654973149@nixpkgs.nixlore.dev>
+In-Reply-To: <122011@nixpkgs.nixlore.dev>
+References: <122011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122019#issuecomment-835209626
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122011#pullrequestreview-654973149
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tried this out separately and confirm it works.
+Changes requested.
+
+According to upstream, the problem with the tests was resolved.
