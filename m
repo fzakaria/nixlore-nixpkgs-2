@@ -1,22 +1,34 @@
-From: "aaschmid" <aaschmid@users.noreply.github.com>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat-extras: fix build on Darwin
-Date: Sat, 08 May 2021 19:04:58 +0000
-Message-ID: <122069.rc628784957@nixpkgs.nixlore.dev>
-In-Reply-To: <122069.rc628784461@nixpkgs.nixlore.dev>
-References: <122069@nixpkgs.nixlore.dev> <122069.rc628784461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-binance: added missing ujson dependency
+Date: Sat, 08 May 2021 19:05:17 +0000
+Message-ID: <122232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122069#discussion_r628784957
-X-GitHub-Login: aaschmid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122232
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/bat-extras/default.nix b/pkgs/tools/misc/bat-extras/default.nix
-> @@ -48,6 +49,7 @@ let
->  
->      # Run the library tests as they don't have external dependencies
->      doCheck = true;
-> +    checkInputs = [ getconf ];
+###### Motivation for this change
+https://nix-cache.s3.amazonaws.com/log/iha4y43p8prsnwib8c7i92pkjg15cfmf-python3.8-python-binance-0.7.9.drv
 
-You mean that we just set it on Darwin? I though to keep it always as it is definitively required on both, however somehow included in linux `stdenv` or somewhat else ...
+ZHF: #122042
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122232
+base-commit: a74e97abc01ef97433225e35082b4e42097f8ee0
