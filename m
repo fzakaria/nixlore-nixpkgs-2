@@ -1,21 +1,38 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: 0.0.12 -> 0.0.16
-Date: Sat, 08 May 2021 12:52:38 +0000
-Message-ID: <122140.c835349552@nixpkgs.nixlore.dev>
-In-Reply-To: <122140@nixpkgs.nixlore.dev>
-References: <122140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clickhouse: mark as broken on 32-bit architectures
+Date: Sat, 08 May 2021 12:53:41 +0000
+Message-ID: <122191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122140#issuecomment-835349552
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122191
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough, I only changed it because of:
+Hydra failed on configure phase for Linux i686
+https://hydra.nixos.org/build/142591591/nixlog/1
+configure can be fixed, but the package isn't supposed to work on 32-bits anyway
+https://github.com/ClickHouse/ClickHouse/pull/23959
 
-> Result of `nixpkgs-review pr 122140` at [65f9557](https://github.com/NixOS/nixpkgs/commit/65f955730e97014b08dbdd52f8a7189853a3e8f0) run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-> 1 package built successfully:
-> 1 suggestion:
+ZHF: #122042
 
-I can force-push a new one without the license change for now, if that'd be better.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122191
+base-commit: b28f0d640f9e91b8e77bca6ca18d105496bb928c
