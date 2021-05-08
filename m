@@ -1,33 +1,43 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ipympl: fix build
-Date: Sat, 08 May 2021 23:22:32 +0000
-Message-ID: <122266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ipympl: fix build
+Date: Sat, 08 May 2021 23:22:33 +0000
+Message-ID: <122266.patch.3bd8d3343058@nixpkgs.nixlore.dev>
+In-Reply-To: <122266@nixpkgs.nixlore.dev>
+References: <122266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122266/commits/3bd8d3343058091ec73a2d9c19555701b44bfdfd
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nix-cache.s3.amazonaws.com/log/bwpr24dsjd9g5mqxlhpj6a0wzznwli55-python3.8-ipympl-0.7.0.drv
-ZHF: #122042
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122266
-base-commit: 3a9d159ed1b41ca18523b2c95c7edb3845c1b411
+ pkgs/development/python-modules/ipympl/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ipympl/default.nix b/pkgs/development/python-modules/ipympl/default.nix
+index 44c8c7bfd061..2d25eb645bad 100644
+--- a/pkgs/development/python-modules/ipympl/default.nix
++++ b/pkgs/development/python-modules/ipympl/default.nix
+@@ -1,4 +1,10 @@
+-{ lib, buildPythonPackage, fetchPypi, ipywidgets, matplotlib }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, ipywidgets
++, matplotlib
++, jupyter-packaging
++}:
+ 
+ buildPythonPackage rec {
+   pname = "ipympl";
+@@ -9,7 +15,7 @@ buildPythonPackage rec {
+     sha256 = "f0f1f356d8cb9d4fb51bb86dbbf837c190145316cb72f66081872ebc4d6db0a1";
+   };
+ 
+-  propagatedBuildInputs = [ ipywidgets matplotlib ];
++  propagatedBuildInputs = [ ipywidgets matplotlib jupyter-packaging ];
+ 
+   # There are no unit tests in repository
+   doCheck = false;
