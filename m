@@ -1,12 +1,12 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.b2sdk: 1.6.0 -> 1.7.0
-Date: Sat, 08 May 2021 02:24:25 +0000
-Message-ID: <122138.r654946098@nixpkgs.nixlore.dev>
-In-Reply-To: <122138@nixpkgs.nixlore.dev>
-References: <122138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2Packages.pyjwt: init at 1.7.1
+Date: Sat, 08 May 2021 02:24:37 +0000
+Message-ID: <122142.r654946118@nixpkgs.nixlore.dev>
+In-Reply-To: <122142@nixpkgs.nixlore.dev>
+References: <122142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122138#pullrequestreview-654946098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122142#pullrequestreview-654946118
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
