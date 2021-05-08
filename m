@@ -1,51 +1,42 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: run-scaled no longer works
-Date: Sat, 08 May 2021 10:12:51 +0000
-Message-ID: <122159.c835266821@nixpkgs.nixlore.dev>
-In-Reply-To: <122159@nixpkgs.nixlore.dev>
-References: <122159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arduino-cli: 0.12.1 -> 0.18.1 ; fix darwin build
+Date: Sat, 08 May 2021 10:16:31 +0000
+Message-ID: <122176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122159#issuecomment-835266821
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122176
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be an `xpra` issue. The first (of several) issue is that it tries to call itself as a python module, but we've wrapped it!
+###### Motivation for this change
 
-This can be cleverly worked around by making the `xpra` executable a bash/python polyglot!
+add arduino-cli to darwin and update dep
 
-```diff
-diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
-index 0dffdf7bbf7..d74b5a0c7bf 100644
---- a/pkgs/tools/X11/xpra/default.nix
-+++ b/pkgs/tools/X11/xpra/default.nix
-@@ -4,7 +4,8 @@
- , ffmpeg, x264, libvpx, libwebp, x265
- , libfakeXinerama
- , gst_all_1, pulseaudio, gobject-introspection
--, pam }:
-+, pam
-+, bash }:
+###### Things done
 
- with lib;
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-@@ -100,6 +101,16 @@ in buildPythonApplication rec {
-       --prefix PATH : ${lib.makeBinPath [ getopt xorgserver xauth which util-linux pulseaudio ]}
-     )
-   '';
-+  postFixup = ''
-+    mv $out/bin/xpra $out/bin/xpra.tmp
-+    echo "#!${bash}/bin/bash" > $out/bin/xpra
-+    echo "'''''':" >> $out/bin/xpra
-+    cat $out/bin/xpra.tmp >> $out/bin/xpra
-+    echo "exit\n''''" >> $out/bin/xpra
-+    cat $out/bin/.xpra-wrapped >> $out/bin/xpra
-+    rm $out/bin/xpra.tmp
-+    chmod +x $out/bin/xpra
-+  '';
+@ryantm
 
-   # append module paths to xorg.conf
-   postInstall = ''
+I tried adding dependencies and it seems that arduino-cli automatically detects that it is on macos and adds the file in the right place
 ```
+❯ ./arduino-cli config init
+Config file written to: /Users/raphael/Library/Arduino15/arduino-cli.yaml
+```
+I haven't done extensive testing, but at first glance it seems to work.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122176
+base-commit: dcd94626c0cee5172538cb1df85677d18f3fefd2
