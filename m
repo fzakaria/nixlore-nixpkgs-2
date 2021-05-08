@@ -1,34 +1,35 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [ZHF] texlive.bin.core-big: fix parallel build
-Date: Sat, 08 May 2021 03:16:51 +0000
-Message-ID: <122150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive.bin.core-big: fix parallel build
+Date: Sat, 08 May 2021 03:16:52 +0000
+Message-ID: <122150.patch.f9040efd668d@nixpkgs.nixlore.dev>
+In-Reply-To: <122150@nixpkgs.nixlore.dev>
+References: <122150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122150/commits/f9040efd668dac96a9ddfdae39a976f7a9e79ac9
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix bug reported in https://github.com/NixOS/nixpkgs/pull/121535#issuecomment-834741501
-cc ZHF #122042
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122150
-base-commit: fb1969806ff7c9a1b0b48e43b8561e6e7cf31fa1
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index 1c3d5929636a..5acc466d5aac 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -185,6 +185,12 @@ core-big = stdenv.mkDerivation { #TODO: upmendex
+ 
+         mkdir -p "$path" && cd "$path"
+         "../../../$path/configure" $configureFlags $extraConfig
++
++        if [[ "$path" =~ "libs/pplib" ]]; then
++          # TODO: revert for texlive 2022
++          # ../../../texk/web2c/luatexdir/luamd5/md5lib.c:197:10: fatal error: 'utilsha.h' file not found
++          make ''${enableParallelBuilding:+-j''${NIX_BUILD_CORES} -l''${NIX_BUILD_CORES}}
++        fi
+       )
+     done
+   '';
