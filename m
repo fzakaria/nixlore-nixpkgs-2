@@ -1,15 +1,31 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] init: signal-desktop on darwin
-Date: Sat, 08 May 2021 23:30:55 +0000
-Message-ID: <122256.c835572929@nixpkgs.nixlore.dev>
-In-Reply-To: <122256@nixpkgs.nixlore.dev>
-References: <122256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.appindicator: 36 -> 37
+Date: Sat, 08 May 2021 23:33:54 +0000
+Message-ID: <122267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122256#issuecomment-835572929
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122267
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh huh, you're right, this PR does match how the `slack` derivation does things
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122267
+base-commit: 3a9d159ed1b41ca18523b2c95c7edb3845c1b411
