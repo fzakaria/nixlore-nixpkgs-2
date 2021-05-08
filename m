@@ -1,15 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-miio: 0.5.5.2 -> 0.5.6
-Date: Sat, 08 May 2021 20:02:21 +0000
-Message-ID: <122028.merged.1620504141@nixpkgs.nixlore.dev>
-In-Reply-To: <122028@nixpkgs.nixlore.dev>
-References: <122028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pomegranate: 0.11.2 -> 0.13.5
+Date: Sat, 08 May 2021 20:17:59 +0000
+Message-ID: <121924.rc628792053@nixpkgs.nixlore.dev>
+In-Reply-To: <121924.patch.5cae20fd0c33@nixpkgs.nixlore.dev>
+References: <121924@nixpkgs.nixlore.dev> <121924.patch.5cae20fd0c33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122028
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121924#discussion_r628792053
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f701e8d085f4e6922fe2ab048d3f5f9e68c9de81.
+> diff --git a/pkgs/development/python-modules/pomegranate/default.nix b/pkgs/development/python-modules/pomegranate/default.nix
+> @@ -1,19 +1,42 @@
+> [...]
+>      repo = pname;
+>      owner = "jmschrei";
+>      rev = "v${version}";
+> -    sha256 = "070ciwww1lhjmfwd5n1kcwgxwbgdfvmhjs4l156bnf08z9dlrafl";
+> +    sha256 = "1hbxchp3daykkf1fa79a9mh34p78bygqcf1nv4qwkql3gw0pd6l7";
+>    };
+>  
+> +  patches = [
+
+this isn't standard, but I've started doing this to allow for automatic updates to still complete successfully.
+```suggestion
+  patches = lib.versionOlder version "13.6" [
+```
