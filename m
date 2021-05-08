@@ -1,92 +1,51 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.sslyze: 3.1.0 -> 4.1.0
-Date: Sat, 08 May 2021 10:11:59 +0000
-Message-ID: <122175.patch.d406588dcd0e@nixpkgs.nixlore.dev>
-In-Reply-To: <122175@nixpkgs.nixlore.dev>
-References: <122175@nixpkgs.nixlore.dev>
+Subject: Re: run-scaled no longer works
+Date: Sat, 08 May 2021 10:12:51 +0000
+Message-ID: <122159.c835266821@nixpkgs.nixlore.dev>
+In-Reply-To: <122159@nixpkgs.nixlore.dev>
+References: <122159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122175/commits/d406588dcd0e5b14530712cadf7ed29ef83b5dbb
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122159#issuecomment-835266821
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sslyze/default.nix         | 39 +++++++++++--------
- 1 file changed, 22 insertions(+), 17 deletions(-)
+Seems to be an `xpra` issue. The first (of several) issue is that it tries to call itself as a python module, but we've wrapped it!
 
-diff --git a/pkgs/development/python-modules/sslyze/default.nix b/pkgs/development/python-modules/sslyze/default.nix
-index 991f85c900ec..5680b4bd36b3 100644
---- a/pkgs/development/python-modules/sslyze/default.nix
-+++ b/pkgs/development/python-modules/sslyze/default.nix
-@@ -6,39 +6,44 @@
- , typing-extensions
- , faker
- , pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "sslyze";
--  version = "3.1.0";
-+  version = "4.1.0";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "nabla-c0d3";
-     repo = pname;
-     rev = version;
--    sha256 = "02p0lgpkfq88dys0dqw0z8bpg9g8pds2lvs9awd9f2w5cb1pwr83";
-+    hash = "sha256-oSTKNiECczlPAbv5Azc023PcquFbnlC5O+8tVgNcUW0=";
-   };
- 
-   patchPhase = ''
-     substituteInPlace setup.py \
--      --replace "cryptography>=2.6,<3.3" "cryptography>=2.6,<4.0"
-+      --replace "cryptography>=2.6,<3.5" "cryptography>=2.6,<4.0"
+This can be cleverly worked around by making the `xpra` executable a bash/python polyglot!
+
+```diff
+diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
+index 0dffdf7bbf7..d74b5a0c7bf 100644
+--- a/pkgs/tools/X11/xpra/default.nix
++++ b/pkgs/tools/X11/xpra/default.nix
+@@ -4,7 +4,8 @@
+ , ffmpeg, x264, libvpx, libwebp, x265
+ , libfakeXinerama
+ , gst_all_1, pulseaudio, gobject-introspection
+-, pam }:
++, pam
++, bash }:
+
+ with lib;
+
+@@ -100,6 +101,16 @@ in buildPythonApplication rec {
+       --prefix PATH : ${lib.makeBinPath [ getopt xorgserver xauth which util-linux pulseaudio ]}
+     )
    '';
- 
-   checkInputs = [ pytestCheckHook ];
- 
--  checkPhase = ''
--    # Most of the tests are online; hence, applicable tests are listed
--    # explicitly here
--    pytest \
--      tests/test_main.py \
--      tests/test_scanner.py \
--      tests/cli_tests/test_console_output.py \
--      tests/cli_tests/test_json_output.py \
--      tests/cli_tests/test_server_string_parser.py \
--      tests/plugins_tests/test_scan_commands.py \
--      tests/plugins_tests/certificate_info/test_certificate_utils.py \
--      -k "not (TestScanner and test_client_certificate_missing)"
--  '';
-+  # Most of the tests are online; hence, applicable tests are listed
-+  # explicitly here
-+  pytestFlagsArray = [
-+    "tests/test_main.py"
-+    "tests/test_scanner.py"
-+    "tests/cli_tests/test_console_output.py"
-+    "tests/cli_tests/test_json_output.py"
-+    "tests/cli_tests/test_server_string_parser.py"
-+    "tests/plugins_tests/test_scan_commands.py"
-+    "tests/plugins_tests/certificate_info/test_certificate_utils.py"
-+  ];
-+
-+  disabledTests = [
-+    "test_error_client_certificate_needed"
-+  ];
-+
-   pythonImportsCheck = [ "sslyze" ];
- 
-   propagatedBuildInputs = [ nassl cryptography typing-extensions faker ];
-@@ -47,7 +52,7 @@ buildPythonPackage rec {
-     homepage = "https://github.com/nabla-c0d3/sslyze";
-     description = "Fast and powerful SSL/TLS scanning library";
-     platforms = platforms.linux ++ platforms.darwin;
--    license = licenses.agpl3;
-+    license = licenses.agpl3Only;
-     maintainers = with maintainers; [ veehaitch ];
-   };
- }
++  postFixup = ''
++    mv $out/bin/xpra $out/bin/xpra.tmp
++    echo "#!${bash}/bin/bash" > $out/bin/xpra
++    echo "'''''':" >> $out/bin/xpra
++    cat $out/bin/xpra.tmp >> $out/bin/xpra
++    echo "exit\n''''" >> $out/bin/xpra
++    cat $out/bin/.xpra-wrapped >> $out/bin/xpra
++    rm $out/bin/xpra.tmp
++    chmod +x $out/bin/xpra
++  '';
+
+   # append module paths to xorg.conf
+   postInstall = ''
+```
