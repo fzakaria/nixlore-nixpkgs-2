@@ -1,29 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xgboost: 0.90 -> 1.4.1
-Date: Sat, 08 May 2021 20:34:12 +0000
-Message-ID: <122234.rc628793526@nixpkgs.nixlore.dev>
-In-Reply-To: <122234.rc628791168@nixpkgs.nixlore.dev>
-References: <122234@nixpkgs.nixlore.dev> <122234.rc628791168@nixpkgs.nixlore.dev>
+Date: Sat, 08 May 2021 20:35:06 +0000
+Message-ID: <122234.rc628793606@nixpkgs.nixlore.dev>
+In-Reply-To: <122234.rc628791444@nixpkgs.nixlore.dev>
+References: <122234@nixpkgs.nixlore.dev> <122234.rc628791444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122234#discussion_r628793526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122234#discussion_r628793606
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xgboost/default.nix b/pkgs/development/libraries/xgboost/default.nix
-> @@ -1,44 +1,58 @@
+> diff --git a/pkgs/development/python-modules/xgboost/default.nix b/pkgs/development/python-modules/xgboost/default.nix
+> @@ -10,28 +10,52 @@
 > [...]
-> -  cmakeFlags = lib.optionals cudaSupport [ "-DUSE_CUDA=ON" "-DCUDA_HOST_COMPILER=${cudatoolkit.cc}/bin/cc" ]
-> -               ++ lib.optional ncclSupport "-DUSE_NCCL=ON";
-> +  cmakeFlags = [
-> +    "-DGOOGLE_TEST=ON"
-> +  ] ++ lib.optionals cudaSupport [ "-DUSE_CUDA=ON" "-DCUDA_HOST_COMPILER=${cudatoolkit.cc}/bin/cc" ]
-> +    ++ lib.optionals ncclSupport [ "-DUSE_NCCL=ON" ];
-> +
-> +  doCheck = true;
+>  
+> -  postPatch = "cd python-package";
+> +  # Override existing logic for locating libxgboost.so which is not appropriate for Nix
+> +  prePatch = let
+> +    libPath = "${xgboost}/lib/libxgboost${stdenv.hostPlatform.extensions.sharedLibrary}";
+> +  in ''
+> +    echo 'find_lib_path = lambda: ["${libPath}"]' > python-package/xgboost/libpath.py
+> +  '';
 
-I agree completely :)
-
-But I could see a scenario in the future in which the test suite is having issues, and being able to disable them would be nice; especially for overriding.
+Yea, I can see the merits and appeal of doing it this way. But fridh has much more historical context, and would like his opinion; if he's okay with it, I think we can move forward.
