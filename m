@@ -1,16 +1,24 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/testing: Switch from black to pyflakes
-Date: Sat, 08 May 2021 21:44:05 +0000
-Message-ID: <122201.c835528817@nixpkgs.nixlore.dev>
-In-Reply-To: <122201@nixpkgs.nixlore.dev>
-References: <122201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unfs3: mark as broken
+Date: Sat, 08 May 2021 21:44:22 +0000
+Message-ID: <122228.rc628799973@nixpkgs.nixlore.dev>
+In-Reply-To: <122228.rc628790957@nixpkgs.nixlore.dev>
+References: <122228@nixpkgs.nixlore.dev> <122228.rc628790957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201#issuecomment-835528817
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122228#discussion_r628799973
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- ~~https://github.com/xoe-labs/nixpkgs/commit/88abb3605bad0fa2146aaa95ccdc736d85bf992a~~ (unrelated)
-- https://github.com/xoe-labs/nixpkgs/commit/b33e0d4304dc05635783e0c87e8e0f3729838c60
+> diff --git a/pkgs/servers/unfs3/default.nix b/pkgs/servers/unfs3/default.nix
+> @@ -29,5 +29,8 @@ stdenv.mkDerivation rec {
+>      license = lib.licenses.bsd3;
+>      platforms = lib.platforms.unix;
+>      maintainers = [ ];
+> +
+> +    # https://github.com/unfs3/unfs3/issues/13
+> +    broken = true;
+
+Yea that's fair. The work to unbreak can be done later
