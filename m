@@ -1,43 +1,35 @@
 From: "birlorg" <python@birl.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] spiped: 1.5.0 -> 1.6.1
-Date: Sat, 08 May 2021 20:26:20 +0000
-Message-ID: <122237.patch.a3f27b548233@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] spiped: 1.5.0 -> 1.6.1
+Date: Sat, 08 May 2021 20:26:21 +0000
+Message-ID: <122237.patch.e6ed1aca78e7@nixpkgs.nixlore.dev>
 In-Reply-To: <122237@nixpkgs.nixlore.dev>
 References: <122237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122237/commits/a3f27b548233e75d5ee2a6dded2c84fd72dff74b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122237/commits/e6ed1aca78e73315d565656080af2827b5147710
 X-GitHub-Login: birlorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix changes per @r-rmcgibbo
+oops, I'm editing using the web UI and I forgot to delete this patch as it's no longer needed.
 ---
- pkgs/tools/networking/spiped/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/tools/networking/spiped/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/tools/networking/spiped/default.nix b/pkgs/tools/networking/spiped/default.nix
-index 04fc1129a25a..d534f00ad402 100644
+index d534f00ad402..315d3b0c2470 100644
 --- a/pkgs/tools/networking/spiped/default.nix
 +++ b/pkgs/tools/networking/spiped/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ openssl ];
- 
--  patchPhase = ''
-+  postPatch = ''
-     substituteInPlace libcperciva/cpusupport/Build/cpusupport.sh \
-       --replace "dirname" "${coreutils}/bin/dirname" \
+@@ -20,11 +20,6 @@ stdenv.mkDerivation rec {
+       --replace "rm" "${coreutils}/bin/rm"   \
        --replace "2>/dev/null" "2>stderr.log"
-@@ -27,8 +27,10 @@ stdenv.mkDerivation rec {
-   '';
+ 
+-    substituteInPlace POSIX/posix-cflags.sh  \
+-      --replace "rm" "${coreutils}/bin/rm"   \
+-      --replace ">/dev/stderr" ">stderr.log" \
+-      --replace "2>/dev/null" "2>stderr.log"
+-  '';
  
    installPhase = ''
-+    runHook preInstall
-     mkdir -p $out/bin $out/share/man/man1
-     make install BINDIR=$out/bin MAN1DIR=$out/share/man/man1
-+    runHook postInstall
-   '';
- 
-   meta = {
+     runHook preInstall
