@@ -1,42 +1,18 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vbam: fix build with SDL 2.0.14
-Date: Sat, 08 May 2021 15:20:47 +0000
-Message-ID: <122200.c835400420@nixpkgs.nixlore.dev>
-In-Reply-To: <122200@nixpkgs.nixlore.dev>
-References: <122200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.12 -> 0.0.16
+Date: Sat, 08 May 2021 15:24:46 +0000
+Message-ID: <122140.c835401618@nixpkgs.nixlore.dev>
+In-Reply-To: <122140@nixpkgs.nixlore.dev>
+References: <122140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122200#issuecomment-835400420
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122140#issuecomment-835401618
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122200` at 2cbca81e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Done, however I realised that I didn't update the hash so it was still building the older one. It's building on my machine now, but it's not particularly fast...
 
-  1 package built successfully:
-
-- vbam
-
-  2 suggestions:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/misc/emulators/vbam/default.nix:61:5:
-```
-   |
-61 |     license = licenses.gpl2;
-   |     ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-zip is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/misc/emulators/vbam/default.nix:29:3:
-```
-   |
-29 |   buildInputs = [
-   |   ^
-```
+EDIT: It builds fine. Qt doesn't like dark themes though:
+![image](https://user-images.githubusercontent.com/4423262/117544921-1f3eab00-b013-11eb-91ae-12f621974d11.png)
