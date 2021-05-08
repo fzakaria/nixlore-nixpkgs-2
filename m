@@ -1,34 +1,49 @@
 From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] nixos/tests/yggdrasil: Fix linting error
-Date: Sat, 08 May 2021 15:08:15 +0000
-Message-ID: <122201.patch.62a518b904a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] nixos/tests/networking: Fix str literal comparison
+Date: Sat, 08 May 2021 15:08:16 +0000
+Message-ID: <122201.patch.c066cc3c0b1f@nixpkgs.nixlore.dev>
 In-Reply-To: <122201@nixpkgs.nixlore.dev>
 References: <122201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201/commits/62a518b904a235709b30293a08caffa202b7cbb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201/commits/c066cc3c0b1f7f3c4b7e11ef330ce0980440273a
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Linter error was: f-string is missing placeholders
+Linter error:
+
+  use ==/!= to compare constant literals (str, bytes, int, float, tuple)
 
 Signed-off-by: aszlig <aszlig@nix.build>
 ---
- nixos/tests/yggdrasil.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/networking.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/yggdrasil.nix b/nixos/tests/yggdrasil.nix
-index 0b58ad29aa2b..0e75ed54db28 100644
---- a/nixos/tests/yggdrasil.nix
-+++ b/nixos/tests/yggdrasil.nix
-@@ -147,7 +147,7 @@ in import ./make-test-python.nix ({ pkgs, ...} : {
-       # If Alice can talk to Carol, then Bob's outbound peering and Carol's
-       # local peering have succeeded and everybody is connected.
-       alice.wait_until_succeeds(f"ping -c 1 {carol_ip6}")
--      alice.succeed(f"ping -c 1 ${bobIp6}")
-+      alice.succeed("ping -c 1 ${bobIp6}")
- 
-       bob.succeed("ping -c 1 ${aliceIp6}")
-       bob.succeed(f"ping -c 1 {carol_ip6}")
+diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
+index 1ea61f99a951..c8756207f27b 100644
+--- a/nixos/tests/networking.nix
++++ b/nixos/tests/networking.nix
+@@ -511,7 +511,7 @@ let
+             machine.sleep(10)
+             residue = machine.succeed("ip tuntap list")
+             assert (
+-                residue is ""
++                residue == ""
+             ), "Some virtual interface has not been properly cleaned:\n{}".format(residue)
+       '';
+     };
+@@ -665,10 +665,10 @@ let
+             ipv4Residue = machine.succeed("ip -4 route list dev eth0 | head -n-3").strip()
+             ipv6Residue = machine.succeed("ip -6 route list dev eth0 | head -n-3").strip()
+             assert (
+-                ipv4Residue is ""
++                ipv4Residue == ""
+             ), "The IPv4 routing table has not been properly cleaned:\n{}".format(ipv4Residue)
+             assert (
+-                ipv6Residue is ""
++                ipv6Residue == ""
+             ), "The IPv6 routing table has not been properly cleaned:\n{}".format(ipv6Residue)
+       '';
+     };
