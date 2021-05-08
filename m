@@ -1,32 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.sslyze: 3.1.0 -> 4.1.0
-Date: Sat, 08 May 2021 17:31:02 +0000
-Message-ID: <122175.rc628775657@nixpkgs.nixlore.dev>
-In-Reply-To: <122175.patch.fd6e2fac12ac@nixpkgs.nixlore.dev>
-References: <122175@nixpkgs.nixlore.dev> <122175.patch.fd6e2fac12ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/testing: Switch from black to pyflakes
+Date: Sat, 08 May 2021 17:31:03 +0000
+Message-ID: <122201.rc628775658@nixpkgs.nixlore.dev>
+In-Reply-To: <122201.patch.56d9637119ef@nixpkgs.nixlore.dev>
+References: <122201@nixpkgs.nixlore.dev> <122201.patch.56d9637119ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122175#discussion_r628775657
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201#discussion_r628775658
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nassl/default.nix b/pkgs/development/python-modules/nassl/default.nix
-> @@ -108,18 +112,22 @@ buildPythonPackage rec {
-> [...]
-> -  checkPhase = ''
-> -    # Skip online tests
-> -    pytest -k 'not Online'
-> -  '';
-> +  pytestFlagsArray = [
-> +    "-k"
-> +    "'not Online'"
-> +  ];
+> diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+> @@ -159,7 +171,10 @@ rec {
+>  
+>              echo -n "$testScript" > $out/test-script
+>              ${lib.optionalString (!skipLint) ''
+> -              ${python3Packages.black}/bin/black --check --diff $out/test-script
+> +              PYFLAKES_BUILTINS="$(
+> +                echo -n ${lib.escapeShellArg (lib.concatStringsSep "," nodeNames)},
 
-This is the more succinct way to express this, but essentially does the same thing.
 ```suggestion
-  disabledTests = [
-    "Online"
-  ];
+                echo -n ${lib.escapeShellArg (lib.concatStringsSep "," nodeHostNames)},
 ```
+
+Subtle but important for amazon-init-shell and cloud-init.
