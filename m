@@ -1,55 +1,49 @@
 From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Pakcages.pika: enable tests
-Date: Sat, 08 May 2021 09:29:15 +0000
-Message-ID: <122170.patch.d80ce2e06574@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pika: fix tests
+Date: Sat, 08 May 2021 09:29:16 +0000
+Message-ID: <122170.patch.8056f55119af@nixpkgs.nixlore.dev>
 In-Reply-To: <122170@nixpkgs.nixlore.dev>
 References: <122170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122170/commits/d80ce2e065749ef020e81a4e632dccc9285f756f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122170/commits/8056f55119af29d94eb6a673ad6eff29117c9e7d
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pika/default.nix            | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pika/default.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pika/default.nix b/pkgs/development/python-modules/pika/default.nix
-index 76fd52d74ed7..b07128f44f86 100644
+index b07128f44f86..1c8cae9f041c 100644
 --- a/pkgs/development/python-modules/pika/default.nix
 +++ b/pkgs/development/python-modules/pika/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , gevent
- , nose
- , mock
-@@ -12,12 +12,20 @@ buildPythonPackage rec {
-   pname = "pika";
-   version = "1.2.0";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "f023d6ac581086b124190cb3dc81dd581a149d216fa4540ac34f9be1e3970b89";
-+  src = fetchFromGitHub {
-+    owner = "pika";
-+    repo = "pika";
-+    rev = version;
-+    sha256 = "sha256-Wog6Wxa8V/zv/bBrFOigZi6KE5qRf82bf1GK2XwvpDI=";
+@@ -20,11 +20,25 @@ buildPythonPackage rec {
    };
  
--  checkInputs = [ gevent mock nose tornado twisted ];
-+  propagatedBuildInputs = [ gevent tornado twisted ];
-+  
-+  checkInputs = [ nose mock ];
+   propagatedBuildInputs = [ gevent tornado twisted ];
+-  
 +
-+  checkPhase = ''
-+    PIKA_TEST_TLS=true nosetests
+   checkInputs = [ nose mock ];
+ 
++  postPatch = ''
++    # don't stop at first test failure
++    # don't run acceptance tests because they access the network
++    # don't report test coverage
++    substituteInPlace setup.cfg \
++      --replace "stop = 1" "stop = 0" \
++      --replace "tests=tests/unit,tests/acceptance" "tests=tests/unit" \
++      --replace "with-coverage = 1" "with-coverage = 0"
 +  '';
++
+   checkPhase = ''
++    runHook preCheck
++
+     PIKA_TEST_TLS=true nosetests
++
++    runHook postCheck
+   '';
  
    meta = with lib; {
-     description = "Pure-Python implementation of the AMQP 0-9-1 protocol";
