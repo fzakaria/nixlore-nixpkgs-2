@@ -1,33 +1,38 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.localzone: 0.9.7 -> 0.9.8
-Date: Sat, 08 May 2021 23:56:43 +0000
-Message-ID: <122274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.localzone: 0.9.7 -> 0.9.8
+Date: Sat, 08 May 2021 23:56:44 +0000
+Message-ID: <122274.patch.a53117654192@nixpkgs.nixlore.dev>
+In-Reply-To: <122274@nixpkgs.nixlore.dev>
+References: <122274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122274/commits/a53117654192017390910726a67d8c308e299c6b
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nix-cache.s3.amazonaws.com/log/4jav60axvfazfbkcjv3r534sb5pn8jqf-python3.8-localzone-0.9.7.drv
-ZHF: #122042
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122274
-base-commit: 3a9d159ed1b41ca18523b2c95c7edb3845c1b411
+ pkgs/development/python-modules/localzone/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/localzone/default.nix b/pkgs/development/python-modules/localzone/default.nix
+index 0960a824817a..0fcf15fe9474 100644
+--- a/pkgs/development/python-modules/localzone/default.nix
++++ b/pkgs/development/python-modules/localzone/default.nix
+@@ -8,13 +8,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "localzone";
+-  version = "0.9.7";
++  version = "0.9.8";
+ 
+   src = fetchFromGitHub {
+     owner = "ags-slc";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1vzn1vm3zf86l7qncbmghjrwyvla9dc2v8abn8jajbl47gm7r5f7";
++    sha256 = "1cbiv21yryjqy46av9hbjccks95sxznrx8nypd3yzihf1vkjiq5a";
+   };
+ 
+   propagatedBuildInputs = [ dnspython sphinx ];
