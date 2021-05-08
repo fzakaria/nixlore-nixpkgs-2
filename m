@@ -1,70 +1,54 @@
 From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] vimPlugins.vim-smali: init at 2015-11-05
-Date: Sat, 08 May 2021 04:07:42 +0000
-Message-ID: <122152.patch.6e9b6d5f9255@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] vimPlugins.markdown-preview-nvim: init at 2021-03-10
+Date: Sat, 08 May 2021 04:07:43 +0000
+Message-ID: <122152.patch.4d2dcc673077@nixpkgs.nixlore.dev>
 In-Reply-To: <122152@nixpkgs.nixlore.dev>
 References: <122152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122152/commits/6e9b6d5f925589330a605422ef6e307a8c81497f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122152/commits/4d2dcc673077f01e42d7b3c386dc4d5e8674e60e
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 18 +++++++++++++++---
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
  pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 16 insertions(+), 3 deletions(-)
+ 2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 426dee30c2a7..c7f092b06528 100644
+index c7f092b06528..b9a6cc8217c6 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -4177,12 +4177,12 @@ let
- 
-   sonokai = buildVimPluginFrom2Nix {
-     pname = "sonokai";
--    version = "2021-05-07";
-+    version = "2021-05-08";
-     src = fetchFromGitHub {
-       owner = "sainnhe";
-       repo = "sonokai";
--      rev = "872a1305a580c71f42393034382d5e6cfb7e38bc";
--      sha256 = "01nlmak6sh71ibrq91ygp9djrb336h0b84gc5k32cli7mn3ai285";
-+      rev = "11c554bdb70977f508d3a3ccaf87734d7b2c2e17";
-+      sha256 = "0xza499wjmf1v6zvc0j2s893rhvii4llk7z4rry991bc3fcbf0md";
-     };
-     meta.homepage = "https://github.com/sainnhe/sonokai/";
-   };
-@@ -8009,6 +8009,18 @@ let
-     meta.homepage = "https://github.com/jpalardy/vim-slime/";
+@@ -2470,6 +2470,18 @@ let
+     meta.homepage = "https://github.com/mkasa/lushtags/";
    };
  
-+  vim-smali = buildVimPluginFrom2Nix {
-+    pname = "vim-smali";
-+    version = "2015-11-05";
++  markdown-preview-nvim = buildVimPluginFrom2Nix {
++    pname = "markdown-preview-nvim";
++    version = "2021-03-10";
 +    src = fetchFromGitHub {
-+      owner = "mzlogin";
-+      repo = "vim-smali";
-+      rev = "012c21565e6be8f1718ad634aa84730a0a84b42c";
-+      sha256 = "1mcdbcfiq5r21q297fxi18c3ah4193j1fnjnbjnrjh20r50wggx8";
++      owner = "iamcco";
++      repo = "markdown-preview.nvim";
++      rev = "e5bfe9b89dc9c2fbd24ed0f0596c85fd0568b143";
++      sha256 = "0bfkcfjqg2jqm4ss16ks1mfnlnpyg1l4l18g7pagw1dfka14y8fg";
 +    };
-+    meta.homepage = "https://github.com/mzlogin/vim-smali/";
++    meta.homepage = "https://github.com/iamcco/markdown-preview.nvim/";
 +  };
 +
-   vim-smalls = buildVimPluginFrom2Nix {
-     pname = "vim-smalls";
-     version = "2015-05-02";
+   matchit-zip = buildVimPluginFrom2Nix {
+     pname = "matchit-zip";
+     version = "2010-10-18";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 849b0f0797f8..218255f82b3d 100644
+index 218255f82b3d..6a0b086d4779 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -392,6 +392,7 @@ mpickering/hlint-refactor-vim
- ms-jpq/chadtree@chad
- mtikekar/vim-bsv
- mzlogin/vim-markdown-toc
-+mzlogin/vim-smali
- nanotech/jellybeans.vim
- natebosch/vim-lsc
- nathanaelkane/vim-indent-guides
+@@ -189,6 +189,7 @@ hrsh7th/vim-vsnip-integ
+ hsanson/vim-android
+ hsitz/VimOrganizer
+ iamcco/coc-spell-checker
++iamcco/markdown-preview.nvim
+ ianks/vim-tsx
+ idanarye/vim-merginal
+ idris-hackers/idris-vim
