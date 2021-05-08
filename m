@@ -1,34 +1,39 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.arcmenu: 5 -> 10
-Date: Sat, 08 May 2021 23:39:50 +0000
-Message-ID: <122269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.arcmenu: 5 -> 10
+Date: Sat, 08 May 2021 23:39:51 +0000
+Message-ID: <122269.patch.25cb63fed65f@nixpkgs.nixlore.dev>
+In-Reply-To: <122269@nixpkgs.nixlore.dev>
+References: <122269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122269/commits/25cb63fed65f88a484cf0d4c52388b03ef5d89e7
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Supports GNOME 40
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122269
-base-commit: 3a9d159ed1b41ca18523b2c95c7edb3845c1b411
+ pkgs/desktops/gnome/extensions/arcmenu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/extensions/arcmenu/default.nix b/pkgs/desktops/gnome/extensions/arcmenu/default.nix
+index 851a816c61c7..8fa29126a30c 100644
+--- a/pkgs/desktops/gnome/extensions/arcmenu/default.nix
++++ b/pkgs/desktops/gnome/extensions/arcmenu/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-arcmenu";
+-  version = "5";
++  version = "10";
+ 
+   src = fetchFromGitLab {
+     owner = "arcmenu";
+     repo = "ArcMenu";
+     rev = "v${version}";
+-    sha256 = "1w4avvnp08l7lkf76vc7wvfn1cd81l4r4dhz8qnai49rvrjgqcg3";
++    sha256 = "04kn3gnjz1wakp0pyiwm0alf0pwsralhis36miif9i6l5iv6a394";
+   };
+ 
+   patches = [
