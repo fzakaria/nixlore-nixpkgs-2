@@ -1,31 +1,53 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yoda: fix a functionality regression in 1.9.0
-Date: Sat, 08 May 2021 22:55:01 +0000
-Message-ID: <122261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yoda: fix a functionality regression in v1.9.0
+Date: Sat, 08 May 2021 22:55:02 +0000
+Message-ID: <122261.patch.52b718303abf@nixpkgs.nixlore.dev>
+In-Reply-To: <122261@nixpkgs.nixlore.dev>
+References: <122261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122261/commits/52b718303abf3e195b59a7dc5fb347c2fd3b21b8
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122261
-base-commit: e7296ab998deda5c525f1d9516e2b9ac733b4195
+ .../libraries/physics/yoda/default.nix        | 20 ++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/physics/yoda/default.nix b/pkgs/development/libraries/physics/yoda/default.nix
+index 3b9057ad31a5..c5a83f782f46 100644
+--- a/pkgs/development/libraries/physics/yoda/default.nix
++++ b/pkgs/development/libraries/physics/yoda/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, python, root, makeWrapper, zlib, withRootSupport ? false }:
++{ lib, stdenv, fetchurl, fetchpatch, python, root, makeWrapper, zlib, withRootSupport ? false }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "yoda";
+@@ -9,6 +9,24 @@ stdenv.mkDerivation rec {
+     sha256 = "1x7xi6w7lb92x8202kbaxgqg1sly534wana4f38l3gpbzw9dwmcs";
+   };
+ 
++  patches = [
++    # fix a minor bug
++    # https://gitlab.com/hepcedar/yoda/-/merge_requests/38
++    (fetchpatch {
++      name = "yoda-fix-fuzzy-compare-bin2d.patch";
++      url = "https://gitlab.com/hepcedar/yoda/-/commit/a2999d78cb3d9ed874f367bad375dc39a1a11148.diff";
++      sha256 = "sha256-BsaVm+4VtCvRoEuN4r6A4bj9XwgMe75UesKzN+b56Qw=";
++    })
++    # fix a regression
++    # https://gitlab.com/hepcedar/yoda/-/merge_requests/40
++    (fetchpatch {
++      name = "yoda-fix-for-yodagz.patch";
++      url = "https://gitlab.com/hepcedar/yoda/-/commit/3338ba5a7466599ac6969e4ae462f133d6cf4fd8.diff";
++      sha256 = "sha256-MZTOIt468bdPCS7UVfr5hQZUsVy3TpY/TjRrNySIL70=";
++      excludes = [ "ChangeLog" ];
++    })
++  ];
++
+   nativeBuildInputs = with python.pkgs; [ cython makeWrapper ];
+   buildInputs = [ python ]
+     ++ (with python.pkgs; [ numpy matplotlib ])
