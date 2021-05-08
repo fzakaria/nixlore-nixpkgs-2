@@ -1,49 +1,32 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xgboost: 0.90 -> 1.4.1
-Date: Sat, 08 May 2021 21:27:57 +0000
-Message-ID: <122234.c835522365@nixpkgs.nixlore.dev>
-In-Reply-To: <122234@nixpkgs.nixlore.dev>
-References: <122234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.exchangelib: fix build
+Date: Sat, 08 May 2021 21:28:50 +0000
+Message-ID: <122243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122234#issuecomment-835522365
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122243
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122234` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+saw it was failing in #122119
 
-  4 packages marked as broken and skipped:
+###### Things done
 
-- python38Packages.dask-xgboost
-- python38Packages.optuna
-- python39Packages.dask-xgboost
-- python39Packages.optuna
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 package failed to build:
-
-- haskellPackages.xgboost-haskell
-
-  3 packages built:
-
-- python38Packages.xgboost
-- python39Packages.xgboost
-- xgboost
-
-------------------
-```
-error: builder for '/nix/store/z957s8dfkxp2pk7d9jcgls4wppqifdsf-xgboost-haskell-0.1.0.0.drv' failed with exit code 1;
-       last 10 log lines:
-       > impure path `/private/tmp/nix-build-xgboost-haskell-0.1.0.0.drv-0/ghc21628_0/ghc_26.filelist' used in link
-       >
-       > <no location info>: error:
-       >     `ld' failed in phase `Merge objects'. (Exit code: 1)
-       > [4 of 5] Compiling ML.DMLC.XGBoost.Rabit.FFI ( src/ML/DMLC/XGBoost/Rabit/FFI.hs, dist/build/ML/DMLC/XGBoost/Rabit/FFI.o, dist/build/ML/DMLC/XGBoost/Rabit/FFI.dyn_o )
-       > impure path `/private/tmp/nix-build-xgboost-haskell-0.1.0.0.drv-0/ghc21628_0/ghc_18.filelist' used in link
-       >
-       > <no location info>: error:
-       >     `ld' failed in phase `Merge objects'. (Exit code: 1)
-       > 
-       For full logs, run 'nix log /nix/store/z957s8dfkxp2pk7d9jcgls4wppqifdsf-xgboost-haskell-0.1.0.0.drv'.
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122243
+base-commit: c98bdda0aea79c9317abda3519bc8bd458f82629
