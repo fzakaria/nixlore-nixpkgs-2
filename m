@@ -1,34 +1,56 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodi: 19.0 -> 19.1
-Date: Sat, 08 May 2021 22:24:36 +0000
-Message-ID: <122255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodi: 19.0 -> 19.1
+Date: Sat, 08 May 2021 22:24:37 +0000
+Message-ID: <122255.patch.3f499a9c6422@nixpkgs.nixlore.dev>
+In-Reply-To: <122255@nixpkgs.nixlore.dev>
+References: <122255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122255/commits/3f499a9c642289fbdee5e557f8592de64aaa764b
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- version bump
-- tested on `x11` with `kodi.withPackages (p: with p; [ a4ksubtitles jellyfin netflix pvr-iptvsimple ])` and everything appeared to work
-- wouldn't hurt to have someone on `wayland` test this, but not a hard requirement
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122255
-base-commit: 99f9c7c4d35629bd67eb4806c0c863c5c9cdb471
+ nixos/doc/manual/release-notes/rl-2105.xml | 2 +-
+ pkgs/applications/video/kodi/unwrapped.nix | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
+index e0552c25a856..69d5b78508ff 100644
+--- a/nixos/doc/manual/release-notes/rl-2105.xml
++++ b/nixos/doc/manual/release-notes/rl-2105.xml
+@@ -78,7 +78,7 @@
+    </listitem>
+    <listitem>
+     <para>
+-     <link xlink:href="https://kodi.tv/">Kodi</link> has been updated to version 19.0 "Matrix". See
++     <link xlink:href="https://kodi.tv/">Kodi</link> has been updated to version 19.1 "Matrix". See
+      the <link xlink:href="https://kodi.tv/article/kodi-190-matrix-release">announcement</link> for
+      further details.
+     </para>
+diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+index 6f926176eaf8..e7cd71a3e4de 100644
+--- a/pkgs/applications/video/kodi/unwrapped.nix
++++ b/pkgs/applications/video/kodi/unwrapped.nix
+@@ -38,15 +38,15 @@ assert usbSupport -> !udevSupport; # libusb-compat-0_1 won't be used if udev is
+ assert gbmSupport || waylandSupport || x11Support;
+ 
+ let
+-  kodiReleaseDate = "20210219";
+-  kodiVersion = "19.0";
++  kodiReleaseDate = "20210508";
++  kodiVersion = "19.1";
+   rel = "Matrix";
+ 
+   kodi_src = fetchFromGitHub {
+     owner  = "xbmc";
+     repo   = "xbmc";
+-    rev    = "${kodiVersion}-${rel}";
+-    sha256 = "097dg6a7v4ia85jx1pmlpwzdpqcqxlrmniqd005q73zvgj67zc2p";
++    rev    = "v${kodiVersion}";
++    sha256 = "0jh67vw3983lnfgqzqfislawwbpq0vxxk1ljsg7mar06mlwfxb7h";
+   };
+ 
+   ffmpeg = stdenv.mkDerivation rec {
