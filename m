@@ -1,17 +1,35 @@
-From: "proofconstruction" <proofconstruction@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4 USB boot support
-Date: Sat, 08 May 2021 22:06:23 +0000
-Message-ID: <122130.c835538266@nixpkgs.nixlore.dev>
-In-Reply-To: <122130@nixpkgs.nixlore.dev>
-References: <122130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] monotone: 1.1 -> 1.1-unstable-2021-05-01 to move from insecure botan 1
+Date: Sat, 08 May 2021 22:07:37 +0000
+Message-ID: <122251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122130#issuecomment-835538266
-X-GitHub-Login: proofconstruction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122251
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/121720 this PR made it into a build here https://hydra.nixos.org/build/142755927 
+###### Motivation for this change
 
-I have the image (nixos-sd-image-21.05pre287941.54fa457b258-aarch64-linux.img) from that build running on USB with everything working as expected.
+Botan 1 is out of support but now also has known vulnerabilities
+
+Will self-merge after some time
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122251
+base-commit: cf395160355536ee699161fded986cfc1b9a585d
