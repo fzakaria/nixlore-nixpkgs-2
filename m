@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aioamqp: fix dependency pamqp
-Date: Sat, 08 May 2021 07:41:39 +0000
-Message-ID: <122156.r654969391@nixpkgs.nixlore.dev>
-In-Reply-To: <122156@nixpkgs.nixlore.dev>
-References: <122156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lvm2: 2.03.11 -> 2.03.12
+Date: Sat, 08 May 2021 07:45:28 +0000
+Message-ID: <122133.c835181721@nixpkgs.nixlore.dev>
+In-Reply-To: <122133@nixpkgs.nixlore.dev>
+References: <122133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122156#pullrequestreview-654969391
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122133#issuecomment-835181721
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 122156 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.aioamqp
-- python39Packages.aioamqp
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Hm. Should this be staging?
