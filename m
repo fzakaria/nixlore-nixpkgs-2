@@ -1,27 +1,34 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.sslyze: 3.1.0 -> 4.1.0
-Date: Sat, 08 May 2021 18:21:04 +0000
-Message-ID: <122175.rc628780540@nixpkgs.nixlore.dev>
-In-Reply-To: <122175.rc628775657@nixpkgs.nixlore.dev>
-References: <122175@nixpkgs.nixlore.dev> <122175.rc628775657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.eve: events>=0.3,<0.4 -> >=0.3,<0.5
+Date: Sat, 08 May 2021 18:26:28 +0000
+Message-ID: <122224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122175#discussion_r628780540
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122224
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nassl/default.nix b/pkgs/development/python-modules/nassl/default.nix
-> @@ -108,18 +112,22 @@ buildPythonPackage rec {
-> [...]
-> -  checkPhase = ''
-> -    # Skip online tests
-> -    pytest -k 'not Online'
-> -  '';
-> +  pytestFlagsArray = [
-> +    "-k"
-> +    "'not Online'"
-> +  ];
+###### Motivation for this change
+Update `events` dependency restriction to allow 0.4 which is current version in nixpkgs.
 
-Thanks for the suggestion! Changed it accordingly 🙂
+ZHF: #122042
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122224
+base-commit: 2ceafcc27ea25cf0904d10af69ba4bef5845dcdb
