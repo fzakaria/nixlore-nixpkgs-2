@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwpe: 1.8.0 -> 1.10.0
-Date: Sat, 08 May 2021 23:57:35 +0000
-Message-ID: <121311.r655029267@nixpkgs.nixlore.dev>
-In-Reply-To: <121311@nixpkgs.nixlore.dev>
-References: <121311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquibase: 4.3.2 -> 4.3.4
+Date: Sat, 08 May 2021 23:59:47 +0000
+Message-ID: <121312.r655029326@nixpkgs.nixlore.dev>
+In-Reply-To: <121312@nixpkgs.nixlore.dev>
+References: <121312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121311#pullrequestreview-655029267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121312#pullrequestreview-655029326
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,11 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 121311 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+```
+https://github.com/NixOS/nixpkgs/pull/121312
 
-- cog
-- libwpe
-- libwpe-fdo
+1 package built:
+liquibase
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
