@@ -1,10 +1,12 @@
-From: "divanorama" <divanorama@users.noreply.github.com>
+From: "divanorama" <divanorama@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] idrisPackages.sdl2: fix sources sha256
-Date: Sat, 08 May 2021 11:29:10 +0000
-Message-ID: <122184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] idrisPackages.sdl2: fix sources sha256
+Date: Sat, 08 May 2021 11:29:11 +0000
+Message-ID: <122184.patch.9ad46075a049@nixpkgs.nixlore.dev>
+In-Reply-To: <122184@nixpkgs.nixlore.dev>
+References: <122184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122184/commits/9ad46075a04922fd4efd24b535a78bcde903b0ba
 X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,24 +21,36 @@ https://hydra.nixos.org/build/142426623/nixlog/2
 
 How do we make sure all other replaced hashes are correct?
 
+Also move pkg-config dependency to nativeBuildInputs
+
 ZHF: #122042
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122184
-base-commit: b28f0d640f9e91b8e77bca6ca18d105496bb928c
+ pkgs/development/idris-modules/sdl2.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/idris-modules/sdl2.nix b/pkgs/development/idris-modules/sdl2.nix
+index 943db9e87a0f..2e06b0368255 100644
+--- a/pkgs/development/idris-modules/sdl2.nix
++++ b/pkgs/development/idris-modules/sdl2.nix
+@@ -12,8 +12,11 @@ build-idris-package rec {
+ 
+   idrisDeps = [ effects ];
+ 
+-  extraBuildInputs = [
++  nativeBuildInputs = [
+     pkg-config
++  ];
++
++  extraBuildInputs = [
+     SDL2
+     SDL2_gfx
+   ];
+@@ -24,7 +27,7 @@ build-idris-package rec {
+     owner = "steshaw";
+     repo = "idris-sdl2";
+     rev = version;
+-    sha256 = "0hqhg7l6wpkdbzrdjvrbqymmahziri07ba0hvbii7dd2p0h248fv";
++    sha256 = "1jslnlzyw04dcvcd7xsdjqa7waxzkm5znddv76sv291jc94xhl4a";
+   };
+ 
+   meta = {
