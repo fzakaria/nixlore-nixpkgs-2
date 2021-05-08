@@ -1,15 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools testing update
-Date: Sat, 08 May 2021 13:53:17 +0000
-Message-ID: <122192.merged.1620481997@nixpkgs.nixlore.dev>
-In-Reply-To: <122192@nixpkgs.nixlore.dev>
-References: <122192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python3Packages.sphinx: fix build, enable tests, cleanup
+Date: Sat, 08 May 2021 13:55:43 +0000
+Message-ID: <122189.r654994853@nixpkgs.nixlore.dev>
+In-Reply-To: <122189@nixpkgs.nixlore.dev>
+References: <122189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122192
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122189#pullrequestreview-654994853
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cfb002b07f109a1f810880e23da31bb4705d2ad.
+Approved.
+
+I tried generating some docs with sphinx + breathe + sphinx_rtd_theme, so I expect it's OK.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
