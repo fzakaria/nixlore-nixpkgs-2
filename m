@@ -1,17 +1,24 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.science-constants-dimensional: patch dependency requirements
-Date: Sat, 08 May 2021 16:04:50 +0000
-Message-ID: <122198.c835413569@nixpkgs.nixlore.dev>
-In-Reply-To: <122198@nixpkgs.nixlore.dev>
-References: <122198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/testing: Switch from black to pyflakes
+Date: Sat, 08 May 2021 16:06:50 +0000
+Message-ID: <122201.rc628767338@nixpkgs.nixlore.dev>
+In-Reply-To: <122201.rc628766691@nixpkgs.nixlore.dev>
+References: <122201@nixpkgs.nixlore.dev> <122201.rc628766691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122198#issuecomment-835413569
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201#discussion_r628767338
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Full jail break is a nice tool, assuming compile&test is enough to verify compatibility most of the time. Small downside seems to be not always having an explicit list of broken bounds.
+> diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+> @@ -161,7 +161,12 @@ rec {
+>  
+>              echo -n "$testScript" > $out/test-script
+>              ${lib.optionalString (!skipLint) ''
+> -              ${python3Packages.pyflakes}/bin/pyflakes $out/test-script
+> +              ( # Define the variables
+> +                echo "def testScript(subtest, start_all, ${lib.concatStringsSep ", " nodeNames}):"
 
-Agreed, but often it's less hassle to just use the proverbial sledgehammer when upstream is not really on it updating version bounds…
+One issue with this is that line numbers are no longer accurate.
