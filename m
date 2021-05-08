@@ -1,33 +1,81 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.wordfeq: 2.3.2 -> 2.5
-Date: Sat, 08 May 2021 22:14:10 +0000
-Message-ID: <122253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.wordfeq: 2.3.2 -> 2.5
+Date: Sat, 08 May 2021 22:14:11 +0000
+Message-ID: <122253.patch.1225d69d240f@nixpkgs.nixlore.dev>
+In-Reply-To: <122253@nixpkgs.nixlore.dev>
+References: <122253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122253/commits/1225d69d240f81f2dc24b74cdf68050ba135b153
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nix-cache.s3.amazonaws.com/log/3wr5wfjmrh5wyh9v014xdp1wj71xmha2-python3.8-wordfreq-2.3.2.drv
-ZHF: 122042
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122253
-base-commit: aff091d3dadf476837b6f7a843013d2f718b2806
+ .../python-modules/wordfreq/default.nix       | 35 +++++++++++--------
+ 1 file changed, 20 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/wordfreq/default.nix b/pkgs/development/python-modules/wordfreq/default.nix
+index d687ffd2d0b9..6aa8599653b1 100644
+--- a/pkgs/development/python-modules/wordfreq/default.nix
++++ b/pkgs/development/python-modules/wordfreq/default.nix
+@@ -6,38 +6,43 @@
+ , msgpack
+ , mecab-python3
+ , jieba
+-, pytest
+-, pythonOlder
++, pytestCheckHook
++, isPy27
+ , fetchFromGitHub
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "wordfreq";
+-  version = "2.3.2";
+-  disabled = pythonOlder "3";
++  version = "2.5";
++  disabled = isPy27;
+ 
+    src = fetchFromGitHub {
+     owner = "LuminosoInsight";
+     repo = "wordfreq";
+-    # upstream don't tag by version
+     rev = "v${version}";
+-    sha256 = "078657iiksrqzcc2wvwhiilf3xxq5vlinsv0kz03qzqr1qyvbmas";
++    sha256 = "09wzraddbdw3781pk2sxlz8knax9jrcl24ymz54wx6sk0gvq95i7";
+    };
+ 
+-  propagatedBuildInputs = [ regex langcodes ftfy msgpack mecab-python3 jieba ];
++  propagatedBuildInputs = [
++    regex
++    langcodes
++    ftfy
++    msgpack
++    mecab-python3
++    jieba
++  ];
+ 
+-  # patch to relax version requirements for regex
+-  # dependency to prevent break in upgrade
+   postPatch = ''
+     substituteInPlace setup.py --replace "regex ==" "regex >="
+   '';
+ 
+-  checkInputs = [ pytest ];
+-
+-  checkPhase = ''
+-    # These languages require additional dictionaries
+-    pytest tests -k 'not test_japanese and not test_korean and not test_languages and not test_french_and_related'
+-  '';
++  checkInputs = [ pytestCheckHook ];
++  disabledTests = [
++    # These languages require additional dictionaries that aren't packaged
++    "test_languages"
++    "test_japanese"
++    "test_korean"
++  ];
+ 
+   meta = with lib; {
+     description = "A library for looking up the frequencies of words in many languages, based on many sources of data";
