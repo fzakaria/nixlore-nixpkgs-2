@@ -1,19 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lvm2: 2.03.11 -> 2.03.12
-Date: Sat, 08 May 2021 14:37:35 +0000
-Message-ID: <122133.r654997606@nixpkgs.nixlore.dev>
-In-Reply-To: <122133@nixpkgs.nixlore.dev>
-References: <122133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/testing-python.nix: Add skipFormatter
+Date: Sat, 08 May 2021 14:39:24 +0000
+Message-ID: <122197.r654997723@nixpkgs.nixlore.dev>
+In-Reply-To: <122197@nixpkgs.nixlore.dev>
+References: <122197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122133#pullrequestreview-654997606
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122197#pullrequestreview-654997723
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Changelog looks fine.
+As of now, this only adds an option that does exactly the same as the already existing one.
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+`black` does more than linting, yes. [Last September](https://github.com/NixOS/nixpkgs/issues/72964#issuecomment-687615419) it was proposed to switch from black to to a more permissive (only-)linter.
+
+I don't think adding another option (`skipFormatter`) that currently does exactly the same as `skipLint` will help out of this confusion.
+
+IMHO, we should keep `skipLint`, but use a linter that doesn't format, at least not enforce the line length (due to the nix interpolation we do).
