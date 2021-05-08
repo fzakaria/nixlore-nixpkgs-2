@@ -1,26 +1,47 @@
-From: "evalexpr" <evalexpr@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.dask-image ignore more flake8 failures
-Date: Sat, 08 May 2021 09:03:08 +0000
-Message-ID: <122101.rc628724720@nixpkgs.nixlore.dev>
-In-Reply-To: <122101.rc628546428@nixpkgs.nixlore.dev>
-References: <122101@nixpkgs.nixlore.dev> <122101.rc628546428@nixpkgs.nixlore.dev>
+Subject: Document how to use cargo-binutils ?
+Date: Sat, 08 May 2021 09:06:26 +0000
+Message-ID: <122166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122101#discussion_r628724720
-X-GitHub-Login: evalexpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122166
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dask-image/default.nix b/pkgs/development/python-modules/dask-image/default.nix
-> @@ -2,12 +2,12 @@
->  , buildPythonPackage
->  , fetchPypi
->  , dask
-> -, numpy, toolz # dask[array]
-> +, numpy
-> +, toolz # dask[array]
+@Stupremee  sorry to bother you with this. Is there a way to document how to use cargo-binutils ?
+I added it to may `buildInputs` inside `mkShell`, but `cargo size` still says
+```
+Failed to execute tool: size
+No such file or directory (os error 2)
+```
 
-~Aren't these imports necessary _for_ the `propagatedBuildInputs`? if you remove them you get `error: undefined variable 'numpy'` or similar for `toolz`~
+**To Reproduce**
+Steps to reproduce the behavior:
+1. add `cargo-binutils` inside a buildInputs of a mkShell
+2. call `cargo size`
 
-edit: misread this initially
+**Expected behavior**
+no error output
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+let me know if I'm doing something wrong here.
+Maybe the ideal thing would be to add something in the description?
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/122166
