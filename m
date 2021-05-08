@@ -1,15 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] haproxy: fix lua lib name, fix build
-Date: Sat, 08 May 2021 06:08:17 +0000
-Message-ID: <122106.c835130191@nixpkgs.nixlore.dev>
-In-Reply-To: <122106@nixpkgs.nixlore.dev>
-References: <122106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwm-status: 1.7.1 -> unstable-2021-05-04
+Date: Sat, 08 May 2021 06:11:58 +0000
+Message-ID: <122155.r654963244@nixpkgs.nixlore.dev>
+In-Reply-To: <122155@nixpkgs.nixlore.dev>
+References: <122155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122106#issuecomment-835130191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122155#pullrequestreview-654963244
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64 failure is from llvm11 timeout
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 122155 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- dwm-status
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
