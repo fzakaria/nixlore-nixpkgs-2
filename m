@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.drf-nested-routers: 0.92.5 -> 0.93.3
-Date: Sat, 08 May 2021 18:07:13 +0000
-Message-ID: <122221.r655011484@nixpkgs.nixlore.dev>
-In-Reply-To: <122221@nixpkgs.nixlore.dev>
-References: <122221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.spacy: Add dependencies for 3.0.5
+Date: Sat, 08 May 2021 18:08:44 +0000
+Message-ID: <122112.r655011571@nixpkgs.nixlore.dev>
+In-Reply-To: <122112@nixpkgs.nixlore.dev>
+References: <122112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122221#pullrequestreview-655011484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122112#pullrequestreview-655011571
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,13 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 122221 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+Result of nixpkgs-review pr 122112 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package marked as broken and skipped:
 
-- etebase-server (python38Packages.etebase-server ,python39Packages.etebase-server)
-- python38Packages.drf-nested-routers
-- python39Packages.drf-nested-routers
+- python38Packages.textacy    4 packages built:
+
+- python38Packages.pathy
+- python38Packages.spacy
+- python38Packages.spacy-legacy
+- python39Packages.spacy-legacy
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
