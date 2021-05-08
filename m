@@ -1,31 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmediathekview: 2019-01-06 -> 0.2.1
-Date: Sat, 08 May 2021 12:09:41 +0000
-Message-ID: <122185.c835331764@nixpkgs.nixlore.dev>
-In-Reply-To: <122185@nixpkgs.nixlore.dev>
-References: <122185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idrisPackages.sdl2: fix sources sha256
+Date: Sat, 08 May 2021 12:10:24 +0000
+Message-ID: <122184.rc628743298@nixpkgs.nixlore.dev>
+In-Reply-To: <122184.patch.9ad46075a049@nixpkgs.nixlore.dev>
+References: <122184@nixpkgs.nixlore.dev> <122184.patch.9ad46075a049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122185#issuecomment-835331764
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122184#discussion_r628743298
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122185` at f603de34 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/idris-modules/sdl2.nix b/pkgs/development/idris-modules/sdl2.nix
+> @@ -12,8 +12,11 @@ build-idris-package rec {
+>  
+>    idrisDeps = [ effects ];
+>  
+> -  extraBuildInputs = [
+> +  nativeBuildInputs = [
+>      pkg-config
+> +  ]
 
-  1 package built successfully:
-
-- qmediathekview
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `qttools`.
-Near pkgs/applications/video/qmediathekview/default.nix:10:3:
-```
-   |
-10 | , qttools
-   |   ^
+```suggestion
+  ];
 ```
