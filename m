@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: remove worldofpeace from meta.maintainers
-Date: Sat, 08 May 2021 08:48:14 +0000
-Message-ID: <121780.merged.1620463694@nixpkgs.nixlore.dev>
-In-Reply-To: <121780@nixpkgs.nixlore.dev>
-References: <121780@nixpkgs.nixlore.dev>
+Subject: Re: Allow Firefox telemetry
+Date: Sat, 08 May 2021 09:02:25 +0000
+Message-ID: <121826.c835226740@nixpkgs.nixlore.dev>
+In-Reply-To: <121826@nixpkgs.nixlore.dev>
+References: <121826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121780
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121826#issuecomment-835226740
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 080cd658ca716e4d26505d01f1829ffbbb8927f7.
+I assume that the binaries might indeed have telemetry enabled. Could you confirm @raptortech-js and if so, is that a good solution for you?
