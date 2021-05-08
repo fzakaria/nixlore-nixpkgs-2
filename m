@@ -1,37 +1,39 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/testing-python.nix: Disable formatting, but keep black checks
-Date: Sat, 08 May 2021 14:48:52 +0000
-Message-ID: <122199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/testing-python.nix: Disable formatting, but keep black checks
+Date: Sat, 08 May 2021 14:48:53 +0000
+Message-ID: <122199.patch.19468743f65d@nixpkgs.nixlore.dev>
+In-Reply-To: <122199@nixpkgs.nixlore.dev>
+References: <122199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122199/commits/19468743f65da0f414f90c4c8848eb75cdee1a32
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Motivation: see https://github.com/NixOS/nixpkgs/pull/122197
-
-This is a follow-up with @aszlig's suggestion.
-
-It runs a syntax check early, and potentially other checks, although I doubt that it could be called a linter.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122199
-base-commit: 741262da76c17894188f2b4c072fe9ce998f7e3e
+ nixos/lib/testing-python.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+index 6497b897eafd..050dd1e48adc 100644
+--- a/nixos/lib/testing-python.nix
++++ b/nixos/lib/testing-python.nix
+@@ -148,6 +148,7 @@ rec {
+           {
+             buildInputs = [ makeWrapper ];
+             testScript = testScript';
++            passAsFile = ["testScript"];
+             preferLocalBuild = true;
+             testName = name;
+             passthru = passthru // {
+@@ -157,7 +158,7 @@ rec {
+           ''
+             mkdir -p $out/bin
+ 
+-            echo -n "$testScript" > $out/test-script
++            (echo "# fmt: off"; cat $testScriptPath) > $out/test-script
+             ${lib.optionalString (!skipLint) ''
+               ${python3Packages.black}/bin/black --check --diff $out/test-script
+             ''}
