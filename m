@@ -1,17 +1,24 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/build: enable cross builds
-Date: Sat, 08 May 2021 11:46:51 +0000
-Message-ID: <122177.r654986066@nixpkgs.nixlore.dev>
-In-Reply-To: <122177@nixpkgs.nixlore.dev>
-References: <122177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.51.0 -> 1.52.0
+Date: Sat, 08 May 2021 11:52:07 +0000
+Message-ID: <122110.rc628741384@nixpkgs.nixlore.dev>
+In-Reply-To: <122110.rc628713387@nixpkgs.nixlore.dev>
+References: <122110@nixpkgs.nixlore.dev> <122110.rc628713387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122177#pullrequestreview-654986066
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122110#discussion_r628741384
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -117,7 +118,9 @@ stdenv.mkDerivation ((removeAttrs args ["depsExtraArgs"]) // lib.optionalAttrs u
+>      rustc
+>    ];
+>  
+> -  buildInputs = buildInputs ++ lib.optional stdenv.hostPlatform.isMinGW windows.pthreads;
+> +  buildInputs = buildInputs
+> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ]
 
-Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
+I am trying to figure out which `fd`/`ripgrep` dependencies require `libiconv` and to fix it via addition to `pkgs/build-support/rust/default-crate-overrides.nix` but I fail. Any hints about how to proceed?
