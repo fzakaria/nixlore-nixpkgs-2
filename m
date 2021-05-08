@@ -1,29 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyflume: fix build
-Date: Sat, 08 May 2021 23:49:37 +0000
-Message-ID: <122265.c835579045@nixpkgs.nixlore.dev>
-In-Reply-To: <122265@nixpkgs.nixlore.dev>
-References: <122265@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4 USB boot support
+Date: Sat, 08 May 2021 23:49:38 +0000
+Message-ID: <122130.c835579049@nixpkgs.nixlore.dev>
+In-Reply-To: <122130@nixpkgs.nixlore.dev>
+References: <122130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122265#issuecomment-835579045
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122130#issuecomment-835579049
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122265` at 4f04da95 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.pyflume
-- python39Packages.pyflume
-
---------
-
-Result of `nixpkgs-review pr 122265` at 4f04da95 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.pyflume
-- python39Packages.pyflume
+@proofconstruction sorry if I'm a bit pedantic, but "running on USB" on what hardware/eeprom combination exactly?
