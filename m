@@ -1,15 +1,24 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pika: add gevent to checkInputs
-Date: Sat, 08 May 2021 19:05:24 +0000
-Message-ID: <122229.c835475010@nixpkgs.nixlore.dev>
-In-Reply-To: <122229@nixpkgs.nixlore.dev>
-References: <122229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.51.0 -> 1.52.0
+Date: Sat, 08 May 2021 19:05:35 +0000
+Message-ID: <122110.rc628785010@nixpkgs.nixlore.dev>
+In-Reply-To: <122110.rc628713387@nixpkgs.nixlore.dev>
+References: <122110@nixpkgs.nixlore.dev> <122110.rc628713387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122229#issuecomment-835475010
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122110#discussion_r628785010
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.pika
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -117,7 +118,9 @@ stdenv.mkDerivation ((removeAttrs args ["depsExtraArgs"]) // lib.optionalAttrs u
+>      rustc
+>    ];
+>  
+> -  buildInputs = buildInputs ++ lib.optional stdenv.hostPlatform.isMinGW windows.pthreads;
+> +  buildInputs = buildInputs
+> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ]
+
+Proposed PR to remove the dependency #122231.
