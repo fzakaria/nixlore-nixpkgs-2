@@ -1,19 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellij: 0.6.0 -> 0.8.0
-Date: Fri, 07 May 2021 23:46:11 +0000
-Message-ID: <121935.c834869871@nixpkgs.nixlore.dev>
-In-Reply-To: <121935@nixpkgs.nixlore.dev>
-References: <121935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.sqlalchemy: 1.3.23 -> 1.4.13
+Date: Sat, 08 May 2021 00:01:25 +0000
+Message-ID: <121854.rc628624034@nixpkgs.nixlore.dev>
+In-Reply-To: <121854.patch.a8603d184c72@nixpkgs.nixlore.dev>
+References: <121854@nixpkgs.nixlore.dev> <121854.patch.a8603d184c72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121935#issuecomment-834869871
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121854#discussion_r628624034
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121935` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/marshmallow/default.nix b/pkgs/development/python-modules/marshmallow/default.nix
+> @@ -1,11 +1,31 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0swhwfdgpnmkd83ncf8jvs6jd561k88d0kingm6yzh1hysvrrs8n";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    dateutil
 
-  1 package built:
-
-- zellij
+Seems no [longer be needed](https://github.com/marshmallow-code/marshmallow/blob/dev/docs/upgrading.rst#python-dateutil-recommended-dependency-is-removed) for > `marshmallow` 3.x.
