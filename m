@@ -1,26 +1,31 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document how to use cargo-binutils ?
-Date: Sat, 08 May 2021 09:50:57 +0000
-Message-ID: <122166.c835254658@nixpkgs.nixlore.dev>
-In-Reply-To: <122166@nixpkgs.nixlore.dev>
-References: <122166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mwoauth: remve restriction PyJWT < 2.0.0
+Date: Sat, 08 May 2021 09:51:37 +0000
+Message-ID: <122173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122166#issuecomment-835254658
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122173
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here, are some additional information
-```
-❯ which rust-size
-/nix/store/afaj4d2pmg0hskhv6kgy28lnygfgr5sq-cargo-binutils-0.3.3/bin/rust-size
-```
+ZHF: #122042
 
-but
-```
-❯ rust-size --help
-Failed to execute tool: size
-No such file or directory (os error 2)
-```
+According to an open PR on their github the library is compatible with PyJWT 2.0 (https://github.com/mediawiki-utilities/python-mwoauth/pull/43)
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122173
+base-commit: dcd94626c0cee5172538cb1df85677d18f3fefd2
