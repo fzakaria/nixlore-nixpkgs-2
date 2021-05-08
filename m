@@ -1,27 +1,21 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atuin: init at 0.7.1
-Date: Sat, 08 May 2021 19:35:57 +0000
-Message-ID: <122169.rc628788075@nixpkgs.nixlore.dev>
-In-Reply-To: <122169.rc628786182@nixpkgs.nixlore.dev>
-References: <122169@nixpkgs.nixlore.dev> <122169.rc628786182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgbadger: init at 11.5
+Date: Sat, 08 May 2021 19:36:24 +0000
+Message-ID: <122222.rc628788125@nixpkgs.nixlore.dev>
+In-Reply-To: <122222.rc628778376@nixpkgs.nixlore.dev>
+References: <122222@nixpkgs.nixlore.dev> <122222.rc628778376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122169#discussion_r628788075
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122222#discussion_r628788125
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/atuin/default.nix b/pkgs/tools/misc/atuin/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-JmSnOQJ2rQQZaenn8FWM5LYtSDsOkBGloX8PoX9nT70=";
-> +  };
-> +
-> +  cargoSha256 = "0j65njw67737w4f3l8d8yiq370qlczrjhnli3z1kfsjpdh5yhw11";
-> +
-> +  meta = with lib; {
-> +    description = "Magical shell history";
+> diff --git a/pkgs/tools/misc/pgbadger/default.nix b/pkgs/tools/misc/pgbadger/default.nix
+> @@ -0,0 +1,35 @@
+> +{ lib, perlPackages, buildPerlPackage, fetchFromGitHub, which, bzip2 }:
+> +buildPerlPackage rec {
+> +    pname = "pgbadger";
 
-I've just copied the official description :)
+I'm surprised the editorconfig check didn't catch this.
