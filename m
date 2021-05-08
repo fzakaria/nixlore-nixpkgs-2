@@ -1,15 +1,32 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.gi-gtk-declarative: loosen haskell-gi version bound
-Date: Sat, 08 May 2021 20:18:07 +0000
-Message-ID: <122233.c835497120@nixpkgs.nixlore.dev>
-In-Reply-To: <122233@nixpkgs.nixlore.dev>
-References: <122233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] phpc(bf|s): 3.5.8 -> 3.6.0
+Date: Sat, 08 May 2021 20:19:28 +0000
+Message-ID: <122236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122233#issuecomment-835497120
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122236
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be plenty of time to merge `haskell-updates` before branch off although I guess the feedback cycle is a bit suboptimal in the trunk jobset :/
+###### Motivation for this change
+Important fixes for PHP 8.0 syntax
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122236
+base-commit: 9d469535dfa2d7de9ac68ee8be65b4b802d48ffc
