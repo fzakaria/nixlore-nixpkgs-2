@@ -1,26 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/testing: Switch from black to pyflakes
-Date: Sat, 08 May 2021 16:02:41 +0000
-Message-ID: <122201.rc628767017@nixpkgs.nixlore.dev>
-In-Reply-To: <122201.rc628766691@nixpkgs.nixlore.dev>
-References: <122201@nixpkgs.nixlore.dev> <122201.rc628766691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskell.packages: move platform specific overrides into own configuration files
+Date: Sat, 08 May 2021 16:03:13 +0000
+Message-ID: <122186.c835413044@nixpkgs.nixlore.dev>
+In-Reply-To: <122186@nixpkgs.nixlore.dev>
+References: <122186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201#discussion_r628767017
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122186#issuecomment-835413044
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
-> @@ -161,7 +161,12 @@ rec {
->  
->              echo -n "$testScript" > $out/test-script
->              ${lib.optionalString (!skipLint) ''
-> -              ${python3Packages.pyflakes}/bin/pyflakes $out/test-script
-> +              ( # Define the variables
-> +                echo "def testScript(subtest, start_all, ${lib.concatStringsSep ", " nodeNames}):"
+I'd appreciate if someone could review this changes in depth. I've looked over it already, but it's easy to miss stuff when doing refactors like this. I know it's tedious and I'd be very grateful :)
 
-We need to do something. Defining them as variables might also work, but a linter may think too much of those variables.
-
-We'll see. It doesn't alter the final script, so it can only cause a false error in the linter.
+Also I've confirmed that  e8ac57e does not change a single outpath (using [nix-env-diff](https://github.com/openlab-aux/vuizvui/blob/master/pkgs/sternenseemann/rust/nix-env-diff.rs#L100)).
