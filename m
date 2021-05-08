@@ -1,35 +1,32 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xine-ui: unbreak
-Date: Sat, 08 May 2021 03:26:29 +0000
-Message-ID: <122149.c835043727@nixpkgs.nixlore.dev>
-In-Reply-To: <122149@nixpkgs.nixlore.dev>
-References: <122149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.12 -> 0.0.16
+Date: Sat, 08 May 2021 03:32:00 +0000
+Message-ID: <122140.c835047460@nixpkgs.nixlore.dev>
+In-Reply-To: <122140@nixpkgs.nixlore.dev>
+References: <122140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122149#issuecomment-835043727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122140#issuecomment-835047460
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122149` at 8c8f85e2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 122140` at 65f95573 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+  1 package built successfully:
 
-- dvdstyler <https://gist.github.com/90f651d207f09576fbb3d084371fa28d>
-- xine-ui <https://gist.github.com/d61933a81e0adf6deac8114182b1b5e7>
+- rpcs3
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+  1 suggestion:
 
---------
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-Result of `nixpkgs-review pr 122149` at 8c8f85e2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
 
-  2 packages failed to build:
-
-- dvdstyler <https://gist.github.com/6a5bd3616f331d917bd777b5a84e9768>
-- xine-ui <https://gist.github.com/3d0fa8b2efef8e06df78c70fdd67733d>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Near pkgs/misc/emulators/rpcs3/default.nix:51:5:
+```
+   |
+51 |     license = licenses.gpl2;
+   |     ^
+```
