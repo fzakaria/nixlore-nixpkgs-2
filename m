@@ -1,55 +1,23 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document how to use cargo-binutils ?
-Date: Sat, 08 May 2021 09:32:57 +0000
-Message-ID: <122166.c835244648@nixpkgs.nixlore.dev>
-In-Reply-To: <122166@nixpkgs.nixlore.dev>
-References: <122166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustPlatform.buildRustPackage: support direct use of Cargo.lock
+Date: Sat, 08 May 2021 09:36:55 +0000
+Message-ID: <122158.rc628728196@nixpkgs.nixlore.dev>
+In-Reply-To: <122158.rc628712660@nixpkgs.nixlore.dev>
+References: <122158@nixpkgs.nixlore.dev> <122158.rc628712660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122166#issuecomment-835244648
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122158#discussion_r628728196
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your quick answer!
-```
-❯ cargo version
-cargo 1.49.0
-```
-Here is how my shell.nix looks like
-```
-{ pkgs ? import <nixpkgs> { } }:
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -55,19 +57,21 @@
+>  , buildAndTestSubdir ? null
+>  , ... } @ args:
+>  
+> -assert cargoVendorDir == null -> !(cargoSha256 == "" && cargoHash == "");
+> +assert cargoVendorDir == null && cargoLock == null -> !(cargoSha256 == "" && cargoHash == "");
 
-with pkgs;
-
-let
-  # define packages to install with special handling for OSX
-  shellBasePackages = [
-    cargo-binutils
-    openocd
-    rustc
-    cargo
-    rustfmt
-    clippy
-    minicom
-    gcc-arm-embedded
-  ];
-
-  shellBuildInputs = shellBasePackages ++ lib.optional stdenv.isLinux inotify-tools
-    ++ lib.optionals stdenv.isDarwin
-    (with darwin.apple_sdk.frameworks; [ CoreFoundation CoreServices ]);
-
-  # define shell startup command
-  shellHooks = ''
-  '';
-
-in
-
-mkShell
-{
-  buildInputs = shellBuildInputs;
-  shellHook = shellHooks;
-  RUST_SRC_PATH = "${pkgs.rust.packages.stable.rustPlatform.rustLibSrc}";
-}
-```
+Fixed.
