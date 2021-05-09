@@ -1,30 +1,51 @@
-From: "fortuneteller2k" <lythe1107@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cryptodev: mark broken for kernels < 4.10 on aarch64
-Date: Sun, 09 May 2021 01:03:05 +0000
-Message-ID: <122281.patch.adc2c01a1625@nixpkgs.nixlore.dev>
-In-Reply-To: <122281@nixpkgs.nixlore.dev>
-References: <122281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/docker-tools*: enable linting
+Date: Sun, 09 May 2021 01:03:22 +0000
+Message-ID: <122282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122281/commits/adc2c01a16251cb16d8d8ae1c1f7b5af32741300
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122282
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/cryptodev/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Annoyed with the interference of the python formatting of
+generated code (see #72964), I took matters into my own hands
+as maintainer of dockerTools.
 
-diff --git a/pkgs/os-specific/linux/cryptodev/default.nix b/pkgs/os-specific/linux/cryptodev/default.nix
-index f09679ba2128..cff45fd84bcd 100644
---- a/pkgs/os-specific/linux/cryptodev/default.nix
-+++ b/pkgs/os-specific/linux/cryptodev/default.nix
-@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
-     homepage = "http://cryptodev-linux.org/";
-     maintainers = with lib.maintainers; [ fortuneteller2k ];
-     license = lib.licenses.gpl2Plus;
-+    broken = kernel.kernelOlder "4.10" && stdenv.hostPlatform.isAarch64;
-     platforms = lib.platforms.linux;
-   };
- }
+Afterwards, I've created a PR, hoping to unstuck the discussion.
+
+@aszlig took notice and thanks to his python ecosystem knowledge,
+the testing efforts of @blaggacao and @Ma27, and a sense of
+shared suffering and comraderie we were able to change the
+situation for the better in #122201.
+
+Now, we have a proper linter that actually helps contributors,
+so it's time to turn it back on again.
+
+I'm glad we could make it happen this quickly!
+
+Thanks!
+
+This reverts commit 4035049af3e45554ffc4d8b4c30fd43ae9cd328a.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122282
+base-commit: 36c5cea0f6af3c86af3933da4c74e038a7b63569
