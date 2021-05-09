@@ -1,39 +1,43 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jmol: 14.31.36 -> 14.31.38
-Date: Sun, 09 May 2021 21:17:12 +0000
-Message-ID: <122391.patch.4ff0c782a386@nixpkgs.nixlore.dev>
-In-Reply-To: <122391@nixpkgs.nixlore.dev>
-References: <122391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.androidtv: 0.0.58 -> 0.0.59
+Date: Sun, 09 May 2021 21:20:00 +0000
+Message-ID: <122388.c835892900@nixpkgs.nixlore.dev>
+In-Reply-To: <122388@nixpkgs.nixlore.dev>
+References: <122388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122391/commits/4ff0c782a386084c1befd5d1882fa3a2bffb673e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122388#issuecomment-835892900
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/jmol/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 122388` at 4ee3a9c0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/chemistry/jmol/default.nix b/pkgs/applications/science/chemistry/jmol/default.nix
-index 2da5a070ee89..d8f7bd5eb552 100644
---- a/pkgs/applications/science/chemistry/jmol/default.nix
-+++ b/pkgs/applications/science/chemistry/jmol/default.nix
-@@ -17,14 +17,14 @@ let
-   };
- in
- stdenv.mkDerivation rec {
--  version = "14.31.36";
-+  version = "14.31.38";
-   pname = "jmol";
- 
-   src = let
-     baseVersion = "${lib.versions.major version}.${lib.versions.minor version}";
-   in fetchurl {
-     url = "mirror://sourceforge/jmol/Jmol/Version%20${baseVersion}/Jmol%20${version}/Jmol-${version}-binary.tar.gz";
--    sha256 = "sha256-YwXgRRUZ75l1ZptscsZae2mwkRkYXJeWSrPvw+R6TkI=";
-+    sha256 = "sha256-yXJ1KtTH3bi24GFiVXu8zzQkreDkqbCxgm7fVoSJepg=";
-   };
- 
-   patchPhase = ''
+  1 package failed to build:
+
+- home-assistant <https://gist.github.com/ec7615f235051ee1e4dc881f908f8e73>
+
+  2 packages built successfully:
+
+- python38Packages.androidtv
+- python39Packages.androidtv
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 122388` at 4ee3a9c0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant <https://gist.github.com/b23407ef25fb56a821395ee3cde74e24>
+
+  2 packages built successfully:
+
+- python38Packages.androidtv
+- python39Packages.androidtv
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
