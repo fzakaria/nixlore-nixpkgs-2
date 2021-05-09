@@ -1,30 +1,90 @@
-From: "onixie" <onixie@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multus-cni: init at 3.7.1
-Date: Sun, 09 May 2021 15:53:04 +0000
-Message-ID: <122157.rc628908694@nixpkgs.nixlore.dev>
-In-Reply-To: <122157.rc628795510@nixpkgs.nixlore.dev>
-References: <122157@nixpkgs.nixlore.dev> <122157.rc628795510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.random2: fix build
+Date: Sun, 09 May 2021 15:55:28 +0000
+Message-ID: <122358.c835833311@nixpkgs.nixlore.dev>
+In-Reply-To: <122358@nixpkgs.nixlore.dev>
+References: <122358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122157#discussion_r628908694
-X-GitHub-Login: onixie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122358#issuecomment-835833311
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/multus-cni/default.nix b/pkgs/applications/networking/cluster/multus-cni/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  ];
-> +
-> +  preInstall = ''
-> +      mv $GOPATH/bin/cmd $GOPATH/bin/multus
-> +  '';
-> +
-> +  vendorSha256 = null;
-> +  doCheck = false;
+Result of `nixpkgs-review pr 122358` at 6c156950 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The test suite from multus-cni assumes an existing k8s cluster ready at local. This assumption does not always hold  especially when we can only build the package, such as using nixops in a non-nixos linux distro.
+  1 package marked as broken and skipped:
 
-BTW, I've been verifying multus-cni (although the master rev) in a real use case for 1+ years in a project.
-https://github.com/onixie/nikops/blob/master/src/addons/multus-cni.nix
+- libsForQt512.kpat
+
+  7 packages built successfully:
+
+- freecell-solver
+- gnome.aisleriot
+- libsForQt5.kpat (libsForQt515.kpat ,plasma5Packages.kpat)
+- libsForQt514.kpat
+- pysolfc
+- python38Packages.random2
+- python39Packages.random2
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/random2/default.nix:26:3:
+```
+   |
+26 |   meta = with lib; {
+   |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/python-modules/random2/default.nix:20:5:
+```
+   |
+20 |     (fetchpatch {
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 122358` at 6c156950 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- libsForQt512.kpat
+
+  7 packages built successfully:
+
+- freecell-solver
+- gnome.aisleriot
+- libsForQt5.kpat (libsForQt515.kpat ,plasma5Packages.kpat)
+- libsForQt514.kpat
+- pysolfc
+- python38Packages.random2
+- python39Packages.random2
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/python-modules/random2/default.nix:20:5:
+```
+   |
+20 |     (fetchpatch {
+   |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/random2/default.nix:26:3:
+```
+   |
+26 |   meta = with lib; {
+   |   ^
+```
