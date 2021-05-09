@@ -1,17 +1,23 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sd_image_raspberrypi4: Remove, as planned initially
-Date: Sun, 09 May 2021 18:38:14 +0000
-Message-ID: <121834.c835860610@nixpkgs.nixlore.dev>
-In-Reply-To: <121834@nixpkgs.nixlore.dev>
-References: <121834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] init nimbo at 0.2.4
+Date: Sun, 09 May 2021 18:41:29 +0000
+Message-ID: <121633.r655103572@nixpkgs.nixlore.dev>
+In-Reply-To: <121633@nixpkgs.nixlore.dev>
+References: <121633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121834#issuecomment-835860610
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121633#pullrequestreview-655103572
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well... I'll stay confused forever as to why. Good to have confirmation that USB works on the newer revisions *too* now.
+Approved.
 
-This was the last issue to be solved, really.
+LGTM
+
+Result of nixpkgs-review pr 121633 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- nimbo
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
