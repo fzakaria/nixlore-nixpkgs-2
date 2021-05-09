@@ -1,32 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytube: 10.7.2 -> 10.8.0
-Date: Sun, 09 May 2021 08:48:16 +0000
-Message-ID: <122314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytube: 10.7.2 -> 10.8.0
+Date: Sun, 09 May 2021 08:48:17 +0000
+Message-ID: <122314.patch.8f1e52e08fd6@nixpkgs.nixlore.dev>
+In-Reply-To: <122314@nixpkgs.nixlore.dev>
+References: <122314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122314/commits/8f1e52e08fd6033a2baeb5cc084b5f87f4b65251
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://github.com/pytube/pytube/releases/tag/v10.8.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122314
-base-commit: d3ed0f5028bf29c1ccee82bb815deaf40d337a51
+ pkgs/development/python-modules/pytube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytube/default.nix b/pkgs/development/python-modules/pytube/default.nix
+index 8bcfa8b6c7d9..280acef4f4c6 100644
+--- a/pkgs/development/python-modules/pytube/default.nix
++++ b/pkgs/development/python-modules/pytube/default.nix
+@@ -7,7 +7,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytube";
+-  version = "10.7.2";
++  version = "10.8.0";
+ 
+   disabled = pythonOlder "3.6";
+ 
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+     owner = "pytube";
+     repo = "pytube";
+     rev = "v${version}";
+-    sha256 = "sha256-85pHzfQYyqwX8mQ5msIojM/0FSfeaC12KJw4mXmji3g=";
++    sha256 = "sha256-9E1NEG58Yps5JVnO0SAXfT37CzETSW8v5bVGCvJhlig=";
+   };
+ 
+   checkInputs = [
