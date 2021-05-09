@@ -1,25 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valentina: downgrade qt to 5.12
-Date: Sun, 09 May 2021 07:58:59 +0000
-Message-ID: <122211.c835734575@nixpkgs.nixlore.dev>
-In-Reply-To: <122211@nixpkgs.nixlore.dev>
-References: <122211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustPlatform.buildRustPackage: support direct use of Cargo.lock
+Date: Sun, 09 May 2021 08:00:23 +0000
+Message-ID: <122158.rc628852164@nixpkgs.nixlore.dev>
+In-Reply-To: <122158.rc628713210@nixpkgs.nixlore.dev>
+References: <122158@nixpkgs.nixlore.dev> <122158.rc628713210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122211#issuecomment-835734575
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122158#discussion_r628852164
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Support for late Qt versions doesn't landed in a stable release yet:
-> 
->     * [gitlab.com/smart-pattern/valentina/-/commit/3b728f10dae114ea76f97b5e75a775a9364bfb52](https://gitlab.com/smart-pattern/valentina/-/commit/3b728f10dae114ea76f97b5e75a775a9364bfb52)
-> 
->     * [gitlab.com/smart-pattern/valentina/-/commit/6864ddc1af63074b811a7c54fb9d37d0b141fa02](https://gitlab.com/smart-pattern/valentina/-/commit/6864ddc1af63074b811a7c54fb9d37d0b141fa02)
-> 
->     * [gitlab.com/smart-pattern/valentina/-/commit/6af9d104cdc9c9a2a008a0b5fca63d907c16a8f1](https://gitlab.com/smart-pattern/valentina/-/commit/6af9d104cdc9c9a2a008a0b5fca63d907c16a8f1)
-> 
-> 
+> diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+> @@ -0,0 +1,104 @@
+> +{ fetchgit, fetchurl, lib, runCommand }:
 
-How about adding these patches to the package and make it use `libsForQt5`?
+I think my latest changes should resolve this issue (if I understand it correctly). E.g. using the `rand` crate works, even though it is part of a workspace and uses other dependencies from the workspace (see the added tests).
