@@ -1,35 +1,38 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ipydatawidgets: unbreak
-Date: Sun, 09 May 2021 13:43:22 +0000
-Message-ID: <122345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ipydatawidgets: unbreak
+Date: Sun, 09 May 2021 13:43:23 +0000
+Message-ID: <122345.patch.18cb82a34c4e@nixpkgs.nixlore.dev>
+In-Reply-To: <122345@nixpkgs.nixlore.dev>
+References: <122345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122345/commits/18cb82a34c4ea9b066f8b5429b09e2c6237b843f
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #122042
-
-Package version has been bumped by: https://github.com/NixOS/nixpkgs/pull/117452
-
-New version fails during setup requiring npm. It didn't seem trivial to get rid of the npm requirement.
-Nothing depends on this package and last version worked fine, so I just downgraded the package. Is this allowed?
-
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122345
-base-commit: 6140a94f4ff248135cdf58a262df1d8cf1960f33
+ pkgs/development/python-modules/ipydatawidgets/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ipydatawidgets/default.nix b/pkgs/development/python-modules/ipydatawidgets/default.nix
+index a0efa9b575db..e6e1e605cca5 100644
+--- a/pkgs/development/python-modules/ipydatawidgets/default.nix
++++ b/pkgs/development/python-modules/ipydatawidgets/default.nix
+@@ -13,13 +13,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "ipydatawidgets";
+-  version = "4.2.0";
++  version = "4.1.0";
+ 
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "d0e4b58b59b508165e8562b8f5d1dbfcd739855847ec0477bd9185a5e9b7c5bc";
++    sha256 = "d9f94828c11e3b40350fb14a02e027f42670a7c372bcb30db18d552dcfab7c01";
+   };
+ 
+   propagatedBuildInputs = [
