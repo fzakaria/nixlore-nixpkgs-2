@@ -1,35 +1,64 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tremor-rs: build on darwin
-Date: Sun, 09 May 2021 18:01:03 +0000
-Message-ID: <122371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tremor-rs: build on darwin
+Date: Sun, 09 May 2021 18:01:04 +0000
+Message-ID: <122371.patch.e28009cef50f@nixpkgs.nixlore.dev>
+In-Reply-To: <122371@nixpkgs.nixlore.dev>
+References: <122371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122371/commits/e28009cef50fa4180fa87b348cca9afe160737f6
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Appears to work fine on Darwin with the usual tweaks. Probably also works on aarch64-{linux,darwin}?
-
-cc @humancalico, sorry I didn't get around to this sooner. 🙂
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122371
-base-commit: d9e8a89085cf65c12448d7f82b63364042e60af3
+ pkgs/tools/misc/tremor-rs/default.nix | 7 ++++---
+ pkgs/top-level/all-packages.nix       | 4 +++-
+ 2 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/tremor-rs/default.nix b/pkgs/tools/misc/tremor-rs/default.nix
+index 73640de76bff..92bbfdb4defb 100644
+--- a/pkgs/tools/misc/tremor-rs/default.nix
++++ b/pkgs/tools/misc/tremor-rs/default.nix
+@@ -1,5 +1,5 @@
+ { lib, rustPlatform, pkg-config, cmake, llvmPackages, openssl, fetchFromGitHub
+-, installShellFiles }:
++, installShellFiles, stdenv, Security, libiconv }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tremor";
+@@ -16,7 +16,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   nativeBuildInputs = [ cmake pkg-config installShellFiles ];
+ 
+-  buildInputs = [ openssl ];
++  buildInputs = [ openssl ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security libiconv ];
+ 
+   # TODO export TREMOR_PATH($out/lib) variable
+   postInstall = ''
+@@ -40,7 +41,7 @@ rustPlatform.buildRustPackage rec {
+     description = "Early stage event processing system for unstructured data with rich support for structural pattern matching, filtering and transformation";
+     homepage = "https://www.tremor.rs/";
+     license = licenses.asl20;
+-    platforms = [ "x86_64-linux" ];
++    platforms = platforms.x86_64;
+     maintainers = with maintainers; [ humancalico ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3fd58e1adac9..3eaf1d09612b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9454,7 +9454,9 @@ in
+ 
+   tre = callPackage ../development/libraries/tre { };
+ 
+-  tremor-rs = callPackage ../tools/misc/tremor-rs { };
++  tremor-rs = callPackage ../tools/misc/tremor-rs {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
+   ts = callPackage ../tools/system/ts { };
+ 
