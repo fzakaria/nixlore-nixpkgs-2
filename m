@@ -1,42 +1,43 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffsend: 0.2.71 -> 0.2.72
-Date: Sun, 09 May 2021 14:56:52 +0000
-Message-ID: <122355.patch.3f8e2f06d276@nixpkgs.nixlore.dev>
-In-Reply-To: <122355@nixpkgs.nixlore.dev>
-References: <122355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sndio: 1.7.0 -> 1.8.0
+Date: Sun, 09 May 2021 14:56:56 +0000
+Message-ID: <122352.c835822825@nixpkgs.nixlore.dev>
+In-Reply-To: <122352@nixpkgs.nixlore.dev>
+References: <122352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122355/commits/3f8e2f06d27615d3e37d2f7b58573b9fbea11c9e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122352#issuecomment-835822825
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ffsend/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 122352` at 2ca60608 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/ffsend/default.nix b/pkgs/tools/misc/ffsend/default.nix
-index 75e1084e0bda..aea480ac0464 100644
---- a/pkgs/tools/misc/ffsend/default.nix
-+++ b/pkgs/tools/misc/ffsend/default.nix
-@@ -17,16 +17,16 @@ with rustPlatform;
- 
- buildRustPackage rec {
-   pname = "ffsend";
--  version = "0.2.71";
-+  version = "0.2.72";
- 
-   src = fetchFromGitLab {
-     owner = "timvisee";
-     repo = "ffsend";
-     rev = "v${version}";
--    sha256 = "sha256-dXFnM8085XVzUwk1e3SoO+O+z9lJ40htJzHBGRQ95XY=";
-+    sha256 = "sha256-YEmEaf0ob2ulmQghwDYi0RtGuTdRHCoLdPnuVjxvlxE=";
-   };
- 
--  cargoSha256 = "sha256-VwxIH/n1DjZsMOLAREclqanb4q7QEOZ35KWWciyrnyQ=";
-+  cargoSha256 = "sha256-mcWQzfMc2cJjp0EFcfG7SAM70ItwEC/N13UDiRiI3ys=";
- 
-   nativeBuildInputs = [ cmake pkg-config installShellFiles ];
-   buildInputs =
+  2 packages failed to build:
+
+- yuzu-ea <https://gist.github.com/5bb421e5f4de6e1e6ad8321a247fb738>
+- yuzu-mainline <https://gist.github.com/280f2020136564dba850ba9283b6768f>
+
+  3 packages built successfully:
+
+- aucatctl
+- sndio
+- waybar
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 122352` at 2ca60608 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built successfully:
+
+- aucatctl
+- lutris
+- lutris-free
+- sndio
+- waybar
+- yuzu-ea
+- yuzu-mainline
