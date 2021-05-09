@@ -1,27 +1,15 @@
-From: "davegallant" <davegallant@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] awscli2: 2.1.35 -> 2.2.1
-Date: Sun, 09 May 2021 16:20:47 +0000
-Message-ID: <121643.rc628911945@nixpkgs.nixlore.dev>
-In-Reply-To: <121643.rc628785109@nixpkgs.nixlore.dev>
-References: <121643@nixpkgs.nixlore.dev> <121643.rc628785109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Kernels 2021-05-09
+Date: Sun, 09 May 2021 17:00:52 +0000
+Message-ID: <121901.c835844169@nixpkgs.nixlore.dev>
+In-Reply-To: <121901@nixpkgs.nixlore.dev>
+References: <121901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121643#discussion_r628911945
-X-GitHub-Login: davegallant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121901#issuecomment-835844169
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  dontUseCmakeConfigure = true;
-> +
-> +  postPatch = ''
-> +    export PATH="${gcc10}/bin:$PATH"
-> +  '';
-> +
-> +  # Unable to import test module
-> +  doCheck = false;
-
-Opened an issue: https://github.com/awslabs/aws-crt-python/issues/281
+@ofborg test kernel-latest kernel-lts latestKernel.login latestKernel.hardened
