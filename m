@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.twilio: unbreak
-Date: Sun, 09 May 2021 18:29:34 +0000
-Message-ID: <122349.rc628926174@nixpkgs.nixlore.dev>
-In-Reply-To: <122349.rc628923022@nixpkgs.nixlore.dev>
-References: <122349@nixpkgs.nixlore.dev> <122349.rc628923022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3status-rust: 0.14.7 -> 0.20.0
+Date: Sun, 09 May 2021 18:37:35 +0000
+Message-ID: <122366.merged.1620585455@nixpkgs.nixlore.dev>
+In-Reply-To: <122366@nixpkgs.nixlore.dev>
+References: <122366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122349#discussion_r628926174
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122366
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/twilio/default.nix b/pkgs/development/python-modules/twilio/default.nix
-> @@ -22,6 +22,15 @@ buildPythonPackage rec {
->      sha256 = "sha256-vVJuuPxVyOqnplPYrjCjIm5IyIFZvsCMoDLrrHpHK+4=";
->    };
->  
-> +  # Remove overly strict version contraints
-> +  prePatch = ''
-> +    substituteInPlace setup.py --replace \
-> +      "PyJWT == 1.7.1" "PyJWT"
-
-Yea, upstream will need to properly support this
+Merged into master as f0e9599f93f194b713d3bcf8c36cae9ffbeb0cea.
