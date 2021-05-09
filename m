@@ -1,19 +1,25 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: eukleides: (How) is mktexlsr(.pl) in texlive supposed to be invoked?
-Date: Sun, 09 May 2021 09:30:23 +0000
-Message-ID: <122118.c835763563@nixpkgs.nixlore.dev>
-In-Reply-To: <122118@nixpkgs.nixlore.dev>
-References: <122118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.Frames-streamly: fix build
+Date: Sun, 09 May 2021 09:31:33 +0000
+Message-ID: <122227.rc628863129@nixpkgs.nixlore.dev>
+In-Reply-To: <122227.rc628792255@nixpkgs.nixlore.dev>
+References: <122227@nixpkgs.nixlore.dev> <122227.rc628792255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122118#issuecomment-835763563
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122227#discussion_r628863129
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, [auctex](https://github.com/NixOS/nixpkgs/blob/cf395160355536ee699161fded986cfc1b9a585d/pkgs/tools/typesetting/tex/auctex/default.nix) and [noweb](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/literate-programming/noweb/default.nix) are existing packages which provide LaTeX packages on the side. They both divert the TeX files to the `tex` output, and set `passthru.tlType`, `passthru.pkgs` as Dmitry said. Then users will be able to do `texlive.combine { inherit (texlive) scheme-small; inherit eukleides; }` to use it.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1901,4 +1901,13 @@ self: super: {
+> 
+>    phonetic-languages-phonetics-basics = appendPatch super.phonetic-languages-phonetics-basics ./patches/phonetic-languages-phonetics-basics-haddock.patch;
+> 
+> +  Frames-streamly = overrideCabal (super.Frames-streamly.override { relude = super.relude_1_0_0_1; }) (drv: {
+> +    # https://github.com/adamConnerSax/Frames-streamly/issues/1
+> +    patchPhase = ''
+> +cat > example_data/acs100k.csv <<EOT
 
-See also https://nixos.org/manual/nixpkgs/unstable/#sec-language-texlive-custom-packages
-
-If the LaTeX package is needed at build time, then you probably need to set `TEXINPUTS=$tex/...:$TEXINPUTS` manually.
+could be an option, but there are no tags/releases on github and full file is several MB so thought a 2-line version would do
