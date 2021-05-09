@@ -1,66 +1,75 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] python3.pkgs.watchgod: init at 0.0.7
-Date: Sun, 09 May 2021 15:57:07 +0000
-Message-ID: <122364.patch.b66421bc0036@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] opsdroid: init at 0.22.0
+Date: Sun, 09 May 2021 15:57:08 +0000
+Message-ID: <122364.patch.a5a0671ba166@nixpkgs.nixlore.dev>
 In-Reply-To: <122364@nixpkgs.nixlore.dev>
 References: <122364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122364/commits/b66421bc0036f0d9f1cb6373df1a890a93c9aa95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122364/commits/a5a0671ba16681879ee5ea164e2a6312617eef69
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/watchgod/default.nix       | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/watchgod/default.nix
+ .../networking/opsdroid/default.nix           | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/networking/opsdroid/default.nix
 
-diff --git a/pkgs/development/python-modules/watchgod/default.nix b/pkgs/development/python-modules/watchgod/default.nix
+diff --git a/pkgs/applications/networking/opsdroid/default.nix b/pkgs/applications/networking/opsdroid/default.nix
 new file mode 100644
-index 000000000000..5bb842586422
+index 000000000000..c007144ac48e
 --- /dev/null
-+++ b/pkgs/development/python-modules/watchgod/default.nix
-@@ -0,0 +1,27 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
++++ b/pkgs/applications/networking/opsdroid/default.nix
+@@ -0,0 +1,36 @@
++{ lib, fetchFromGitHub, python3Packages }:
 +
-+buildPythonPackage rec {
-+  pname = "watchgod";
-+  version = "0.7";
++python3Packages.buildPythonPackage rec {
++  pname = "opsdroid";
++  version = "0.22.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0aagm0n5fkpzdsfgl0r21gkz5qaicgq3f4rqz2fdvsgbn1i0s528";
++  src = fetchFromGitHub {
++    owner = "opsdroid";
++    repo = "opsdroid";
++    rev = "v${version}";
++    sha256 = "003gpzdjfz2jrwx2bkkd1k2mr7yjpaw5s7fy5l0hw72f9zimznd0";
 +  };
 +
-+  # no tests in release
++  disabled = !python3Packages.isPy3k;
++
++  # tests folder is not included in release
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "watchgod" ];
++  propagatedBuildInputs = with python3Packages; [
++    click Babel opsdroid_get_image_size slackclient webexteamssdk bleach
++    parse emoji puremagic yamale nbformat websockets pycron nbconvert
++    aiohttp matrix-api-async aioredis aiosqlite arrow pyyaml motor regex
++    mattermostdriver setuptools voluptuous ibm-watson tailer multidict
++    watchgod get-video-properties appdirs bitstring matrix-nio
++  ];
++
++  passthru.python = python3Packages.python;
 +
 +  meta = with lib; {
-+    description = "Simple, modern file watching and code reload in python";
-+    homepage = "https://github.com/samuelcolvin/watchgod";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ globin ];
++    description = "An open source chat-ops bot framework";
++    homepage = "https://opsdroid.dev";
++    maintainers = with maintainers; [ fpletz globin willibutz lheckemann ];
++    license = licenses.asl20;
++    platforms = platforms.unix;
 +  };
-+
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a733862f2427..075f69c7d0d8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8592,6 +8592,8 @@ in {
-     inherit (pkgs.darwin.apple_sdk.frameworks) CoreServices;
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 213a08f31e02..49f96c5a2692 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24977,6 +24977,8 @@ in
  
-+  watchgod = callPackage ../development/python-modules/watchgod { };
+   openshift = callPackage ../applications/networking/cluster/openshift { };
+ 
++  opsdroid = callPackage ../applications/networking/opsdroid { };
 +
-   waterfurnace = callPackage ../development/python-modules/waterfurnace { };
+   oroborus = callPackage ../applications/window-managers/oroborus {};
  
-   WazeRouteCalculator = callPackage ../development/python-modules/WazeRouteCalculator { };
+   osm2pgsql = callPackage ../tools/misc/osm2pgsql { };
