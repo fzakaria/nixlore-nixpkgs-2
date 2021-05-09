@@ -1,61 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.bpftrace: 0.12.0 -> 0.12.1
-Date: Sun, 09 May 2021 13:22:57 +0000
-Message-ID: <122326.c835807395@nixpkgs.nixlore.dev>
-In-Reply-To: <122326@nixpkgs.nixlore.dev>
-References: <122326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mariadb: 10.5.8 -> 10.5.10
+Date: Sun, 09 May 2021 13:25:45 +0000
+Message-ID: <122132.c835807818@nixpkgs.nixlore.dev>
+In-Reply-To: <122132@nixpkgs.nixlore.dev>
+References: <122132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122326#issuecomment-835807395
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122132#issuecomment-835807818
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122326` at 61e0000f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages marked as broken and skipped:
-
-- linuxPackages-libre.bpftrace
-- linuxPackages_hardkernel_4_14.bpftrace
-- linuxPackages_hardkernel_latest.bpftrace
-- linuxPackages_latest-libre.bpftrace
-
-  13 packages built successfully:
-
-- linuxPackages.bpftrace (linuxPackages_5_10.bpftrace)
-- linuxPackages_4_14.bpftrace
-- linuxPackages_4_19.bpftrace
-- linuxPackages_4_4.bpftrace
-- linuxPackages_4_9.bpftrace
-- linuxPackages_5_11.bpftrace (linuxPackages_latest.bpftrace)
-- linuxPackages_5_4.bpftrace
-- linuxPackages_hardened.bpftrace
-- linuxPackages_latest_hardened.bpftrace
-- linuxPackages_lqx.bpftrace
-- linuxPackages_testing_bcachefs.bpftrace
-- linuxPackages_xanmod.bpftrace
-- linuxPackages_zen.bpftrace
-
-  2 suggestions:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-llvm is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/os-specific/linux/bpftrace/default.nix:18:3:
+Yes, needed remove symlink loop.
 ```
-   |
-18 |   buildInputs = with llvmPackages;
-   |   ^
+l ./result/lib/galera/
+того 1,8M
+dr-xr-xr-x 2 root root    4 янв  1  1970 .
+dr-xr-xr-x 5 root root    5 янв  1  1970 ..
+lrwxrwxrwx 1 root root    1 янв  1  1970 galera -> .
+-r-xr-xr-x 1 root root 3,0M янв  1  1970 libgalera_smm.so
 ```
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/os-specific/linux/bpftrace/default.nix:31:3:
+after patch:
 ```
-   |
-31 |   patchPhase = ''
-   |   ^
+l ./result/lib/galera
+итого 1,5K
+dr-xr-xr-x 2 root root  3 янв  1  1970 .
+dr-xr-xr-x 3 root root  4 янв  1  1970 ..
+lrwxrwxrwx 1 root root 19 янв  1  1970 libgalera_smm.so -> ../libgalera_smm.so
+
 ```
