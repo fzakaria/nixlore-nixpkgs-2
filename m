@@ -1,34 +1,34 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/testing: Switch from black to pyflakes
-Date: Sun, 09 May 2021 00:16:01 +0000
-Message-ID: <122201.r655029896@nixpkgs.nixlore.dev>
-In-Reply-To: <122201@nixpkgs.nixlore.dev>
-References: <122201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kronosnet: 1.20 -> 1.21
+Date: Sun, 09 May 2021 00:20:17 +0000
+Message-ID: <122276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122201#pullrequestreview-655029896
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122276
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+got a hash mismatch in  #121298
 
-~Don't merge yet, while aszlig is doing some final touches.~
+closes:  #121298
 
+###### Things done
 
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-#### General remarks
-
-- We improved over a dozen of test scripts
-- Most tests already passed linting, so this linter can hardly be a burden
-
-#### Testing
-
-With our manual testing, we should have covered all test scripts. Some test scripts were not testable because of failed dependencies or evaluation errors. This is ok, because the goal is to prevent _new_ bitrot and avoid surprises and small chores where possible.
-
-#### Conclusion
-
-This PR achieves the goal of https://github.com/NixOS/nixpkgs/issues/72964 with minimal disruption.
-
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122276
+base-commit: 7c4e0e3a90e099e0e171ba98440cdc59b60ac5c1
