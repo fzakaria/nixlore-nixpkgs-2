@@ -1,35 +1,31 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tuir: unbreak adding six dependency
-Date: Sun, 09 May 2021 07:37:24 +0000
-Message-ID: <122310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tuir: unbreak adding six dependency
+Date: Sun, 09 May 2021 07:37:25 +0000
+Message-ID: <122310.patch.16a600d29e03@nixpkgs.nixlore.dev>
+In-Reply-To: <122310@nixpkgs.nixlore.dev>
+References: <122310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122310/commits/16a600d29e03751e0a025bfc212f0621778013ab
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-
-add six as a dependency to let it build
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122310
-base-commit: 90c2fb1f2fd0ef3f0e453bc8cd6b28866e079aa0
+ pkgs/applications/misc/tuir/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/tuir/default.nix b/pkgs/applications/misc/tuir/default.nix
+index c086cdb9503b..fb1a85b1e491 100644
+--- a/pkgs/applications/misc/tuir/default.nix
++++ b/pkgs/applications/misc/tuir/default.nix
+@@ -21,7 +21,7 @@ buildPythonApplication rec {
+ 
+   checkInputs = [ coverage coveralls docopt mock pylint pytest vcrpy ];
+ 
+-  propagatedBuildInputs = [ beautifulsoup4 decorator kitchen requests ];
++  propagatedBuildInputs = [ beautifulsoup4 decorator kitchen requests six ];
+ 
+   meta = with lib; {
+     description = "Browse Reddit from your Terminal (fork of rtv)";
