@@ -1,19 +1,22 @@
-From: "nixinator" <nixinator@users.noreply.github.com>
+From: "julian1" <julian1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: 6.5 -> 6.6
-Date: Sun, 09 May 2021 00:39:35 +0000
-Message-ID: <119983.c835597269@nixpkgs.nixlore.dev>
-In-Reply-To: <119983@nixpkgs.nixlore.dev>
-References: <119983@nixpkgs.nixlore.dev>
+Subject: Re: GTK build broken referring to cairo-xlib under unknown circumstances
+Date: Sun, 09 May 2021 02:20:39 +0000
+Message-ID: <119841.c835633576@nixpkgs.nixlore.dev>
+In-Reply-To: <119841@nixpkgs.nixlore.dev>
+References: <119841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119983#issuecomment-835597269
-X-GitHub-Login: nixinator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119841#issuecomment-835633576
+X-GitHub-Login: julian1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gentoo patch it at https://gitweb.gentoo.org/repo/gentoo.git/commit/?id=4e848e1a42b49ba606f7e7bcf45ab97d09f1e57c
+Running in a container also. I needed,
 
-maybe 6.7 will be release before the end of ZFH, if not i'll patch it 6.6 for glibc2.68
+    config.environment.noXlibs = false;
+rather than,
 
-writing this here to keep track of it.
+    # config.environment.noXlibs = pkgs.lib.mkForce false;
+
+which goes into recursion.
