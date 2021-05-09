@@ -1,23 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] maintainers/scripts/haskell/hydra-report.hs: init
-Date: Sun, 09 May 2021 02:06:47 +0000
-Message-ID: <121713.c835628845@nixpkgs.nixlore.dev>
-In-Reply-To: <121713@nixpkgs.nixlore.dev>
-References: <121713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sd_image_raspberrypi4: Remove, as planned initially
+Date: Sun, 09 May 2021 02:45:57 +0000
+Message-ID: <121834.c835642526@nixpkgs.nixlore.dev>
+In-Reply-To: <121834@nixpkgs.nixlore.dev>
+References: <121834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121713#issuecomment-835628845
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121834#issuecomment-835642526
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for fixing this up.  It of course runs significantly faster for me now.
+While not related to *USB boot*, it looks like on rev 1.4 (e.g. the 8GB variant) the EEPROM may need to be updated fully for USB to work on the booted (from SD) system.
 
-I think this looks pretty good.  Probably ready for being merged?
-
-This definitely isn't something that important, but if I could make one suggestion, it would be to change the package names into a link instead of (or in addition to) the build status icons:
-
-![image](https://user-images.githubusercontent.com/64804/117558236-8497a800-b0b6-11eb-9246-ef0900817dd1.png)
-
-It wasn't immediately obvious that I could click on the build status icons to jump to the job on Hydra.  I think if the package name was instead a link, it would be more obvious that you can click on it.
+@bbqsrc updating the EEPROM firmware I assume should fix the issue when booting from SD and wanting to use a USB keyboard. Though maybe it *also* requires a fresh enough image with the modules PR merged.
