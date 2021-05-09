@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Update haskellPackages including a bump of Hackage and Stackage pin
-Date: Sun, 09 May 2021 01:17:04 +0000
-Message-ID: <122117.merged.1620523024@nixpkgs.nixlore.dev>
-In-Reply-To: <122117@nixpkgs.nixlore.dev>
-References: <122117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/docker-tools*: enable linting
+Date: Sun, 09 May 2021 01:19:02 +0000
+Message-ID: <122282.r655032529@nixpkgs.nixlore.dev>
+In-Reply-To: <122282@nixpkgs.nixlore.dev>
+References: <122282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122117
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122282#pullrequestreview-655032529
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ed0cff8ebd9b3eef74b610b88d142cdba488222.
+Approved.
+
+Reviewed-by: aszlig <aszlig@users.noreply.github.com>
