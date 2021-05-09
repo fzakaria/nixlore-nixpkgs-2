@@ -1,19 +1,20 @@
-From: "Gonzih" <Gonzih@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkerd: mark as broken
-Date: Sun, 09 May 2021 16:50:08 +0000
-Message-ID: <122341.r655095246@nixpkgs.nixlore.dev>
-In-Reply-To: <122341@nixpkgs.nixlore.dev>
-References: <122341@nixpkgs.nixlore.dev>
+Subject: timeline: add tests
+Date: Sun, 09 May 2021 16:51:14 +0000
+Message-ID: <122369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122341#pullrequestreview-655095246
-X-GitHub-Login: Gonzih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122369
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
 
-unlucky
+run tests with xvfb
 
-Reviewed-by: Gonzih <Gonzih@users.noreply.github.com>
+example: https://github.com/NixOS/nixpkgs/blob/b7e08de1e9e9a3e484fd8952151c59571e5c479c/pkgs/development/libraries/libdazzle/default.nix#L26-L28
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/122369
