@@ -1,34 +1,45 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python39Packages.random2: fix build
-Date: Sun, 09 May 2021 15:22:32 +0000
-Message-ID: <122358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python39Packages.random2: fix build
+Date: Sun, 09 May 2021 15:22:33 +0000
+Message-ID: <122358.patch.1e36af2854da@nixpkgs.nixlore.dev>
+In-Reply-To: <122358@nixpkgs.nixlore.dev>
+References: <122358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122358/commits/1e36af2854da5cb6ab48d1384c9985460c22d775
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nix-cache.s3.amazonaws.com/log/kjpv4iq3cc0gjjzhdj0128bq1nac47mj-python3.9-random2-1.0.1.drv
-ZHF: #122042
-Patch: https://github.com/strichter/random2/pull/3
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122358
-base-commit: 0899b830f88a4986ef03e5b922b7e3afac2c0fc6
+ pkgs/development/python-modules/random2/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/python-modules/random2/default.nix b/pkgs/development/python-modules/random2/default.nix
+index 6845a5707da7..cb84d32ef414 100644
+--- a/pkgs/development/python-modules/random2/default.nix
++++ b/pkgs/development/python-modules/random2/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , isPyPy
++, fetchpatch
+ }:
+ 
+ buildPythonPackage rec {
+@@ -15,6 +16,14 @@ buildPythonPackage rec {
+     sha256 = "34ad30aac341039872401595df9ab2c9dc36d0b7c077db1cea9ade430ed1c007";
+   };
+ 
++  patches = [
++    # Patch test suite for python >= 3.9
++    (fetchpatch {
++      url = "https://github.com/strichter/random2/pull/3/commits/1bac6355d9c65de847cc445d782c466778b94fbd.patch";
++      sha256 = "064137pg1ilv3f9r10123lqbqz45070jca8pjjyp6gpfd0yk74pi";
++    })
++  ];
++
+   meta = with lib; {
+     homepage = "http://pypi.python.org/pypi/random2";
+     description = "Python 3 compatible Python 2 `random` Module";
