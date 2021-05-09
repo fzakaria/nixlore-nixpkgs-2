@@ -1,35 +1,47 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pipx: 0.16.1.0 -> 0.16.2.1
-Date: Sun, 09 May 2021 13:17:02 +0000
-Message-ID: <122335.c835806495@nixpkgs.nixlore.dev>
-In-Reply-To: <122335@nixpkgs.nixlore.dev>
-References: <122335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mariadb: 10.5.8 -> 10.5.10
+Date: Sun, 09 May 2021 13:17:22 +0000
+Message-ID: <122132.c835806554@nixpkgs.nixlore.dev>
+In-Reply-To: <122132@nixpkgs.nixlore.dev>
+References: <122132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122335#issuecomment-835806495
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122132#issuecomment-835806554
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122335` at eced46fe run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@ajs124 check this small fix:
+```diff
+diff --git a/pkgs/servers/sql/mariadb/galera/default.nix b/pkgs/servers/sql/mariadb/galera/default.nix
+index 165b9216240..2b387db66cd 100644
+--- a/pkgs/servers/sql/mariadb/galera/default.nix
++++ b/pkgs/servers/sql/mariadb/galera/default.nix
+@@ -2,13 +2,7 @@
+ , asio, boost, check, openssl, cmake
+ }:
 
-  2 packages failed to build:
+-let
+-  galeraLibs = buildEnv {
+-    name = "galera-lib-inputs-united";
+-    paths = [ openssl.out boost check ];
+-  };
+-
+-in stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "mariadb-galera";
+   version = "26.4.8";
 
-- python38Packages.pipx <https://gist.github.com/1e7ab2db37990fc250165ede5ba4f4db>
-- python39Packages.pipx <https://gist.github.com/1238cfca92ede4864fede41d05edbe38>
+@@ -29,7 +23,8 @@ in stdenv.mkDerivation rec {
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+   postInstall = ''
+     # for backwards compatibility
+-    ln -s . $out/lib/galera
++    mkdir $out/lib/galera
++    ln -s $out/lib/libgalera_smm.so $out/lib/galera/libgalera_smm.so
+   '';
 
---------
+   meta = with lib; {
 
-Result of `nixpkgs-review pr 122335` at eced46fe run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python38Packages.pipx <https://gist.github.com/b81ac8155ed3a5dade0a7c235a293ab1>
-- python39Packages.pipx <https://gist.github.com/beb1836084396c59a582f1c7de4118a5>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+```
