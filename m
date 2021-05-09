@@ -1,15 +1,35 @@
-From: "snaar" <snaar@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: run-scaled no longer works
-Date: Sun, 09 May 2021 16:20:07 +0000
-Message-ID: <122159.c835837699@nixpkgs.nixlore.dev>
-In-Reply-To: <122159@nixpkgs.nixlore.dev>
-References: <122159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3status-rust: 0.14.7 -> 0.20.0
+Date: Sun, 09 May 2021 16:20:56 +0000
+Message-ID: <122366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122159#issuecomment-835837699
-X-GitHub-Login: snaar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122366
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! I assume this is for xpra maintainers first? Or is there preference to work around it in the run-scaled instead?
+###### Motivation for this change
+
+https://github.com/greshake/i3status-rust/releases/tag/v0.20.0.
+
+I will highlight the `maildir` feature that has now been made optional by default, which I have enabled for compatibility.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122366
+base-commit: 357e6b3560f008ac5b1974c9027ba78c4b277c6b
