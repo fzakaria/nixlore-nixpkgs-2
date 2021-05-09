@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rtl8812au: 5.6.4.2 -> 5.9.3.2
-Date: Sun, 09 May 2021 02:20:50 +0000
-Message-ID: <122188.rc628821872@nixpkgs.nixlore.dev>
+Date: Sun, 09 May 2021 02:21:16 +0000
+Message-ID: <122188.rc628821912@nixpkgs.nixlore.dev>
 In-Reply-To: <122188.rc628821288@nixpkgs.nixlore.dev>
 References: <122188@nixpkgs.nixlore.dev> <122188.rc628821288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122188#discussion_r628821872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122188#discussion_r628821912
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      maintainers = with maintainers; [ danielfullmer ];
 > +    broken = kernel.kernelOlder "4.10" || kernel.isHardened;
 
-4_4 and 4_9 were failing
+5.4 is newer than both of those
