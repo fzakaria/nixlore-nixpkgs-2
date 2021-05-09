@@ -1,28 +1,33 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Update haskellPackages
-Date: Sun, 09 May 2021 14:07:49 +0000
-Message-ID: <122286.c835814699@nixpkgs.nixlore.dev>
-In-Reply-To: <122286@nixpkgs.nixlore.dev>
-References: <122286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marwaita-manjaro: 1.8 -> 2.0
+Date: Sun, 09 May 2021 14:08:14 +0000
+Message-ID: <122351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122286#issuecomment-835814699
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122351
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay. This is going great! We have gained about 700 more working packages. :tada:.
+###### Motivation for this change
 
-* On x86-linux we are left with 20 to 30 build errors.
-* All those packages are not marked broken right now, because they do not fail itself but have a failing dependency.
-* The transitive broken script does not detect them because for the failing dependency there is no hydra job.
+Update to version [2.0](https://github.com/darkomarko42/Marwaita-manjaro/releases/tag/2.0)
 
-Until this point I am certain.
+###### Things done
 
-I looked into some of them and I have the feeling the biggest reason for this are packages that have license `unknown`. They seem to get a `hydra-platform = none` from hackage2nix.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-This is not a huge problem either way. In the worst case I just mark them manually broken.
-But I am not sure what the most principled way forward is. It strikes me as a bit weird anyways that we don‘t have jobs with `unknown` license but then we take no issue in building them for reverse dependencies?
-
-Any opinions?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122351
+base-commit: 2079edc74823a9cef1b69ce46537e9deeed6a5de
