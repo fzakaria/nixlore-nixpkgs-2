@@ -1,31 +1,47 @@
-From: "fortuneteller2k" <lythe1107@gmail.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chroma: update sha256
-Date: Sun, 09 May 2021 01:41:50 +0000
-Message-ID: <122285.patch.794f856c76c8@nixpkgs.nixlore.dev>
-In-Reply-To: <122285@nixpkgs.nixlore.dev>
-References: <122285@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/31] Update haskellPackages
+Date: Sun, 09 May 2021 01:42:40 +0000
+Message-ID: <122286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122285/commits/794f856c76c89a7cf9664bfd7ec028667b3bc999
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122286
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/chroma/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### This Merge
 
-diff --git a/pkgs/tools/text/chroma/default.nix b/pkgs/tools/text/chroma/default.nix
-index 388d9b922732..6511d2dcdbb3 100644
---- a/pkgs/tools/text/chroma/default.nix
-+++ b/pkgs/tools/text/chroma/default.nix
-@@ -8,7 +8,7 @@ buildGoModule rec {
-     owner  = "alecthomas";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "0zzk4wcjgxa9lsx8kwpmxvcw67f2fr7ai37jxmdahnws0ai2c2f7";
-+    sha256 = "sha256-+4UaQrJh3PBf68rlW1lOEyEVw3vWxfc+Casa5+H8F9A=";
-     leaveDotGit = true;
-   };
- 
+This is the regularly happening merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually build and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates.
+
+I will aim to merge this PR **until 2021-05-14**. If I can merge it earlier, there might be successor PRs in that time window. As part of our rotation @cdepillabout will continue these merges from 2021-05-15 to 2021-05-28.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described at https://github.com/NixOS/nixpkgs/issues/121140#issuecomment-830816599.
+
+The short version is this:
+* We regularly update the stackage and hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the `mergeable` job is succeeding on hydra.
+* If a maintained package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+---
+This is the follow-up to #122117.
+
+---
+### Scan for unbroken packages
+
+This pull request is special in the sense that I haven‘t bumped stackage or hackage at the moment. I don‘t want anything confounding happening right now.
+
+I have thrown away the `broken` list and now we will try to let hydra build all hackage packages once. When this evaluation is over I will mark all failing builds broken again.
+
+After that we can go back to business as usual.
+
+During this time merging fixes for broken packages is okay but we should try not to touch anything that is deep down in the dependency chain so that we don‘t case an unnecessary huge number of hydra builds.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122286
+base-commit: 92c5a672b322afd85342423871883a02936f42d7
