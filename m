@@ -1,61 +1,33 @@
-From: "Tom Sydney Kerckhove" <syd@cs-syd.eu>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/31] haskellPackages.bson: unbreak
-Date: Sun, 09 May 2021 01:42:49 +0000
-Message-ID: <122286.patch.e9a31d983b1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/31] haskellPackages.large-hashable: mark as broken on aarch64
+Date: Sun, 09 May 2021 01:42:50 +0000
+Message-ID: <122286.patch.62bbd5033127@nixpkgs.nixlore.dev>
 In-Reply-To: <122286@nixpkgs.nixlore.dev>
 References: <122286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122286/commits/e9a31d983b1d3881a47a9f3e6a01000358c794e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122286/commits/62bbd50331279335a6dd289101c0026681fb7521
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: sterni <sternenseemann@systemli.org>
+See linked issue.
 ---
- pkgs/development/haskell-modules/configuration-common.nix   | 6 ++++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml   | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix       | 2 --
- 3 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-arm.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7cad4d339f46..f50f09ab6293 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1898,4 +1898,10 @@ EOT
-     })
-   ];
+diff --git a/pkgs/development/haskell-modules/configuration-arm.nix b/pkgs/development/haskell-modules/configuration-arm.nix
+index af4893afe54f..233d962d3653 100644
+--- a/pkgs/development/haskell-modules/configuration-arm.nix
++++ b/pkgs/development/haskell-modules/configuration-arm.nix
+@@ -66,6 +66,9 @@ self: super: {
+   # https://github.com/ekmett/half/issues/35
+   half = dontCheck super.half;
  
-+  # BSON defaults to requiring network instead of network-bsd which is
-+  # required nowadays: https://github.com/mongodb-haskell/bson/issues/26
-+  bson = appendConfigureFlag (super.bson.override {
-+    network = self.network-bsd;
-+  }) "-f-_old_network";
++  # https://github.com/factisresearch/large-hashable/issues/17
++  large-hashable = markBroken super.large-hashable;
 +
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 803bea92a18a..d462477e87d2 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -426,7 +426,6 @@ broken-packages:
-   - brotli
-   - browscap
-   - bsd-sysctl
--  - bson
-   - bsparse
-   - btree-concurrent
-   - buffer
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 23ac0354ddf8..1fe4f0c6c041 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -45847,8 +45847,6 @@ self: {
-        ];
-        description = "BSON documents are JSON-like objects with a standard binary encoding";
-        license = lib.licenses.asl20;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
+ } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isAarch32 {
+   # AARCH32-SPECIFIC OVERRIDES
  
-   "bson-generic" = callPackage
