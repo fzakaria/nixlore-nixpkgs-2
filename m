@@ -1,90 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.random2: fix build
-Date: Sun, 09 May 2021 15:55:28 +0000
-Message-ID: <122358.c835833311@nixpkgs.nixlore.dev>
-In-Reply-To: <122358@nixpkgs.nixlore.dev>
-References: <122358@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] opsdroid: init at 0.22.0 + dependencies
+Date: Sun, 09 May 2021 15:56:54 +0000
+Message-ID: <122364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122358#issuecomment-835833311
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122364
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122358` at 6c156950 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Package opsdroid.
 
-  1 package marked as broken and skipped:
+Based on staging because it depends on `python.pkgs.Babel` upgrade.
 
-- libsForQt512.kpat
+###### Things done
 
-  7 packages built successfully:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- freecell-solver
-- gnome.aisleriot
-- libsForQt5.kpat (libsForQt515.kpat ,plasma5Packages.kpat)
-- libsForQt514.kpat
-- pysolfc
-- python38Packages.random2
-- python39Packages.random2
-
-  2 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/random2/default.nix:26:3:
-```
-   |
-26 |   meta = with lib; {
-   |   ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/python-modules/random2/default.nix:20:5:
-```
-   |
-20 |     (fetchpatch {
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 122358` at 6c156950 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- libsForQt512.kpat
-
-  7 packages built successfully:
-
-- freecell-solver
-- gnome.aisleriot
-- libsForQt5.kpat (libsForQt515.kpat ,plasma5Packages.kpat)
-- libsForQt514.kpat
-- pysolfc
-- python38Packages.random2
-- python39Packages.random2
-
-  2 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/python-modules/random2/default.nix:20:5:
-```
-   |
-20 |     (fetchpatch {
-   |     ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/random2/default.nix:26:3:
-```
-   |
-26 |   meta = with lib; {
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122364
+base-commit: 77b148ddd7b487aba2fbfa53e2018b288aac3124
