@@ -1,15 +1,18 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.b2sdk: 1.6.0 -> 1.7.0
-Date: Sun, 09 May 2021 00:42:09 +0000
-Message-ID: <122138.c835598287@nixpkgs.nixlore.dev>
-In-Reply-To: <122138@nixpkgs.nixlore.dev>
-References: <122138@nixpkgs.nixlore.dev>
+Subject: Re: Document how to use cargo-binutils ?
+Date: Sun, 09 May 2021 00:57:22 +0000
+Message-ID: <122166.c835603995@nixpkgs.nixlore.dev>
+In-Reply-To: <122166@nixpkgs.nixlore.dev>
+References: <122166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122138#issuecomment-835598287
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122166#issuecomment-835603995
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change is good on darwin, but the build was broken on darwin in a different way before your PR, I'm not sure if your PR layered a new break on top of it, or switched it, I will check now.
+Reading some more on the repo, it looks like cargo bin utils has a dependency on llvm-tools-preview.
+Perhaps you have this installed already on your computer?
+I know nothing about compilers, however it seems that just adding llvm as a dependency in the shell is not enough.
+If you know the right dependency, I can give it a try.
