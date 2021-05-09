@@ -1,68 +1,74 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] python3.pkgs.puremagic: init at 1.10
-Date: Sun, 09 May 2021 15:57:04 +0000
-Message-ID: <122364.patch.6d29a1a1cd18@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] python3.pkgs.udatetime: init at 0.0.16
+Date: Sun, 09 May 2021 15:57:05 +0000
+Message-ID: <122364.patch.2d9b40453e19@nixpkgs.nixlore.dev>
 In-Reply-To: <122364@nixpkgs.nixlore.dev>
 References: <122364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122364/commits/6d29a1a1cd1816c4ce5d996499f00a8c1bc18aeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122364/commits/2d9b40453e19b2a6841dbd369927116831fba08e
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/puremagic/default.nix      | 29 +++++++++++++++++++
+ .../python-modules/udatetime/default.nix      | 35 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/puremagic/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/udatetime/default.nix
 
-diff --git a/pkgs/development/python-modules/puremagic/default.nix b/pkgs/development/python-modules/puremagic/default.nix
+diff --git a/pkgs/development/python-modules/udatetime/default.nix b/pkgs/development/python-modules/udatetime/default.nix
 new file mode 100644
-index 000000000000..c635cdac186a
+index 000000000000..457020af6457
 --- /dev/null
-+++ b/pkgs/development/python-modules/puremagic/default.nix
-@@ -0,0 +1,29 @@
-+{ lib, buildPythonPackage, fetchPypi
++++ b/pkgs/development/python-modules/udatetime/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, fetchpatch
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "puremagic";
-+  version = "1.10";
++  pname = "udatetime";
++  version = "0.0.16";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "025ih5q1qa40x88j7ngsdr5sf0dp400kwlfzz60i7v6fh0ms1zkg";
++    sha256 = "09vlcskvaxnfk73l9w5xgl2ks9l62g1b24yrm0xxb7gn93qxglw2";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace '"argparse"' ""
-+  '';
++  patches = [
++    # fix build with python 3.9
++    (fetchpatch {
++      url = "https://github.com/freach/udatetime/pull/33.patch";
++      sha256 = "02wm7ivkv1viqn2wflgd10dgpddfqfrwacmrldigb1mwb79n554j";
++    })
++  ];
 +
-+  # test data not included on pypi
++  # tests not included on pypi
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "puremagic" ];
++  pythonImportsCheck = [ "udatetime" ];
 +
 +  meta = with lib; {
-+    description = "Pure python implementation of magic file detection";
-+    license = licenses.mit;
-+    homepage = "https://github.com/cdgriffith/puremagic";
++    description = "Fast RFC3339 compliant Python date-time library";
++    homepage = "https://github.com/freach/udatetime";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ globin ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b6c7c6e64ff3..3f729c461493 100644
+index 3f729c461493..0b1dea802647 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5275,6 +5275,8 @@ in {
+@@ -8336,6 +8336,8 @@ in {
  
-   pure-python-adb-homeassistant = callPackage ../development/python-modules/pure-python-adb-homeassistant { };
+   uarray = callPackage ../development/python-modules/uarray { };
  
-+  puremagic = callPackage ../development/python-modules/puremagic { };
++  udatetime = callPackage ../development/python-modules/udatetime { };
 +
-   purl = callPackage ../development/python-modules/purl { };
- 
-   pushbullet = callPackage ../development/python-modules/pushbullet { };
+   ueberzug = callPackage ../development/python-modules/ueberzug {
+     inherit (pkgs.xorg) libX11 libXext;
+   };
