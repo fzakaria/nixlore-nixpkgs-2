@@ -1,71 +1,129 @@
 From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] pythonPackages.concurrent-log-handler: init at 0.9.19
-Date: Sun, 09 May 2021 10:40:46 +0000
-Message-ID: <122324.patch.895e99cb20bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] chia: init at 1.1.5
+Date: Sun, 09 May 2021 10:40:47 +0000
+Message-ID: <122324.patch.e6017047ac23@nixpkgs.nixlore.dev>
 In-Reply-To: <122324@nixpkgs.nixlore.dev>
 References: <122324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122324/commits/895e99cb20bd81d7e1ae26b729a4997d5fc605eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122324/commits/e6017047ac231b8fe46ec507319b63db81d1705c
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../concurrent-log-handler/default.nix        | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/concurrent-log-handler/default.nix
+ .../applications/blockchains/chia/default.nix | 69 +++++++++++++++++++
+ .../blockchains/chia/dependencies.patch       | 13 ++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 84 insertions(+)
+ create mode 100644 pkgs/applications/blockchains/chia/default.nix
+ create mode 100644 pkgs/applications/blockchains/chia/dependencies.patch
 
-diff --git a/pkgs/development/python-modules/concurrent-log-handler/default.nix b/pkgs/development/python-modules/concurrent-log-handler/default.nix
+diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
 new file mode 100644
-index 000000000000..5880cdf961e7
+index 000000000000..0c4220b72ba5
 --- /dev/null
-+++ b/pkgs/development/python-modules/concurrent-log-handler/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, portalocker
-+}:
++++ b/pkgs/applications/blockchains/chia/default.nix
+@@ -0,0 +1,69 @@
++{ lib, fetchFromGitHub, python3Packages }:
 +
-+buildPythonPackage rec {
-+  pname = "concurrent-log-handler";
-+  version = "0.9.19";
++python3Packages.buildPythonApplication rec {
++  pname = "chia";
++  version = "1.1.5";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-sS95q+0/lBIcJc6cJM21fYiSguxv9h9VNasgaNw31Ak=";
++  src = fetchFromGitHub {
++    owner = "Chia-Network";
++    repo = "chia-blockchain";
++    rev = version;
++    sha256 = "ZUxWOlJGQpeQCtWt0PSdcbMackHdeuNFkxHvYDPcU8Y=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    portalocker
++  patches = [
++    # tweak version requirements to what's available in Nixpkgs
++    ./dependencies.patch
 +  ];
 +
-+  pythonImportsCheck = [
-+    "concurrent_log_handler"
++  nativeBuildInputs = [
++    python3Packages.setuptools-scm
 +  ];
 +
-+  doCheck = false; # upstream has no tests
++  # give a hint to setuptools_scm on package version
++  SETUPTOOLS_SCM_PRETEND_VERSION = "v${version}";
++
++  propagatedBuildInputs = with python3Packages; [
++    aiohttp
++    aiosqlite
++    bitstring
++    blspy
++    chiapos
++    chiavdf
++    chiabip158
++    click
++    clvm
++    clvm-rs
++    clvm-tools
++    colorlog
++    concurrent-log-handler
++    cryptography
++    keyrings-cryptfile
++    pyyaml
++    setproctitle
++    setuptools # needs pkg_resources at runtime
++    sortedcontainers
++    websockets
++  ];
++
++  checkInputs = [
++    python3Packages.pytestCheckHook
++  ];
++
++  disabledTests = [
++    "test_spend_through_n"
++    "test_spend_zero_coin"
++  ];
++
++  preCheck = ''
++    export HOME=`mktemp -d`
++  '';
 +
 +  meta = with lib; {
-+    description = "Python logging handler that allows multiple processes to safely write to the same log file concurrently";
 +    homepage = "https://www.chia.net/";
-+    license = licenses.asl20;
++    description = "Chia is a modern cryptocurrency built from scratch, designed to be efficient, decentralized, and secure.";
++    license = with licenses; [ asl20 ];
 +    maintainers = teams.chia.members;
++    platforms = platforms.all;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 90f8c32404e8..6635cd3a5a2c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1507,6 +1507,8 @@ in {
+diff --git a/pkgs/applications/blockchains/chia/dependencies.patch b/pkgs/applications/blockchains/chia/dependencies.patch
+new file mode 100644
+index 000000000000..d9575d1d392c
+--- /dev/null
++++ b/pkgs/applications/blockchains/chia/dependencies.patch
+@@ -0,0 +1,13 @@
++diff --git a/setup.py b/setup.py
++index c5cf95db..b783a9e6 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -8,7 +8,7 @@ dependencies = [
++     "clvm==0.9.6",
++     "clvm_rs==0.1.7",
++     "clvm_tools==0.4.3",
++-    "aiohttp==3.7.4",  # HTTP server for full node rpc
+++    "aiohttp==3.7.4.post0",  # HTTP server for full node rpc
++     "aiosqlite==0.17.0",  # asyncio wrapper for sqlite, to store blocks
++     "bitstring==3.1.7",  # Binary data management library
++     "colorlog==5.0.1",  # Adds color to logs
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f9182ce48cd3..801d6af949b6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27473,6 +27473,8 @@ in
  
-   compiledb = callPackage ../development/python-modules/compiledb { };
+   cgminer = callPackage ../applications/blockchains/cgminer { };
  
-+  concurrent-log-handler = callPackage ../development/python-modules/concurrent-log-handler { };
++  chia = callPackage ../applications/blockchains/chia { };
 +
-   conda = callPackage ../development/python-modules/conda { };
+   clightning = callPackage ../applications/blockchains/clightning.nix { };
  
-   ConfigArgParse = self.configargparse; # added 2021-03-18
+   bitcoin-abc  = libsForQt5.callPackage ../applications/blockchains/bitcoin-abc.nix { boost = boost165; withGui = true; };
