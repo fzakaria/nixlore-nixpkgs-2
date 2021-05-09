@@ -1,34 +1,71 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] opsdroid: init at 0.22.0 + dependencies
-Date: Sun, 09 May 2021 15:56:54 +0000
-Message-ID: <122364@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] python3.pkgs.delorean: init at 1.0.0
+Date: Sun, 09 May 2021 15:56:55 +0000
+Message-ID: <122364.patch.09031aa626d7@nixpkgs.nixlore.dev>
+In-Reply-To: <122364@nixpkgs.nixlore.dev>
+References: <122364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122364/commits/09031aa626d74560ba5b29c8c1e02c22de63e8aa
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Package opsdroid.
-
-Based on staging because it depends on `python.pkgs.Babel` upgrade.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122364
-base-commit: 77b148ddd7b487aba2fbfa53e2018b288aac3124
+ .../python-modules/delorean/default.nix       | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/delorean/default.nix
+
+diff --git a/pkgs/development/python-modules/delorean/default.nix b/pkgs/development/python-modules/delorean/default.nix
+new file mode 100644
+index 000000000000..3435b461d09b
+--- /dev/null
++++ b/pkgs/development/python-modules/delorean/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, Babel
++, humanize
++, python-dateutil
++, tzlocal
++}:
++
++buildPythonPackage rec {
++  pname = "Delorean";
++  version = "1.0.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0d31ay7yq2w7xz7m3ssk5phjbm64b2k8hmgcif22719k29p7hrzy";
++  };
++
++  propagatedBuildInputs = [ Babel humanize python-dateutil tzlocal ];
++
++  pythonImportsCheck = [ "delorean" ];
++
++  # test data not included
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Delorean: Time Travel Made Easy";
++    homepage = "https://github.com/myusuf3/delorean";
++    license = licenses.mit;
++    maintainers = with maintainers; [ globin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9d1901be3742..256c91dbbd1e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1759,6 +1759,8 @@ in {
+ 
+   delegator-py = callPackage ../development/python-modules/delegator-py { };
+ 
++  delorean = callPackage ../development/python-modules/delorean { };
++
+   deltachat = callPackage ../development/python-modules/deltachat { };
+ 
+   deluge-client = callPackage ../development/python-modules/deluge-client { };
