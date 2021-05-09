@@ -1,33 +1,31 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lmdbxx: update homepage to the fork
-Date: Sun, 09 May 2021 09:40:37 +0000
-Message-ID: <122320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lmdbxx: update homepage to the fork
+Date: Sun, 09 May 2021 09:40:38 +0000
+Message-ID: <122320.patch.f810b49906ce@nixpkgs.nixlore.dev>
+In-Reply-To: <122320@nixpkgs.nixlore.dev>
+References: <122320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122320/commits/f810b49906ce0d271de99cb99211be3449b2c105
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/119962#discussion_r619842520
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122320
-base-commit: cf395160355536ee699161fded986cfc1b9a585d
+ pkgs/development/libraries/lmdbxx/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/lmdbxx/default.nix b/pkgs/development/libraries/lmdbxx/default.nix
+index 2d037afbe213..4fc1573eea1a 100644
+--- a/pkgs/development/libraries/lmdbxx/default.nix
++++ b/pkgs/development/libraries/lmdbxx/default.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+   makeFlags = [ "PREFIX=$(out)" ];
+ 
+   meta = {
+-    homepage = "https://github.com/drycpp/lmdbxx#readme";
++    homepage = "https://github.com/hoytech/lmdbxx#readme";
+     description = "C++11 wrapper for the LMDB embedded B+ tree database library";
+     license = lib.licenses.unlicense;
+     maintainers = with lib.maintainers; [ fgaz ];
