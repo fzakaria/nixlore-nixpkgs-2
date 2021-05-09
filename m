@@ -1,50 +1,59 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libsForQt5.mauikit-filebrowsing: init at 1.2.2
-Date: Sun, 09 May 2021 12:18:51 +0000
-Message-ID: <122332.patch.e7c501d8d616@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] libsForQt5.applet-window-buttons: init at 0.8.1
+Date: Sun, 09 May 2021 12:18:52 +0000
+Message-ID: <122332.patch.244539988037@nixpkgs.nixlore.dev>
 In-Reply-To: <122332@nixpkgs.nixlore.dev>
 References: <122332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122332/commits/e7c501d8d6167a24a86ada58ac4e741d9cbf86ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122332/commits/2445399880376da0212b6421ef6166e5aeb727ce
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mauikit-filebrowsing/default.nix          | 40 +++++++++++++++++++
+ .../applet-window-buttons/default.nix         | 50 +++++++++++++++++++
  pkgs/top-level/qt5-packages.nix               |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/libraries/mauikit-filebrowsing/default.nix
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/libraries/applet-window-buttons/default.nix
 
-diff --git a/pkgs/development/libraries/mauikit-filebrowsing/default.nix b/pkgs/development/libraries/mauikit-filebrowsing/default.nix
+diff --git a/pkgs/development/libraries/applet-window-buttons/default.nix b/pkgs/development/libraries/applet-window-buttons/default.nix
 new file mode 100644
-index 000000000000..5cce0382c8f0
+index 000000000000..9ff9d6fdf235
 --- /dev/null
-+++ b/pkgs/development/libraries/mauikit-filebrowsing/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/libraries/applet-window-buttons/default.nix
+@@ -0,0 +1,50 @@
 +{ lib
 +, mkDerivation
-+, fetchFromGitLab
++, fetchFromGitHub
++, fetchpatch
 +, cmake
 +, extra-cmake-modules
-+, kconfig
-+, kio
-+, mauikit
++, kcoreaddons
++, kdeclarative
++, kdecoration
++, plasma-framework
 +}:
 +
 +mkDerivation rec {
-+  pname = "mauikit-filebrowsing";
-+  version = "1.2.2";
++  pname = "applet-window-buttons";
++  version = "0.8.1";
 +
-+  src = fetchFromGitLab {
-+    domain = "invent.kde.org";
-+    owner = "maui";
-+    repo = "mauikit-filebrowsing";
-+    rev = "v${version}";
-+    sha256 = "1m56lil7w884wn8qycl7y55abvw2vanfy8c4g786200p6acsh3kl";
++  src = fetchFromGitHub {
++    owner = "psifidotos";
++    repo = "applet-window-buttons";
++    rev = version;
++    sha256 = "0r1h4kbdv6pxj15w4n1w50g8zsl0jrc4808dyfygzwf87mghziyz";
 +  };
++
++  patches = [
++    (fetchpatch {
++      name = "fix-compilation-error-with-plasma-5.21.patch";
++      url = "https://github.com/psifidotos/applet-window-buttons/commit/dc5ed862fa3cb943f9c0d561c864ff461156a19e.patch";
++      sha256 = "17bdkkmy7k402viynj2bpw281qzsn0f1w8gf98gq65wkm4sf4j6k";
++    })
++  ];
 +
 +  nativeBuildInputs = [
 +    cmake
@@ -52,28 +61,29 @@ index 000000000000..5cce0382c8f0
 +  ];
 +
 +  buildInputs = [
-+    kconfig
-+    kio
-+    mauikit
++    kcoreaddons
++    kdeclarative
++    kdecoration
++    plasma-framework
 +  ];
 +
 +  meta = with lib; {
-+    homepage = "https://invent.kde.org/maui/mauikit-filebrowsing";
-+    description = "MauiKit File Browsing utilities and controls";
-+    license = licenses.lgpl2Plus;
++    description = "Plasma 5 applet in order to show window buttons in your panels";
++    homepage = "https://github.com/psifidotos/applet-window-buttons";
++    license = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
-index bfc576e65549..f20198313dff 100644
+index f20198313dff..f5e11a0db8b5 100644
 --- a/pkgs/top-level/qt5-packages.nix
 +++ b/pkgs/top-level/qt5-packages.nix
-@@ -121,6 +121,8 @@ in (kdeFrameworks // plasma5 // plasma5.thirdParty // kdeApplications // qt5 //
+@@ -53,6 +53,8 @@ in (kdeFrameworks // plasma5 // plasma5.thirdParty // kdeApplications // qt5 //
  
-   mauikit = callPackage ../development/libraries/mauikit { };
+   alkimia = callPackage ../development/libraries/alkimia { };
  
-+  mauikit-filebrowsing = callPackage ../development/libraries/mauikit-filebrowsing { };
++  applet-window-buttons = callPackage ../development/libraries/applet-window-buttons { };
 +
-   mlt = callPackage ../development/libraries/mlt/qt-5.nix { };
+   appstream-qt = callPackage ../development/libraries/appstream/qt.nix { };
  
-   openbr = callPackage ../development/libraries/openbr { };
+   dxflib = callPackage ../development/libraries/dxflib {};
