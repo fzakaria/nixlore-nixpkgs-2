@@ -1,15 +1,15 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flavours: add missing libiconv dependency on darwin
-Date: Sun, 09 May 2021 01:14:09 +0000
-Message-ID: <122284.c835610350@nixpkgs.nixlore.dev>
-In-Reply-To: <122284@nixpkgs.nixlore.dev>
-References: <122284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] Update haskellPackages including a bump of Hackage and Stackage pin
+Date: Sun, 09 May 2021 01:17:04 +0000
+Message-ID: <122117.merged.1620523024@nixpkgs.nixlore.dev>
+In-Reply-To: <122117@nixpkgs.nixlore.dev>
+References: <122117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122284#issuecomment-835610350
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122117
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #122042
+Merged into master as 4ed0cff8ebd9b3eef74b610b88d142cdba488222.
