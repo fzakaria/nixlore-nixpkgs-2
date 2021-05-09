@@ -1,38 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hatasmota: 0.2.11 -> 0.2.12
-Date: Sun, 09 May 2021 21:11:54 +0000
-Message-ID: <122389.patch.586e118d7b4a@nixpkgs.nixlore.dev>
-In-Reply-To: <122389@nixpkgs.nixlore.dev>
-References: <122389@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] treewide: remove explicit enableParallelBuilding = true in Meson builds
+Date: Sun, 09 May 2021 21:12:53 +0000
+Message-ID: <122390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122389/commits/586e118d7b4a4877832c556a930396b417a69784
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122390
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hatasmota/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/hatasmota/default.nix b/pkgs/development/python-modules/hatasmota/default.nix
-index f75891c26007..36fb5b61c748 100644
---- a/pkgs/development/python-modules/hatasmota/default.nix
-+++ b/pkgs/development/python-modules/hatasmota/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "hatasmota";
--  version = "0.2.11";
-+  version = "0.2.12";
- 
-   src = fetchFromGitHub {
-     owner = "emontnemery";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-S2pVxYpB8NcZIbhC+gnGrJxM6tvoPS1Uh87HTYiksWI=";
-+    sha256 = "sha256-rf0EB9PxageMQhPzG96oWovt+5L/u68VPllzPT4yp2A=";
-   };
- 
-   propagatedBuildInputs = [
+Clean up.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122390
+base-commit: 1f566d916488f0392a9d6117ce9be95738748d1e
