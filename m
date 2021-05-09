@@ -1,15 +1,15 @@
-From: "solson" <solson@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rq: fix compilation by disabling '-Werror'
-Date: Sun, 09 May 2021 21:08:19 +0000
-Message-ID: <121536.c835890086@nixpkgs.nixlore.dev>
-In-Reply-To: <121536@nixpkgs.nixlore.dev>
-References: <121536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jq: fix build by updating patch
+Date: Sun, 09 May 2021 21:09:15 +0000
+Message-ID: <121538.c835890334@nixpkgs.nixlore.dev>
+In-Reply-To: <121538@nixpkgs.nixlore.dev>
+References: <121538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121536#issuecomment-835890086
-X-GitHub-Login: solson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121538#issuecomment-835890334
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now you should be able to remove the original patch, since that `postPatch` alone will un-break the build.
+Closing because https://github.com/NixOS/nixpkgs/pull/122127 is already merged now. @rmcgibbo maybe consider pinging upstream to ask them to put the downloading of deps behind a flag that can be disabled? That would prevent build failures in the future due to a change in those files.
