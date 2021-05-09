@@ -1,32 +1,36 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] feh: 3.6.3 -> 3.7
-Date: Sun, 09 May 2021 19:24:00 +0000
-Message-ID: <122375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] feh: 3.6.3 -> 3.7
+Date: Sun, 09 May 2021 19:24:01 +0000
+Message-ID: <122375.patch.d77430bff99c@nixpkgs.nixlore.dev>
+In-Reply-To: <122375@nixpkgs.nixlore.dev>
+References: <122375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122375/commits/d77430bff99cfd379e77bbbc2e4407986f0c4fcd
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-update to current version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122375
-base-commit: d9e8a89085cf65c12448d7f82b63364042e60af3
+ pkgs/applications/graphics/feh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
+index 40ae02356063..139f29c31506 100644
+--- a/pkgs/applications/graphics/feh/default.nix
++++ b/pkgs/applications/graphics/feh/default.nix
+@@ -7,11 +7,11 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "feh";
+-  version = "3.6.3";
++  version = "3.7";
+ 
+   src = fetchurl {
+     url = "https://feh.finalrewind.org/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-Q3Qg838RYU4AjQZuKjve/Px4FEyCEpmLK6zdXSHqI7Q=";
++    sha256 = "0hdvlrlpjxvmhnjvr32nxgpsw0366higg0gh9h37fxrvdh3v3k87";
+   };
+ 
+   outputs = [ "out" "man" "doc" ];
