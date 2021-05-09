@@ -1,15 +1,16 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.matrix-nio: 0.15.2 -> 0.18.0, update build system and dependencies
-Date: Sun, 09 May 2021 09:41:45 +0000
-Message-ID: <121942.merged.1620553305@nixpkgs.nixlore.dev>
-In-Reply-To: <121942@nixpkgs.nixlore.dev>
-References: <121942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fx_cast_bridge: 0.0.7 -> 0.1.2
+Date: Sun, 09 May 2021 10:15:35 +0000
+Message-ID: <121963.c835774113@nixpkgs.nixlore.dev>
+In-Reply-To: <121963@nixpkgs.nixlore.dev>
+References: <121963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121942
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121963#issuecomment-835774113
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7adb8b94edddbbb34184185a703fe8c3c7c22be.
+/marvin opt-in
+/status needs_reviewer
