@@ -1,54 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.thunar: 4.16.6 -> 4.16.8
-Date: Sun, 09 May 2021 02:03:35 +0000
-Message-ID: <122283.c835627746@nixpkgs.nixlore.dev>
-In-Reply-To: <122283@nixpkgs.nixlore.dev>
-References: <122283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rtl8812au: remove myself from maintainers
+Date: Sun, 09 May 2021 02:05:32 +0000
+Message-ID: <122288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122283#issuecomment-835627746
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122288
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122283` at 8f4ba475 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+I no longer actively use these devices.
 
-  4 packages built successfully:
+###### Things done
 
-- xfce.thunar (xfce.thunar-bare ,xfce.thunar-build ,xfce.thunarx-2-dev)
-- xfce.thunar-archive-plugin
-- xfce.thunar-dropbox-plugin
-- xfce.xfdesktop
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near lib/attrsets.nix:366:7:
-```
-    |
-366 |       value = f name (catAttrs name sets);
-    |       ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/desktops/xfce/core/thunar/default.nix:46:5:
-```
-   |
-46 |     ./thunarx_plugins_directory.patch
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 122283` at 8f4ba475 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built successfully:
-
-- xfce.thunar (xfce.thunar-bare ,xfce.thunar-build ,xfce.thunarx-2-dev)
-- xfce.thunar-archive-plugin
-- xfce.thunar-dropbox-plugin
-- xfce.xfdesktop
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122288
+base-commit: 99e8492074e21c27a7c522c57bf4c684d4a280df
