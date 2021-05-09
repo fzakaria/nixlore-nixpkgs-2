@@ -1,21 +1,18 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "ahldr" <ahldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] createrepo_c: 0.11.1 -> 0.17.1
-Date: Sun, 09 May 2021 07:14:48 +0000
-Message-ID: <120906.c835722167@nixpkgs.nixlore.dev>
-In-Reply-To: <120906@nixpkgs.nixlore.dev>
-References: <120906@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: scli
+Date: Sun, 09 May 2021 08:48:54 +0000
+Message-ID: <120615.c835749598@nixpkgs.nixlore.dev>
+In-Reply-To: <120615@nixpkgs.nixlore.dev>
+References: <120615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120906#issuecomment-835722167
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120615#issuecomment-835749598
+X-GitHub-Login: ahldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+So I'm looking for some more experienced nixpkgs people here, because scli relies on the fact you have signal-cli in your `PATH` at runtime to do login management etc. but I can't figure out how to ensure it's installed alongside scli, i.e. have signal-cli be in `result/bin` alongside scli, without then conflicting with the signal-cli package itself.
+My first attempt is here: #122315
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+[Relevant scli documentation](https://github.com/isamert/scli#registering-or-linking-your-device)
