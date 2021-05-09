@@ -1,36 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.watchdog: 2.0.3 -> 2.1.0
-Date: Sun, 09 May 2021 21:23:06 +0000
-Message-ID: <122392.patch.b22dda26a8c1@nixpkgs.nixlore.dev>
-In-Reply-To: <122392@nixpkgs.nixlore.dev>
-References: <122392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hatasmota: 0.2.11 -> 0.2.12
+Date: Sun, 09 May 2021 21:25:55 +0000
+Message-ID: <122389.c835894294@nixpkgs.nixlore.dev>
+In-Reply-To: <122389@nixpkgs.nixlore.dev>
+References: <122389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122392/commits/b22dda26a8c1c714b46455d5a81ba557ca917631
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122389#issuecomment-835894294
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/watchdog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 122389` at 6c48c713 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
-index df9586fc8e00..7d7603d3eb0e 100644
---- a/pkgs/development/python-modules/watchdog/default.nix
-+++ b/pkgs/development/python-modules/watchdog/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "watchdog";
--  version = "2.0.3";
-+  version = "2.1.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-QojTqYQyTbSS5XqhaWZiOKJXjwr1oIFoVSZgj7n2vWE=";
-+    sha256 = "sha256-VTFu+rUvZZuLe1lzBoC/snrAA1IvJMRPa81gxONzbM0=";
-   };
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
+  1 package failed to build:
+
+- home-assistant <https://gist.github.com/20934aaea5bb26f82334a470623661c9>
+
+  2 packages built successfully:
+
+- python38Packages.hatasmota
+- python39Packages.hatasmota
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 122389` at 6c48c713 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant <https://gist.github.com/e87500ce5dffab4541cf87fa19ee0e53>
+
+  2 packages built successfully:
+
+- python38Packages.hatasmota
+- python39Packages.hatasmota
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
