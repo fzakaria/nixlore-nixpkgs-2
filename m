@@ -1,27 +1,37 @@
-From: "davegallant" <davegallant@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] awscli2: 2.1.35 -> 2.2.1
-Date: Sun, 09 May 2021 14:37:14 +0000
-Message-ID: <121643.rc628899260@nixpkgs.nixlore.dev>
-In-Reply-To: <121643.rc628785025@nixpkgs.nixlore.dev>
-References: <121643@nixpkgs.nixlore.dev> <121643.rc628785025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.lark-parser: 0.11.2 -> 0.11.3, python3Packages.cassandra-driver: 3.24.0 -> 3.25.0, pythonPackages.gremlinpython: unbreak
+Date: Sun, 09 May 2021 15:29:17 +0000
+Message-ID: <121719.c835828879@nixpkgs.nixlore.dev>
+In-Reply-To: <121719@nixpkgs.nixlore.dev>
+References: <121719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121643#discussion_r628899260
-X-GitHub-Login: davegallant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121719#issuecomment-835828879
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-> @@ -62,6 +69,17 @@ with py.pkgs; buildPythonApplication rec {
-> [...]
->  
-> +  checkPhase = ''
-> +    export PATH=$PATH:$out/bin
-> +
-> +    # Remove/Skip the following tests due to errors
-> +    rm tests/unit/customizations/history/test_history.py
-> +    rm tests/functional/kinesis/test_remove_operations.py
-> +    rm tests/functional/lex/test_remove_operations.py
+Here's what I got on darwin:
 
-It's running 27618 more tests than it was previously, but will try to resolve these 3 test failures in this PR.
+Result of `nixpkgs-review pr 121719` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- python39Packages.hypothesmith
+
+  2 packages failed to build:
+
+- python38Packages.cassandra-driver
+- python39Packages.cassandra-driver
+
+  8 packages built:
+
+- python38Packages.gremlinpython
+- python38Packages.hypothesmith
+- python38Packages.lark-parser
+- python38Packages.radish-bdd
+- python39Packages.gremlinpython
+- python39Packages.lark-parser
+- python39Packages.radish-bdd
+- terraform-compliance
