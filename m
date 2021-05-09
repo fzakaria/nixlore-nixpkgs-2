@@ -1,40 +1,20 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrazer: 3.0.0 -> 3.0.1, mark broken for kernels < 4.19
-Date: Sun, 09 May 2021 06:12:29 +0000
-Message-ID: <122305.c835704437@nixpkgs.nixlore.dev>
-In-Reply-To: <122305@nixpkgs.nixlore.dev>
-References: <122305@nixpkgs.nixlore.dev>
+Subject: Re: Document how to use cargo-binutils ?
+Date: Sun, 09 May 2021 06:13:02 +0000
+Message-ID: <122166.c835704609@nixpkgs.nixlore.dev>
+In-Reply-To: <122166@nixpkgs.nixlore.dev>
+References: <122166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122305#issuecomment-835704437
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122166#issuecomment-835704609
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122305` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages marked as broken and skipped:
-
-- linuxPackages-libre.openrazer
-- linuxPackages_4_14.openrazer
-- linuxPackages_4_4.openrazer
-- linuxPackages_4_9.openrazer
-- linuxPackages_latest-libre.openrazer
-
-  14 packages built:
-
-- linuxPackages.openrazer
-- linuxPackages_4_19.openrazer
-- linuxPackages_5_11.openrazer
-- linuxPackages_5_4.openrazer
-- linuxPackages_hardened.openrazer
-- linuxPackages_latest_hardened.openrazer
-- linuxPackages_lqx.openrazer
-- linuxPackages_testing_bcachefs.openrazer
-- linuxPackages_xanmod.openrazer
-- linuxPackages_zen.openrazer
-- openrazer-daemon (python38Packages.openrazer-daemon)
-- python38Packages.openrazer
-- python39Packages.openrazer
-- python39Packages.openrazer-daemon
+Actually I just saw that. I'm going to have a go at it.
+I saw the binaries can be found at
+`llvmPackages_12.bintools`
+I'm not sure how to make it so that the cargo-binutils find them.
+I'm going to look at this a bit more.
+Perhaps in the meanwhile it would be good to put something in the description of the package for other people who use it?
