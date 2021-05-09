@@ -1,18 +1,38 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: 0.0.12 -> 0.0.16
-Date: Sun, 09 May 2021 08:24:26 +0000
-Message-ID: <122140.c835742167@nixpkgs.nixlore.dev>
-In-Reply-To: <122140@nixpkgs.nixlore.dev>
-References: <122140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] palemoon: Remove MOZ_PKG_SPECIAL, add AV1 configure flag
+Date: Sun, 09 May 2021 08:24:48 +0000
+Message-ID: <122313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122140#issuecomment-835742167
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122313
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, there's been a response on the license: https://github.com/RPCS3/rpcs3/issues/10255#issuecomment-835512840
-Seems the project as a whole is `gpl2Only`, so should we go with that?
+###### Motivation for this change
+MOZ_PKG_SPECIAL: https://forum.palemoon.org/viewtopic.php?f=3&t=26796#p214729
+"This is something we use for distinction for our infra. […] just exclude it from your system packaging."
 
-Also this https://github.com/RPCS3/rpcs3/issues/10255#issuecomment-835526224 concerns me... Should I switch to master (https://github.com/RPCS3/rpcs3/commit/31b55e0030d35e20f8afd2f27becfbf143d3d169 at time of writing) or stay with the tag?
+AV1: https://forum.palemoon.org/viewtopic.php?f=5&t=25843#p214767
+"[It's] not on Linux and SunOS build instructions, only on Windows. But […] it is enabled for official Pale Moon"
+
+Untested. AV1 needs to be explicitly enabled in the settings, the thread details how to do it.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122313
+base-commit: fa5679f63ddc560b72dbb7c7b33e588dcff209ab
