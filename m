@@ -1,33 +1,61 @@
-From: "ajs124" <git@ajs124.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mariadb-galera: don't produce symlink loop
-Date: Sun, 09 May 2021 13:22:21 +0000
-Message-ID: <122343.patch.59eba3aa9c97@nixpkgs.nixlore.dev>
-In-Reply-To: <122343@nixpkgs.nixlore.dev>
-References: <122343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.bpftrace: 0.12.0 -> 0.12.1
+Date: Sun, 09 May 2021 13:22:57 +0000
+Message-ID: <122326.c835807395@nixpkgs.nixlore.dev>
+In-Reply-To: <122326@nixpkgs.nixlore.dev>
+References: <122326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122343/commits/59eba3aa9c97a55ecf60c86cfa263d9cb38ddbda
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122326#issuecomment-835807395
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as sugested by Izorkin
----
- pkgs/servers/sql/mariadb/galera/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 122326` at 61e0000f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/sql/mariadb/galera/default.nix b/pkgs/servers/sql/mariadb/galera/default.nix
-index cbee434d89b9..2b387db66cdc 100644
---- a/pkgs/servers/sql/mariadb/galera/default.nix
-+++ b/pkgs/servers/sql/mariadb/galera/default.nix
-@@ -23,7 +23,8 @@ stdenv.mkDerivation rec {
- 
-   postInstall = ''
-     # for backwards compatibility
--    ln -s . $out/lib/galera
-+    mkdir $out/lib/galera
-+    ln -s $out/lib/libgalera_smm.so $out/lib/galera/libgalera_smm.so
-   '';
- 
-   meta = with lib; {
+  4 packages marked as broken and skipped:
+
+- linuxPackages-libre.bpftrace
+- linuxPackages_hardkernel_4_14.bpftrace
+- linuxPackages_hardkernel_latest.bpftrace
+- linuxPackages_latest-libre.bpftrace
+
+  13 packages built successfully:
+
+- linuxPackages.bpftrace (linuxPackages_5_10.bpftrace)
+- linuxPackages_4_14.bpftrace
+- linuxPackages_4_19.bpftrace
+- linuxPackages_4_4.bpftrace
+- linuxPackages_4_9.bpftrace
+- linuxPackages_5_11.bpftrace (linuxPackages_latest.bpftrace)
+- linuxPackages_5_4.bpftrace
+- linuxPackages_hardened.bpftrace
+- linuxPackages_latest_hardened.bpftrace
+- linuxPackages_lqx.bpftrace
+- linuxPackages_testing_bcachefs.bpftrace
+- linuxPackages_xanmod.bpftrace
+- linuxPackages_zen.bpftrace
+
+  2 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+llvm is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/os-specific/linux/bpftrace/default.nix:18:3:
+```
+   |
+18 |   buildInputs = with llvmPackages;
+   |   ^
+```
+- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
+
+`patchPhase` should not be overridden, use `postPatch` instead.
+
+Near pkgs/os-specific/linux/bpftrace/default.nix:31:3:
+```
+   |
+31 |   patchPhase = ''
+   |   ^
+```
