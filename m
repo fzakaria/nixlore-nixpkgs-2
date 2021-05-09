@@ -1,15 +1,35 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flavours: add missing libiconv dependency on darwin
-Date: Sun, 09 May 2021 07:27:42 +0000
-Message-ID: <122284.merged.1620545262@nixpkgs.nixlore.dev>
-In-Reply-To: <122284@nixpkgs.nixlore.dev>
-References: <122284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tuir: unbreak adding six dependency
+Date: Sun, 09 May 2021 07:37:24 +0000
+Message-ID: <122310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122284
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122310
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90c2fb1f2fd0ef3f0e453bc8cd6b28866e079aa0.
+###### Motivation for this change
+
+ZHF: #122042
+
+add six as a dependency to let it build
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122310
+base-commit: 90c2fb1f2fd0ef3f0e453bc8cd6b28866e079aa0
