@@ -1,15 +1,33 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-repo: 2.13.1 -> 2.14.5
-Date: Sun, 09 May 2021 15:34:52 +0000
-Message-ID: <122145.merged.1620574492@nixpkgs.nixlore.dev>
-In-Reply-To: <122145@nixpkgs.nixlore.dev>
-References: <122145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python39Packages.python-toolbox: unbreak
+Date: Sun, 09 May 2021 15:36:34 +0000
+Message-ID: <122359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122145
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122359
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0e62c8804375ad7f1a1d7f1239256c30fff52e9.
+###### Motivation for this change
+https://nix-cache.s3.amazonaws.com/log/kn0pzfc39sdqh7d9149by93mqjyv1vf7-python3.9-python_toolbox-1.0.10.drv
+ZHF: #122042
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122359
+base-commit: e0e62c8804375ad7f1a1d7f1239256c30fff52e9
