@@ -1,18 +1,19 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "AluisioASG" <AluisioASG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openconnect: fix paths to systemd tools in vpnc-script
-Date: Sun, 09 May 2021 20:53:51 +0000
-Message-ID: <121917.c835886889@nixpkgs.nixlore.dev>
-In-Reply-To: <121917@nixpkgs.nixlore.dev>
-References: <121917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.markdown-it-py: 0.6.2 -> 1.0.0; python3Packages.jupytext: 1.11.0 -> 1.11.2
+Date: Sun, 09 May 2021 22:12:19 +0000
+Message-ID: <121648.c835906313@nixpkgs.nixlore.dev>
+In-Reply-To: <121648@nixpkgs.nixlore.dev>
+References: <121648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121917#issuecomment-835886889
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121648#issuecomment-835906313
+X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien @liff This is https://github.com/abathur/resholve/issues/23. I'll be brief since I'm working on the fix at the moment, but the TL;DR:
+> Does this work even on NixOS/Linux?
 
-- You (probably) aren't holding it wrong. I wasn't thinking about exec's FD behavior when I added it to a list of command-executing-commands that are all handled by the same code.
-- The fix is tied up in a general refactor to separate out individual command handlers. I'm ~close, and have this issue fixed locally, but I'm very focused on the trees at the moment and don't have a great sense of how much longer it'll take to land. (I'm certainly hoping to make 21.05).
+It builds on Nix on Debian, producing `/nix/store/6vrvrhyysfzmwjkwwdaz3acgmcmcc76x-python3.8-jupytext-1.11.2` and `/nix/store/3bwqll24slf4zzxwyy4fkvk1h0r5031b-python3.9-jupytext-1.11.2` with the current master (NixOS/nixpkgs@fe50cb0ee149ab86277ab16a9f0fdd480df43eb2).
+
+Can anyone reproduce the Hydra failure?
