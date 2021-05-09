@@ -1,30 +1,31 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linkerd: mark as broken
-Date: Sun, 09 May 2021 13:01:14 +0000
-Message-ID: <122341.patch.3a453e0f0830@nixpkgs.nixlore.dev>
-In-Reply-To: <122341@nixpkgs.nixlore.dev>
-References: <122341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flexget: 3.1.116 -> 3.1.121
+Date: Sun, 09 May 2021 13:08:30 +0000
+Message-ID: <122342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122341/commits/3a453e0f08301ba2ffcaab132b031ae1e54eede4
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122342
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"linkerd" builds but does not output a working application.
----
- pkgs/applications/networking/cluster/linkerd/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/linkerd/default.nix b/pkgs/applications/networking/cluster/linkerd/default.nix
-index 11b62f479c78..0dd6363d07e3 100644
---- a/pkgs/applications/networking/cluster/linkerd/default.nix
-+++ b/pkgs/applications/networking/cluster/linkerd/default.nix
-@@ -22,5 +22,6 @@ buildGoModule {
-     homepage = "https://linkerd.io/";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ Gonzih ];
-+    broken = true;
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122342
+base-commit: f2b0cf014a88ddf729be5fdd4c3c0ec7a42e9c9d
