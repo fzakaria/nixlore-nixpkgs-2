@@ -1,34 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kronosnet: 1.20 -> 1.21
-Date: Sun, 09 May 2021 00:20:17 +0000
-Message-ID: <122276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kronosnet: 1.20 -> 1.21
+Date: Sun, 09 May 2021 00:20:18 +0000
+Message-ID: <122276.patch.4f2ae69e6a7c@nixpkgs.nixlore.dev>
+In-Reply-To: <122276@nixpkgs.nixlore.dev>
+References: <122276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122276/commits/4f2ae69e6a7c0995ef4c421a2fa60be668cdc305
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-got a hash mismatch in  #121298
-
-closes:  #121298
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122276
-base-commit: 7c4e0e3a90e099e0e171ba98440cdc59b60ac5c1
+ pkgs/development/libraries/kronosnet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/kronosnet/default.nix b/pkgs/development/libraries/kronosnet/default.nix
+index c74ff6716fee..cc282d9abc9c 100644
+--- a/pkgs/development/libraries/kronosnet/default.nix
++++ b/pkgs/development/libraries/kronosnet/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "kronosnet";
+-  version = "1.20";
++  version = "1.21";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-lP5W+4b9McU2Uqibh2SucIu2y4KluO3B1RpAJKgYq/M=";
++    sha256 = "14i4fl3g60gn5ay3dbwjcay3dnmnqr16zcp3g0wv9a3hjwh1if28";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config doxygen ];
