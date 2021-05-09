@@ -1,33 +1,35 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyexcel-xls: unbreak
-Date: Sun, 09 May 2021 07:50:55 +0000
-Message-ID: <122311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyexcel-xls: unbreak
+Date: Sun, 09 May 2021 07:50:56 +0000
+Message-ID: <122311.patch.c0a998de58a8@nixpkgs.nixlore.dev>
+In-Reply-To: <122311@nixpkgs.nixlore.dev>
+References: <122311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122311/commits/c0a998de58a89ed92a4657871d0b9e24f38fd92a
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #122042
-
-Removed the `<2` restriction for the xlrd dependency.
-Related upstream issue: https://github.com/pyexcel/pyexcel-xls/issues/46
-Since xlrd 2 dropped support for the .xlsx format, I had to remove one test involving the xlsx format.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122311
-base-commit: cf395160355536ee699161fded986cfc1b9a585d
+ pkgs/development/python-modules/pyexcel-xls/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pyexcel-xls/default.nix b/pkgs/development/python-modules/pyexcel-xls/default.nix
+index 7e09a21e3627..29d6df409a60 100644
+--- a/pkgs/development/python-modules/pyexcel-xls/default.nix
++++ b/pkgs/development/python-modules/pyexcel-xls/default.nix
+@@ -30,7 +30,11 @@ buildPythonPackage rec {
+     mock
+   ];
+ 
+-  checkPhase = "nosetests";
++  postPatch = ''
++    substituteInPlace setup.py --replace "xlrd<2" "xlrd<3"
++  '';
++
++  checkPhase = "nosetests --exclude test_issue_151";
+ 
+   meta = {
+     description = "A wrapper library to read, manipulate and write data in xls using xlrd and xlwt";
