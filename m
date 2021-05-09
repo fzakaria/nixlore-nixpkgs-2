@@ -1,23 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginx: some http3 module fixes
-Date: Sun, 09 May 2021 20:21:08 +0000
-Message-ID: <121880.rc628938295@nixpkgs.nixlore.dev>
-In-Reply-To: <121880.patch.122331d2b9ce@nixpkgs.nixlore.dev>
-References: <121880@nixpkgs.nixlore.dev> <121880.patch.122331d2b9ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mediaelch: 2.8.8 -> 2.8.12
+Date: Sun, 09 May 2021 20:50:21 +0000
+Message-ID: <121602.c835886061@nixpkgs.nixlore.dev>
+In-Reply-To: <121602@nixpkgs.nixlore.dev>
+References: <121602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121880#discussion_r628938295
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121602#issuecomment-835886061
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -254,7 +254,7 @@ let
->            # UDP listener for **QUIC+HTTP/3
->            listen ${addr}:${toString port} http3 reuseport;
->            # Advertise that HTTP/3 is available
-> -          add_header Alt-Svc 'h3=":443"';
-> +          add_header Alt-Svc 'h3-29=":443"; ma=86400';
-
-You should probably explain what is fixed by this and how.
+any requested changes?
