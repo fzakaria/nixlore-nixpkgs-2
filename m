@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] chatty: init at 0.3.2
-Date: Sun, 09 May 2021 19:25:58 +0000
-Message-ID: <122373.c835869161@nixpkgs.nixlore.dev>
+Date: Sun, 09 May 2021 19:30:54 +0000
+Message-ID: <122373.c835870103@nixpkgs.nixlore.dev>
 In-Reply-To: <122373@nixpkgs.nixlore.dev>
 References: <122373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122373#issuecomment-835869161
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122373#issuecomment-835870103
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For phosh/mobile usage, it might be good to include chatty with purple-mm-sms as a default package in the phosh module. Perhaps that can be saved for a future PR.
+Thats a good idea. Make sure not to include `purple-matrix` the native matrix support in chatty is much better.
 
-I was thinking of adding all supported plugins to the `plugins` list by default. If we add chatty to phosh's default packages, this would be especially nice because changing the plugins would require using an overlay rather than adding `chatty.override { plugins = ...; }` to `systemPackages`.
+Also another consideration, should an override just append to the default plugin list or should it overwrite the plugin list entirely?
