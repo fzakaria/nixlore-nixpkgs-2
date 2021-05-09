@@ -1,23 +1,30 @@
-From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Build julia 1.5 on macos
-Date: Sat, 08 May 2021 10:58:35 +0000
-Message-ID: <114855.rc628736267@nixpkgs.nixlore.dev>
-In-Reply-To: <114855.rc586205434@nixpkgs.nixlore.dev>
-References: <114855@nixpkgs.nixlore.dev> <114855.rc586205434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune.cr: init at unstable-2021-04-30
+Date: Sun, 09 May 2021 19:49:39 +0000
+Message-ID: <115011.rc628934973@nixpkgs.nixlore.dev>
+In-Reply-To: <115011.patch.72845576fa87@nixpkgs.nixlore.dev>
+References: <115011@nixpkgs.nixlore.dev> <115011.patch.72845576fa87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114855#discussion_r628736267
-X-GitHub-Login: idontgetoutmuch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115011#discussion_r628934973
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/1.5.nix b/pkgs/development/compilers/julia/1.5.nix
-> @@ -12,7 +12,7 @@
->  , CoreServices, ApplicationServices
->  }:
->  
-> -assert (!blas.isILP64) && (!lapack.isILP64);
-> +# assert (!blas.isILP64) && (!lapack.isILP64);
+> diff --git a/pkgs/applications/editors/kakoune.cr/default.nix b/pkgs/applications/editors/kakoune.cr/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    name = "kakoune.svg";
+> +  };
+> +
+> +in crystal.buildCrystalPackage {
+> +  pname = "kakoune-cr";
+> +  version = "0.1.0";
+> +
+> +  dependencies = [ bat fd fzf jq ];
 
-Sorry to have not replied for so long - I will need to investigate further - I have a feeling that one always use openblas on darwin
+```suggestion
+  propagatedUserEnvPkgs = [ bat fd fzf jq ];
+```
+These will be used by the program and need to be installed.
