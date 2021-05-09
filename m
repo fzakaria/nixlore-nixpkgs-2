@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bpython: fix build
-Date: Sun, 09 May 2021 18:39:49 +0000
-Message-ID: <120909.merged.1620585589@nixpkgs.nixlore.dev>
-In-Reply-To: <120909@nixpkgs.nixlore.dev>
-References: <120909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: 10.1 -> 10.2
+Date: Sun, 09 May 2021 19:25:20 +0000
+Message-ID: <120581.merged.1620588320@nixpkgs.nixlore.dev>
+In-Reply-To: <120581@nixpkgs.nixlore.dev>
+References: <120581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120909
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120581
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9be4c792780325ec445ff6d26e9ba6be545193cf.
+Merged into staging as 1f566d916488f0392a9d6117ce9be95738748d1e.
