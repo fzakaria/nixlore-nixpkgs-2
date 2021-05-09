@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyjwt: disable failing test for 1.7.1
-Date: Sun, 09 May 2021 20:33:55 +0000
-Message-ID: <122380.c835882348@nixpkgs.nixlore.dev>
-In-Reply-To: <122380@nixpkgs.nixlore.dev>
-References: <122380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.thunar: patch code execution vulnerability
+Date: Sun, 09 May 2021 20:41:01 +0000
+Message-ID: <122384.closed.1620592861@nixpkgs.nixlore.dev>
+In-Reply-To: <122384@nixpkgs.nixlore.dev>
+References: <122384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122380#issuecomment-835882348
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122384
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122380` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- home-assistant
+Closed without merging.
