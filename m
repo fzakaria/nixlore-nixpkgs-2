@@ -1,15 +1,17 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 99: keycloak-12.0.2: 3 advisories [5.4]
-Date: Fri, 07 May 2021 11:11:44 +0000
-Message-ID: <113461.closed.1620385904@nixpkgs.nixlore.dev>
-In-Reply-To: <113461@nixpkgs.nixlore.dev>
-References: <113461@nixpkgs.nixlore.dev>
+Subject: Re: linkerd-unstable contains no binary
+Date: Sun, 09 May 2021 13:41:39 +0000
+Message-ID: <113218.c835810352@nixpkgs.nixlore.dev>
+In-Reply-To: <113218@nixpkgs.nixlore.dev>
+References: <113218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113461
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113218#issuecomment-835810352
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Asked for help on Linkerd Slack:
+https://linkerd.slack.com/archives/C89RTCWJF/p1620492920430500
+Any advance?
