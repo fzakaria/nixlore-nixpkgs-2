@@ -1,39 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.androidtv: 0.0.58 -> 0.0.59
-Date: Sun, 09 May 2021 21:06:14 +0000
-Message-ID: <122388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.androidtv: 0.0.58 -> 0.0.59
+Date: Sun, 09 May 2021 21:06:15 +0000
+Message-ID: <122388.patch.521763440f0c@nixpkgs.nixlore.dev>
+In-Reply-To: <122388@nixpkgs.nixlore.dev>
+References: <122388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122388/commits/521763440f0cd750565b39c9a7227085ee4b1795
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.0.59
-
-Change log: https://github.com/JeffLIrion/python-androidtv/compare/v0.0.58..v0.0.59
-
-Enable Home Assistant tests.
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/50367
-- Target Home Assistant release: current, only dependency update no changes
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122388
-base-commit: fe50cb0ee149ab86277ab16a9f0fdd480df43eb2
+ pkgs/development/python-modules/androidtv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/androidtv/default.nix b/pkgs/development/python-modules/androidtv/default.nix
+index 98ab09fd8e6b..02edcea42efd 100644
+--- a/pkgs/development/python-modules/androidtv/default.nix
++++ b/pkgs/development/python-modules/androidtv/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "androidtv";
+-  version = "0.0.58";
++  version = "0.0.59";
+ 
+   # pypi does not contain tests, using github sources instead
+   src = fetchFromGitHub {
+     owner = "JeffLIrion";
+     repo = "python-androidtv";
+     rev = "v${version}";
+-    sha256 = "sha256-/5sYiYRFa8XJJ4QSxLzJBHaKfAKsGETiVDHerNQ79U8=";
++    sha256 = "sha256-QuKWOo+QMBpVJglwvaSMbKKYMN/MW31E7BgIMchESG8=";
+   };
+ 
+   propagatedBuildInputs = [ adb-shell pure-python-adb ]
