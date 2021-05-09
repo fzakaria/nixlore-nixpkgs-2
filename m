@@ -1,116 +1,73 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide: remove explicit enableParallelBuilding = true in Meson builds
-Date: Sun, 09 May 2021 21:40:25 +0000
-Message-ID: <122390.c835898183@nixpkgs.nixlore.dev>
-In-Reply-To: <122390@nixpkgs.nixlore.dev>
-References: <122390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkerd: mark as broken
+Date: Sun, 09 May 2021 21:50:15 +0000
+Message-ID: <122341.r655116475@nixpkgs.nixlore.dev>
+In-Reply-To: <122341@nixpkgs.nixlore.dev>
+References: <122341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122390#issuecomment-835898183
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122341#pullrequestreview-655116475
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122390` at 9f5cdfd9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  877 packages marked as broken and skipped:
+With ZHF around the corner I think it's a fair thing to do, but I didn't give up yet, still trying to figure why the flying sausage, putting `go generate` makes it resolve vendoring again. I can build it without `go generate` and `tags = prod` but after invoking the CLI it exits with code 1 failing to open the linkerd chart.
 
-- OVMF-CSM
-- adoptopenjdk-hotspot-bin-13
-- adoptopenjdk-hotspot-bin-14
-- adoptopenjdk-jre-hotspot-bin-13
-- adoptopenjdk-jre-hotspot-bin-14
-- agdaPackages.iowa-stdlib
-- aldor
-- ams-lv2
-- amuleDaemon
-- aqemu
-- ...
+For future references, that's what I am trying, not so much different from the issue linked.
 
-  1 package failed to build:
-
-- hpe-ltfs <https://gist.github.com/1363c6f3c1f9f2646d1f00022d6b57e2>
-
-  15267 packages skipped due to time constraints:
-
-- AusweisApp2
-- CHOWTapeModel
-- DisnixWebService
-- EBTKS
-- EmptyEpsilon
-- Fabric (python38Packages.Fabric)
-- MIDIVisualizer
-- MMA
-- OVMF
-- OVMF-secureBoot
-- ...
-
-  5 packages built successfully:
-
-- bzip2_1_1
-- fastd
-- fuse
-- fuse3
-- lyra
-
-  6 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/os-specific/linux/fuse/common.nix:33:36:
 ```
-   |
-33 |       then [ ./fuse3-install.patch ./fuse3-Do-not-set-FUSERMOUNT_DIR.patch ]
-   |                                    ^
+diff --git a/pkgs/applications/networking/cluster/linkerd/default.nix b/pkgs/applications/networking/cluster/linkerd/default.nix
+index 11b62f479c7..e0bf865c464 100644
+--- a/pkgs/applications/networking/cluster/linkerd/default.nix
++++ b/pkgs/applications/networking/cluster/linkerd/default.nix
+@@ -1,21 +1,36 @@
+ { lib, fetchFromGitHub, buildGoModule }:
+ 
+-buildGoModule {
+-  pname = "linkerd-unstable";
+-  version = "2020-05-01";
++buildGoModule rec {
++  pname = "linkerd";
++  version = "2.9.5";
+ 
+   src = fetchFromGitHub {
+     owner = "linkerd";
+     repo = "linkerd2";
+-    rev = "9e9f3bb1e2aeab8cf20f98f5cad159bbb6f24883";
+-    sha256 = "1pvj31wz1klwhcqga1m8kixdqsxwmppp9ix6r3wpp4dwfig45fm0";
++    rev = "stable-${version}";
++    sha256 = "sha256-RsOlMTW71nIBP1ZTCs1XK+YO+RNSDf1zB3wLGE3yfWI=";
+   };
+ 
+-  vendorSha256 = "0vls58ld50jca5yn73kvg3lx4z83cc7skky54a90pkbj737y58pz";
++#  preBuild = ''
++#    cd ${src}
++#    go generate ./pkg/charts/static
++#    go generate ./jaeger/static
++#    go generate ./multicluster/static
++#    go generate ./viz/static
++#  '';
+ 
+-  doCheck = false;
++  buildFlagsArray = ''
++    -tags=prod 
++    -ldflags=
++    -s -w
++    -X github.com/linkerd/linkerd2/pkg/version.Version=2.9.5
++  '';
+ 
+-  subPackages = [ "cli/cmd" ];
++  vendorSha256 = "sha256-OlssV6twQUReRLlcgi+jy3NmjnEfTRn++mZX/U5WVLM=";
++
++  doCheck = false; # Why?
++
++  subPackages = [ "cli" ];
+ 
+   meta = with lib; {
+     description = "A service mesh for Kubernetes and beyond";
 ```
-- warning: unused-argument
 
-Unused argument: `installShellFiles`.
-Near pkgs/development/libraries/lyra/default.nix:1:33:
-```
-  |
-1 | { lib, stdenv, fetchFromGitHub, installShellFiles, meson, ninja }:
-  |                                 ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/os-specific/linux/fuse/common.nix:34:14:
-```
-   |
-34 |       else [ ./fuse2-Do-not-set-FUSERMOUNT_DIR.patch ]);
-   |              ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/tools/compression/bzip2/1_1.nix:41:5:
-```
-   |
-41 |     maintainers = [];
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
-
-Near pkgs/os-specific/linux/fuse/common.nix:71:3:
-```
-   |
-71 |   checkPhase = ''
-   |   ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/os-specific/linux/fuse/common.nix:33:14:
-```
-   |
-33 |       then [ ./fuse3-install.patch ./fuse3-Do-not-set-FUSERMOUNT_DIR.patch ]
-   |              ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
