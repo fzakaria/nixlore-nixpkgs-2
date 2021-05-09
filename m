@@ -1,45 +1,26 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon: Remove MOZ_PKG_SPECIAL, add AV1 configure flag
-Date: Sun, 09 May 2021 08:24:49 +0000
-Message-ID: <122313.patch.0f4d3902abee@nixpkgs.nixlore.dev>
-In-Reply-To: <122313@nixpkgs.nixlore.dev>
-References: <122313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python38Packages.pika: add missing test input gevent
+Date: Sun, 09 May 2021 08:28:58 +0000
+Message-ID: <122170.rc628855395@nixpkgs.nixlore.dev>
+In-Reply-To: <122170.rc628733825@nixpkgs.nixlore.dev>
+References: <122170@nixpkgs.nixlore.dev> <122170.rc628733825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122313/commits/0f4d3902abeebcc5379b81e4218f32ca5c2478d9
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122170#discussion_r628855395
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MOZ_PKG_SPECIAL: https://forum.palemoon.org/viewtopic.php?f=3&t=26796#p214729
-"This is something we use for distinction for our infra. […] yeah just exclude it from your system packaging."
+> diff --git a/pkgs/development/python-modules/pika/default.nix b/pkgs/development/python-modules/pika/default.nix
+> @@ -16,7 +17,7 @@ buildPythonPackage rec {
+>      sha256 = "f023d6ac581086b124190cb3dc81dd581a149d216fa4540ac34f9be1e3970b89";
+>    };
+>  
+> -  checkInputs = [ nose mock twisted tornado ];
+> +  checkInputs = [ gevent nose mock twisted tornado ];
 
-AV1: https://forum.palemoon.org/viewtopic.php?f=5&t=25843#p214767
-"[It's] not on Linux and SunOS build instructions, only on Windows. But […] it is enabled for official Pale Moon"
----
- pkgs/applications/networking/browsers/palemoon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index 9bc9727dd188..63f1958f4a6c 100644
---- a/pkgs/applications/networking/browsers/palemoon/default.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/default.nix
-@@ -142,6 +142,8 @@ stdenv.mkDerivation rec {
-     ac_add_options --enable-jemalloc
-     ac_add_options --enable-strip
-     ac_add_options --enable-devtools
-+    # Missing from build instructions, https://forum.palemoon.org/viewtopic.php?f=5&t=25843#p214767
-+    ac_add_options --enable-av1
- 
-     ac_add_options --disable-eme
-     ac_add_options --disable-webrtc
-@@ -159,8 +161,6 @@ stdenv.mkDerivation rec {
- 
-     ac_add_options --x-libraries=${lib.makeLibraryPath [ xorg.libX11 ]}
- 
--    export MOZ_PKG_SPECIAL=gtk$_GTK_VERSION
--
-     #
-     # NixOS-specific adjustments
-     #
+Thanks! I enabled tests now, but 1 test fails because of a ConnectionRefusedError.
+The problem is, I cannot find any information in the log about which exact test is failing.
+The stack trace starts with a wrapper class which doesn't look like an actual test.
+I could use some advice here.
