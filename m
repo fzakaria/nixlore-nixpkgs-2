@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdigidocpp: 3.14.5 -> 3.14.6
-Date: Sun, 09 May 2021 01:50:56 +0000
-Message-ID: <119034.r655033640@nixpkgs.nixlore.dev>
-In-Reply-To: <119034@nixpkgs.nixlore.dev>
-References: <119034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerbera: 1.7.0 -> 1.8.0
+Date: Sun, 09 May 2021 01:51:12 +0000
+Message-ID: <119000.r655033655@nixpkgs.nixlore.dev>
+In-Reply-To: <119000@nixpkgs.nixlore.dev>
+References: <119000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119034#pullrequestreview-655033640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119000#pullrequestreview-655033655
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,10 @@ Approved.
 
 LGTM
 
-```
-https://github.com/NixOS/nixpkgs/pull/119034
+Result of nixpkgs-review pr 119000 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package blacklisted:
 
-2 packages built:
-libdigidocpp qdigidoc
-```
+- tests.nixos-functions.nixos-test    1 package built:
+
+- gerbera
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
