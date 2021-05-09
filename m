@@ -1,24 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "gleber" <gleber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sickgear: 0.23.15 -> 0.23.16
-Date: Sun, 09 May 2021 00:59:49 +0000
-Message-ID: <119160.r655031821@nixpkgs.nixlore.dev>
-In-Reply-To: <119160@nixpkgs.nixlore.dev>
-References: <119160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rebar3: add rebar3WithPlugins
+Date: Sun, 09 May 2021 19:23:44 +0000
+Message-ID: <119452.rc628932351@nixpkgs.nixlore.dev>
+In-Reply-To: <119452.rc613541746@nixpkgs.nixlore.dev>
+References: <119452@nixpkgs.nixlore.dev> <119452.rc613541746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119160#pullrequestreview-655031821
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119452#discussion_r628932351
+X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/build-managers/rebar3/default.nix b/pkgs/development/tools/build-managers/rebar3/default.nix
+> @@ -1,137 +1,134 @@
+> [...]
+> +
+> +    bootstrapper = ./rebar3-nix-bootstrap;
+> +
+> +    buildInputs = [ erlang tree ];
+> +
+> +    postPatch = ''
+> +      mkdir -p _checkouts
+> +      mkdir -p _build/default/lib/
 
-```
-https://github.com/NixOS/nixpkgs/pull/119160
-
-1 package built:
-sickgear
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
++1
