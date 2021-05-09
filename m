@@ -1,33 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pidgin: add passthru.makePluginPath
-Date: Sun, 09 May 2021 19:00:48 +0000
-Message-ID: <122373.patch.1bf2bb240d35@nixpkgs.nixlore.dev>
-In-Reply-To: <122373@nixpkgs.nixlore.dev>
-References: <122373@nixpkgs.nixlore.dev>
+Subject: Re: run-scaled no longer works
+Date: Sun, 09 May 2021 19:00:49 +0000
+Message-ID: <122159.c835864395@nixpkgs.nixlore.dev>
+In-Reply-To: <122159@nixpkgs.nixlore.dev>
+References: <122159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122373/commits/1bf2bb240d3566bfeda1805a02a3c85eca27c557
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122159#issuecomment-835864395
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/pidgin/default.nix          | 4 ++++
- 1 file changed, 4 insertions(+)
+Yeah, I don't think this is actually anything specific to run scaled.
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-index b5bdef03db73..0f1acc1c7cce 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-@@ -87,6 +87,10 @@ let unwrapped = stdenv.mkDerivation rec {
-     done
-   '';
- 
-+  passthru = {
-+    makePluginPath = lib.makeSearchPathOutput "lib" "lib/purple-${majorVersion}";
-+  };
-+
-   meta = with lib; {
-     description = "Multi-protocol instant messaging client";
-     homepage = "http://pidgin.im";
+On Mon, 10 May 2021, 12:20 am snaar, ***@***.***> wrote:
+
+> Hi! I assume this is for xpra maintainers first? Or is there preference to
+> work around it in the run-scaled instead?
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/122159#issuecomment-835837699>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAGRJXENH733NFYCTNFGHLLTM2Y4LANCNFSM44MLSGLA>
+> .
+>
