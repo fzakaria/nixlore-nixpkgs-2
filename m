@@ -1,15 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expat: 2.2.10 -> 2.3.0
-Date: Sun, 09 May 2021 13:33:33 +0000
-Message-ID: <122275.c835808989@nixpkgs.nixlore.dev>
-In-Reply-To: <122275@nixpkgs.nixlore.dev>
-References: <122275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squeezelite: use ffmpeg 4
+Date: Sun, 09 May 2021 13:38:59 +0000
+Message-ID: <122336.c835809915@nixpkgs.nixlore.dev>
+In-Reply-To: <122336@nixpkgs.nixlore.dev>
+References: <122336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122275#issuecomment-835808989
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122336#issuecomment-835809915
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://github.com/libexpat/libexpat/blob/R_2_3_0/expat/Changes) looks okay.
+Result of `nixpkgs-review pr 122336` at 8323b601 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- squeezelite
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/audio/squeezelite/default.nix:66:5:
+```
+   |
+66 |     license = with licenses; [ gpl3 ] ++ optional dsdSupport bsd2;
+   |     ^
+```
