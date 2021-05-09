@@ -1,12 +1,12 @@
 From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scli: init at 0.6.1
-Date: Sun, 09 May 2021 20:19:52 +0000
-Message-ID: <122315.rc628938134@nixpkgs.nixlore.dev>
-In-Reply-To: <122315.rc628930488@nixpkgs.nixlore.dev>
-References: <122315@nixpkgs.nixlore.dev> <122315.rc628930488@nixpkgs.nixlore.dev>
+Date: Sun, 09 May 2021 20:22:41 +0000
+Message-ID: <122315.rc628938497@nixpkgs.nixlore.dev>
+In-Reply-To: <122315.rc628929923@nixpkgs.nixlore.dev>
+References: <122315@nixpkgs.nixlore.dev> <122315.rc628929923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122315#discussion_r628938134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122315#discussion_r628938497
 X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/misc/scli/default.nix b/pkgs/applications/misc/scli/default.nix
 > @@ -0,0 +1,24 @@
 > [...]
+> +    owner = "isamert";
+> +    repo = pname;
+> +    rev = "v${version}";
 > +    sha256 = "1q2p0i4ar5xlpj4nbhadj67k9r7m7ph2x15q8zlw9bch6lixv8rg";
 > +  };
 > +  propagatedBuildInputs = [ signal-cli urwid urwid-readline dbus ];
 > +  dontBuild = true;
 > +  doCheck = false;
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    install -m755 -D scli $out/bin/scli
 
-It is possible to symlink signal-cli's binary to `scli`'s out path. I'm not sure if that would be acceptable by nixpkgs standards. But it does make sense that the user would realize that signal-cli needs to be installed separately for registration. So I think this implementation is fine.
+You could probably do something like this:
+```
+XDG_DATA_HOME=$(mktemp -d)
+XDG_CONFIG_HOME=$(mktemp -d)
+```
