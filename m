@@ -1,32 +1,34 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "hoppla20" <hoppla20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] eukleides: Update license
-Date: Sun, 09 May 2021 10:26:26 +0000
-Message-ID: <122322.patch.06e7dc2f436d@nixpkgs.nixlore.dev>
-In-Reply-To: <122322@nixpkgs.nixlore.dev>
-References: <122322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: update
+Date: Sun, 09 May 2021 10:30:45 +0000
+Message-ID: <122323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122322/commits/06e7dc2f436dadcaefe946d43f3810b67f34fef7
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122323
+X-GitHub-Login: hoppla20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See license section in the README.
----
- pkgs/applications/science/math/eukleides/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/math/eukleides/default.nix b/pkgs/applications/science/math/eukleides/default.nix
-index 94a90127ed8b..fe498fdbd8a1 100644
---- a/pkgs/applications/science/math/eukleides/default.nix
-+++ b/pkgs/applications/science/math/eukleides/default.nix
-@@ -48,7 +48,7 @@ lib.fix (eukleides: stdenv.mkDerivation rec {
-   meta = {
-     description = "Geometry Drawing Language";
-     homepage = "http://www.eukleides.org/";
--    license = lib.licenses.gpl2;
-+    license = lib.licenses.gpl3Plus;
- 
-     longDescription = ''
-       Eukleides is a computer language devoted to elementary plane
+neovim nightly was updated which broke telescope.nvim ([Issue](https://github.com/nvim-telescope/telescope.nvim/issues/821)).
+This was fixed and after updating all vim plugins, it's working again.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122323
+base-commit: b64ef0127c97787836bd25b6343519d42213a3bb
