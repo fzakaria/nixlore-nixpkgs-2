@@ -1,60 +1,37 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/31] maintainers/scripts/haskell/hydra-report.hs: Deal with more buildstatus codes
+Subject: [PATCH 4/4] nixos/mastodon: use rails command instead of rake
 Date: Sun, 09 May 2021 01:42:56 +0000
-Message-ID: <122286.patch.10d2ea64cdd6@nixpkgs.nixlore.dev>
-In-Reply-To: <122286@nixpkgs.nixlore.dev>
-References: <122286@nixpkgs.nixlore.dev>
+Message-ID: <122287.patch.c2cca87a4bfa@nixpkgs.nixlore.dev>
+In-Reply-To: <122287@nixpkgs.nixlore.dev>
+References: <122287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122286/commits/10d2ea64cdd619598f2b01e81183b4609ab8b4aa
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122287/commits/c2cca87a4bfa35de813069d1387be4bafc9a22d5
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Izorkin <izorkin@elven.pw>
 ---
- maintainers/scripts/haskell/hydra-report.hs | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ nixos/modules/services/web-apps/mastodon.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/scripts/haskell/hydra-report.hs b/maintainers/scripts/haskell/hydra-report.hs
-index 6449e1bbab9d..7e90bbc55882 100755
---- a/maintainers/scripts/haskell/hydra-report.hs
-+++ b/maintainers/scripts/haskell/hydra-report.hs
-@@ -155,7 +155,7 @@ getMaintainerMap = do
-    get c p i e = readProcess c p i <&> \x -> either (error . (<> "Raw:'" <> x <> "'") . (e <>)) Prelude.id . eitherDecodeStrict' . encodeUtf8 . Text.pack $ x
- 
- -- BuildStates are sorted by subjective importance/concerningness
--data BuildState = Failed | DependencyFailed | OutputLimitExceeded | Unknown (Maybe Int) | Aborted | Unfinished | Success deriving (Show, Eq, Ord)
-+data BuildState = Failed | DependencyFailed | OutputLimitExceeded | Unknown (Maybe Int) | TimedOut | Canceled | Unfinished | Success deriving (Show, Eq, Ord)
- 
- icon :: BuildState -> Text
- icon = \case
-@@ -163,7 +163,8 @@ icon = \case
-    DependencyFailed -> ":heavy_exclamation_mark:"
-    OutputLimitExceeded -> ":warning:"
-    Unknown x -> "unknown code " <> showT x
--   Aborted -> ":no_entry:"
-+   TimedOut -> ":hourglass::no_entry_sign:"
-+   Canceled -> ":no_entry_sign:"
-    Unfinished -> ":hourglass_flowing_sand:"
-    Success -> ":heavy_check_mark:"
- 
-@@ -198,7 +199,8 @@ buildSummary maintainerMap = foldl (Map.unionWith unionSummary) Map.empty . fmap
-       state = case (finished, buildstatus) of
-          (0, _) -> Unfinished
-          (_, Just 0) -> Success
--         (_, Just 7) -> Aborted
-+         (_, Just 4) -> Canceled
-+         (_, Just 7) -> TimedOut
-          (_, Just 2) -> DependencyFailed
-          (_, Just 1) -> Failed
-          (_, Just 11) -> OutputLimitExceeded
-@@ -289,7 +291,7 @@ printBuildSummary
-       jobsByState predicate = Map.filter (predicate . foldl' min Success . fmap state . fst) summary
-       fails = jobsByState (== Failed)
-       failedDeps = jobsByState (== DependencyFailed)
--      unknownErr = jobsByState (\x -> x > DependencyFailed && x < Aborted)
-+      unknownErr = jobsByState (\x -> x > DependencyFailed && x < TimedOut)
-       withMaintainer = Map.mapMaybe (\(x, m) -> (x,) <$> nonEmpty (Set.toList m))
-       withoutMaintainer = Map.mapMaybe (\(x, m) -> if Set.null m then Just x else Nothing)
-       optionalList heading list = if null list then mempty else [heading] <> list
+diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+index af46f4e1927f..5e24bd06ffdb 100644
+--- a/nixos/modules/services/web-apps/mastodon.nix
++++ b/nixos/modules/services/web-apps/mastodon.nix
+@@ -448,10 +448,10 @@ in {
+                 join pg_namespace s on s.oid = c.relnamespace \
+                 where s.nspname not in ('pg_catalog', 'pg_toast', 'information_schema') \
+                 and s.nspname not like 'pg_temp%';" | sed -n 3p` -eq 0 ]; then
+-          SAFETY_ASSURED=1 rake db:schema:load
+-          rake db:seed
++          SAFETY_ASSURED=1 rails db:schema:load
++          rails db:seed
+         else
+-          rake db:migrate
++          rails db:migrate
+         fi
+       '';
+       path = [ cfg.package pkgs.postgresql ];
