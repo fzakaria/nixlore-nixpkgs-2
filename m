@@ -1,19 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Gonzih" <Gonzih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.autosubst: 5b40a32e -> 1.7 and fix build
-Date: Sun, 09 May 2021 16:48:10 +0000
-Message-ID: <122367.c835842140@nixpkgs.nixlore.dev>
-In-Reply-To: <122367@nixpkgs.nixlore.dev>
-References: <122367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkerd: mark as broken
+Date: Sun, 09 May 2021 16:50:08 +0000
+Message-ID: <122341.r655095246@nixpkgs.nixlore.dev>
+In-Reply-To: <122341@nixpkgs.nixlore.dev>
+References: <122341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122367#issuecomment-835842140
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122341#pullrequestreview-655095246
+X-GitHub-Login: Gonzih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122367` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+unlucky
 
-- coqPackages.autosubst
+Reviewed-by: Gonzih <Gonzih@users.noreply.github.com>
