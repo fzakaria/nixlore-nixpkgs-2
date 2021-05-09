@@ -1,73 +1,63 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] python3.pkgs.mattermostdriver: init at 7.3.0
-Date: Sun, 09 May 2021 15:57:00 +0000
-Message-ID: <122364.patch.ce0218bb32c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] python3.pkgs.mockupdb: init at 1.8.0
+Date: Sun, 09 May 2021 15:57:01 +0000
+Message-ID: <122364.patch.5b1d1095408d@nixpkgs.nixlore.dev>
 In-Reply-To: <122364@nixpkgs.nixlore.dev>
 References: <122364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122364/commits/ce0218bb32c18b7ab193542e9bd7f0680c017b81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122364/commits/5b1d1095408dde0994bd558b051f963b918f04bd
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Linus Heckemann <git@sphalerite.org>
 ---
- .../mattermostdriver/default.nix              | 33 +++++++++++++++++++
+ .../python-modules/mockupdb/default.nix       | 24 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/mattermostdriver/default.nix
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mockupdb/default.nix
 
-diff --git a/pkgs/development/python-modules/mattermostdriver/default.nix b/pkgs/development/python-modules/mattermostdriver/default.nix
+diff --git a/pkgs/development/python-modules/mockupdb/default.nix b/pkgs/development/python-modules/mockupdb/default.nix
 new file mode 100644
-index 000000000000..7d9421b5d949
+index 000000000000..341660e1af0b
 --- /dev/null
-+++ b/pkgs/development/python-modules/mattermostdriver/default.nix
-@@ -0,0 +1,33 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+, websockets
-+, requests
++++ b/pkgs/development/python-modules/mockupdb/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchPypi
++, pymongo
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "mattermostdriver";
-+  version = "7.3.0";
-+
-+  disabled = pythonOlder "3.5";
++  pname = "mockupdb";
++  version = "1.8.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "17jqcpa1xd9n7bf4d5l7wmscls34kymv27gi17pyyfjxbwk5gsga";
++    sha256 = "130z5g96r52h362qc5jbf1g3gw3irb2wr946xlhgcv9ww9z64cl8";
 +  };
 +
-+  propagatedBuildInputs = [ websockets requests ];
++  propagatedBuildInputs = [ pymongo ];
 +
-+  pythonImportsCheck = [ "mattermostdriver" ];
-+
-+  # no tests
-+  doCheck = false;
++  pythonImportsCheck = [ "mockupdb" ];
 +
 +  meta = with lib; {
-+    description = "A Python Mattermost Driver";
-+    homepage = "https://github.com/Vaelor/python-mattermost-driver";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ globin lheckemann ];
++    description = "Simulate a MongoDB server";
++    license = licenses.asl20;
++    homepage = "https://github.com/ajdavis/mongo-mockup-db";
++    maintainers = with maintainers; [ globin ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2cd64254f3cc..daf32e1891e3 100644
+index daf32e1891e3..5e7cee3c0483 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4099,6 +4099,8 @@ in {
+@@ -4235,6 +4235,8 @@ in {
  
-   matrix-nio = callPackage ../development/python-modules/matrix-nio { };
+   mock-services = callPackage ../development/python-modules/mock-services { };
  
-+  mattermostdriver = callPackage ../development/python-modules/mattermostdriver { };
++  mockupdb = callPackage ../development/python-modules/mockupdb { };
 +
-   mautrix = callPackage ../development/python-modules/mautrix { };
+   modeled = callPackage ../development/python-modules/modeled { };
  
-   mautrix-appservice = self.mautrix; # alias 2019-12-28
+   moderngl = callPackage ../development/python-modules/moderngl { };
