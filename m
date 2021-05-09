@@ -1,10 +1,12 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/docker-tools*: enable linting
-Date: Sun, 09 May 2021 01:03:22 +0000
-Message-ID: <122282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "nixos/tests/docker-tools*: remove useless formatter"
+Date: Sun, 09 May 2021 01:03:23 +0000
+Message-ID: <122282.patch.8c868f47a893@nixpkgs.nixlore.dev>
+In-Reply-To: <122282@nixpkgs.nixlore.dev>
+References: <122282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122282/commits/8c868f47a8934ccfa27d5ac3103297d344506b68
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,23 +31,45 @@ I'm glad we could make it happen this quickly!
 Thanks!
 
 This reverts commit 4035049af3e45554ffc4d8b4c30fd43ae9cd328a.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122282
-base-commit: 36c5cea0f6af3c86af3933da4c74e038a7b63569
+ nixos/tests/docker-tools-cross.nix   | 3 ---
+ nixos/tests/docker-tools-overlay.nix | 3 ---
+ nixos/tests/docker-tools.nix         | 3 ---
+ 3 files changed, 9 deletions(-)
+
+diff --git a/nixos/tests/docker-tools-cross.nix b/nixos/tests/docker-tools-cross.nix
+index 91a6c9540080..a7a6a31475d6 100644
+--- a/nixos/tests/docker-tools-cross.nix
++++ b/nixos/tests/docker-tools-cross.nix
+@@ -73,7 +73,4 @@ in {
+             "docker rmi ${hello2.imageName}",
+         )
+   '';
+-
+-  # Remove when the formatter has been removed and a linter has been added
+-  skipLint = true;
+ })
+diff --git a/nixos/tests/docker-tools-overlay.nix b/nixos/tests/docker-tools-overlay.nix
+index b4504032019f..6781388e639b 100644
+--- a/nixos/tests/docker-tools-overlay.nix
++++ b/nixos/tests/docker-tools-overlay.nix
+@@ -30,7 +30,4 @@ import ./make-test-python.nix ({ pkgs, ... }:
+       # drw------- 99 0 0 100 Apr 14 11:36 /nix/store
+       docker.succeed("docker run --rm -u 1000:1000 ${pkgs.dockerTools.examples.bash.imageName} bash --version")
+     '';
+-
+-  # Remove when the formatter has been removed and a linter has been added
+-  skipLint = true;
+ })
+diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
+index 650648fe724a..39b97b4cb997 100644
+--- a/nixos/tests/docker-tools.nix
++++ b/nixos/tests/docker-tools.nix
+@@ -365,7 +365,4 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+             "docker run --rm ${examples.layeredImageWithFakeRootCommands.imageName} sh -c 'stat -c '%u' /home/jane | grep -E ^1000$'"
+         )
+   '';
+-
+-  # Remove when the formatter has been removed and a linter has been added
+-  skipLint = true;
+ })
