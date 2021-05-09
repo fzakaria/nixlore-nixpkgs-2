@@ -1,63 +1,68 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] python3.pkgs.opsdroid_get_image_size: init at 0.2.2
-Date: Sun, 09 May 2021 15:57:03 +0000
-Message-ID: <122364.patch.f369a5a03b7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] python3.pkgs.puremagic: init at 1.10
+Date: Sun, 09 May 2021 15:57:04 +0000
+Message-ID: <122364.patch.6d29a1a1cd18@nixpkgs.nixlore.dev>
 In-Reply-To: <122364@nixpkgs.nixlore.dev>
 References: <122364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122364/commits/f369a5a03b7ec8f584029c5871400fe1fa1f3df8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122364/commits/6d29a1a1cd1816c4ce5d996499f00a8c1bc18aeb
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../opsdroid_get_image_size/default.nix       | 24 +++++++++++++++++++
+ .../python-modules/puremagic/default.nix      | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/opsdroid_get_image_size/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/puremagic/default.nix
 
-diff --git a/pkgs/development/python-modules/opsdroid_get_image_size/default.nix b/pkgs/development/python-modules/opsdroid_get_image_size/default.nix
+diff --git a/pkgs/development/python-modules/puremagic/default.nix b/pkgs/development/python-modules/puremagic/default.nix
 new file mode 100644
-index 000000000000..0f33da44145f
+index 000000000000..c635cdac186a
 --- /dev/null
-+++ b/pkgs/development/python-modules/opsdroid_get_image_size/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/puremagic/default.nix
+@@ -0,0 +1,29 @@
 +{ lib, buildPythonPackage, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "opsdroid_get_image_size";
-+  version = "0.2.2";
++  pname = "puremagic";
++  version = "1.10";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "124j2xvfxv09q42qfb8nqlcn55y7f09iayrix3yfyrs2qyzav78a";
++    sha256 = "025ih5q1qa40x88j7ngsdr5sf0dp400kwlfzz60i7v6fh0ms1zkg";
 +  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace '"argparse"' ""
++  '';
 +
 +  # test data not included on pypi
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "get_image_size" ];
++  pythonImportsCheck = [ "puremagic" ];
 +
 +  meta = with lib; {
-+    description = "Get image width and height given a file path using minimal dependencies";
++    description = "Pure python implementation of magic file detection";
 +    license = licenses.mit;
-+    homepage = "https://github.com/opsdroid/image_size";
++    homepage = "https://github.com/cdgriffith/puremagic";
 +    maintainers = with maintainers; [ globin ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 50b55c773d21..b6c7c6e64ff3 100644
+index b6c7c6e64ff3..3f729c461493 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4700,6 +4700,8 @@ in {
+@@ -5275,6 +5275,8 @@ in {
  
-   opt-einsum = callPackage ../development/python-modules/opt-einsum { };
+   pure-python-adb-homeassistant = callPackage ../development/python-modules/pure-python-adb-homeassistant { };
  
-+  opsdroid_get_image_size = callPackage ../development/python-modules/opsdroid_get_image_size { };
++  puremagic = callPackage ../development/python-modules/puremagic { };
 +
-   optuna = callPackage ../development/python-modules/optuna { };
+   purl = callPackage ../development/python-modules/purl { };
  
-   opuslib = callPackage ../development/python-modules/opuslib { };
+   pushbullet = callPackage ../development/python-modules/pushbullet { };
