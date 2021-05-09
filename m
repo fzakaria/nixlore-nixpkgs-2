@@ -1,23 +1,15 @@
-From: "ahldr" <ahldr@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scli: init at 0.6.1
-Date: Sun, 09 May 2021 19:20:12 +0000
-Message-ID: <122315.rc628931948@nixpkgs.nixlore.dev>
-In-Reply-To: <122315.rc628930182@nixpkgs.nixlore.dev>
-References: <122315@nixpkgs.nixlore.dev> <122315.rc628930182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tremor-rs: build on darwin
+Date: Sun, 09 May 2021 19:22:54 +0000
+Message-ID: <122371.c835868511@nixpkgs.nixlore.dev>
+In-Reply-To: <122371@nixpkgs.nixlore.dev>
+References: <122371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122315#discussion_r628931948
-X-GitHub-Login: ahldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122371#issuecomment-835868511
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3,7 +3,7 @@
->   * in the /pkgs folder. Inside the categories packages are roughly
->   * sorted by alphabet, but strict sorting has been long lost due
->   * to merges. Please use the full-text search of your editor. ;)
-> - * Hint: ### starts category names.
-> +*  Hint: ### starts category names.
-
-Yep 😅
+No aarch64, looks like! I hope `platforms = platforms.x86_64` is ok? Not sure if we should be specific, or leave open the possibility it works on 'exotic' platforms.
