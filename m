@@ -1,20 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clementine: fetchpatch to fix execution on wayland; some cleanup
-Date: Sun, 09 May 2021 15:13:40 +0000
-Message-ID: <121493.c835826001@nixpkgs.nixlore.dev>
-In-Reply-To: <121493@nixpkgs.nixlore.dev>
-References: <121493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] earthly: init at 0.5.11
+Date: Sun, 09 May 2021 16:58:57 +0000
+Message-ID: <121524.c835843877@nixpkgs.nixlore.dev>
+In-Reply-To: <121524@nixpkgs.nixlore.dev>
+References: <121524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121493#issuecomment-835826001
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121524#issuecomment-835843877
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121493` [1](https://github.com/Mic92/nixpkgs-review)
+Can this get in before 21.05 branch off?
 
-  2 packages built:
+I really need `earthly` for a customer project, and I managed to defer the rewrite of related stuff until next month with "earthly is not officially supported on my linux distro currently but should be with the next release in about a month".
 
-- clementine
-- clementineUnfree
+I'd be happy if the PR gets at least merged into master/unstable by then, but 21.05 would be much more appreciated.
