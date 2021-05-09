@@ -1,42 +1,81 @@
-From: "yoctocell" <yoctocell@users.noreply.github.com>
+From: "Xinglu Chen" <public@yoctocell.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hg-commitsigs: init at unstable-2021-01-08
-Date: Sun, 09 May 2021 09:01:04 +0000
-Message-ID: <122318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hg-commitsigs: init at unstable-2021-01-08
+Date: Sun, 09 May 2021 09:01:05 +0000
+Message-ID: <122318.patch.ec0dc734c3f0@nixpkgs.nixlore.dev>
+In-Reply-To: <122318@nixpkgs.nixlore.dev>
+References: <122318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122318/commits/ec0dc734c3f0644ea653749eb65c368a66025c5e
 X-GitHub-Login: yoctocell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 A Mercurial extension for signing changesets.
-
-If people want to be able to use this extension they have to manually
-set their `PYTHONPATH` to
-`/nix/store/...-profile/lib/python3.8/site-packages/hgext3rd`.  It
-would be nice if we could make the Mercurial package automatically
-read things from this directory without any intervention from the
-user.
-
-CC: @lukegb
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122318
-base-commit: cf395160355536ee699161fded986cfc1b9a585d
+ .../python-modules/hg-commitsigs/default.nix  | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hg-commitsigs/default.nix
+
+diff --git a/pkgs/development/python-modules/hg-commitsigs/default.nix b/pkgs/development/python-modules/hg-commitsigs/default.nix
+new file mode 100644
+index 000000000000..5c195bfe19f1
+--- /dev/null
++++ b/pkgs/development/python-modules/hg-commitsigs/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, fetchhg
++, stdenv
++, python3
++}:
++
++stdenv.mkDerivation rec {
++  pname = "hg-commitsigs";
++  # Latest tag is 11 years old.
++  version = "unstable-2021-01-08";
++
++  src = fetchhg {
++    url = "https://foss.heptapod.net/mercurial/commitsigs";
++    rev = "b53eb6862bff";
++    sha256 = "sha256-PS1OhC9MiVFD7WYlIn6FavD5TyhM50WoV6YagI2pLxU=";
++  };
++
++  # Not sure how the tests are supposed to be run, and they 10 years old...
++  doCheck = false;
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir -p $out/lib/${python3.libPrefix}/site-packages/hgext3rd/
++    install -D $src/commitsigs.py \
++               $out/lib/${python3.libPrefix}/site-packages/hgext3rd/
++  '';
++
++  meta = with lib; {
++    description = "Automatic signing of changeset hashes";
++    longDescription = ''
++      This packages provides a Mercurial extension that lets you sign
++      the changeset hash when you commit.  The signature is embedded
++      directly in the changeset itself; there wont be any extra
++      commits.  Either GnuPG or OpenSSL can be used to sign the hashes.
++    '';
++    homepage = "https://foss.heptapod.net/mercurial/commitsigs";
++    maintainers = with maintainers; [ yoctocell ];
++    license = licenses.gpl2Plus;
++    platforms = platforms.unix; # same as Mercurial
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 33559777930e..d3a2a8b8c53f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3025,6 +3025,8 @@ in {
+ 
+   heudiconv = callPackage ../development/python-modules/heudiconv { };
+ 
++  hg-commitsigs = callPackage ../development/python-modules/hg-commitsigs { };
++
+   hg-evolve = callPackage ../development/python-modules/hg-evolve { };
+ 
+   hglib = callPackage ../development/python-modules/hglib { };
