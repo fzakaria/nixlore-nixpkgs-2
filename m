@@ -1,23 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gretl: 2021a -> 2021b
-Date: Sun, 09 May 2021 00:11:34 +0000
-Message-ID: <121801.r655029767@nixpkgs.nixlore.dev>
-In-Reply-To: <121801@nixpkgs.nixlore.dev>
-References: <121801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixes ssm-agent for 21.05
+Date: Sun, 09 May 2021 00:16:28 +0000
+Message-ID: <121758.rc628812195@nixpkgs.nixlore.dev>
+In-Reply-To: <121758.patch.4bacd485c0b1@nixpkgs.nixlore.dev>
+References: <121758@nixpkgs.nixlore.dev> <121758.patch.4bacd485c0b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121801#pullrequestreview-655029767
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121758#discussion_r628812195
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/ssm-agent.nix b/nixos/modules/services/misc/ssm-agent.nix
+> @@ -22,8 +22,8 @@ in {
+>      package = mkOption {
+>        type = types.path;
+>        description = "The SSM agent package to use";
+> -      default = pkgs.ssm-agent;
+> -      defaultText = "pkgs.ssm-agent";
+> +      default = pkgs.callPackage ../../../../pkgs/applications/networking/cluster/ssm-agent { overrideEtc = false; };
+> +      defaultText = "pkgs.callPackage ../../../../pkgs/applications/networking/cluster/ssm-agent { overrideEtc = false; }";
 
-LGTM
-
-Result of nixpkgs-review pr 121801 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- gretl
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+```suggestion
+      default = pkgs.ssm-agent.override { overrideEtc = false; };
+      defaultText = "pkgs.ssm-agent.override { overrideEtc = false; }";
+```
