@@ -1,15 +1,17 @@
-From: "jevankovich" <jevankovich@users.noreply.github.com>
+From: "deluan" <deluan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sd-image-*: Use F2FS instead of ext4 for root FS
-Date: Sat, 01 May 2021 13:50:50 +0000
-Message-ID: <106031.closed.1619877050@nixpkgs.nixlore.dev>
-In-Reply-To: <106031@nixpkgs.nixlore.dev>
-References: <106031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/navidrome: init module and test
+Date: Sun, 09 May 2021 15:55:46 +0000
+Message-ID: <106008.c835833377@nixpkgs.nixlore.dev>
+In-Reply-To: <106008@nixpkgs.nixlore.dev>
+References: <106008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106031
-X-GitHub-Login: jevankovich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106008#issuecomment-835833377
+X-GitHub-Login: deluan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hey @Sohalt, regarding https://github.com/navidrome/navidrome/pull/677 I don't think using the `systemd` file from Navidrome's `contrib` folder is a good idea. Files in that folder are meant to be used as examples, as they are not used by Navidrome itself. The files are not even maintained properly, meaning that if something changes in Navidrome that breaks those files, they are not updated as they are not tested. I'm actually thinking about removing them from the main repo and adding them to the documentation site as what they are: examples.
+
+Thoughts?
