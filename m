@@ -1,25 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mcstatus: 5.1.4 -> 5.2.0
-Date: Sun, 09 May 2021 03:07:17 +0000
-Message-ID: <121955.r655036534@nixpkgs.nixlore.dev>
-In-Reply-To: <121955@nixpkgs.nixlore.dev>
-References: <121955@nixpkgs.nixlore.dev>
+Subject: Re: Allow Firefox telemetry
+Date: Sun, 09 May 2021 03:53:48 +0000
+Message-ID: <121826.c835662667@nixpkgs.nixlore.dev>
+In-Reply-To: <121826@nixpkgs.nixlore.dev>
+References: <121826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121955#pullrequestreview-655036534
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121826#issuecomment-835662667
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+After some detective work:
+The librewolf browser seems to set `MOZ_TELEMETRY_REPORTING` to `0` at build time. The mozilla docs indicate that if this variable is not defined at build time will disable telemetry. So seems like every distribution needs to specifically enable this option for telemetry to work for their builds. Will test this later...
 
-LGTM
-
-Result of nixpkgs-review pr 121955 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- home-assistant
-- python38Packages.mcstatus
-- python39Packages.mcstatus
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=librewolf
+https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/internals/preferences.html
