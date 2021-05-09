@@ -1,17 +1,24 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/docker-tools*: enable linting
-Date: Sun, 09 May 2021 01:19:02 +0000
-Message-ID: <122282.r655032529@nixpkgs.nixlore.dev>
-In-Reply-To: <122282@nixpkgs.nixlore.dev>
-References: <122282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wayst: unstable-2020-10-12 -> unstable-2021-04-05
+Date: Sun, 09 May 2021 01:28:49 +0000
+Message-ID: <122098.rc628817948@nixpkgs.nixlore.dev>
+In-Reply-To: <122098.rc628787630@nixpkgs.nixlore.dev>
+References: <122098@nixpkgs.nixlore.dev> <122098.rc628787630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122282#pullrequestreview-655032529
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122098#discussion_r628817948
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/terminal-emulators/wayst/default.nix b/pkgs/applications/terminal-emulators/wayst/default.nix
+> @@ -83,6 +83,7 @@ stdenv.mkDerivation rec {
+>  
+>    meta = with lib; {
+>      description = "A simple terminal emulator";
+> +    mainProgram = "wayst";
 
-Reviewed-by: aszlig <aszlig@users.noreply.github.com>
+It's not. Try to `nix run` it without my change.
+
+edit: command: `nix run github:nixos/nixpkgs#wayst -- --help`
