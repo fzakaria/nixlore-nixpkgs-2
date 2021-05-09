@@ -1,42 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] croc: 9.1.1 -> 9.1.2
-Date: Sun, 09 May 2021 02:52:12 +0000
-Message-ID: <122295.patch.54f592da6a09@nixpkgs.nixlore.dev>
-In-Reply-To: <122295@nixpkgs.nixlore.dev>
-References: <122295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtl8812au: 5.6.4.2 -> 5.9.3.2
+Date: Sun, 09 May 2021 02:57:40 +0000
+Message-ID: <122188.rc628824700@nixpkgs.nixlore.dev>
+In-Reply-To: <122188.rc628821288@nixpkgs.nixlore.dev>
+References: <122188@nixpkgs.nixlore.dev> <122188.rc628821288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122295/commits/54f592da6a0955b4628ef70e16581a930b60db16
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122188#discussion_r628824700
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/croc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/linux/rtl8812au/default.nix b/pkgs/os-specific/linux/rtl8812au/default.nix
+> @@ -42,9 +42,10 @@ stdenv.mkDerivation rec {
+> [...]
+>      description = "Driver for Realtek 802.11ac, rtl8812au, provides the 8812au mod";
+> -    homepage = "https://github.com/gordboy/rtl8812au-5.6.4.2";
+> -    license = licenses.gpl2;
+> +    homepage = "https://github.com/gordboy/rtl8812au-5.9.3.2";
+> +    license = licenses.gpl2Only;
+>      platforms = platforms.linux;
+>      maintainers = with maintainers; [ danielfullmer ];
+> +    broken = kernel.kernelOlder "4.10" || kernel.isHardened;
 
-diff --git a/pkgs/tools/networking/croc/default.nix b/pkgs/tools/networking/croc/default.nix
-index 09edbaf75161..e57409fe558f 100644
---- a/pkgs/tools/networking/croc/default.nix
-+++ b/pkgs/tools/networking/croc/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "croc";
--  version = "9.1.1";
-+  version = "9.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "schollz";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-MiTc8uT4FUHqEgE37kZ0pc7y1aK6u+4LqYQ8l1j2jA4=";
-+    sha256 = "sha256-7v8vz0n35ATWdmMcM2U7z1sONbmsaWQahHsramivm88=";
-   };
- 
--  vendorSha256 = "sha256-UGFFzpbBeL4YS3VSjCa31E2fiqND8j3E4FjRflg1NFc=";
-+  vendorSha256 = "sha256-IAyiD4v2UEGlWj8oZ0E3YhqyThJTjwjWjOzQKuj6Q9s=";
- 
-   doCheck = false;
- 
+Whoops. I looked at `4.10` but I read `5.10`.
