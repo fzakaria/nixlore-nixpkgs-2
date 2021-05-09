@@ -1,97 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jmol: 14.31.36 -> 14.31.38
-Date: Sun, 09 May 2021 21:32:23 +0000
-Message-ID: <122391.c835896202@nixpkgs.nixlore.dev>
-In-Reply-To: <122391@nixpkgs.nixlore.dev>
-References: <122391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.async-upnp-client: 0.16.2 -> 0.17.0
+Date: Sun, 09 May 2021 21:36:58 +0000
+Message-ID: <122393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122391#issuecomment-835896202
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122393
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122391` at 4ff0c782 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 0.17.0
 
-  1 package built successfully:
+Change log: https://github.com/StevenLooman/async_upnp_client/compare/0.16.2...0.17.0
 
-- jmol
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/50371
+- Target Home Assistant release: 2021.6.0
 
-  3 suggestions:
+###### Things done
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/science/chemistry/jmol/default.nix:34:3:
-```
-   |
-34 |   installPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl2` is a deprecated license, please check if project uses `lgpl2Plus` or `lgpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/science/chemistry/jmol/default.nix:49:6:
-```
-   |
-49 |      license = licenses.lgpl2;
-   |      ^
-```
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/applications/science/chemistry/jmol/default.nix:30:3:
-```
-   |
-30 |   patchPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 122391` at 4ff0c782 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages skipped due to time constraints:
-
-- sage
-- sageWithDoc
-
-  1 package built successfully:
-
-- jmol
-
-  3 suggestions:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl2` is a deprecated license, please check if project uses `lgpl2Plus` or `lgpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/science/chemistry/jmol/default.nix:49:6:
-```
-   |
-49 |      license = licenses.lgpl2;
-   |      ^
-```
-- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
-
-`patchPhase` should not be overridden, use `postPatch` instead.
-
-Near pkgs/applications/science/chemistry/jmol/default.nix:30:3:
-```
-   |
-30 |   patchPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/science/chemistry/jmol/default.nix:34:3:
-```
-   |
-34 |   installPhase = ''
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122393
+base-commit: fe50cb0ee149ab86277ab16a9f0fdd480df43eb2
