@@ -1,73 +1,37 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkerd: mark as broken
-Date: Sun, 09 May 2021 21:50:15 +0000
-Message-ID: <122341.r655116475@nixpkgs.nixlore.dev>
-In-Reply-To: <122341@nixpkgs.nixlore.dev>
-References: <122341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.denonavr: 0.9.10 -> 0.10.7
+Date: Sun, 09 May 2021 21:50:21 +0000
+Message-ID: <122394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122341#pullrequestreview-655116475
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122394
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update to latest upstream release 0.10.7
 
-With ZHF around the corner I think it's a fair thing to do, but I didn't give up yet, still trying to figure why the flying sausage, putting `go generate` makes it resolve vendoring again. I can build it without `go generate` and `tags = prod` but after invoking the CLI it exits with code 1 failing to open the linkerd chart.
+Change log: https://github.com/scarface-4711/denonavr/releases/tag/0.10.7
 
-For future references, that's what I am trying, not so much different from the issue linked.
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/50288
+- Target Home Assistant release: 2021.5.2
 
-```
-diff --git a/pkgs/applications/networking/cluster/linkerd/default.nix b/pkgs/applications/networking/cluster/linkerd/default.nix
-index 11b62f479c7..e0bf865c464 100644
---- a/pkgs/applications/networking/cluster/linkerd/default.nix
-+++ b/pkgs/applications/networking/cluster/linkerd/default.nix
-@@ -1,21 +1,36 @@
- { lib, fetchFromGitHub, buildGoModule }:
- 
--buildGoModule {
--  pname = "linkerd-unstable";
--  version = "2020-05-01";
-+buildGoModule rec {
-+  pname = "linkerd";
-+  version = "2.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "linkerd";
-     repo = "linkerd2";
--    rev = "9e9f3bb1e2aeab8cf20f98f5cad159bbb6f24883";
--    sha256 = "1pvj31wz1klwhcqga1m8kixdqsxwmppp9ix6r3wpp4dwfig45fm0";
-+    rev = "stable-${version}";
-+    sha256 = "sha256-RsOlMTW71nIBP1ZTCs1XK+YO+RNSDf1zB3wLGE3yfWI=";
-   };
- 
--  vendorSha256 = "0vls58ld50jca5yn73kvg3lx4z83cc7skky54a90pkbj737y58pz";
-+#  preBuild = ''
-+#    cd ${src}
-+#    go generate ./pkg/charts/static
-+#    go generate ./jaeger/static
-+#    go generate ./multicluster/static
-+#    go generate ./viz/static
-+#  '';
- 
--  doCheck = false;
-+  buildFlagsArray = ''
-+    -tags=prod 
-+    -ldflags=
-+    -s -w
-+    -X github.com/linkerd/linkerd2/pkg/version.Version=2.9.5
-+  '';
- 
--  subPackages = [ "cli/cmd" ];
-+  vendorSha256 = "sha256-OlssV6twQUReRLlcgi+jy3NmjnEfTRn++mZX/U5WVLM=";
-+
-+  doCheck = false; # Why?
-+
-+  subPackages = [ "cli" ];
- 
-   meta = with lib; {
-     description = "A service mesh for Kubernetes and beyond";
-```
+###### Things done
 
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122394
+base-commit: ca4001870b2bddb02aeff461d7b3dd3b2a1b48e4
