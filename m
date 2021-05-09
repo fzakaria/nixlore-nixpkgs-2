@@ -1,30 +1,32 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eukleides: Fix build, expose tex package
-Date: Sun, 09 May 2021 14:20:40 +0000
-Message-ID: <122322.rc628897100@nixpkgs.nixlore.dev>
-In-Reply-To: <122322.patch.06e7dc2f436d@nixpkgs.nixlore.dev>
-References: <122322@nixpkgs.nixlore.dev> <122322.patch.06e7dc2f436d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sndio: 1.7.0 -> 1.8.0
+Date: Sun, 09 May 2021 14:33:18 +0000
+Message-ID: <122352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122322#discussion_r628897100
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122352
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/eukleides/default.nix b/pkgs/applications/science/math/eukleides/default.nix
-> @@ -1,26 +1,43 @@
-> [...]
-> +    make PREFIX=$out install
-> +    mv $out/share/texmf/tex $tex
-> +    ln -s "$tex" "$out/share/texmf/tex"
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  outputs = [ "out" "tex" ];
+###### Motivation for this change
+Need `libsndio.so.7` for a package i am updating, this was previously not generated.
 
-```suggestion
-  outputs = [ "out" "doc" "tex" ];
-```
-because I mentioned `$doc` in my `substituteInPlace` suggestion. Adding the `doc` output is just finessing the derivation more than anything.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122352
+base-commit: 2079edc74823a9cef1b69ce46537e9deeed6a5de
