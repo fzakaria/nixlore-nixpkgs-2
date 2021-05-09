@@ -1,15 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "WybeKoper" <WybeKoper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mariadb: 10.5.8 -> 10.5.10
-Date: Sun, 09 May 2021 12:38:38 +0000
-Message-ID: <122132.merged.1620563918@nixpkgs.nixlore.dev>
-In-Reply-To: <122132@nixpkgs.nixlore.dev>
-References: <122132@nixpkgs.nixlore.dev>
+Subject: Survey on GDSE
+Date: Sun, 09 May 2021 12:39:36 +0000
+Message-ID: <122338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122132
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122338
+X-GitHub-Login: WybeKoper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e33448aec56cc90bad1e0a627abe2ca94c253bdd.
+Hey there. 
+
+We are doing a survey on globally distributed software engineering focused on open source projects. If you have some spare time we would really appreciate your response. The form takes about 10 minutes. Thanks in advance!
+Survey can be found [here](https://forms.gle/N1TnifRuCYHrCY9JA)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/122338
