@@ -1,33 +1,34 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.thunar: 4.16.6 -> 4.16.8
-Date: Sun, 09 May 2021 01:07:38 +0000
-Message-ID: <122283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.thunar: 4.16.6 -> 4.16.8
+Date: Sun, 09 May 2021 01:07:39 +0000
+Message-ID: <122283.patch.8f4ba475d9d9@nixpkgs.nixlore.dev>
+In-Reply-To: <122283@nixpkgs.nixlore.dev>
+References: <122283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122283/commits/8f4ba475d9d922a903ed96a2f8280e4480ae0fe4
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [4.16.8](https://gitlab.xfce.org/xfce/thunar/-/blob/495093ecc114058aeff8a6b44e0b3e4c02241545/NEWS)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122283
-base-commit: dfa9e91b11b0e4a1e12fe7c3fcffbdd945f365aa
+ pkgs/desktops/xfce/core/thunar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/core/thunar/default.nix b/pkgs/desktops/xfce/core/thunar/default.nix
+index e220e29f3edc..4e6072c71123 100644
+--- a/pkgs/desktops/xfce/core/thunar/default.nix
++++ b/pkgs/desktops/xfce/core/thunar/default.nix
+@@ -20,9 +20,9 @@
+ let unwrapped = mkXfceDerivation {
+   category = "xfce";
+   pname = "thunar";
+-  version = "4.16.6";
++  version = "4.16.8";
+ 
+-  sha256 = "12zqwazsqdmghy4h2c4fwxha069l07d46i512395y22h7n6655rn";
++  sha256 = "1r7qkd6l0mgf97m1xnnizm7fkvl4a52r3hsds5z68y6myvb78p18";
+ 
+   nativeBuildInputs = [
+     docbook_xsl
