@@ -1,37 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hatasmota: 0.2.11 -> 0.2.12
-Date: Sun, 09 May 2021 21:11:53 +0000
-Message-ID: <122389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hatasmota: 0.2.11 -> 0.2.12
+Date: Sun, 09 May 2021 21:11:54 +0000
+Message-ID: <122389.patch.586e118d7b4a@nixpkgs.nixlore.dev>
+In-Reply-To: <122389@nixpkgs.nixlore.dev>
+References: <122389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122389/commits/586e118d7b4a4877832c556a930396b417a69784
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.2.12
-
-Change log: https://github.com/emontnemery/hatasmota/releases/tag/0.2.12
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/50372
-- Target Home Assistant release: current, only dependency update, no changes
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122389
-base-commit: 94a52465b720592dc2bd5f336d6be1ccb261431d
+ pkgs/development/python-modules/hatasmota/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hatasmota/default.nix b/pkgs/development/python-modules/hatasmota/default.nix
+index f75891c26007..36fb5b61c748 100644
+--- a/pkgs/development/python-modules/hatasmota/default.nix
++++ b/pkgs/development/python-modules/hatasmota/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "hatasmota";
+-  version = "0.2.11";
++  version = "0.2.12";
+ 
+   src = fetchFromGitHub {
+     owner = "emontnemery";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-S2pVxYpB8NcZIbhC+gnGrJxM6tvoPS1Uh87HTYiksWI=";
++    sha256 = "sha256-rf0EB9PxageMQhPzG96oWovt+5L/u68VPllzPT4yp2A=";
+   };
+ 
+   propagatedBuildInputs = [
