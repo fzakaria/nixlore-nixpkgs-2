@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkerd: mark as broken
-Date: Sun, 09 May 2021 18:38:53 +0000
-Message-ID: <122341.c835860720@nixpkgs.nixlore.dev>
-In-Reply-To: <122341@nixpkgs.nixlore.dev>
-References: <122341@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4 USB boot support
+Date: Sun, 09 May 2021 18:40:22 +0000
+Message-ID: <122130.c835860954@nixpkgs.nixlore.dev>
+In-Reply-To: <122130@nixpkgs.nixlore.dev>
+References: <122130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122341#issuecomment-835860720
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122130#issuecomment-835860954
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/375
+I'm closing this as **solved** *booting entirely from USB* should be working for at the very least the main boards from the Raspberry Pi 4 family. Status for CM4 and 400 are unknown still, but it is also unclear generally speaking what the current state is.
