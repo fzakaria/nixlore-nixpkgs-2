@@ -1,42 +1,88 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] eukleides: Fix build, expose tex package
-Date: Sun, 09 May 2021 10:26:24 +0000
-Message-ID: <122322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] eukleides: Fix build, expose tex package
+Date: Sun, 09 May 2021 10:26:25 +0000
+Message-ID: <122322.patch.30b5330e8588@nixpkgs.nixlore.dev>
+In-Reply-To: <122322@nixpkgs.nixlore.dev>
+References: <122322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122322/commits/30b5330e85883acdcb0502349ce67878529f58ce
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-ZHF: #122042
-
-Also: #122118
-
-This PR as it stands fixes the build by removing the mktexls call that was broken by the upgrade to texlive 2020.
-It also allows the LaTeX style part of the package to be used to create a combined texlive environment.
-
-However, this package installs a shell script that invokes latex, and I think the correct solution would be to rewrite that invocation to point at a combined texlive that includes eukleides itself, but I keep running into recursion problems.
-
-Not pinging the release managers on this yet.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122322
-base-commit: 3d385c78942d59bd8a3ec3288b0c9b140aa77f64
+ .../science/math/eukleides/default.nix        | 50 +++++++++++++++----
+ 1 file changed, 39 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/science/math/eukleides/default.nix b/pkgs/applications/science/math/eukleides/default.nix
+index 5f7fe58465d0..94a90127ed8b 100644
+--- a/pkgs/applications/science/math/eukleides/default.nix
++++ b/pkgs/applications/science/math/eukleides/default.nix
+@@ -1,21 +1,49 @@
+-{ lib, stdenv, fetchurl, bison, flex, texinfo, readline, texLive }:
++{ lib, stdenv, fetchurl, bison, flex, makeWrapper, texinfo, readline, texLive }:
+ 
+-let
+-  name    = "eukleides";
++lib.fix (eukleides: stdenv.mkDerivation rec {
++  pname = "eukleides";
+   version = "1.5.4";
+-in
+-stdenv.mkDerivation {
+-  name = "${name}-${version}";
+ 
+   src = fetchurl {
+-    url = "http://www.eukleides.org/files/${name}-${version}.tar.bz2";
++    url = "http://www.eukleides.org/files/${pname}-${version}.tar.bz2";
+     sha256 = "0s8cyh75hdj89v6kpm3z24i48yzpkr8qf0cwxbs9ijxj1i38ki0q";
+   };
+ 
+-  buildInputs = [bison flex texinfo readline texLive];
++  nativeBuildInputs = [ bison flex texinfo makeWrapper ];
+ 
+-  preConfigure = "sed -i 's/ginstall-info/install-info/g' doc/Makefile";
+-  installPhase = "mkdir -p $out/bin ; make PREFIX=$out install";
++  buildInputs = [ readline texLive ];
++
++  preConfigure = ''
++    substituteInPlace Makefile \
++      --replace mktexlsr true
++
++    substituteInPlace doc/Makefile \
++      --replace ginstall-info install-info
++
++    substituteInPlace Config \
++      --replace '/usr/local' "$out" \
++      --replace '$(SHARE_DIR)/texmf' "$tex"
++  '';
++
++  preInstall = ''
++    mkdir -p $out/bin
++  '';
++
++  postInstall = ''
++    wrapProgram $out/bin/euktoeps \
++      --set-default TEXINPUTS : \
++      --prefix TEXINPUTS : "$tex/tex/latex/eukleides" \
++      --prefix PATH : "${texLive}/bin"
++    wrapProgram $out/bin/euktopdf \
++      --set-default TEXINPUTS : \
++      --prefix TEXINPUTS : "$tex/tex/latex/eukleides" \
++      --prefix PATH : "${texLive}/bin"
++  '';
++
++  outputs = [ "out" "doc" "tex" ];
++
++  passthru.tlType = "run";
++  passthru.pkgs = [ eukleides.tex ];
+ 
+   meta = {
+     description = "Geometry Drawing Language";
+@@ -34,4 +62,4 @@ stdenv.mkDerivation {
+     platforms = lib.platforms.linux;
+     maintainers = [ lib.maintainers.peti ];
+   };
+-}
++})
