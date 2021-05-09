@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 1.17.1 -> 1.17.2
-Date: Sun, 09 May 2021 14:46:32 +0000
-Message-ID: <122348.merged.1620571592@nixpkgs.nixlore.dev>
-In-Reply-To: <122348@nixpkgs.nixlore.dev>
-References: <122348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] Update haskellPackages
+Date: Sun, 09 May 2021 14:46:44 +0000
+Message-ID: <122286.c835821087@nixpkgs.nixlore.dev>
+In-Reply-To: <122286@nixpkgs.nixlore.dev>
+References: <122286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122348
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122286#issuecomment-835821087
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcf44e86d2cd329de1dd823ca8385eeb6793d24c.
+> To be honest the correct way forward is to patch cabal2nix to emit lib.licenses.unfree instead of unknown
+
+This seems like a completely reasonable thing to do.
+
+I guess it would be great if we could report them upstream (or add new licenses to Nixpkgs), but that is quite a lot of annoying work.
