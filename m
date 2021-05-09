@@ -1,33 +1,39 @@
-From: "OleksandrZhabenko" <OleksandrZhabenko@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.phonetic-languages-phonetics-basics: fix haddockPhase
-Date: Sun, 09 May 2021 16:58:04 +0000
-Message-ID: <122210.c835843747@nixpkgs.nixlore.dev>
-In-Reply-To: <122210@nixpkgs.nixlore.dev>
-References: <122210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3status-rust: 0.14.7 -> 0.20.0
+Date: Sun, 09 May 2021 17:04:49 +0000
+Message-ID: <122366.c835844832@nixpkgs.nixlore.dev>
+In-Reply-To: <122366@nixpkgs.nixlore.dev>
+References: <122366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122210#issuecomment-835843747
-X-GitHub-Login: OleksandrZhabenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122366#issuecomment-835844832
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- Hello, 
-Do you mean, haddock does not recognize the {-| <comments>  -} style of documentation information?
-The package is not on the GitHub at present. It will be, if needed, and I planned to put the sources there after generally completed the scheme of packages for the phonetic languages functionality.
+Result of `nixpkgs-review pr 122366` at 2bc02574 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Best regards, Oleksandr Zhabenko.
+  1 package built successfully:
 
-    субота, 8 травня 2021 р., 20:23:19 GMT+3, Jonathan Ringer ***@***.***> написав:
+- i3status-rust
 
-@jonringer approved this pull request.
+  1 suggestion:
 
-LGTM
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-Result of nixpkgs-review pr 122210 run on x86_64-linux 1
- 1 package built:
-   - haskellPackages.phonetic-languages-phonetics-basics
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
 
-—
-You are receiving this because you were mentioned.
-Reply to this email directly, view it on GitHub, or unsubscribe.
+Near pkgs/applications/window-managers/i3/status-rust.nix:45:5:
+```
+   |
+45 |     license = licenses.gpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 122366` at 2bc02574 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- i3status-rust
