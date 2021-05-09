@@ -1,27 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [staging-next] More llvm fixes
-Date: Sun, 09 May 2021 01:13:17 +0000
-Message-ID: <122272.c835609995@nixpkgs.nixlore.dev>
-In-Reply-To: <122272@nixpkgs.nixlore.dev>
-References: <122272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flavours: add missing libiconv dependency on darwin
+Date: Sun, 09 May 2021 01:13:33 +0000
+Message-ID: <122284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122272#issuecomment-835609995
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122284
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-https://github.com/NixOS/nixpkgs/pull/122272
+###### Motivation for this change
 
-6 packages marked as broken and skipped:
-linuxPackages-libre.bcc linuxPackages-libre.bpftrace linuxPackages-libre.oci-seccomp-bpf-hook linuxPackages_latest-libre.bcc linuxPackages_latest-libre.bpftrace linuxPackages_latest-libre.oci-seccomp-bpf-hook
+###### Things done
 
-2 packages failed to build:
-intel-compute-runtime intel-graphics-compiler
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-51 packages built:
-blender cling creduce cvise embree embree2 ispc linuxPackages.bcc linuxPackages.bpftrace linuxPackages.oci-seccomp-bpf-hook linuxPackages_4_14.bcc linuxPackages_4_14.bpftrace linuxPackages_4_19.bcc linuxPackages_4_19.bpftrace linuxPackages_4_4.bcc linuxPackages_4_4.bpftrace linuxPackages_4_9.bcc linuxPackages_4_9.bpftrace linuxPackages_5_11.bcc linuxPackages_5_11.bpftrace linuxPackages_5_11.oci-seccomp-bpf-hook linuxPackages_5_4.bcc linuxPackages_5_4.bpftrace linuxPackages_5_4.oci-seccomp-bpf-hook linuxPackages_hardened.bcc linuxPackages_hardened.bpftrace linuxPackages_hardened.oci-seccomp-bpf-hook linuxPackages_latest_hardened.bcc linuxPackages_latest_hardened.bpftrace linuxPackages_latest_hardened.oci-seccomp-bpf-hook linuxPackages_lqx.bcc linuxPackages_lqx.bpftrace linuxPackages_lqx.oci-seccomp-bpf-hook linuxPackages_testing_bcachefs.bcc linuxPackages_testing_bcachefs.bpftrace linuxPackages_testing_bcachefs.oci-seccomp-bpf-hook linuxPackages_xanmod.bcc linuxPackages_xanmod.bpftrace linuxPackages_xanmod.oci-seccomp-bpf-hook linuxPackages_zen.bcc linuxPackages_zen.bpftrace linuxPackages_zen.oci-seccomp-bpf-hook luxcorerender opencl-clang openimagedenoise openimagedenoise_1_2_x river spirv-llvm-translator umr zig zls
-```
-cc @gloaming I tried to fix the intel stuff.... but their CMake files make me want to do mean things.... so I avoided them.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122284
+base-commit: cbaa4db0ad3a355687611939425a6faf5dd94278
