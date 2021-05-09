@@ -1,12 +1,12 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] python3.pkgs.ibm-cloud-core: init at 3.9.0
-Date: Sun, 09 May 2021 15:56:57 +0000
-Message-ID: <122364.patch.04eaecb612b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] python3.pkgs.ibm-watson: init at 5.1.0
+Date: Sun, 09 May 2021 15:56:58 +0000
+Message-ID: <122364.patch.97f3d0b749ba@nixpkgs.nixlore.dev>
 In-Reply-To: <122364@nixpkgs.nixlore.dev>
 References: <122364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122364/commits/04eaecb612b255b49f9672e440b394260e7c229f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122364/commits/97f3d0b749ba1192a33674fd375e9073d3c0e81c
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,78 +14,79 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Linus Heckemann <git@sphalerite.org>
 ---
- .../ibm-cloud-sdk-core/default.nix            | 52 +++++++++++++++++++
+ .../python-modules/ibm-watson/default.nix     | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/ibm-cloud-sdk-core/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ibm-watson/default.nix
 
-diff --git a/pkgs/development/python-modules/ibm-cloud-sdk-core/default.nix b/pkgs/development/python-modules/ibm-cloud-sdk-core/default.nix
+diff --git a/pkgs/development/python-modules/ibm-watson/default.nix b/pkgs/development/python-modules/ibm-watson/default.nix
 new file mode 100644
-index 000000000000..828f51ae28f4
+index 000000000000..fe8756fde03b
 --- /dev/null
-+++ b/pkgs/development/python-modules/ibm-cloud-sdk-core/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/ibm-watson/default.nix
+@@ -0,0 +1,53 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, codecov
-+, pyjwt
-+, pylint
-+, pytestCheckHook
-+, pytestcov
-+, python-dateutil
-+, requests
++, fetchFromGitHub
 +, responses
++, pytestCheckHook
++, python-dotenv
++, pytest-rerunfailures
 +, tox
++, requests
++, python-dateutil
++, websocket_client
++, ibm-cloud-sdk-core
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ibm-cloud-sdk-core";
-+  version = "3.9.0";
++  pname = "ibm-watson";
++  version = "5.1.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1gwx0z6yqlym9af6wnzq5alcrx8pfsywxn18a0yxhm1j00rkyh2i";
++  src = fetchFromGitHub {
++    owner = "watson-developer-cloud";
++    repo = "python-sdk";
++    rev = "v${version}";
++    sha256 = "sha256:16llw7kybwndgf2ryrg5698v4j3rhrdx52lf3kdzhxdi0q3kmwdn";
 +  };
 +
 +  checkInputs = [
-+    codecov
-+    pylint
-+    pytestCheckHook
-+    pytestcov
 +    responses
++    pytestCheckHook
++    python-dotenv
++    pytest-rerunfailures
 +    tox
 +  ];
 +
 +  propagatedBuildInputs = [
-+    pyjwt
-+    python-dateutil
 +    requests
++    python-dateutil
++    websocket_client
++    ibm-cloud-sdk-core
 +  ];
 +
-+  # Various tests try to access credential files which are not included with the source distribution
-+  disabledTests = [
-+    "test_iam" "test_cwd" "test_configure_service" "test_get_authenticator"
-+    "test_read_external_sources_2" "test_files_duplicate_parts" "test_files_list"
-+    "test_files_dict" "test_retry_config_external" "test_gzip_compression_external"
-+  ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace websocket-client==0.48.0 websocket-client>=0.48.0 \
++      --replace ibm_cloud_sdk_core==3.3.6 ibm_cloud_sdk_core>=3.3.6
++  '';
 +
 +  meta = with lib; {
-+    description = "Client library for the IBM Cloud services";
-+    homepage = "https://github.com/IBM/python-sdk-core";
++    description = "Client library to use the IBM Watson Services";
++    homepage = "https://github.com/watson-developer-cloud/python-sdk";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ globin lheckemann ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0b2f83cd4912..8f3921b936e8 100644
+index 8f3921b936e8..1996abf44e8c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3197,6 +3197,8 @@ in {
+@@ -3199,6 +3199,8 @@ in {
  
-   ibis-framework = callPackage ../development/python-modules/ibis-framework { };
+   ibm-cloud-sdk-core = callPackage ../development/python-modules/ibm-cloud-sdk-core { };
  
-+  ibm-cloud-sdk-core = callPackage ../development/python-modules/ibm-cloud-sdk-core { };
++  ibm-watson = callPackage ../development/python-modules/ibm-watson { };
 +
    icalendar = callPackage ../development/python-modules/icalendar { };
  
