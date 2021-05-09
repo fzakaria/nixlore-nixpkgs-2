@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.m17n: 1.4.4 -> 1.4.5
-Date: Sun, 09 May 2021 00:39:06 +0000
-Message-ID: <121056.r655031073@nixpkgs.nixlore.dev>
-In-Reply-To: <121056@nixpkgs.nixlore.dev>
-References: <121056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpoly: 0.1.8 -> 0.1.9
+Date: Sun, 09 May 2021 01:33:51 +0000
+Message-ID: <121177.r655033080@nixpkgs.nixlore.dev>
+In-Reply-To: <121177@nixpkgs.nixlore.dev>
+References: <121177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121056#pullrequestreview-655031073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121177#pullrequestreview-655033080
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,15 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 121056 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/121177
 
-- ibus-engines.m17n
+1 package failed to build:
+tamarin-prover
+
+17 packages built:
+bluespec glasgow haskellPackages.linearEqSolver haskellPackages.sbv libpoly maude python38Packages.manticore python38Packages.nmigen python38Packages.nmigen-boards python38Packages.nmigen-soc python39Packages.glasgow python39Packages.manticore python39Packages.nmigen python39Packages.nmigen-boards python39Packages.nmigen-soc yices yosys-bluespec
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
