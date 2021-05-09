@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 2.3.6 -> 2.3.7
-Date: Sun, 09 May 2021 20:53:11 +0000
-Message-ID: <122387.c835886760@nixpkgs.nixlore.dev>
-In-Reply-To: <122387@nixpkgs.nixlore.dev>
-References: <122387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.thunar: patch code execution vulnerability
+Date: Sun, 09 May 2021 20:54:14 +0000
+Message-ID: <122384.c835886980@nixpkgs.nixlore.dev>
+In-Reply-To: <122384@nixpkgs.nixlore.dev>
+References: <122384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122387#issuecomment-835886760
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122384#issuecomment-835886980
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122387` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Can you take care of backporting the patch to stable still?
 
-  1 package built:
-
-- nuclei
+To branch release-20.09?
