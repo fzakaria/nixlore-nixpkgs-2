@@ -1,22 +1,27 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "davegallant" <davegallant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.markdown-it-py: 0.6.2 -> 1.0.0; python3Packages.jupytext: 1.11.0 -> 1.11.2
-Date: Sun, 09 May 2021 14:21:56 +0000
-Message-ID: <121648.c835817112@nixpkgs.nixlore.dev>
-In-Reply-To: <121648@nixpkgs.nixlore.dev>
-References: <121648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] awscli2: 2.1.35 -> 2.2.1
+Date: Sun, 09 May 2021 14:30:00 +0000
+Message-ID: <121643.rc628898226@nixpkgs.nixlore.dev>
+In-Reply-To: <121643.rc628785109@nixpkgs.nixlore.dev>
+References: <121643@nixpkgs.nixlore.dev> <121643.rc628785109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121648#issuecomment-835817112
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121643#discussion_r628898226
+X-GitHub-Login: davegallant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this work even on NixOS/Linux?  I see
+> diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  dontUseCmakeConfigure = true;
+> +
+> +  postPatch = ''
+> +    export PATH="${gcc10}/bin:$PATH"
+> +  '';
+> +
+> +  # Unable to import test module
+> +  doCheck = false;
 
-```
-= 513 failed, 1931 passed, 97 skipped, 1 xfailed, 40 warnings in 622.77s (0:10:22) =
-builder for '/nix/store/d9rhsml2749aflxwh5d4kmiqkv3lj39s-python3.8-jupytext-1.11.2.drv' failed with exit code 1
-```
-
-https://hydra.nixos.org/build/142818672
+In the build environment, `test/__init__.py` goes missing. Not sure what is causing this behaviour.
