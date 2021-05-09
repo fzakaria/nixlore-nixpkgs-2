@@ -1,74 +1,69 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] python3.pkgs.udatetime: init at 0.0.16
-Date: Sun, 09 May 2021 15:57:05 +0000
-Message-ID: <122364.patch.2d9b40453e19@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] python3.pkgs.pycron: init at 3.0.0
+Date: Sun, 09 May 2021 15:57:06 +0000
+Message-ID: <122364.patch.741c201f6bf4@nixpkgs.nixlore.dev>
 In-Reply-To: <122364@nixpkgs.nixlore.dev>
 References: <122364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122364/commits/2d9b40453e19b2a6841dbd369927116831fba08e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122364/commits/741c201f6bf4fa043d8a19591c8d255d7444e6dd
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/udatetime/default.nix      | 35 +++++++++++++++++++
+ .../python-modules/pycron/default.nix         | 30 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/udatetime/default.nix
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pycron/default.nix
 
-diff --git a/pkgs/development/python-modules/udatetime/default.nix b/pkgs/development/python-modules/udatetime/default.nix
+diff --git a/pkgs/development/python-modules/pycron/default.nix b/pkgs/development/python-modules/pycron/default.nix
 new file mode 100644
-index 000000000000..457020af6457
+index 000000000000..7155ee95723e
 --- /dev/null
-+++ b/pkgs/development/python-modules/udatetime/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, fetchpatch
++++ b/pkgs/development/python-modules/pycron/default.nix
+@@ -0,0 +1,30 @@
++{ lib, buildPythonPackage, fetchFromGitHub, udatetime, pytz, pendulum, nose
++, delorean, coveralls, arrow
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "udatetime";
-+  version = "0.0.16";
++  pname = "pycron";
++  version = "3.0.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "09vlcskvaxnfk73l9w5xgl2ks9l62g1b24yrm0xxb7gn93qxglw2";
++  src = fetchFromGitHub {
++    owner = "kipe";
++    repo = pname;
++    rev = version;
++    sha256 = "12hkqrdfg3jbqkmck8i00ssyaw1c4hhvdhjxkmh2gm9pd99z5bpv";
 +  };
 +
-+  patches = [
-+    # fix build with python 3.9
-+    (fetchpatch {
-+      url = "https://github.com/freach/udatetime/pull/33.patch";
-+      sha256 = "02wm7ivkv1viqn2wflgd10dgpddfqfrwacmrldigb1mwb79n554j";
-+    })
-+  ];
++  checkInputs = [ arrow coveralls delorean nose pendulum pytz udatetime ];
 +
-+  # tests not included on pypi
-+  doCheck = false;
++  checkPhase = ''
++    nosetests
++  '';
 +
-+  pythonImportsCheck = [ "udatetime" ];
++  pythonImportsCheck = [ "pycron" ];
 +
 +  meta = with lib; {
-+    description = "Fast RFC3339 compliant Python date-time library";
-+    homepage = "https://github.com/freach/udatetime";
-+    license = licenses.asl20;
++    description = "Simple cron-like parser for Python, which determines if current datetime matches conditions";
++    license = licenses.mit;
++    homepage = "https://github.com/kipe/pycron";
 +    maintainers = with maintainers; [ globin ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3f729c461493..0b1dea802647 100644
+index 0b1dea802647..a733862f2427 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8336,6 +8336,8 @@ in {
+@@ -5451,6 +5451,8 @@ in {
  
-   uarray = callPackage ../development/python-modules/uarray { };
+   pycrc = callPackage ../development/python-modules/pycrc { };
  
-+  udatetime = callPackage ../development/python-modules/udatetime { };
++  pycron = callPackage ../development/python-modules/pycron { };
 +
-   ueberzug = callPackage ../development/python-modules/ueberzug {
-     inherit (pkgs.xorg) libX11 libXext;
-   };
+   pycrypto = callPackage ../development/python-modules/pycrypto { };
+ 
+   pycryptodome = callPackage ../development/python-modules/pycryptodome { };
