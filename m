@@ -1,26 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.ansible-lint: 5.0.2 -> 5.0.8
-Date: Mon, 10 May 2021 23:34:04 +0000
-Message-ID: <122442.rc629747890@nixpkgs.nixlore.dev>
-In-Reply-To: <122442.patch.4c83ff5e1278@nixpkgs.nixlore.dev>
-References: <122442@nixpkgs.nixlore.dev> <122442.patch.4c83ff5e1278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pycflow2dot: init at 0.2.3
+Date: Mon, 10 May 2021 23:34:20 +0000
+Message-ID: <122307.rc629748000@nixpkgs.nixlore.dev>
+In-Reply-To: <122307.rc629730526@nixpkgs.nixlore.dev>
+References: <122307@nixpkgs.nixlore.dev> <122307.rc629730526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122442#discussion_r629747890
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122307#discussion_r629748000
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ansible-lint/default.nix b/pkgs/development/python-modules/ansible-lint/default.nix
-> @@ -53,20 +51,14 @@ buildPythonPackage rec {
->      "test_prerun_reqs_v1"
->      "test_prerun_reqs_v2"
->      # Assertion error with negative numbers; maybe requieres an ansible update?
-> -    "test_negative"
-> -    "test_example"
-> -    "test_playbook"
->      "test_included_tasks"
-> -    "test_long_line"
+> diff --git a/pkgs/development/python-modules/pycflow2dot/default.nix b/pkgs/development/python-modules/pycflow2dot/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    graphviz
+> +    pydot
+> +    networkx
+> +    which
+> +  ];
+> +
+> +  # check wants the 'nose' package but doesn't use it
+> +  checkInputs = [ nose ];
 
-Any reason these tests below are in a separate block? It would be nice to have them aggregated by failure type (same exception, same root cause) and have a comment why they are failing.
+huh, seems like it's not required, must have been some error before i added `cd tests` to checkPhase that made me think that
