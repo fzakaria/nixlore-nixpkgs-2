@@ -1,29 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] tcl: add Tcl packaging support
-Date: Mon, 10 May 2021 23:12:06 +0000
-Message-ID: <122472.rc629740072@nixpkgs.nixlore.dev>
-In-Reply-To: <122472.patch.f9595e4ffc28@nixpkgs.nixlore.dev>
-References: <122472@nixpkgs.nixlore.dev> <122472.patch.f9595e4ffc28@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nym: fix build on darwin
+Date: Mon, 10 May 2021 23:12:09 +0000
+Message-ID: <122493.rc629740091@nixpkgs.nixlore.dev>
+In-Reply-To: <122493.rc629725890@nixpkgs.nixlore.dev>
+References: <122493@nixpkgs.nixlore.dev> <122493.rc629725890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122472#discussion_r629740072
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122493#discussion_r629740091
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/bwidget/default.nix b/pkgs/development/libraries/bwidget/default.nix
-> @@ -1,30 +1,29 @@
-> [...]
+> diff --git a/pkgs/applications/networking/nym/default.nix b/pkgs/applications/networking/nym/default.nix
+> @@ -20,7 +23,7 @@ rustPlatform.buildRustPackage rec {
 >  
->    src = fetchurl {
->      url = "mirror://sourceforge/tcllib/bwidget-${version}.tar.gz";
->      sha256 = "0wm6hk3rnqhnn2cyw24drqwbfnysp6jyfi8lc1vih5k704a955lf";
->    };
+>    nativeBuildInputs = [ pkg-config ];
 >  
->    dontBuild = true;
-> +  propagatedBuildInputs = [tk];
+> -  buildInputs = [ openssl ];
+> +  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security libiconv ];
+>  
+>    patches = [ ./ignore-networking-tests.patch ];
+>    checkType = "debug";
 
-```suggestion
-  propagatedBuildInputs = [ tk ];
-```
+is it ok to do it in a separate commit?
