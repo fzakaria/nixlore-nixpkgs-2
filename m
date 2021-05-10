@@ -1,39 +1,68 @@
 From: "nixbitcoin" <nixbitcoin@i2pmail.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add nixbitcoin
-Date: Mon, 10 May 2021 14:03:15 +0000
-Message-ID: <122454.patch.542e957965dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xd: init at 0.4.0
+Date: Mon, 10 May 2021 14:03:16 +0000
+Message-ID: <122454.patch.315d08295249@nixpkgs.nixlore.dev>
 In-Reply-To: <122454@nixpkgs.nixlore.dev>
 References: <122454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122454/commits/542e957965dd12bdf54ff9417a78b6dbfea616e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122454/commits/315d0829524984cc4b1e8b1390c668d9b12e3bd2
 X-GitHub-Login: nixbitcoin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../networking/p2p/xd/default.nix             | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/networking/p2p/xd/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3544047ace06..a4f120810b25 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7201,6 +7201,16 @@
-     githubId = 16385648;
-     name = "Niko Pavlinek";
-   };
-+  nixbitcoin = {
-+    email = "nixbitcoin@i2pmail.org";
-+    github = "nixbitcoin";
-+    githubId = 45737139;
-+    name = "nixbitcoindev";
-+    keys = [{
-+      longkeyid = "rsa4096/0xDD11F9AD5308B3BA";
-+      fingerprint = "577A 3452 7F3E 2A85 E80F  E164 DD11 F9AD 5308 B3BA";
-+    }];
+diff --git a/pkgs/applications/networking/p2p/xd/default.nix b/pkgs/applications/networking/p2p/xd/default.nix
+new file mode 100644
+index 000000000000..54581a6070ba
+--- /dev/null
++++ b/pkgs/applications/networking/p2p/xd/default.nix
+@@ -0,0 +1,29 @@
++{ pkgs, buildGoModule, fetchFromGitHub, lib, perl }:
++
++buildGoModule rec {
++  pname = "XD";
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "majestrate";
++    repo = "XD";
++    rev = "v${version}";
++    sha256 = "sha256-fXENoqhR04TYS/kAJUqsqa0+j+KyzdsMlXIZ2GMPMhc=";
 +  };
-   nixinator = {
-     email = "33lockdown33@protonmail.com";
-     github = "nixinator";
++
++  vendorSha256 = "1wg3cym2rwrhjsqlgd38l8mdq5alccz808465117n3vyga9m35lq";
++
++  checkInputs = [ perl ];
++
++  postInstall = ''
++    ln -s $out/bin/XD $out/bin/XD-CLI
++  '';
++
++  meta = with lib; {
++    description = "i2p bittorrent client";
++    homepage = "https://xd-torrent.github.io";
++    maintainers = with maintainers; [ nixbitcoin ];
++    license = licenses.mit;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e59e1caeee38..d244d4613420 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27180,6 +27180,8 @@ in
+ 
+   picom = callPackage ../applications/window-managers/picom {};
+ 
++  xd = callPackage ../applications/networking/p2p/xd {};
++
+   xdaliclock = callPackage ../tools/misc/xdaliclock {};
+ 
+   xdg-dbus-proxy = callPackage ../development/libraries/xdg-dbus-proxy { };
