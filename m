@@ -1,27 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "plabadens" <plabadens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] awscli2: 2.1.35 -> 2.2.1
-Date: Mon, 10 May 2021 07:03:20 +0000
-Message-ID: <121643.r655288272@nixpkgs.nixlore.dev>
-In-Reply-To: <121643@nixpkgs.nixlore.dev>
-References: <121643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hashcat: fixup opencl support
+Date: Mon, 10 May 2021 07:10:23 +0000
+Message-ID: <121961.c836276101@nixpkgs.nixlore.dev>
+In-Reply-To: <121961@nixpkgs.nixlore.dev>
+References: <121961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121643#pullrequestreview-655288272
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121961#issuecomment-836276101
+X-GitHub-Login: plabadens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Tested with OpenCL on Navi10, now the benchmark runs without errors.
 
-LGTM
-shows usage
-
-```
-https://github.com/NixOS/nixpkgs/pull/121643
-
-3 packages built:
-awscli2 python38Packages.awscrt python39Packages.awscrt
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+[hashcat.log](https://github.com/NixOS/nixpkgs/files/6450162/hashcat.log)
