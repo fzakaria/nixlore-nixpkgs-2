@@ -1,47 +1,49 @@
 From: "Andrew Brooks" <andrew.brooks@flightaware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/34] tclreadline: simplify package with tcl.mkTclDerivation
-Date: Mon, 10 May 2021 17:14:36 +0000
-Message-ID: <122472.patch.9571f53665d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/34] incrtcl: Simplify package with tcl.mkTclDerivation
+Date: Mon, 10 May 2021 17:14:37 +0000
+Message-ID: <122472.patch.c247eb0bce96@nixpkgs.nixlore.dev>
 In-Reply-To: <122472@nixpkgs.nixlore.dev>
 References: <122472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122472/commits/9571f53665d43f5f625affa43b484e20758e6df3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122472/commits/c247eb0bce961bbd4495bed0fa6c4013465fb516
 X-GitHub-Login: agbrooks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/tclreadline/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/libraries/incrtcl/default.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/development/interpreters/tclreadline/default.nix b/pkgs/development/interpreters/tclreadline/default.nix
-index 44d2745dac8b..de671bab5739 100644
---- a/pkgs/development/interpreters/tclreadline/default.nix
-+++ b/pkgs/development/interpreters/tclreadline/default.nix
-@@ -8,7 +8,7 @@
- , tk
- }:
+diff --git a/pkgs/development/libraries/incrtcl/default.nix b/pkgs/development/libraries/incrtcl/default.nix
+index 67ae5623db12..dae01961a10c 100644
+--- a/pkgs/development/libraries/incrtcl/default.nix
++++ b/pkgs/development/libraries/incrtcl/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchurl, writeText, tcl }:
  
 -stdenv.mkDerivation rec {
 +tcl.mkTclDerivation rec {
-   pname = "tclreadline";
-   version = "2.3.8";
+   pname = "incrtcl";
+   version = "4.2.0";
  
-@@ -26,7 +26,6 @@ stdenv.mkDerivation rec {
-   ];
-   buildInputs = [
-     readline
--    tcl
-     tk
-   ];
+@@ -9,18 +9,12 @@ stdenv.mkDerivation rec {
+     sha256 = "0w28v0zaraxcq1s9pa6cihqqwqvvwfgz275lks7w4gl7hxjxmasw";
+   };
  
-@@ -35,7 +34,6 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-     "--enable-tclshrl"
-     "--enable-wishrl"
--    "--with-tcl=${tcl}/lib"
-     "--with-tk=${tk}/lib"
-     "--with-readline-includes=${readline.dev}/include/readline"
-     "--with-libtool=${libtool}"
+-  buildInputs = [ tcl ];
+-  configureFlags = [ "--with-tcl=${tcl}/lib" ];
+   enableParallelBuilding = true;
+ 
+   patchPhase = ''
+     substituteInPlace configure --replace "\''${TCL_SRC_DIR}/generic" "${tcl}/include"
+   '';
+ 
+-  preConfigure = ''
+-    configureFlags="--exec_prefix=$prefix $configureFlags"
+-  '';
+-
+   postInstall = ''
+     rmdir $out/bin
+     mv $out/lib/itcl${version}/* $out/lib
