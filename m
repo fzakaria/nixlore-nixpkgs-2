@@ -1,17 +1,17 @@
 From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/tor: fixes for settings.HidServAuth
-Date: Mon, 10 May 2021 12:52:53 +0000
-Message-ID: <122439.r655588199@nixpkgs.nixlore.dev>
+Date: Mon, 10 May 2021 12:55:20 +0000
+Message-ID: <122439.r655609536@nixpkgs.nixlore.dev>
 In-Reply-To: <122439@nixpkgs.nixlore.dev>
 References: <122439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122439#pullrequestreview-655588199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122439#pullrequestreview-655609536
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: ju1m <ju1m@users.noreply.github.com>
+Support for v3 addresses in `HidServAuth` must not be added, besides LGTM.
