@@ -1,64 +1,41 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gnuradio 3.9 is missing Qt5 wrapper
-Date: Mon, 10 May 2021 20:53:02 +0000
-Message-ID: <122486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: 90.0.4430.93 -> 90.0.4430.212
+Date: Mon, 10 May 2021 20:53:42 +0000
+Message-ID: <122487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122486
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122487
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+https://chromereleases.googleblog.com/2021/05/stable-channel-update-for-desktop.html
 
-Qt5 is not being wrapped in Gnuradio 3.9. I believe there is an error here: <https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/radio/gnuradio/wrapper.nix#L99>
+This update includes 19 security fixes.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-env -iA nixos-unstable.gnuradio`
-2. `gnuradio-companion`
-3. Create a random source connected to a Qt GUI Sink
-4. Execute the flow graph
-```
-Generating: '/home/erdnaxe/xxx/top_block.py'
+CVEs:
+CVE-2021-30506 CVE-2021-30507 CVE-2021-30508 CVE-2021-30509
+CVE-2021-30510 CVE-2021-30511 CVE-2021-30512 CVE-2021-30513
+CVE-2021-30514 CVE-2021-30515 CVE-2021-30516 CVE-2021-30517
+CVE-2021-30518 CVE-2021-30519 CVE-2021-30520
 
-Executing: /nix/store/ciidzqn1yxv6fn6b3ky877gsar2c43dr-python3-3.8.8-env/bin/python3.8 -u /home/erdnaxe/FCSC/Zodiaque/top_block.py
+###### Motivation for this change
 
-Warning: failed to XInitThreads()
-gr::log 2021-05-10 22:47:20,348 :WARN: Matplotlib is a required dependency to use DistanceRadar and AzElPlot.  Please install matplotlib to use these blocks (https://matplotlib.org/)
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+###### Things done
 
->>> Done (return code -6)
-```
-**Expected behavior**
-A Qt5 window should open with analysis tools.
-
-**Screenshots**
-![image](https://user-images.githubusercontent.com/2663216/117722872-eacd1980-b1e1-11eb-83b7-7338fe0b99cb.png)
-
-**Notify maintainers**
-@doronbehar @bjornfor @fpletz
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.114, NixOS, 20.09.4058.22612485a46 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(erdnaxe): `""`
- - channels(root): `"nixos-20.09.4058.22612485a46, home-manager-20.09, nixos-hardware, nixos-master, nixos-unstable-21.05pre281004.3d1a7716d7f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - pkgs.gnuradio
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/122486
+GitHub: https://github.com/NixOS/nixpkgs/pull/122487
+base-commit: f4f7c5ed6f102101cce37460a949e0eed82d0649
