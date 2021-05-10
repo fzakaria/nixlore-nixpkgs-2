@@ -1,55 +1,306 @@
-From: "agbrooks" <agbrooks@users.noreply.github.com>
+From: "Andrew Brooks" <andrew.brooks@flightaware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/34] tcl: add Tcl packaging support
-Date: Mon, 10 May 2021 17:14:34 +0000
-Message-ID: <122472@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/34] tcl: Add tclPackageHook and mkTclDerivation
+Date: Mon, 10 May 2021 17:14:35 +0000
+Message-ID: <122472.patch.c6ca1ba9c797@nixpkgs.nixlore.dev>
+In-Reply-To: <122472@nixpkgs.nixlore.dev>
+References: <122472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122472/commits/c6ca1ba9c7975dfab7dec0e7ee5c6f31c458333f
 X-GitHub-Login: agbrooks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
+Implement tclPackageHook, a setup hook that adjusts TCLLIBPATH to include the
+paths of any installed Tcl packages, propagates that TCLLIBPATH to
+anti-dependencies, and wraps any installed binaries to set their TCLLIBPATH.
 
-I am a software engineer at FlightAware, and recently received approval to release some of the tooling that our internal overlay adds for packaging Tcl projects. I think this PR has the potential to make Nix a very compelling tool for working with Tcl (particularly because Tcl does not currently have any actively-maintained package manager).
-
-Currently, it's a bit of a hassle to package software in nixpkgs that depends on Tcl packages. In general, packaging a Tcl application requires you to do the following:
-* Manually identify all Tcl packages that your program depends on (directly or transitively) and add a wrapper that will set TCLLIBPATH to the appropriate locations in the store
-* Add common Tcl-related configuration flags (thankfully, these are generally pretty standard across Tcl packages and are described by the Tcl Extension Architecture)
-* Set TCLLIBPATH appropriately in the checkPhase / installCheckPhase to be able to actually find whatever packages were installed in order to run tests
-* Explicitly identify wherever any installed Tcl packages were placed in lib/ and expose that in the passthru to aid other packages in setting up their TCLLIBPATH wrappers
-
-This becomes really unwieldy when you're trying to package something where the dependency tree contains a large number of Tcl packages. At FlightAware, many of our internal Tcl packages have this problem, and it's impractically burdensome just to set up the TCLLIBPATH wrappers manually. Furthermore, the dev experience is also fairly poor compared to something like Python (ie, you can't very well just say `nix-shell -p someTclPackage tcl` and expect to be able to `package require whateverPackage` from `tclsh`).
-
-###### Things done
-This PR adds some conveniences for Tcl packaging that are loosely styled after those available for Python. Specifically, there are two major components:
-
-1. A `mkTclDerivation` function, exposed in `tcl`'s passthru. This is just a wrapper around `stdenv.mkDerivation` that mostly just adds a few configuration flags, a dependency on Tcl, and the `tclPackageHook` (described below).
-2. A `tclPackageHook`, which populates TCLLIBPATH based on the location of any installed `pkgIndex.tcl` files, propagates this to anti-dependencies, and causes any installed binaries to be automatically wrapped with a TCLLIBPATH wrapper.
-
-This lets you do convenient things like
-```
-$ nix-shell -p tclx tcl --command "tclsh"
-% package require Tclx
-8.4
-```
-which currently isn't possible with Tcl packages in nixpkgs.
-
-I've taken the liberty of incorporating the new Tcl packaging code to many of the Tcl packages already present in nixpkgs. This seems to have been pretty successful in simplifying them.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Additionally, implement a makePythonPackage-style mkDerivation wrapper to use
+reasonable defaults for Tcl packages and use tclPackageHook.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122472
-base-commit: d0fd8a029de0b3a1f4b81d020893b337f35a4348
+ pkgs/development/interpreters/tcl/generic.nix | 112 ++++++++++--------
+ .../interpreters/tcl/mk-tcl-derivation.nix    |  69 +++++++++++
+ .../interpreters/tcl/tcl-package-hook.sh      |  74 ++++++++++++
+ 3 files changed, 206 insertions(+), 49 deletions(-)
+ create mode 100644 pkgs/development/interpreters/tcl/mk-tcl-derivation.nix
+ create mode 100644 pkgs/development/interpreters/tcl/tcl-package-hook.sh
+
+diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
+index e665e8cfb1ea..4c144699fc8f 100644
+--- a/pkgs/development/interpreters/tcl/generic.nix
++++ b/pkgs/development/interpreters/tcl/generic.nix
+@@ -1,55 +1,69 @@
+-{ lib, stdenv
++{ lib, stdenv, callPackage, makeSetupHook, makeWrapper
+ 
+ # Version specific stuff
+ , release, version, src
+ , ...
+ }:
+ 
+-stdenv.mkDerivation {
+-  pname = "tcl";
+-  inherit version;
+-
+-  inherit src;
+-
+-  outputs = [ "out" "man" ];
+-
+-  setOutputFlags = false;
+-
+-  preConfigure = ''
+-    cd unix
+-  '';
+-
+-  configureFlags = [
+-    "--enable-threads"
+-    # Note: using $out instead of $man to prevent a runtime dependency on $man.
+-    "--mandir=${placeholder "out"}/share/man"
+-    "--enable-man-symlinks"
+-    # Don't install tzdata because NixOS already has a more up-to-date copy.
+-    "--with-tzdata=no"
+-    "tcl_cv_strtod_unbroken=ok"
+-  ] ++ lib.optional stdenv.is64bit "--enable-64bit";
+-
+-  enableParallelBuilding = true;
+-
+-  postInstall = let
+-    dllExtension = stdenv.hostPlatform.extensions.sharedLibrary;
+-  in ''
+-    make install-private-headers
+-    ln -s $out/bin/tclsh${release} $out/bin/tclsh
+-    ln -s $out/lib/libtcl${release}${dllExtension} $out/lib/libtcl${dllExtension}
+-  '';
+-
+-  meta = with lib; {
+-    description = "The Tcl scripting language";
+-    homepage = "https://www.tcl.tk/";
+-    license = licenses.tcltk;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ vrthra ];
+-  };
+-
+-  passthru = rec {
+-    inherit release version;
+-    libPrefix = "tcl${release}";
+-    libdir = "lib/${libPrefix}";
+-  };
+-}
++let
++  baseInterp =
++    stdenv.mkDerivation {
++      pname = "tcl";
++      inherit version;
++
++      inherit src;
++
++      outputs = [ "out" "man" ];
++
++      setOutputFlags = false;
++
++      preConfigure = ''
++        cd unix
++      '';
++
++      configureFlags = [
++        "--enable-threads"
++        # Note: using $out instead of $man to prevent a runtime dependency on $man.
++        "--mandir=${placeholder "out"}/share/man"
++        "--enable-man-symlinks"
++        # Don't install tzdata because NixOS already has a more up-to-date copy.
++        "--with-tzdata=no"
++        "tcl_cv_strtod_unbroken=ok"
++      ] ++ lib.optional stdenv.is64bit "--enable-64bit";
++
++      enableParallelBuilding = true;
++
++      postInstall = let
++        dllExtension = stdenv.hostPlatform.extensions.sharedLibrary;
++      in ''
++        make install-private-headers
++        ln -s $out/bin/tclsh${release} $out/bin/tclsh
++        ln -s $out/lib/libtcl${release}${dllExtension} $out/lib/libtcl${dllExtension}
++      '';
++
++      meta = with lib; {
++        description = "The Tcl scripting language";
++        homepage = "https://www.tcl.tk/";
++        license = licenses.tcltk;
++        platforms = platforms.all;
++        maintainers = with maintainers; [ vrthra ];
++      };
++
++      passthru = rec {
++        inherit release version;
++        libPrefix = "tcl${release}";
++        libdir = "lib/${libPrefix}";
++        tclPackageHook = callPackage ({}: makeSetupHook {
++          name = "tcl-package-hook";
++          deps = [ makeWrapper ];
++        } ./tcl-package-hook.sh) {};
++      };
++    };
++
++  mkTclDerivation = callPackage ./mk-tcl-derivation.nix { tcl = baseInterp; };
++
++in baseInterp.overrideAttrs (self: {
++     passthru = self.passthru // {
++       inherit mkTclDerivation;
++     };
++})
+diff --git a/pkgs/development/interpreters/tcl/mk-tcl-derivation.nix b/pkgs/development/interpreters/tcl/mk-tcl-derivation.nix
+new file mode 100644
+index 000000000000..4f3ffe6f995f
+--- /dev/null
++++ b/pkgs/development/interpreters/tcl/mk-tcl-derivation.nix
+@@ -0,0 +1,69 @@
++# Generic builder for tcl packages/applications, generally based on mk-python-derivation.nix
++{ tcl
++, lib
++, makeWrapper
++, runCommand
++, writeScript
++}:
++
++{ buildInputs ? []
++, nativeBuildInputs ? []
++, propagatedBuildInputs ? []
++, checkInputs ? []
++
++# true if we should skip the configuration phase altogether
++, dontConfigure ? false
++
++# Extra flags passed to configure step
++, configureFlags ? []
++
++# Whether or not we should add common Tcl-related configure flags
++, addTclConfigureFlags ? true
++
++, meta ? {}
++, passthru ? {}
++, doCheck ? true
++, ... } @ attrs:
++
++let
++  inherit (tcl) stdenv;
++  inherit (lib) getBin optionalAttrs optionals;
++
++  defaultTclPkgConfigureFlags = [
++    "--with-tcl=${tcl}/lib"
++    "--with-tclinclude=${tcl}/include"
++    "--exec-prefix=\${out}"
++  ];
++
++  self = (stdenv.mkDerivation ((builtins.removeAttrs attrs [
++    "addTclConfigureFlags" "checkPhase" "checkInputs" "doCheck"
++  ]) // {
++
++    buildInputs = buildInputs ++ [ makeWrapper tcl.tclPackageHook ];
++    nativeBuildInputs = nativeBuildInputs ++ [ tcl ];
++    propagatedBuildInputs = propagatedBuildInputs ++ [ tcl ];
++
++    TCLSH = "${getBin tcl}/bin/tclsh";
++
++    # Run tests after install, at which point we've done all TCLLIBPATH setup
++    doCheck = false;
++    doInstallCheck = attrs.doCheck or ((attrs ? doInstallCheck) && attrs.doInstallCheck);
++    installCheckInputs = checkInputs ++ (optionals (attrs ? installCheckInputs) attrs.installCheckInputs);
++
++    # Add typical values expected by TEA for configureFlags
++    configureFlags =
++      if (!dontConfigure && addTclConfigureFlags)
++        then (configureFlags ++ defaultTclPkgConfigureFlags)
++        else configureFlags;
++
++    meta = {
++      platforms = tcl.meta.platforms;
++    } // meta;
++
++
++  } // optionalAttrs (attrs?checkPhase) {
++    installCheckPhase = attrs.checkPhase;
++  }
++  ));
++
++in lib.extendDerivation true passthru self
+diff --git a/pkgs/development/interpreters/tcl/tcl-package-hook.sh b/pkgs/development/interpreters/tcl/tcl-package-hook.sh
+new file mode 100644
+index 000000000000..5f105e2fc7ea
+--- /dev/null
++++ b/pkgs/development/interpreters/tcl/tcl-package-hook.sh
+@@ -0,0 +1,74 @@
++# This hook ensures that we do the following in post-fixup:
++# * wrap any installed executables with a wrapper that configures TCLLIBPATH
++# * write a setup hook that extends the TCLLIBPATH of any anti-dependencies
++
++# Add a directory to TCLLIBPATH, provided that it exists
++_addToTclLibPath() {
++    local -r tclPkg="$1"
++    if [ -z "$tclPkg" ]; then
++        return
++    fi
++
++    if [ ! -d "$tclPkg" ]; then
++        >&2 echo "can't add $tclPkg to TCLLIBPATH; that directory doesn't exist"
++        exit 1
++    fi
++
++    if [[ "$tclPkg" == *" "* ]]; then
++        tclPkg="{$tclPkg}"
++    fi
++
++    if [ -z "${TCLLIBPATH-}" ]; then
++        export TCLLIBPATH="$tclPkg"
++    else
++        if [[ "$TCLLIBPATH" != *"$tclPkg"* ]]; then
++            export TCLLIBPATH="${TCLLIBPATH} $tclPkg"
++        fi
++    fi
++}
++
++# Locate any directory containing an installed pkgIndex file
++findInstalledTclPkgs() {
++    local -r newLibDir="${!outputLib}/lib"
++    if [ ! -d "$newLibDir" ]; then
++        >&2 echo "Assuming no loadable tcl packages installed ($newLibDir does not exist)"
++        return
++    fi
++    echo "$(find "$newLibDir" -name pkgIndex.tcl -exec dirname {} \;)"
++}
++
++# Wrap any freshly-installed binaries and set up their TCLLIBPATH
++wrapTclBins() {
++    if [ -z "${TCLLIBPATH-}" ]; then
++        echo "skipping automatic Tcl binary wrapping (nothing to do)"
++        return
++    fi
++
++    local -r tclBinsDir="${!outputBin}/bin"
++    if [ ! -d "$tclBinsDir" ]; then
++        echo "No outputBin found, not using any TCLLIBPATH wrapper"
++        return
++    fi
++
++    find "$tclBinsDir" -type f -executable -print |
++        while read -r someBin; do
++            echo "Adding TCLLIBPATH wrapper for $someBin"
++            wrapProgram "$someBin" --set TCLLIBPATH "$TCLLIBPATH"
++        done
++}
++
++# Generate hook to adjust TCLLIBPATH in anti-dependencies
++writeTclLibPathHook() {
++    local -r hookPath="${!outputLib}/nix-support/setup-hook"
++    mkdir -p "$(dirname "$hookPath")"
++
++    typeset -f _addToTclLibPath >> "$hookPath"
++    local -r tclPkgs=$(findInstalledTclPkgs)
++    while IFS= read -r tclPkg; do
++        echo "_addToTclLibPath \"$tclPkg\"" >> "$hookPath"
++        _addToTclLibPath "$tclPkg" true
++    done <<< "$tclPkgs"
++}
++
++postFixupHooks+=(writeTclLibPathHook)
++postFixupHooks+=(wrapTclBins)
