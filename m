@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.async-upnp-client: 0.16.2 -> 0.17.0
-Date: Mon, 10 May 2021 17:10:02 +0000
-Message-ID: <122393.merged.1620666602@nixpkgs.nixlore.dev>
-In-Reply-To: <122393@nixpkgs.nixlore.dev>
-References: <122393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gir-rs: 2019-10-16 -> 2021-05-05
+Date: Mon, 10 May 2021 17:10:21 +0000
+Message-ID: <122426.merged.1620666621@nixpkgs.nixlore.dev>
+In-Reply-To: <122426@nixpkgs.nixlore.dev>
+References: <122426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122393
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122426
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7acb2ac39c9b706989cd5640e05e233061cf20aa.
+Merged into master as dc3cb8f78858fbe4c27ad17ab64ef10159d36c81.
