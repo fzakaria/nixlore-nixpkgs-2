@@ -1,31 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust-analyzer: 2021-04-19 -> 2021-05-10
-Date: Mon, 10 May 2021 18:40:37 +0000
-Message-ID: <122474.c837121474@nixpkgs.nixlore.dev>
-In-Reply-To: <122474@nixpkgs.nixlore.dev>
-References: <122474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.relation-algebra: init
+Date: Mon, 10 May 2021 18:48:06 +0000
+Message-ID: <122362.rc629601713@nixpkgs.nixlore.dev>
+In-Reply-To: <122362.rc629355999@nixpkgs.nixlore.dev>
+References: <122362@nixpkgs.nixlore.dev> <122362.rc629355999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122474#issuecomment-837121474
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122362#discussion_r629601713
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122474` at 646f68ae run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/coq-modules/aac-tactics/default.nix b/pkgs/development/coq-modules/aac-tactics/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  defaultVersion = with versions; switch coq.coq-version [
+> +    { case = "8.13"; out = "8.13.0"; }
+> +    { case = "8.12"; out = "8.12.0"; }
+> +    { case = "8.11"; out = "8.11.0"; }
+> +    { case = "8.10"; out = "8.10.0"; }
+> +    { case = "8.9"; out = "8.9.0"; }
+> +    { case = "8.8"; out = "8.8.0"; }
+> +    { case = "8.6"; out = "8.6.0"; }
 
-  3 packages built successfully:
-
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vscode-extensions.matklad.rust-analyzer
-
---------
-
-Result of `nixpkgs-review pr 122474` at 646f68ae run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vscode-extensions.matklad.rust-analyzer
+Do we have Coq 8.6.1 in Nixpkgs?
