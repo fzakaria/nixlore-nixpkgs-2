@@ -1,23 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tor: fixes for settings.HidServAuth
-Date: Mon, 10 May 2021 11:44:19 +0000
-Message-ID: <122439.rc629289443@nixpkgs.nixlore.dev>
-In-Reply-To: <122439.rc629277848@nixpkgs.nixlore.dev>
-References: <122439@nixpkgs.nixlore.dev> <122439.rc629277848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valentina: downgrade qt to 5.12
+Date: Mon, 10 May 2021 11:54:05 +0000
+Message-ID: <122211.c836603824@nixpkgs.nixlore.dev>
+In-Reply-To: <122211@nixpkgs.nixlore.dev>
+References: <122211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122439#discussion_r629289443
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122211#issuecomment-836603824
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
-> @@ -715,7 +715,7 @@ in
->                (submodule {
->                  options = {
->                    onion = mkOption {
-> -                    type = strMatching "[a-z2-7]{16}(\\.onion)?";
-> +                    type = strMatching "[a-z2-7]{16,56}(\\.onion)?";
+> @doronbehar I've tried to cherry-pick those commits, no luck; too much changes in between, those commits alone doesn't help.
 
-Btw, do you know if `.onion` is actually optional? That's not mentioned on https://2019.www.torproject.org/docs/tor-manual.html.en#HidServAuth, but that documentation is outdated anyway and doesn't even mention v3 addresses.
+The upstream commits you referenced should be merged into their latest release - For instance https://gitlab.com/smart-pattern/valentina/-/blob/v0.7.46/src/libs/vlayout/vlayoutdef.h includes the `QPainterPath`. I'm rather positive you should be able to update the package with qt5.15, the current version in nixpkgs is 0.6.1 from 2 years ago.
