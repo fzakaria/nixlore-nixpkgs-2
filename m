@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tgunnoe" <tgunnoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 99: imagemagick-6.9.11-60: 79 advisories [9.8]
-Date: Mon, 10 May 2021 11:47:02 +0000
-Message-ID: <113454.c836597316@nixpkgs.nixlore.dev>
-In-Reply-To: <113454@nixpkgs.nixlore.dev>
-References: <113454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/sourcehut: init
+Date: Mon, 10 May 2021 18:14:32 +0000
+Message-ID: <113244.c837079580@nixpkgs.nixlore.dev>
+In-Reply-To: <113244@nixpkgs.nixlore.dev>
+References: <113244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113454#issuecomment-836597316
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#issuecomment-837079580
+X-GitHub-Login: tgunnoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/insecure-imagemagick-version-in-nixos-20-09/11955/6
+So not enough reviewer eyes on this? wont make the 21.05 i suppose
