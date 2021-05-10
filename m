@@ -1,12 +1,12 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Cargo-binutils: add explanation
-Date: Mon, 10 May 2021 00:04:45 +0000
-Message-ID: <122325.rc628963272@nixpkgs.nixlore.dev>
-In-Reply-To: <122325.rc628896425@nixpkgs.nixlore.dev>
-References: <122325@nixpkgs.nixlore.dev> <122325.rc628896425@nixpkgs.nixlore.dev>
+Date: Mon, 10 May 2021 00:05:01 +0000
+Message-ID: <122325.rc628963320@nixpkgs.nixlore.dev>
+In-Reply-To: <122325.rc628896485@nixpkgs.nixlore.dev>
+References: <122325@nixpkgs.nixlore.dev> <122325.rc628896485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122325#discussion_r628963272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122325#discussion_r628963320
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    description = "Cargo subcommands to invoke the LLVM tools shipped with the Rust toolchain";
 > +    description = ''
 
-Thanks a lot!
+You're right, that's a much better way.
