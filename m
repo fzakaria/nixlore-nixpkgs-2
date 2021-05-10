@@ -1,30 +1,22 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] freeeswitch: enable strictDeps
-Date: Mon, 10 May 2021 12:51:16 +0000
-Message-ID: <122445.patch.ef32c9e3b83c@nixpkgs.nixlore.dev>
-In-Reply-To: <122445@nixpkgs.nixlore.dev>
-References: <122445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tor: fixes for settings.HidServAuth
+Date: Mon, 10 May 2021 12:51:49 +0000
+Message-ID: <122439.rc629332214@nixpkgs.nixlore.dev>
+In-Reply-To: <122439.rc629232350@nixpkgs.nixlore.dev>
+References: <122439@nixpkgs.nixlore.dev> <122439.rc629232350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122445/commits/ef32c9e3b83c544e554c242a067770d456b3bac5
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122439#discussion_r629332214
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sip/freeswitch/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
+> @@ -170,7 +170,7 @@ let
+>      else if k == "ServerTransportPlugin" then
+>        optionalString (v.transports != []) "${concatStringsSep "," v.transports} exec ${v.exec}"
+>      else if k == "HidServAuth" then
+> -      concatMapStringsSep "\n${k} " (settings: settings.onion + " " settings.auth) v
 
-diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
-index 7c75c4636179..98a1223d2799 100644
---- a/pkgs/servers/sip/freeswitch/default.nix
-+++ b/pkgs/servers/sip/freeswitch/default.nix
-@@ -110,6 +110,7 @@ stdenv.mkDerivation rec {
-     done
-   '';
- 
-+  strictDeps = true;
-   nativeBuildInputs = [ pkg-config autoreconfHook perl which yasm ];
-   buildInputs = [
-     openssl ncurses gnutls readline libjpeg
+Indeed, a `+` is missing and `concatMapStringsSep` should be removed because `listsAsDuplicateKeys = true`.
