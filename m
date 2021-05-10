@@ -1,25 +1,27 @@
-From: "faulesocke" <faulesocke@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GRUB: Unable to decrypt luks2 partitions
-Date: Mon, 10 May 2021 20:26:31 +0000
-Message-ID: <122449.c837284467@nixpkgs.nixlore.dev>
-In-Reply-To: <122449@nixpkgs.nixlore.dev>
-References: <122449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfive: fix darwin build
+Date: Mon, 10 May 2021 20:26:38 +0000
+Message-ID: <122468.rc629661204@nixpkgs.nixlore.dev>
+In-Reply-To: <122468.rc629509645@nixpkgs.nixlore.dev>
+References: <122468@nixpkgs.nixlore.dev> <122468.rc629509645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122449#issuecomment-837284467
-X-GitHub-Login: faulesocke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122468#discussion_r629661204
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay to me it looks like we are in the following shituation:
+> diff --git a/pkgs/development/libraries/libfive/default.nix b/pkgs/development/libraries/libfive/default.nix
+> @@ -26,8 +27,22 @@ mkDerivation {
+> [...]
+> +    wrapQtApp $prog
+> +  '';
+> +
+>    # Link "Studio" binary to "libfive-studio" to be more obvious:
+> -  postFixup = ''
+> +  postFixup = lib.optionalString (!stdenv.isDarwin) ''
+>      ln -s "$out/bin/Studio" "$out/bin/libfive-studio"
+>    '';
 
-1. The `grub-install` program isn't fully adapted yet to automatically discover that the system is using luks2. Therefore some additional parameters are required so that it includes the necessary grub modules into the image. (`--modules="luks2 part_gpt cryptodisk gcry_rijndael pbkdf2 gcry_sha512 btrfs"`)
-
-2. This only gives us a situation where we get a grub shell during boot where we can type `cryptomount hd0,gpt1` or something to **manually** start the unlocking process.
-
-3. If we want to automate this we have to change the built-in configuration of grub, i.e. generate our own grub image using `grub-mkimage` with the `-C` option. This has more advantages as it allows, for example, to also change the keyboard layout that is used in grub.
-
-4. However, that image must then be manually installed to the specified disk. Maybe there exists a grub tool for this, but I haven't found one so this could be the hardest part since there are many cases to cover.
-
-Of course the other option is to just wait for grub to properly implement this in their utilities. But this could take years...
+I made a change that I think is what you intended here. Let me know if it's not. 🙂
