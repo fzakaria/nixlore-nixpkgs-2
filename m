@@ -1,22 +1,20 @@
-From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elm-instrument: fix build
-Date: Mon, 10 May 2021 08:58:16 +0000
-Message-ID: <122329.rc629188700@nixpkgs.nixlore.dev>
-In-Reply-To: <122329.rc629165276@nixpkgs.nixlore.dev>
-References: <122329@nixpkgs.nixlore.dev> <122329.rc629165276@nixpkgs.nixlore.dev>
+Subject: Re: Example for option services.tor.settings.HidServAuth
+Date: Mon, 10 May 2021 09:01:58 +0000
+Message-ID: <122429.c836432272@nixpkgs.nixlore.dev>
+In-Reply-To: <122429@nixpkgs.nixlore.dev>
+References: <122429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122329#discussion_r629188700
-X-GitHub-Login: mdevlamynck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122429#issuecomment-836432272
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/packages/elm-instrument/default.nix b/pkgs/development/compilers/elm/packages/elm-instrument/default.nix
-> @@ -14,6 +14,7 @@ mkDerivation {
->      rev = "63e15bb5ec5f812e248e61b6944189fa4a0aee4e";
->      fetchSubmodules = true;
->    };
-> +  patches = [ ./update-optparse-applicative.patch ];
-
-Didn't know about it, it would allow to query the commit of the PR in the form of a patch I guess? I'll update the PR :)
+```nix
+nix-repl> :l <nixpkgs/lib>
+nix-repl> concatMapStringsSep "\n" (settings: settings.onion + " " + settings.auth) [ {auth="code"; onion="my.onion";}]
+"my.onion code"
+```
+Looks like the "+" is needed (as expected), but this alone isn't sufficient for either attempt 1 or attempt 2 (from https://github.com/NixOS/nixpkgs/issues/122429#issue-883746160 ) to succeed.
