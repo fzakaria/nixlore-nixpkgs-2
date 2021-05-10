@@ -1,50 +1,32 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Example for option services.tor.settings.HidServAuth
-Date: Mon, 10 May 2021 08:45:34 +0000
-Message-ID: <122429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdeltachat: enable WebP support
+Date: Mon, 10 May 2021 08:48:09 +0000
+Message-ID: <122430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122429
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122430
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just upgraded from 20.09 to master, and found that `settings.tor.extraConfig` has been removed, in favour of `settings.tor.settings.*`, per RFC 42.
+###### Motivation for this change
+See https://git.sr.ht/~link2xt/kdeltachat/commit/d0a05f9ca3e1db51aed0285cbf4fcc5d64d05833.
 
-It's not clear to me how to use services.tor.settings.HidServAuth and each time I've tried, it fails.
+###### Things done
 
-### Attempt 1: Make it a list of attrs
-
-```
-services.tor.settings.HidServAuth = [
-  {
-    onion = "foo.onion";
-    auth = "code";
-  }
-];
-```
-
-... fails with:
-
-> error: value is a set while a list was expected, at /nix/store/aw790250d452a0m3psqhx91anj2rv6pq-source/lib/strings.nix:110:33
-
-### Attempt 2: Make it an attrset.
-
-```
-services.tor.settings.HidServAuth.foo = {
-  onion = "foo.onion";
-  auth = "code";
-};
-```
-
-... fails with:
-
-> error: A definition for option `services.tor.settings.HidServAuth' is not of type `list of submodules'
-
-This could be a bug, or I'm misusing. An example for `services.tor.settings.HidServAuth` could help either way. I'm not sure where in the docs to go about finding what a list of submodules should look like. I thought it was just "Attempt 1".
-
-nixpkgs: a4b05310c2602e70b75b59c9189b8fd414c99bef
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/122429
+GitHub: https://github.com/NixOS/nixpkgs/pull/122430
+base-commit: 3531b9c8701c1610e4f4ad5c1b26cd842124c8c8
