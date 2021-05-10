@@ -1,16 +1,27 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] sozu: 0.11.56 -> 0.12.0, nixos/sozu: init
-Date: Sun, 09 May 2021 20:06:43 +0000
-Message-ID: <120010.c835876788@nixpkgs.nixlore.dev>
-In-Reply-To: <120010@nixpkgs.nixlore.dev>
-References: <120010@nixpkgs.nixlore.dev>
+Date: Mon, 10 May 2021 10:16:04 +0000
+Message-ID: <120010.rc629239485@nixpkgs.nixlore.dev>
+In-Reply-To: <120010.rc624972474@nixpkgs.nixlore.dev>
+References: <120010@nixpkgs.nixlore.dev> <120010.rc624972474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120010#issuecomment-835876788
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120010#discussion_r629239485
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/nixos/modules/services/networking/sozu.nix b/nixos/modules/services/networking/sozu.nix
+> @@ -0,0 +1,303 @@
+> [...]
+> +
+> +  settings = format.generate "settings.toml" cfg.settings;
+> +
+> +  configFile = pkgs.writeText "config.toml" ''
+> +    ${fileContents settings}
+> +
+> +    ${optionalString (cfg.extraConfig != null) cfg.extraConfig}
+> +  '';
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+In general, I think we just refer to the upstream documentation - as you've already done.
