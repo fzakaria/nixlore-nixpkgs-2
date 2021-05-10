@@ -1,27 +1,26 @@
-From: "babbaj" <babbaj@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gb-backup: 2021-03-06 -> 2021-04-07
-Date: Mon, 10 May 2021 17:29:12 +0000
-Message-ID: <122292.rc629542727@nixpkgs.nixlore.dev>
-In-Reply-To: <122292.rc629538990@nixpkgs.nixlore.dev>
-References: <122292@nixpkgs.nixlore.dev> <122292.rc629538990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] element: 1.7.26 -> 1.7.27
+Date: Mon, 10 May 2021 17:29:21 +0000
+Message-ID: <122473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122292#discussion_r629542727
-X-GitHub-Login: babbaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122473
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/gamerbackup/default.nix b/pkgs/tools/backup/gamerbackup/default.nix
-> @@ -1,24 +1,28 @@
-> [...]
-> +    rev = "904813bf0bbce048af5795618d58c0b1953f9ff8";
-> +    sha256 = "111jrcv4x38sc19xha5q3pd2297s13qh1maa7sa1k09hgypvgsxf";
->    };
->  
->    vendorSha256 = "0m2aa6p04b4fs7zncar1mlykc94pp527phv71cdsbx58jgsm1jnx";
->  
-> -  buildInputs = [ lepton ];
-> +  nativeBuildInputs = [ makeWrapper lepton ];
+###### Motivation for this change
+https://github.com/vector-im/element-web/blob/v1.7.27/CHANGELOG.md
+https://github.com/vector-im/element-desktop/blob/v1.7.27/CHANGELOG.md
 
-lepton needs to be in the PATH for the test to work
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122473
+base-commit: 4abe4af36913f4b87761fc204d2f20a64f3d2401
