@@ -1,23 +1,32 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tor: fixes for settings.HidServAuth
-Date: Mon, 10 May 2021 13:04:51 +0000
-Message-ID: <122439.rc629341391@nixpkgs.nixlore.dev>
-In-Reply-To: <122439.rc629277848@nixpkgs.nixlore.dev>
-References: <122439@nixpkgs.nixlore.dev> <122439.rc629277848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sofia_sip: fix darwin build
+Date: Mon, 10 May 2021 13:05:07 +0000
+Message-ID: <122446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122439#discussion_r629341391
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122446
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
-> @@ -715,7 +715,7 @@ in
->                (submodule {
->                  options = {
->                    onion = mkOption {
-> -                    type = strMatching "[a-z2-7]{16}(\\.onion)?";
-> +                    type = strMatching "[a-z2-7]{16,56}(\\.onion)?";
+###### Motivation for this change
+Fix build on Darwin.
 
-I have removed this commit from the PR.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122446
+base-commit: acd5e6707e93c6b0928c96bc43057e91fa0bcee0
