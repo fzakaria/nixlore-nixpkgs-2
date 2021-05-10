@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] overmind: 2.2.0 -> 2.2.2
-Date: Mon, 10 May 2021 17:09:38 +0000
-Message-ID: <122437.r655876929@nixpkgs.nixlore.dev>
-In-Reply-To: <122437@nixpkgs.nixlore.dev>
-References: <122437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.async-upnp-client: 0.16.2 -> 0.17.0
+Date: Mon, 10 May 2021 17:09:56 +0000
+Message-ID: <122393.r655877161@nixpkgs.nixlore.dev>
+In-Reply-To: <122393@nixpkgs.nixlore.dev>
+References: <122393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122437#pullrequestreview-655876929
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122393#pullrequestreview-655877161
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-diff LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
