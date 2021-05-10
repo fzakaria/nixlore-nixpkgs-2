@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-insta: 0.16.0 -> 1.7.1
-Date: Mon, 10 May 2021 17:22:46 +0000
-Message-ID: <122321.merged.1620667366@nixpkgs.nixlore.dev>
-In-Reply-To: <122321@nixpkgs.nixlore.dev>
-References: <122321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.androidtv: 0.0.58 -> 0.0.59
+Date: Mon, 10 May 2021 17:23:28 +0000
+Message-ID: <122388.r655888787@nixpkgs.nixlore.dev>
+In-Reply-To: <122388@nixpkgs.nixlore.dev>
+References: <122388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122321
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122388#pullrequestreview-655888787
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3dd40e97427589ea1ec00253e8f10e7706d6f61.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
