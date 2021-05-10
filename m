@@ -1,49 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugin.vim_current_word: init at 2021-01-27
-Date: Mon, 10 May 2021 10:07:09 +0000
-Message-ID: <122431.c836505036@nixpkgs.nixlore.dev>
-In-Reply-To: <122431@nixpkgs.nixlore.dev>
-References: <122431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: unbreak bson and mongoDB
+Date: Mon, 10 May 2021 10:09:14 +0000
+Message-ID: <122428.rc629235230@nixpkgs.nixlore.dev>
+In-Reply-To: <122428.patch.c37e1af875c9@nixpkgs.nixlore.dev>
+References: <122428@nixpkgs.nixlore.dev> <122428.patch.c37e1af875c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122431#issuecomment-836505036
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122428#discussion_r629235230
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122431` at 7b3bc73b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1898,4 +1898,19 @@ EOT
+>      })
+>    ];
+>  
+> +  bson = overrideCabal super.bson (drv: {
+> +    # We replace 'network' by 'network-bsd' because cabal2nix cannot correctly that pick up.
 
-  8 packages built successfully:
-
-- spacevim
-- vimPlugins.coc-clap
-- vimPlugins.coc-nvim
-- vimPlugins.lazygit-nvim
-- vimPlugins.nvim-bqf
-- vimPlugins.rust-tools-nvim
-- vimPlugins.vim_current_word
-- vimPlugins.wildfire-vim
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
+```suggestion
+    # We replace 'network' by 'network-bsd' because cabal2nix cannot correctly pick that up.
 ```
