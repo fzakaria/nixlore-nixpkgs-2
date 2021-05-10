@@ -1,27 +1,22 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfive: fix darwin build
-Date: Mon, 10 May 2021 17:24:41 +0000
-Message-ID: <122468.rc629539778@nixpkgs.nixlore.dev>
-In-Reply-To: <122468.rc629509645@nixpkgs.nixlore.dev>
-References: <122468@nixpkgs.nixlore.dev> <122468.rc629509645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wayst: unstable-2020-10-12 -> unstable-2021-04-05
+Date: Mon, 10 May 2021 17:27:05 +0000
+Message-ID: <122098.rc629541282@nixpkgs.nixlore.dev>
+In-Reply-To: <122098.rc628787630@nixpkgs.nixlore.dev>
+References: <122098@nixpkgs.nixlore.dev> <122098.rc628787630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122468#discussion_r629539778
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122098#discussion_r629541282
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libfive/default.nix b/pkgs/development/libraries/libfive/default.nix
-> @@ -26,8 +27,22 @@ mkDerivation {
-> [...]
-> +    wrapQtApp $prog
-> +  '';
-> +
->    # Link "Studio" binary to "libfive-studio" to be more obvious:
-> -  postFixup = ''
-> +  postFixup = lib.optionalString (!stdenv.isDarwin) ''
->      ln -s "$out/bin/Studio" "$out/bin/libfive-studio"
->    '';
+> diff --git a/pkgs/applications/terminal-emulators/wayst/default.nix b/pkgs/applications/terminal-emulators/wayst/default.nix
+> @@ -83,6 +83,7 @@ stdenv.mkDerivation rec {
+>  
+>    meta = with lib; {
+>      description = "A simple terminal emulator";
+> +    mainProgram = "wayst";
 
-As in, merge both into `postInstall`?
+The unstable parsing is a bit broken right now.
