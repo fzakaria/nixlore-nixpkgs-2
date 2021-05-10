@@ -1,39 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.ansible-lint: 5.0.2 -> 5.0.8
-Date: Mon, 10 May 2021 23:39:03 +0000
-Message-ID: <122442.rc629749707@nixpkgs.nixlore.dev>
-In-Reply-To: <122442.patch.4c83ff5e1278@nixpkgs.nixlore.dev>
-References: <122442@nixpkgs.nixlore.dev> <122442.patch.4c83ff5e1278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topgrade: 6.8.0 -> 6.9.0
+Date: Mon, 10 May 2021 23:40:40 +0000
+Message-ID: <122502.merged.1620690040@nixpkgs.nixlore.dev>
+In-Reply-To: <122502@nixpkgs.nixlore.dev>
+References: <122502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122442#discussion_r629749707
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122502
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ansible-lint/default.nix b/pkgs/development/python-modules/ansible-lint/default.nix
-> @@ -13,27 +13,25 @@
-> [...]
-> -  '';
-> -
->    buildInputs = [ python ];
->  
-> -  propagatedBuildInputs = [ ansible enrich pyyaml rich ruamel-yaml wcmatch ];
-> +  propagatedBuildInputs = [ ansible enrich pyyaml rich ruamel-yaml wcmatch tenacity flaky yamllint ];
->  
->    checkInputs = [ pytestCheckHook pytest-xdist git ];
-
-```suggestion
-  checkInputs = [
-    pytestCheckHook
-    pytest-xdist
-    git
-  ];
-  
-  pytestFlagsArray = [
-    "--numprocesses" "auto"
-  ];
-```
-
-Without this argument xdist doesn't parallelize the test suite.
+Merged into master as e57dcf1c522ebc56fd42c0d76be900546862da51.
