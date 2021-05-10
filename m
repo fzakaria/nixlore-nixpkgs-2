@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka: 0.3.5 -> 0.4.0
-Date: Mon, 10 May 2021 17:18:44 +0000
-Message-ID: <122277.merged.1620667124@nixpkgs.nixlore.dev>
-In-Reply-To: <122277@nixpkgs.nixlore.dev>
-References: <122277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valentina: downgrade qt to 5.12
+Date: Mon, 10 May 2021 17:19:22 +0000
+Message-ID: <122211.c836996324@nixpkgs.nixlore.dev>
+In-Reply-To: <122211@nixpkgs.nixlore.dev>
+References: <122211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122277
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122211#issuecomment-836996324
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b50bab958ad6d0a2a7f43ff9d12e089fbbdd443.
+> v0.7.x is for test builds. Should we maintain both versions, newer only or stable only?
+
+:+1: for noticing this. That's a good question and I don't have a strong opinion, there's not even a strong consensus among other repos https://repology.org/project/valentina/versions .
+
+cc @jfrankenau maintainer for an opinion. I think that if the update doesn't introduce too many changes we should update it to what upstream considers as unstable yet.
