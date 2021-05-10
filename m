@@ -1,32 +1,62 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] psi-plus: 1.4.1473 -> 1.5.1520
-Date: Mon, 10 May 2021 13:13:00 +0000
-Message-ID: <122448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] usrsctp: init at 0.9.5.0
+Date: Mon, 10 May 2021 13:13:01 +0000
+Message-ID: <122448.patch.e43880bd3534@nixpkgs.nixlore.dev>
+In-Reply-To: <122448@nixpkgs.nixlore.dev>
+References: <122448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122448/commits/e43880bd35343c577579a18e89ff57bc953f4530
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/psi-plus/psi-plus-snapshots/releases/tag/1.5.1520
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122448
-base-commit: cb8463cc69506e38fc0c43069835b353a5d52602
+ .../development/libraries/usrsctp/default.nix | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/libraries/usrsctp/default.nix
+
+diff --git a/pkgs/development/libraries/usrsctp/default.nix b/pkgs/development/libraries/usrsctp/default.nix
+new file mode 100644
+index 000000000000..64b1debc0ce5
+--- /dev/null
++++ b/pkgs/development/libraries/usrsctp/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, lib, fetchFromGitHub, cmake }:
++
++stdenv.mkDerivation rec {
++  pname = "usrsctp";
++  version = "0.9.5.0";
++
++  src = fetchFromGitHub {
++    owner = "sctplab";
++    repo = "usrsctp";
++    rev = version;
++    sha256 = "10ndzkip8blgkw572n3dicl6mgjaa7kygwn3vls80liq92vf1sa9";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = with lib; {
++    homepage = "https://github.com/sctplab/usrsctp";
++    description = "A portable SCTP userland stack";
++    maintainers = with maintainers; [ misuzu ];
++    license = licenses.bsd3;
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 11d313fc0ed8..ba034d3bc4b0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18004,6 +18004,8 @@ in
+ 
+   ustr = callPackage ../development/libraries/ustr { };
+ 
++  usrsctp = callPackage ../development/libraries/usrsctp { };
++
+   usbredir = callPackage ../development/libraries/usbredir { };
+ 
+   uthash = callPackage ../development/libraries/uthash { };
