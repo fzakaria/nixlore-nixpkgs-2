@@ -1,42 +1,33 @@
-From: "PhDyellow" <PhDyellow@users.noreply.github.com>
+From: "Phil Dyer" <phildyer@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] r-modules: update cran and bioc package lists
-Date: Mon, 10 May 2021 01:59:56 +0000
-Message-ID: <122409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] r-modules: update cran and bioc packages
+Date: Mon, 10 May 2021 01:59:57 +0000
+Message-ID: <122409.patch.b7e08bf81719@nixpkgs.nixlore.dev>
+In-Reply-To: <122409@nixpkgs.nixlore.dev>
+References: <122409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122409/commits/b7e08bf817193996a8cd4ea3bb476918537b4876
 X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-build test-evaluation.nix --dry-run` passes.
-
-Arrow is now v4.0.0, which matches with Arrow-cpp
-version in master, see #81761.
-
-Removes "DSpat" "cit" "ProbForecastGOP" "DSpat"
-"dgmb" "rtiff" "rpg" from default.nix, these packages
-have been removed from CRAN.
-
-###### Motivation for this change
-R package set is out of date.
-Issue #81761 manually updated a single package, but recommended updating all packages when possible.
-Used modified code from PR #122408, but the result should be independent of that PR.
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fix or remove packages that had broken
+during the update.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122409
-base-commit: 64f945278d6fa553e79e28cafe9b086b6b0c16b6
+ .../r-modules/bioc-annotation-packages.nix    |  309 +-
+ .../r-modules/bioc-experiment-packages.nix    |  789 +-
+ pkgs/development/r-modules/bioc-packages.nix  | 3808 ++++-----
+ pkgs/development/r-modules/cran-packages.nix  | 7292 +++++++++--------
+ pkgs/development/r-modules/default.nix        |   27 +-
+ 5 files changed, 6493 insertions(+), 5732 deletions(-)
+
+[nixlore: this patch is 4062584 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/r-modules/bioc-annotation-packages.nix b/pkgs/development/r-modules/bioc-annotation-packages.nix
+diff --git a/pkgs/development/r-modules/bioc-experiment-packages.nix b/pkgs/development/r-modules/bioc-experiment-packages.nix
+diff --git a/pkgs/development/r-modules/bioc-packages.nix b/pkgs/development/r-modules/bioc-packages.nix
+diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/b7e08bf817193996a8cd4ea3bb476918537b4876.patch
