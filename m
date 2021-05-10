@@ -1,34 +1,44 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] seafile-client: fix build
-Date: Mon, 10 May 2021 23:35:01 +0000
-Message-ID: <122506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] seafile-client: fix build
+Date: Mon, 10 May 2021 23:35:02 +0000
+Message-ID: <122506.patch.fc39dac3426d@nixpkgs.nixlore.dev>
+In-Reply-To: <122506@nixpkgs.nixlore.dev>
+References: <122506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122506/commits/fc39dac3426d49aca0edae5341ff4099a3b7e826
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/122505
-ZHF: #122042
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122506
-base-commit: f0442057410fd2df06170faf95fa5c6de250debc
+ .../networking/seafile-client/default.nix             | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
+index 3e58e83143fc..ddb9a32dae26 100644
+--- a/pkgs/applications/networking/seafile-client/default.nix
++++ b/pkgs/applications/networking/seafile-client/default.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation, lib, fetchFromGitHub, pkg-config, cmake, qtbase, qttools
++{ mkDerivation, lib, fetchFromGitHub, fetchpatch, pkg-config, cmake, qtbase, qttools
+ , seafile-shared, jansson, libsearpc
+ , withShibboleth ? true, qtwebengine }:
+ 
+@@ -13,6 +13,15 @@ mkDerivation rec {
+     sha256 = "2vV+6ZXjVg81JVLfWeD0UK+RdmpBxBU2Ozx790WFSyw=";
+   };
+ 
++  patches = [
++    # Fix #122505
++    (fetchpatch {
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/fix_build_with_glib2.diff?h=seafile-client&id=7be253aaa2bdb6771721f45aa08bc875c8001c5a";
++      name = "fix_build_with_glib2.diff";
++      sha256 = "0hl7rcqfr8k62c1pr133bp3j63b905izaaggmgvr1af4jibal05v";
++    })
++  ];
++
+   nativeBuildInputs = [ pkg-config cmake ];
+   buildInputs = [ qtbase qttools seafile-shared jansson libsearpc ]
+     ++ lib.optional withShibboleth qtwebengine;
