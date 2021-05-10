@@ -1,16 +1,32 @@
-From: "PhDyellow" <PhDyellow@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] r-modules: autoset bioconductor ver to match R ver
-Date: Mon, 10 May 2021 02:13:51 +0000
-Message-ID: <122408.c836070903@nixpkgs.nixlore.dev>
-In-Reply-To: <122408@nixpkgs.nixlore.dev>
-References: <122408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.anbox: 2019-11-15 -> 2020-06-14, mark broken for kernels not supported
+Date: Mon, 10 May 2021 02:15:15 +0000
+Message-ID: <122410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122408#issuecomment-836070903
-X-GitHub-Login: PhDyellow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122410
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TIL about editorconfig, which is failing for this PR.
-I will update the PR if it matters.
+###### Motivation for this change
+ZHF: #122042
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122410
+base-commit: dcc075ce21152964f8107e0ddf5140723e881e2b
