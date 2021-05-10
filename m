@@ -1,37 +1,39 @@
-From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
+From: "nixbitcoin" <nixbitcoin@i2pmail.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xd: init at 0.4.0
-Date: Mon, 10 May 2021 14:03:14 +0000
-Message-ID: <122454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add nixbitcoin
+Date: Mon, 10 May 2021 14:03:15 +0000
+Message-ID: <122454.patch.542e957965dd@nixpkgs.nixlore.dev>
+In-Reply-To: <122454@nixpkgs.nixlore.dev>
+References: <122454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122454/commits/542e957965dd12bdf54ff9417a78b6dbfea616e7
 X-GitHub-Login: nixbitcoin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Includes script for fetching GPG verified sha256.
-
-Module may follow and is already working @ https://github.com/nixbitcoin/nix-darknet/blob/master/modules/XD.nix
-
-Closes https://github.com/NixOS/nixpkgs/issues/93055
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122454
-base-commit: 93123faae0281d2e97d12641a7cfad07c8028aff
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3544047ace06..a4f120810b25 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7201,6 +7201,16 @@
+     githubId = 16385648;
+     name = "Niko Pavlinek";
+   };
++  nixbitcoin = {
++    email = "nixbitcoin@i2pmail.org";
++    github = "nixbitcoin";
++    githubId = 45737139;
++    name = "nixbitcoindev";
++    keys = [{
++      longkeyid = "rsa4096/0xDD11F9AD5308B3BA";
++      fingerprint = "577A 3452 7F3E 2A85 E80F  E164 DD11 F9AD 5308 B3BA";
++    }];
++  };
+   nixinator = {
+     email = "33lockdown33@protonmail.com";
+     github = "nixinator";
