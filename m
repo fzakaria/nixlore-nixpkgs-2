@@ -1,15 +1,15 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux 5.4.114 breaks HDMI output on Raspberry Pi 3
-Date: Mon, 10 May 2021 21:03:48 +0000
-Message-ID: <121612.c837339007@nixpkgs.nixlore.dev>
-In-Reply-To: <121612@nixpkgs.nixlore.dev>
-References: <121612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc6, gcc7, gcc8, gcc9, gcc10, gcc11: do not modify code in prePatch
+Date: Mon, 10 May 2021 21:15:31 +0000
+Message-ID: <121772.c837354930@nixpkgs.nixlore.dev>
+In-Reply-To: <121772@nixpkgs.nixlore.dev>
+References: <121772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121612#issuecomment-837339007
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121772#issuecomment-837354930
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah, I noticed that it is in general really unstable, and only noticed that it got worse with the update... I pinned it to the old version, and increased the `cma` value given on the kernel cmdline, which makes it more stable. I'll try the new kernel after it gets merged into nixos-unstable.
+Well, simple `prePatch = "";` would avoid the -linux rebuilds (gcc9 for aarch64, gcc10 for others), but I expect the change doesn't hurry because it just addresses some hypothetical future situation.
