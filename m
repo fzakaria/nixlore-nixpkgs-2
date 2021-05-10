@@ -1,17 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/dendrite: init
-Date: Mon, 10 May 2021 21:33:24 +0000
-Message-ID: <121777.r656103927@nixpkgs.nixlore.dev>
-In-Reply-To: <121777@nixpkgs.nixlore.dev>
-References: <121777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hashcat: fixup opencl support
+Date: Mon, 10 May 2021 23:00:16 +0000
+Message-ID: <121961.rc629735852@nixpkgs.nixlore.dev>
+In-Reply-To: <121961.patch.9f1a4c279238@nixpkgs.nixlore.dev>
+References: <121961@nixpkgs.nixlore.dev> <121961.patch.9f1a4c279238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121777#pullrequestreview-656103927
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121961#discussion_r629735852
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/security/hashcat/default.nix b/pkgs/tools/security/hashcat/default.nix
+> @@ -28,7 +28,9 @@ stdenv.mkDerivation rec {
+>  
+>    preFixup = ''
+>      for f in $out/share/hashcat/OpenCL/*.cl; do
+> +      # Rewrite files to be included for compilation at runtime for opencl offload
+>        sed "s|#include \"\(.*\)\"|#include \"$out/share/hashcat/OpenCL/\1\"|g" -i "$f"
+> +      sed "s|#define COMPARE_\([SM]\) \"\(.*\.cl\)\"|#define COMPARE_\1 \"$out/share/hashcat/OpenCL/\2\"|g" -i "$f"
 
-Please substitute matrix-dendrite with dendrite (also in the filename) and add the test to `nixos/tests/all-tests.nix` as well as dendrite's `passthru.tests`.
+A patch would be easier to review and maintain I think.
