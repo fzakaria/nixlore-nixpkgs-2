@@ -1,33 +1,70 @@
 From: "Andrew Brooks" <andrew.brooks@flightaware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/34] tcl: avoid readonly local in package hook
-Date: Mon, 10 May 2021 17:15:05 +0000
-Message-ID: <122472.patch.927251e7814d@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/34] tcl: use double square brackets consistently in tcl package hook
+Date: Mon, 10 May 2021 17:15:06 +0000
+Message-ID: <122472.patch.4b5d85bf4433@nixpkgs.nixlore.dev>
 In-Reply-To: <122472@nixpkgs.nixlore.dev>
 References: <122472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122472/commits/927251e7814d9c530dc0ed89a2a887a692bc8187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122472/commits/4b5d85bf4433d41598b2e5d6c59c131f4ad0d049
 X-GitHub-Login: agbrooks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If a path with a space were added to TCLLIBPATH, _addToTclLibPath
-would attempt to mutate the tclPkg local and fail.
 ---
- pkgs/development/interpreters/tcl/tcl-package-hook.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../development/interpreters/tcl/tcl-package-hook.sh | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/interpreters/tcl/tcl-package-hook.sh b/pkgs/development/interpreters/tcl/tcl-package-hook.sh
-index 261feda55af1..f729096a36e6 100644
+index f729096a36e6..747783cb1c27 100644
 --- a/pkgs/development/interpreters/tcl/tcl-package-hook.sh
 +++ b/pkgs/development/interpreters/tcl/tcl-package-hook.sh
-@@ -4,7 +4,7 @@
- 
+@@ -5,11 +5,11 @@
  # Add a directory to TCLLIBPATH, provided that it exists
  _addToTclLibPath() {
--    local -r tclPkg="$1"
-+    local tclPkg="$1"
-     if [ -z "$tclPkg" ]; then
+     local tclPkg="$1"
+-    if [ -z "$tclPkg" ]; then
++    if [[ -z "$tclPkg" ]]; then
+         return
+     fi
+ 
+-    if [ ! -d "$tclPkg" ]; then
++    if [[ ! -d "$tclPkg" ]]; then
+         >&2 echo "can't add $tclPkg to TCLLIBPATH; that directory doesn't exist"
+         exit 1
+     fi
+@@ -18,7 +18,7 @@ _addToTclLibPath() {
+         tclPkg="{$tclPkg}"
+     fi
+ 
+-    if [ -z "${TCLLIBPATH-}" ]; then
++    if [[ -z "${TCLLIBPATH-}" ]]; then
+         export TCLLIBPATH="$tclPkg"
+     else
+         if [[ "$TCLLIBPATH" != *"$tclPkg "* && "$TCLLIBPATH" != *"$tclPkg" ]]; then
+@@ -30,7 +30,7 @@ _addToTclLibPath() {
+ # Locate any directory containing an installed pkgIndex file
+ findInstalledTclPkgs() {
+     local -r newLibDir="${!outputLib}/lib"
+-    if [ ! -d "$newLibDir" ]; then
++    if [[ ! -d "$newLibDir" ]]; then
+         >&2 echo "Assuming no loadable tcl packages installed ($newLibDir does not exist)"
+         return
+     fi
+@@ -39,13 +39,13 @@ findInstalledTclPkgs() {
+ 
+ # Wrap any freshly-installed binaries and set up their TCLLIBPATH
+ wrapTclBins() {
+-    if [ -z "${TCLLIBPATH-}" ]; then
++    if [[ -z "${TCLLIBPATH-}" ]]; then
+         echo "skipping automatic Tcl binary wrapping (nothing to do)"
+         return
+     fi
+ 
+     local -r tclBinsDir="${!outputBin}/bin"
+-    if [ ! -d "$tclBinsDir" ]; then
++    if [[ ! -d "$tclBinsDir" ]]; then
+         echo "No outputBin found, not using any TCLLIBPATH wrapper"
          return
      fi
