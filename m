@@ -1,22 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rq: fix compilation by disabling '-Werror'
-Date: Mon, 10 May 2021 22:45:25 +0000
-Message-ID: <121536.rc629730071@nixpkgs.nixlore.dev>
-In-Reply-To: <121536.patch.20fa39fea70a@nixpkgs.nixlore.dev>
-References: <121536@nixpkgs.nixlore.dev> <121536.patch.20fa39fea70a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sheesy-cli: init at 4.0.11
+Date: Mon, 10 May 2021 23:03:57 +0000
+Message-ID: <121531.rc629737187@nixpkgs.nixlore.dev>
+In-Reply-To: <121531.patch.f944147dbb9b@nixpkgs.nixlore.dev>
+References: <121531@nixpkgs.nixlore.dev> <121531.patch.f944147dbb9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121536#discussion_r629730071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121531#discussion_r629737187
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rq/default.nix b/pkgs/development/tools/rq/default.nix
-> @@ -11,6 +11,20 @@ rustPlatform.buildRustPackage rec {
->      sha256 = "0km9d751jr6c5qy4af6ks7nv3xfn13iqi03wq59a1c73rnf0zinp";
->    };
->  
-> +  # This patch is required to prevent build errors with rust edition 2021.
+> diff --git a/pkgs/tools/security/sheesy-cli/default.nix b/pkgs/tools/security/sheesy-cli/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +let
+> +
+> +  features = [ "vault" "extract" "completions" "substitute" "process" ];
+> +
+> +in
+> +
+> +rustPlatform.buildRustPackage rec {
 
-rust 1.51? 1.50? 1.49?
+```suggestion
+rustPlatform.buildRustPackage rec {
+```
