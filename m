@@ -1,29 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megacmd: 1.2.0 -> 1.4.0
-Date: Mon, 10 May 2021 22:32:05 +0000
-Message-ID: <122405.rc629724635@nixpkgs.nixlore.dev>
-In-Reply-To: <122405.patch.e306b54fe468@nixpkgs.nixlore.dev>
-References: <122405@nixpkgs.nixlore.dev> <122405.patch.e306b54fe468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nym: fix build on darwin
+Date: Mon, 10 May 2021 22:35:04 +0000
+Message-ID: <122493.rc629725890@nixpkgs.nixlore.dev>
+In-Reply-To: <122493.patch.0d3bc3db3e5c@nixpkgs.nixlore.dev>
+References: <122493@nixpkgs.nixlore.dev> <122493.patch.0d3bc3db3e5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122405#discussion_r629724635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122493#discussion_r629725890
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/megacmd/default.nix b/pkgs/applications/misc/megacmd/default.nix
-> @@ -80,9 +81,9 @@ stdenv.mkDerivation rec {
-> [...]
-> -    homepage    = "https://mega.nz/";
-> -    license     = licenses.unfree;
-> -    platforms   = [ "i686-linux" "x86_64-linux" ];
-> -    maintainers = [ maintainers.wedens ];
-> +    homepage = "https://mega.nz/";
-> +    license = with licenses; [ bsd2 gpl3Only ];
-> +    platforms = [ "i686-linux" "x86_64-linux" ];
-> +    maintainers = with maintainers; [ lunik1 wedens ];
+> diff --git a/pkgs/applications/networking/nym/default.nix b/pkgs/applications/networking/nym/default.nix
+> @@ -20,7 +23,7 @@ rustPlatform.buildRustPackage rec {
+>  
+>    nativeBuildInputs = [ pkg-config ];
+>  
+> -  buildInputs = [ openssl ];
+> +  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security libiconv ];
+>  
+>    patches = [ ./ignore-networking-tests.patch ];
+>    checkType = "debug";
 
-```suggestion
-    maintainers = with maintainers; [ lunik1 ];
-```
+Can you update platforms to all?
