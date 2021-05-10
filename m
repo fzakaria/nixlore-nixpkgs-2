@@ -1,31 +1,25 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iosevka: 5.0.2 -> 6.1.3
-Date: Mon, 10 May 2021 06:13:39 +0000
-Message-ID: <122417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iosevka: 5.0.2 -> 6.1.3
+Date: Mon, 10 May 2021 06:13:40 +0000
+Message-ID: <122417.patch.8a6164ba0d52@nixpkgs.nixlore.dev>
+In-Reply-To: <122417@nixpkgs.nixlore.dev>
+References: <122417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122417/commits/8a6164ba0d52c2b8ffebc6d0207108b31b9858b7
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122417
-base-commit: 675c5717038f24469a1085b13c4c0a86ae8d1f57
+ .../node-packages/node-packages.json          |    2 +-
+ .../node-packages/node-packages.nix           | 5635 ++++++++---------
+ 2 files changed, 2650 insertions(+), 2987 deletions(-)
+
+[nixlore: this patch is 565366 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/8a6164ba0d52c2b8ffebc6d0207108b31b9858b7.patch
