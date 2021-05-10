@@ -1,15 +1,27 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfsUnstable: mark compatible with 5.12 kernel
-Date: Mon, 10 May 2021 19:20:27 +0000
-Message-ID: <121113.c837186088@nixpkgs.nixlore.dev>
-In-Reply-To: <121113@nixpkgs.nixlore.dev>
-References: <121113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtorrent-jesec: init at 0.9.8-r11
+Date: Mon, 10 May 2021 20:52:53 +0000
+Message-ID: <121058.rc629675878@nixpkgs.nixlore.dev>
+In-Reply-To: <121058.rc628025723@nixpkgs.nixlore.dev>
+References: <121058@nixpkgs.nixlore.dev> <121058.rc628025723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121113#issuecomment-837186088
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121058#discussion_r629675878
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found the solution: https://github.com/NixOS/nixpkgs/pull/122478
+> diff --git a/pkgs/tools/networking/p2p/libtorrent-jesec/default.nix b/pkgs/tools/networking/p2p/libtorrent-jesec/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    repo = "libtorrent";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-Eh5pMkSe9uO0dPRWDg2BbbRxxuvX9FM2/OReq/61ojc=";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +  buildInputs = [ openssl zlib ];
+> +
+
+@dotlambda Sure, done. Apologies for the wait.
