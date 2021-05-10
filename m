@@ -1,27 +1,19 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Support aarch64-android using minimal prebuilt components
-Date: Mon, 10 May 2021 04:33:56 +0000
-Message-ID: <117591.rc629042508@nixpkgs.nixlore.dev>
-In-Reply-To: <117591.rc628914287@nixpkgs.nixlore.dev>
-References: <117591@nixpkgs.nixlore.dev> <117591.rc628914287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] julia: cleanup/reorganisation
+Date: Mon, 10 May 2021 08:22:05 +0000
+Message-ID: <117881.c836353937@nixpkgs.nixlore.dev>
+In-Reply-To: <117881@nixpkgs.nixlore.dev>
+References: <117881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117591#discussion_r629042508
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117881#issuecomment-836353937
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
-> @@ -30,22 +31,24 @@ stdenv.mkDerivation rec {
-> [...]
-> +  ] ++ lib.optionals (bareMetal || !haveLibc) [
->      "-DCOMPILER_RT_OS_DIR=baremetal"
->    ] ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
->      "-DDARWIN_macosx_OVERRIDE_SDK_VERSION=ON"
->      "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.darwinArch}"
->      "-DDARWIN_osx_BUILTIN_ARCHS=${stdenv.hostPlatform.darwinArch}"
-> +  ] ++ lib.optionals (stdenv.hostPlatform.isAndroid) [
-> +    "-DLLVM_ENABLE_PER_TARGET_RUNTIME_DIR=ON"
+On Sun 09 May 2021, Samuel Ainsworth wrote:
+> 
+> @ninjin Any progress on the 1.6 binary version? The branch-off for NixOS 21.05 is happening May 21st, so it would be great to have the new 1.6 merged in by then!
 
-OK. Removed.
+Oof… No pressure, eh? '^^ Thank you for the poke, I will increase the priority over the next few days as it really is not that much work.
