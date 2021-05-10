@@ -1,24 +1,33 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] solaar: 1.0.2 -> 1.0.5
-Date: Mon, 10 May 2021 09:31:05 +0000
-Message-ID: <122424.rc629210914@nixpkgs.nixlore.dev>
-In-Reply-To: <122424.patch.9efdcb837a48@nixpkgs.nixlore.dev>
-References: <122424@nixpkgs.nixlore.dev> <122424.patch.9efdcb837a48@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssm-session-manager-plugin: 1.2.7.0 -> 1.2.54.0
+Date: Mon, 10 May 2021 09:32:03 +0000
+Message-ID: <122434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122424#discussion_r629210914
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122434
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/solaar/default.nix b/pkgs/applications/misc/solaar/default.nix
-> @@ -1,40 +1,50 @@
->  { fetchFromGitHub, lib, gobject-introspection, gtk3, python3Packages }:
-> -# Although we copy in the udev rules here, you probably just want to use logitech-udev-rules instead of
-> -# adding this to services.udev.packages on NixOS
-> +
-> +# Although we copy in the udev rules here, you probably just want to use
-> +# logitech-udev-rules instead of adding this to services.udev.packages on NixOS
+###### Motivation for this change
 
-maybe worth to add to package description, so it can be visible for the user from package manager?
+https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html#plugin-version-history
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122434
+base-commit: 94a52465b720592dc2bd5f336d6be1ccb261431d
