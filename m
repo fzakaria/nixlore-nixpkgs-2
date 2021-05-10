@@ -1,32 +1,31 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/tor: fixes for settings.HidServAuth
-Date: Mon, 10 May 2021 09:58:57 +0000
-Message-ID: <122439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/tor: fix HidServAuth
+Date: Mon, 10 May 2021 09:58:58 +0000
+Message-ID: <122439.patch.9f93de0e5cb1@nixpkgs.nixlore.dev>
+In-Reply-To: <122439@nixpkgs.nixlore.dev>
+References: <122439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122439/commits/9f93de0e5cb1db26ca769c64ba54dab1994e6d84
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/122429
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122439
-base-commit: acd5e6707e93c6b0928c96bc43057e91fa0bcee0
+ nixos/modules/services/security/tor.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
+index 54c2c2dea23a..a8bf89f966b5 100644
+--- a/nixos/modules/services/security/tor.nix
++++ b/nixos/modules/services/security/tor.nix
+@@ -170,7 +170,7 @@ let
+     else if k == "ServerTransportPlugin" then
+       optionalString (v.transports != []) "${concatStringsSep "," v.transports} exec ${v.exec}"
+     else if k == "HidServAuth" then
+-      concatMapStringsSep "\n${k} " (settings: settings.onion + " " settings.auth) v
++      v.onion + " " + v.auth
+     else generators.mkValueStringDefault {} v;
+   genTorrc = settings:
+     generators.toKeyValue {
