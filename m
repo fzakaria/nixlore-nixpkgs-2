@@ -1,27 +1,34 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtorrent-jesec: init at 0.9.8-r11
-Date: Mon, 10 May 2021 22:33:00 +0000
-Message-ID: <121058.rc629725000@nixpkgs.nixlore.dev>
-In-Reply-To: <121058.patch.0c6b4f2c75e5@nixpkgs.nixlore.dev>
-References: <121058@nixpkgs.nixlore.dev> <121058.patch.0c6b4f2c75e5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rq: fix compilation by disabling '-Werror'
+Date: Mon, 10 May 2021 22:45:15 +0000
+Message-ID: <121536.rc629730030@nixpkgs.nixlore.dev>
+In-Reply-To: <121536.patch.20fa39fea70a@nixpkgs.nixlore.dev>
+References: <121536@nixpkgs.nixlore.dev> <121536.patch.20fa39fea70a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121058#discussion_r629725000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121536#discussion_r629730030
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/p2p/rtorrent-jesec/default.nix b/pkgs/tools/networking/p2p/rtorrent-jesec/default.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/development/tools/rq/default.nix b/pkgs/development/tools/rq/default.nix
+> @@ -11,6 +11,20 @@ rustPlatform.buildRustPackage rec {
 > [...]
-> +, libtorrent-jesec
-> +, cacert
-> +, curl
-> +, ncurses
-> +, xmlrpc_c
-> +, nlohmann_json
-> +, xmlRpcSupport ? true
-> +, jsonRpcSupport ? true
+>    };
+>  
+> +  # This patch is required to prevent build errors with rust edition 2021.
+> +  # See https://github.com/dflemstr/rq/pull/216.
+> +  patches = [(fetchpatch {
+> +    url = "https://github.com/dflemstr/rq/commit/87bca9abb2ee8da85bf165f1094d1e360dfe5a70.patch";
+> +    sha256 = "FEc4wKdRajaNiQKxRwNbnarGcNdp4Mdj4ZrpbKGUTYc=";
+> +  }) ];
 
-Do we even need those options?
+```suggestion
+  patches = [
+    (fetchpatch {
+      url = "https://github.com/dflemstr/rq/commit/87bca9abb2ee8da85bf165f1094d1e360dfe5a70.patch";
+      sha256 = "FEc4wKdRajaNiQKxRwNbnarGcNdp4Mdj4ZrpbKGUTYc=";
+    })
+  ];
+```
