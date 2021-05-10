@@ -1,19 +1,30 @@
-From: "faulesocke" <faulesocke@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GRUB: Unable to decrypt luks2 partitions
-Date: Mon, 10 May 2021 20:00:13 +0000
-Message-ID: <122449.c837245213@nixpkgs.nixlore.dev>
-In-Reply-To: <122449@nixpkgs.nixlore.dev>
-References: <122449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shellhub-agent: 0.6.4 -> 0.7.0
+Date: Mon, 10 May 2021 20:04:14 +0000
+Message-ID: <122480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122449#issuecomment-837245213
-X-GitHub-Login: faulesocke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122480
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh and while reading through the comments of the above AUR link, I noticed:
 
-> No surprises here, but now we know for a for a fact that having the correct grub-install --modules="...." statement AND a correct grub-mkimage script (both adapted for each user's system) are mandatory for successful LUKS2 /boot unlocking!
+###### Things done
 
-There are more intersting comments suggesting why we might have a problem in nixpkgs.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122480
+base-commit: f4f7c5ed6f102101cce37460a949e0eed82d0649
