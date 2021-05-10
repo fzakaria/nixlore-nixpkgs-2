@@ -1,15 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: Fix bubblewrap opengl-driver path
-Date: Mon, 10 May 2021 10:05:25 +0000
-Message-ID: <122333.c836503007@nixpkgs.nixlore.dev>
-In-Reply-To: <122333@nixpkgs.nixlore.dev>
-References: <122333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.isbnlib: 3.10.7 -> 3.10.8
+Date: Mon, 10 May 2021 10:06:00 +0000
+Message-ID: <122432.c836503682@nixpkgs.nixlore.dev>
+In-Reply-To: <122432@nixpkgs.nixlore.dev>
+References: <122432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122333#issuecomment-836503007
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122432#issuecomment-836503682
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When doing this, you might also like to fix the 32-bit case, as the path is different in there?  Ideally by using `addOpenGLRunpath.driverLink` instead of hard-coded `"/run/opengl-driver"`.
+Result of `nixpkgs-review pr 122432` at b7148f87 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- papis (python38Packages.papis)
+- python38Packages.isbnlib
+- python39Packages.isbnlib
+- python39Packages.papis
+
+--------
+
+Result of `nixpkgs-review pr 122432` at b7148f87 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- papis (python38Packages.papis)
+- python38Packages.isbnlib
+- python39Packages.isbnlib
+- python39Packages.papis
