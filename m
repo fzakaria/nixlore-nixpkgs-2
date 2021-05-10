@@ -1,31 +1,15 @@
-From: "Andrew Brooks" <andrewgrantbrooks@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/34] scid: Correct typo in maintainers
-Date: Mon, 10 May 2021 17:14:55 +0000
-Message-ID: <122472.patch.17a561e1cfcc@nixpkgs.nixlore.dev>
-In-Reply-To: <122472@nixpkgs.nixlore.dev>
-References: <122472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat-extras: fix build on Darwin
+Date: Mon, 10 May 2021 17:14:56 +0000
+Message-ID: <122069.merged.1620666896@nixpkgs.nixlore.dev>
+In-Reply-To: <122069@nixpkgs.nixlore.dev>
+References: <122069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122472/commits/17a561e1cfcc9bd94e8287cd3fa092bea0362ebb
-X-GitHub-Login: agbrooks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122069
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/scid/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/games/scid/default.nix b/pkgs/games/scid/default.nix
-index b85af66065ab..43794f6bc255 100644
---- a/pkgs/games/scid/default.nix
-+++ b/pkgs/games/scid/default.nix
-@@ -51,7 +51,7 @@ tcl.mkTclDerivation {
- 
-   meta = {
-     description = "Chess database with play and training functionality";
--    maintainers = with maintainers; [ agbrooks ];
-+    maintainers = with lib.maintainers; [ agbrooks ];
-     homepage = "http://scid.sourceforge.net/";
-     license = lib.licenses.gpl2;
-   };
+Merged into master as bac882f28e7bd21d2a1d4760d65354e0150fc262.
