@@ -1,68 +1,49 @@
-From: "nixbitcoin" <nixbitcoin@i2pmail.org>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xd: init at 0.4.0
-Date: Mon, 10 May 2021 14:03:16 +0000
-Message-ID: <122454.patch.315d08295249@nixpkgs.nixlore.dev>
-In-Reply-To: <122454@nixpkgs.nixlore.dev>
-References: <122454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyjwt: disable failing test for 1.7.1
+Date: Mon, 10 May 2021 14:04:05 +0000
+Message-ID: <122380.rc629387847@nixpkgs.nixlore.dev>
+In-Reply-To: <122380.rc629382430@nixpkgs.nixlore.dev>
+References: <122380@nixpkgs.nixlore.dev> <122380.rc629382430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122454/commits/315d0829524984cc4b1e8b1390c668d9b12e3bd2
-X-GitHub-Login: nixbitcoin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122380#discussion_r629387847
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/p2p/xd/default.nix             | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/applications/networking/p2p/xd/default.nix
+> diff --git a/pkgs/development/python-modules/pyjwt/default.nix b/pkgs/development/python-modules/pyjwt/default.nix
+> @@ -29,6 +29,11 @@ buildPythonPackage rec {
+>      pytestCheckHook
+>    ];
+>  
+> +  disabledTests = lib.optionals (lib.versionOlder version "2.0") [
+> +    # ecdsa changed internal behavior, required if one does 1.7.1 overriding
+> +    "ec_verify_should_return_false_if_signature_invalid"
 
-diff --git a/pkgs/applications/networking/p2p/xd/default.nix b/pkgs/applications/networking/p2p/xd/default.nix
-new file mode 100644
-index 000000000000..54581a6070ba
---- /dev/null
-+++ b/pkgs/applications/networking/p2p/xd/default.nix
-@@ -0,0 +1,29 @@
-+{ pkgs, buildGoModule, fetchFromGitHub, lib, perl }:
-+
-+buildGoModule rec {
-+  pname = "XD";
-+  version = "0.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "majestrate";
-+    repo = "XD";
-+    rev = "v${version}";
-+    sha256 = "sha256-fXENoqhR04TYS/kAJUqsqa0+j+KyzdsMlXIZ2GMPMhc=";
-+  };
-+
-+  vendorSha256 = "1wg3cym2rwrhjsqlgd38l8mdq5alccz808465117n3vyga9m35lq";
-+
-+  checkInputs = [ perl ];
-+
-+  postInstall = ''
-+    ln -s $out/bin/XD $out/bin/XD-CLI
-+  '';
-+
-+  meta = with lib; {
-+    description = "i2p bittorrent client";
-+    homepage = "https://xd-torrent.github.io";
-+    maintainers = with maintainers; [ nixbitcoin ];
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e59e1caeee38..d244d4613420 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27180,6 +27180,8 @@ in
+And even after patching this home-assistant doesn't build.
+
+```diff
+diff --git a/pkgs/development/python-modules/pyjwt/default.nix b/pkgs/development/python-modules/pyjwt/default.nix
+index 104dadbd396..b2e642dd5cf 100644
+--- a/pkgs/development/python-modules/pyjwt/default.nix
++++ b/pkgs/development/python-modules/pyjwt/default.nix
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
  
-   picom = callPackage ../applications/window-managers/picom {};
+   disabledTests = lib.optionals (lib.versionOlder version "2.0") [
+     # ecdsa changed internal behavior, required if one does 1.7.1 overriding
+-    "ec_verify_should_return_false_if_signature_invalid"
++    "test_ec_verify_should_return_false_if_signature_invalid"
+   ];
  
-+  xd = callPackage ../applications/networking/p2p/xd {};
-+
-   xdaliclock = callPackage ../tools/misc/xdaliclock {};
- 
-   xdg-dbus-proxy = callPackage ../development/libraries/xdg-dbus-proxy { };
+   pythonImportsCheck = [ "jwt" ];
+```
+
+```
+=========================== short test summary info ============================
+FAILED tests/contrib/test_algorithms.py::TestEcdsaAlgorithms::test_ec_verify_should_return_false_if_signature_invalid
+====== 1 failed, 178 passed, 8 skipped, 1 xfailed, 140 warnings in 2.02s =======
+builder for '/nix/store/q8jhyxiksz54n85sbnrbr05n6ggbxqd1-python3.8-pyjwt-1.7.1.drv' failed with exit code 1
+```
+
+I'll have to go shopping now and will check back later.
