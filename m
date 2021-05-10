@@ -1,39 +1,57 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdeltachat: enable WebP support
-Date: Mon, 10 May 2021 08:48:10 +0000
-Message-ID: <122430.patch.18a8eb9e41a6@nixpkgs.nixlore.dev>
-In-Reply-To: <122430@nixpkgs.nixlore.dev>
-References: <122430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuchess: 6.2.7 -> 6.2.8
+Date: Mon, 10 May 2021 08:52:04 +0000
+Message-ID: <122427.c836403273@nixpkgs.nixlore.dev>
+In-Reply-To: <122427@nixpkgs.nixlore.dev>
+References: <122427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122430/commits/18a8eb9e41a65d52804c932aa572a81352a7cc07
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122427#issuecomment-836403273
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://git.sr.ht/~link2xt/kdeltachat/commit/d0a05f9ca3e1db51aed0285cbf4fcc5d64d05833.
----
- .../networking/instant-messengers/kdeltachat/default.nix        | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 122427` at e612d0e0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix b/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
-index 84b6f7ecb37e..ae567daec36f 100644
---- a/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
-@@ -6,6 +6,7 @@
- , pkg-config
- , kirigami2
- , libdeltachat
-+, qtimageformats
- , qtmultimedia
- }:
- 
-@@ -29,6 +30,7 @@ mkDerivation rec {
-   buildInputs = [
-     kirigami2
-     libdeltachat
-+    qtimageformats
-     qtmultimedia
-   ];
- 
+  2 packages built successfully:
+
+- gnuchess
+- xboard
+
+  2 suggestions:
+
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/games/gnuchess/default.nix:16:14:
+```
+   |
+16 |   inherit (s) name version;
+   |              ^
+```
+Near pkgs/games/gnuchess/default.nix:16:14:
+```
+   |
+16 |   inherit (s) name version;
+   |              ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+flex is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/games/gnuchess/default.nix:20:10:
+```
+   |
+20 |   inherit buildInputs;
+   |          ^
+```
+--------
+
+Result of `nixpkgs-review pr 122427` at e612d0e0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- gnuchess
+- xboard
