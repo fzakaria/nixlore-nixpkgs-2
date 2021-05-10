@@ -1,17 +1,33 @@
-From: "martinbaillie" <martinbaillie@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssm-session-manager-plugin: 1.2.7.0 -> 1.2.54.0
-Date: Mon, 10 May 2021 21:26:57 +0000
-Message-ID: <122434.r656099749@nixpkgs.nixlore.dev>
-In-Reply-To: <122434@nixpkgs.nixlore.dev>
-References: <122434@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ccache:_4.2.1_=E2=86=92_4.3?=
+Date: Mon, 10 May 2021 21:29:07 +0000
+Message-ID: <122492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122434#pullrequestreview-656099749
-X-GitHub-Login: martinbaillie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122492
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update to the latest version: https://github.com/ccache/ccache/releases/tag/v4.3
 
-Reviewed-by: martinbaillie <martinbaillie@users.noreply.github.com>
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@r-burns
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122492
+base-commit: f436cc346e5b1728ee12b19d3893545abd8cf936
