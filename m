@@ -1,33 +1,31 @@
-From: "ptrhlm" <ptrhlm@users.noreply.github.com>
+From: "Piotr Halama" <ptrhlm0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] termite: fix vte patch "expose-function-for-getting-the-selected-text"
-Date: Mon, 10 May 2021 16:14:48 +0000
-Message-ID: <122467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] termite: fix vte patch "expose-function-for-getting-the-selected-text"
+Date: Mon, 10 May 2021 16:14:49 +0000
+Message-ID: <122467.patch.955bd679410f@nixpkgs.nixlore.dev>
+In-Reply-To: <122467@nixpkgs.nixlore.dev>
+References: <122467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122467/commits/955bd679410f9c84860669938aaf0d11d1d34145
 X-GitHub-Login: ptrhlm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-ZHF: #122042
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122467
-base-commit: b2a7c369726c12113f23a74e38a764a866430e35
+ ...vte-0005-expose-function-for-getting-the-selected-text.patch | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/terminal-emulators/termite/vte-ng-modified-patches/vte-0005-expose-function-for-getting-the-selected-text.patch b/pkgs/applications/terminal-emulators/termite/vte-ng-modified-patches/vte-0005-expose-function-for-getting-the-selected-text.patch
+index 0a2c52722268..fe04434f4a2c 100644
+--- a/pkgs/applications/terminal-emulators/termite/vte-ng-modified-patches/vte-0005-expose-function-for-getting-the-selected-text.patch
++++ b/pkgs/applications/terminal-emulators/termite/vte-ng-modified-patches/vte-0005-expose-function-for-getting-the-selected-text.patch
+@@ -21,7 +21,7 @@
+ +vte_terminal_get_selection(VteTerminal *terminal) noexcept
+ +{
+ +	g_return_val_if_fail(VTE_IS_TERMINAL(terminal), NULL);
+-+	return g_strdup (IMPL(terminal)->m_selection[VTE_SELECTION_PRIMARY]->str);
+++	return g_strdup (IMPL(terminal)->m_selection[vte::to_integral(vte::platform::ClipboardType::PRIMARY)]->str);
+ +}
+ +
+  /**
