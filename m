@@ -1,35 +1,39 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] runc: 1.0.0-rc93 -> 1.0.0-rc94
-Date: Mon, 10 May 2021 14:47:06 +0000
-Message-ID: <122459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] runc: 1.0.0-rc93 -> 1.0.0-rc94
+Date: Mon, 10 May 2021 14:47:07 +0000
+Message-ID: <122459.patch.653fa52a0cab@nixpkgs.nixlore.dev>
+In-Reply-To: <122459@nixpkgs.nixlore.dev>
+References: <122459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122459/commits/653fa52a0cab2b8f716c1db4c02c3d96296be314
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Update to the latest release.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @offline @NixOS/podman
-
+Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122459
-base-commit: 0aa521e3a00e6954f6b66ad1ace829691efd5164
+ pkgs/applications/virtualization/runc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/runc/default.nix b/pkgs/applications/virtualization/runc/default.nix
+index 152cbf6199b8..1f720d58f51e 100644
+--- a/pkgs/applications/virtualization/runc/default.nix
++++ b/pkgs/applications/virtualization/runc/default.nix
+@@ -16,13 +16,13 @@
+ 
+ buildGoPackage rec {
+   pname = "runc";
+-  version = "1.0.0-rc93";
++  version = "1.0.0-rc94";
+ 
+   src = fetchFromGitHub {
+     owner = "opencontainers";
+     repo = "runc";
+     rev = "v${version}";
+-    sha256 = "008d5wkznic80n5q1vwx727qn5ifalc7cydq68hc1gk9wrhna4v4";
++    sha256 = "sha256-53P48jNSfC6ELpZNI30yAf7kofUsrJpNY96u0UT+ITg=";
+   };
+ 
+   goPackagePath = "github.com/opencontainers/runc";
