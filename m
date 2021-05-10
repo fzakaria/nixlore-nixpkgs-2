@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.55.2 -> 1.56.0
-Date: Mon, 10 May 2021 17:18:14 +0000
-Message-ID: <122401.merged.1620667094@nixpkgs.nixlore.dev>
-In-Reply-To: <122401@nixpkgs.nixlore.dev>
-References: <122401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babashka: 0.3.5 -> 0.4.0
+Date: Mon, 10 May 2021 17:18:44 +0000
+Message-ID: <122277.merged.1620667124@nixpkgs.nixlore.dev>
+In-Reply-To: <122277@nixpkgs.nixlore.dev>
+References: <122277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122401
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122277
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bab18ef95966b76b489422255c869390db521c6b.
+Merged into master as 5b50bab958ad6d0a2a7f43ff9d12e089fbbdd443.
