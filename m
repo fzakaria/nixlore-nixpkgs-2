@@ -1,17 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tor: fixes for settings.HidServAuth
-Date: Mon, 10 May 2021 12:55:20 +0000
-Message-ID: <122439.r655609536@nixpkgs.nixlore.dev>
-In-Reply-To: <122439@nixpkgs.nixlore.dev>
-References: <122439@nixpkgs.nixlore.dev>
+Subject: Re: Slim libc on all platforms
+Date: Mon, 10 May 2021 12:58:57 +0000
+Message-ID: <122416.c836668293@nixpkgs.nixlore.dev>
+In-Reply-To: <122416@nixpkgs.nixlore.dev>
+References: <122416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122439#pullrequestreview-655609536
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122416#issuecomment-836668293
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Support for v3 addresses in `HidServAuth` must not be added, besides LGTM.
+Is it even feasible to split (all of) these in some sensible way?  The way it's in our current glibc, the `iconv()` symbol is in libc.so.
