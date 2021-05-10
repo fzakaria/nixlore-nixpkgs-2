@@ -1,40 +1,67 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Johan Thomsen" <jth@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/containerd: minor cleanup
-Date: Mon, 10 May 2021 11:06:28 +0000
-Message-ID: <122440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/containerd: sanitize StateDirectory and RuntimeDirectory
+Date: Mon, 10 May 2021 11:06:29 +0000
+Message-ID: <122440.patch.8347b3ab5cea@nixpkgs.nixlore.dev>
+In-Reply-To: <122440@nixpkgs.nixlore.dev>
+References: <122440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122440/commits/8347b3ab5cea66a2ac19b2bdfe6beb44972a25ba
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Turns out that I initially misunderstood the containerd directory configurations. `root` is where containerd wants "persistent data" and `state` is where "runtime state" (ephemeral) lives. See: https://github.com/containerd/containerd/blob/master/docs/ops.md#base-configuration
-I've changed directories to comply with systemd/nixos standards, i.e. `/var/lib/containerd` and `/run/containerd` respectively.
-
-Also, systemd StartLimits must be in the `[unit]`-section, otherwise they are ignored. While moving them to `unitConfig`, I had to raise the limits to get reasonable startup times, now that start-limits are actually enforced. Feel free to raise opinions on restart-interval and start-limit _values_, because I chose the current ones rather arbitrarily, tbh.
-
-NixOS tests run green locally with Kubernetes 1.20.5.
-
-I'd like this to be part of release 21.05.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122440
-base-commit: 92c5a672b322afd85342423871883a02936f42d7
+ nixos/modules/services/cluster/kubernetes/default.nix | 6 +++---
+ nixos/modules/services/cluster/kubernetes/kubelet.nix | 2 +-
+ nixos/modules/virtualisation/containerd.nix           | 3 +++
+ 3 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
+index 19edc338bba1..0dc3649237b7 100644
+--- a/nixos/modules/services/cluster/kubernetes/default.nix
++++ b/nixos/modules/services/cluster/kubernetes/default.nix
+@@ -7,12 +7,12 @@ let
+ 
+   defaultContainerdConfigFile = pkgs.writeText "containerd.toml" ''
+     version = 2
+-    root = "/var/lib/containerd/daemon"
+-    state = "/var/run/containerd/daemon"
++    root = "/var/lib/containerd"
++    state = "/run/containerd"
+     oom_score = 0
+ 
+     [grpc]
+-      address = "/var/run/containerd/containerd.sock"
++      address = "/run/containerd/containerd.sock"
+ 
+     [plugins."io.containerd.grpc.v1.cri"]
+       sandbox_image = "pause:latest"
+diff --git a/nixos/modules/services/cluster/kubernetes/kubelet.nix b/nixos/modules/services/cluster/kubernetes/kubelet.nix
+index a428a60800cd..fcfcc8435477 100644
+--- a/nixos/modules/services/cluster/kubernetes/kubelet.nix
++++ b/nixos/modules/services/cluster/kubernetes/kubelet.nix
+@@ -134,7 +134,7 @@ in
+     containerRuntimeEndpoint = mkOption {
+       description = "Endpoint at which to find the container runtime api interface/socket";
+       type = str;
+-      default = "unix:///var/run/containerd/containerd.sock";
++      default = "unix:///run/containerd/containerd.sock";
+     };
+ 
+     enable = mkEnableOption "Kubernetes kubelet.";
+diff --git a/nixos/modules/virtualisation/containerd.nix b/nixos/modules/virtualisation/containerd.nix
+index 194276d16958..6d6ba454bd84 100644
+--- a/nixos/modules/virtualisation/containerd.nix
++++ b/nixos/modules/virtualisation/containerd.nix
+@@ -54,6 +54,9 @@ in
+         LimitNOFILE = "infinity";
+         TasksMax = "infinity";
+         OOMScoreAdjust = "-999";
++
++        StateDirectory = "containerd";
++        RuntimeDirectory = "containerd";
+       };
+     };
+   };
