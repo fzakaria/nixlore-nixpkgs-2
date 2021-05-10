@@ -1,15 +1,17 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-dendrite: rename to dendrite
-Date: Mon, 10 May 2021 21:30:13 +0000
-Message-ID: <121785.merged.1620682213@nixpkgs.nixlore.dev>
-In-Reply-To: <121785@nixpkgs.nixlore.dev>
-References: <121785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/dendrite: init
+Date: Mon, 10 May 2021 21:33:24 +0000
+Message-ID: <121777.r656103927@nixpkgs.nixlore.dev>
+In-Reply-To: <121777@nixpkgs.nixlore.dev>
+References: <121777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121777#pullrequestreview-656103927
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7217b2d85e6a385a309bda061c3223ccb4df9a64.
+Changes requested.
+
+Please substitute matrix-dendrite with dendrite (also in the filename) and add the test to `nixos/tests/all-tests.nix` as well as dendrite's `passthru.tests`.
