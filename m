@@ -1,31 +1,29 @@
-From: "happysalada" <raphael@megzari.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] buildRebar3: fix compilation
-Date: Mon, 10 May 2021 03:50:53 +0000
-Message-ID: <122415.patch.2a08f41802bd@nixpkgs.nixlore.dev>
-In-Reply-To: <122415@nixpkgs.nixlore.dev>
-References: <122415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beamerpresenter: 0.1.3 -> 0.2.0
+Date: Mon, 10 May 2021 04:05:56 +0000
+Message-ID: <122395.rc629036129@nixpkgs.nixlore.dev>
+In-Reply-To: <122395.rc628949570@nixpkgs.nixlore.dev>
+References: <122395@nixpkgs.nixlore.dev> <122395.rc628949570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122415/commits/2a08f41802bd1fd87e20baf6879ec9a1b95ab2d0
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122395#discussion_r629036129
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/rebar3/rebar3-nix-bootstrap            | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/office/beamerpresenter/default.nix b/pkgs/applications/office/beamerpresenter/default.nix
+> @@ -1,39 +1,36 @@
+> [...]
+> +    sha256 = "10i5nc5b5syaqvsixam4lmfiz3b5cphbjfgfqavi5jilq769792a";
+>    };
+>  
+>    nativeBuildInputs = [ qmake installShellFiles ];
+> -  buildInputs = [ qtbase qtmultimedia poppler ];
+> +  buildInputs = [ qtbase qtmultimedia mupdf jbig2dec openjpeg gumbo ];
+> +
+> +  qmakeFlags = [ "RENDERER=mupdf" ];
 
-diff --git a/pkgs/development/tools/build-managers/rebar3/rebar3-nix-bootstrap b/pkgs/development/tools/build-managers/rebar3/rebar3-nix-bootstrap
-index f1deed1df352..22a1abb81579 100755
---- a/pkgs/development/tools/build-managers/rebar3/rebar3-nix-bootstrap
-+++ b/pkgs/development/tools/build-managers/rebar3/rebar3-nix-bootstrap
-@@ -87,7 +87,7 @@ bootstrap_plugins(#data{plugins = Plugins}) ->
- -spec bootstrap_libs(#data{}) -> ok.
- bootstrap_libs(#data{erl_libs = ErlLibs}) ->
-     io:format("Bootstrapping dependent libraries~n"),
--    Target = "_build/default/lib/",
-+    Target = "_checkout/default/lib/",
-     Paths = string:tokens(ErlLibs, ":"),
-     CopiableFiles =
-         lists:foldl(fun(Path, Acc) ->
+> How can I make the package support building with mupdf, poppler, or both?
+
+Add a `renderer ? "mupdf"` option and use `{ inherit mupdf poppler; }.${renderer}` for `buildInputs`?
