@@ -1,27 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ccache:_4.2.1_=E2=86=92_4.3?=
-Date: Mon, 10 May 2021 22:10:26 +0000
-Message-ID: <122492.rc629715728@nixpkgs.nixlore.dev>
-In-Reply-To: <122492.rc629715051@nixpkgs.nixlore.dev>
-References: <122492@nixpkgs.nixlore.dev> <122492.rc629715051@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_protontricks:_1.5.0_=E2=86=92_1.5.1?=
+Date: Mon, 10 May 2021 22:10:47 +0000
+Message-ID: <122484.merged.1620684647@nixpkgs.nixlore.dev>
+In-Reply-To: <122484@nixpkgs.nixlore.dev>
+References: <122484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122492#discussion_r629715728
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122484
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/ccache/default.nix b/pkgs/development/tools/misc/ccache/default.nix
-> @@ -38,18 +37,21 @@ let ccache = stdenv.mkDerivation rec {
-> [...]
-> +    bashInteractive
-> +  ] ++ lib.optional stdenv.isDarwin xcodebuild;
-> +
->    checkPhase = ''
-> -    export HOME=$(mktemp -d)
-> -    ctest --output-on-failure ${lib.optionalString stdenv.isDarwin ''
-> +    runHook preCheck
-> +    HOME=$(mktemp -d) ctest --output-on-failure ${lib.optionalString stdenv.isDarwin ''
-
-Ok, yep I can change it back.
+Merged into master as f436cc346e5b1728ee12b19d3893545abd8cf936.
