@@ -1,15 +1,27 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Add nixos tests with names starting by A or B to all relevant packages
-Date: Sat, 08 May 2021 22:37:27 +0000
-Message-ID: <118442.merged.1620513447@nixpkgs.nixlore.dev>
-In-Reply-To: <118442@nixpkgs.nixlore.dev>
-References: <118442@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnome:_Package_all_the_Gnome_extensions_?= =?utf-8?q?=E2=80=A6_again=3F!?=
+Date: Mon, 10 May 2021 09:05:55 +0000
+Message-ID: <118232.rc629193823@nixpkgs.nixlore.dev>
+In-Reply-To: <118232@nixpkgs.nixlore.dev>
+References: <118232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118442
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118232#discussion_r629193823
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08b00c20e0f05f32348048e0ef8deaf0366456b7.
+> diff --git a/pkgs/desktops/gnome-3/extensions/buildGnomeExtension.nix b/pkgs/desktops/gnome-3/extensions/buildGnomeExtension.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +      # The download URL may change content over time. This is because the
+> +      # metadata.json is automatically generated, and parts of it can be changed
+> +      # without making a new release. We simply substitute the possibly changed fields
+> +      # with their content from when we last updated, and thus get a deterministic output
+> +      # hash.
+> +      extraPostFetch = let
+> +        # The replacement of \\u -> \u is to undo a workaround we do in update-extensions.py which does the opposite operation,
+> +        # because Nix can't handle unicode in JSON. The other substitutions are fallout from the previous.
+
+Just a note that it should be in the next release: https://github.com/NixOS/nix/pull/4368
