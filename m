@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timew-sync-server: init at 1.0.0
-Date: Mon, 10 May 2021 17:24:05 +0000
-Message-ID: <122168.merged.1620667445@nixpkgs.nixlore.dev>
-In-Reply-To: <122168@nixpkgs.nixlore.dev>
-References: <122168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfive: fix darwin build
+Date: Mon, 10 May 2021 17:24:41 +0000
+Message-ID: <122468.rc629539778@nixpkgs.nixlore.dev>
+In-Reply-To: <122468.rc629509645@nixpkgs.nixlore.dev>
+References: <122468@nixpkgs.nixlore.dev> <122468.rc629509645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122168
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122468#discussion_r629539778
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 452821eae15b3bef1772e6d88694140f16e5f6b4.
+> diff --git a/pkgs/development/libraries/libfive/default.nix b/pkgs/development/libraries/libfive/default.nix
+> @@ -26,8 +27,22 @@ mkDerivation {
+> [...]
+> +    wrapQtApp $prog
+> +  '';
+> +
+>    # Link "Studio" binary to "libfive-studio" to be more obvious:
+> -  postFixup = ''
+> +  postFixup = lib.optionalString (!stdenv.isDarwin) ''
+>      ln -s "$out/bin/Studio" "$out/bin/libfive-studio"
+>    '';
+
+As in, merge both into `postInstall`?
