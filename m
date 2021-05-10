@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfsUnstable: mark compatible with 5.12 kernel
-Date: Mon, 10 May 2021 18:42:32 +0000
-Message-ID: <121113.c837124382@nixpkgs.nixlore.dev>
-In-Reply-To: <121113@nixpkgs.nixlore.dev>
-References: <121113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] iso-image: Fixes for cross-compilation
+Date: Mon, 10 May 2021 18:42:59 +0000
+Message-ID: <121450.merged.1620672179@nixpkgs.nixlore.dev>
+In-Reply-To: <121450@nixpkgs.nixlore.dev>
+References: <121450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121113#issuecomment-837124382
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121450
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/122438#issuecomment-837116930
+Merged into master as 37f14fa4d98bce6fe2d6b10ec41c60051c2c4b9c.
