@@ -1,19 +1,28 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] valentina: downgrade qt to 5.12
-Date: Mon, 10 May 2021 17:19:22 +0000
-Message-ID: <122211.c836996324@nixpkgs.nixlore.dev>
-In-Reply-To: <122211@nixpkgs.nixlore.dev>
-References: <122211@nixpkgs.nixlore.dev>
+Date: Mon, 10 May 2021 17:20:55 +0000
+Message-ID: <122211.rc629537228@nixpkgs.nixlore.dev>
+In-Reply-To: <122211.patch.5be016d6fe87@nixpkgs.nixlore.dev>
+References: <122211@nixpkgs.nixlore.dev> <122211.patch.5be016d6fe87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122211#issuecomment-836996324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122211#discussion_r629537228
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> v0.7.x is for test builds. Should we maintain both versions, newer only or stable only?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -26582,7 +26582,7 @@ in
+>  
+>    utox = callPackage ../applications/networking/instant-messengers/utox { };
+>  
+> -  valentina = libsForQt514.callPackage ../applications/misc/valentina { };
+> +  valentina = libsForQt512.callPackage ../applications/misc/valentina { };
 
-:+1: for noticing this. That's a good question and I don't have a strong opinion, there's not even a strong consensus among other repos https://repology.org/project/valentina/versions .
+In anycase, if the PR will be merged as is, please add:
 
-cc @jfrankenau maintainer for an opinion. I think that if the update doesn't introduce too many changes we should update it to what upstream considers as unstable yet.
+```suggestion
+  # Version 0.8.x or above should support qt5.15
+  valentina = libsForQt512.callPackage ../applications/misc/valentina { };
+```
