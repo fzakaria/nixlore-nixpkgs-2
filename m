@@ -1,29 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.ansible-lint: 5.0.2 -> 5.0.8
-Date: Mon, 10 May 2021 12:46:50 +0000
-Message-ID: <122442.c836656757@nixpkgs.nixlore.dev>
-In-Reply-To: <122442@nixpkgs.nixlore.dev>
-References: <122442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] freeswitch: 1.10.5 > 1.10.6
+Date: Mon, 10 May 2021 12:51:13 +0000
+Message-ID: <122445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122442#issuecomment-836656757
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122445
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Executing pytestCheckPhase
-patching script interpreter paths in src/ansiblelint/__main__.py
-src/ansiblelint/__main__.py: interpreter directive changed from "#!/usr/bin/env python" to "/nix/store/q6gfck5czr67090pwm53xrdyhpg6bx67-python3-3.8.9/bin/python"
-ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]
-__main__.py: error: unrecognized arguments: --no-success-flaky-report
-  inifile: /build/ansible-lint-5.0.8/pytest.ini
-  rootdir: /build/ansible-lint-5.0.8
+###### Motivation for this change
+https://github.com/signalwire/freeswitch/releases/tag/v1.10.6
 
-builder for '/nix/store/64lccdvjdlg78iafybg4j6184isan3xa-python3.8-ansible-lint-5.0.8.drv' failed with exit code 4
-```
+###### Things done
 
-Missing `flaky` in checkInputs: https://github.com/ansible-community/ansible-lint/blob/4de1b71cc3335672105474a7300b7e294df01983/pytest.ini#L10-L11
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-As you are on darwin the tests are disabled over there, maybe check if that is still necessary?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122445
+base-commit: c92a736b97d8f4ee1ff4d5265d5fe4dc2146fb74
