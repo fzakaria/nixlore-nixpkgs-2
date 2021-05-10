@@ -1,15 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hatasmota: 0.2.11 -> 0.2.12
-Date: Mon, 10 May 2021 23:43:32 +0000
-Message-ID: <122389.merged.1620690212@nixpkgs.nixlore.dev>
-In-Reply-To: <122389@nixpkgs.nixlore.dev>
-References: <122389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.agate-excel: fix build
+Date: Mon, 10 May 2021 23:43:37 +0000
+Message-ID: <122495.r656166929@nixpkgs.nixlore.dev>
+In-Reply-To: <122495@nixpkgs.nixlore.dev>
+References: <122495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122389
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122495#pullrequestreview-656166929
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9383584145b3004f6b9c4e2accfe93da78ac6b6f.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 122495 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- csvkit
+- python38Packages.agate-excel
+- python39Packages.agate-excel
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
