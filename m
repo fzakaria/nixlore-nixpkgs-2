@@ -1,38 +1,41 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "Graham Bennett" <graham@grahambennett.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python-engineio: 3.x on python 3.9 Darwin broken
-Date: Mon, 10 May 2021 22:39:22 +0000
-Message-ID: <122500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python-engineio: 3.x on python 3.9 Darwin broken
+Date: Mon, 10 May 2021 22:39:23 +0000
+Message-ID: <122500.patch.207ffd8ce2ee@nixpkgs.nixlore.dev>
+In-Reply-To: <122500@nixpkgs.nixlore.dev>
+References: <122500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122500/commits/207ffd8ce2eeefc4827095adfc0e4febc009d47d
 X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The tests are failing, but the package appears to be generally broken for
-python 3.9 on Darwin.  See https://github.com/miguelgrinberg/python-socketio/issues/567 for details.
+python 3.9 and above on Darwin.
 
-https://hydra.nixos.org/build/142505307
-
-ZHF: #122042
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Jonathan Ringer <jonringer@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122500
-base-commit: bfd4c121ffac698e4255c928c97044418024bc6f
+ pkgs/development/python-modules/python-engineio/3.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/python-engineio/3.nix b/pkgs/development/python-modules/python-engineio/3.nix
+index e4c71782f990..5deeec0bb573 100644
+--- a/pkgs/development/python-modules/python-engineio/3.nix
++++ b/pkgs/development/python-modules/python-engineio/3.nix
+@@ -13,6 +13,7 @@
+ , websocket_client
+ , websockets
+ , pytestCheckHook
++, pythonAtLeast
+ }:
+ 
+ buildPythonPackage rec {
+@@ -63,5 +64,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/miguelgrinberg/python-engineio/";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ graham33 ];
++    broken = stdenv.isDarwin && (pythonAtLeast "3.9");  # See https://github.com/miguelgrinberg/python-socketio/issues/567
+   };
+ }
