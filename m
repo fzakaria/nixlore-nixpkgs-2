@@ -1,15 +1,35 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picoscope: init at 6.14.44-4r5870
-Date: Mon, 10 May 2021 09:42:35 +0000
-Message-ID: <122160.c836477106@nixpkgs.nixlore.dev>
-In-Reply-To: <122160@nixpkgs.nixlore.dev>
-References: <122160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_5_12: init at 5.12.2
+Date: Mon, 10 May 2021 09:51:01 +0000
+Message-ID: <122438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122160#issuecomment-836477106
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122438
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very happy to have this replaced in the future by that PR! In the meantime is it possible to merge this?
+###### Motivation for this change
+
+~~Update to~~ add the latest release
+
+###### Things done
+
+My system is happily running the kernel from this pr.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122438
+base-commit: 0b973eaa9441f894c65e5008a042b21025f6ff44
