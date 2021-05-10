@@ -1,33 +1,52 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shellhub-agent: 0.6.4 -> 0.7.0
-Date: Mon, 10 May 2021 20:29:39 +0000
-Message-ID: <122480.c837289247@nixpkgs.nixlore.dev>
-In-Reply-To: <122480@nixpkgs.nixlore.dev>
-References: <122480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kak-ansi: 0.2.3 -> 0.2.4
+Date: Mon, 10 May 2021 20:30:12 +0000
+Message-ID: <122479.c837290117@nixpkgs.nixlore.dev>
+In-Reply-To: <122479@nixpkgs.nixlore.dev>
+References: <122479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122480#issuecomment-837289247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122479#issuecomment-837290117
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122480` at 56fa4c27 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 122479` at 2d5cb58f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  1 package built successfully:
 
-- shellhub-agent <https://gist.github.com/a899d1f9752e7e565276d443795f5ff1>
+- kakounePlugins.kak-ansi
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+  1 suggestion:
 
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/editors/kakoune/plugins/overrides.nix:46:5:
+```
+   |
+46 |     installPhase = ''
+   |     ^
+```
 --------
 
-Result of `nixpkgs-review pr 122480` at 56fa4c27 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 122479` at 2d5cb58f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  1 package built successfully:
 
-- shellhub-agent <https://gist.github.com/b5cbfeff2ab29d797214477333789d9a>
+- kakounePlugins.kak-ansi
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/editors/kakoune/plugins/overrides.nix:46:5:
+```
+   |
+46 |     installPhase = ''
+   |     ^
+```
