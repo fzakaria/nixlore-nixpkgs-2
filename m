@@ -1,33 +1,52 @@
-From: "sengaya" <sengaya@users.noreply.github.com>
+From: "Thilo Uttendorfer" <tlo@sengaya.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pythonPackages.ansible-lint: 5.0.2 -> 5.0.8
-Date: Mon, 10 May 2021 12:04:00 +0000
-Message-ID: <122442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythonPackages.ansible-lint: 5.0.2 -> 5.0.8
+Date: Mon, 10 May 2021 12:04:01 +0000
+Message-ID: <122442.patch.fce9671c076e@nixpkgs.nixlore.dev>
+In-Reply-To: <122442@nixpkgs.nixlore.dev>
+References: <122442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122442/commits/fce9671c076e24ec7270f775bf3cfe679f85716f
 X-GitHub-Login: sengaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Various bug fixes and minor changes, see https://github.com/ansible-community/ansible-lint/releases/tag/v5.0.8
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122442
-base-commit: 702cd039c224689d18629689bb6fca0fd2877c19
+ pkgs/development/python-modules/ansible-lint/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ansible-lint/default.nix b/pkgs/development/python-modules/ansible-lint/default.nix
+index 8388cd33e084..10bb73b2044e 100644
+--- a/pkgs/development/python-modules/ansible-lint/default.nix
++++ b/pkgs/development/python-modules/ansible-lint/default.nix
+@@ -13,17 +13,18 @@
+ , wcmatch
+ , enrich
+ , python
++, tenacity
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "ansible-lint";
+-  version = "5.0.2";
++  version = "5.0.8";
+   disabled = isPy27;
+   format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-vgt/KqNozTPaON/I19SybBZuo7bbl3Duq5dTBTMlj44=";
++    sha256 = "sha256-tnuWKEB66bwVuwu3H3mHG99ZP+/msGhMDMRL5fyQgD8=";
+   };
+ 
+   postPatch = ''
+@@ -33,7 +34,7 @@ buildPythonPackage rec {
+ 
+   buildInputs = [ python ];
+ 
+-  propagatedBuildInputs = [ ansible enrich pyyaml rich ruamel-yaml wcmatch ];
++  propagatedBuildInputs = [ ansible enrich pyyaml rich ruamel-yaml wcmatch tenacity ];
+ 
+   checkInputs = [ pytestCheckHook pytest-xdist git ];
+ 
