@@ -1,54 +1,32 @@
-From: "Florian Beeres" <yuuki@protonmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.vim_current_word: init at 2021-01-27
-Date: Mon, 10 May 2021 09:13:15 +0000
-Message-ID: <122431.patch.04af46573a86@nixpkgs.nixlore.dev>
-In-Reply-To: <122431@nixpkgs.nixlore.dev>
-References: <122431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.isbnlib: 3.10.7 -> 3.10.8
+Date: Mon, 10 May 2021 09:14:47 +0000
+Message-ID: <122432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122431/commits/04af46573a86a009e73393698c25282f8bb8cac9
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122432
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+###### Motivation for this change
+https://github.com/xlcnd/isbnlib/releases/tag/v3.10.8
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 0f3bc21de493..a0eb16763f70 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -8850,6 +8850,18 @@ let
-     meta.homepage = "https://github.com/dag/vim2hs/";
-   };
- 
-+  vim_current_word = buildVimPluginFrom2Nix {
-+    pname = "vim_current_word";
-+    version = "2021-01-27";
-+    src = fetchFromGitHub {
-+      owner = "dominikduda";
-+      repo = "vim_current_word";
-+      rev = "84ae9300de73cf878c805a6228a58d408b6b829d";
-+      sha256 = "0k0wq3aqrbwrqyfz36qdqzyq7cw16d34yvw0gvzyg7iany0z0r6r";
-+    };
-+    meta.homepage = "https://github.com/dominikduda/vim_current_word/";
-+  };
-+
-   vimacs = buildVimPluginFrom2Nix {
-     pname = "vimacs";
-     version = "2016-03-24";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index c647a6bfd5c5..50b26968f8c7 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -95,6 +95,7 @@ digitaltoad/vim-pug
- direnv/direnv.vim
- dleonard0/pony-vim-syntax
- dmix/elvish.vim
-+dominikduda/vim_current_word
- dpelle/vim-LanguageTool
- dracula/vim as dracula-vim
- drewtempelmeyer/palenight.vim
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122432
+base-commit: 3531b9c8701c1610e4f4ad5c1b26cd842124c8c8
