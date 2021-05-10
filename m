@@ -1,58 +1,43 @@
 From: "Andrew Brooks" <andrew.brooks@flightaware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/34] expect: Simplify package with tcl.mkTclDerivation
-Date: Mon, 10 May 2021 17:14:44 +0000
-Message-ID: <122472.patch.311ea59a3e93@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/34] poke: Simplify package with tcl.tclPackageHook
+Date: Mon, 10 May 2021 17:14:45 +0000
+Message-ID: <122472.patch.87c5626e4162@nixpkgs.nixlore.dev>
 In-Reply-To: <122472@nixpkgs.nixlore.dev>
 References: <122472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122472/commits/311ea59a3e9314fd0df316409766d7c3cd0ccc6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122472/commits/87c5626e416261d45a96ec016978294d7b16ec7c
 X-GitHub-Login: agbrooks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/expect/default.nix | 18 ++++--------------
- 1 file changed, 4 insertions(+), 14 deletions(-)
+ pkgs/applications/editors/poke/default.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/misc/expect/default.nix b/pkgs/tools/misc/expect/default.nix
-index 1315ac8540cb..03e8e260ac6b 100644
---- a/pkgs/tools/misc/expect/default.nix
-+++ b/pkgs/tools/misc/expect/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, buildPackages, fetchurl, tcl, makeWrapper, autoreconfHook, fetchpatch }:
+diff --git a/pkgs/applications/editors/poke/default.nix b/pkgs/applications/editors/poke/default.nix
+index a8435eb1e6ba..7f8a2fdaa7ac 100644
+--- a/pkgs/applications/editors/poke/default.nix
++++ b/pkgs/applications/editors/poke/default.nix
+@@ -40,7 +40,7 @@ in stdenv.mkDerivation rec {
+   ] ++ lib.optional guiSupport makeWrapper;
  
--stdenv.mkDerivation rec {
-+tcl.mkTclDerivation rec {
-   pname = "expect";
-   version = "5.45.4";
+   buildInputs = [ boehmgc readline ]
+-  ++ lib.optional guiSupport tk
++  ++ lib.optionals guiSupport [tk tcl.tclPackageHook tcllib]
+   ++ lib.optional miSupport json_c
+   ++ lib.optional nbdSupport libnbd
+   ++ lib.optional textStylingSupport gettext
+@@ -57,11 +57,6 @@ in stdenv.mkDerivation rec {
+   doCheck = !isCross;
+   checkInputs = lib.optionals (!isCross) [ dejagnu ];
  
-@@ -20,24 +20,14 @@ stdenv.mkDerivation rec {
-     sed -i "s,/bin/stty,$(type -p stty),g" configure.in
-   '';
- 
--  nativeBuildInputs = [ autoreconfHook makeWrapper tcl ];
--  buildInputs = [ tcl ];
-+  nativeBuildInputs = [ autoreconfHook makeWrapper ];
- 
-   strictDeps = true;
-   hardeningDisable = [ "format" ];
- 
--  configureFlags = [
--    "--with-tcl=${buildPackages.tcl}/lib"
--    "--with-tclinclude=${tcl}/include"
--    "--exec-prefix=${placeholder "out"}"
--  ];
+-  postFixup = lib.optionalString guiSupport ''
+-    wrapProgram "$out/bin/poke-gui" \
+-      --prefix TCLLIBPATH ' ' ${tcllib}/lib/tcllib${tcllib.version}
+-  '';
 -
--  postInstall = ''
-+  postInstall = lib.optionalString stdenv.isDarwin ''
-     for i in $out/bin/*; do
--      wrapProgram $i \
--        --prefix PATH : "${tcl}/bin" \
--        --prefix TCLLIBPATH ' ' $out/lib/* \
--        ${lib.optionalString stdenv.isDarwin "--prefix DYLD_LIBRARY_PATH : $out/lib/expect${version}"}
-+      wrapProgram $i --prefix DYLD_LIBRARY_PATH : $out/lib/expect${version}
-     done
-   '';
- 
+   meta = with lib; {
+     description = "Interactive, extensible editor for binary data";
+     homepage = "http://www.jemarch.net/poke";
