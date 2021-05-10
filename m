@@ -1,22 +1,32 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tor: fixes for settings.HidServAuth
-Date: Mon, 10 May 2021 10:04:32 +0000
-Message-ID: <122439.rc629232350@nixpkgs.nixlore.dev>
-In-Reply-To: <122439.patch.169b3e3a999e@nixpkgs.nixlore.dev>
-References: <122439@nixpkgs.nixlore.dev> <122439.patch.169b3e3a999e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssm-session-manager-plugin: 1.2.7.0 -> 1.2.54.0
+Date: Mon, 10 May 2021 10:04:55 +0000
+Message-ID: <122434.c836502485@nixpkgs.nixlore.dev>
+In-Reply-To: <122434@nixpkgs.nixlore.dev>
+References: <122434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122439#discussion_r629232350
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122434#issuecomment-836502485
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
-> @@ -170,7 +170,7 @@ let
->      else if k == "ServerTransportPlugin" then
->        optionalString (v.transports != []) "${concatStringsSep "," v.transports} exec ${v.exec}"
->      else if k == "HidServAuth" then
-> -      concatMapStringsSep "\n${k} " (settings: settings.onion + " " settings.auth) v
+Result of `nixpkgs-review pr 122434` at d038a28d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@ju1m, PTAL.
+  1 package built successfully:
+
+- ssm-session-manager-plugin
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix:30:3:
+```
+   |
+30 |   installPhase = "install -m755 -D ${archivePath}/bin/session-manager-plugin $out/bin/session-manager-plugin";
+   |   ^
+```
