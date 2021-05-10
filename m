@@ -1,28 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.anbox: 2019-11-15 -> 2020-06-14, mark broken for kernels not supported
-Date: Mon, 10 May 2021 22:55:00 +0000
-Message-ID: <122410.rc629733915@nixpkgs.nixlore.dev>
-In-Reply-To: <122410.patch.71adc0124b9e@nixpkgs.nixlore.dev>
-References: <122410@nixpkgs.nixlore.dev> <122410.patch.71adc0124b9e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-bdd: 4.0.1 -> 4.0.2
+Date: Mon, 10 May 2021 22:55:57 +0000
+Message-ID: <122496.c837460303@nixpkgs.nixlore.dev>
+In-Reply-To: <122496@nixpkgs.nixlore.dev>
+References: <122496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122410#discussion_r629733915
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122496#issuecomment-837460303
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/anbox/kmod.nix b/pkgs/os-specific/linux/anbox/kmod.nix
-> @@ -34,10 +34,9 @@ stdenv.mkDerivation {
->    meta = with lib; {
->      description = "Anbox ashmem and binder drivers.";
->      homepage = "https://github.com/anbox/anbox-modules";
-> -    license = licenses.gpl2;
-> +    license = licenses.gpl2Only;
->      platforms = platforms.linux;
-> -    broken = (versionOlder kernel.version "4.4");
-> +    broken = kernel.kernelOlder "4.4" || !kernel.kernelOlder "5.5";
+Result of `nixpkgs-review pr 122496` at cae0a621 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    broken = kernel.kernelOlder "4.4" || kernel.kernelAtLeast "5.5";
-```
+  2 packages built successfully:
+
+- python38Packages.pytest-bdd
+- python39Packages.pytest-bdd
+
+--------
+
+Result of `nixpkgs-review pr 122496` at cae0a621 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.pytest-bdd
+- python39Packages.pytest-bdd
