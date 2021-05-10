@@ -1,35 +1,44 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gir-rs: 2019-10-16 -> 2021-05-05
-Date: Mon, 10 May 2021 08:19:59 +0000
-Message-ID: <122426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gir-rs: 2019-10-16 -> 2021-05-05
+Date: Mon, 10 May 2021 08:20:00 +0000
+Message-ID: <122426.patch.cca0bdf46a78@nixpkgs.nixlore.dev>
+In-Reply-To: <122426@nixpkgs.nixlore.dev>
+References: <122426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122426/commits/cca0bdf46a7801fe294be11412970e058403d9c2
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-
-(Is anyone actually using this package? Their [documentation](https://gtk-rs.org/docs-src/tutorial/gir_tutorial#generating-the-sys-library) recommends installing gir from source.)
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122426
-base-commit: b593afbfb62334472d35f117a17ba76c826add3e
+ pkgs/development/tools/gir/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/gir/default.nix b/pkgs/development/tools/gir/default.nix
+index c88ffef4df12..856cd44e26c0 100644
+--- a/pkgs/development/tools/gir/default.nix
++++ b/pkgs/development/tools/gir/default.nix
+@@ -2,16 +2,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "gir";
+-  version = "2019-10-16";
++  version = "unstable-2021-05-05";
+ 
+   src = fetchFromGitHub {
+     owner = "gtk-rs";
+     repo = "gir";
+-    rev = "241d790085a712db7436c5c25b210ccb7d1a08d5";
+-    sha256 = "1kn5kgdma9j6dwpmv6jmydak7ajlgdkw9sfkh3q7h8c2a8yikvxr";
++    rev = "c148542ce89b0bf7cbb9f5ef4179c96a45d022df";
++    sha256 = "0vy366ipwnn0cpp14l1v5g3dpnsr3hd8mjp3333lp0946igfqsy5";
++    leaveDotGit = true; # required for build.rs
+   };
+ 
+-  cargoSha256 = "048qhlc4f5khxi7dnakgqkhgww44r6h3mlx2fm7y2wqivr3rj8p1";
++  cargoSha256 = "11as1v88zf0f7l2ngllg5zqycvd05nb4vrsyl1dlarjvbq7fhvv8";
+ 
+   meta = with lib; {
+     description = "Tool to generate rust bindings and user API for glib-based libraries";
