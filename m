@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] num-utils: init at 0.5
-Date: Mon, 10 May 2021 22:42:14 +0000
-Message-ID: <118185.rc629728846@nixpkgs.nixlore.dev>
-In-Reply-To: <118185.patch.caf6e184f978@nixpkgs.nixlore.dev>
-References: <118185@nixpkgs.nixlore.dev> <118185.patch.caf6e184f978@nixpkgs.nixlore.dev>
+Date: Mon, 10 May 2021 22:52:55 +0000
+Message-ID: <118185.rc629733031@nixpkgs.nixlore.dev>
+In-Reply-To: <118185.rc629728846@nixpkgs.nixlore.dev>
+References: <118185@nixpkgs.nixlore.dev> <118185.rc629728846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118185#discussion_r629728846
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118185#discussion_r629733031
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ perl ];
 
-If perl is run at build time we need to change that to nativeBuildInputs.
+It's not used at build time anymore, I removed that dependency
