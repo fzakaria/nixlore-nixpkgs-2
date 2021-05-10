@@ -1,15 +1,29 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] num-utils: init at 0.5
-Date: Mon, 10 May 2021 19:00:18 +0000
-Message-ID: <118185.c837155341@nixpkgs.nixlore.dev>
-In-Reply-To: <118185@nixpkgs.nixlore.dev>
-References: <118185@nixpkgs.nixlore.dev>
+Date: Mon, 10 May 2021 22:41:24 +0000
+Message-ID: <118185.rc629728523@nixpkgs.nixlore.dev>
+In-Reply-To: <118185.patch.caf6e184f978@nixpkgs.nixlore.dev>
+References: <118185@nixpkgs.nixlore.dev> <118185.patch.caf6e184f978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118185#issuecomment-837155341
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118185#discussion_r629728523
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 ping?
+> diff --git a/pkgs/tools/text/num-utils/default.nix b/pkgs/tools/text/num-utils/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  patchPhase = ''
+> +    substituteInPlace Makefile --replace "-o 0 -g 0" "" --replace "\$(RPMDIR)" ""
+> +  '';
+> +  makeFlags = [ "TOPDIR=${placeholder "out"}" "PERL=${perl}/bin/perl" ];
+> +
+> +  meta = with lib; {
+> +    description = "Programs for dealing with numbers from the command line";
+> +    homepage = "http://suso.suso.org/xulu/Num-utils";
+
+```suggestion
+    homepage = "https://suso.suso.org/xulu/Num-utils";
+```
