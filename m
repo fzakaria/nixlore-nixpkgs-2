@@ -1,13 +1,13 @@
-From: "netcrns" <netcrns@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] sozu: 0.11.56 -> 0.12.0, nixos/sozu: init
-Date: Mon, 10 May 2021 10:43:00 +0000
-Message-ID: <120010.rc629255274@nixpkgs.nixlore.dev>
+Date: Mon, 10 May 2021 10:51:42 +0000
+Message-ID: <120010.rc629260086@nixpkgs.nixlore.dev>
 In-Reply-To: <120010.rc624972474@nixpkgs.nixlore.dev>
 References: <120010@nixpkgs.nixlore.dev> <120010.rc624972474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120010#discussion_r629255274
-X-GitHub-Login: netcrns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120010#discussion_r629260086
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ${optionalString (cfg.extraConfig != null) cfg.extraConfig}
 > +  '';
 
-Yes, but the toml documentation does in no way suffice for a new nix user. I can say this from experience; I just know how to do it because I wrote this module and I had to look into it - which is why I feel obligated to make the process easier for those using said module. Isn't that what this is ultimately supposed to do?
+You should write an abstraction in the form of an `option` instead of having an `extraConfig` option. This situation is (yet another way) where NixOS can shine and add so much value to the sysadmin.
