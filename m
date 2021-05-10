@@ -1,33 +1,59 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opensmtpd-filter-rspamd: init at 0.1.7
-Date: Mon, 10 May 2021 00:30:38 +0000
-Message-ID: <122403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opensmtpd-filter-rspamd: init at 0.1.7
+Date: Mon, 10 May 2021 00:30:39 +0000
+Message-ID: <122403.patch.8ed5344377b8@nixpkgs.nixlore.dev>
+In-Reply-To: <122403@nixpkgs.nixlore.dev>
+References: <122403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122403/commits/8ed5344377b820bc1dd695907c9b03d6c404ce91
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-OpenSMTPD filter integration for the Rspamd daemon.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ X Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122403
-base-commit: 56dc147d26aaa874e6618742169c5f71cd061267
+ pkgs/servers/mail/opensmtpd/filter-rspamd.nix | 21 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/servers/mail/opensmtpd/filter-rspamd.nix
+
+diff --git a/pkgs/servers/mail/opensmtpd/filter-rspamd.nix b/pkgs/servers/mail/opensmtpd/filter-rspamd.nix
+new file mode 100644
+index 000000000000..2a95a4d66b8a
+--- /dev/null
++++ b/pkgs/servers/mail/opensmtpd/filter-rspamd.nix
+@@ -0,0 +1,21 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "opensmtpd-filter-rspamd";
++  version = "0.1.7";
++
++  src = fetchFromGitHub {
++    owner = "poolpOrg";
++    repo = "filter-rspamd";
++    rev = "v${version}";
++    sha256 = "1qhrw20q9y44ffgx5k14nvqc9dh47ihywgzza84g0zv9xgif7hd5";
++  };
++
++  vendorSha256 = "0wp87lziry8x4gd94qbqk1sd2admrbyh790kl75cn55nxmrpdldh";
++
++  meta = with lib; {
++    homepage = "https://github.com/poolpOrg/filter-rspamd";
++    description = "OpenSMTPD filter integration for the Rspamd daemon";
++    license = licenses.isc;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0334a03c75f6..b198c3c943f9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18979,6 +18979,7 @@ in
+ 
+   opensmtpd = callPackage ../servers/mail/opensmtpd { };
+   opensmtpd-extras = callPackage ../servers/mail/opensmtpd/extras.nix { };
++  opensmtpd-filter-rspamd = callPackage ../servers/mail/opensmtpd/filter-rspamd.nix { };
+ 
+   openxpki = callPackage ../servers/openxpki { };
+ 
