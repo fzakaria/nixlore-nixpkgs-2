@@ -1,23 +1,28 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsoup: fix building cpp applications after recent glib update
-Date: Mon, 10 May 2021 13:54:21 +0000
-Message-ID: <122451.rc629379656@nixpkgs.nixlore.dev>
-In-Reply-To: <122451.rc629378303@nixpkgs.nixlore.dev>
-References: <122451@nixpkgs.nixlore.dev> <122451.rc629378303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyjwt: disable failing test for 1.7.1
+Date: Mon, 10 May 2021 13:57:25 +0000
+Message-ID: <122380.rc629382430@nixpkgs.nixlore.dev>
+In-Reply-To: <122380.patch.b56bd9afccf6@nixpkgs.nixlore.dev>
+References: <122380@nixpkgs.nixlore.dev> <122380.patch.b56bd9afccf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122451#discussion_r629379656
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122380#discussion_r629382430
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
-> @@ -12,6 +12,10 @@ stdenv.mkDerivation rec {
->      sha256 = "11skbyw2pw32178q3h8pi7xqa41b2x4k6q4k9f75zxmh8s23y30p";
->    };
+> diff --git a/pkgs/development/python-modules/pyjwt/default.nix b/pkgs/development/python-modules/pyjwt/default.nix
+> @@ -29,6 +29,11 @@ buildPythonPackage rec {
+>      pytestCheckHook
+>    ];
 >  
-> +  patches = [
-> +    ./no-extern-c.patch  # https://gitlab.gnome.org/GNOME/libsoup/-/issues/222
+> +  disabledTests = lib.optionals (lib.versionOlder version "2.0") [
+> +    # ecdsa changed internal behavior, required if one does 1.7.1 overriding
+> +    "ec_verify_should_return_false_if_signature_invalid"
 
-Ah, yes. I only found the commit to master, which didn't apply.
+And after merging I noticed the test name is wrong.
+
+```
+FAILED tests/contrib/test_algorithms.py::TestEcdsaAlgorithms::test_ec_verify_should_return_false_if_signature_invalid
+```
