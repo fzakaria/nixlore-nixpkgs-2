@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tor: harden ProcSubset and ProtectProc
-Date: Mon, 10 May 2021 14:59:30 +0000
-Message-ID: <122452.r655748976@nixpkgs.nixlore.dev>
-In-Reply-To: <122452@nixpkgs.nixlore.dev>
-References: <122452@nixpkgs.nixlore.dev>
+Subject: Re: Slim libc on all platforms
+Date: Mon, 10 May 2021 15:03:06 +0000
+Message-ID: <122416.c836809968@nixpkgs.nixlore.dev>
+In-Reply-To: <122416@nixpkgs.nixlore.dev>
+References: <122416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122452#pullrequestreview-655748976
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122416#issuecomment-836809968
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+GNU libiconv does comes separately. As long as the rest of glibc doesn't depend on libiconv making a circular dep it should be possible. I don't know whether there is such a circular dep.
