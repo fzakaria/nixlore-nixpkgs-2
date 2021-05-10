@@ -1,15 +1,15 @@
-From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tremor-rs: build on darwin
-Date: Mon, 10 May 2021 01:15:53 +0000
-Message-ID: <122371.c836037464@nixpkgs.nixlore.dev>
-In-Reply-To: <122371@nixpkgs.nixlore.dev>
-References: <122371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megacmd: 1.2.0 -> 1.4.0
+Date: Mon, 10 May 2021 01:20:56 +0000
+Message-ID: <122405.c836040431@nixpkgs.nixlore.dev>
+In-Reply-To: <122405@nixpkgs.nixlore.dev>
+References: <122405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122371#issuecomment-836037464
-X-GitHub-Login: akshatagarwl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122405#issuecomment-836040431
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is great. Thanks a lot @stephank
+I've noticed that this package is marked as Unfree, but looking at the source repository it appears to be BSD 2-clause licensed (with certain exceptions distributed under GPL). Have I missed something?
