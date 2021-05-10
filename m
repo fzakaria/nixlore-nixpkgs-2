@@ -1,40 +1,35 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "kittywitch" <kittywitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsoup: fix building cpp applications after recent glib update
-Date: Mon, 10 May 2021 15:49:37 +0000
-Message-ID: <122451.c836867597@nixpkgs.nixlore.dev>
-In-Reply-To: <122451@nixpkgs.nixlore.dev>
-References: <122451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libreelec-dvb-firmware: init at 1.4.2
+Date: Mon, 10 May 2021 15:54:49 +0000
+Message-ID: <122463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122451#issuecomment-836867597
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122463
+X-GitHub-Login: kittywitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if there are any applications affected by this in nixpkgs, the error I was getting looks something like
-```
-In file included from /nix/store/7nmhbari9rzmr6q1lwiv4y5jak2fa998-glib-2.68.1-dev/include/glib-2.0/glib/gatomic.h:31,           
-                 from /nix/store/7nmhbari9rzmr6q1lwiv4y5jak2fa998-glib-2.68.1-dev/include/glib-2.0/glib/gthread.h:32,              
-                 from /nix/store/7nmhbari9rzmr6q1lwiv4y5jak2fa998-glib-2.68.1-dev/include/glib-2.0/glib/gasyncqueue.h:32,  
-                 from /nix/store/7nmhbari9rzmr6q1lwiv4y5jak2fa998-glib-2.68.1-dev/include/glib-2.0/glib.h:32,   
-                 from /nix/store/7nmhbari9rzmr6q1lwiv4y5jak2fa998-glib-2.68.1-dev/include/glib-2.0/gobject/gbinding.h:28,   
-                 from /nix/store/7nmhbari9rzmr6q1lwiv4y5jak2fa998-glib-2.68.1-dev/include/glib-2.0/glib-object.h:22,                                                                  
-                 from /nix/store/7nmhbari9rzmr6q1lwiv4y5jak2fa998-glib-2.68.1-dev/include/glib-2.0/gio/gioenums.h:28,                                                                 
-                 from /nix/store/7nmhbari9rzmr6q1lwiv4y5jak2fa998-glib-2.68.1-dev/include/glib-2.0/gio/giotypes.h:28,
-                 from /nix/store/7nmhbari9rzmr6q1lwiv4y5jak2fa998-glib-2.68.1-dev/include/glib-2.0/gio/gio.h:26,                               
-                 from /nix/store/b5pn5jnlqbjh3h8gc8flgf2lpk8rrxz6-libsoup-2.72.0-dev/include/libsoup-2.4/libsoup/soup-types.h:9,                                                      
-                 from /nix/store/b5pn5jnlqbjh3h8gc8flgf2lpk8rrxz6-libsoup-2.72.0-dev/include/libsoup-2.4/libsoup/soup-address.h:11,                                                   
-                 from /nix/store/b5pn5jnlqbjh3h8gc8flgf2lpk8rrxz6-libsoup-2.72.0-dev/include/libsoup-2.4/libsoup/soup.h:15,
-                 from /build/kms-elements-source-6.16.0/src/server/implementation/HttpServer/KmsHttpPost.cpp:18:     
-/nix/store/q8rv03yvqsfipnxwyj0sb6lqs50y5b3q-gcc-10.2.0/include/c++/10.2.0/type_traits:2930:3: error: template with C linkage
- 2930 |   template<typename _Fn, typename... _Args>                                                                                                                                   
-      |   ^~~~~~~~                                                                                                                                                                    
-In file included from /build/kms-elements-source-6.16.0/src/server/implementation/HttpServer/KmsHttpPost.cpp:18:    
-/nix/store/b5pn5jnlqbjh3h8gc8flgf2lpk8rrxz6-libsoup-2.72.0-dev/include/libsoup-2.4/libsoup/soup.h:10:1: note: 'extern "C"' linkage started here
-   10 | extern "C" {                                                                                                                                                                  
-      | ^~~~~~~~~~                                                                                                                                                                    
-```
-but `kms-filters` and `kms-elements` aren't in nixpkgs.
+###### Motivation for this change
 
-Edit: `inkscape` seems to build just fine without this? I don't know anything about C++ (templating)...
+The upstream for openelec-dvb-firmware has not received an update since 2017-03-29. LibreELEC/dvb-firmware seems a far more maintained equivalent. This PR removes openelec-dvb-firmware as a derivation and aliases it to libreelec-dvb-firmware. openelec-dvb-firmware does not contain support for the Geniatech T230C in the below provided device as far as I am aware, whereas LibreELEC/dvb-firmware does.
+
+I have tested execution of the firmware for the device `Conexant Systems (Rockwell), Inc. EyeTV Stick` with the ID of `0572:c68a`. I do not have the other devices from either repositories.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122463
+base-commit: 00037f740333a18292326e9fd5c0163c91fe41de
