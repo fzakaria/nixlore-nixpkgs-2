@@ -1,17 +1,19 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "faulesocke" <faulesocke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland: fix build on darwin
-Date: Mon, 10 May 2021 19:57:19 +0000
-Message-ID: <122475.c837241036@nixpkgs.nixlore.dev>
-In-Reply-To: <122475@nixpkgs.nixlore.dev>
-References: <122475@nixpkgs.nixlore.dev>
+Subject: Re: GRUB: Unable to decrypt luks2 partitions
+Date: Mon, 10 May 2021 20:00:13 +0000
+Message-ID: <122449.c837245213@nixpkgs.nixlore.dev>
+In-Reply-To: <122449@nixpkgs.nixlore.dev>
+References: <122449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122475#issuecomment-837241036
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122449#issuecomment-837245213
+X-GitHub-Login: faulesocke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops! I did not consider that. 😅
+Oh and while reading through the comments of the above AUR link, I noticed:
 
-I've also added a note about another upstream merge request which intends to fix this with a completely different mechanism. I'm not sure if we should swap in that patch (it does work for me) or keep this one. Argument for is that it's upstream supported, argument against is that it's a larger diff.
+> No surprises here, but now we know for a for a fact that having the correct grub-install --modules="...." statement AND a correct grub-mkimage script (both adapted for each user's system) are mandatory for successful LUKS2 /boot unlocking!
+
+There are more intersting comments suggesting why we might have a problem in nixpkgs.
