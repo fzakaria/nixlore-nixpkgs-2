@@ -1,15 +1,17 @@
-From: "mroi" <mroi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: improve cross compilation with clang
-Date: Mon, 10 May 2021 10:34:10 +0000
-Message-ID: <113225.c836531129@nixpkgs.nixlore.dev>
-In-Reply-To: <113225@nixpkgs.nixlore.dev>
-References: <113225@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 99: imagemagick-6.9.11-60: 79 advisories [9.8]
+Date: Mon, 10 May 2021 11:47:02 +0000
+Message-ID: <113454.c836597316@nixpkgs.nixlore.dev>
+In-Reply-To: <113454@nixpkgs.nixlore.dev>
+References: <113454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113225#issuecomment-836531129
-X-GitHub-Login: mroi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113454#issuecomment-836597316
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the code review. I applied your changes and can confirm they work.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/insecure-imagemagick-version-in-nixos-20-09/11955/6
