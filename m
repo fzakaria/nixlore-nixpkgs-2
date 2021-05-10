@@ -1,24 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashcat: fixup opencl support
-Date: Mon, 10 May 2021 23:00:16 +0000
-Message-ID: <121961.rc629735852@nixpkgs.nixlore.dev>
-In-Reply-To: <121961.patch.9f1a4c279238@nixpkgs.nixlore.dev>
-References: <121961@nixpkgs.nixlore.dev> <121961.patch.9f1a4c279238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio: set version to a valid datetime string
+Date: Mon, 10 May 2021 23:07:13 +0000
+Message-ID: <121786.rc629738281@nixpkgs.nixlore.dev>
+In-Reply-To: <121786.patch.f05000302a03@nixpkgs.nixlore.dev>
+References: <121786@nixpkgs.nixlore.dev> <121786.patch.f05000302a03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121961#discussion_r629735852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121786#discussion_r629738281
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/hashcat/default.nix b/pkgs/tools/security/hashcat/default.nix
-> @@ -28,7 +28,9 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
+> @@ -1,8 +1,13 @@
+>  { lib, buildGoModule, fetchFromGitHub, nixosTests }:
 >  
->    preFixup = ''
->      for f in $out/share/hashcat/OpenCL/*.cl; do
-> +      # Rewrite files to be included for compilation at runtime for opencl offload
->        sed "s|#include \"\(.*\)\"|#include \"$out/share/hashcat/OpenCL/\1\"|g" -i "$f"
-> +      sed "s|#define COMPARE_\([SM]\) \"\(.*\.cl\)\"|#define COMPARE_\1 \"$out/share/hashcat/OpenCL/\2\"|g" -i "$f"
+> +let
+> +  # The web client verifies, that the server version is a valid datetime string:
+> +  # https://github.com/minio/minio/blob/3a0e7347cad25c60b2e51ff3194588b34d9e424c/browser/app/js/web.js#L51-L53
+> +  versionTimestamp = "2021-04-22T15:44:28Z";
+> +in
 
-A patch would be easier to review and maintain I think.
+```suggestion
+```
