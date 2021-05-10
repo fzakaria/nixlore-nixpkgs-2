@@ -1,30 +1,25 @@
-From: "Hunter Jones" <hunter.jones@ultra-ats.com>
+From: "faulesocke" <faulesocke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stellarsolver: set platform to linux
-Date: Mon, 10 May 2021 20:24:50 +0000
-Message-ID: <122482.patch.ce5c22b83df5@nixpkgs.nixlore.dev>
-In-Reply-To: <122482@nixpkgs.nixlore.dev>
-References: <122482@nixpkgs.nixlore.dev>
+Subject: Re: GRUB: Unable to decrypt luks2 partitions
+Date: Mon, 10 May 2021 20:26:31 +0000
+Message-ID: <122449.c837284467@nixpkgs.nixlore.dev>
+In-Reply-To: <122449@nixpkgs.nixlore.dev>
+References: <122449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122482/commits/ce5c22b83df5cc93dc777efad4b27d27c28ff75d
-X-GitHub-Login: hjones2199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122449#issuecomment-837284467
+X-GitHub-Login: faulesocke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/astronomy/stellarsolver/default.nix       | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Okay to me it looks like we are in the following shituation:
 
-diff --git a/pkgs/development/libraries/science/astronomy/stellarsolver/default.nix b/pkgs/development/libraries/science/astronomy/stellarsolver/default.nix
-index f55c72bd2095..c3a63c637c34 100644
---- a/pkgs/development/libraries/science/astronomy/stellarsolver/default.nix
-+++ b/pkgs/development/libraries/science/astronomy/stellarsolver/default.nix
-@@ -25,6 +25,6 @@ mkDerivation rec {
-     description = "Astrometric plate solving library";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ hjones2199 ];
--    platforms = [ "x86_64-linux" ];
-+    platforms = platforms.linux;
-   };
- }
+1. The `grub-install` program isn't fully adapted yet to automatically discover that the system is using luks2. Therefore some additional parameters are required so that it includes the necessary grub modules into the image. (`--modules="luks2 part_gpt cryptodisk gcry_rijndael pbkdf2 gcry_sha512 btrfs"`)
+
+2. This only gives us a situation where we get a grub shell during boot where we can type `cryptomount hd0,gpt1` or something to **manually** start the unlocking process.
+
+3. If we want to automate this we have to change the built-in configuration of grub, i.e. generate our own grub image using `grub-mkimage` with the `-C` option. This has more advantages as it allows, for example, to also change the keyboard layout that is used in grub.
+
+4. However, that image must then be manually installed to the specified disk. Maybe there exists a grub tool for this, but I haven't found one so this could be the hardest part since there are many cases to cover.
+
+Of course the other option is to just wait for grub to properly implement this in their utilities. But this could take years...
