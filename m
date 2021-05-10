@@ -1,27 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rtorrent-jesec: init at 0.9.8-r11
-Date: Mon, 10 May 2021 20:52:53 +0000
-Message-ID: <121058.rc629675878@nixpkgs.nixlore.dev>
-In-Reply-To: <121058.rc628025723@nixpkgs.nixlore.dev>
-References: <121058@nixpkgs.nixlore.dev> <121058.rc628025723@nixpkgs.nixlore.dev>
+Date: Mon, 10 May 2021 22:33:00 +0000
+Message-ID: <121058.rc629725000@nixpkgs.nixlore.dev>
+In-Reply-To: <121058.patch.0c6b4f2c75e5@nixpkgs.nixlore.dev>
+References: <121058@nixpkgs.nixlore.dev> <121058.patch.0c6b4f2c75e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121058#discussion_r629675878
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121058#discussion_r629725000
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/p2p/libtorrent-jesec/default.nix b/pkgs/tools/networking/p2p/libtorrent-jesec/default.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/tools/networking/p2p/rtorrent-jesec/default.nix b/pkgs/tools/networking/p2p/rtorrent-jesec/default.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +    repo = "libtorrent";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-Eh5pMkSe9uO0dPRWDg2BbbRxxuvX9FM2/OReq/61ojc=";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +  buildInputs = [ openssl zlib ];
-> +
+> +, libtorrent-jesec
+> +, cacert
+> +, curl
+> +, ncurses
+> +, xmlrpc_c
+> +, nlohmann_json
+> +, xmlRpcSupport ? true
+> +, jsonRpcSupport ? true
 
-@dotlambda Sure, done. Apologies for the wait.
+Do we even need those options?
