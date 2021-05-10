@@ -1,19 +1,31 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] solaar: 1.0.2 -> 1.0.5
-Date: Mon, 10 May 2021 09:33:03 +0000
-Message-ID: <122424.rc629212083@nixpkgs.nixlore.dev>
-In-Reply-To: <122424.patch.8565f128f2e6@nixpkgs.nixlore.dev>
-References: <122424@nixpkgs.nixlore.dev> <122424.patch.8565f128f2e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calibre: 5.16.1 -> 5.17.0
+Date: Mon, 10 May 2021 09:33:46 +0000
+Message-ID: <122435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122424#discussion_r629212083
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122435
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ltunify/default.nix b/pkgs/tools/misc/ltunify/default.nix
-> @@ -1,17 +1,17 @@
->  { lib, stdenv, fetchFromGitHub }:
+###### Motivation for this change
 
-imho that should be separate PR
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122435
+base-commit: 3531b9c8701c1610e4f4ad5c1b26cd842124c8c8
