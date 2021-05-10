@@ -1,22 +1,17 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tor: fixes for settings.HidServAuth
-Date: Mon, 10 May 2021 12:51:49 +0000
-Message-ID: <122439.rc629332214@nixpkgs.nixlore.dev>
-In-Reply-To: <122439.rc629232350@nixpkgs.nixlore.dev>
-References: <122439@nixpkgs.nixlore.dev> <122439.rc629232350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc-theme: 20210127 -> 20210412, switch to meson
+Date: Mon, 10 May 2021 12:52:05 +0000
+Message-ID: <122086.c836661693@nixpkgs.nixlore.dev>
+In-Reply-To: <122086@nixpkgs.nixlore.dev>
+References: <122086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122439#discussion_r629332214
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122086#issuecomment-836661693
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
-> @@ -170,7 +170,7 @@ let
->      else if k == "ServerTransportPlugin" then
->        optionalString (v.transports != []) "${concatStringsSep "," v.transports} exec ${v.exec}"
->      else if k == "HidServAuth" then
-> -      concatMapStringsSep "\n${k} " (settings: settings.onion + " " settings.auth) v
+The problem seems to be due to the "-unstable-..." suffix in the gnome-shell version. This commit builds for me: https://github.com/chvp/nixpkgs/commit/63a2b6acfb5c204d5ff782948aee4b70bd2b0bc4
 
-Indeed, a `+` is missing and `concatMapStringsSep` should be removed because `listsAsDuplicateKeys = true`.
+I haven't tested it yet though.
