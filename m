@@ -1,31 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ccache:_4.2.1_=E2=86=92_4.3?=
-Date: Mon, 10 May 2021 22:08:54 +0000
-Message-ID: <122492.rc629715051@nixpkgs.nixlore.dev>
-In-Reply-To: <122492.patch.3bd456e4b40b@nixpkgs.nixlore.dev>
-References: <122492@nixpkgs.nixlore.dev> <122492.patch.3bd456e4b40b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytest-bdd: 4.0.1 -> 4.0.2
+Date: Mon, 10 May 2021 22:09:01 +0000
+Message-ID: <122496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122492#discussion_r629715051
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122496
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/ccache/default.nix b/pkgs/development/tools/misc/ccache/default.nix
-> @@ -38,18 +37,21 @@ let ccache = stdenv.mkDerivation rec {
-> [...]
-> +    bashInteractive
-> +  ] ++ lib.optional stdenv.isDarwin xcodebuild;
-> +
->    checkPhase = ''
-> -    export HOME=$(mktemp -d)
-> -    ctest --output-on-failure ${lib.optionalString stdenv.isDarwin ''
-> +    runHook preCheck
-> +    HOME=$(mktemp -d) ctest --output-on-failure ${lib.optionalString stdenv.isDarwin ''
+###### Motivation for this change
+https://nix-cache.s3.amazonaws.com/log/k0sf499cjgmm5d6dnibjdqlmn3fmjqjg-python3.8-pytest-bdd-4.0.1.drv
+ZHF: #122042
 
-```suggestion
-    export HOME=$(mktemp -d)
-    ctest --output-on-failure ${lib.optionalString stdenv.isDarwin ''
-```
-just to be sure.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122496
+base-commit: 4abe4af36913f4b87761fc204d2f20a64f3d2401
