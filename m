@@ -1,47 +1,58 @@
 From: "Andrew Brooks" <andrew.brooks@flightaware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/34] tk: Simplify package with tcl.mkTclDerivation
-Date: Mon, 10 May 2021 17:14:43 +0000
-Message-ID: <122472.patch.98b8fc35791d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/34] expect: Simplify package with tcl.mkTclDerivation
+Date: Mon, 10 May 2021 17:14:44 +0000
+Message-ID: <122472.patch.311ea59a3e93@nixpkgs.nixlore.dev>
 In-Reply-To: <122472@nixpkgs.nixlore.dev>
 References: <122472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122472/commits/98b8fc35791d1883cc8e43c755507a712f8c40c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122472/commits/311ea59a3e9314fd0df316409766d7c3cd0ccc6b
 X-GitHub-Login: agbrooks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/tk/generic.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/expect/default.nix | 18 ++++--------------
+ 1 file changed, 4 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/libraries/tk/generic.nix b/pkgs/development/libraries/tk/generic.nix
-index ecb3840b2de3..b829d846be56 100644
---- a/pkgs/development/libraries/tk/generic.nix
-+++ b/pkgs/development/libraries/tk/generic.nix
-@@ -2,7 +2,7 @@
- , enableAqua ? stdenv.isDarwin, darwin
- , ... }:
+diff --git a/pkgs/tools/misc/expect/default.nix b/pkgs/tools/misc/expect/default.nix
+index 1315ac8540cb..03e8e260ac6b 100644
+--- a/pkgs/tools/misc/expect/default.nix
++++ b/pkgs/tools/misc/expect/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, buildPackages, fetchurl, tcl, makeWrapper, autoreconfHook, fetchpatch }:
  
--stdenv.mkDerivation {
-+tcl.mkTclDerivation {
-   name = "tk-${tcl.version}";
+-stdenv.mkDerivation rec {
++tcl.mkTclDerivation rec {
+   pname = "expect";
+   version = "5.45.4";
  
-   inherit src patches;
-@@ -33,14 +33,13 @@ stdenv.mkDerivation {
+@@ -20,24 +20,14 @@ stdenv.mkDerivation rec {
+     sed -i "s,/bin/stty,$(type -p stty),g" configure.in
+   '';
  
-   configureFlags = [
-     "--enable-threads"
--    "--with-tcl=${tcl}/lib"
-   ] ++ lib.optional stdenv.is64bit "--enable-64bit"
-     ++ lib.optional enableAqua "--enable-aqua";
+-  nativeBuildInputs = [ autoreconfHook makeWrapper tcl ];
+-  buildInputs = [ tcl ];
++  nativeBuildInputs = [ autoreconfHook makeWrapper ];
  
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = lib.optional enableAqua (with darwin.apple_sdk.frameworks; [ Cocoa ]);
+   strictDeps = true;
+   hardeningDisable = [ "format" ];
  
--  propagatedBuildInputs = [ tcl libXft ];
-+  propagatedBuildInputs = [ libXft ];
- 
-   doCheck = false; # fails. can't find itself
+-  configureFlags = [
+-    "--with-tcl=${buildPackages.tcl}/lib"
+-    "--with-tclinclude=${tcl}/include"
+-    "--exec-prefix=${placeholder "out"}"
+-  ];
+-
+-  postInstall = ''
++  postInstall = lib.optionalString stdenv.isDarwin ''
+     for i in $out/bin/*; do
+-      wrapProgram $i \
+-        --prefix PATH : "${tcl}/bin" \
+-        --prefix TCLLIBPATH ' ' $out/lib/* \
+-        ${lib.optionalString stdenv.isDarwin "--prefix DYLD_LIBRARY_PATH : $out/lib/expect${version}"}
++      wrapProgram $i --prefix DYLD_LIBRARY_PATH : $out/lib/expect${version}
+     done
+   '';
  
