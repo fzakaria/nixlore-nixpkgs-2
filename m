@@ -1,28 +1,33 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashcat: fixup opencl support
-Date: Mon, 10 May 2021 23:16:05 +0000
-Message-ID: <121961.rc629741433@nixpkgs.nixlore.dev>
-In-Reply-To: <121961.rc629735852@nixpkgs.nixlore.dev>
-References: <121961@nixpkgs.nixlore.dev> <121961.rc629735852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minipro: init at 0.5
+Date: Mon, 10 May 2021 23:18:10 +0000
+Message-ID: <121766.rc629742126@nixpkgs.nixlore.dev>
+In-Reply-To: <121766.patch.ffaa5312395e@nixpkgs.nixlore.dev>
+References: <121766@nixpkgs.nixlore.dev> <121766.patch.ffaa5312395e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121961#discussion_r629741433
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121766#discussion_r629742126
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/hashcat/default.nix b/pkgs/tools/security/hashcat/default.nix
-> @@ -28,7 +28,9 @@ stdenv.mkDerivation rec {
->  
->    preFixup = ''
->      for f in $out/share/hashcat/OpenCL/*.cl; do
-> +      # Rewrite files to be included for compilation at runtime for opencl offload
->        sed "s|#include \"\(.*\)\"|#include \"$out/share/hashcat/OpenCL/\1\"|g" -i "$f"
-> +      sed "s|#define COMPARE_\([SM]\) \"\(.*\.cl\)\"|#define COMPARE_\1 \"$out/share/hashcat/OpenCL/\2\"|g" -i "$f"
+> diff --git a/pkgs/tools/misc/minipro/default.nix b/pkgs/tools/misc/minipro/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    repo = "minipro";
+> +    rev = version;
+> +    sha256 = "sha256-Hyj2LyY7W8opjigH+QLHHbDyelC0LMgGgdN+u3nNoJc=";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkg-config which ];
+> +  buildInputs = [ libusb1 ];
+> +  makeFlags = [ "DESTDIR=$(out)" "PREFIX=" "CC=cc" ];
 
-There is quite a lot of files involved, looking at the source, I'm not sure a patch is any easier. That would carry a whole lot more noise than a one line sed.
-
-See:
-https://github.com/hashcat/hashcat/tree/master/OpenCL
-https://github.com/hashcat/hashcat/search?q=COMPARE_S
+```suggestion
+  makeFlags = [
+    "DESTDIR=$(out)"
+    "PREFIX="
+    "CC=${stdenv.cc.targetPrefix}cc"
+  ];
+```
