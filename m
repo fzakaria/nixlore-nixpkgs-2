@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "joedevivo" <joedevivo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openhomedevice: 1.0.0 -> 2.0.1
-Date: Mon, 10 May 2021 19:30:30 +0000
-Message-ID: <122011.r656013153@nixpkgs.nixlore.dev>
-In-Reply-To: <122011@nixpkgs.nixlore.dev>
-References: <122011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixes ssm-agent for 21.05
+Date: Mon, 10 May 2021 20:11:25 +0000
+Message-ID: <121758.c837261825@nixpkgs.nixlore.dev>
+In-Reply-To: <121758@nixpkgs.nixlore.dev>
+References: <121758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122011#pullrequestreview-656013153
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121758#issuecomment-837261825
+X-GitHub-Login: joedevivo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please enable tests.
+Yes, this all worked on an EC2 instance
