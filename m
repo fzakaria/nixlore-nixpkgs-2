@@ -1,19 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland: fix build on darwin
-Date: Mon, 10 May 2021 22:20:07 +0000
-Message-ID: <122475.c837427688@nixpkgs.nixlore.dev>
-In-Reply-To: <122475@nixpkgs.nixlore.dev>
-References: <122475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/alsa: added sound.hdaJackRetask option
+Date: Mon, 10 May 2021 22:21:34 +0000
+Message-ID: <122497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122475#issuecomment-837427688
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122497
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's a lotta rebuilds on non-darwin! Maybe instead of checking the platform in the patch itself, use stdenv.isDarwin to only include the patch on darwin?
+###### Motivation for this change
+https://discourse.nixos.org/t/fixing-audio-on-asus-strix-scar-17-g733qs/12687/10
 
-This means the patch will rot and will most likely broken with the next update.
+Oftentimes audio on linux needs to be reconfigured by hda-jack-retask and while it is not possible to use it directly on NixOS this option allow to retask jack pins on NixOS
 
-Also https://github.com/NixOS/nixpkgs/pull/102230
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122497
+base-commit: d2ea330f62442af11df60e51f00299bf735126b5
