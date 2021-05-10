@@ -1,19 +1,28 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ahldr" <ahldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nushell: fix darwin build
-Date: Mon, 10 May 2021 00:47:34 +0000
-Message-ID: <122144.c835988441@nixpkgs.nixlore.dev>
-In-Reply-To: <122144@nixpkgs.nixlore.dev>
-References: <122144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scli: init at 0.6.1
+Date: Mon, 10 May 2021 00:51:12 +0000
+Message-ID: <122315.rc628982571@nixpkgs.nixlore.dev>
+In-Reply-To: <122315.rc628929923@nixpkgs.nixlore.dev>
+References: <122315@nixpkgs.nixlore.dev> <122315.rc628929923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122144#issuecomment-835988441
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122315#discussion_r628982571
+X-GitHub-Login: ahldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have just marked tests as broken on darwin.
-I think it's still better for end users to be able to have nushell.
-I came here because nushell was marked as broken on darwin in hydra.
-Let me know if there is anything else I can do.
-Otherwise if you don't think that is valuable, I can close this PR, no worries.
+> diff --git a/pkgs/applications/misc/scli/default.nix b/pkgs/applications/misc/scli/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    owner = "isamert";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "1q2p0i4ar5xlpj4nbhadj67k9r7m7ph2x15q8zlw9bch6lixv8rg";
+> +  };
+> +  propagatedBuildInputs = [ signal-cli urwid urwid-readline dbus ];
+> +  dontBuild = true;
+> +  doCheck = false;
+
+Thanks for the help! I've implemented a really basic invocation test in the checkPhase, but I'm not sure what more testing we can do without somehow logging into signal 🤔
+12e50ce0117902c60eb880aacc672de6e23d6b25
