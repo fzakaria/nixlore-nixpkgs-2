@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stgit: enable tests and install documentation
-Date: Mon, 10 May 2021 16:58:49 +0000
-Message-ID: <122370.rc629522945@nixpkgs.nixlore.dev>
-In-Reply-To: <122370.patch.37e713bf9fe6@nixpkgs.nixlore.dev>
-References: <122370@nixpkgs.nixlore.dev> <122370.patch.37e713bf9fe6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmdbxx: update homepage to the fork
+Date: Mon, 10 May 2021 16:59:45 +0000
+Message-ID: <122320.merged.1620665985@nixpkgs.nixlore.dev>
+In-Reply-To: <122320@nixpkgs.nixlore.dev>
+References: <122320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122370#discussion_r629522945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122320
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/stgit/default.nix b/pkgs/applications/version-management/git-and-tools/stgit/default.nix
-> @@ -11,10 +20,30 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> +  '';
-> +
-> +  buildPhase = "make $makeFlags all doc";
-> +  checkPhase = "make $makeFlags test";
-> +  installPhase = "make $makeFlags install install-doc";
->    postInstall = ''
->      installShellCompletion $out/share/stgit/completion/stg.fish
->      installShellCompletion --name stg $out/share/stgit/completion/stgit.bash
-
-This can be simplified with --cmd and --shell
+Merged into master as 06ba1c9f7589d50abbc0fcf51c10e8d45b559ee2.
