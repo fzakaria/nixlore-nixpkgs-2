@@ -1,38 +1,42 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "Tom Sydney Kerckhove" <syd@cs-syd.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: unbreak bson and mongoDB
-Date: Mon, 10 May 2021 08:27:19 +0000
-Message-ID: <122428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: unbreak bson and mongoDB
+Date: Mon, 10 May 2021 08:27:20 +0000
+Message-ID: <122428.patch.c37e1af875c9@nixpkgs.nixlore.dev>
+In-Reply-To: <122428@nixpkgs.nixlore.dev>
+References: <122428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122428/commits/c37e1af875c9169ac7b53f71fcbb593701793a0a
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Unbreaking `bson` and `mongoDB`.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-##### Questions:
-
-1. The problem is that the `network`/`network-bsd` dependency flag is not picked up correctly. Is this the correct place to fix it?
-2. Is there a nicer way to 'replace' `network` by `network-bsd` than to re-enumerate all the dependencies and omit `network`?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122428
-base-commit: 2d56c1a5a07b62b89194a8cdab8088eb71964753
+ .../haskell-modules/configuration-common.nix      | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 7cad4d339f46..cd2936771d48 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1898,4 +1898,19 @@ EOT
+     })
+   ];
+ 
++  bson = overrideCabal super.bson (drv: {
++    # We replace 'network' by 'network-bsd' because cabal2nix cannot correctly that pick up.
++    libraryHaskellDepends = with pkgs.haskellPackages; [
++      base
++      binary
++      bytestring
++      cryptohash-md5
++      data-binary-ieee754
++      mtl
++      network-bsd # network-bsd AND NOT network
++      text
++      time
++    ];
++  });
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
