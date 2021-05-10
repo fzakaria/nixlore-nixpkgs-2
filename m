@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: Support aarch64-android using minimal prebuilt components
-Date: Mon, 10 May 2021 03:53:36 +0000
-Message-ID: <117591.rc629033634@nixpkgs.nixlore.dev>
+Date: Mon, 10 May 2021 04:09:30 +0000
+Message-ID: <117591.rc629036940@nixpkgs.nixlore.dev>
 In-Reply-To: <117591.rc628914287@nixpkgs.nixlore.dev>
 References: <117591@nixpkgs.nixlore.dev> <117591.rc628914287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117591#discussion_r629033634
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117591#discussion_r629036940
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ] ++ lib.optionals (stdenv.hostPlatform.isAndroid) [
 > +    "-DLLVM_ENABLE_PER_TARGET_RUNTIME_DIR=ON"
 
-This I broke but have fixed in my last PR #122399.
+Uh. Ok. So how do I rebase ontop of that PR to test?
