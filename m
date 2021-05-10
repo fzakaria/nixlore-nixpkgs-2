@@ -1,33 +1,40 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github/labeler.yml: Update GNOME file patterns
-Date: Mon, 10 May 2021 12:12:46 +0000
-Message-ID: <122443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github/labeler.yml: Update GNOME file patterns
+Date: Mon, 10 May 2021 12:12:47 +0000
+Message-ID: <122443.patch.3310ccd1fc33@nixpkgs.nixlore.dev>
+In-Reply-To: <122443@nixpkgs.nixlore.dev>
+References: <122443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122443/commits/3310ccd1fc3307c6f5b94b185319aaa5c305a798
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-﻿This got missed in the move (https://github.com/NixOS/nixpkgs/pull/122107) because it is in a “hidden” directory.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This got missed in the move (https://github.com/NixOS/nixpkgs/pull/122107) because it is in a “hidden” directory.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122443
-base-commit: 702cd039c224689d18629689bb6fca0fd2877c19
+ .github/labeler.yml | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/.github/labeler.yml b/.github/labeler.yml
+index 3637d05f48b9..5dd885552d62 100644
+--- a/.github/labeler.yml
++++ b/.github/labeler.yml
+@@ -36,11 +36,11 @@
+ 
+ "6.topic: GNOME":
+   - doc/languages-frameworks/gnome.section.md
+-  - nixos/modules/services/desktops/gnome3/**/*
+-  - nixos/modules/services/x11/desktop-managers/gnome3.nix
+-  - nixos/tests/gnome3-xorg.nix
+-  - nixos/tests/gnome3.nix
+-  - pkgs/desktops/gnome-3/**/*
++  - nixos/modules/services/desktops/gnome/**/*
++  - nixos/modules/services/x11/desktop-managers/gnome.nix
++  - nixos/tests/gnome-xorg.nix
++  - nixos/tests/gnome.nix
++  - pkgs/desktops/gnome/**/*
+ 
+ "6.topic: golang":
+   - doc/languages-frameworks/go.section.md
