@@ -1,44 +1,50 @@
 From: "Andrew Brooks" <andrew.brooks@flightaware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/34] tcllib: Simplify package with tcl.mkTclDerivation
-Date: Mon, 10 May 2021 17:14:39 +0000
-Message-ID: <122472.patch.e3ce7a6a5c39@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/34] tclx: Leverage tcl.mkTclDerivation
+Date: Mon, 10 May 2021 17:14:40 +0000
+Message-ID: <122472.patch.3dc650b7800a@nixpkgs.nixlore.dev>
 In-Reply-To: <122472@nixpkgs.nixlore.dev>
 References: <122472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122472/commits/e3ce7a6a5c3905ef59deac384c7a0d563b09b992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122472/commits/3dc650b7800a0aa2290535b1ea97eaccf143f858
 X-GitHub-Login: agbrooks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/tcllib/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/tclx/default.nix | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/tcllib/default.nix b/pkgs/development/libraries/tcllib/default.nix
-index 4cab15ca5c22..90c4528a6454 100644
---- a/pkgs/development/libraries/tcllib/default.nix
-+++ b/pkgs/development/libraries/tcllib/default.nix
+diff --git a/pkgs/development/libraries/tclx/default.nix b/pkgs/development/libraries/tclx/default.nix
+index 85eae730575f..9582aabf654a 100644
+--- a/pkgs/development/libraries/tclx/default.nix
++++ b/pkgs/development/libraries/tclx/default.nix
 @@ -1,6 +1,6 @@
 -{ lib, stdenv, fetchurl, tcl }:
 +{ lib, fetchurl, tcl }:
  
 -stdenv.mkDerivation rec {
 +tcl.mkTclDerivation rec {
-   pname = "tcllib";
-   version = "1.20";
- 
-@@ -9,12 +9,6 @@ stdenv.mkDerivation rec {
-     sha256 = "0wax281h6ksz974a5qpfgf9y34lmlpd8i87lkm1w94ybbd3rgc73";
+   name = "tclx-${version}.${patch}";
+   version = "8.4";
+   patch = "1";
+@@ -10,13 +10,11 @@ stdenv.mkDerivation rec {
+     sha256 = "1v2qwzzidz0is58fd1p7wfdbscxm3ip2wlbqkj5jdhf6drh1zd59";
    };
  
 -  passthru = {
--    libPrefix = "tcllib${version}";
+-    libPrefix = ""; # Using tclx${version} did not work
 -  };
 -
 -  buildInputs = [ tcl ];
 -
+-  configureFlags = [ "--with-tcl=${tcl}/lib" "--exec-prefix=\${prefix}" ];
++  # required in order for tclx to properly detect tclx.tcl at runtime
++  postInstall =
++    let tclXPkg = "tclx${version}";
++        tclXLib = "$prefix/lib/${tclXPkg}";
++     in "ln -s ${tclXLib} ${tclXLib}/${tclXPkg}";
+ 
    meta = {
-     homepage = "https://sourceforge.net/projects/tcllib/";
-     description = "Tcl-only library of standard routines for Tcl";
+     homepage = "http://tclx.sourceforge.net/";
