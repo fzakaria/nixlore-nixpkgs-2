@@ -1,15 +1,15 @@
-From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elm-instrument: fix build
-Date: Mon, 10 May 2021 08:14:13 +0000
-Message-ID: <122329.c836345264@nixpkgs.nixlore.dev>
-In-Reply-To: <122329@nixpkgs.nixlore.dev>
-References: <122329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] solaar: 1.0.2 -> 1.0.5
+Date: Mon, 10 May 2021 08:16:11 +0000
+Message-ID: <122424.c836347472@nixpkgs.nixlore.dev>
+In-Reply-To: <122424@nixpkgs.nixlore.dev>
+References: <122424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122329#issuecomment-836345264
-X-GitHub-Login: mdevlamynck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122424#issuecomment-836347472
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [pr](https://github.com/zwilias/elm-instrument/pull/5) upstream does not build at the moment since optparse-applicative 0.16 is not available yet on stackage (If I understand correctly, I'm not familiar with haskell package managers). So I've converted the fix to a patch instead for now.
+Also throw in a proper release of `ltunify` which now sees nano receivers.
