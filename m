@@ -1,28 +1,54 @@
-From: "ahldr" <ahldr@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scli: init at 0.6.1
-Date: Mon, 10 May 2021 00:51:12 +0000
-Message-ID: <122315.rc628982571@nixpkgs.nixlore.dev>
-In-Reply-To: <122315.rc628929923@nixpkgs.nixlore.dev>
-References: <122315@nixpkgs.nixlore.dev> <122315.rc628929923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblscp: 0.6.0 -> 0.9.2
+Date: Mon, 10 May 2021 00:56:31 +0000
+Message-ID: <122404.c835997109@nixpkgs.nixlore.dev>
+In-Reply-To: <122404@nixpkgs.nixlore.dev>
+References: <122404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122315#discussion_r628982571
-X-GitHub-Login: ahldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122404#issuecomment-835997109
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/scli/default.nix b/pkgs/applications/misc/scli/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    owner = "isamert";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "1q2p0i4ar5xlpj4nbhadj67k9r7m7ph2x15q8zlw9bch6lixv8rg";
-> +  };
-> +  propagatedBuildInputs = [ signal-cli urwid urwid-readline dbus ];
-> +  dontBuild = true;
-> +  doCheck = false;
+Result of `nixpkgs-review pr 122404` at e61d6106 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for the help! I've implemented a really basic invocation test in the checkPhase, but I'm not sure what more testing we can do without somehow logging into signal 🤔
-12e50ce0117902c60eb880aacc672de6e23d6b25
+  2 packages built successfully:
+
+- liblscp
+- qsampler
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/libraries/liblscp/default.nix:21:5:
+```
+   |
+21 |     license = licenses.gpl2;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 122404` at e61d6106 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- liblscp
+- qsampler
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/libraries/liblscp/default.nix:21:5:
+```
+   |
+21 |     license = licenses.gpl2;
+   |     ^
+```
