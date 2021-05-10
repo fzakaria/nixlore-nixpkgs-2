@@ -1,58 +1,30 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "NULLx76" <NULLx76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fastapi: fix build
-Date: Mon, 10 May 2021 15:06:33 +0000
-Message-ID: <122457.c836814101@nixpkgs.nixlore.dev>
-In-Reply-To: <122457@nixpkgs.nixlore.dev>
-References: <122457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xd: init at 0.4.0
+Date: Mon, 10 May 2021 15:08:05 +0000
+Message-ID: <122454.rc629441867@nixpkgs.nixlore.dev>
+In-Reply-To: <122454.patch.315d08295249@nixpkgs.nixlore.dev>
+References: <122454@nixpkgs.nixlore.dev> <122454.patch.315d08295249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122457#issuecomment-836814101
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122454#discussion_r629441867
+X-GitHub-Login: NULLx76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122457` at b6e530a5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/p2p/xd/default.nix b/pkgs/applications/networking/p2p/xd/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = ''
+> +      i2p bittorrent client
+> +    '';
+> +    homepage = "https://xd-torrent.github.io";
+> +    maintainers = with maintainers; [ nixbitcoin ];
 
-  5 packages built successfully:
+It seems like your forgot to add yourself to `nixpkgs/maintainers/maintainer-list.nix` so `nixbitcoin` is undefined here. See the [manual](https://nixos.org/manual/nixpkgs/unstable/#var-meta-maintainers) for the specifics.
 
-- dyndnsc
-- python38Packages.fastapi
-- python38Packages.json-logging
-- python39Packages.fastapi
-- python39Packages.json-logging
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/python-modules/fastapi/default.nix:32:5:
-```
-   |
-32 |     (fetchpatch {
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 122457` at b6e530a5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built successfully:
-
-- dyndnsc
-- python38Packages.fastapi
-- python38Packages.json-logging
-- python39Packages.fastapi
-- python39Packages.json-logging
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/python-modules/fastapi/default.nix:32:5:
-```
-   |
-32 |     (fetchpatch {
-   |     ^
-```
+Here is the full error for completeness' sake.
+![image](https://user-images.githubusercontent.com/1809198/117681015-fc96c880-b1b1-11eb-8172-533c7ee2d904.png)
