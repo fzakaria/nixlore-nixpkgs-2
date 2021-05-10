@@ -1,28 +1,17 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] wordlists: init at unstable-2020-11-23
-Date: Sat, 08 May 2021 14:59:31 +0000
-Message-ID: <104712.rc628760591@nixpkgs.nixlore.dev>
-In-Reply-To: <104712.rc626932731@nixpkgs.nixlore.dev>
-References: <104712@nixpkgs.nixlore.dev> <104712.rc626932731@nixpkgs.nixlore.dev>
+Subject: Re: HDMI display stucks on `Starting Kernel ...` on Raspberry Pi 3 Model B V1.2
+Date: Mon, 10 May 2021 18:50:07 +0000
+Message-ID: <104609.c837137293@nixpkgs.nixlore.dev>
+In-Reply-To: <104609@nixpkgs.nixlore.dev>
+References: <104609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#discussion_r628760591
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104609#issuecomment-837137293
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/wordlists/default.nix b/pkgs/tools/security/wordlists/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +      # Some wordlists are based on an already existing `nixpkgs` package; Pass it as parameter of the expression.
-> +      let parameters = {}
-> +        // lib.optionalAttrs ((builtins.elem "needsPackage" (builtins.attrNames datum)) && datum.needsPackage) { ${datum.name} = pkgs.${datum.name}; };
-> +      in
-> +        let p = callPackage datum.expressionPath parameters;
-> +        in acc // { ${datum.name} = p; };
-> +    in builtins.foldl' _packageWithLinkCommandFrom {} _wordlistData
-> +  );
+Can you try with the newest LTS kernel, 5.10? It is the kernel used by the current "unstable" generic SD images.
 
-Thanks for sharing this!
-Indeed, this looks much less convoluted.
+HDMI output is working on my end flawlessly, but again HDMI output sometimes can fail with hardware-specific issues :/.
