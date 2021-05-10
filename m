@@ -1,29 +1,19 @@
-From: "davegallant" <davegallant@users.noreply.github.com>
+From: "AluisioASG" <AluisioASG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] awscli2: 2.1.35 -> 2.2.1
-Date: Mon, 10 May 2021 02:35:30 +0000
-Message-ID: <121643.rc629015973@nixpkgs.nixlore.dev>
-In-Reply-To: <121643.rc628785025@nixpkgs.nixlore.dev>
-References: <121643@nixpkgs.nixlore.dev> <121643.rc628785025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.markdown-it-py: 0.6.2 -> 1.0.0; python3Packages.jupytext: 1.11.0 -> 1.11.2
+Date: Mon, 10 May 2021 02:44:57 +0000
+Message-ID: <121648.c836090395@nixpkgs.nixlore.dev>
+In-Reply-To: <121648@nixpkgs.nixlore.dev>
+References: <121648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121643#discussion_r629015973
-X-GitHub-Login: davegallant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121648#issuecomment-836090395
+X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-> @@ -62,6 +69,17 @@ with py.pkgs; buildPythonApplication rec {
-> [...]
->  
-> +  checkPhase = ''
-> +    export PATH=$PATH:$out/bin
-> +
-> +    # Remove/Skip the following tests due to errors
-> +    rm tests/unit/customizations/history/test_history.py
-> +    rm tests/functional/kinesis/test_remove_operations.py
-> +    rm tests/functional/lex/test_remove_operations.py
+Well…
 
-An environment variable named [AWS_TEST_COMMAND](https://github.com/aws/aws-cli/blob/4320d3b57b9400d2cdbd7cd19dbb1a5c3d6166e3/awscli/testutils.py#L626) was left in allowing for overrides, which works nicely in nix.
+> The use of a sandbox requires that Nix is run as root (so you should use the “build users” feature to perform the actual builds under different users than root).
 
-All tests are passing now.
+So yes, it seems I've been building stuff without a sandbox while thinking otherwise. I'll turn it into a multi-user install so I can get the tests fixed and avoid this happening in the future.
