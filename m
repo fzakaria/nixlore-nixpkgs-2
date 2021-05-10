@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valentina: downgrade qt to 5.12
-Date: Mon, 10 May 2021 11:54:05 +0000
-Message-ID: <122211.c836603824@nixpkgs.nixlore.dev>
-In-Reply-To: <122211@nixpkgs.nixlore.dev>
-References: <122211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megacmd: 1.2.0 -> 1.4.0
+Date: Mon, 10 May 2021 11:55:10 +0000
+Message-ID: <122405.c836604992@nixpkgs.nixlore.dev>
+In-Reply-To: <122405@nixpkgs.nixlore.dev>
+References: <122405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122211#issuecomment-836603824
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122405#issuecomment-836604992
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @doronbehar I've tried to cherry-pick those commits, no luck; too much changes in between, those commits alone doesn't help.
+I've confirmed using the Wayback Machine that the link pointed to GPLv3 at time of creation.
 
-The upstream commits you referenced should be merged into their latest release - For instance https://gitlab.com/smart-pattern/valentina/-/blob/v0.7.46/src/libs/vlayout/vlayoutdef.h includes the `QPainterPath`. I'm rather positive you should be able to update the package with qt5.15, the current version in nixpkgs is 0.6.1 from 2 years ago.
+I'll look into #120705
