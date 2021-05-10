@@ -1,45 +1,32 @@
-From: "Andrew Brooks" <andrew.brooks@flightaware.com>
+From: "Andrew Brooks" <andrewgrantbrooks@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/34] tcl: fix TCLLIBPATH edge cases in tcl package hook
-Date: Mon, 10 May 2021 17:14:58 +0000
-Message-ID: <122472.patch.e22fe366afc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/34] poke: revise formatting
+Date: Mon, 10 May 2021 17:14:59 +0000
+Message-ID: <122472.patch.29c577c21835@nixpkgs.nixlore.dev>
 In-Reply-To: <122472@nixpkgs.nixlore.dev>
 References: <122472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122472/commits/e22fe366afc982c0e0e2af11d4f1a54a4a00035b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122472/commits/29c577c21835d0588aa346c6ebb84e90498ec6e0
 X-GitHub-Login: agbrooks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TCLLIBPATH was not actually extended if a package's path was a substring
-of a package already on the path. This commit fixes that behavior.
-
-Additionally, '--prefix' is now used in place of '--set', as the latter
-was found to break tkremind from the remind package.
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/interpreters/tcl/tcl-package-hook.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/poke/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/tcl/tcl-package-hook.sh b/pkgs/development/interpreters/tcl/tcl-package-hook.sh
-index 5f105e2fc7ea..261feda55af1 100644
---- a/pkgs/development/interpreters/tcl/tcl-package-hook.sh
-+++ b/pkgs/development/interpreters/tcl/tcl-package-hook.sh
-@@ -21,7 +21,7 @@ _addToTclLibPath() {
-     if [ -z "${TCLLIBPATH-}" ]; then
-         export TCLLIBPATH="$tclPkg"
-     else
--        if [[ "$TCLLIBPATH" != *"$tclPkg"* ]]; then
-+        if [[ "$TCLLIBPATH" != *"$tclPkg "* && "$TCLLIBPATH" != *"$tclPkg" ]]; then
-             export TCLLIBPATH="${TCLLIBPATH} $tclPkg"
-         fi
-     fi
-@@ -53,7 +53,7 @@ wrapTclBins() {
-     find "$tclBinsDir" -type f -executable -print |
-         while read -r someBin; do
-             echo "Adding TCLLIBPATH wrapper for $someBin"
--            wrapProgram "$someBin" --set TCLLIBPATH "$TCLLIBPATH"
-+            wrapProgram "$someBin" --prefix TCLLIBPATH ' ' "$TCLLIBPATH"
-         done
- }
+diff --git a/pkgs/applications/editors/poke/default.nix b/pkgs/applications/editors/poke/default.nix
+index 7f8a2fdaa7ac..64ecbaa92927 100644
+--- a/pkgs/applications/editors/poke/default.nix
++++ b/pkgs/applications/editors/poke/default.nix
+@@ -40,7 +40,7 @@ in stdenv.mkDerivation rec {
+   ] ++ lib.optional guiSupport makeWrapper;
  
+   buildInputs = [ boehmgc readline ]
+-  ++ lib.optionals guiSupport [tk tcl.tclPackageHook tcllib]
++  ++ lib.optionals guiSupport [ tk tcl.tclPackageHook tcllib ]
+   ++ lib.optional miSupport json_c
+   ++ lib.optional nbdSupport libnbd
+   ++ lib.optional textStylingSupport gettext
