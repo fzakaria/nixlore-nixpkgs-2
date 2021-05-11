@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: set version to a valid datetime string
-Date: Tue, 11 May 2021 21:33:55 +0000
-Message-ID: <121786.c839192080@nixpkgs.nixlore.dev>
-In-Reply-To: <121786@nixpkgs.nixlore.dev>
-References: <121786@nixpkgs.nixlore.dev>
+Subject: Re: emacsPackages.* creates internal packages
+Date: Tue, 11 May 2021 22:44:00 +0000
+Message-ID: <121631.c839247140@nixpkgs.nixlore.dev>
+In-Reply-To: <121631@nixpkgs.nixlore.dev>
+References: <121631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121786#issuecomment-839192080
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121631#issuecomment-839247140
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: :tada:
+Seems this was fixed in 0e566393426dd26deb51d502b911746bb8f13835. Thanks @terlar for the fix!
