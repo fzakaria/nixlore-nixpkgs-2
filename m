@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdeltachat: 1.54.0 -> 1.55.0
-Date: Tue, 11 May 2021 18:59:11 +0000
-Message-ID: <122612.c839005052@nixpkgs.nixlore.dev>
-In-Reply-To: <122612@nixpkgs.nixlore.dev>
-References: <122612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lorri: 1.4.0 -> 1.5.0
+Date: Tue, 11 May 2021 19:01:53 +0000
+Message-ID: <122615.c839009135@nixpkgs.nixlore.dev>
+In-Reply-To: <122615@nixpkgs.nixlore.dev>
+References: <122615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122612#issuecomment-839005052
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122615#issuecomment-839009135
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ehmry You could look into building `deltachat-electron` from source using this library.
+Result of `nixpkgs-review pr 122615` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- lorri
