@@ -1,27 +1,21 @@
-From: "ydlr" <ydlr@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] restore buildMix and its bootstrapper
-Date: Tue, 11 May 2021 03:20:15 +0000
-Message-ID: <122374.rc629818598@nixpkgs.nixlore.dev>
-In-Reply-To: <122374.rc629750404@nixpkgs.nixlore.dev>
-References: <122374@nixpkgs.nixlore.dev> <122374.rc629750404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: 1.20.6+k3s1 -> 1.21.0+k3s1
+Date: Tue, 11 May 2021 03:25:04 +0000
+Message-ID: <122514.c837721753@nixpkgs.nixlore.dev>
+In-Reply-To: <122514@nixpkgs.nixlore.dev>
+References: <122514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122374#discussion_r629818598
-X-GitHub-Login: ydlr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122514#issuecomment-837721753
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +      export MIX_HOME="$TEMPDIR/mix"
-> +      mix compile --no-deps-check
-> +      runHook postBuild
-> +    '';
-> +
-> +    installPhase = attrs.installPhase or ''
-> +      runHook preInstall
-> +      if [ -d "_build/shared" ]; then
+In the above irc messages, samueldr is spot on! The upstream packaging scripts removed their dependency on git if we just set the right DRONE_* environment variables.
 
-The only reason this if statement exists is to check if `mix compile` placed artifacts in "_build/shared" instead of "_build/$MIX_ENV". I don't think that should ever happen, so I'm inclined to agree that it can be removed. I want to test building a few packages first, though. Chesterton's Fence and what not.
+I've verified that we can remove `leaveDotGit` and get back to a deterministic build with that. I tested it with this diff on top of yours: https://github.com/euank/nixpkgs/commit/0631c3a8cca256a9d21563c11dcaf11f97337ec2
+
+If you want to add that on in this PR, that should take care of the hash mismatch you hit.
+
+I also verified the existing test (`nix-build nixos/tests/k3s.nix`) passes with this, so this version bump looks good to me!
