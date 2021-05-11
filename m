@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megacmd: 1.2.0 -> 1.4.0
-Date: Tue, 11 May 2021 07:57:13 +0000
-Message-ID: <122405.r656396123@nixpkgs.nixlore.dev>
-In-Reply-To: <122405@nixpkgs.nixlore.dev>
-References: <122405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.adafruit-platformdetect: 3.11.0 -> 3.13.0
+Date: Tue, 11 May 2021 08:02:13 +0000
+Message-ID: <122545.c838029837@nixpkgs.nixlore.dev>
+In-Reply-To: <122545@nixpkgs.nixlore.dev>
+References: <122545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122405#pullrequestreview-656396123
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122545#issuecomment-838029837
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't forget about @r-rmcgibbo's suggestion: `libtool` should probably be in `nativeBuildInputs`.
+Result of `nixpkgs-review pr 122545` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.adafruit-platformdetect
+- python39Packages.adafruit-platformdetect
