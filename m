@@ -1,26 +1,25 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixbitcoin" <nixbitcoin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Mix2nix support
-Date: Tue, 11 May 2021 11:12:30 +0000
-Message-ID: <122415.rc630071623@nixpkgs.nixlore.dev>
-In-Reply-To: <122415.rc629932128@nixpkgs.nixlore.dev>
-References: <122415@nixpkgs.nixlore.dev> <122415.rc629932128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xd: init at 0.4.0
+Date: Tue, 11 May 2021 11:22:08 +0000
+Message-ID: <122454.rc630077324@nixpkgs.nixlore.dev>
+In-Reply-To: <122454.rc630023529@nixpkgs.nixlore.dev>
+References: <122454@nixpkgs.nixlore.dev> <122454.rc630023529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122415#discussion_r630071623
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122454#discussion_r630077324
+X-GitHub-Login: nixbitcoin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/rebar3/rebar3-nix-bootstrap b/pkgs/development/tools/build-managers/rebar3/rebar3-nix-bootstrap
-> @@ -87,7 +87,7 @@ bootstrap_plugins(#data{plugins = Plugins}) ->
->  -spec bootstrap_libs(#data{}) -> ok.
->  bootstrap_libs(#data{erl_libs = ErlLibs}) ->
->      io:format("Bootstrapping dependent libraries~n"),
-> -    Target = "_build/default/lib/",
-> +    Target = "_checkout/default/lib/",
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7201,6 +7201,16 @@
+>      githubId = 16385648;
+>      name = "Niko Pavlinek";
+>    };
+> +  nixbitcoin = {
+> +    email = "nixbitcoin@i2pmail.org";
+> +    github = "nixbitcoin";
+> +    githubID = 45737139;
 
-Thanks a lot for your comment.
-That particular modification was wrong indeed.
-mix2nix labeled ssl_verify_fun as a mix dependency, where it should be compiled with rebar.
-building it with buildRebar3 makes everything work as intented.
+Fixed in 542e957965dd12bdf54ff9417a78b6dbfea616e7
