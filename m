@@ -1,25 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.applet-window-buttons: 0.8.1 -> 0.9.0
-Date: Tue, 11 May 2021 19:59:21 +0000
-Message-ID: <122611.c839083565@nixpkgs.nixlore.dev>
-In-Reply-To: <122611@nixpkgs.nixlore.dev>
-References: <122611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnonograms: init at 1.4.5
+Date: Tue, 11 May 2021 20:01:23 +0000
+Message-ID: <122625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122611#issuecomment-839083565
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122625
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122611` at 713a4510 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages marked as broken and skipped:
+###### Things done
 
-- libsForQt512.applet-window-buttons
-- libsForQt514.applet-window-buttons
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 packages built successfully:
-
-- index-fm
-- libsForQt5.applet-window-buttons (libsForQt515.applet-window-buttons ,plasma5Packages.applet-window-buttons)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122625
+base-commit: 979ac3960d14ff816bd364b0046949a182700755
