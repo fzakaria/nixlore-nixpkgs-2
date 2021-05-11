@@ -1,31 +1,34 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/top-level/python-packages.nix
-Date: Tue, 11 May 2021 09:43:24 +0000
-Message-ID: <122559.patch.edca5eb7ff6e@nixpkgs.nixlore.dev>
-In-Reply-To: <122559@nixpkgs.nixlore.dev>
-References: <122559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ledger-live-desktop: 2.24.0 -> 2.26.1
+Date: Tue, 11 May 2021 09:45:27 +0000
+Message-ID: <122560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122559/commits/edca5eb7ff6e4d5aba4500311c082f1bbcffa229
-X-GitHub-Login: davidtwco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122560
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2fdc7b8c5049..a7b3b9f62b0d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8647,7 +8647,7 @@ in {
- 
-   websockify = callPackage ../development/python-modules/websockify { };
- 
--  webssh = disabledIf (!isPy3k) (callPackage ../development/python-modules/webssh { });
-+  webssh = callPackage ../development/python-modules/webssh { };
- 
-   webtest = callPackage ../development/python-modules/webtest { };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/marvin opt-in
+/status needs_reviewer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122560
+base-commit: 5f86a5de278d63cf65b5637745c78cea43b3163a
