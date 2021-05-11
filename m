@@ -1,41 +1,21 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sage: 9.3rc4 -> 9.3
-Date: Tue, 11 May 2021 16:59:19 +0000
-Message-ID: <122592.c838830554@nixpkgs.nixlore.dev>
-In-Reply-To: <122592@nixpkgs.nixlore.dev>
-References: <122592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sway: Extend the default configuration for NixOS
+Date: Tue, 11 May 2021 17:04:40 +0000
+Message-ID: <122605.c838837774@nixpkgs.nixlore.dev>
+In-Reply-To: <122605@nixpkgs.nixlore.dev>
+References: <122605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122592#issuecomment-838830554
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122605#issuecomment-838837774
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122592` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  23 packages built:
-
-- eclib
-- gap
-- gap-full
-- gap-minimal
-- giac
-- giac-with-xcas
-- gp2c
-- lcalc
-- pari
-- polymake
-- pynac
-- python38Packages.cypari2
-- python38Packages.cysignals
-- python38Packages.fpylll
-- python38Packages.pplpy
-- python39Packages.cypari2
-- python39Packages.cysignals
-- python39Packages.fpylll
-- python39Packages.pplpy
-- sage (sagemath)
-- sageWithDoc
-- singular
-- sympow
+Some resources regarding this:
+- Motivation: https://github.com/NixOS/nixpkgs/issues/119445#issuecomment-820507505
+- Related Sway issue: https://github.com/swaywm/sway/issues/5732
+- Sway wiki: https://github.com/swaywm/sway/wiki#gtk-applications-take-20-seconds-to-start
+- Arch Linux: https://github.com/archlinux/svntogit-community/blob/66721051a7e529a909927df2e7d61f27ac127d58/trunk/50-systemd-user.conf
+  - Discussion: https://bugs.archlinux.org/task/63021
+- systemd's generic equivalent for X11: https://github.com/systemd/systemd/blob/dfc637d0ff756889e8e5b7cb4ec991eb06069aa1/xorg/50-systemd-user.sh
