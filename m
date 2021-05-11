@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jackett: 0.17.1027 -> 0.18.15
-Date: Tue, 11 May 2021 05:22:33 +0000
-Message-ID: <122534.patch.9e5a202a03ba@nixpkgs.nixlore.dev>
-In-Reply-To: <122534@nixpkgs.nixlore.dev>
-References: <122534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] restore buildMix and its bootstrapper
+Date: Tue, 11 May 2021 05:23:52 +0000
+Message-ID: <122374.rc629854047@nixpkgs.nixlore.dev>
+In-Reply-To: <122374.rc629776977@nixpkgs.nixlore.dev>
+References: <122374@nixpkgs.nixlore.dev> <122374.rc629776977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122534/commits/9e5a202a03ba6f1713909362902a76f5254b756f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122374#discussion_r629854047
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jackett/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +
+> +    setupHook = attrs.setupHook or
+> +      writeText "setupHook.sh" ''
+> +        addToSearchPath ERL_LIBS "$1/lib/erlang/lib"
+> +      '';
+> +
+> +    inherit buildInputs;
+> +    propagatedBuildInputs = [ hex elixir ] ++ beamDeps;
 
-diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-index 6a839351da42..dcb3ed7a25a9 100644
---- a/pkgs/servers/jackett/default.nix
-+++ b/pkgs/servers/jackett/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jackett";
--  version = "0.17.1027";
-+  version = "0.18.15";
- 
-   src = fetchurl {
-     url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.Mono.tar.gz";
--    sha256 = "sha256:1kmi4f1ghx82rfd8y4laggg8cs9apnhcdkakfi0mah7hqcnqmhm3";
-+    sha256 = "sha256-z2xmF4FIv+z7ybPE7b8ZeC1+jlFi2H2J7HT09Bqyyhs=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+I want to propose the change here
+```
+buildInputs = buildInputs ++ [ hex elixir ]
+propagatedBuildInputs = beamdeps;
+```
+
+regardless of the symlinks, I don't think we want to have elixir and hex in propagated build inputs.
