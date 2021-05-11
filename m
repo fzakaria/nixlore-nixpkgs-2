@@ -1,35 +1,44 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aioasuswrt: 1.3.3 -> 1.3.4
-Date: Tue, 11 May 2021 13:02:10 +0000
-Message-ID: <122579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aioasuswrt: 1.3.3 -> 1.3.4
+Date: Tue, 11 May 2021 13:02:11 +0000
+Message-ID: <122579.patch.ea855f0a87f0@nixpkgs.nixlore.dev>
+In-Reply-To: <122579@nixpkgs.nixlore.dev>
+References: <122579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122579/commits/ea855f0a87f0e4a0f9bbfa40d60ae0aaf911eb3a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.3.4
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/50414
-- Target Home Assistant release: current, only dependency update no changes
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122579
-base-commit: d40c505e1da58a499f733876e57dcddb44222e9e
+ pkgs/development/python-modules/aioasuswrt/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioasuswrt/default.nix b/pkgs/development/python-modules/aioasuswrt/default.nix
+index edd2796eca48..a6bd79e80ef1 100644
+--- a/pkgs/development/python-modules/aioasuswrt/default.nix
++++ b/pkgs/development/python-modules/aioasuswrt/default.nix
+@@ -9,18 +9,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioasuswrt";
+-  version = "1.3.3";
++  version = "1.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "kennedyshead";
+     repo = pname;
+-    rev = "V${version}";
+-    sha256 = "1h1qwc7szgrcwiz4q6x4mlf26is20lj1ds5rcb9i611j26656v6d";
++    rev = version;
++    sha256 = "101d76zarvilzfmcy8n3bjqzyars8hsjzr0zc80d4rngv4vhrki1";
+   };
+ 
+   postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "cryptography==3.3.2" "cryptography"
+     substituteInPlace setup.cfg \
+       --replace "--cov-report html" "" \
+       --replace "--cov-report term-missing" ""
