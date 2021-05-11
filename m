@@ -1,21 +1,24 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: Add defaultText for 'boot.zfs.package'-option
-Date: Tue, 11 May 2021 08:59:16 +0000
-Message-ID: <122002.c838109242@nixpkgs.nixlore.dev>
-In-Reply-To: <122002@nixpkgs.nixlore.dev>
-References: <122002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ferdi: 5.5.0 -> 5.6.0-beta.5
+Date: Tue, 11 May 2021 09:02:53 +0000
+Message-ID: <122025.r656461899@nixpkgs.nixlore.dev>
+In-Reply-To: <122025@nixpkgs.nixlore.dev>
+References: <122025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122002#issuecomment-838109242
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122025#pullrequestreview-656461899
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Approved.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+Result of `nixpkgs-review pr 122025` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
----
+  2 packages built:
 
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+- ferdi
+- franz
+
+Reviewed-by: davidtwco <davidtwco@users.noreply.github.com>
