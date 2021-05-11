@@ -1,27 +1,23 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchpatch: missing documentation
-Date: Tue, 11 May 2021 06:19:08 +0000
-Message-ID: <122538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_5_12: init at 5.12.2
+Date: Tue, 11 May 2021 06:20:28 +0000
+Message-ID: <122438.r656319442@nixpkgs.nixlore.dev>
+In-Reply-To: <122438@nixpkgs.nixlore.dev>
+References: <122438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122538
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122438#pullrequestreview-656319442
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently debugging a failing fetchpatch and noticing that none of the optional arguments like `extraPrefix` or `excludes` are documented.
+Approved.
 
-**Notify maintainers**
+Change looks good
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: 
-  - fetchpatch
-# a list of nixos modules affected by the problem
-module:
-```
+Builds, works
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/122538
+I'm using the kernel the last hours. It seem more stable than previous versions.
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
