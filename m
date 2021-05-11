@@ -1,15 +1,17 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evans: init at 0.9.3
-Date: Tue, 11 May 2021 14:50:43 +0000
-Message-ID: <122584.c838614312@nixpkgs.nixlore.dev>
-In-Reply-To: <122584@nixpkgs.nixlore.dev>
-References: <122584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firmware-linux-nonfree: 2021-03-15 -> 2021-05-11
+Date: Tue, 11 May 2021 14:54:22 +0000
+Message-ID: <122583.c838620915@nixpkgs.nixlore.dev>
+In-Reply-To: <122583@nixpkgs.nixlore.dev>
+References: <122583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122584#issuecomment-838614312
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122583#issuecomment-838620915
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built it and run the repl, it works.
+> I have no idea how to produce SRI hashes.
+
+`nix hash to-sri`
