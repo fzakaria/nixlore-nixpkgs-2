@@ -1,34 +1,38 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] 0verkill: fix darwin build
-Date: Tue, 11 May 2021 23:26:51 +0000
-Message-ID: <122657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] 0verkill: fix darwin build
+Date: Tue, 11 May 2021 23:26:52 +0000
+Message-ID: <122657.patch.9b03a74fb536@nixpkgs.nixlore.dev>
+In-Reply-To: <122657@nixpkgs.nixlore.dev>
+References: <122657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122657/commits/9b03a74fb5366e5b4153a0870c6ecbd97ae7f2f2
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-cc: @NixOS/nixos-release-managers
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122657
-base-commit: acd49fab8ece11a89ef8ee49903e1cd7bb50f4b7
+ pkgs/games/0verkill/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/0verkill/default.nix b/pkgs/games/0verkill/default.nix
+index 69a371f09d9f..fa654832e2e2 100644
+--- a/pkgs/games/0verkill/default.nix
++++ b/pkgs/games/0verkill/default.nix
+@@ -1,5 +1,5 @@
+ { lib
+-, stdenv
++, gccStdenv
+ , fetchFromGitHub
+ , autoreconfHook
+ , xorgproto
+@@ -7,7 +7,7 @@
+ , libXpm
+ }:
+ 
+-stdenv.mkDerivation rec {
++gccStdenv.mkDerivation rec {
+   pname = "0verkill";
+   version = "unstable-2011-01-13";
+ 
