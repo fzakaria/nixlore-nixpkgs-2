@@ -1,15 +1,15 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watson: 2.0.0 -> 2.0.1
-Date: Tue, 11 May 2021 19:23:58 +0000
-Message-ID: <122620.c839040986@nixpkgs.nixlore.dev>
-In-Reply-To: <122620@nixpkgs.nixlore.dev>
-References: <122620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: Set XDG_CURRENT_DESKTOP=sway
+Date: Tue, 11 May 2021 19:25:47 +0000
+Message-ID: <122602.merged.1620761147@nixpkgs.nixlore.dev>
+In-Reply-To: <122602@nixpkgs.nixlore.dev>
+References: <122602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122620#issuecomment-839040986
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122602
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds and works, LGTM
+Merged into master as d4a651f448258c5df7b373557348b6f73203595b.
