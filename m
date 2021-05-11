@@ -1,45 +1,44 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flint: fix build on darwin
-Date: Tue, 11 May 2021 16:57:22 +0000
-Message-ID: <122604.patch.bae8a2bedcc9@nixpkgs.nixlore.dev>
-In-Reply-To: <122604@nixpkgs.nixlore.dev>
-References: <122604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/sway: Extend the default configuration for NixOS
+Date: Tue, 11 May 2021 16:59:12 +0000
+Message-ID: <122605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122604/commits/bae8a2bedcc943f99ad8a5288a6fd18364645b84
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122605
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/flint/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+The default config.in template contains
+"include @sysconfdir@/sway/config.d/*" but we've dropped it to better
+support non-NixOS (which seems like a mistake in retrospect).
+This restores that behaviour and extends the default configuration via
+nixos.conf to fix #119445.
 
-diff --git a/pkgs/development/libraries/flint/default.nix b/pkgs/development/libraries/flint/default.nix
-index 0adaa2fe5e74..475428167060 100644
---- a/pkgs/development/libraries/flint/default.nix
-+++ b/pkgs/development/libraries/flint/default.nix
-@@ -13,10 +13,12 @@ assert withBlas -> openblas != null && blas.implementation == "openblas" && lapa
- stdenv.mkDerivation rec {
-   pname = "flint";
-   version = "2.7.1";
-+
-   src = fetchurl {
-     url = "http://www.flintlib.org/flint-${version}.tar.gz";
-     sha256 = "07j8r96kdzp19cy3a5yvpjxf90mkd6103yr2n42qmpv7mgcjyvhq";
-   };
-+
-   buildInputs = [
-     gmp
-     mpir
-@@ -37,9 +39,6 @@ stdenv.mkDerivation rec {
-     "--with-blas=${openblas}"
-   ];
- 
--  # issues with ntl -- https://github.com/wbhart/flint2/issues/487
--  NIX_CXXSTDLIB_COMPILE = "-std=c++11";
--
-   doCheck = true;
-   meta = {
-     inherit version;
+Note: The security configurations (security.d) where dropped entirely
+(but maybe they'll return).
+
+###### Motivation for this change
+
+Note: This is currently just an idea/draft and I haven't tested it yet. Unfortunately it's somewhat hacky so an alternative would be to drop our support to easily use our Sway package outside of NixOS (we could ask around if anyone uses that and if it even works as expected).
+
+TODOs: Extend the NixOS VM test for Sway to test pinentry (maybe an optional test/extension if this causes too many rebuilds when testing changes to core packages).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122605
+base-commit: bd538554801f61fb94ece45925e485c13775f9f4
