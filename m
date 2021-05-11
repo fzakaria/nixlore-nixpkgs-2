@@ -1,33 +1,45 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flint: fix build on darwin
-Date: Tue, 11 May 2021 16:57:21 +0000
-Message-ID: <122604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flint: fix build on darwin
+Date: Tue, 11 May 2021 16:57:22 +0000
+Message-ID: <122604.patch.bae8a2bedcc9@nixpkgs.nixlore.dev>
+In-Reply-To: <122604@nixpkgs.nixlore.dev>
+References: <122604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122604/commits/bae8a2bedcc943f99ad8a5288a6fd18364645b84
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/122593#issuecomment-838786418
-the particular flag that was being breaks darwin and is no longer necessary on linux, because the PR that fixed the underlying issue has already been merged into this release of flint, cc @timokau.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122604
-base-commit: bd538554801f61fb94ece45925e485c13775f9f4
+ pkgs/development/libraries/flint/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/flint/default.nix b/pkgs/development/libraries/flint/default.nix
+index 0adaa2fe5e74..475428167060 100644
+--- a/pkgs/development/libraries/flint/default.nix
++++ b/pkgs/development/libraries/flint/default.nix
+@@ -13,10 +13,12 @@ assert withBlas -> openblas != null && blas.implementation == "openblas" && lapa
+ stdenv.mkDerivation rec {
+   pname = "flint";
+   version = "2.7.1";
++
+   src = fetchurl {
+     url = "http://www.flintlib.org/flint-${version}.tar.gz";
+     sha256 = "07j8r96kdzp19cy3a5yvpjxf90mkd6103yr2n42qmpv7mgcjyvhq";
+   };
++
+   buildInputs = [
+     gmp
+     mpir
+@@ -37,9 +39,6 @@ stdenv.mkDerivation rec {
+     "--with-blas=${openblas}"
+   ];
+ 
+-  # issues with ntl -- https://github.com/wbhart/flint2/issues/487
+-  NIX_CXXSTDLIB_COMPILE = "-std=c++11";
+-
+   doCheck = true;
+   meta = {
+     inherit version;
