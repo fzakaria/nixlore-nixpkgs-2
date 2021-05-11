@@ -1,35 +1,27 @@
-From: "iosmanthus" <iosmanthus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions: remote-ssh acquires user's home directory from `$HOME`
-Date: Tue, 11 May 2021 15:22:25 +0000
-Message-ID: <122595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: remove unzip where not needed
+Date: Tue, 11 May 2021 15:22:26 +0000
+Message-ID: <122580.rc630278529@nixpkgs.nixlore.dev>
+In-Reply-To: <122580.r656866482@nixpkgs.nixlore.dev>
+References: <122580@nixpkgs.nixlore.dev> <122580.r656866482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122595
-X-GitHub-Login: iosmanthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122580#discussion_r630278529
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: iosmanthus <myosmanthustree@gmail.com>
+> diff --git a/pkgs/applications/office/ib/controller/default.nix b/pkgs/applications/office/ib/controller/default.nix
+> @@ -1,12 +1,14 @@
+> [...]
+> -  src = fetchurl {
+> -    url = "https://github.com/ib-controller/ib-controller/archive/${version}.tar.gz";
+> -    sha256 = "17a8bcgg9z3b4y38k035hm2lgvhmf8srlz59c7n2q3fdw2i95i68";
+> +  src = fetchFromGitHub {
+> +    owner = "ib-controller";
+> +    repo = "ib-controller";
+> +    rev = version;
+> +    sha256 = "17a8bcgg9z3b4y38k035hm2lgvhmf8srlz59c7n2q3f0w2i95i68";
 
-###### Motivation for this change
-
-`vscode-extensions.ms-vscode-remote.remote-ssh` won't work while I try to login to a NixOS host as a root user. (homed in `/root`). This patch fixes the home mismatch while enabled `userLocalExtensions` in `vscode-extensions.ms-vscode-remote.remote-ssh` via `$HOME`
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/122595
-base-commit: c14ea7e2ddc93c32d05aeb41f4f75e38896bc3d2
+Thats unrelated.
