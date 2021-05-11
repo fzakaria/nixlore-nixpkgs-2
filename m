@@ -1,10 +1,12 @@
-From: "tollb" <tollb@users.noreply.github.com>
+From: "Bruce Toll" <4109762+tollb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geos: remove unnecessary python dependency
-Date: Tue, 11 May 2021 19:16:54 +0000
-Message-ID: <122623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geos: remove unnecessary python dependency
+Date: Tue, 11 May 2021 19:16:55 +0000
+Message-ID: <122623.patch.9c85535bc7d5@nixpkgs.nixlore.dev>
+In-Reply-To: <122623@nixpkgs.nixlore.dev>
+References: <122623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122623/commits/9c85535bc7d560d9180bebb33e6474d5ddb90953
 X-GitHub-Login: tollb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,27 +15,26 @@ Content-Transfer-Encoding: 8bit
 The python bindings were removed in versions starting with 3.9.0.
 
 See: https://git.osgeo.org/gitea/geos/geos/pulls/111
-
-###### Motivation for this change
-
-Reduce closure size.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@fabaff
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122623
-base-commit: 1e14061a828a3c3bc9354e7c22f193166ec66f22
+ pkgs/development/libraries/geos/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/geos/default.nix b/pkgs/development/libraries/geos/default.nix
+index 19b03eb620ce..355e9e5f07ff 100644
+--- a/pkgs/development/libraries/geos/default.nix
++++ b/pkgs/development/libraries/geos/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, python }:
++{ lib, stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "geos";
+@@ -11,8 +11,6 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  buildInputs = [ python ];
+-
+   # https://trac.osgeo.org/geos/ticket/993
+   configureFlags = lib.optional stdenv.isAarch32 "--disable-inline";
+ 
