@@ -1,36 +1,37 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agate: fix darwin build
-Date: Tue, 11 May 2021 18:32:02 +0000
-Message-ID: <122614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agate: fix darwin build
+Date: Tue, 11 May 2021 18:32:03 +0000
+Message-ID: <122614.patch.c16bc8043287@nixpkgs.nixlore.dev>
+In-Reply-To: <122614@nixpkgs.nixlore.dev>
+References: <122614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122614/commits/c16bc8043287461f75f96ef0326ca96f740174d4
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-
-Hydra failure: https://hydra.nixos.org/build/141680032/nixlog/1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122614
-base-commit: 010661db264f408da24cef0601ea812f51b1a3a0
+ pkgs/servers/gemini/agate/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/gemini/agate/default.nix b/pkgs/servers/gemini/agate/default.nix
+index b41153caeb81..953087721652 100644
+--- a/pkgs/servers/gemini/agate/default.nix
++++ b/pkgs/servers/gemini/agate/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, rustPlatform, Security }:
++{ lib, stdenv, fetchFromGitHub, rustPlatform, libiconv, Security }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "agate";
+@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "sha256-EOxklOiazxhhIIv6c+N4uuItY/oFMAG0r/ATZ3Anlko=";
+ 
+-  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
++  buildInputs = lib.optionals stdenv.isDarwin [ libiconv Security ];
+ 
+   checkFlags = [
+     # Username and Password use the same ports and causes collision
