@@ -1,15 +1,34 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agi: 1.1.0-dev-20210506 -> 1.1.0-dev-20210507
-Date: Tue, 11 May 2021 01:02:34 +0000
-Message-ID: <122509.merged.1620694954@nixpkgs.nixlore.dev>
-In-Reply-To: <122509@nixpkgs.nixlore.dev>
-References: <122509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xplr: add libiconv as dependency when on darwin
+Date: Tue, 11 May 2021 01:02:40 +0000
+Message-ID: <122515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122509
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122515
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f48661fbbeb6c8a78fc3c350838b1839b7a817ba.
+###### Motivation for this change
+ZHF: #122042
+
+https://hydra.nixos.org/build/142850033/nixlog/3
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122515
+base-commit: d67b19f2237477a59503f58b69c5c704f55a0837
