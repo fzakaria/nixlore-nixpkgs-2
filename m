@@ -1,21 +1,27 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "ydlr" <ydlr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.20.6+k3s1 -> 1.21.0+k3s1
-Date: Tue, 11 May 2021 03:25:04 +0000
-Message-ID: <122514.c837721753@nixpkgs.nixlore.dev>
-In-Reply-To: <122514@nixpkgs.nixlore.dev>
-References: <122514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] restore buildMix and its bootstrapper
+Date: Tue, 11 May 2021 03:28:14 +0000
+Message-ID: <122374.rc629820828@nixpkgs.nixlore.dev>
+In-Reply-To: <122374.rc629762739@nixpkgs.nixlore.dev>
+References: <122374@nixpkgs.nixlore.dev> <122374.rc629762739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122514#issuecomment-837721753
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122374#discussion_r629820828
+X-GitHub-Login: ydlr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the above irc messages, samueldr is spot on! The upstream packaging scripts removed their dependency on git if we just set the right DRONE_* environment variables.
+> diff --git a/pkgs/development/beam-modules/mix-bootstrap b/pkgs/development/beam-modules/mix-bootstrap
+> @@ -0,0 +1,110 @@
+> [...]
+> +
+> +main(Args) ->
+> +    {ok, RequiredData} = gather_required_data_from_the_environment(Args),
+> +    ok = bootstrap_libs(RequiredData).
+> +
+> +%% @doc
+> +%% This takes an app name in the standard OTP <name>-<version> format
+> +%% and returns just the app name. Why? Because rebar doesn't
 
-I've verified that we can remove `leaveDotGit` and get back to a deterministic build with that. I tested it with this diff on top of yours: https://github.com/euank/nixpkgs/commit/0631c3a8cca256a9d21563c11dcaf11f97337ec2
-
-If you want to add that on in this PR, that should take care of the hash mismatch you hit.
-
-I also verified the existing test (`nix-build nixos/tests/k3s.nix`) passes with this, so this version bump looks good to me!
+The function is definitely copied from the rebar3 bootstrap script. The only question is if it applies to any elixir packages. My intuition is that it probably does. I will try to hunt down an example. If I can't, then this can be deleted.
