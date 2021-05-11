@@ -1,17 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: Add eff.org mirror
-Date: Tue, 11 May 2021 13:54:51 +0000
-Message-ID: <122585.r656738844@nixpkgs.nixlore.dev>
-In-Reply-To: <122585@nixpkgs.nixlore.dev>
-References: <122585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell-generic-builder: disable static PIE
+Date: Tue, 11 May 2021 13:57:08 +0000
+Message-ID: <122586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122585#pullrequestreview-656738844
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122586
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+This fix the error
+```
+ld: -r and -pie may not be used together
+```
+when building static haskell packages using the `pkgsStatic` overlay.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via `pkgsStatic.haskellPackages.random`
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122586
+base-commit: 15fe3cb44956060b4143b0a122a50f76db5d930b
