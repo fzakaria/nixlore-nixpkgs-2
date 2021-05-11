@@ -1,15 +1,27 @@
-From: "bb2020" <bb2020@users.noreply.github.com>
+From: "babbaj" <babbaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/alsa: added sound.hdaJackRetask option
-Date: Tue, 11 May 2021 20:51:53 +0000
-Message-ID: <122497.c839157024@nixpkgs.nixlore.dev>
-In-Reply-To: <122497@nixpkgs.nixlore.dev>
-References: <122497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gb-backup: 2021-03-06 -> 2021-04-07
+Date: Tue, 11 May 2021 20:58:06 +0000
+Message-ID: <122292.rc630536136@nixpkgs.nixlore.dev>
+In-Reply-To: <122292.rc629538990@nixpkgs.nixlore.dev>
+References: <122292@nixpkgs.nixlore.dev> <122292.rc629538990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122497#issuecomment-839157024
-X-GitHub-Login: bb2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122292#discussion_r630536136
+X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about using `hardware.firmware` or adding a `udev` rule to echo necessary kernel module parameter right after device creation?
+> diff --git a/pkgs/tools/backup/gamerbackup/default.nix b/pkgs/tools/backup/gamerbackup/default.nix
+> @@ -1,24 +1,28 @@
+> [...]
+> +    rev = "904813bf0bbce048af5795618d58c0b1953f9ff8";
+> +    sha256 = "111jrcv4x38sc19xha5q3pd2297s13qh1maa7sa1k09hgypvgsxf";
+>    };
+>  
+>    vendorSha256 = "0m2aa6p04b4fs7zncar1mlykc94pp527phv71cdsbx58jgsm1jnx";
+>  
+> -  buildInputs = [ lepton ];
+> +  nativeBuildInputs = [ makeWrapper lepton ];
+
+should be fixed now
