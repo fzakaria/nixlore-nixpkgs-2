@@ -1,26 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [ZHF] perlPackages.TextBibTeX: use lib instead of lib64 on aarch64
+Subject: [PATCH 1/1] libsForQt5.drumstick: 2.1.1 -> 2.2.0
 Date: Tue, 11 May 2021 11:39:10 +0000
-Message-ID: <122567.rc630087659@nixpkgs.nixlore.dev>
-In-Reply-To: <122567.patch.7f82ff1f5b4a@nixpkgs.nixlore.dev>
-References: <122567@nixpkgs.nixlore.dev> <122567.patch.7f82ff1f5b4a@nixpkgs.nixlore.dev>
+Message-ID: <122570.patch.9c78f4d8eb8b@nixpkgs.nixlore.dev>
+In-Reply-To: <122570@nixpkgs.nixlore.dev>
+References: <122570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122567#discussion_r630087659
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122570/commits/9c78f4d8eb8bf6ce43c29948d948ec55cfaaa78a
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -21802,7 +21802,10 @@ let
->        description = "Interface to read and parse BibTeX files";
->        license = with lib.licenses; [ artistic1 gpl1Plus ];
->      };
-> -  };
-> +  } // lib.optionalAttrs stdenv.isAarch64 {
-> +    # libbtparse.so: cannot open shared object file (aarch64 only)
-> +    patches = [ ../development/perl-modules/TextBibTeX-use-lib-on-aarch64.patch ];
-> +  });
+---
+ pkgs/development/libraries/drumstick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Please do not apply this patch conditionally. It does not break amd64 and would only bit rot over time.
+diff --git a/pkgs/development/libraries/drumstick/default.nix b/pkgs/development/libraries/drumstick/default.nix
+index e101da352244..d835606b7c86 100644
+--- a/pkgs/development/libraries/drumstick/default.nix
++++ b/pkgs/development/libraries/drumstick/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "drumstick";
+-  version = "2.1.1";
++  version = "2.2.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/drumstick/${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "06lz4kzpgg5lalcjb14pi35jxca5f4j6ckqf6mdxs1k42dfhjpjp";
++    sha256 = "sha256-Ytus/kgL2Bs0vRQGROoJO9eO6lajOSaQLVjwsF4YypY=";
+   };
+ 
+   patches = [
