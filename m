@@ -1,17 +1,24 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] auditwheel: init at 4.0.0
-Date: Tue, 11 May 2021 17:49:32 +0000
-Message-ID: <122607.c838903106@nixpkgs.nixlore.dev>
-In-Reply-To: <122607@nixpkgs.nixlore.dev>
-References: <122607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bomutils: fix darwin build
+Date: Tue, 11 May 2021 17:52:35 +0000
+Message-ID: <122591.rc630402070@nixpkgs.nixlore.dev>
+In-Reply-To: <122591.rc630261342@nixpkgs.nixlore.dev>
+References: <122591@nixpkgs.nixlore.dev> <122591.rc630261342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122607#issuecomment-838903106
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122591#discussion_r630402070
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  How can you know the absolute path of the shared object before the wheel is installed? What if you install inside a venv?
+> diff --git a/pkgs/tools/archivers/bomutils/default.nix b/pkgs/tools/archivers/bomutils/default.nix
+> @@ -13,7 +13,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "1i7nhbq1fcbrjwfg64znz8p4l7662f7qz2l6xcvwd5z93dnmgmdr";
+>    };
+>  
+> -  makeFlags = [ "PREFIX=$(out)" ];
+> +  makeFlags = [ "PREFIX=$(out)" ]
+> +    ++ lib.optional stdenv.isDarwin "CXX=clang++";
 
-It's based on relative paths (rpath with '$ORIGIN').
+Did a quick test on mac and linux, and looks good. 👍
