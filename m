@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use fetchFromGitHub when possible
-Date: Tue, 11 May 2021 15:06:05 +0000
-Message-ID: <122582.c838643856@nixpkgs.nixlore.dev>
-In-Reply-To: <122582@nixpkgs.nixlore.dev>
-References: <122582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sage: 9.3rc4 -> 9.3
+Date: Tue, 11 May 2021 15:09:17 +0000
+Message-ID: <122592.c838648807@nixpkgs.nixlore.dev>
+In-Reply-To: <122592@nixpkgs.nixlore.dev>
+References: <122592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122582#issuecomment-838643856
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122592#issuecomment-838648807
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverting change to diod.
+Related: The eclib update patch has stabilized too, even if it hasn't been merged yet. Should we pull that in as well? My main motivation for doing `pari` first is that I believe there are many standalone PARI/GP users so it's a bit unfair to them to ship NixOS 21.05 with an outdated version.
