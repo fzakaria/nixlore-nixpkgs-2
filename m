@@ -1,32 +1,35 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vips: fix darwin
-Date: Tue, 11 May 2021 21:12:25 +0000
-Message-ID: <122636.c839174434@nixpkgs.nixlore.dev>
-In-Reply-To: <122636@nixpkgs.nixlore.dev>
-References: <122636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiProlog: fix darwin build
+Date: Tue, 11 May 2021 21:15:58 +0000
+Message-ID: <122622.c839177636@nixpkgs.nixlore.dev>
+In-Reply-To: <122622@nixpkgs.nixlore.dev>
+References: <122622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122636#issuecomment-839174434
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122622#issuecomment-839177636
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Progress
+Result of `nixpkgs-review pr 122622` at 3cf4c5d0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 122636` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+  5 packages built successfully:
 
-  1 package failed to build:
+- ape
+- apeClex
+- pakcs
+- swiProlog
+- swiPrologWithGui
 
-- joplin
+--------
 
-  8 packages built:
+Result of `nixpkgs-review pr 122622` at 3cf4c5d0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- imgproxy
-- nip2
-- python38Packages.pyvips
-- python39Packages.pyvips
-- rubyPackages.ruby-vips
-- rubyPackages_2_7.ruby-vips
-- rubyPackages_3_0.ruby-vips
-- vips
+  5 packages built successfully:
+
+- ape
+- apeClex
+- pakcs
+- swiProlog
+- swiPrologWithGui
