@@ -1,37 +1,33 @@
-From: "fortuneteller2k" <lythe1107@gmail.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xplr: add libiconv as dependency when on darwin
-Date: Tue, 11 May 2021 01:02:41 +0000
-Message-ID: <122515.patch.9fea194ecda0@nixpkgs.nixlore.dev>
-In-Reply-To: <122515@nixpkgs.nixlore.dev>
-References: <122515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: enable debugpy tests
+Date: Tue, 11 May 2021 01:03:02 +0000
+Message-ID: <122419.c837580628@nixpkgs.nixlore.dev>
+In-Reply-To: <122419@nixpkgs.nixlore.dev>
+References: <122419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122515/commits/9fea194ecda04ce4a4d3f0d86f12f8e5337706d7
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122419#issuecomment-837580628
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xplr/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> @MetaDark Can you look into the eval error?
 
-diff --git a/pkgs/applications/misc/xplr/default.nix b/pkgs/applications/misc/xplr/default.nix
-index 1bc02e8952eb..f32aa8456e2a 100644
---- a/pkgs/applications/misc/xplr/default.nix
-+++ b/pkgs/applications/misc/xplr/default.nix
-@@ -1,4 +1,4 @@
--{ lib, rustPlatform, fetchFromGitHub }:
-+{ lib, stdenv, rustPlatform, fetchFromGitHub, libiconv }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "xplr";
-@@ -11,6 +11,8 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "00kmmdwwf9cll25bkszgin2021ggf9b28jlcpicin5kgw4iwlhkj";
-   };
- 
-+  buildInputs = lib.optional stdenv.isDarwin libiconv;
-+
-   cargoSha256 = "1j43vwb885h355wdmjijz1qpkqn1dmb93hwi6vc035vkbbxs1g4r";
- 
-   meta = with lib; {
+Hmm, that's weird, it's trying to evaluate the `aarch64-linux` build when it isn't listed as a supported platform. It's specifically failing to evaluate the `pydevd_attach_to_process` compile args for that target because they're not defined:
+
+```nix
+  # Remove pre-compiled "attach" libraries and recompile for host platform
+  # Compile flags taken from linux_and_mac/compile_linux.sh & linux_and_mac/compile_mac.sh
+  preBuild = ''(
+    set -x
+    cd src/debugpy/_vendored/pydevd/pydevd_attach_to_process
+    rm *.so *.dylib *.dll *.exe *.pdb
+    ${stdenv.cc}/bin/c++ linux_and_mac/attach.cpp -Ilinux_and_mac -fPIC -nostartfiles ${{
+      "x86_64-linux"  = "-shared -m64 -o attach_linux_amd64.so";
+      "i686-linux"    = "-shared -m32 -o attach_linux_x86.so";
+      "x86_64-darwin" = "-std=c++11 -lc -D_REENTRANT -dynamiclib -arch x86_64 -o attach_x86_64.dylib";
+      "i686-darwin"   = "-std=c++11 -lc -D_REENTRANT -dynamiclib -arch i386 -o attach_x86.dylib";
+    }.${stdenv.hostPlatform.system}}
+  )'';
+```
