@@ -1,40 +1,27 @@
-From: "Bruce Toll" <4109762+tollb@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geos: remove unnecessary python dependency
-Date: Tue, 11 May 2021 19:16:55 +0000
-Message-ID: <122623.patch.9c85535bc7d5@nixpkgs.nixlore.dev>
-In-Reply-To: <122623@nixpkgs.nixlore.dev>
-References: <122623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sage: 9.3rc4 -> 9.3
+Date: Tue, 11 May 2021 19:17:49 +0000
+Message-ID: <122592.rc630455660@nixpkgs.nixlore.dev>
+In-Reply-To: <122592.patch.b413d3570a93@nixpkgs.nixlore.dev>
+References: <122592@nixpkgs.nixlore.dev> <122592.patch.b413d3570a93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122623/commits/9c85535bc7d560d9180bebb33e6474d5ddb90953
-X-GitHub-Login: tollb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122592#discussion_r630455660
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The python bindings were removed in versions starting with 3.9.0.
+> diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
+> @@ -78,6 +78,20 @@ stdenv.mkDerivation rec {
+> [...]
+> +    # instead of a single diff, and some commits from the pari update
+> +    # branch are already in 9.3.rc5 (auto-resolvable merge conflicts).
+> +    #
+> +    # TODO: this patch is from 2021-04-21, check for changes once the
+> +    # upstream ticket is merged.
+> +    (fetchpatch {
+> +      name = "pari-2.13.1.patch";
+> +      url = "https://github.com/sagemath/sagetrac-mirror/compare/c27d4d6803d04a0f25377caa59de530060529c7a...558b5e820c169b616477f8a2e0eac47f07e41b91.diff";
 
-See: https://git.osgeo.org/gitea/geos/geos/pulls/111
----
- pkgs/development/libraries/geos/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/geos/default.nix b/pkgs/development/libraries/geos/default.nix
-index 19b03eb620ce..355e9e5f07ff 100644
---- a/pkgs/development/libraries/geos/default.nix
-+++ b/pkgs/development/libraries/geos/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, python }:
-+{ lib, stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
-   pname = "geos";
-@@ -11,8 +11,6 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  buildInputs = [ python ];
--
-   # https://trac.osgeo.org/geos/ticket/993
-   configureFlags = lib.optional stdenv.isAarch32 "--disable-inline";
- 
+Maybe it would be a good idea to just use the GitLab or GitHub mirror for `fetchSageDiff` in the first place to avoid this issue.
