@@ -1,27 +1,18 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrap: init at 0.3.1
-Date: Tue, 11 May 2021 16:43:09 +0000
-Message-ID: <121563.rc630350799@nixpkgs.nixlore.dev>
-In-Reply-To: <121563.rc630320824@nixpkgs.nixlore.dev>
-References: <121563@nixpkgs.nixlore.dev> <121563.rc630320824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megapixels: 0.16.0 -> 1.0.1
+Date: Tue, 11 May 2021 17:32:20 +0000
+Message-ID: <121722.c838877842@nixpkgs.nixlore.dev>
+In-Reply-To: <121722@nixpkgs.nixlore.dev>
+References: <121722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121563#discussion_r630350799
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121722#issuecomment-838877842
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/wrap/default.nix b/pkgs/tools/text/wrap/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A Fountain export tool with some extras";
-> +    homepage = "https://github.com/Wraparound/wrap";
-> +    license = licenses.gpl3;
-> +    maintainers = [ maintainers.austinbutler ];
-> +    platforms = platforms.all;
+Tested working on PinePhone running Mobile NixOS:
 
-Changed
+Screenshot
+https://user-images.githubusercontent.com/2189609/117859552-ffda9480-b243-11eb-8a95-0422a1229b97.png
