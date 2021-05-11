@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11_legacy304: remove
-Date: Tue, 11 May 2021 06:53:26 +0000
-Message-ID: <122540.merged.1620716006@nixpkgs.nixlore.dev>
-In-Reply-To: <122540@nixpkgs.nixlore.dev>
-References: <122540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findomain: 4.1.0 -> 4.1.1
+Date: Tue, 11 May 2021 06:59:55 +0000
+Message-ID: <122523.c837952348@nixpkgs.nixlore.dev>
+In-Reply-To: <122523@nixpkgs.nixlore.dev>
+References: <122523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122540
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122523#issuecomment-837952348
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 958f32bebb5f439dc2a2669f34ebd5cca058caf1.
+Result of `nixpkgs-review pr 122523` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- findomain
