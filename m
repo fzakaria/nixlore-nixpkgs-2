@@ -1,15 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.lark-parser: 0.11.2 -> 0.11.3, python3Packages.cassandra-driver: 3.24.0 -> 3.25.0, pythonPackages.gremlinpython: unbreak
-Date: Tue, 11 May 2021 15:55:59 +0000
-Message-ID: <121719.merged.1620748559@nixpkgs.nixlore.dev>
-In-Reply-To: <121719@nixpkgs.nixlore.dev>
-References: <121719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wrap: init at 0.3.1
+Date: Tue, 11 May 2021 16:05:24 +0000
+Message-ID: <121563.rc630320824@nixpkgs.nixlore.dev>
+In-Reply-To: <121563.patch.3c93d355b477@nixpkgs.nixlore.dev>
+References: <121563@nixpkgs.nixlore.dev> <121563.patch.3c93d355b477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121719
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121563#discussion_r630320824
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8ec4fd2a4edc4e30d02ba7b1a2cc1358f3db1d5.
+> diff --git a/pkgs/tools/text/wrap/default.nix b/pkgs/tools/text/wrap/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A Fountain export tool with some extras";
+> +    homepage = "https://github.com/Wraparound/wrap";
+> +    license = licenses.gpl3;
+> +    maintainers = [ maintainers.austinbutler ];
+> +    platforms = platforms.all;
+
+```suggestion
+```
