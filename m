@@ -1,47 +1,94 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tbb: install pkg-config file
-Date: Tue, 11 May 2021 14:01:52 +0000
-Message-ID: <122587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tbb: clean up
+Date: Tue, 11 May 2021 14:01:53 +0000
+Message-ID: <122587.patch.99396a48a5ad@nixpkgs.nixlore.dev>
+In-Reply-To: <122587@nixpkgs.nixlore.dev>
+References: <122587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122587/commits/99396a48a5ade1b6349ecb7cb17e8cc278804545
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Stable versions of tbb (a gazebo dependency) do not provide a pkg-config file. And while gazebo’s build system can still find the library without .pc file and successfully link against it, it will not propagate the necessary flags in the .pc file. This will result in libraries linking against gazebo not being able to find tbb header:
-
-    In file included from /nix/store/big05g101j4angkwpxv9n0xhml8j6bgn-gazebo-11.3.0/include/gazebo-11/gazebo/Master.hh:28,
-                     from /home/jtojnar/Projects/RoFI/softwareComponents/simplesim/gazebo_master/gazebo_master.hpp:6,
-                     from /home/jtojnar/Projects/RoFI/softwareComponents/simplesim/gazebo_master/gazebo_master.cpp:1:
-    /nix/store/big05g101j4angkwpxv9n0xhml8j6bgn-gazebo-11.3.0/include/gazebo-11/gazebo/transport/Connection.hh:20:10: fatal error: tbb/task.h: No such file or directory
-       20 | #include <tbb/task.h>
-          |          ^~~~~~~~~~~~
-
-This issue does not occur on Debian because it [ships custom `tbb.pc` file][1] so `gazebo.pc` will [include `tbb` in `Requires` field][2] there.
-
-This should be fixed in an upcoming tbb release since it will have an [upstream pkg-config file][3]. But we will still need to fix it upstream as per https://github.com/jtojnar/cmake-snips#concatenating-paths-when-building-pkg-config-files.
-
-[1]: https://salsa.debian.org/science-team/tbb/-/blob/4c31cbb2fa413f099cb4207beb10757dc2f41674/debian/tbb.pc.in
-[2]: https://github.com/osrf/gazebo/commit/417514735dbc03d6357bd57e9f2f59d4198544a2#diff-070f9711d42593f839e9cb29c2bcb31f999939af11125c208965891a2ba1617c
-[3]: https://github.com/oneapi-src/oneTBB/tree/6aa706d879bebf3873a4b94a4b1a27aac4f844e8/integration/pkg-config
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+- Drop compiler and stdver arguments – if someone needs to provide them, they can just use overrideAttrs
+- Update repo source
+- Narrow scope of `with lib` declaration
+- Change optional → optionals
+- Use one input per line
+- Build on all unix platforms
+- Re-order attributes
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122587
-base-commit: 51775817bd79dd61e2def2f1ed7c4403fc3bba78
+ pkgs/development/libraries/tbb/default.nix | 39 +++++++++++++---------
+ 1 file changed, 24 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/libraries/tbb/default.nix b/pkgs/development/libraries/tbb/default.nix
+index 97ce24a83982..937506212757 100644
+--- a/pkgs/development/libraries/tbb/default.nix
++++ b/pkgs/development/libraries/tbb/default.nix
+@@ -1,22 +1,33 @@
+-{ lib, stdenv, fetchFromGitHub, fixDarwinDylibNames, compiler ? if stdenv.cc.isClang then "clang" else null, stdver ? null }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, fixDarwinDylibNames
++}:
+ 
+-with lib; stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "tbb";
+-  version = "2020_U3";
++  version = "2020.3";
+ 
+   src = fetchFromGitHub {
+-    owner = "01org";
+-    repo = "tbb";
+-    rev = version;
+-    sha256 = "sha256-prO2O5hd+Wz5iA0vfrqmyHFr0Ptzk64so5KpSpvuKmU=";
++    owner = "oneapi-src";
++    repo = "oneTBB";
++    rev = "v${version}";
++    sha256 = "prO2O5hd+Wz5iA0vfrqmyHFr0Ptzk64so5KpSpvuKmU=";
+   };
+ 
+-  nativeBuildInputs = optional stdenv.isDarwin fixDarwinDylibNames;
++  patches = lib.optionals stdenv.hostPlatform.isMusl [
++    ./glibc-struct-mallinfo.patch
++  ];
+ 
+-  makeFlags = optional (compiler != null) "compiler=${compiler}"
+-    ++ optional (stdver != null) "stdver=${stdver}";
++  nativeBuildInputs = lib.optionals stdenv.isDarwin [
++    fixDarwinDylibNames
++  ];
+ 
+-  patches = lib.optional stdenv.hostPlatform.isMusl ./glibc-struct-mallinfo.patch;
++  makeFlags = lib.optionals stdenv.cc.isClang [
++    "compiler=clang"
++  ];
++
++  enableParallelBuilding = true;
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -29,9 +40,7 @@ with lib; stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  enableParallelBuilding = true;
+-
+-  meta = {
++  meta = with lib; {
+     description = "Intel Thread Building Blocks C++ Library";
+     homepage = "http://threadingbuildingblocks.org/";
+     license = licenses.asl20;
+@@ -43,7 +52,7 @@ with lib; stdenv.mkDerivation rec {
+       represents a higher-level, task-based parallelism that abstracts platform
+       details and threading mechanisms for scalability and performance.
+     '';
+-    platforms = with platforms; linux ++ darwin;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ thoughtpolice dizfer ];
+   };
+ }
