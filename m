@@ -1,32 +1,67 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bottom: add missing dependencies when on darwin
-Date: Tue, 11 May 2021 00:13:59 +0000
-Message-ID: <122508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bottom: add missing dependencies when on darwin
+Date: Tue, 11 May 2021 00:14:00 +0000
+Message-ID: <122508.patch.ea46e09c339a@nixpkgs.nixlore.dev>
+In-Reply-To: <122508@nixpkgs.nixlore.dev>
+References: <122508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122508/commits/ea46e09c339a4a65a6e7e188535dc89e13b52a59
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://hydra.nixos.org/build/142849916/nixlog/3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122508
-base-commit: e1ce68683f67050af23c3626ced1198d3289e40c
+ pkgs/tools/system/bottom/default.nix | 18 ++++++++++++++++--
+ pkgs/top-level/all-packages.nix      |  4 +++-
+ 2 files changed, 19 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/bottom/default.nix b/pkgs/tools/system/bottom/default.nix
+index 1c0972970419..ab388a4ee5c5 100644
+--- a/pkgs/tools/system/bottom/default.nix
++++ b/pkgs/tools/system/bottom/default.nix
+@@ -1,4 +1,13 @@
+-{ lib, stdenv, fetchFromGitHub, rustPlatform, darwin, installShellFiles }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, rustPlatform
++, DiskArbitration
++, Foundation
++, IOKit
++, installShellFiles
++, libiconv
++}:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "bottom";
+@@ -17,7 +26,12 @@ rustPlatform.buildRustPackage rec {
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  buildInputs = lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.IOKit;
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++    DiskArbitration
++    Foundation
++    IOKit
++    libiconv
++  ];
+ 
+   cargoSha256 = "sha256-m2UVpsVTEmf6fgE1CFRE6+3097bKnkrMKtY3fAOjS2E=";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e7cfe7eaf95e..889a0bbd6547 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31341,7 +31341,9 @@ in
+ 
+   treefmt = callPackage ../development/tools/treefmt { };
+ 
+-  bottom = callPackage ../tools/system/bottom {};
++  bottom = callPackage ../tools/system/bottom {
++    inherit (darwin.apple_sdk.frameworks) DiskArbitration Foundation IOKit;
++  };
+ 
+   cagebreak = callPackage ../applications/window-managers/cagebreak/default.nix { };
+ 
