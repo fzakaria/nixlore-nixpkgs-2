@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rebar3: add rebar3WithPlugins
-Date: Mon, 10 May 2021 23:59:57 +0000
-Message-ID: <119452.merged.1620691197@nixpkgs.nixlore.dev>
-In-Reply-To: <119452@nixpkgs.nixlore.dev>
-References: <119452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add PeerTube package (v3.1.0), without module
+Date: Tue, 11 May 2021 14:52:58 +0000
+Message-ID: <119319.c838617491@nixpkgs.nixlore.dev>
+In-Reply-To: <119319@nixpkgs.nixlore.dev>
+References: <119319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119452
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119319#issuecomment-838617491
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcc075ce21152964f8107e0ddf5140723e881e2b.
+@stevenroose version 3.2.0-rc.1 released
