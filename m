@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsdist: 1.5.1 -> 1.5.2
-Date: Tue, 11 May 2021 12:33:08 +0000
-Message-ID: <122576.patch.b26a6fccd5f4@nixpkgs.nixlore.dev>
-In-Reply-To: <122576@nixpkgs.nixlore.dev>
-References: <122576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.behave: disable tests
+Date: Tue, 11 May 2021 12:33:09 +0000
+Message-ID: <122577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122576/commits/b26a6fccd5f43f3db67896431bdce5b9402c2353
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122577
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/dnsdist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/122042
+Tests were failing and the newest commit didn't fix it
 
-diff --git a/pkgs/servers/dns/dnsdist/default.nix b/pkgs/servers/dns/dnsdist/default.nix
-index a6a365c13da0..0424880c08e8 100644
---- a/pkgs/servers/dns/dnsdist/default.nix
-+++ b/pkgs/servers/dns/dnsdist/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dnsdist";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/dnsdist-${version}.tar.bz2";
--    sha256 = "1wgv19b6y4fp5x1z54psaaialji2rckl5vdh156kyw47k9r5krya";
-+    sha256 = "sha256-K9e1M9Lae7RWY8amLkftDS8Zigd/WNxzDEY7eXNjZ0k=";
-   };
- 
-   nativeBuildInputs = [ pkg-config protobuf ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122577
+base-commit: 2af564932d438d08f84e9b858ba302ebc95ebdce
