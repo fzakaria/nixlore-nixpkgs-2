@@ -1,57 +1,45 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/29] prometheus-redis-exporter: 1.7.0 -> 1.23.1
-Date: Tue, 11 May 2021 20:57:43 +0000
-Message-ID: <122637.patch.ee87b5df966e@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/29] prometheus-smokeping-prober: 0.3.1 -> 0.4.2
+Date: Tue, 11 May 2021 20:57:44 +0000
+Message-ID: <122637.patch.1ea614c3dea4@nixpkgs.nixlore.dev>
 In-Reply-To: <122637@nixpkgs.nixlore.dev>
 References: <122637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122637/commits/ee87b5df966edcf9726f770ba2259da4756065d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122637/commits/1ea614c3dea4be27b602b68eeb3a5eac309b9920
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../monitoring/prometheus/redis-exporter.nix      | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/servers/monitoring/prometheus/smokeping-prober.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/redis-exporter.nix b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-index 34c058d5d6cd..a2636d9f7147 100644
---- a/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-@@ -1,19 +1,17 @@
--{ lib, buildGoPackage, fetchFromGitHub, nixosTests }:
-+{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
+diff --git a/pkgs/servers/monitoring/prometheus/smokeping-prober.nix b/pkgs/servers/monitoring/prometheus/smokeping-prober.nix
+index d21ddcf56472..b998e1d24c6c 100644
+--- a/pkgs/servers/monitoring/prometheus/smokeping-prober.nix
++++ b/pkgs/servers/monitoring/prometheus/smokeping-prober.nix
+@@ -1,8 +1,8 @@
+ { lib, buildGoModule, fetchFromGitHub, nixosTests }:
  
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "redis_exporter";
--  version = "1.7.0";
--
--  goPackagePath = "github.com/oliver006/redis_exporter";
-+  version = "1.23.1";
- 
-   src = fetchFromGitHub {
-     owner = "oliver006";
-     repo = "redis_exporter";
-     rev = "v${version}";
--    sha256 = "0rwaxpylividyxz0snfgck32kvpgjkhg20bmdnlp35cdzxcxi8m1";
-+    sha256 = "0hlzxmc3jnmbym7by89bb73nlr0gw1xj8d88x10zx55kry7p0jfn";
+ let
+-  baseVersion = "0.3.1";
+-  commit = "9ba85274dcc21bf8132cbe3b3dccfcb4aab57d9f";
++  baseVersion = "0.4.2";
++  commit = "722200c4adbd6d1e5d847dfbbd9dec07aa4ca38d";
+ in
+ buildGoModule rec {
+   pname = "smokeping_prober";
+@@ -24,9 +24,9 @@ buildGoModule rec {
+     rev = commit;
+     owner = "SuperQ";
+     repo = "smokeping_prober";
+-    sha256 = "sha256:19596di2gzcvlcwiypsncq4zwbyb6d1r6wxsfi59wax3423i7ndg";
++    sha256 = "1lpcjip6qxhalldgm6i2kgbajfqy3vwfyv9jy0jdpii13lv6mzlz";
    };
+-  vendorSha256 = "sha256:1b2v3v3kn0m7dvjxbs8q0gw6zingksdqhm5g1frx0mymqk0lg889";
++  vendorSha256 = "0p2jmlxpvpaqc445j39b4z4i3mnjrm25khv3sq6ylldcgfd31vz8";
  
--  goDeps = ./redis-exporter-deps.nix;
-+  vendorSha256 = "11237959ikd7l5glkhfz0g55mbld2hq985b5crwb9bnimaly5lga";
+   doCheck = true;
  
-   buildFlagsArray = ''
-     -ldflags=
-@@ -22,6 +20,9 @@ buildGoPackage rec {
-        -X main.BuildDate=unknown
-   '';
- 
-+  # needs a redis server
-+  doCheck = false;
-+
-   passthru.tests = { inherit (nixosTests.prometheus-exporters) redis; };
- 
-   meta = with lib; {
