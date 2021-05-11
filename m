@@ -1,33 +1,89 @@
 From: "David" <dlesl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pc: 0.6.0 => 1.12.0
-Date: Tue, 11 May 2021 20:41:54 +0000
-Message-ID: <122633.patch.1f1b199037ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fix lfe
+Date: Tue, 11 May 2021 20:41:55 +0000
+Message-ID: <122633.patch.d778d49263a2@nixpkgs.nixlore.dev>
 In-Reply-To: <122633@nixpkgs.nixlore.dev>
 References: <122633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122633/commits/1f1b199037ade4673b3a2f485f0707b0bc1ffa69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122633/commits/d778d49263a28fabfdfed18362cf52340aeabd5a
 X-GitHub-Login: dlesl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/beam-modules/pc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../interpreters/lfe/fix-rebar-config.patch   | 29 +++++++++++++++++++
+ .../interpreters/lfe/generic-builder.nix      |  2 +-
+ .../interpreters/lfe/no-test-deps.patch       | 13 ---------
+ 3 files changed, 30 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/development/interpreters/lfe/fix-rebar-config.patch
+ delete mode 100644 pkgs/development/interpreters/lfe/no-test-deps.patch
 
-diff --git a/pkgs/development/beam-modules/pc/default.nix b/pkgs/development/beam-modules/pc/default.nix
-index a6d7c1c44de3..2896a325e0e1 100644
---- a/pkgs/development/beam-modules/pc/default.nix
-+++ b/pkgs/development/beam-modules/pc/default.nix
-@@ -2,8 +2,8 @@
+diff --git a/pkgs/development/interpreters/lfe/fix-rebar-config.patch b/pkgs/development/interpreters/lfe/fix-rebar-config.patch
+new file mode 100644
+index 000000000000..ac385351b1cf
+--- /dev/null
++++ b/pkgs/development/interpreters/lfe/fix-rebar-config.patch
+@@ -0,0 +1,29 @@
++diff --git a/rebar.config b/rebar.config
++index 1d5a68e..a86ee39 100644
++--- a/rebar.config
+++++ b/rebar.config
++@@ -2,20 +2,20 @@
++ 
++ {erl_opts, [debug_info]}.
++ 
++-{profiles, [{test, [{deps, [proper]}]}]}.
+++%%{profiles, [{test, [{deps, [proper]}]}]}.
++ 
++ {pre_hooks, [{"(linux|darwin|solaris|freebsd|netbsd|openbsd)", ct,
++               "bin/lfe bin/lfec"
++-              " -o $REBAR_DEPS_DIR/lfe/test"
+++              " -o test"
++               " test/*_SUITE.lfe"},
++              {"(linux|darwin|solaris|freebsd|netbsd|openbsd)", eunit,
++               "bin/lfe bin/lfec"
++-              " -o $REBAR_DEPS_DIR/lfe/ebin"
+++              " -o ebin"
++               " test/clj-tests.lfe"},
++              %% TODO: Test this on a win32 box
++              %%  {"win32", ct,
++              %%   "bin/lfe bin/lfec -o $REBAR_DEPS_DIR/lfe/test test/*_SUITE.lfe"}
++              {"(linux|darwin|solaris|freebsd|netbsd|openbsd)", app_compile,
++-              "bin/lfe bin/lfec -o $REBAR_DEPS_DIR/lfe/ebin src/*.lfe"}
+++              "bin/lfe bin/lfec -o ebin src/*.lfe"}
++              %% TODO: equivalent win32 hook
++             ]}.
+diff --git a/pkgs/development/interpreters/lfe/generic-builder.nix b/pkgs/development/interpreters/lfe/generic-builder.nix
+index 397be81e7c85..620568967452 100644
+--- a/pkgs/development/interpreters/lfe/generic-builder.nix
++++ b/pkgs/development/interpreters/lfe/generic-builder.nix
+@@ -39,7 +39,7 @@ buildRebar3 {
  
- buildHex {
-   name = "pc";
--  version = "1.6.0";
--  sha256 = "0xq411ig5ny3iilkkkqa4vm3w3dgjc9cfzkqwk8pm13dw9mcm8h0";
-+  version = "1.12.0";
-+  sha256 = "1gdvixy4j560qjdiv5qjgnl5wl3rrn231dv1m4vdq4b9l4g4p27x";
+   buildInputs = [ erlang makeWrapper ];
+   beamDeps    = [ proper ];
+-  patches     = [ ./no-test-deps.patch ./dedup-ebins.patch ] ++ patches;
++  patches     = [ ./fix-rebar-config.patch ./dedup-ebins.patch ] ++ patches;
+   doCheck     = true;
+   checkTarget = "travis";
  
-   meta = {
-     description = "a rebar3 port compiler for native code";
+diff --git a/pkgs/development/interpreters/lfe/no-test-deps.patch b/pkgs/development/interpreters/lfe/no-test-deps.patch
+deleted file mode 100644
+index 8c3faf1ff402..000000000000
+--- a/pkgs/development/interpreters/lfe/no-test-deps.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/rebar.config b/rebar.config
+-index 1d5a68e..ca33be7 100644
+---- a/rebar.config
+-+++ b/rebar.config
+-@@ -2,7 +2,7 @@
+- 
+- {erl_opts, [debug_info]}.
+- 
+--{profiles, [{test, [{deps, [proper]}]}]}.
+-+%% {profiles, [{test, [{deps, [proper]}]}]}.
+- 
+- {pre_hooks, [{"(linux|darwin|solaris|freebsd|netbsd|openbsd)", ct,
+-               "bin/lfe bin/lfec"
