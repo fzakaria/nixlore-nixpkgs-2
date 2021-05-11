@@ -1,17 +1,18 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agi: 1.1.0-dev-20210506 -> 1.1.0-dev-20210507
-Date: Tue, 11 May 2021 00:58:59 +0000
-Message-ID: <122509.r656196911@nixpkgs.nixlore.dev>
-In-Reply-To: <122509@nixpkgs.nixlore.dev>
-References: <122509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] restore buildMix and its bootstrapper
+Date: Tue, 11 May 2021 01:00:33 +0000
+Message-ID: <122374.c837578460@nixpkgs.nixlore.dev>
+In-Reply-To: <122374@nixpkgs.nixlore.dev>
+References: <122374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122509#pullrequestreview-656196911
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122374#issuecomment-837578460
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
+Ok, so after giving it some thought, here is what I understand from the build-mix file.
+The variable ERL_LIBS is used to define all the dependencies (this is legacy from rebar3). This variable doesn't have any other use that saying that all the dependencies are there.
+This is read inside the mix-bootstrap escript to make all the symlinks.
+Rather than going from nix to escript to nix (which seems a little convoluted), why don't we directly, inside the configure step make the symlinks?
