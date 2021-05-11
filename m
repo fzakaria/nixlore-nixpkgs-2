@@ -1,19 +1,17 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.arrow_1: merge into python3Packages.arrow
-Date: Tue, 11 May 2021 18:38:03 +0000
-Message-ID: <122603.r657079657@nixpkgs.nixlore.dev>
-In-Reply-To: <122603@nixpkgs.nixlore.dev>
-References: <122603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 0.11.13 -> 0.12.3
+Date: Tue, 11 May 2021 18:40:03 +0000
+Message-ID: <122594.c838976579@nixpkgs.nixlore.dev>
+In-Reply-To: <122594@nixpkgs.nixlore.dev>
+References: <122594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122603#pullrequestreview-657079657
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122594#issuecomment-838976579
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Worst case they run a hook which was not disabled and everyone thought it was run. So far I don't know any regressions from it and consider it very safe to add them.
 
-Looks good to me. Thanks for working on this one.
-
-Reviewed-by: oxzi <oxzi@users.noreply.github.com>
+Done. Thanks.
