@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tor: fixes for settings.HidServAuth
-Date: Tue, 11 May 2021 08:10:32 +0000
-Message-ID: <122439.merged.1620720632@nixpkgs.nixlore.dev>
-In-Reply-To: <122439@nixpkgs.nixlore.dev>
-References: <122439@nixpkgs.nixlore.dev>
+Subject: Re: Slim libc on all platforms
+Date: Tue, 11 May 2021 08:10:44 +0000
+Message-ID: <122416.c838041461@nixpkgs.nixlore.dev>
+In-Reply-To: <122416@nixpkgs.nixlore.dev>
+References: <122416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122439
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122416#issuecomment-838041461
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33a4c431262255f4963b18e8ca6cc79dcdaed6b4.
+For those cases we could have a spectrum of things like `stdenvNoLibs`.
