@@ -1,59 +1,87 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.drumstick: 2.1.1 -> 2.2.0
-Date: Tue, 11 May 2021 12:20:05 +0000
-Message-ID: <122570.c838378536@nixpkgs.nixlore.dev>
-In-Reply-To: <122570@nixpkgs.nixlore.dev>
-References: <122570@nixpkgs.nixlore.dev>
+Subject: yubikey-manager-qt: NameError: name 'yubikey' is not defined
+Date: Tue, 11 May 2021 12:25:42 +0000
+Message-ID: <122575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122570#issuecomment-838378536
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122575
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122570` at 9c78f4d8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- libsForQt512.minuet
-
-  7 packages built successfully:
-
-- kmetronome
-- libsForQt5.drumstick (libsForQt515.drumstick ,plasma5Packages.drumstick)
-- libsForQt5.minuet (libsForQt515.minuet ,plasma5Packages.minuet)
-- libsForQt512.drumstick
-- libsForQt514.drumstick
-- libsForQt514.minuet
-- vmpk
-
---------
-
-Result of `nixpkgs-review pr 122570` at 9c78f4d8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- libsForQt512.minuet
-
-  7 packages built successfully:
-
-- kmetronome
-- libsForQt5.drumstick (libsForQt515.drumstick ,plasma5Packages.drumstick)
-- libsForQt5.minuet (libsForQt515.minuet ,plasma5Packages.minuet)
-- libsForQt512.drumstick
-- libsForQt514.drumstick
-- libsForQt514.minuet
-- vmpk
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/libraries/drumstick/default.nix:16:5:
+**Describe the bug**
+Yubikey manager starts up but doesn't show any devices. The log shows:
 ```
-   |
-16 |     ./drumstick-plugins.patch
-   |     ^
+qml: qrc:/qml/YubiKey.qml:267: Error: Cannot assign [undefined] to int
+"PyOtherSide error: Traceback (most recent call last):\n\n  File \"<string>\", line 1, in <module>\n\nNameError: name 'yubikey' is not defined\n"
+qml: Function not found: 'yubikey.controller.count_devices' (Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+
+NameError: name 'yubikey' is not defined
+)
+qml: qrc:/qml/YubiKey.qml:267: Error: Cannot assign [undefined] to int
+"PyOtherSide error: Traceback (most recent call last):\n\n  File \"<string>\", line 1, in <module>\n\nNameError: name 'yubikey' is not defined\n"
+qml: Function not found: 'yubikey.controller.count_devices' (Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+
+NameError: name 'yubikey' is not defined
+)
+qml: qrc:/qml/YubiKey.qml:267: Error: Cannot assign [undefined] to int
+"PyOtherSide error: Traceback (most recent call last):\n\n  File \"<string>\", line 1, in <module>\n\nNameError: name 'yubikey' is not defined\n"
+qml: Function not found: 'yubikey.controller.count_devices' (Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+
+NameError: name 'yubikey' is not defined
+)
+qml: qrc:/qml/YubiKey.qml:267: Error: Cannot assign [undefined] to int
+
 ```
+**To Reproduce**
+```
+$ ykman-gui
+qml: qrc:/qml/YubiKey.qml:267: Error: Cannot assign [undefined] to int
+"PyOtherSide error: Traceback (most recent call last):\n\n  File \"<string>\", line 1, in <module>\n\nNameError: name 'yubikey' is not defined\n"
+qml: Function not found: 'yubikey.controller.count_devices' (Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+
+NameError: name 'yubikey' is not defined
+)
+qml: qrc:/qml/YubiKey.qml:267: Error: Cannot assign [undefined] to int
+"PyOtherSide error: Traceback (most recent call last):\n\n  File \"<string>\", line 1, in <module>\n\nNameError: name 'yubikey' is not defined\n"
+qml: Function not found: 'yubikey.controller.count_devices' (Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+
+NameError: name 'yubikey' is not defined
+)
+qml: qrc:/qml/YubiKey.qml:267: Error: Cannot assign [undefined] to int
+```
+**Expected behavior**
+GUI shows devices
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: yubikey-manager-qt
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/122575
