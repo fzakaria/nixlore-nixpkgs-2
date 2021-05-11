@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: size_ < capacity_' failed. error trying to install chromium package
-Date: Tue, 11 May 2021 19:15:53 +0000
-Message-ID: <122504.c839029403@nixpkgs.nixlore.dev>
-In-Reply-To: <122504@nixpkgs.nixlore.dev>
-References: <122504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megacmd: 1.2.0 -> 1.4.0
+Date: Tue, 11 May 2021 19:43:26 +0000
+Message-ID: <122405.c839067394@nixpkgs.nixlore.dev>
+In-Reply-To: <122405@nixpkgs.nixlore.dev>
+References: <122405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122504#issuecomment-839029403
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122405#issuecomment-839067394
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably related: https://github.com/NixOS/nix/pull/4411
+but it is still used in `nativeBuildInputs`?
