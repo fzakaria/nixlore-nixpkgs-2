@@ -1,10 +1,12 @@
-From: "tollb" <tollb@users.noreply.github.com>
+From: "Bruce Toll" <4109762+tollb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mapnik: fix missing proj and libxml2 support
-Date: Tue, 11 May 2021 17:32:04 +0000
-Message-ID: <122610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mapnik: fix missing proj and libxml2 support
+Date: Tue, 11 May 2021 17:32:05 +0000
+Message-ID: <122610.patch.beed9092dd6a@nixpkgs.nixlore.dev>
+In-Reply-To: <122610@nixpkgs.nixlore.dev>
+References: <122610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122610/commits/beed9092dd6a559d3f4f94aa0fa2746b39d33b64
 X-GitHub-Login: tollb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -56,28 +58,79 @@ Enable parallel build:
 Setting enableParallelBuild does not result in a parallel build
 with mapnik. However, setting JOBS=$(NIX_BUILD_CORES) in buildFlags
 works and significantly reduces the build time.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Other Tests
-Verify that "bin/mapnik-config --dep-libs" output includes -lproj and -lxml2
-
-@hrdinka
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122610
-base-commit: 7c35d1e73e28eee0619cf5c14d40d235c26bce8e
+ pkgs/development/libraries/mapnik/default.nix | 37 ++++++++++++++++---
+ 1 file changed, 32 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/mapnik/default.nix b/pkgs/development/libraries/mapnik/default.nix
+index d4f11c1d126a..45d5e0a40eb0 100644
+--- a/pkgs/development/libraries/mapnik/default.nix
++++ b/pkgs/development/libraries/mapnik/default.nix
+@@ -23,18 +23,42 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs =
+     [ boost cairo freetype gdal harfbuzz icu libjpeg libpng libtiff
+-      libwebp libxml2 proj python sqlite zlib
++      libwebp proj python sqlite zlib
+ 
+       # optional inputs
+       postgresql
+     ];
+ 
++  propagatedBuildInputs = [ libxml2 ];
++
+   prefixKey = "PREFIX=";
+ 
+   preConfigure = ''
+     patchShebangs ./configure
+   '';
+ 
++  # NOTE: 2021-05-06:
++  # Add -DACCEPT_USE_OF_DEPRECATED_PROJ_API_H=1 for backwards compatibility
++  # with major versions 6 and 7 of proj which are otherwise not compatible
++  # with mapnik 3.1.0. Note that:
++  #
++  # 1. Starting with proj version 8, this workaround will no longer be
++  #    supported by the upstream proj project.
++  #
++  # 2. Without the workaround, mapnik configures itself without proj support.
++  #
++  # 3. The master branch of mapnik (after 3.1.0) appears to add native support
++  #    for the proj 6 api, so this workaround is not likely to be needed in
++  #    subsequent mapnik releases. At that point, this block comment and the
++  #    NIX_CFLAGS_COMPILE expression can be removed.
++
++  NIX_CFLAGS_COMPILE =
++    if version != "3.1.0" && lib.versionAtLeast version "3.1.0"
++    then throw "The mapnik compatibility workaround for proj 6 may no longer be required. Remove workaround after checking."
++    else if lib.versionAtLeast (lib.getVersion proj) "8"
++    then throw ("mapnik currently requires a version of proj less than 8, but proj version is: " + (lib.getVersion proj))
++    else "-DACCEPT_USE_OF_DEPRECATED_PROJ_API_H=1";
++
+   configureFlags = [
+     "BOOST_INCLUDES=${boost.dev}/include"
+     "BOOST_LIBS=${boost.out}/lib"
+@@ -51,16 +75,19 @@ stdenv.mkDerivation rec {
+     "JPEG_LIBS=${libjpeg.out}/lib"
+     "PNG_INCLUDES=${libpng.dev}/include"
+     "PNG_LIBS=${libpng.out}/lib"
+-    "PROJ_INCLUDES=${proj}/include"
+-    "PROJ_LIBS=${proj}/lib"
++    "PROJ_INCLUDES=${proj.dev}/include"
++    "PROJ_LIBS=${proj.out}/lib"
+     "SQLITE_INCLUDES=${sqlite.dev}/include"
+     "SQLITE_LIBS=${sqlite.out}/lib"
+     "TIFF_INCLUDES=${libtiff.dev}/include"
+     "TIFF_LIBS=${libtiff.out}/lib"
+     "WEBP_INCLUDES=${libwebp}/include"
+     "WEBP_LIBS=${libwebp}/lib"
+-    "XML2_INCLUDES=${libxml2.dev}/include"
+-    "XML2_LIBS=${libxml2.out}/lib"
++    "XMLPARSER=libxml2"
++  ];
++
++  buildFlags = [
++    "JOBS=$(NIX_BUILD_CORES)"
+   ];
+ 
+   meta = with lib; {
