@@ -1,39 +1,40 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] communi: fix darwin build
-Date: Tue, 11 May 2021 10:36:38 +0000
-Message-ID: <122563.c838242946@nixpkgs.nixlore.dev>
-In-Reply-To: <122563@nixpkgs.nixlore.dev>
-References: <122563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [ZHF] perlPackages.TextBibTeX: use lib instead of lib64 on aarch64
+Date: Tue, 11 May 2021 10:37:07 +0000
+Message-ID: <122567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122563#issuecomment-838242946
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122567
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122563` at 64945fc7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Build failure https://hydra.nixos.org/build/142787205
 
-  1 package built successfully:
+This is absolutely a shot in the dark, as I don't have anywhere to test this.
 
-- communi
+Is it ok to let OfBorg build it?
 
-  1 suggestion:
+PS:  I suppose that `Text::BibTeX` should actually ask `DynaLoader` what is the standard library folder, or something like that, instead of guessing `lib` vs `lib64`. I will report this upstream if this is indeed the source of the problem.
 
-- warning: unnecessary-parallel-building <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unnecessary-parallel-building.md>
+Cc @veprbl
 
-Meson, CMake and qmake already set `enableParallelBuilding = true` by default so it is not necessary.
+###### Things done
 
-Near pkgs/applications/networking/irc/communi/default.nix:19:3:
-```
-   |
-19 |   enableParallelBuilding = true;
-   |   ^
-```
---------
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 122563` at 64945fc7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- communi
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122567
+base-commit: 93123faae0281d2e97d12641a7cfad07c8028aff
