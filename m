@@ -1,55 +1,53 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] kwin: add optional krunner dependency
-Date: Tue, 11 May 2021 17:18:22 +0000
-Message-ID: <122609.patch.11702307c7d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] kwin: add optional dependencies
+Date: Tue, 11 May 2021 17:18:23 +0000
+Message-ID: <122609.patch.2df0eaf41b00@nixpkgs.nixlore.dev>
 In-Reply-To: <122609@nixpkgs.nixlore.dev>
 References: <122609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122609/commits/11702307c7d3e1b2474b17f289c5c3214ea86b75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122609/commits/2df0eaf41b00d60378e1e28da27dad3b8257b4c8
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/kwin/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/desktops/plasma-5/kwin/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/desktops/plasma-5/kwin/default.nix b/pkgs/desktops/plasma-5/kwin/default.nix
-index 2008529a38bc..d1e3790a983f 100644
+index d1e3790a983f..e6e49a591810 100644
 --- a/pkgs/desktops/plasma-5/kwin/default.nix
 +++ b/pkgs/desktops/plasma-5/kwin/default.nix
-@@ -11,8 +11,9 @@
-   breeze-qt5, kactivities, kcompletion, kcmutils, kconfig, kconfigwidgets,
-   kcoreaddons, kcrash, kdeclarative, kdecoration, kglobalaccel, ki18n,
+@@ -2,8 +2,8 @@
+   mkDerivation, lib, fetchpatch,
+   extra-cmake-modules, kdoctools,
+ 
+-  epoxy,libICE, libSM, libinput, libxkbcommon, udev, wayland, xcb-util-cursor,
+-  xwayland,
++  epoxy, lcms2, libICE, libSM, libcap, libdrm, libinput, libxkbcommon, mesa,
++  pipewire, udev, wayland, xcb-util-cursor, xwayland,
+ 
+   qtdeclarative, qtmultimedia, qtquickcontrols2, qtscript, qtsensors,
+   qtvirtualkeyboard, qtx11extras,
+@@ -13,7 +13,6 @@
    kiconthemes, kidletime, kinit, kio, knewstuff, knotifications, kpackage,
--  kscreenlocker, kservice, kwayland, kwayland-server, kwidgetsaddons, kwindowsystem, kxmlgui,
--  plasma-framework, libcap, libdrm, mesa, pipewire
-+  krunner, kscreenlocker, kservice, kwayland, kwayland-server, kwidgetsaddons,
-+  kwindowsystem, kxmlgui, plasma-framework,
-+  libcap, libdrm, mesa, pipewire
+   krunner, kscreenlocker, kservice, kwayland, kwayland-server, kwidgetsaddons,
+   kwindowsystem, kxmlgui, plasma-framework,
+-  libcap, libdrm, mesa, pipewire
  }:
  
  # TODO (ttuegel): investigate qmlplugindump failure
-@@ -23,15 +24,17 @@ mkDerivation {
+@@ -22,9 +21,8 @@ mkDerivation {
+   name = "kwin";
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
    buildInputs = [
-     epoxy libICE libSM libinput libxkbcommon udev wayland xcb-util-cursor
-     xwayland
-+    libcap libdrm mesa pipewire
+-    epoxy libICE libSM libinput libxkbcommon udev wayland xcb-util-cursor
+-    xwayland
+-    libcap libdrm mesa pipewire
++    epoxy lcms2 libICE libSM libcap libdrm libinput libxkbcommon mesa pipewire
++    udev wayland xcb-util-cursor xwayland
  
      qtdeclarative qtmultimedia qtquickcontrols2 qtscript qtsensors
      qtvirtualkeyboard qtx11extras
- 
-     breeze-qt5 kactivities kcmutils kcompletion kconfig kconfigwidgets
-     kcoreaddons kcrash kdeclarative kdecoration kglobalaccel ki18n kiconthemes
--    kidletime kinit kio knewstuff knotifications kpackage kscreenlocker kservice
--    kwayland kwayland-server kwidgetsaddons kwindowsystem kxmlgui plasma-framework
--    libcap libdrm mesa pipewire
-+    kidletime kinit kio knewstuff knotifications kpackage krunner kscreenlocker
-+    kservice kwayland kwayland-server kwidgetsaddons kwindowsystem kxmlgui
-+    plasma-framework
-+
-   ];
-   outputs = [ "dev" "out" ];
-   patches = [
