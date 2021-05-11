@@ -1,27 +1,31 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: remove unzip where not needed
-Date: Tue, 11 May 2021 15:23:48 +0000
-Message-ID: <122580.rc630279763@nixpkgs.nixlore.dev>
-In-Reply-To: <122580.rc630278529@nixpkgs.nixlore.dev>
-References: <122580@nixpkgs.nixlore.dev> <122580.rc630278529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Quick patches
+Date: Tue, 11 May 2021 15:24:00 +0000
+Message-ID: <122578.rc630279918@nixpkgs.nixlore.dev>
+In-Reply-To: <122578.patch.12d5b760ae51@nixpkgs.nixlore.dev>
+References: <122578@nixpkgs.nixlore.dev> <122578.patch.12d5b760ae51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122580#discussion_r630279763
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122578#discussion_r630279918
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/ib/controller/default.nix b/pkgs/applications/office/ib/controller/default.nix
-> @@ -1,12 +1,14 @@
+> diff --git a/pkgs/tools/typesetting/skribilo/default.nix b/pkgs/tools/typesetting/skribilo/default.nix
+> @@ -1,48 +1,62 @@
 > [...]
-> -  src = fetchurl {
-> -    url = "https://github.com/ib-controller/ib-controller/archive/${version}.tar.gz";
-> -    sha256 = "17a8bcgg9z3b4y38k035hm2lgvhmf8srlz59c7n2q3fdw2i95i68";
-> +  src = fetchFromGitHub {
-> +    owner = "ib-controller";
-> +    repo = "ib-controller";
-> +    rev = version;
-> +    sha256 = "17a8bcgg9z3b4y38k035hm2lgvhmf8srlz59c7n2q3f0w2i95i68";
+> -, ghostscript
+> +, makeWrapper
+> +, pkg-config
+> +, ploticus
+>  , transfig
+>  , enableEmacs ? false, emacs ? null
+>  , enableLout ? true, lout ? null
+>  , enableTex ? true, tex ? null
 
-What's unrelated?
+```suggestion
+, enableEmacs ? false, emacs
+, enableLout ? true, lout
+, enableTex ? true, tex
+```
