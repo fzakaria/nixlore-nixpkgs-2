@@ -1,58 +1,17 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] plasma-nm: add optional dependencies
-Date: Tue, 11 May 2021 17:18:25 +0000
-Message-ID: <122609.patch.a2c9b68f347f@nixpkgs.nixlore.dev>
-In-Reply-To: <122609@nixpkgs.nixlore.dev>
-References: <122609@nixpkgs.nixlore.dev>
+Subject: Re: `clojure-lsp` issue with `fish` shell
+Date: Tue, 11 May 2021 17:21:43 +0000
+Message-ID: <122557.c838863555@nixpkgs.nixlore.dev>
+In-Reply-To: <122557@nixpkgs.nixlore.dev>
+References: <122557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122609/commits/a2c9b68f347f990b85152520e1ada91a5ab81ab2
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122557#issuecomment-838863555
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/plasma-5/plasma-nm/default.nix | 22 ++++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+I think all GraalVM's packages build with Clojure are broken in macOS simply by the lack of people that has macOS systems to test/fix them.
 
-diff --git a/pkgs/desktops/plasma-5/plasma-nm/default.nix b/pkgs/desktops/plasma-5/plasma-nm/default.nix
-index d81d2d365b2d..e563bdd837ec 100644
---- a/pkgs/desktops/plasma-5/plasma-nm/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-nm/default.nix
-@@ -2,22 +2,26 @@
-   mkDerivation, lib, substituteAll,
-   extra-cmake-modules, kdoctools,
-   kcompletion, kconfigwidgets, kcoreaddons, kdbusaddons, kdeclarative,
--  ki18n, kiconthemes, kinit, kio, kitemviews, knotifications,
--  kservice, kwallet, kwidgetsaddons, kwindowsystem, kxmlgui,
--  mobile-broadband-provider-info, modemmanager-qt, networkmanager-qt,
--  openconnect, openvpn, plasma-framework, qca-qt5, qtbase, qtdeclarative,
--  qttools, solid
-+  ki18n, kiconthemes, kinit, kio, kitemviews, knotifications, kservice, kwallet,
-+  kwidgetsaddons, kwindowsystem, kxmlgui, plasma-framework, prison, solid,
-+
-+  mobile-broadband-provider-info, openconnect, openvpn,
-+  modemmanager-qt, networkmanager-qt, qca-qt5,
-+  qtbase, qtdeclarative, qttools,
- }:
- 
- mkDerivation {
-   name = "plasma-nm";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools qttools ];
-   buildInputs = [
--    kdeclarative ki18n kio kwindowsystem plasma-framework
--    qtdeclarative kcompletion kconfigwidgets kcoreaddons kdbusaddons kiconthemes
-+    kdeclarative ki18n kio kwindowsystem plasma-framework kcompletion
-+    kconfigwidgets kcoreaddons kdbusaddons kiconthemes
-     kinit kitemviews knotifications kservice kwallet kwidgetsaddons kxmlgui
--    mobile-broadband-provider-info modemmanager-qt networkmanager-qt openconnect
--    qca-qt5 solid
-+    prison solid
-+
-+    qtdeclarative
-+    modemmanager-qt networkmanager-qt qca-qt5
-+    mobile-broadband-provider-info openconnect
-   ];
-   patches = [
-     (substituteAll {
+If you can fix this, a PR would be welcome :slightly_smiling_face: .
