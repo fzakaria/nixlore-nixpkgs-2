@@ -1,25 +1,23 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sage: 9.3rc4 -> 9.3
-Date: Tue, 11 May 2021 15:31:53 +0000
-Message-ID: <122592.rc630288257@nixpkgs.nixlore.dev>
-In-Reply-To: <122592.rc630281168@nixpkgs.nixlore.dev>
-References: <122592@nixpkgs.nixlore.dev> <122592.rc630281168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_python: fix darwin build
+Date: Tue, 11 May 2021 15:32:17 +0000
+Message-ID: <122572.rc630288839@nixpkgs.nixlore.dev>
+In-Reply-To: <122572.rc630281897@nixpkgs.nixlore.dev>
+References: <122572@nixpkgs.nixlore.dev> <122572.rc630281897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122592#discussion_r630288257
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122572#discussion_r630288839
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/gap/default.nix b/pkgs/applications/science/math/gap/default.nix
-> @@ -84,23 +84,6 @@ stdenv.mkDerivation rec {
->      makeWrapper
->    ];
+> diff --git a/pkgs/servers/http/apache-modules/mod_python/default.nix b/pkgs/servers/http/apache-modules/mod_python/default.nix
+> @@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
 >  
-> -  patches = [
-> -    # Fix for locale specific tests causing issues. Already upstream.
-> -    # Backport of https://github.com/gap-system/gap/pull/4022
-> -    (fetchpatch {
+>    passthru = { inherit apacheHttpd; };
+>  
+> -  buildInputs = [ apacheHttpd python2 ];
+> +  buildInputs = [ apacheHttpd python2 libintl ];
 
-Done, thanks!
+libintl is defined as null for glibc platforms: https://github.com/NixOS/nixpkgs/blob/b1eb90c00fedd4f6b15763e1ea6fafaa4338543a/pkgs/top-level/all-packages.nix#L16051-L16052
