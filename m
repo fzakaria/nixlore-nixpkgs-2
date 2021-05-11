@@ -1,92 +1,84 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sway: Extend the default configuration for NixOS
-Date: Tue, 11 May 2021 19:54:15 +0000
-Message-ID: <122605.c839078449@nixpkgs.nixlore.dev>
-In-Reply-To: <122605@nixpkgs.nixlore.dev>
-References: <122605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pkgs.dockertools.buildLayeredImage: customisable layering strategy
+Date: Tue, 11 May 2021 19:56:28 +0000
+Message-ID: <122608.c839080653@nixpkgs.nixlore.dev>
+In-Reply-To: <122608@nixpkgs.nixlore.dev>
+References: <122608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122605#issuecomment-839078449
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122608#issuecomment-839080653
+X-GitHub-Login: adrian-gierakowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122605` at 00e8e5b1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Congrats on the first version!
 
-  4 packages built successfully:
+cheers!
 
-- sway
-- sway-contrib.grimshot
-- sway-unwrapped
-- waybar
+> I've read through the description and scanned parts of the diff. I'll have to take some time to review it thoroughly.
+> Some first observations:
+> 
+> * It seems that you've accidentally duplicated (part of?) the PR description
 
-  3 suggestions:
+fixed
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+> * The [layering pipeline](https://github.com/adrian-gierakowski/nix-docker-custom-layering-strategy-example/blob/6eec668c4ef19b09926d8b53b7003575a115273e/default.nix#L42-L108) is a bit hard to follow. This is an area we have identified at the start of this project to be hard to predict and that it may call for some experimentation. Some complexity is to be expected for an advanced feature, but I expect that we at least improve the readability. For one, the syntax you've used is essentially a raw interface to python. It will be easier to read with a little "DSL" of Nix functions in front of it. Perhaps we can also identify some usage patterns and exploit those to make it more intuitive.
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/window-managers/sway/default.nix:23:5:
+Do you mean something like this:
+```nix
+let
+  layeringPipeline = with pkgs.dockerTools.layeringDSL; compile [
+    (subcomponent_out [pkgs.python3])
+    (over "rest" (pipe [
+      (split_paths [ankisyncd])
+      (over "main" (pipe [
+        (subcomponent_in [ankisyncd])
+        (over "rest" (pipe [
+          popularity_contest
+          reverse
+          (limit_layers 110)
+        ]))
+      ]))
+      (over "rest" (pipe [
+        (subcomponent_in [with-env-from-dir])
+        (over "rest" (subcomponent_in [pkgs.cacert]))
+      ]))
+    ]))
+  ];
 ```
-   |
-23 |     ./sway-config-no-nix-store-references.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+instead of 
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/window-managers/sway/default.nix:26:5:
+```nix
+let
+  layeringPipeline = [
+    ["subcomponent_out" [pkgs.python3]]
+    ["over" "rest" ["pipe" [
+      ["split_paths" [ankisyncd]]
+      ["over" "main" ["pipe" [
+        ["subcomponent_in" [ankisyncd]]
+        ["over" "rest" ["pipe" [
+          ["popularity_contest"]
+          ["reverse"]
+          ["limit_layers" 110]
+        ]]]
+      ]]]
+      ["over" "rest" ["pipe" [
+        ["subcomponent_in" [with-env-from-dir]]
+        ["over" "rest" ["subcomponent_in" [pkgs.cacert]]]
+      ]]]
+    ]]]
+  ];
 ```
-   |
-26 |     (substituteAll {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/window-managers/sway/default.nix:24:5:
-```
-   |
-24 |     ./load-configuration-from-etc.patch
-   |     ^
-```
---------
+which is a more tightly formatted version of [this](https://github.com/adrian-gierakowski/nix-docker-custom-layering-strategy-example/blob/119c15a98a16b9b85d676d9ea86ce231d7306d55/default.nix#L42-L104)? 
 
-Result of `nixpkgs-review pr 122605` at 00e8e5b1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The "DSL" version is only slightly more readable IMHO, but I guess one benefit it could bring is that the pipeline could be validated within nix and an error could be thrown with a trace pointing exactly at the place which caused it.
 
-  4 packages built successfully:
+> * Given the size, one could _start_ to consider splitting the python code into its own repo. Such a decision must be weighed against the benefits of having it together with the dockerTools Nix code that it's coupled with. Aesthetic reasons are not sufficient to motivate such a split.
 
-- sway
-- sway-contrib.grimshot
-- sway-unwrapped
-- waybar
+I have no preference. Happy to do whatever you (and other maintainers) decide. 
 
-  3 suggestions:
+> * One comment in the diff. You've already identified in the TODO that Graham's popularity contest hasn't been moved entirely into the new framework yet.
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/window-managers/sway/default.nix:24:5:
-```
-   |
-24 |     ./load-configuration-from-etc.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/window-managers/sway/default.nix:23:5:
-```
-   |
-23 |     ./sway-config-no-nix-store-references.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/window-managers/sway/default.nix:26:5:
-```
-   |
-26 |     (substituteAll {
-   |     ^
-```
+I copied over the code but haven't touched the original package since I wasn't sure if we should keep it around (within nixpkgs only dockerTools depended on it). I guess it doesn't hurt to implement it in terms of `flatten-references-graph` package in case any code outside nixpkgs depends on it. If you think we should keep it I'm happy to do this.
