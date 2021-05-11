@@ -1,79 +1,132 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] emacasPackages.sunrise-commander: 6r435 -> 0.0.0-unstable=2021-04-23
-Date: Tue, 11 May 2021 12:46:38 +0000
-Message-ID: <122578.patch.5ad65d4eb8aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] skribilo: rewrite
+Date: Tue, 11 May 2021 12:46:39 +0000
+Message-ID: <122578.patch.12d5b760ae51@nixpkgs.nixlore.dev>
 In-Reply-To: <122578@nixpkgs.nixlore.dev>
 References: <122578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122578/commits/5ad65d4eb8aac91c2e5c99f0eded39890ece37b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122578/commits/12d5b760ae519bf25d72fa9a8a7263a6584227d1
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emacs-modes/sunrise-commander/default.nix | 40 ++++++++++++-------
- 1 file changed, 26 insertions(+), 14 deletions(-)
+ pkgs/tools/typesetting/skribilo/default.nix | 79 ++++++++++++---------
+ 1 file changed, 45 insertions(+), 34 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs-modes/sunrise-commander/default.nix b/pkgs/applications/editors/emacs-modes/sunrise-commander/default.nix
-index 412ed59f2ac7..a45238fd191c 100644
---- a/pkgs/applications/editors/emacs-modes/sunrise-commander/default.nix
-+++ b/pkgs/applications/editors/emacs-modes/sunrise-commander/default.nix
-@@ -1,30 +1,42 @@
--{ lib, stdenv, fetchgit, emacs }:
+diff --git a/pkgs/tools/typesetting/skribilo/default.nix b/pkgs/tools/typesetting/skribilo/default.nix
+index 755909f2b332..e80c4326651c 100644
+--- a/pkgs/tools/typesetting/skribilo/default.nix
++++ b/pkgs/tools/typesetting/skribilo/default.nix
+@@ -1,64 +1,75 @@
+-{ lib, stdenv
 +{ lib
 +, stdenv
-+, fetchFromGitHub
-+, emacs
-+}:
+ , fetchurl
+-, pkg-config
+ , gettext
++, ghostscript
+ , guile
+-, guile-reader
+ , guile-lib
+-, ploticus
++, guile-reader
+ , imagemagick
+-, ghostscript
+-, transfig
+-, enableEmacs ? false, emacs ? null
+-, enableLout ? true, lout ? null
+-, enableTex ? true, tex ? null
+ , makeWrapper
++, pkg-config
++, ploticus
++, transfig
++, enableEmacs ? false, emacs
++, enableLout ? true, lout
++, enableTex ? true, tex
+ }:
  
--stdenv.mkDerivation {
--  name = "sunrise-commander-6r435";
-+stdenv.mkDerivation rec {
-+  pname = "sunrise-commander";
-+  version = "0.0.0-unstable=2021-04-23";
+ let
++  inherit (lib) optional;
++in stdenv.mkDerivation rec{
+   pname = "skribilo";
+   version = "0.9.5";
+-  inherit (lib) optional;
+-in stdenv.mkDerivation {
+-  inherit pname version;
  
--  src = fetchgit {
--    url = "https://github.com/escherdragon/sunrise-commander.git";
--    rev = "7a44ca7abd9fe79f87934c78d00dc2a91419a4f1";
--    sha256 = "2909beccc9daaa79e70876ac6547088c2459b624c364dda1886fe4d7adc7708b";
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = "db880fbea03d2db00db1398c91918c3c6f0392e3";
-+    hash = "sha256-IGHCKYQaGUapaA9vxq0xO58KCpBPOiQpHqrEaHK0usE=";
+   src = fetchurl {
+     url = "http://download.savannah.nongnu.org/releases/skribilo/${pname}-${version}.tar.gz";
+     sha256 = "sha256-AIJqIcRjT7C0EO6J60gGjERdgAglh0ZU49U9XKPwvwk=";
    };
  
--  buildInputs = [ emacs ];
-+  buildInputs = [
-+    emacs
-+  ];
- 
-   buildPhase = ''
--    emacs -L . --batch -f batch-byte-compile *.el
-+    runHook preBuild
-+    emacs -q --no-splash --directory=. --batch --file=batch-byte-compile *.el
-+    runHook postBuild
-   '';
- 
-   installPhase = ''
-+    runHook preInstall
-     mkdir -p $out/share/emacs/site-lisp
-     install *.el* $out/share/emacs/site-lisp
-+    runHook postInstall
-   '';
- 
--  meta = {
-+  meta = with lib; {
-+    homepage = "https://github.com/sunrise-commander/sunrise-commander/";
-     description = "Two-pane file manager for Emacs based on Dired and inspired by MC";
--    homepage = "http://www.emacswiki.org/emacs/Sunrise_Commander";
--    license = lib.licenses.gpl3Plus;
+-  nativeBuildInputs = [ pkg-config makeWrapper ];
 -
--    platforms = lib.platforms.all;
-+    license = licenses.gpl3Plus;
-+    maintainers = [ maintainers.AndersonTorres ];
-+    platforms = platforms.all;
-   };
- }
+-  buildInputs = [ gettext guile ploticus imagemagick ghostscript transfig ]
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++  ];
++  buildInputs = [
++    gettext
++    ghostscript
++    guile
++    guile-lib
++    guile-reader
++    imagemagick
++    ploticus
++    transfig
++  ]
+   ++ optional enableEmacs emacs
+   ++ optional enableLout lout
+   ++ optional enableTex tex;
+ 
+-  propagatedBuildInputs = [ guile-reader guile-lib ];
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/skribilo \
+-      --prefix GUILE_LOAD_PATH : "$out/share/guile/site:${guile-lib}/share/guile/site:${guile-reader}/share/guile/site" \
+-      --prefix GUILE_LOAD_COMPILED_PATH : "$out/share/guile/site:${guile-lib}/share/guile/site:${guile-reader}/share/guile/site"
+-  '';
++  postInstall =
++    let
++      guileVersion = lib.versions.majorMinor guile.version;
++    in
++    ''
++      wrapProgram $out/bin/skribilo \
++        --prefix GUILE_LOAD_PATH : "$out/share/guile/site/${guileVersion}:$GUILE_LOAD_PATH" \
++        --prefix GUILE_LOAD_COMPILED_PATH : "$out/lib/guile/${guileVersion}/site-ccache:$GUILE_LOAD_COMPILED_PATH"
++    '';
+ 
+-  meta = with lib;{
++  meta = with lib; {
++    homepage = "https://www.nongnu.org/skribilo/";
+     description = "The Ultimate Document Programming Framework";
+     longDescription = ''
+-      Skribilo is a free document production tool that takes a
+-      structured document representation as its input and renders that
+-      document in a variety of output formats: HTML and Info for
+-      on-line browsing, and Lout and LaTeX for high-quality hard
+-      copies.
++      Skribilo is a free document production tool that takes a structured
++      document representation as its input and renders that document in a
++      variety of output formats: HTML and Info for on-line browsing, and Lout
++      and LaTeX for high-quality hard copies.
+ 
+       The input document can use Skribilo's markup language to provide
+-      information about the document's structure, which is similar to
+-      HTML or LaTeX and does not require expertise. Alternatively, it
+-      can use a simpler, "markup-less" format that borrows from Emacs'
+-      outline mode and from other conventions used in emails, Usenet
+-      and text.
++      information about the document's structure, which is similar to HTML or
++      LaTeX and does not require expertise. Alternatively, it can use a simpler,
++      "markup-less" format that borrows from Emacs' outline mode and from other
++      conventions used in emails, Usenet and text.
+     '';
+-    homepage = "https://www.nongnu.org/skribilo/";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = platforms.unix;
