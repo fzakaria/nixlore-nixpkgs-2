@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slim libc on all platforms
-Date: Tue, 11 May 2021 05:57:16 +0000
-Message-ID: <122416.c837878698@nixpkgs.nixlore.dev>
-In-Reply-To: <122416@nixpkgs.nixlore.dev>
-References: <122416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tablib: fix build
+Date: Tue, 11 May 2021 06:03:31 +0000
+Message-ID: <122489.merged.1620713011@nixpkgs.nixlore.dev>
+In-Reply-To: <122489@nixpkgs.nixlore.dev>
+References: <122489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122416#issuecomment-837878698
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122489
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well on those targets, stdenv would obviously not ship iconv, and software that does depend on iconv would fail but that's expected, so it does not seem a problem to me.
+Merged into master as 06f7b90cd4224b96926056736b623935f0423358.
