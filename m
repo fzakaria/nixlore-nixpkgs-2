@@ -1,91 +1,80 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pktgen: 19.12.0 -> 21.05.0
-Date: Tue, 11 May 2021 14:03:35 +0000
-Message-ID: <122588.patch.9d002b110e74@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] odp-dpdk: 1.22.0.0_DPDK_18.11 -> 1.27.0.0_DPDK_19.11
+Date: Tue, 11 May 2021 14:03:36 +0000
+Message-ID: <122588.patch.b50d58d9884b@nixpkgs.nixlore.dev>
 In-Reply-To: <122588@nixpkgs.nixlore.dev>
 References: <122588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122588/commits/9d002b110e74cb73b0e08029088d1f034c23f80a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122588/commits/b50d58d9884bcd9216376e0f2c8f8f096572e7bf
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/pktgen/configure.patch | 17 -------------
- pkgs/os-specific/linux/pktgen/default.nix     | 24 +++++++++++--------
- 2 files changed, 14 insertions(+), 27 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/pktgen/configure.patch
+ pkgs/os-specific/linux/odp-dpdk/default.nix | 26 +++++++--------------
+ 1 file changed, 8 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/pktgen/configure.patch b/pkgs/os-specific/linux/pktgen/configure.patch
-deleted file mode 100644
-index b4933313a51a..000000000000
---- a/pkgs/os-specific/linux/pktgen/configure.patch
-+++ /dev/null
-@@ -1,17 +0,0 @@
--1. librte_process_info does not exist.
--2. lua5.3 library is liblua.
--3. app/meson.build uses undeclared drivers_install_subdir.
----- a/lib/common/meson.build
--+++ b/lib/common/meson.build
--@@ -34,1 +34,1 @@
---libs = ['eal', 'kvargs', 'cmdline', 'process_info']
--+libs = ['eal', 'kvargs', 'cmdline']
----- a/lib/lua/meson.build
--+++ b/lib/lua/meson.build
--@@ -31 +31 @@ endforeach
---ext_deps += cc.find_library('lua5.3', required: true)
--+ext_deps += cc.find_library('lua', required: true)
----- a/meson_options.txt
--+++ b/meson_options.txt
--@@ -0,0 +1,1 @@
--+option('drivers_install_subdir', type: 'string', value: '')
-diff --git a/pkgs/os-specific/linux/pktgen/default.nix b/pkgs/os-specific/linux/pktgen/default.nix
-index 47ca709c44b9..5a1a56ab6919 100644
---- a/pkgs/os-specific/linux/pktgen/default.nix
-+++ b/pkgs/os-specific/linux/pktgen/default.nix
-@@ -1,29 +1,33 @@
--{ stdenv, lib, fetchurl, meson, ninja, pkg-config
-+{ stdenv, lib, fetchFromGitHub, meson, ninja, pkg-config
- , dpdk, libbsd, libpcap, lua5_3, numactl, util-linux
- , gtk2, which, withGtk ? false
- }:
+diff --git a/pkgs/os-specific/linux/odp-dpdk/default.nix b/pkgs/os-specific/linux/odp-dpdk/default.nix
+index b5610d35ddea..5e2284b489c7 100644
+--- a/pkgs/os-specific/linux/odp-dpdk/default.nix
++++ b/pkgs/os-specific/linux/odp-dpdk/default.nix
+@@ -1,21 +1,21 @@
+ { lib, stdenv, fetchurl, autoreconfHook, pkg-config
+-, dpdk, libconfig, libpcap, numactl, openssl, zlib, libbsd, libelf, jansson
++, dpdk, libbpf, libconfig, libpcap, numactl, openssl, zlib, libbsd, libelf, jansson
+ }: let
+-  dpdk_18_11 = dpdk.overrideAttrs (old: rec {
+-    version = "18.11.5";
++  dpdk_19_11 = dpdk.overrideAttrs (old: rec {
++    version = "19.11";
+     src = fetchurl {
+       url = "https://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
+-      sha256 = "1n6nfaj7703l19jcw540lm8avni48hj9q1rq4mfp8b8gd4zjprj0";
++      sha256 = "sha256-RnEzlohDZ3uxwna7dKNFiqfAAswh4pXFHjvWVJexEqs=";
+     };
+   });
  
- stdenv.mkDerivation rec {
-   pname = "pktgen";
--  version = "19.12.0";
-+  version = "21.05.0";
+ in stdenv.mkDerivation rec {
+   pname = "odp-dpdk";
+-  version = "1.22.0.0_DPDK_18.11";
++  version = "1.27.0.0_DPDK_19.11";
  
--  src = fetchurl {
--    url = "http://dpdk.org/browse/apps/pktgen-dpdk/snapshot/${pname}-${version}.tar.xz";
--    sha256 = "1clfviz1qa4hysslcg6i29vsxwl9f6j1y7zf9wwx9br3yq08x956";
-+  src = fetchFromGitHub {
-+    owner = "pktgen";
-+    repo = "Pktgen-DPDK";
-+    rev = "pktgen-${version}";
-+    sha256 = "sha256-7lLDtbd14olEHO+1BuI6KTEUNRM/zAyRXau/OZbYbGA=";
+   src = fetchurl {
+     url = "https://git.linaro.org/lng/odp-dpdk.git/snapshot/${pname}-${version}.tar.gz";
+-    sha256 = "1m8xhmfjqlj2gkkigq5ka3yh0xgzrcpfpaxp1pnh8d1g99094vbx";
++    sha256 = "sha256-/4m2NqnEXyenNUrCq3c2ozJzPWFFs/Qp7MAVm9B2biA=";
    };
  
-   nativeBuildInputs = [ meson ninja pkg-config ];
+   nativeBuildInputs = [
+@@ -23,7 +23,7 @@ in stdenv.mkDerivation rec {
+     pkg-config
+   ];
+   buildInputs = [
+-    dpdk_18_11
++    dpdk_19_11
+     libconfig
+     libpcap
+     numactl
+@@ -32,19 +32,9 @@ in stdenv.mkDerivation rec {
+     libbsd
+     libelf
+     jansson
++    libbpf
+   ];
  
--  buildInputs =
--    [ dpdk libbsd libpcap lua5_3 numactl which ]
--    ++ lib.optionals withGtk [gtk2];
-+  buildInputs = [
-+    dpdk libbsd libpcap lua5_3 numactl which
-+  ] ++ lib.optionals withGtk [
-+    gtk2
-+  ];
- 
-   RTE_SDK = dpdk;
-   GUI = lib.optionalString withGtk "true";
- 
-   NIX_CFLAGS_COMPILE = "-msse3";
+-  NIX_CFLAGS_COMPILE = [ "-Wno-error=address-of-packed-member" ];
 -
--  patches = [ ./configure.patch ];
-+  # requires symbols from this file
-+  NIX_LDFLAGS = "-lrte_net_bond";
+-  # for some reason, /build/odp-dpdk-1.22.0.0_DPDK_18.11/lib/.libs ends up in all binaries,
+-  # while it should be $out/lib instead.
+-  # prepend rpath with the proper location, the /build will get removed during rpath shrinking
+-  preFixup = ''
+-    for prog in $out/bin/*; do
+-      patchelf --set-rpath $out/lib:`patchelf --print-rpath $prog` $prog
+-    done
+-  '';
+-
+   # binaries will segfault otherwise
+   dontStrip = true;
  
-   postPatch = ''
-     substituteInPlace lib/common/lscpu.h --replace /usr/bin/lscpu ${util-linux}/bin/lscpu
