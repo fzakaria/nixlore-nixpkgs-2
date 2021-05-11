@@ -1,27 +1,26 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: 0.0.12 -> 0.0.16
-Date: Tue, 11 May 2021 11:10:27 +0000
-Message-ID: <122140.rc630070324@nixpkgs.nixlore.dev>
-In-Reply-To: <122140.rc630069129@nixpkgs.nixlore.dev>
-References: <122140@nixpkgs.nixlore.dev> <122140.rc630069129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Mix2nix support
+Date: Tue, 11 May 2021 11:12:30 +0000
+Message-ID: <122415.rc630071623@nixpkgs.nixlore.dev>
+In-Reply-To: <122415.rc629932128@nixpkgs.nixlore.dev>
+References: <122415@nixpkgs.nixlore.dev> <122415.rc629932128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122140#discussion_r630070324
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122415#discussion_r630071623
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/rpcs3/default.nix b/pkgs/misc/emulators/rpcs3/default.nix
-> @@ -30,25 +35,32 @@ mkDerivation {
-> [...]
->  
->    nativeBuildInputs = [ cmake pkg-config git ];
->  
->    buildInputs = [
->      qtbase qtquickcontrols openal glew vulkan-headers vulkan-loader libpng ffmpeg
-> -    libevdev python3
-> -  ] ++ lib.optional pulseaudioSupport libpulseaudio
-> +    libevdev zlib libusb1 llvm curl python3
+> diff --git a/pkgs/development/tools/build-managers/rebar3/rebar3-nix-bootstrap b/pkgs/development/tools/build-managers/rebar3/rebar3-nix-bootstrap
+> @@ -87,7 +87,7 @@ bootstrap_plugins(#data{plugins = Plugins}) ->
+>  -spec bootstrap_libs(#data{}) -> ok.
+>  bootstrap_libs(#data{erl_libs = ErlLibs}) ->
+>      io:format("Bootstrapping dependent libraries~n"),
+> -    Target = "_build/default/lib/",
+> +    Target = "_checkout/default/lib/",
 
-Gladly, I'll just drop that commit
+Thanks a lot for your comment.
+That particular modification was wrong indeed.
+mix2nix labeled ssl_verify_fun as a mix dependency, where it should be compiled with rebar.
+building it with buildRebar3 makes everything work as intented.
