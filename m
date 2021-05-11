@@ -1,40 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-bisect-rustc: init at 0.6.0
-Date: Tue, 11 May 2021 10:13:24 +0000
-Message-ID: <122561.c838211798@nixpkgs.nixlore.dev>
-In-Reply-To: <122561@nixpkgs.nixlore.dev>
-References: <122561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webssh: init at 1.5.3
+Date: Tue, 11 May 2021 10:13:36 +0000
+Message-ID: <122559.rc630035778@nixpkgs.nixlore.dev>
+In-Reply-To: <122559.rc630021395@nixpkgs.nixlore.dev>
+References: <122559@nixpkgs.nixlore.dev> <122559.rc630021395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122561#issuecomment-838211798
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122559#discussion_r630035778
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122561` at 0351d75b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/webssh/default.nix b/pkgs/development/python-modules/webssh/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  version = "1.5.3";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-Au6PE8jYm8LkEp0B1ymW//ZkrkcV0BauwufQmrHLEU4=";
+> +  };
+> +
+> +  doCheck = false;
 
-  1 package built successfully:
-
-- cargo-bisect-rustc
-
-  2 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/tools/rust/cargo-bisect-rustc/default.nix:30:61:
-```
-   |
-30 |           libPath = "$ORIGIN/../lib:${lib.makeLibraryPath [ zlib ]}";
-   |                                                             ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/tools/rust/cargo-bisect-rustc/default.nix:40:36:
-```
-   |
-40 |     lib.optionals stdenv.isLinux [ patchelfPatch ];
-   |                                    ^
-```
+Fixed - when I wrote this package with an earlier version, the tests failed (if I remember correctly, something to do with it trying to do network connections), but seems to be working now.
