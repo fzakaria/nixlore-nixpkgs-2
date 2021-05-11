@@ -1,15 +1,19 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.24.0 -> 2.26.1
-Date: Tue, 11 May 2021 12:05:41 +0000
-Message-ID: <122560.merged.1620734741@nixpkgs.nixlore.dev>
-In-Reply-To: <122560@nixpkgs.nixlore.dev>
-References: <122560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 1.3.1 -> 1.4.0
+Date: Tue, 11 May 2021 12:05:45 +0000
+Message-ID: <122571.c838356324@nixpkgs.nixlore.dev>
+In-Reply-To: <122571@nixpkgs.nixlore.dev>
+References: <122571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122560
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122571#issuecomment-838356324
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e7fe162117ea7191b7f5b9cae524e80939fd088.
+Result of `nixpkgs-review pr 122571` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- broot
