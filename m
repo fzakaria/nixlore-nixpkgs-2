@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "pyre: remove"
-Date: Tue, 11 May 2021 01:22:48 +0000
-Message-ID: <118014.c837598270@nixpkgs.nixlore.dev>
-In-Reply-To: <118014@nixpkgs.nixlore.dev>
-References: <118014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Support aarch64-android using minimal prebuilt components
+Date: Tue, 11 May 2021 03:16:20 +0000
+Message-ID: <117591.c837712811@nixpkgs.nixlore.dev>
+In-Reply-To: <117591@nixpkgs.nixlore.dev>
+References: <117591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118014#issuecomment-837598270
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117591#issuecomment-837712811
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @mjlbach, that would be great. I haven't made progress on this PR because of the difficulty in packaging pyre's latest version.
+@thefloweringash I think these compiler-rt changes are very similar to what you've done; I'd love to see the implementations deduplicated!
