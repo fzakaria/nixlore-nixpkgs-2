@@ -1,37 +1,36 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.wireguard: 1.0.20210219 -> 1.0.20210424
-Date: Tue, 11 May 2021 21:02:01 +0000
-Message-ID: <122638.patch.b5c423bedd00@nixpkgs.nixlore.dev>
-In-Reply-To: <122638@nixpkgs.nixlore.dev>
-References: <122638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atuin: fix darwin build
+Date: Tue, 11 May 2021 21:03:22 +0000
+Message-ID: <122639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122638/commits/b5c423bedd008b5bf3bfb3ee1896cfe909fbb2bc
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122639
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://lists.zx2c4.com/pipermail/wireguard/2021-April/006664.html
----
- pkgs/os-specific/linux/wireguard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
-index e6b7de29fd2e..2578d09fc1ec 100644
---- a/pkgs/os-specific/linux/wireguard/default.nix
-+++ b/pkgs/os-specific/linux/wireguard/default.nix
-@@ -7,11 +7,11 @@ assert lib.versionOlder kernel.version "5.6";
- 
- stdenv.mkDerivation rec {
-   pname = "wireguard";
--  version = "1.0.20210219";
-+  version = "1.0.20210424";
- 
-   src = fetchzip {
-     url = "https://git.zx2c4.com/wireguard-linux-compat/snapshot/wireguard-linux-compat-${version}.tar.xz";
--    sha256 = "sha256-ZYZBnfX8DP0IV3VEBSzg7wnFCnlCzOT6Ql3kFZ0klfQ=";
-+    sha256 = "sha256-VLtIxYh308X28c9EOeHx0eA7HP2aRlekPXRt015/qAg=";
-   };
- 
-   hardeningDisable = [ "pic" ];
+ZHF: #122042
+cc @NixOS/nixos-release-managers
+
+Hydra failure: https://hydra.nixos.org/build/142850087/log
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122639
+base-commit: 85784a66c8848de93c6ee3d0fb47ec425491f404
