@@ -1,74 +1,93 @@
 From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pynac: add more patches, link to sage trac
-Date: Tue, 11 May 2021 15:03:21 +0000
-Message-ID: <122592.patch.391028eb3ac5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] singular: replace local patches by upstream ones
+Date: Tue, 11 May 2021 15:03:22 +0000
+Message-ID: <122592.patch.f206ba8ab930@nixpkgs.nixlore.dev>
 In-Reply-To: <122592@nixpkgs.nixlore.dev>
 References: <122592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122592/commits/391028eb3ac5102c24bbd7a38303fabb26ef7494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122592/commits/f206ba8ab930a555330f6290ec85b4928f096058
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/pynac/default.nix            | 35 +++++++++++++++----
- 1 file changed, 28 insertions(+), 7 deletions(-)
+ .../science/math/singular/default.nix         | 29 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/science/math/pynac/default.nix b/pkgs/applications/science/math/pynac/default.nix
-index 9cdcd2b9ea30..54e26cd2ee85 100644
---- a/pkgs/applications/science/math/pynac/default.nix
-+++ b/pkgs/applications/science/math/pynac/default.nix
-@@ -22,23 +22,44 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/applications/science/math/singular/default.nix b/pkgs/applications/science/math/singular/default.nix
+index 695af3d17440..df298aab2114 100644
+--- a/pkgs/applications/science/math/singular/default.nix
++++ b/pkgs/applications/science/math/singular/default.nix
+@@ -31,11 +31,9 @@ stdenv.mkDerivation rec {
+     owner = "Singular";
+     repo = "Singular";
  
-   patches = [
--    (fetchpatch {
--      name = "handle_factor.patch";
--      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/pynac/patches/handle_factor.patch?h=9.3.rc3";
--      sha256 = "sha256-U1lb5qwBqZZgklfDMhBX4K5u8bz5x42O4w7hyNy2YVw=";
--    })
-+    # the five patches below are included with sage 9.3. since pynac
-+    # is a self-described "Sage Math support library", we include them
-+    # here.
+-    # 4.2.0p2 is not tagged, but the tarball matches commit
+-    # 6f68939ddf612d96e3caaaaa8275f77613ac1da8. the commit below has
+-    # two extra fixes.
+-    rev = "3cda50c00a849455efa2502e56596955491a353a";
+-    sha256 = "sha256-OizPhGE6L2LTOrKfeDdDB6BSdvYkDVXvbbYjV14hnHM=";
++    # 4.2.0p2 is not tagged, but the tarball matches the commit below.
++    rev = "6f68939ddf612d96e3caaaaa8275f77613ac1da8";
++    sha256 = "sha256-BJNzYylzDqD/5YjzjxPRb/c96tYiuGy9Y+A7qf3ZSG8=";
  
-+    # https://trac.sagemath.org/ticket/30688
-     (fetchpatch {
-       name = "power_inf_loop.patch";
--      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/pynac/patches/power_inf_loop.patch?h=9.3.rc3";
-+      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/pynac/patches/power_inf_loop.patch?h=9.3";
-       sha256 = "sha256-VYeaJl8u2wl7FQ/6xnpZv1KpdNYEmJoPhuMrBADyTRs=";
-     })
- 
-+    # https://trac.sagemath.org/ticket/31479
+     # if a release is tagged it will be in the format below.
+     # rev = "Release${lib.replaceStrings ["."] ["-"] version}";
+@@ -60,6 +58,13 @@ stdenv.mkDerivation rec {
+     # https://github.com/alsa-project/alsa-firmware/issues/3 for a
+     # related issue.
+     ./use-older-ax-prog-cc-for-build.patch
++
++    # https://github.com/Singular/Singular/issues/1086
 +    (fetchpatch {
-+      name = "disable_poly_mul_expand.patch";
-+      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/pynac/patches/disable_poly_mul_expand.patch?h=9.3";
-+      sha256 = "sha256-gRjoltU9Tzj7fjNyE25fY+iyDxERzSTOMigzxFpUqPo=";
++      name = "schubert-lib-fails-with-too-many-cpus.patch";
++      url = "https://github.com/Singular/Singular/commit/3cda50c00a849455efa2502e56596955491a353a.patch";
++      sha256 = "sha256-fgYd+2vT32w5Ki8kKx6PfZn2e4QSJcYWOwEFXtc+lSA=";
 +    })
+   ] ++ lib.optionals enableDocs [
+     # singular supports building without 4ti2, bertini, normaliz or
+     # topcom just fine, but the docbuilding does not skip manual pages
+@@ -67,6 +72,13 @@ stdenv.mkDerivation rec {
+     # doc2tex.pl::HandleLib, since it seems to ignore "-exclude"
+     # argumens). skip them manually.
+     ./disable-docs-for-optional-unpackaged-deps.patch
 +
-+    # https://trac.sagemath.org/ticket/31530
-     (fetchpatch {
-       name = "too_much_sub.patch";
--      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/pynac/patches/too_much_sub.patch?h=9.3.rc3";
-+      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/pynac/patches/too_much_sub.patch?h=9.3";
-       sha256 = "sha256-lw7xSQ/l+rzPu+ghWF4omYF0mKksGGPuuHJTktvbdis=";
-     })
-+
-+    # https://trac.sagemath.org/ticket/31554
++    # fix some non-ascii characters in doc/decodegb.doc
 +    (fetchpatch {
-+      name = "handle_factor.patch";
-+      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/pynac/patches/handle_factor.patch?h=9.3";
-+      sha256 = "sha256-U1lb5qwBqZZgklfDMhBX4K5u8bz5x42O4w7hyNy2YVw=";
-+    })
-+
-+    # https://trac.sagemath.org/ticket/31645
-+    (fetchpatch {
-+      name = "seriesbug.patch";
-+      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/pynac/patches/seriesbug.patch?h=9.3";
-+      sha256 = "sha256-b3//oirN7JHDYqrvE+tDYcnKpSYQJ08yBzcNlII2Dts=";
++      name = "decodegb-ascii.patch";
++      url = "https://github.com/Singular/Singular/commit/36966d9009de572ee4dbc487f3e5744098fe91be.patch";
++      sha256 = "sha256-9WcEov/oOQRC584ag6WVHFwY2aCjbM75HWyvZoEwppw=";
 +    })
    ];
  
-   buildInputs = [
+   configureFlags = [
+@@ -83,9 +95,6 @@ stdenv.mkDerivation rec {
+     substituteInPlace Tst/regress.cmd --replace 'mysystem_catch("hostname")' 'nix_test_runner'
+ 
+     patchShebangs .
+-  '' + lib.optionalString enableDocs ''
+-    # work around encoding problem
+-    sed -i -e 's/\xb7/@cdot{}/g' doc/decodegb.doc
+   '';
+ 
+   # For reference (last checked on commit 75f460d):
+@@ -149,7 +158,7 @@ stdenv.mkDerivation rec {
+ 
+   # singular tests are a bit complicated, see
+   # https://github.com/Singular/Singular/tree/spielwiese/Tst
+-  # https://www.singular.uni-kl.de/forum/viewtopic.php&t=2773
++  # https://www.singular.uni-kl.de/forum/viewtopic.php?f=10&t=2773
+   testsToRun = [
+     "Old/universal.lst"
+     "Buch/buch.lst"
+@@ -181,7 +190,7 @@ stdenv.mkDerivation rec {
+       2>"$TMPDIR/out-err.log"
+ 
+     # unfortunately regress.cmd always returns exit code 0, so check stderr
+-    # https://www.singular.uni-kl.de/forum/viewtopic.php&t=2773
++    # https://www.singular.uni-kl.de/forum/viewtopic.php?f=10&t=2773
+     if [[ -s "$TMPDIR/out-err.log" ]]; then
+       cat "$TMPDIR/out-err.log"
+       exit 1
