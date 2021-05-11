@@ -1,33 +1,77 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/caddy: support user and group options
-Date: Tue, 11 May 2021 21:51:37 +0000
-Message-ID: <122647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caddy: support user and group options
+Date: Tue, 11 May 2021 21:51:38 +0000
+Message-ID: <122647.patch.fff9cf00fd1c@nixpkgs.nixlore.dev>
+In-Reply-To: <122647@nixpkgs.nixlore.dev>
+References: <122647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122647/commits/fff9cf00fd1cb7e0c7646683ba719304a3cac710
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support changing user and group of the caddy web server process.  This change was necessary for me to future support of further web servers like caddy in modules like Wordpress or Dokuwiki, see for example [this pull request](https://github.com/NixOS/nixpkgs/pull/84446). These concepts to support multiple web servers depend on quering the user and group name of the web server to fix all other file permission things.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122647
-base-commit: 3d385c78942d59bd8a3ec3288b0c9b140aa77f64
+ nixos/modules/services/web-servers/caddy.nix | 33 +++++++++++++++-----
+ 1 file changed, 25 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/caddy.nix b/nixos/modules/services/web-servers/caddy.nix
+index 6ecfc113ca26..955b9756406d 100644
+--- a/nixos/modules/services/web-servers/caddy.nix
++++ b/nixos/modules/services/web-servers/caddy.nix
+@@ -63,6 +63,18 @@ in {
+       '';
+     };
+ 
++    user = mkOption {
++      default = "caddy";
++      type = types.str;
++      description = "User account under which caddy runs.";
++    };
++
++    group = mkOption {
++      default = "caddy";
++      type = types.str;
++      description = "Group account under which caddy runs.";
++    };
++
+     adapter = mkOption {
+       default = "caddyfile";
+       example = "nginx";
+@@ -123,8 +135,8 @@ in {
+         ExecStart = "${cfg.package}/bin/caddy run --config ${configJSON}";
+         ExecReload = "${cfg.package}/bin/caddy reload --config ${configJSON}";
+         Type = "simple";
+-        User = "caddy";
+-        Group = "caddy";
++        User = cfg.user;
++        Group = cfg.group;
+         Restart = "on-abnormal";
+         AmbientCapabilities = "cap_net_bind_service";
+         CapabilityBoundingSet = "cap_net_bind_service";
+@@ -142,13 +154,18 @@ in {
+       };
+     };
+ 
+-    users.users.caddy = {
+-      group = "caddy";
+-      uid = config.ids.uids.caddy;
+-      home = cfg.dataDir;
+-      createHome = true;
++    users.users = optionalAttrs (cfg.user == "caddy") {
++      caddy = {
++        group = cfg.group;
++        uid = config.ids.uids.caddy;
++        home = cfg.dataDir;
++        createHome = true;
++      };
++    };
++
++    users.groups = optionalAttrs (cfg.group == "caddy") {
++      caddy.gid = config.ids.gids.caddy;
+     };
+ 
+-    users.groups.caddy.gid = config.ids.uids.caddy;
+   };
+ }
