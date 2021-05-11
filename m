@@ -1,54 +1,30 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webssh: init at 1.5.3
-Date: Tue, 11 May 2021 09:57:47 +0000
-Message-ID: <122559.c838191079@nixpkgs.nixlore.dev>
-In-Reply-To: <122559@nixpkgs.nixlore.dev>
-References: <122559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-bisect-rustc: init at 0.6.0
+Date: Tue, 11 May 2021 09:58:23 +0000
+Message-ID: <122561.rc630025711@nixpkgs.nixlore.dev>
+In-Reply-To: <122561.patch.f3379482072d@nixpkgs.nixlore.dev>
+References: <122561@nixpkgs.nixlore.dev> <122561.patch.f3379482072d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122559#issuecomment-838191079
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122561#discussion_r630025711
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122559` at 6082d283 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/rust/cargo-bisect-rustc/default.nix b/pkgs/development/tools/rust/cargo-bisect-rustc/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    homepage = "https://github.com/rust-lang/${pname}";
+> +    license = with licenses; [ asl20 mit ];
+> +    maintainers = with maintainers; [ davidtwco ];
+> +    platforms = platforms.all;
+> +  };
+> +}
+> +
+> +# vim:foldmethod=marker:foldlevel=0:ts=2:sts=2:sw=2:et:nowrap
 
-  2 packages built successfully:
-
-- python38Packages.webssh
-- python39Packages.webssh
-
-  1 suggestion:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/webssh/default.nix:18:0:
+```suggestion
 ```
-   |
-18 |     description = "Web based ssh client";
-   | ^
-```
---------
 
-Result of `nixpkgs-review pr 122559` at 6082d283 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.webssh
-- python39Packages.webssh
-
-  1 suggestion:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/webssh/default.nix:18:0:
-```
-   |
-18 |     description = "Web based ssh client";
-   | ^
-```
+Please set this in your global vim config.
