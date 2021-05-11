@@ -1,4295 +1,1473 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] llvmPackages*.libcxx*: Always use the attribute name for pname
-Date: Tue, 11 May 2021 23:11:58 +0000
-Message-ID: <122655.patch.e0d3c9d0317e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] treewide: Try to make a few bootstrapping things more consistent
+Date: Tue, 11 May 2021 23:11:59 +0000
+Message-ID: <122655.patch.37194a325de0@nixpkgs.nixlore.dev>
 In-Reply-To: <122655@nixpkgs.nixlore.dev>
 References: <122655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122655/commits/e0d3c9d0317edf7fd8d99e78066a7cdaf1c5da21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122655/commits/37194a325de090747ce5f97a38de4329708c1912
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This decision was made in a902d99422c6a522ffae7b8ad7711e23c7490d42 but
-just for LLVM 12. Now we apply it consitently.
----
- .../development/compilers/llvm/10/default.nix |   4 +-
- .../compilers/llvm/10/libc++/default.nix      |  56 ----------
- .../llvm/10/libc++/gnu-install-dirs.patch     |  99 -----------------
- .../compilers/llvm/10/libc++abi/default.nix   |  73 -------------
- .../llvm/10/libc++abi/gnu-install-dirs.patch  |  34 ------
- .../llvm/10/libc++abi/no-threads.patch        |  12 ---
- .../compilers/llvm/10/libc++abi/wasm.patch    |  16 ---
- .../compilers/llvm/10/libcxx/default.nix      |  56 ++++++++++
- .../llvm/10/libcxx/gnu-install-dirs.patch     |  99 +++++++++++++++++
- .../compilers/llvm/10/libcxxabi/default.nix   |  73 +++++++++++++
- .../llvm/10/libcxxabi/gnu-install-dirs.patch  |  34 ++++++
- .../llvm/10/libcxxabi/no-threads.patch        |  12 +++
- .../compilers/llvm/10/libcxxabi/wasm.patch    |  16 +++
- .../development/compilers/llvm/11/default.nix |   4 +-
- .../compilers/llvm/11/libc++/default.nix      |  59 -----------
- .../llvm/11/libc++/gnu-install-dirs.patch     | 100 ------------------
- .../compilers/llvm/11/libc++abi/default.nix   |  74 -------------
- .../llvm/11/libc++abi/gnu-install-dirs.patch  |  34 ------
- .../llvm/11/libc++abi/no-threads.patch        |  12 ---
- .../compilers/llvm/11/libc++abi/wasm.patch    |  16 ---
- .../compilers/llvm/11/libcxx/default.nix      |  59 +++++++++++
- .../llvm/11/libcxx/gnu-install-dirs.patch     | 100 ++++++++++++++++++
- .../compilers/llvm/11/libcxxabi/default.nix   |  74 +++++++++++++
- .../llvm/11/libcxxabi/gnu-install-dirs.patch  |  34 ++++++
- .../llvm/11/libcxxabi/no-threads.patch        |  12 +++
- .../compilers/llvm/11/libcxxabi/wasm.patch    |  16 +++
- pkgs/development/compilers/llvm/5/default.nix |   4 +-
- .../compilers/llvm/5/libc++/default.nix       |  54 ----------
- .../llvm/5/libc++/gnu-install-dirs.patch      |  72 -------------
- .../compilers/llvm/5/libc++abi/default.nix    |  57 ----------
- .../llvm/5/libc++abi/gnu-install-dirs.patch   |  28 -----
- .../compilers/llvm/5/libcxx/default.nix       |  54 ++++++++++
- .../llvm/5/libcxx/gnu-install-dirs.patch      |  72 +++++++++++++
- .../compilers/llvm/5/libcxxabi/default.nix    |  57 ++++++++++
- .../llvm/5/libcxxabi/gnu-install-dirs.patch   |  28 +++++
- pkgs/development/compilers/llvm/6/default.nix |   4 +-
- .../compilers/llvm/6/libc++/default.nix       |  54 ----------
- .../llvm/6/libc++/gnu-install-dirs.patch      |  72 -------------
- .../compilers/llvm/6/libc++abi/default.nix    |  57 ----------
- .../llvm/6/libc++abi/gnu-install-dirs.patch   |  28 -----
- .../compilers/llvm/6/libcxx/default.nix       |  54 ++++++++++
- .../llvm/6/libcxx/gnu-install-dirs.patch      |  72 +++++++++++++
- .../compilers/llvm/6/libcxxabi/default.nix    |  57 ++++++++++
- .../llvm/6/libcxxabi/gnu-install-dirs.patch   |  28 +++++
- pkgs/development/compilers/llvm/7/default.nix |   4 +-
- .../compilers/llvm/7/libc++/default.nix       |  57 ----------
- .../llvm/7/libc++/gnu-install-dirs.patch      |  72 -------------
- .../compilers/llvm/7/libc++abi/default.nix    |  68 ------------
- .../llvm/7/libc++abi/gnu-install-dirs.patch   |  28 -----
- .../compilers/llvm/7/libcxx/default.nix       |  57 ++++++++++
- .../llvm/7/libcxx/gnu-install-dirs.patch      |  72 +++++++++++++
- .../compilers/llvm/7/libcxxabi/default.nix    |  68 ++++++++++++
- .../llvm/7/libcxxabi/gnu-install-dirs.patch   |  28 +++++
- pkgs/development/compilers/llvm/8/default.nix |   4 +-
- .../compilers/llvm/8/libc++/default.nix       |  60 -----------
- .../llvm/8/libc++/gnu-install-dirs.patch      |  72 -------------
- .../compilers/llvm/8/libc++abi/default.nix    |  73 -------------
- .../llvm/8/libc++abi/gnu-install-dirs.patch   |  28 -----
- .../llvm/8/libc++abi/no-threads.patch         |  12 ---
- .../compilers/llvm/8/libc++abi/wasm.patch     |  16 ---
- .../compilers/llvm/8/libcxx/default.nix       |  60 +++++++++++
- .../llvm/8/libcxx/gnu-install-dirs.patch      |  72 +++++++++++++
- .../compilers/llvm/8/libcxxabi/default.nix    |  73 +++++++++++++
- .../llvm/8/libcxxabi/gnu-install-dirs.patch   |  28 +++++
- .../llvm/8/libcxxabi/no-threads.patch         |  12 +++
- .../compilers/llvm/8/libcxxabi/wasm.patch     |  16 +++
- pkgs/development/compilers/llvm/9/default.nix |   4 +-
- .../compilers/llvm/9/libc++/default.nix       |  56 ----------
- .../llvm/9/libc++/gnu-install-dirs.patch      |  99 -----------------
- .../compilers/llvm/9/libc++abi/default.nix    |  73 -------------
- .../llvm/9/libc++abi/gnu-install-dirs.patch   |  34 ------
- .../llvm/9/libc++abi/no-threads.patch         |  12 ---
- .../compilers/llvm/9/libc++abi/wasm.patch     |  16 ---
- .../compilers/llvm/9/libcxx/default.nix       |  56 ++++++++++
- .../llvm/9/libcxx/gnu-install-dirs.patch      |  99 +++++++++++++++++
- .../compilers/llvm/9/libcxxabi/default.nix    |  73 +++++++++++++
- .../llvm/9/libcxxabi/gnu-install-dirs.patch   |  34 ++++++
- .../llvm/9/libcxxabi/no-threads.patch         |  12 +++
- .../compilers/llvm/9/libcxxabi/wasm.patch     |  16 +++
- 79 files changed, 1797 insertions(+), 1797 deletions(-)
- delete mode 100644 pkgs/development/compilers/llvm/10/libc++/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/10/libc++/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/10/libc++abi/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/10/libc++abi/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/10/libc++abi/no-threads.patch
- delete mode 100644 pkgs/development/compilers/llvm/10/libc++abi/wasm.patch
- create mode 100644 pkgs/development/compilers/llvm/10/libcxx/default.nix
- create mode 100644 pkgs/development/compilers/llvm/10/libcxx/gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/llvm/10/libcxxabi/default.nix
- create mode 100644 pkgs/development/compilers/llvm/10/libcxxabi/gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/llvm/10/libcxxabi/no-threads.patch
- create mode 100644 pkgs/development/compilers/llvm/10/libcxxabi/wasm.patch
- delete mode 100644 pkgs/development/compilers/llvm/11/libc++/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/11/libc++/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/11/libc++abi/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/11/libc++abi/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/11/libc++abi/no-threads.patch
- delete mode 100644 pkgs/development/compilers/llvm/11/libc++abi/wasm.patch
- create mode 100644 pkgs/development/compilers/llvm/11/libcxx/default.nix
- create mode 100644 pkgs/development/compilers/llvm/11/libcxx/gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/llvm/11/libcxxabi/default.nix
- create mode 100644 pkgs/development/compilers/llvm/11/libcxxabi/gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/llvm/11/libcxxabi/no-threads.patch
- create mode 100644 pkgs/development/compilers/llvm/11/libcxxabi/wasm.patch
- delete mode 100644 pkgs/development/compilers/llvm/5/libc++/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/5/libc++/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/5/libc++abi/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/5/libc++abi/gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/llvm/5/libcxx/default.nix
- create mode 100644 pkgs/development/compilers/llvm/5/libcxx/gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/llvm/5/libcxxabi/default.nix
- create mode 100644 pkgs/development/compilers/llvm/5/libcxxabi/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/6/libc++/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/6/libc++/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/6/libc++abi/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/6/libc++abi/gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/llvm/6/libcxx/default.nix
- create mode 100644 pkgs/development/compilers/llvm/6/libcxx/gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/llvm/6/libcxxabi/default.nix
- create mode 100644 pkgs/development/compilers/llvm/6/libcxxabi/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/7/libc++/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/7/libc++/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/7/libc++abi/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/7/libc++abi/gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/llvm/7/libcxx/default.nix
- create mode 100644 pkgs/development/compilers/llvm/7/libcxx/gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/llvm/7/libcxxabi/default.nix
- create mode 100644 pkgs/development/compilers/llvm/7/libcxxabi/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/8/libc++/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/8/libc++/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/8/libc++abi/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/8/libc++abi/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/8/libc++abi/no-threads.patch
- delete mode 100644 pkgs/development/compilers/llvm/8/libc++abi/wasm.patch
- create mode 100644 pkgs/development/compilers/llvm/8/libcxx/default.nix
- create mode 100644 pkgs/development/compilers/llvm/8/libcxx/gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/llvm/8/libcxxabi/default.nix
- create mode 100644 pkgs/development/compilers/llvm/8/libcxxabi/gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/llvm/8/libcxxabi/no-threads.patch
- create mode 100644 pkgs/development/compilers/llvm/8/libcxxabi/wasm.patch
- delete mode 100644 pkgs/development/compilers/llvm/9/libc++/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/9/libc++/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/9/libc++abi/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/9/libc++abi/gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/llvm/9/libc++abi/no-threads.patch
- delete mode 100644 pkgs/development/compilers/llvm/9/libc++abi/wasm.patch
- create mode 100644 pkgs/development/compilers/llvm/9/libcxx/default.nix
- create mode 100644 pkgs/development/compilers/llvm/9/libcxx/gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/llvm/9/libcxxabi/default.nix
- create mode 100644 pkgs/development/compilers/llvm/9/libcxxabi/gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/llvm/9/libcxxabi/no-threads.patch
- create mode 100644 pkgs/development/compilers/llvm/9/libcxxabi/wasm.patch
+- Introduce `preLibcCrossHeaders` to bootstrap libgcc and compiler-rt
+  the same way.
 
+- Organize LLVM bintools as `bintools{-unwrapped,,NoLibc}` for
+  consistency with GNU Binutils and Apple's cctools.
+
+- Do Android changes for all `llvmPackages` for consistency.
+
+- Improve the way the default GCC and LLVM versions are selected.
+---
+ .../compilers/llvm/10/bintools.nix            | 29 ---------
+ .../compilers/llvm/10/bintools/default.nix    | 29 +++++++++
+ .../compilers/llvm/10/compiler-rt/default.nix | 14 ++---
+ .../development/compilers/llvm/10/default.nix | 58 ++++++++++++-----
+ .../compilers/llvm/11/bintools.nix            | 29 ---------
+ .../compilers/llvm/11/bintools/default.nix    | 29 +++++++++
+ .../compilers/llvm/11/compiler-rt/default.nix | 14 ++---
+ .../development/compilers/llvm/11/default.nix | 58 ++++++++++++-----
+ .../compilers/llvm/12/compiler-rt/default.nix |  3 +-
+ .../development/compilers/llvm/12/default.nix | 52 ++++++++-------
+ .../development/compilers/llvm/7/bintools.nix | 29 ---------
+ .../compilers/llvm/7/bintools/default.nix     | 29 +++++++++
+ .../compilers/llvm/7/compiler-rt/default.nix  | 17 ++---
+ pkgs/development/compilers/llvm/7/default.nix | 51 ++++++++++-----
+ .../development/compilers/llvm/8/bintools.nix | 29 ---------
+ .../compilers/llvm/8/bintools/default.nix     | 29 +++++++++
+ .../compilers/llvm/8/compiler-rt/default.nix  |  9 +--
+ pkgs/development/compilers/llvm/8/default.nix | 58 ++++++++++++-----
+ .../development/compilers/llvm/9/bintools.nix | 29 ---------
+ .../compilers/llvm/9/bintools/default.nix     | 29 +++++++++
+ .../compilers/llvm/9/compiler-rt/default.nix  | 12 ++--
+ pkgs/development/compilers/llvm/9/default.nix | 58 ++++++++++++-----
+ pkgs/top-level/all-packages.nix               | 63 ++++++++++---------
+ pkgs/top-level/darwin-packages.nix            |  3 +-
+ 24 files changed, 446 insertions(+), 314 deletions(-)
+ delete mode 100644 pkgs/development/compilers/llvm/10/bintools.nix
+ create mode 100644 pkgs/development/compilers/llvm/10/bintools/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/11/bintools.nix
+ create mode 100644 pkgs/development/compilers/llvm/11/bintools/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/7/bintools.nix
+ create mode 100644 pkgs/development/compilers/llvm/7/bintools/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/8/bintools.nix
+ create mode 100644 pkgs/development/compilers/llvm/8/bintools/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/9/bintools.nix
+ create mode 100644 pkgs/development/compilers/llvm/9/bintools/default.nix
+
+diff --git a/pkgs/development/compilers/llvm/10/bintools.nix b/pkgs/development/compilers/llvm/10/bintools.nix
+deleted file mode 100644
+index 53f7941e3369..000000000000
+--- a/pkgs/development/compilers/llvm/10/bintools.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{ runCommand, stdenv, llvm, lld, version }:
+-
+-let
+-  prefix =
+-    if stdenv.hostPlatform != stdenv.targetPlatform
+-    then "${stdenv.targetPlatform.config}-"
+-    else "";
+-in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
+-   mkdir -p $out/bin
+-   for prog in ${lld}/bin/*; do
+-     ln -s $prog $out/bin/${prefix}$(basename $prog)
+-   done
+-   for prog in ${llvm}/bin/*; do
+-     ln -sf $prog $out/bin/${prefix}$(basename $prog)
+-   done
+-
+-   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
+-   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
+-   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
+-   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
+-   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
+-   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
+-   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
+-   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
+-   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
+-   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
+-
+-   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
+-''
+diff --git a/pkgs/development/compilers/llvm/10/bintools/default.nix b/pkgs/development/compilers/llvm/10/bintools/default.nix
+new file mode 100644
+index 000000000000..53f7941e3369
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/10/bintools/default.nix
+@@ -0,0 +1,29 @@
++{ runCommand, stdenv, llvm, lld, version }:
++
++let
++  prefix =
++    if stdenv.hostPlatform != stdenv.targetPlatform
++    then "${stdenv.targetPlatform.config}-"
++    else "";
++in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
++   mkdir -p $out/bin
++   for prog in ${lld}/bin/*; do
++     ln -s $prog $out/bin/${prefix}$(basename $prog)
++   done
++   for prog in ${llvm}/bin/*; do
++     ln -sf $prog $out/bin/${prefix}$(basename $prog)
++   done
++
++   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
++   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
++   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
++   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
++   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
++   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
++   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
++   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
++   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
++   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
++
++   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
++''
+diff --git a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
+index 1f990ac433d2..85f2298f586a 100644
+--- a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
+@@ -4,14 +4,15 @@ let
+ 
+   useLLVM = stdenv.hostPlatform.useLLVM or false;
+   bareMetal = stdenv.hostPlatform.parsed.kernel.name == "none";
++  haveLibc = stdenv.cc.libc != null;
+   inherit (stdenv.hostPlatform) isMusl;
+ 
+ in
+ 
+-stdenv.mkDerivation rec {
+-  pname = "compiler-rt";
++stdenv.mkDerivation {
++  pname = "compiler-rt" + lib.optionalString (haveLibc) "-libc";
+   inherit version;
+-  src = fetch pname "1yjqjri753w0fzmxcyz687nvd97sbc9rsqrxzpq720na47hwh3fr";
++  src = fetch "compiler-rt" "1yjqjri753w0fzmxcyz687nvd97sbc9rsqrxzpq720na47hwh3fr";
+ 
+   nativeBuildInputs = [ cmake python3 llvm.dev ];
+   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libcxxabi;
+@@ -29,14 +30,15 @@ stdenv.mkDerivation rec {
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+-  ] ++ lib.optionals (useLLVM || bareMetal) [
++  ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+     "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
++  ] ++ lib.optionals (useLLVM && !haveLibc) [
++    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+   ] ++ lib.optionals (useLLVM) [
+     "-DCOMPILER_RT_BUILD_BUILTINS=ON"
+-    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+     #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
+     "-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY"
+   ] ++ lib.optionals (bareMetal) [
+@@ -58,7 +60,6 @@ stdenv.mkDerivation rec {
+   ]# ++ lib.optional stdenv.hostPlatform.isMusl ./sanitizers-nongnu.patch
+     ++ lib.optional stdenv.hostPlatform.isAarch32 ./armv7l.patch;
+ 
+-
+   # TSAN requires XPC on Darwin, which we have no public/free source files for. We can depend on the Apple frameworks
+   # to get it, but they're unfree. Since LLVM is rather central to the stdenv, we patch out TSAN support so that Hydra
+   # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
+@@ -88,5 +89,4 @@ stdenv.mkDerivation rec {
+     ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/crtbeginS.o
+     ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/crtendS.o
+   '';
+-
+ }
 diff --git a/pkgs/development/compilers/llvm/10/default.nix b/pkgs/development/compilers/llvm/10/default.nix
-index b63caf151f3d..754c8cdc7789 100644
+index 754c8cdc7789..ead6c252651b 100644
 --- a/pkgs/development/compilers/llvm/10/default.nix
 +++ b/pkgs/development/compilers/llvm/10/default.nix
-@@ -177,12 +177,12 @@ let
+@@ -1,4 +1,5 @@
+-{ lowPrio, newScope, pkgs, lib, stdenv, cmake, gccForLibs
++{ lowPrio, newScope, pkgs, lib, stdenv, cmake
++, gccForLibs, preLibcCrossHeaders
+ , libxml2, python3, isl, fetchurl, overrideCC, wrapCCWith, wrapBintoolsWith
+ , buildLlvmTools # tools, but from the previous stage, for cross
+ , targetLlvmLibraries # libraries, but from the next stage, for cross
+@@ -93,7 +94,16 @@ let
+     # doesn’t support like LLVM. Probably we should move to some other
+     # file.
  
-     libcxxStdenv = overrideCC stdenv buildLlvmTools.libcxxClang;
- 
--    libcxx = callPackage ./libc++ ({} //
-+    libcxx = callPackage ./libcxx ({} //
-       (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
-         stdenv = overrideCC stdenv buildLlvmTools.lldClangNoLibcxx;
-       }));
- 
--    libcxxabi = callPackage ./libc++abi ({} //
-+    libcxxabi = callPackage ./libcxxabi ({} //
-       (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
-         stdenv = overrideCC stdenv buildLlvmTools.lldClangNoLibcxx;
-         libunwind = libraries.libunwind;
-diff --git a/pkgs/development/compilers/llvm/10/libc++/default.nix b/pkgs/development/compilers/llvm/10/libc++/default.nix
-deleted file mode 100644
-index 1e5dc5b2dacc..000000000000
---- a/pkgs/development/compilers/llvm/10/libc++/default.nix
-+++ /dev/null
-@@ -1,56 +0,0 @@
--{ lib, stdenv, fetch, cmake, python3, libcxxabi, fixDarwinDylibNames, version
--, enableShared ? !stdenv.hostPlatform.isStatic
--}:
--
--stdenv.mkDerivation {
--  pname = "libc++";
--  inherit version;
--
--  src = fetch "libcxx" "0v78bfr6h2zifvdqnj2wlfk4pvxzrqn3hg1v6lqk3y12bx9p9xny";
--
--  postUnpack = ''
--    unpackFile ${libcxxabi.src}
--    export LIBCXXABI_INCLUDE_DIR="$PWD/$(ls -d libcxxabi-${version}*)/include"
--  '';
--
--  outputs = [ "out" "dev" ];
--
--  patches = [
--    ./gnu-install-dirs.patch
--  ] ++ lib.optional stdenv.hostPlatform.isMusl ../../libcxx-0001-musl-hacks.patch;
--
--  preConfigure = ''
--    # Get headers from the cxxabi source so we can see private headers not installed by the cxxabi package
--    cmakeFlagsArray=($cmakeFlagsArray -DLIBCXX_CXX_ABI_INCLUDE_PATHS="$LIBCXXABI_INCLUDE_DIR")
--  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
--    patchShebangs utils/cat_files.py
--  '';
--  nativeBuildInputs = [ cmake ]
--    ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) python3
--    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
--
--  buildInputs = [ libcxxabi ];
--
--  cmakeFlags = [
--    "-DLIBCXX_LIBCXXABI_LIB_PATH=${libcxxabi}/lib"
--    "-DLIBCXX_LIBCPPABI_VERSION=2"
--    "-DLIBCXX_CXX_ABI=libcxxabi"
--  ] ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
--    ++ lib.optional (stdenv.hostPlatform.useLLVM or false) "-DLIBCXX_USE_COMPILER_RT=ON"
--    ++ lib.optional stdenv.hostPlatform.isWasm [
--      "-DLIBCXX_ENABLE_THREADS=OFF"
--      "-DLIBCXX_ENABLE_FILESYSTEM=OFF"
--      "-DLIBCXX_ENABLE_EXCEPTIONS=OFF"
--    ] ++ lib.optional (!enableShared) "-DLIBCXX_ENABLE_SHARED=OFF";
--
--  passthru = {
--    isLLVM = true;
--  };
--
--  meta = {
--    homepage = "https://libcxx.llvm.org/";
--    description = "A new implementation of the C++ standard library, targeting C++11";
--    license = with lib.licenses; [ ncsa mit ];
--    platforms = lib.platforms.all;
--  };
--}
-diff --git a/pkgs/development/compilers/llvm/10/libc++/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/10/libc++/gnu-install-dirs.patch
-deleted file mode 100644
-index 4b031e90bdd5..000000000000
---- a/pkgs/development/compilers/llvm/10/libc++/gnu-install-dirs.patch
-+++ /dev/null
-@@ -1,99 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 60564dc96c7b..77d832ad5a44 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -26,6 +26,8 @@ set(CMAKE_MODULE_PATH
-- if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR OR LIBCXX_STANDALONE_BUILD)
--   project(libcxx CXX C)
-- 
--+  include(GNUInstallDirs)
--+
--   set(PACKAGE_NAME libcxx)
--   set(PACKAGE_VERSION 10.0.1)
--   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
--@@ -415,7 +417,7 @@ string(REGEX MATCH "[0-9]+\\.[0-9]+(\\.[0-9]+)?" CLANG_VERSION
-- if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
--   set(LIBCXX_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
--   set(LIBCXX_HEADER_DIR ${LLVM_BINARY_DIR})
---  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
--+  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
--   if(LIBCXX_LIBDIR_SUBDIR)
--     string(APPEND LIBCXX_LIBRARY_DIR /${LIBCXX_LIBDIR_SUBDIR})
--     string(APPEND LIBCXX_INSTALL_LIBRARY_DIR /${LIBCXX_LIBDIR_SUBDIR})
--@@ -423,10 +425,10 @@ if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
-- elseif(LLVM_LIBRARY_OUTPUT_INTDIR)
--   set(LIBCXX_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR})
--   set(LIBCXX_HEADER_DIR  ${LLVM_BINARY_DIR})
---  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LIBCXX_LIBDIR_SUFFIX})
--+  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX})
-- else()
--   set(LIBCXX_LIBRARY_DIR ${CMAKE_BINARY_DIR}/lib${LIBCXX_LIBDIR_SUFFIX})
---  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LIBCXX_LIBDIR_SUFFIX})
--+  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX})
-- endif()
-- 
-- file(MAKE_DIRECTORY "${LIBCXX_BINARY_INCLUDE_DIR}")
--diff --git a/cmake/Modules/HandleLibCXXABI.cmake b/cmake/Modules/HandleLibCXXABI.cmake
--index 10f100f7f0fb..95ed3978ab73 100644
----- a/cmake/Modules/HandleLibCXXABI.cmake
--+++ b/cmake/Modules/HandleLibCXXABI.cmake
--@@ -61,7 +61,7 @@ macro(setup_abi_lib abidefines abishared abistatic abifiles abidirs)
-- 
--         if (LIBCXX_INSTALL_HEADERS)
--           install(FILES "${LIBCXX_BINARY_INCLUDE_DIR}/${fpath}"
---            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dstdir}
--+            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dstdir}
--             COMPONENT cxx-headers
--             PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--             )
--diff --git a/include/CMakeLists.txt b/include/CMakeLists.txt
--index 302da8a131b4..4c6ab463f564 100644
----- a/include/CMakeLists.txt
--+++ b/include/CMakeLists.txt
--@@ -244,7 +244,7 @@ if (LIBCXX_INSTALL_HEADERS)
--   foreach(file ${files})
--     get_filename_component(dir ${file} DIRECTORY)
--     install(FILES ${file}
---      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dir}
--+      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dir}
--       COMPONENT ${CXX_HEADER_TARGET}
--       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--     )
--@@ -253,7 +253,7 @@ if (LIBCXX_INSTALL_HEADERS)
--   if (LIBCXX_NEEDS_SITE_CONFIG)
--     # Install the generated header as __config.
--     install(FILES ${LIBCXX_BINARY_DIR}/__generated_config
---      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1
--+      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1
--       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--       RENAME __config
--       COMPONENT ${CXX_HEADER_TARGET})
--diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
--index 120505fe18da..9b8456d8405a 100644
----- a/src/CMakeLists.txt
--+++ b/src/CMakeLists.txt
--@@ -341,21 +341,21 @@ if (LIBCXX_INSTALL_LIBRARY)
--     install(TARGETS cxx_shared
--       ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
--       LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
---      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}bin COMPONENT cxx)
--+      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
--   endif()
-- 
--   if (LIBCXX_INSTALL_STATIC_LIBRARY)
--     install(TARGETS cxx_static
--       ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
--       LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
---      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}bin COMPONENT cxx)
--+      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
--   endif()
-- 
--   if(LIBCXX_INSTALL_EXPERIMENTAL_LIBRARY)
--     install(TARGETS ${LIBCXX_INSTALL_TARGETS} ${experimental_lib}
--       LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
--       ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
---      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}bin COMPONENT cxx)
--+      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
--   endif()
-- 
--   # NOTE: This install command must go after the cxx install command otherwise
-diff --git a/pkgs/development/compilers/llvm/10/libc++abi/default.nix b/pkgs/development/compilers/llvm/10/libc++abi/default.nix
-deleted file mode 100644
-index bc5e77b739d7..000000000000
---- a/pkgs/development/compilers/llvm/10/libc++abi/default.nix
-+++ /dev/null
-@@ -1,73 +0,0 @@
--{ lib, stdenv, cmake, fetch, libcxx, libunwind, llvm, version
--, enableShared ? !stdenv.hostPlatform.isStatic
--}:
--
--stdenv.mkDerivation {
--  pname = "libc++abi";
--  inherit version;
--
--  src = fetch "libcxxabi" "0yqs722y76cwvmfsq0lb917r9m3fci7bf5z3yzl71yz9n88ghzm9";
--
--  outputs = [ "out" "dev" ];
--
--  postUnpack = ''
--    unpackFile ${libcxx.src}
--    unpackFile ${llvm.src}
--    cmakeFlags+=" -DLLVM_PATH=$PWD/$(ls -d llvm-*) -DLIBCXXABI_LIBCXX_PATH=$PWD/$(ls -d libcxx-*)"
--  '' + lib.optionalString stdenv.isDarwin ''
--    export TRIPLE=x86_64-apple-darwin
--  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
--    patch -p1 -d $(ls -d libcxx-*) -i ${../../libcxx-0001-musl-hacks.patch}
--  '' + lib.optionalString stdenv.hostPlatform.isWasm ''
--    patch -p1 -d $(ls -d llvm-*) -i ${./wasm.patch}
--  '';
--
--  patches = [
--    ./no-threads.patch
--    ./gnu-install-dirs.patch
--  ];
--
--  nativeBuildInputs = [ cmake ];
--  buildInputs = lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD && !stdenv.hostPlatform.isWasm) libunwind;
--
--  cmakeFlags = lib.optionals (stdenv.hostPlatform.useLLVM or false) [
--    "-DLLVM_ENABLE_LIBCXX=ON"
--    "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
--  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
--    "-DLIBCXXABI_ENABLE_THREADS=OFF"
--    "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
--  ] ++ lib.optionals (!enableShared) [
--    "-DLIBCXXABI_ENABLE_SHARED=OFF"
--  ];
--
--  installPhase = if stdenv.isDarwin
--    then ''
--      for file in lib/*.dylib; do
--        # this should be done in CMake, but having trouble figuring out
--        # the magic combination of necessary CMake variables
--        # if you fancy a try, take a look at
--        # https://gitlab.kitware.com/cmake/community/-/wikis/doc/cmake/RPATH-handling
--        install_name_tool -id $out/$file $file
--      done
--      make install
--      install -d 755 $out/include
--      install -m 644 ../include/*.h $out/include
--    ''
--    else ''
--      install -d -m 755 $out/include $out/lib
--      install -m 644 lib/libc++abi.a $out/lib
--      install -m 644 ../include/cxxabi.h $out/include
--    '' + lib.optionalString enableShared ''
--      install -m 644 lib/libc++abi.so.1.0 $out/lib
--      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so
--      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so.1
--    '';
--
--  meta = {
--    homepage = "https://libcxxabi.llvm.org/";
--    description = "A new implementation of low level support for a standard C++ library";
--    license = with lib.licenses; [ ncsa mit ];
--    maintainers = with lib.maintainers; [ vlstill ];
--    platforms = lib.platforms.all;
--  };
--}
-diff --git a/pkgs/development/compilers/llvm/10/libc++abi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/10/libc++abi/gnu-install-dirs.patch
-deleted file mode 100644
-index 0f80ade7c389..000000000000
---- a/pkgs/development/compilers/llvm/10/libc++abi/gnu-install-dirs.patch
-+++ /dev/null
-@@ -1,34 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 8f9572586b4a..bf0e41dfc751 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -20,6 +20,8 @@ set(CMAKE_MODULE_PATH
-- if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR OR LIBCXXABI_STANDALONE_BUILD)
--   project(libcxxabi CXX C)
-- 
--+  include(GNUInstallDirs)
--+
--   set(PACKAGE_NAME libcxxabi)
--   set(PACKAGE_VERSION 10.0.1)
--   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
--@@ -214,17 +216,17 @@ string(REGEX MATCH "[0-9]+\\.[0-9]+(\\.[0-9]+)?" CLANG_VERSION
-- 
-- if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
--   set(LIBCXXABI_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
---  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
--+  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
--   if(LIBCXX_LIBDIR_SUBDIR)
--     string(APPEND LIBCXXABI_LIBRARY_DIR /${LIBCXXABI_LIBDIR_SUBDIR})
--     string(APPEND LIBCXXABI_INSTALL_LIBRARY_DIR /${LIBCXXABI_LIBDIR_SUBDIR})
--   endif()
-- elseif(LLVM_LIBRARY_OUTPUT_INTDIR)
--   set(LIBCXXABI_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR})
---  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LIBCXXABI_LIBDIR_SUFFIX})
--+  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX})
-- else()
--   set(LIBCXXABI_LIBRARY_DIR ${CMAKE_BINARY_DIR}/lib${LIBCXXABI_LIBDIR_SUFFIX})
---  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LIBCXXABI_LIBDIR_SUFFIX})
--+  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX})
-- endif()
-- 
-- set(LIBCXXABI_INSTALL_PREFIX "" CACHE STRING "Define libc++abi destination prefix.")
-diff --git a/pkgs/development/compilers/llvm/10/libc++abi/no-threads.patch b/pkgs/development/compilers/llvm/10/libc++abi/no-threads.patch
-deleted file mode 100644
-index 787f3e16500e..000000000000
---- a/pkgs/development/compilers/llvm/10/libc++abi/no-threads.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 4138acf..41b4763 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -362,6 +362,7 @@ if (NOT LIBCXXABI_ENABLE_THREADS)
--                         " is also set to ON.")
--   endif()
--   add_definitions(-D_LIBCXXABI_HAS_NO_THREADS)
--+  add_definitions(-D_LIBCPP_HAS_NO_THREADS)
-- endif()
-- 
-- if (LIBCXXABI_HAS_EXTERNAL_THREAD_API)
-diff --git a/pkgs/development/compilers/llvm/10/libc++abi/wasm.patch b/pkgs/development/compilers/llvm/10/libc++abi/wasm.patch
-deleted file mode 100644
-index 4ebfe46aa813..000000000000
---- a/pkgs/development/compilers/llvm/10/libc++abi/wasm.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
--diff --git a/cmake/modules/HandleLLVMOptions.cmake b/cmake/modules/HandleLLVMOptions.cmake
--index 15497d405e0..33f7f18193a 100644
----- a/cmake/modules/HandleLLVMOptions.cmake
--+++ b/cmake/modules/HandleLLVMOptions.cmake
--@@ -127,7 +127,10 @@ else(WIN32)
--       set(LLVM_HAVE_LINK_VERSION_SCRIPT 1)
--     endif()
--   else(FUCHSIA OR UNIX)
---    MESSAGE(SEND_ERROR "Unable to determine platform")
--+    if(${CMAKE_SYSTEM_NAME} MATCHES "Wasi")
--+    else()
--+      MESSAGE(SEND_ERROR "Unable to determine platform")
--+    endif()
--   endif(FUCHSIA OR UNIX)
-- endif(WIN32)
-- 
-diff --git a/pkgs/development/compilers/llvm/10/libcxx/default.nix b/pkgs/development/compilers/llvm/10/libcxx/default.nix
-new file mode 100644
-index 000000000000..10616642f740
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/10/libcxx/default.nix
-@@ -0,0 +1,56 @@
-+{ lib, stdenv, fetch, cmake, python3, libcxxabi, fixDarwinDylibNames, version
-+, enableShared ? !stdenv.hostPlatform.isStatic
-+}:
+-    bintools = callPackage ./bintools.nix {};
++    bintools-unwrapped = callPackage ./bintools {};
 +
++    bintoolsNoLibc = wrapBintoolsWith {
++      bintools = tools.bintools-unwrapped;
++      libc = preLibcCrossHeaders;
++    };
++
++    bintools = wrapBintoolsWith {
++      bintools = tools.bintools-unwrapped;
++    };
+ 
+     lldClang = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+@@ -112,6 +122,8 @@ let
+         echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags
+       '' + lib.optionalString (!stdenv.targetPlatform.isWasm) ''
+         echo "--unwindlib=libunwind" >> $out/nix-support/cc-cflags
++      '' + lib.optionalString (stdenv.targetPlatform.isAndroid && stdenv.targetPlatform.useLLVM) ''
++        echo "-lunwind" >> $out/nix-support/cc-ldflags
+       '' + lib.optionalString stdenv.targetPlatform.isWasm ''
+         echo "-fno-exceptions" >> $out/nix-support/cc-cflags
+       '' + mkExtraBuildCommands cc;
+@@ -120,9 +132,7 @@ let
+     lldClangNoLibcxx = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+       libcxx = null;
+-      bintools = wrapBintoolsWith {
+-        inherit (tools) bintools;
+-      };
++      inherit (tools) bintools;
+       extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+@@ -136,10 +146,7 @@ let
+     lldClangNoLibc = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+       libcxx = null;
+-      bintools = wrapBintoolsWith {
+-        inherit (tools) bintools;
+-        libc = null;
+-      };
++      bintools = tools.bintoolsNoLibc;
+       extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+@@ -152,26 +159,43 @@ let
+     lldClangNoCompilerRt = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+       libcxx = null;
+-      bintools = wrapBintoolsWith {
+-        inherit (tools) bintools;
+-        libc = null;
+-      };
++      bintools = tools.bintoolsNoLibc;
+       extraPackages = [ ];
+       extraBuildCommands = ''
+         echo "-nostartfiles" >> $out/nix-support/cc-cflags
+       '' + mkExtraBuildCommands0 cc;
+     };
+ 
++    lldClangNoCompilerRtWithLibc = wrapCCWith rec {
++      cc = tools.clang-unwrapped;
++      libcxx = null;
++      inherit (tools) bintools;
++      extraPackages = [ ];
++      extraBuildCommands = mkExtraBuildCommands0 cc;
++    };
++
+   });
+ 
+   libraries = lib.makeExtensible (libraries: let
+     callPackage = newScope (libraries // buildLlvmTools // { inherit stdenv cmake libxml2 python3 isl release_version version fetch; });
+   in {
+ 
+-    compiler-rt = callPackage ./compiler-rt ({} //
+-      (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
+-        stdenv = overrideCC stdenv buildLlvmTools.lldClangNoCompilerRt;
+-      }));
++    compiler-rt-libc = callPackage ./compiler-rt {
++      stdenv = if stdenv.hostPlatform.useLLVM or false
++               then overrideCC stdenv buildLlvmTools.lldClangNoCompilerRtWithLibc
++               else stdenv;
++    };
++
++    compiler-rt-no-libc = callPackage ./compiler-rt {
++      stdenv = if stdenv.hostPlatform.useLLVM or false
++               then overrideCC stdenv buildLlvmTools.lldClangNoCompilerRt
++               else stdenv;
++    };
++
++    # N.B. condition is safe because without useLLVM both are the same.
++    compiler-rt = if stdenv.hostPlatform.isAndroid
++      then libraries.compiler-rt-libc
++      else libraries.compiler-rt-no-libc;
+ 
+     stdenv = overrideCC stdenv buildLlvmTools.clang;
+ 
+diff --git a/pkgs/development/compilers/llvm/11/bintools.nix b/pkgs/development/compilers/llvm/11/bintools.nix
+deleted file mode 100644
+index 53f7941e3369..000000000000
+--- a/pkgs/development/compilers/llvm/11/bintools.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{ runCommand, stdenv, llvm, lld, version }:
+-
+-let
+-  prefix =
+-    if stdenv.hostPlatform != stdenv.targetPlatform
+-    then "${stdenv.targetPlatform.config}-"
+-    else "";
+-in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
+-   mkdir -p $out/bin
+-   for prog in ${lld}/bin/*; do
+-     ln -s $prog $out/bin/${prefix}$(basename $prog)
+-   done
+-   for prog in ${llvm}/bin/*; do
+-     ln -sf $prog $out/bin/${prefix}$(basename $prog)
+-   done
+-
+-   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
+-   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
+-   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
+-   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
+-   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
+-   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
+-   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
+-   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
+-   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
+-   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
+-
+-   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
+-''
+diff --git a/pkgs/development/compilers/llvm/11/bintools/default.nix b/pkgs/development/compilers/llvm/11/bintools/default.nix
+new file mode 100644
+index 000000000000..53f7941e3369
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/11/bintools/default.nix
+@@ -0,0 +1,29 @@
++{ runCommand, stdenv, llvm, lld, version }:
++
++let
++  prefix =
++    if stdenv.hostPlatform != stdenv.targetPlatform
++    then "${stdenv.targetPlatform.config}-"
++    else "";
++in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
++   mkdir -p $out/bin
++   for prog in ${lld}/bin/*; do
++     ln -s $prog $out/bin/${prefix}$(basename $prog)
++   done
++   for prog in ${llvm}/bin/*; do
++     ln -sf $prog $out/bin/${prefix}$(basename $prog)
++   done
++
++   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
++   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
++   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
++   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
++   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
++   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
++   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
++   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
++   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
++   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
++
++   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
++''
+diff --git a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
+index 257bc34092fe..61ff00cda6db 100644
+--- a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
+@@ -4,14 +4,15 @@ let
+ 
+   useLLVM = stdenv.hostPlatform.useLLVM or false;
+   bareMetal = stdenv.hostPlatform.parsed.kernel.name == "none";
++  haveLibc = stdenv.cc.libc != null;
+   inherit (stdenv.hostPlatform) isMusl;
+ 
+ in
+ 
+-stdenv.mkDerivation rec {
+-  pname = "compiler-rt";
 +stdenv.mkDerivation {
-+  pname = "libcxx";
-+  inherit version;
-+
-+  src = fetch "libcxx" "0v78bfr6h2zifvdqnj2wlfk4pvxzrqn3hg1v6lqk3y12bx9p9xny";
-+
-+  postUnpack = ''
-+    unpackFile ${libcxxabi.src}
-+    export LIBCXXABI_INCLUDE_DIR="$PWD/$(ls -d libcxxabi-${version}*)/include"
-+  '';
-+
-+  outputs = [ "out" "dev" ];
-+
-+  patches = [
-+    ./gnu-install-dirs.patch
-+  ] ++ lib.optional stdenv.hostPlatform.isMusl ../../libcxx-0001-musl-hacks.patch;
-+
-+  preConfigure = ''
-+    # Get headers from the cxxabi source so we can see private headers not installed by the cxxabi package
-+    cmakeFlagsArray=($cmakeFlagsArray -DLIBCXX_CXX_ABI_INCLUDE_PATHS="$LIBCXXABI_INCLUDE_DIR")
-+  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
-+    patchShebangs utils/cat_files.py
-+  '';
-+  nativeBuildInputs = [ cmake ]
-+    ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) python3
-+    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
-+
-+  buildInputs = [ libcxxabi ];
-+
-+  cmakeFlags = [
-+    "-DLIBCXX_LIBCXXABI_LIB_PATH=${libcxxabi}/lib"
-+    "-DLIBCXX_LIBCPPABI_VERSION=2"
-+    "-DLIBCXX_CXX_ABI=libcxxabi"
-+  ] ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
-+    ++ lib.optional (stdenv.hostPlatform.useLLVM or false) "-DLIBCXX_USE_COMPILER_RT=ON"
-+    ++ lib.optional stdenv.hostPlatform.isWasm [
-+      "-DLIBCXX_ENABLE_THREADS=OFF"
-+      "-DLIBCXX_ENABLE_FILESYSTEM=OFF"
-+      "-DLIBCXX_ENABLE_EXCEPTIONS=OFF"
-+    ] ++ lib.optional (!enableShared) "-DLIBCXX_ENABLE_SHARED=OFF";
-+
-+  passthru = {
-+    isLLVM = true;
-+  };
-+
-+  meta = {
-+    homepage = "https://libcxx.llvm.org/";
-+    description = "A new implementation of the C++ standard library, targeting C++11";
-+    license = with lib.licenses; [ ncsa mit ];
-+    platforms = lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/development/compilers/llvm/10/libcxx/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/10/libcxx/gnu-install-dirs.patch
-new file mode 100644
-index 000000000000..4b031e90bdd5
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/10/libcxx/gnu-install-dirs.patch
-@@ -0,0 +1,99 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 60564dc96c7b..77d832ad5a44 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -26,6 +26,8 @@ set(CMAKE_MODULE_PATH
-+ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR OR LIBCXX_STANDALONE_BUILD)
-+   project(libcxx CXX C)
-+ 
-++  include(GNUInstallDirs)
-++
-+   set(PACKAGE_NAME libcxx)
-+   set(PACKAGE_VERSION 10.0.1)
-+   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
-+@@ -415,7 +417,7 @@ string(REGEX MATCH "[0-9]+\\.[0-9]+(\\.[0-9]+)?" CLANG_VERSION
-+ if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
-+   set(LIBCXX_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
-+   set(LIBCXX_HEADER_DIR ${LLVM_BINARY_DIR})
-+-  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
-++  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
-+   if(LIBCXX_LIBDIR_SUBDIR)
-+     string(APPEND LIBCXX_LIBRARY_DIR /${LIBCXX_LIBDIR_SUBDIR})
-+     string(APPEND LIBCXX_INSTALL_LIBRARY_DIR /${LIBCXX_LIBDIR_SUBDIR})
-+@@ -423,10 +425,10 @@ if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
-+ elseif(LLVM_LIBRARY_OUTPUT_INTDIR)
-+   set(LIBCXX_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR})
-+   set(LIBCXX_HEADER_DIR  ${LLVM_BINARY_DIR})
-+-  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LIBCXX_LIBDIR_SUFFIX})
-++  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX})
-+ else()
-+   set(LIBCXX_LIBRARY_DIR ${CMAKE_BINARY_DIR}/lib${LIBCXX_LIBDIR_SUFFIX})
-+-  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LIBCXX_LIBDIR_SUFFIX})
-++  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX})
-+ endif()
-+ 
-+ file(MAKE_DIRECTORY "${LIBCXX_BINARY_INCLUDE_DIR}")
-+diff --git a/cmake/Modules/HandleLibCXXABI.cmake b/cmake/Modules/HandleLibCXXABI.cmake
-+index 10f100f7f0fb..95ed3978ab73 100644
-+--- a/cmake/Modules/HandleLibCXXABI.cmake
-++++ b/cmake/Modules/HandleLibCXXABI.cmake
-+@@ -61,7 +61,7 @@ macro(setup_abi_lib abidefines abishared abistatic abifiles abidirs)
-+ 
-+         if (LIBCXX_INSTALL_HEADERS)
-+           install(FILES "${LIBCXX_BINARY_INCLUDE_DIR}/${fpath}"
-+-            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dstdir}
-++            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dstdir}
-+             COMPONENT cxx-headers
-+             PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
-+             )
-+diff --git a/include/CMakeLists.txt b/include/CMakeLists.txt
-+index 302da8a131b4..4c6ab463f564 100644
-+--- a/include/CMakeLists.txt
-++++ b/include/CMakeLists.txt
-+@@ -244,7 +244,7 @@ if (LIBCXX_INSTALL_HEADERS)
-+   foreach(file ${files})
-+     get_filename_component(dir ${file} DIRECTORY)
-+     install(FILES ${file}
-+-      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dir}
-++      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dir}
-+       COMPONENT ${CXX_HEADER_TARGET}
-+       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
-+     )
-+@@ -253,7 +253,7 @@ if (LIBCXX_INSTALL_HEADERS)
-+   if (LIBCXX_NEEDS_SITE_CONFIG)
-+     # Install the generated header as __config.
-+     install(FILES ${LIBCXX_BINARY_DIR}/__generated_config
-+-      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1
-++      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1
-+       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
-+       RENAME __config
-+       COMPONENT ${CXX_HEADER_TARGET})
-+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-+index 120505fe18da..9b8456d8405a 100644
-+--- a/src/CMakeLists.txt
-++++ b/src/CMakeLists.txt
-+@@ -341,21 +341,21 @@ if (LIBCXX_INSTALL_LIBRARY)
-+     install(TARGETS cxx_shared
-+       ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
-+       LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
-+-      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}bin COMPONENT cxx)
-++      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
-+   endif()
-+ 
-+   if (LIBCXX_INSTALL_STATIC_LIBRARY)
-+     install(TARGETS cxx_static
-+       ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
-+       LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
-+-      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}bin COMPONENT cxx)
-++      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
-+   endif()
-+ 
-+   if(LIBCXX_INSTALL_EXPERIMENTAL_LIBRARY)
-+     install(TARGETS ${LIBCXX_INSTALL_TARGETS} ${experimental_lib}
-+       LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
-+       ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
-+-      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}bin COMPONENT cxx)
-++      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
-+   endif()
-+ 
-+   # NOTE: This install command must go after the cxx install command otherwise
-diff --git a/pkgs/development/compilers/llvm/10/libcxxabi/default.nix b/pkgs/development/compilers/llvm/10/libcxxabi/default.nix
-new file mode 100644
-index 000000000000..aa34af37c624
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/10/libcxxabi/default.nix
-@@ -0,0 +1,73 @@
-+{ lib, stdenv, cmake, fetch, libcxx, libunwind, llvm, version
-+, enableShared ? !stdenv.hostPlatform.isStatic
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "libcxxabi";
-+  inherit version;
-+
-+  src = fetch "libcxxabi" "0yqs722y76cwvmfsq0lb917r9m3fci7bf5z3yzl71yz9n88ghzm9";
-+
-+  outputs = [ "out" "dev" ];
-+
-+  postUnpack = ''
-+    unpackFile ${libcxx.src}
-+    unpackFile ${llvm.src}
-+    cmakeFlags+=" -DLLVM_PATH=$PWD/$(ls -d llvm-*) -DLIBCXXABI_LIBCXX_PATH=$PWD/$(ls -d libcxx-*)"
-+  '' + lib.optionalString stdenv.isDarwin ''
-+    export TRIPLE=x86_64-apple-darwin
-+  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
-+    patch -p1 -d $(ls -d libcxx-*) -i ${../../libcxx-0001-musl-hacks.patch}
-+  '' + lib.optionalString stdenv.hostPlatform.isWasm ''
-+    patch -p1 -d $(ls -d llvm-*) -i ${./wasm.patch}
-+  '';
-+
-+  patches = [
-+    ./no-threads.patch
-+    ./gnu-install-dirs.patch
-+  ];
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD && !stdenv.hostPlatform.isWasm) libunwind;
-+
-+  cmakeFlags = lib.optionals (stdenv.hostPlatform.useLLVM or false) [
-+    "-DLLVM_ENABLE_LIBCXX=ON"
-+    "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
-+  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
-+    "-DLIBCXXABI_ENABLE_THREADS=OFF"
-+    "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
-+  ] ++ lib.optionals (!enableShared) [
-+    "-DLIBCXXABI_ENABLE_SHARED=OFF"
-+  ];
-+
-+  installPhase = if stdenv.isDarwin
-+    then ''
-+      for file in lib/*.dylib; do
-+        # this should be done in CMake, but having trouble figuring out
-+        # the magic combination of necessary CMake variables
-+        # if you fancy a try, take a look at
-+        # https://gitlab.kitware.com/cmake/community/-/wikis/doc/cmake/RPATH-handling
-+        install_name_tool -id $out/$file $file
-+      done
-+      make install
-+      install -d 755 $out/include
-+      install -m 644 ../include/*.h $out/include
-+    ''
-+    else ''
-+      install -d -m 755 $out/include $out/lib
-+      install -m 644 lib/libc++abi.a $out/lib
-+      install -m 644 ../include/cxxabi.h $out/include
-+    '' + lib.optionalString enableShared ''
-+      install -m 644 lib/libc++abi.so.1.0 $out/lib
-+      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so
-+      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so.1
-+    '';
-+
-+  meta = {
-+    homepage = "https://libcxxabi.llvm.org/";
-+    description = "A new implementation of low level support for a standard C++ library";
-+    license = with lib.licenses; [ ncsa mit ];
-+    maintainers = with lib.maintainers; [ vlstill ];
-+    platforms = lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/development/compilers/llvm/10/libcxxabi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/10/libcxxabi/gnu-install-dirs.patch
-new file mode 100644
-index 000000000000..0f80ade7c389
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/10/libcxxabi/gnu-install-dirs.patch
-@@ -0,0 +1,34 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 8f9572586b4a..bf0e41dfc751 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -20,6 +20,8 @@ set(CMAKE_MODULE_PATH
-+ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR OR LIBCXXABI_STANDALONE_BUILD)
-+   project(libcxxabi CXX C)
-+ 
-++  include(GNUInstallDirs)
-++
-+   set(PACKAGE_NAME libcxxabi)
-+   set(PACKAGE_VERSION 10.0.1)
-+   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
-+@@ -214,17 +216,17 @@ string(REGEX MATCH "[0-9]+\\.[0-9]+(\\.[0-9]+)?" CLANG_VERSION
-+ 
-+ if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
-+   set(LIBCXXABI_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
-+-  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
-++  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
-+   if(LIBCXX_LIBDIR_SUBDIR)
-+     string(APPEND LIBCXXABI_LIBRARY_DIR /${LIBCXXABI_LIBDIR_SUBDIR})
-+     string(APPEND LIBCXXABI_INSTALL_LIBRARY_DIR /${LIBCXXABI_LIBDIR_SUBDIR})
-+   endif()
-+ elseif(LLVM_LIBRARY_OUTPUT_INTDIR)
-+   set(LIBCXXABI_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR})
-+-  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LIBCXXABI_LIBDIR_SUFFIX})
-++  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX})
-+ else()
-+   set(LIBCXXABI_LIBRARY_DIR ${CMAKE_BINARY_DIR}/lib${LIBCXXABI_LIBDIR_SUFFIX})
-+-  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LIBCXXABI_LIBDIR_SUFFIX})
-++  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX})
-+ endif()
-+ 
-+ set(LIBCXXABI_INSTALL_PREFIX "" CACHE STRING "Define libc++abi destination prefix.")
-diff --git a/pkgs/development/compilers/llvm/10/libcxxabi/no-threads.patch b/pkgs/development/compilers/llvm/10/libcxxabi/no-threads.patch
-new file mode 100644
-index 000000000000..787f3e16500e
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/10/libcxxabi/no-threads.patch
-@@ -0,0 +1,12 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 4138acf..41b4763 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -362,6 +362,7 @@ if (NOT LIBCXXABI_ENABLE_THREADS)
-+                         " is also set to ON.")
-+   endif()
-+   add_definitions(-D_LIBCXXABI_HAS_NO_THREADS)
-++  add_definitions(-D_LIBCPP_HAS_NO_THREADS)
-+ endif()
-+ 
-+ if (LIBCXXABI_HAS_EXTERNAL_THREAD_API)
-diff --git a/pkgs/development/compilers/llvm/10/libcxxabi/wasm.patch b/pkgs/development/compilers/llvm/10/libcxxabi/wasm.patch
-new file mode 100644
-index 000000000000..4ebfe46aa813
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/10/libcxxabi/wasm.patch
-@@ -0,0 +1,16 @@
-+diff --git a/cmake/modules/HandleLLVMOptions.cmake b/cmake/modules/HandleLLVMOptions.cmake
-+index 15497d405e0..33f7f18193a 100644
-+--- a/cmake/modules/HandleLLVMOptions.cmake
-++++ b/cmake/modules/HandleLLVMOptions.cmake
-+@@ -127,7 +127,10 @@ else(WIN32)
-+       set(LLVM_HAVE_LINK_VERSION_SCRIPT 1)
-+     endif()
-+   else(FUCHSIA OR UNIX)
-+-    MESSAGE(SEND_ERROR "Unable to determine platform")
-++    if(${CMAKE_SYSTEM_NAME} MATCHES "Wasi")
-++    else()
-++      MESSAGE(SEND_ERROR "Unable to determine platform")
-++    endif()
-+   endif(FUCHSIA OR UNIX)
-+ endif(WIN32)
-+ 
++  pname = "compiler-rt" + lib.optionalString (haveLibc) "-libc";
+   inherit version;
+-  src = fetch pname "0x1j8ngf1zj63wlnns9vlibafq48qcm72p4jpaxkmkb4qw0grwfy";
++  src = fetch "compiler-rt" "0x1j8ngf1zj63wlnns9vlibafq48qcm72p4jpaxkmkb4qw0grwfy";
+ 
+   nativeBuildInputs = [ cmake python3 llvm.dev ];
+   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libcxxabi;
+@@ -29,14 +30,15 @@ stdenv.mkDerivation rec {
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+-  ] ++ lib.optionals (useLLVM || bareMetal) [
++  ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+     "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
++  ] ++ lib.optionals (useLLVM && !haveLibc) [
++    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+   ] ++ lib.optionals (useLLVM) [
+     "-DCOMPILER_RT_BUILD_BUILTINS=ON"
+-    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+     #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
+     "-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY"
+   ] ++ lib.optionals (bareMetal) [
+@@ -59,7 +61,6 @@ stdenv.mkDerivation rec {
+   ]# ++ lib.optional stdenv.hostPlatform.isMusl ./sanitizers-nongnu.patch
+     ++ lib.optional stdenv.hostPlatform.isAarch32 ./armv7l.patch;
+ 
+-
+   # TSAN requires XPC on Darwin, which we have no public/free source files for. We can depend on the Apple frameworks
+   # to get it, but they're unfree. Since LLVM is rather central to the stdenv, we patch out TSAN support so that Hydra
+   # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
+@@ -91,5 +92,4 @@ stdenv.mkDerivation rec {
+     ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/crtbeginS.o
+     ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/crtendS.o
+   '';
+-
+ }
 diff --git a/pkgs/development/compilers/llvm/11/default.nix b/pkgs/development/compilers/llvm/11/default.nix
-index d119460736c3..a8f6523dd905 100644
+index a8f6523dd905..bab5831e17cf 100644
 --- a/pkgs/development/compilers/llvm/11/default.nix
 +++ b/pkgs/development/compilers/llvm/11/default.nix
-@@ -178,12 +178,12 @@ let
+@@ -1,4 +1,5 @@
+-{ lowPrio, newScope, pkgs, lib, stdenv, cmake, gccForLibs
++{ lowPrio, newScope, pkgs, lib, stdenv, cmake
++, gccForLibs, preLibcCrossHeaders
+ , libxml2, python3, isl, fetchurl, overrideCC, wrapCCWith, wrapBintoolsWith
+ , buildLlvmTools # tools, but from the previous stage, for cross
+ , targetLlvmLibraries # libraries, but from the next stage, for cross
+@@ -94,7 +95,16 @@ let
+     # doesn’t support like LLVM. Probably we should move to some other
+     # file.
  
-     libcxxStdenv = overrideCC stdenv buildLlvmTools.libcxxClang;
+-    bintools = callPackage ./bintools.nix {};
++    bintools-unwrapped = callPackage ./bintools {};
++
++    bintoolsNoLibc = wrapBintoolsWith {
++      bintools = tools.bintools-unwrapped;
++      libc = preLibcCrossHeaders;
++    };
++
++    bintools = wrapBintoolsWith {
++      bintools = tools.bintools-unwrapped;
++    };
  
--    libcxx = callPackage ./libc++ ({} //
-+    libcxx = callPackage ./libcxx ({} //
-       (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
-         stdenv = overrideCC stdenv buildLlvmTools.lldClangNoLibcxx;
-       }));
+     lldClang = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+@@ -113,6 +123,8 @@ let
+         echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags
+       '' + lib.optionalString (!stdenv.targetPlatform.isWasm) ''
+         echo "--unwindlib=libunwind" >> $out/nix-support/cc-cflags
++      '' + lib.optionalString (stdenv.targetPlatform.isAndroid && stdenv.targetPlatform.useLLVM) ''
++        echo "-lunwind" >> $out/nix-support/cc-ldflags
+       '' + lib.optionalString stdenv.targetPlatform.isWasm ''
+         echo "-fno-exceptions" >> $out/nix-support/cc-cflags
+       '' + mkExtraBuildCommands cc;
+@@ -121,9 +133,7 @@ let
+     lldClangNoLibcxx = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+       libcxx = null;
+-      bintools = wrapBintoolsWith {
+-        inherit (tools) bintools;
+-      };
++      inherit (tools) bintools;
+       extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+@@ -137,10 +147,7 @@ let
+     lldClangNoLibc = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+       libcxx = null;
+-      bintools = wrapBintoolsWith {
+-        inherit (tools) bintools;
+-        libc = null;
+-      };
++      bintools = tools.bintoolsNoLibc;
+       extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+@@ -153,26 +160,43 @@ let
+     lldClangNoCompilerRt = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+       libcxx = null;
+-      bintools = wrapBintoolsWith {
+-        inherit (tools) bintools;
+-        libc = null;
+-      };
++      bintools = tools.bintoolsNoLibc;
+       extraPackages = [ ];
+       extraBuildCommands = ''
+         echo "-nostartfiles" >> $out/nix-support/cc-cflags
+       '' + mkExtraBuildCommands0 cc;
+     };
  
--    libcxxabi = callPackage ./libc++abi ({} //
-+    libcxxabi = callPackage ./libcxxabi ({} //
-       (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
-         stdenv = overrideCC stdenv buildLlvmTools.lldClangNoLibcxx;
-         libunwind = libraries.libunwind;
-diff --git a/pkgs/development/compilers/llvm/11/libc++/default.nix b/pkgs/development/compilers/llvm/11/libc++/default.nix
-deleted file mode 100644
-index e095350cea77..000000000000
---- a/pkgs/development/compilers/llvm/11/libc++/default.nix
-+++ /dev/null
-@@ -1,59 +0,0 @@
--{ lib, stdenv, fetch, fetchpatch, cmake, python3, libcxxabi, llvm, fixDarwinDylibNames, version
--, enableShared ? !stdenv.hostPlatform.isStatic
--}:
--
--stdenv.mkDerivation {
--  pname = "libc++";
--  inherit version;
--
--  src = fetch "libcxx" "1rgqsqpgi0vkga5d7hy0iyfsqgzfz7q1xy7afdfa1snp1qjks8xv";
--
--  postUnpack = ''
--    unpackFile ${libcxxabi.src}
--    mv libcxxabi-* libcxxabi
--    unpackFile ${llvm.src}
--    mv llvm-* llvm
--  '';
--
--  outputs = [ "out" "dev" ];
--
--  patches = [
--    (fetchpatch {
--      # Backported from LLVM 12, avoids clashes with commonly used "block.h" header.
--      url = "https://github.com/llvm/llvm-project/commit/19bc9ea480b60b607a3e303f20c7a3a2ea553369.patch";
--      sha256 = "sha256-aWa66ogmPkG0xHzSfcpD0qZyZQcNKwLV44js4eiun78=";
--      stripLen = 1;
--    })
--    ./gnu-install-dirs.patch
--  ] ++ lib.optional stdenv.hostPlatform.isMusl ../../libcxx-0001-musl-hacks.patch;
--
--  preConfigure = lib.optionalString stdenv.hostPlatform.isMusl ''
--    patchShebangs utils/cat_files.py
--  '';
--
--  nativeBuildInputs = [ cmake python3 ]
--    ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
--
--  buildInputs = [ libcxxabi ];
--
--  cmakeFlags = [
--    "-DLIBCXX_CXX_ABI=libcxxabi"
--  ] ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
--    ++ lib.optional (stdenv.hostPlatform.useLLVM or false) "-DLIBCXX_USE_COMPILER_RT=ON"
--    ++ lib.optional stdenv.hostPlatform.isWasm [
--      "-DLIBCXX_ENABLE_THREADS=OFF"
--      "-DLIBCXX_ENABLE_FILESYSTEM=OFF"
--      "-DLIBCXX_ENABLE_EXCEPTIONS=OFF"
--    ] ++ lib.optional (!enableShared) "-DLIBCXX_ENABLE_SHARED=OFF";
--
--  passthru = {
--    isLLVM = true;
--  };
--
--  meta = {
--    homepage = "https://libcxx.llvm.org/";
--    description = "A new implementation of the C++ standard library, targeting C++11";
--    license = with lib.licenses; [ ncsa mit ];
--    platforms = lib.platforms.all;
--  };
--}
-diff --git a/pkgs/development/compilers/llvm/11/libc++/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/11/libc++/gnu-install-dirs.patch
-deleted file mode 100644
-index 2b95d6a85d8f..000000000000
---- a/pkgs/development/compilers/llvm/11/libc++/gnu-install-dirs.patch
-+++ /dev/null
-@@ -1,100 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 910d04b54b6d..80ef692d83eb 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -31,6 +31,8 @@ set(CMAKE_MODULE_PATH
-- if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR OR LIBCXX_STANDALONE_BUILD)
--   project(libcxx CXX C)
-- 
--+  include(GNUInstallDirs)
--+
--   set(PACKAGE_NAME libcxx)
--   set(PACKAGE_VERSION 11.1.0)
--   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
--@@ -418,7 +420,7 @@ string(REGEX MATCH "[0-9]+\\.[0-9]+(\\.[0-9]+)?" CLANG_VERSION
-- if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
--   set(LIBCXX_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
--   set(LIBCXX_HEADER_DIR ${LLVM_BINARY_DIR})
---  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
--+  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
--   if(LIBCXX_LIBDIR_SUBDIR)
--     string(APPEND LIBCXX_LIBRARY_DIR /${LIBCXX_LIBDIR_SUBDIR})
--     string(APPEND LIBCXX_INSTALL_LIBRARY_DIR /${LIBCXX_LIBDIR_SUBDIR})
--@@ -426,11 +428,11 @@ if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
-- elseif(LLVM_LIBRARY_OUTPUT_INTDIR)
--   set(LIBCXX_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR})
--   set(LIBCXX_HEADER_DIR  ${LLVM_BINARY_DIR})
---  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LIBCXX_LIBDIR_SUFFIX})
--+  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX})
-- else()
--   set(LIBCXX_LIBRARY_DIR ${CMAKE_BINARY_DIR}/lib${LIBCXX_LIBDIR_SUFFIX})
--   set(LIBCXX_HEADER_DIR  ${CMAKE_BINARY_DIR})
---  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LIBCXX_LIBDIR_SUFFIX})
--+  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX})
-- endif()
-- 
-- file(MAKE_DIRECTORY "${LIBCXX_BINARY_INCLUDE_DIR}")
--diff --git a/cmake/Modules/HandleLibCXXABI.cmake b/cmake/Modules/HandleLibCXXABI.cmake
--index c5aa26739e36..8841c4a5252d 100644
----- a/cmake/Modules/HandleLibCXXABI.cmake
--+++ b/cmake/Modules/HandleLibCXXABI.cmake
--@@ -63,7 +63,7 @@ macro(setup_abi_lib abidefines abishared abistatic abifiles abidirs)
-- 
--         if (LIBCXX_INSTALL_HEADERS)
--           install(FILES "${LIBCXX_BINARY_INCLUDE_DIR}/${fpath}"
---            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dstdir}
--+            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dstdir}
--             COMPONENT cxx-headers
--             PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--             )
--diff --git a/include/CMakeLists.txt b/include/CMakeLists.txt
--index be8141c98166..93847e5758cc 100644
----- a/include/CMakeLists.txt
--+++ b/include/CMakeLists.txt
--@@ -257,7 +257,7 @@ if (LIBCXX_INSTALL_HEADERS)
--   foreach(file ${files})
--     get_filename_component(dir ${file} DIRECTORY)
--     install(FILES ${file}
---      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dir}
--+      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dir}
--       COMPONENT ${CXX_HEADER_TARGET}
--       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--     )
--@@ -265,7 +265,7 @@ if (LIBCXX_INSTALL_HEADERS)
-- 
--   # Install the generated header as __config.
--   install(FILES ${LIBCXX_BINARY_DIR}/__generated_config
---    DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1
--+    DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1
--     PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--     RENAME __config
--     COMPONENT ${CXX_HEADER_TARGET})
--diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
--index 2001c09761d9..5bd11ea6b400 100644
----- a/src/CMakeLists.txt
--+++ b/src/CMakeLists.txt
--@@ -344,21 +344,21 @@ if (LIBCXX_INSTALL_LIBRARY)
--     install(TARGETS cxx_shared
--       ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
--       LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
---      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}bin COMPONENT cxx)
--+      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
--   endif()
-- 
--   if (LIBCXX_INSTALL_STATIC_LIBRARY)
--     install(TARGETS cxx_static
--       ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
--       LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
---      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}bin COMPONENT cxx)
--+      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
--   endif()
-- 
--   if(LIBCXX_INSTALL_EXPERIMENTAL_LIBRARY)
--     install(TARGETS cxx_experimental
--       LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
--       ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
---      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}bin COMPONENT cxx)
--+      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
--   endif()
-- 
--   # NOTE: This install command must go after the cxx install command otherwise
-diff --git a/pkgs/development/compilers/llvm/11/libc++abi/default.nix b/pkgs/development/compilers/llvm/11/libc++abi/default.nix
-deleted file mode 100644
-index a79a0d2f07ad..000000000000
---- a/pkgs/development/compilers/llvm/11/libc++abi/default.nix
-+++ /dev/null
-@@ -1,74 +0,0 @@
--{ lib, stdenv, cmake, fetch, libcxx, libunwind, llvm, version
--, enableShared ? !stdenv.hostPlatform.isStatic
--}:
--
--stdenv.mkDerivation {
--  pname = "libc++abi";
--  inherit version;
--
--  src = fetch "libcxxabi" "1azcf31mxw59hb1x17xncnm3dyw90ylh8rqx462lvypqh3nr6c8l";
--
--  outputs = [ "out" "dev" ];
--
--  postUnpack = ''
--    unpackFile ${libcxx.src}
--    mv libcxx-* libcxx
--    unpackFile ${llvm.src}
--    mv llvm-* llvm
--  '' + lib.optionalString stdenv.isDarwin ''
--    export TRIPLE=x86_64-apple-darwin
--  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
--    patch -p1 -d libcxx -i ${../../libcxx-0001-musl-hacks.patch}
--  '' + lib.optionalString stdenv.hostPlatform.isWasm ''
--    patch -p1 -d llvm -i ${./wasm.patch}
--  '';
--
--  patches = [
--    ./no-threads.patch
--    ./gnu-install-dirs.patch
--  ];
--
--  nativeBuildInputs = [ cmake ];
--  buildInputs = lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD && !stdenv.hostPlatform.isWasm) libunwind;
--
--  cmakeFlags = lib.optionals (stdenv.hostPlatform.useLLVM or false) [
--    "-DLLVM_ENABLE_LIBCXX=ON"
--    "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
--  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
--    "-DLIBCXXABI_ENABLE_THREADS=OFF"
--    "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
--  ] ++ lib.optionals (!enableShared) [
--    "-DLIBCXXABI_ENABLE_SHARED=OFF"
--  ];
--
--  installPhase = if stdenv.isDarwin
--    then ''
--      for file in lib/*.dylib; do
--        # this should be done in CMake, but having trouble figuring out
--        # the magic combination of necessary CMake variables
--        # if you fancy a try, take a look at
--        # https://gitlab.kitware.com/cmake/community/-/wikis/doc/cmake/RPATH-handling
--        install_name_tool -id $out/$file $file
--      done
--      make install
--      install -d 755 $out/include
--      install -m 644 ../include/*.h $out/include
--    ''
--    else ''
--      install -d -m 755 $out/include $out/lib
--      install -m 644 lib/libc++abi.a $out/lib
--      install -m 644 ../include/cxxabi.h $out/include
--    '' + lib.optionalString enableShared ''
--      install -m 644 lib/libc++abi.so.1.0 $out/lib
--      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so
--      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so.1
--    '';
--
--  meta = {
--    homepage = "https://libcxxabi.llvm.org/";
--    description = "A new implementation of low level support for a standard C++ library";
--    license = with lib.licenses; [ ncsa mit ];
--    maintainers = with lib.maintainers; [ vlstill ];
--    platforms = lib.platforms.all;
--  };
--}
-diff --git a/pkgs/development/compilers/llvm/11/libc++abi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/11/libc++abi/gnu-install-dirs.patch
-deleted file mode 100644
-index 10651c1255ef..000000000000
---- a/pkgs/development/compilers/llvm/11/libc++abi/gnu-install-dirs.patch
-+++ /dev/null
-@@ -1,34 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 36c6b2249e2b..a93c13ccaed9 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -24,6 +24,8 @@ set(CMAKE_MODULE_PATH
-- if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR OR LIBCXXABI_STANDALONE_BUILD)
--   project(libcxxabi CXX C)
-- 
--+  include(GNUInstallDirs)
--+
--   set(PACKAGE_NAME libcxxabi)
--   set(PACKAGE_VERSION 11.1.0)
--   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
--@@ -160,17 +162,17 @@ string(REGEX MATCH "[0-9]+\\.[0-9]+(\\.[0-9]+)?" CLANG_VERSION
-- 
-- if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
--   set(LIBCXXABI_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
---  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
--+  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
--   if(LIBCXX_LIBDIR_SUBDIR)
--     string(APPEND LIBCXXABI_LIBRARY_DIR /${LIBCXXABI_LIBDIR_SUBDIR})
--     string(APPEND LIBCXXABI_INSTALL_LIBRARY_DIR /${LIBCXXABI_LIBDIR_SUBDIR})
--   endif()
-- elseif(LLVM_LIBRARY_OUTPUT_INTDIR)
--   set(LIBCXXABI_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR})
---  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LIBCXXABI_LIBDIR_SUFFIX})
--+  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX})
-- else()
--   set(LIBCXXABI_LIBRARY_DIR ${CMAKE_BINARY_DIR}/lib${LIBCXXABI_LIBDIR_SUFFIX})
---  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LIBCXXABI_LIBDIR_SUFFIX})
--+  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX})
-- endif()
-- 
-- set(LIBCXXABI_INSTALL_PREFIX "" CACHE STRING "Define libc++abi destination prefix.")
-diff --git a/pkgs/development/compilers/llvm/11/libc++abi/no-threads.patch b/pkgs/development/compilers/llvm/11/libc++abi/no-threads.patch
-deleted file mode 100644
-index 787f3e16500e..000000000000
---- a/pkgs/development/compilers/llvm/11/libc++abi/no-threads.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 4138acf..41b4763 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -362,6 +362,7 @@ if (NOT LIBCXXABI_ENABLE_THREADS)
--                         " is also set to ON.")
--   endif()
--   add_definitions(-D_LIBCXXABI_HAS_NO_THREADS)
--+  add_definitions(-D_LIBCPP_HAS_NO_THREADS)
-- endif()
-- 
-- if (LIBCXXABI_HAS_EXTERNAL_THREAD_API)
-diff --git a/pkgs/development/compilers/llvm/11/libc++abi/wasm.patch b/pkgs/development/compilers/llvm/11/libc++abi/wasm.patch
-deleted file mode 100644
-index 4ebfe46aa813..000000000000
---- a/pkgs/development/compilers/llvm/11/libc++abi/wasm.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
--diff --git a/cmake/modules/HandleLLVMOptions.cmake b/cmake/modules/HandleLLVMOptions.cmake
--index 15497d405e0..33f7f18193a 100644
----- a/cmake/modules/HandleLLVMOptions.cmake
--+++ b/cmake/modules/HandleLLVMOptions.cmake
--@@ -127,7 +127,10 @@ else(WIN32)
--       set(LLVM_HAVE_LINK_VERSION_SCRIPT 1)
--     endif()
--   else(FUCHSIA OR UNIX)
---    MESSAGE(SEND_ERROR "Unable to determine platform")
--+    if(${CMAKE_SYSTEM_NAME} MATCHES "Wasi")
--+    else()
--+      MESSAGE(SEND_ERROR "Unable to determine platform")
--+    endif()
--   endif(FUCHSIA OR UNIX)
-- endif(WIN32)
-- 
-diff --git a/pkgs/development/compilers/llvm/11/libcxx/default.nix b/pkgs/development/compilers/llvm/11/libcxx/default.nix
-new file mode 100644
-index 000000000000..08150dc2f22b
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/11/libcxx/default.nix
-@@ -0,0 +1,59 @@
-+{ lib, stdenv, fetch, fetchpatch, cmake, python3, libcxxabi, llvm, fixDarwinDylibNames, version
-+, enableShared ? !stdenv.hostPlatform.isStatic
-+}:
++    lldClangNoCompilerRtWithLibc = wrapCCWith rec {
++      cc = tools.clang-unwrapped;
++      libcxx = null;
++      inherit (tools) bintools;
++      extraPackages = [ ];
++      extraBuildCommands = mkExtraBuildCommands0 cc;
++    };
 +
-+stdenv.mkDerivation {
-+  pname = "libcxx";
-+  inherit version;
-+
-+  src = fetch "libcxx" "1rgqsqpgi0vkga5d7hy0iyfsqgzfz7q1xy7afdfa1snp1qjks8xv";
-+
-+  postUnpack = ''
-+    unpackFile ${libcxxabi.src}
-+    mv libcxxabi-* libcxxabi
-+    unpackFile ${llvm.src}
-+    mv llvm-* llvm
-+  '';
-+
-+  outputs = [ "out" "dev" ];
-+
-+  patches = [
-+    (fetchpatch {
-+      # Backported from LLVM 12, avoids clashes with commonly used "block.h" header.
-+      url = "https://github.com/llvm/llvm-project/commit/19bc9ea480b60b607a3e303f20c7a3a2ea553369.patch";
-+      sha256 = "sha256-aWa66ogmPkG0xHzSfcpD0qZyZQcNKwLV44js4eiun78=";
-+      stripLen = 1;
-+    })
-+    ./gnu-install-dirs.patch
-+  ] ++ lib.optional stdenv.hostPlatform.isMusl ../../libcxx-0001-musl-hacks.patch;
-+
-+  preConfigure = lib.optionalString stdenv.hostPlatform.isMusl ''
-+    patchShebangs utils/cat_files.py
-+  '';
-+
-+  nativeBuildInputs = [ cmake python3 ]
-+    ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
-+
-+  buildInputs = [ libcxxabi ];
-+
-+  cmakeFlags = [
-+    "-DLIBCXX_CXX_ABI=libcxxabi"
-+  ] ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
-+    ++ lib.optional (stdenv.hostPlatform.useLLVM or false) "-DLIBCXX_USE_COMPILER_RT=ON"
-+    ++ lib.optional stdenv.hostPlatform.isWasm [
-+      "-DLIBCXX_ENABLE_THREADS=OFF"
-+      "-DLIBCXX_ENABLE_FILESYSTEM=OFF"
-+      "-DLIBCXX_ENABLE_EXCEPTIONS=OFF"
-+    ] ++ lib.optional (!enableShared) "-DLIBCXX_ENABLE_SHARED=OFF";
-+
-+  passthru = {
-+    isLLVM = true;
-+  };
-+
-+  meta = {
-+    homepage = "https://libcxx.llvm.org/";
-+    description = "A new implementation of the C++ standard library, targeting C++11";
-+    license = with lib.licenses; [ ncsa mit ];
-+    platforms = lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/development/compilers/llvm/11/libcxx/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/11/libcxx/gnu-install-dirs.patch
-new file mode 100644
-index 000000000000..2b95d6a85d8f
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/11/libcxx/gnu-install-dirs.patch
-@@ -0,0 +1,100 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 910d04b54b6d..80ef692d83eb 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -31,6 +31,8 @@ set(CMAKE_MODULE_PATH
-+ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR OR LIBCXX_STANDALONE_BUILD)
-+   project(libcxx CXX C)
-+ 
-++  include(GNUInstallDirs)
-++
-+   set(PACKAGE_NAME libcxx)
-+   set(PACKAGE_VERSION 11.1.0)
-+   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
-+@@ -418,7 +420,7 @@ string(REGEX MATCH "[0-9]+\\.[0-9]+(\\.[0-9]+)?" CLANG_VERSION
-+ if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
-+   set(LIBCXX_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
-+   set(LIBCXX_HEADER_DIR ${LLVM_BINARY_DIR})
-+-  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
-++  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
-+   if(LIBCXX_LIBDIR_SUBDIR)
-+     string(APPEND LIBCXX_LIBRARY_DIR /${LIBCXX_LIBDIR_SUBDIR})
-+     string(APPEND LIBCXX_INSTALL_LIBRARY_DIR /${LIBCXX_LIBDIR_SUBDIR})
-+@@ -426,11 +428,11 @@ if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
-+ elseif(LLVM_LIBRARY_OUTPUT_INTDIR)
-+   set(LIBCXX_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR})
-+   set(LIBCXX_HEADER_DIR  ${LLVM_BINARY_DIR})
-+-  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LIBCXX_LIBDIR_SUFFIX})
-++  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX})
-+ else()
-+   set(LIBCXX_LIBRARY_DIR ${CMAKE_BINARY_DIR}/lib${LIBCXX_LIBDIR_SUFFIX})
-+   set(LIBCXX_HEADER_DIR  ${CMAKE_BINARY_DIR})
-+-  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LIBCXX_LIBDIR_SUFFIX})
-++  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX})
-+ endif()
-+ 
-+ file(MAKE_DIRECTORY "${LIBCXX_BINARY_INCLUDE_DIR}")
-+diff --git a/cmake/Modules/HandleLibCXXABI.cmake b/cmake/Modules/HandleLibCXXABI.cmake
-+index c5aa26739e36..8841c4a5252d 100644
-+--- a/cmake/Modules/HandleLibCXXABI.cmake
-++++ b/cmake/Modules/HandleLibCXXABI.cmake
-+@@ -63,7 +63,7 @@ macro(setup_abi_lib abidefines abishared abistatic abifiles abidirs)
-+ 
-+         if (LIBCXX_INSTALL_HEADERS)
-+           install(FILES "${LIBCXX_BINARY_INCLUDE_DIR}/${fpath}"
-+-            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dstdir}
-++            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dstdir}
-+             COMPONENT cxx-headers
-+             PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
-+             )
-+diff --git a/include/CMakeLists.txt b/include/CMakeLists.txt
-+index be8141c98166..93847e5758cc 100644
-+--- a/include/CMakeLists.txt
-++++ b/include/CMakeLists.txt
-+@@ -257,7 +257,7 @@ if (LIBCXX_INSTALL_HEADERS)
-+   foreach(file ${files})
-+     get_filename_component(dir ${file} DIRECTORY)
-+     install(FILES ${file}
-+-      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dir}
-++      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dir}
-+       COMPONENT ${CXX_HEADER_TARGET}
-+       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
-+     )
-+@@ -265,7 +265,7 @@ if (LIBCXX_INSTALL_HEADERS)
-+ 
-+   # Install the generated header as __config.
-+   install(FILES ${LIBCXX_BINARY_DIR}/__generated_config
-+-    DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1
-++    DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1
-+     PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
-+     RENAME __config
-+     COMPONENT ${CXX_HEADER_TARGET})
-+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-+index 2001c09761d9..5bd11ea6b400 100644
-+--- a/src/CMakeLists.txt
-++++ b/src/CMakeLists.txt
-+@@ -344,21 +344,21 @@ if (LIBCXX_INSTALL_LIBRARY)
-+     install(TARGETS cxx_shared
-+       ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
-+       LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
-+-      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}bin COMPONENT cxx)
-++      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
-+   endif()
-+ 
-+   if (LIBCXX_INSTALL_STATIC_LIBRARY)
-+     install(TARGETS cxx_static
-+       ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
-+       LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
-+-      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}bin COMPONENT cxx)
-++      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
-+   endif()
-+ 
-+   if(LIBCXX_INSTALL_EXPERIMENTAL_LIBRARY)
-+     install(TARGETS cxx_experimental
-+       LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
-+       ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
-+-      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}bin COMPONENT cxx)
-++      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
-+   endif()
-+ 
-+   # NOTE: This install command must go after the cxx install command otherwise
-diff --git a/pkgs/development/compilers/llvm/11/libcxxabi/default.nix b/pkgs/development/compilers/llvm/11/libcxxabi/default.nix
-new file mode 100644
-index 000000000000..209d34ba92a8
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/11/libcxxabi/default.nix
-@@ -0,0 +1,74 @@
-+{ lib, stdenv, cmake, fetch, libcxx, libunwind, llvm, version
-+, enableShared ? !stdenv.hostPlatform.isStatic
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "libcxxabi";
-+  inherit version;
-+
-+  src = fetch "libcxxabi" "1azcf31mxw59hb1x17xncnm3dyw90ylh8rqx462lvypqh3nr6c8l";
-+
-+  outputs = [ "out" "dev" ];
-+
-+  postUnpack = ''
-+    unpackFile ${libcxx.src}
-+    mv libcxx-* libcxx
-+    unpackFile ${llvm.src}
-+    mv llvm-* llvm
-+  '' + lib.optionalString stdenv.isDarwin ''
-+    export TRIPLE=x86_64-apple-darwin
-+  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
-+    patch -p1 -d libcxx -i ${../../libcxx-0001-musl-hacks.patch}
-+  '' + lib.optionalString stdenv.hostPlatform.isWasm ''
-+    patch -p1 -d llvm -i ${./wasm.patch}
-+  '';
-+
-+  patches = [
-+    ./no-threads.patch
-+    ./gnu-install-dirs.patch
-+  ];
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD && !stdenv.hostPlatform.isWasm) libunwind;
-+
-+  cmakeFlags = lib.optionals (stdenv.hostPlatform.useLLVM or false) [
-+    "-DLLVM_ENABLE_LIBCXX=ON"
-+    "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
-+  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
-+    "-DLIBCXXABI_ENABLE_THREADS=OFF"
-+    "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
-+  ] ++ lib.optionals (!enableShared) [
-+    "-DLIBCXXABI_ENABLE_SHARED=OFF"
-+  ];
-+
-+  installPhase = if stdenv.isDarwin
-+    then ''
-+      for file in lib/*.dylib; do
-+        # this should be done in CMake, but having trouble figuring out
-+        # the magic combination of necessary CMake variables
-+        # if you fancy a try, take a look at
-+        # https://gitlab.kitware.com/cmake/community/-/wikis/doc/cmake/RPATH-handling
-+        install_name_tool -id $out/$file $file
-+      done
-+      make install
-+      install -d 755 $out/include
-+      install -m 644 ../include/*.h $out/include
-+    ''
-+    else ''
-+      install -d -m 755 $out/include $out/lib
-+      install -m 644 lib/libc++abi.a $out/lib
-+      install -m 644 ../include/cxxabi.h $out/include
-+    '' + lib.optionalString enableShared ''
-+      install -m 644 lib/libc++abi.so.1.0 $out/lib
-+      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so
-+      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so.1
-+    '';
-+
-+  meta = {
-+    homepage = "https://libcxxabi.llvm.org/";
-+    description = "A new implementation of low level support for a standard C++ library";
-+    license = with lib.licenses; [ ncsa mit ];
-+    maintainers = with lib.maintainers; [ vlstill ];
-+    platforms = lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/development/compilers/llvm/11/libcxxabi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/11/libcxxabi/gnu-install-dirs.patch
-new file mode 100644
-index 000000000000..10651c1255ef
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/11/libcxxabi/gnu-install-dirs.patch
-@@ -0,0 +1,34 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 36c6b2249e2b..a93c13ccaed9 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -24,6 +24,8 @@ set(CMAKE_MODULE_PATH
-+ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR OR LIBCXXABI_STANDALONE_BUILD)
-+   project(libcxxabi CXX C)
-+ 
-++  include(GNUInstallDirs)
-++
-+   set(PACKAGE_NAME libcxxabi)
-+   set(PACKAGE_VERSION 11.1.0)
-+   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
-+@@ -160,17 +162,17 @@ string(REGEX MATCH "[0-9]+\\.[0-9]+(\\.[0-9]+)?" CLANG_VERSION
-+ 
-+ if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
-+   set(LIBCXXABI_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
-+-  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
-++  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
-+   if(LIBCXX_LIBDIR_SUBDIR)
-+     string(APPEND LIBCXXABI_LIBRARY_DIR /${LIBCXXABI_LIBDIR_SUBDIR})
-+     string(APPEND LIBCXXABI_INSTALL_LIBRARY_DIR /${LIBCXXABI_LIBDIR_SUBDIR})
-+   endif()
-+ elseif(LLVM_LIBRARY_OUTPUT_INTDIR)
-+   set(LIBCXXABI_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR})
-+-  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LIBCXXABI_LIBDIR_SUFFIX})
-++  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX})
-+ else()
-+   set(LIBCXXABI_LIBRARY_DIR ${CMAKE_BINARY_DIR}/lib${LIBCXXABI_LIBDIR_SUFFIX})
-+-  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LIBCXXABI_LIBDIR_SUFFIX})
-++  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX})
-+ endif()
-+ 
-+ set(LIBCXXABI_INSTALL_PREFIX "" CACHE STRING "Define libc++abi destination prefix.")
-diff --git a/pkgs/development/compilers/llvm/11/libcxxabi/no-threads.patch b/pkgs/development/compilers/llvm/11/libcxxabi/no-threads.patch
-new file mode 100644
-index 000000000000..787f3e16500e
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/11/libcxxabi/no-threads.patch
-@@ -0,0 +1,12 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 4138acf..41b4763 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -362,6 +362,7 @@ if (NOT LIBCXXABI_ENABLE_THREADS)
-+                         " is also set to ON.")
-+   endif()
-+   add_definitions(-D_LIBCXXABI_HAS_NO_THREADS)
-++  add_definitions(-D_LIBCPP_HAS_NO_THREADS)
-+ endif()
-+ 
-+ if (LIBCXXABI_HAS_EXTERNAL_THREAD_API)
-diff --git a/pkgs/development/compilers/llvm/11/libcxxabi/wasm.patch b/pkgs/development/compilers/llvm/11/libcxxabi/wasm.patch
-new file mode 100644
-index 000000000000..4ebfe46aa813
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/11/libcxxabi/wasm.patch
-@@ -0,0 +1,16 @@
-+diff --git a/cmake/modules/HandleLLVMOptions.cmake b/cmake/modules/HandleLLVMOptions.cmake
-+index 15497d405e0..33f7f18193a 100644
-+--- a/cmake/modules/HandleLLVMOptions.cmake
-++++ b/cmake/modules/HandleLLVMOptions.cmake
-+@@ -127,7 +127,10 @@ else(WIN32)
-+       set(LLVM_HAVE_LINK_VERSION_SCRIPT 1)
-+     endif()
-+   else(FUCHSIA OR UNIX)
-+-    MESSAGE(SEND_ERROR "Unable to determine platform")
-++    if(${CMAKE_SYSTEM_NAME} MATCHES "Wasi")
-++    else()
-++      MESSAGE(SEND_ERROR "Unable to determine platform")
-++    endif()
-+   endif(FUCHSIA OR UNIX)
-+ endif(WIN32)
-+ 
-diff --git a/pkgs/development/compilers/llvm/5/default.nix b/pkgs/development/compilers/llvm/5/default.nix
-index c416964b22a3..67743cb8c97c 100644
---- a/pkgs/development/compilers/llvm/5/default.nix
-+++ b/pkgs/development/compilers/llvm/5/default.nix
-@@ -91,9 +91,9 @@ let
- 
-     libcxxStdenv = overrideCC stdenv buildLlvmTools.libcxxClang;
- 
--    libcxx = callPackage ./libc++ {};
-+    libcxx = callPackage ./libcxx {};
- 
--    libcxxabi = callPackage ./libc++abi {};
-+    libcxxabi = callPackage ./libcxxabi {};
- 
-     openmp = callPackage ./openmp.nix {};
    });
-diff --git a/pkgs/development/compilers/llvm/5/libc++/default.nix b/pkgs/development/compilers/llvm/5/libc++/default.nix
-deleted file mode 100644
-index 77421b4e6d8d..000000000000
---- a/pkgs/development/compilers/llvm/5/libc++/default.nix
-+++ /dev/null
-@@ -1,54 +0,0 @@
--{ lib, stdenv, fetch, cmake, python3, libcxxabi, fixDarwinDylibNames, version }:
--
--stdenv.mkDerivation {
--  pname = "libc++";
--  inherit version;
--
--  src = fetch "libcxx" "1672aaf95fgy4xsfra8pw24f6r93zwzpan1033hkcm8p2glqipvf";
--
--  postUnpack = ''
--    unpackFile ${libcxxabi.src}
--    export LIBCXXABI_INCLUDE_DIR="$PWD/$(ls -d libcxxabi-${version}*)/include"
--  '';
--
--  outputs = [ "out" "dev" ];
--
--  patches = [
--    ./gnu-install-dirs.patch
--  ] ++ lib.optionals stdenv.hostPlatform.isMusl [
--    ../../libcxx-0001-musl-hacks.patch
--  ];
--
--  prePatch = ''
--    substituteInPlace lib/CMakeLists.txt --replace "/usr/lib/libc++" "\''${LIBCXX_LIBCXXABI_LIB_PATH}/libc++"
--  '';
--
--  preConfigure = ''
--    # Get headers from the cxxabi source so we can see private headers not installed by the cxxabi package
--    cmakeFlagsArray=($cmakeFlagsArray -DLIBCXX_CXX_ABI_INCLUDE_PATHS="$LIBCXXABI_INCLUDE_DIR")
--  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
--    patchShebangs utils/cat_files.py
--  '';
--  nativeBuildInputs = [ cmake ]
--    ++ lib.optional stdenv.hostPlatform.isMusl python3
--    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
--
--  buildInputs = [ libcxxabi ];
--
--  cmakeFlags = [
--    "-DLIBCXX_LIBCXXABI_LIB_PATH=${libcxxabi}/lib"
--    "-DLIBCXX_LIBCPPABI_VERSION=2"
--    "-DLIBCXX_CXX_ABI=libcxxabi"
--  ] ++ lib.optional stdenv.hostPlatform.isMusl "-DLIBCXX_HAS_MUSL_LIBC=1";
--
--  passthru = {
--    isLLVM = true;
--  };
--
--  meta = {
--    homepage = "https://libcxx.llvm.org/";
--    description = "A new implementation of the C++ standard library, targeting C++11";
--    license = with lib.licenses; [ ncsa mit ];
--    platforms = lib.platforms.unix;
--  };
--}
-diff --git a/pkgs/development/compilers/llvm/5/libc++/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/5/libc++/gnu-install-dirs.patch
-deleted file mode 100644
-index d9ea0dc7dfd0..000000000000
---- a/pkgs/development/compilers/llvm/5/libc++/gnu-install-dirs.patch
-+++ /dev/null
-@@ -1,72 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index ca5afba86d19..ed69e4043c3d 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -22,6 +22,8 @@ set(CMAKE_MODULE_PATH
-- if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
--   project(libcxx CXX C)
-- 
--+  include(GNUInstallDirs)
--+
--   set(PACKAGE_NAME libcxx)
--   set(PACKAGE_VERSION 5.0.0)
--   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
--diff --git a/cmake/Modules/HandleLibCXXABI.cmake b/cmake/Modules/HandleLibCXXABI.cmake
--index b1f6bee8f945..1b455fceed7f 100644
----- a/cmake/Modules/HandleLibCXXABI.cmake
--+++ b/cmake/Modules/HandleLibCXXABI.cmake
--@@ -55,7 +55,7 @@ macro(setup_abi_lib abidefines abilib abifiles abidirs)
--           )
--         if (LIBCXX_INSTALL_HEADERS)
--           install(FILES "${LIBCXX_BINARY_INCLUDE_DIR}/${fpath}"
---            DESTINATION ${LIBCXX_INSTALL_PREFIX}include/c++/v1/${dstdir}
--+            DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dstdir}
--             COMPONENT libcxx
--             PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--             )
--diff --git a/include/CMakeLists.txt b/include/CMakeLists.txt
--index 5a1b2ccdc426..106d3d6c1d3c 100644
----- a/include/CMakeLists.txt
--+++ b/include/CMakeLists.txt
--@@ -20,7 +20,7 @@ endif()
-- 
-- if (LIBCXX_INSTALL_HEADERS)
--   install(DIRECTORY .
---    DESTINATION ${LIBCXX_INSTALL_PREFIX}include/c++/v1
--+    DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1
--     COMPONENT cxx-headers
--     FILES_MATCHING
--     ${LIBCXX_HEADER_PATTERN}
--@@ -44,7 +44,7 @@ if (LIBCXX_INSTALL_HEADERS)
--     set(generated_config_deps generate_config_header)
--     # Install the generated header as __config.
--     install(FILES ${LIBCXX_BINARY_DIR}/__generated_config
---      DESTINATION ${LIBCXX_INSTALL_PREFIX}include/c++/v1
--+      DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1
--       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--       RENAME __config
--       COMPONENT cxx-headers)
--diff --git a/lib/CMakeLists.txt b/lib/CMakeLists.txt
--index 578651423f3b..277befd631ac 100644
----- a/lib/CMakeLists.txt
--+++ b/lib/CMakeLists.txt
--@@ -355,8 +355,8 @@ if (LIBCXX_INSTALL_LIBRARY)
--     set(experimental_lib cxx_experimental)
--   endif()
--   install(TARGETS ${LIBCXX_TARGETS} ${experimental_lib}
---    LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
---    ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
--+    LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
--+    ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
--     )
--   # NOTE: This install command must go after the cxx install command otherwise
--   # it will not be executed after the library symlinks are installed.
--@@ -364,7 +364,7 @@ if (LIBCXX_INSTALL_LIBRARY)
--     # Replace the libc++ filename with $<TARGET_LINKER_FILE:cxx>
--     # after we required CMake 3.0.
--     install(FILES "${LIBCXX_LIBRARY_DIR}/libc++${CMAKE_SHARED_LIBRARY_SUFFIX}"
---      DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX}
--+      DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX}
--       COMPONENT libcxx)
--   endif()
-- endif()
-diff --git a/pkgs/development/compilers/llvm/5/libc++abi/default.nix b/pkgs/development/compilers/llvm/5/libc++abi/default.nix
-deleted file mode 100644
-index 8bc3b9e2977b..000000000000
---- a/pkgs/development/compilers/llvm/5/libc++abi/default.nix
-+++ /dev/null
-@@ -1,57 +0,0 @@
--{ lib, stdenv, cmake, fetch, libcxx, libunwind, llvm, version }:
--
--stdenv.mkDerivation {
--  pname = "libc++abi";
--  inherit version;
--
--  src = fetch "libcxxabi" "12lp799rskr4fc2xr64qn4jfkjnfd8b1aymvsxyn4k9ar7r9pgqv";
--
--  outputs = [ "out" "dev" ];
--
--  postUnpack = ''
--    unpackFile ${libcxx.src}
--    unpackFile ${llvm.src}
--    export cmakeFlags="-DLLVM_PATH=$PWD/$(ls -d llvm-*) -DLIBCXXABI_LIBCXX_PATH=$PWD/$(ls -d libcxx-*)"
--  '' + lib.optionalString stdenv.isDarwin ''
--    export TRIPLE=x86_64-apple-darwin
--  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
--    patch -p1 -d $(ls -d libcxx-*) -i ${../../libcxx-0001-musl-hacks.patch}
--  '';
--
--  patches = [
--    ./gnu-install-dirs.patch
--  ];
--
--  nativeBuildInputs = [ cmake ];
--  buildInputs = lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD) libunwind;
--
--  installPhase = if stdenv.isDarwin
--    then ''
--      for file in lib/*.dylib; do
--        # this should be done in CMake, but having trouble figuring out
--        # the magic combination of necessary CMake variables
--        # if you fancy a try, take a look at
--        # https://gitlab.kitware.com/cmake/community/-/wikis/doc/cmake/RPATH-handling
--        install_name_tool -id $out/$file $file
--      done
--      make install
--      install -d 755 $out/include
--      install -m 644 ../include/*.h $out/include
--    ''
--    else ''
--      install -d -m 755 $out/include $out/lib
--      install -m 644 lib/libc++abi.a $out/lib
--      install -m 644 lib/libc++abi.so.1.0 $out/lib
--      install -m 644 ../include/cxxabi.h $out/include
--      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so
--      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so.1
--    '';
--
--  meta = {
--    homepage = "https://libcxxabi.llvm.org/";
--    description = "A new implementation of low level support for a standard C++ library";
--    license = with lib.licenses; [ ncsa mit ];
--    maintainers = with lib.maintainers; [ vlstill ];
--    platforms = lib.platforms.unix;
--  };
--}
-diff --git a/pkgs/development/compilers/llvm/5/libc++abi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/5/libc++abi/gnu-install-dirs.patch
-deleted file mode 100644
-index 760d7194f7b9..000000000000
---- a/pkgs/development/compilers/llvm/5/libc++abi/gnu-install-dirs.patch
-+++ /dev/null
-@@ -1,28 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 4db3328deb9c..74b39acfe588 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -20,6 +20,8 @@ set(CMAKE_MODULE_PATH
-- if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
--   project(libcxxabi CXX C)
-- 
--+  include(GNUInstallDirs)
--+
--   set(PACKAGE_NAME libcxxabi)
--   set(PACKAGE_VERSION 5.0.0)
--   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
--diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
--index adcc412880c9..71758665af05 100644
----- a/src/CMakeLists.txt
--+++ b/src/CMakeLists.txt
--@@ -174,8 +174,8 @@ endif()
-- add_custom_target(cxxabi DEPENDS ${LIBCXXABI_TARGETS})
-- 
-- install(TARGETS ${LIBCXXABI_TARGETS}
---  LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
---  ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
--+  LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
--+  ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
--   )
-- 
-- if (NOT CMAKE_CONFIGURATION_TYPES)
-diff --git a/pkgs/development/compilers/llvm/5/libcxx/default.nix b/pkgs/development/compilers/llvm/5/libcxx/default.nix
-new file mode 100644
-index 000000000000..f7e973be3d4c
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/5/libcxx/default.nix
-@@ -0,0 +1,54 @@
-+{ lib, stdenv, fetch, cmake, python3, libcxxabi, fixDarwinDylibNames, version }:
-+
-+stdenv.mkDerivation {
-+  pname = "libcxx";
-+  inherit version;
-+
-+  src = fetch "libcxx" "1672aaf95fgy4xsfra8pw24f6r93zwzpan1033hkcm8p2glqipvf";
-+
-+  postUnpack = ''
-+    unpackFile ${libcxxabi.src}
-+    export LIBCXXABI_INCLUDE_DIR="$PWD/$(ls -d libcxxabi-${version}*)/include"
-+  '';
-+
-+  outputs = [ "out" "dev" ];
-+
-+  patches = [
-+    ./gnu-install-dirs.patch
-+  ] ++ lib.optionals stdenv.hostPlatform.isMusl [
-+    ../../libcxx-0001-musl-hacks.patch
-+  ];
-+
-+  prePatch = ''
-+    substituteInPlace lib/CMakeLists.txt --replace "/usr/lib/libc++" "\''${LIBCXX_LIBCXXABI_LIB_PATH}/libc++"
-+  '';
-+
-+  preConfigure = ''
-+    # Get headers from the cxxabi source so we can see private headers not installed by the cxxabi package
-+    cmakeFlagsArray=($cmakeFlagsArray -DLIBCXX_CXX_ABI_INCLUDE_PATHS="$LIBCXXABI_INCLUDE_DIR")
-+  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
-+    patchShebangs utils/cat_files.py
-+  '';
-+  nativeBuildInputs = [ cmake ]
-+    ++ lib.optional stdenv.hostPlatform.isMusl python3
-+    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
-+
-+  buildInputs = [ libcxxabi ];
-+
-+  cmakeFlags = [
-+    "-DLIBCXX_LIBCXXABI_LIB_PATH=${libcxxabi}/lib"
-+    "-DLIBCXX_LIBCPPABI_VERSION=2"
-+    "-DLIBCXX_CXX_ABI=libcxxabi"
-+  ] ++ lib.optional stdenv.hostPlatform.isMusl "-DLIBCXX_HAS_MUSL_LIBC=1";
-+
-+  passthru = {
-+    isLLVM = true;
-+  };
-+
-+  meta = {
-+    homepage = "https://libcxx.llvm.org/";
-+    description = "A new implementation of the C++ standard library, targeting C++11";
-+    license = with lib.licenses; [ ncsa mit ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/development/compilers/llvm/5/libcxx/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/5/libcxx/gnu-install-dirs.patch
-new file mode 100644
-index 000000000000..d9ea0dc7dfd0
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/5/libcxx/gnu-install-dirs.patch
-@@ -0,0 +1,72 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index ca5afba86d19..ed69e4043c3d 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -22,6 +22,8 @@ set(CMAKE_MODULE_PATH
-+ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
-+   project(libcxx CXX C)
-+ 
-++  include(GNUInstallDirs)
-++
-+   set(PACKAGE_NAME libcxx)
-+   set(PACKAGE_VERSION 5.0.0)
-+   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
-+diff --git a/cmake/Modules/HandleLibCXXABI.cmake b/cmake/Modules/HandleLibCXXABI.cmake
-+index b1f6bee8f945..1b455fceed7f 100644
-+--- a/cmake/Modules/HandleLibCXXABI.cmake
-++++ b/cmake/Modules/HandleLibCXXABI.cmake
-+@@ -55,7 +55,7 @@ macro(setup_abi_lib abidefines abilib abifiles abidirs)
-+           )
-+         if (LIBCXX_INSTALL_HEADERS)
-+           install(FILES "${LIBCXX_BINARY_INCLUDE_DIR}/${fpath}"
-+-            DESTINATION ${LIBCXX_INSTALL_PREFIX}include/c++/v1/${dstdir}
-++            DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dstdir}
-+             COMPONENT libcxx
-+             PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
-+             )
-+diff --git a/include/CMakeLists.txt b/include/CMakeLists.txt
-+index 5a1b2ccdc426..106d3d6c1d3c 100644
-+--- a/include/CMakeLists.txt
-++++ b/include/CMakeLists.txt
-+@@ -20,7 +20,7 @@ endif()
-+ 
-+ if (LIBCXX_INSTALL_HEADERS)
-+   install(DIRECTORY .
-+-    DESTINATION ${LIBCXX_INSTALL_PREFIX}include/c++/v1
-++    DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1
-+     COMPONENT cxx-headers
-+     FILES_MATCHING
-+     ${LIBCXX_HEADER_PATTERN}
-+@@ -44,7 +44,7 @@ if (LIBCXX_INSTALL_HEADERS)
-+     set(generated_config_deps generate_config_header)
-+     # Install the generated header as __config.
-+     install(FILES ${LIBCXX_BINARY_DIR}/__generated_config
-+-      DESTINATION ${LIBCXX_INSTALL_PREFIX}include/c++/v1
-++      DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1
-+       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
-+       RENAME __config
-+       COMPONENT cxx-headers)
-+diff --git a/lib/CMakeLists.txt b/lib/CMakeLists.txt
-+index 578651423f3b..277befd631ac 100644
-+--- a/lib/CMakeLists.txt
-++++ b/lib/CMakeLists.txt
-+@@ -355,8 +355,8 @@ if (LIBCXX_INSTALL_LIBRARY)
-+     set(experimental_lib cxx_experimental)
-+   endif()
-+   install(TARGETS ${LIBCXX_TARGETS} ${experimental_lib}
-+-    LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
-+-    ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
-++    LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
-++    ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
-+     )
-+   # NOTE: This install command must go after the cxx install command otherwise
-+   # it will not be executed after the library symlinks are installed.
-+@@ -364,7 +364,7 @@ if (LIBCXX_INSTALL_LIBRARY)
-+     # Replace the libc++ filename with $<TARGET_LINKER_FILE:cxx>
-+     # after we required CMake 3.0.
-+     install(FILES "${LIBCXX_LIBRARY_DIR}/libc++${CMAKE_SHARED_LIBRARY_SUFFIX}"
-+-      DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX}
-++      DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX}
-+       COMPONENT libcxx)
-+   endif()
-+ endif()
-diff --git a/pkgs/development/compilers/llvm/5/libcxxabi/default.nix b/pkgs/development/compilers/llvm/5/libcxxabi/default.nix
-new file mode 100644
-index 000000000000..85323c4371cb
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/5/libcxxabi/default.nix
-@@ -0,0 +1,57 @@
-+{ lib, stdenv, cmake, fetch, libcxx, libunwind, llvm, version }:
-+
-+stdenv.mkDerivation {
-+  pname = "libcxxabi";
-+  inherit version;
-+
-+  src = fetch "libcxxabi" "12lp799rskr4fc2xr64qn4jfkjnfd8b1aymvsxyn4k9ar7r9pgqv";
-+
-+  outputs = [ "out" "dev" ];
-+
-+  postUnpack = ''
-+    unpackFile ${libcxx.src}
-+    unpackFile ${llvm.src}
-+    export cmakeFlags="-DLLVM_PATH=$PWD/$(ls -d llvm-*) -DLIBCXXABI_LIBCXX_PATH=$PWD/$(ls -d libcxx-*)"
-+  '' + lib.optionalString stdenv.isDarwin ''
-+    export TRIPLE=x86_64-apple-darwin
-+  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
-+    patch -p1 -d $(ls -d libcxx-*) -i ${../../libcxx-0001-musl-hacks.patch}
-+  '';
-+
-+  patches = [
-+    ./gnu-install-dirs.patch
-+  ];
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD) libunwind;
-+
-+  installPhase = if stdenv.isDarwin
-+    then ''
-+      for file in lib/*.dylib; do
-+        # this should be done in CMake, but having trouble figuring out
-+        # the magic combination of necessary CMake variables
-+        # if you fancy a try, take a look at
-+        # https://gitlab.kitware.com/cmake/community/-/wikis/doc/cmake/RPATH-handling
-+        install_name_tool -id $out/$file $file
-+      done
-+      make install
-+      install -d 755 $out/include
-+      install -m 644 ../include/*.h $out/include
-+    ''
-+    else ''
-+      install -d -m 755 $out/include $out/lib
-+      install -m 644 lib/libc++abi.a $out/lib
-+      install -m 644 lib/libc++abi.so.1.0 $out/lib
-+      install -m 644 ../include/cxxabi.h $out/include
-+      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so
-+      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so.1
-+    '';
-+
-+  meta = {
-+    homepage = "https://libcxxabi.llvm.org/";
-+    description = "A new implementation of low level support for a standard C++ library";
-+    license = with lib.licenses; [ ncsa mit ];
-+    maintainers = with lib.maintainers; [ vlstill ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/development/compilers/llvm/5/libcxxabi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/5/libcxxabi/gnu-install-dirs.patch
-new file mode 100644
-index 000000000000..760d7194f7b9
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/5/libcxxabi/gnu-install-dirs.patch
-@@ -0,0 +1,28 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 4db3328deb9c..74b39acfe588 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -20,6 +20,8 @@ set(CMAKE_MODULE_PATH
-+ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
-+   project(libcxxabi CXX C)
-+ 
-++  include(GNUInstallDirs)
-++
-+   set(PACKAGE_NAME libcxxabi)
-+   set(PACKAGE_VERSION 5.0.0)
-+   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
-+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-+index adcc412880c9..71758665af05 100644
-+--- a/src/CMakeLists.txt
-++++ b/src/CMakeLists.txt
-+@@ -174,8 +174,8 @@ endif()
-+ add_custom_target(cxxabi DEPENDS ${LIBCXXABI_TARGETS})
-+ 
-+ install(TARGETS ${LIBCXXABI_TARGETS}
-+-  LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
-+-  ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
-++  LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
-++  ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
-+   )
-+ 
-+ if (NOT CMAKE_CONFIGURATION_TYPES)
-diff --git a/pkgs/development/compilers/llvm/6/default.nix b/pkgs/development/compilers/llvm/6/default.nix
-index b78f7a62506d..b4fd0a3bf719 100644
---- a/pkgs/development/compilers/llvm/6/default.nix
-+++ b/pkgs/development/compilers/llvm/6/default.nix
-@@ -92,9 +92,9 @@ let
  
-     libcxxStdenv = overrideCC stdenv buildLlvmTools.libcxxClang;
+   libraries = lib.makeExtensible (libraries: let
+     callPackage = newScope (libraries // buildLlvmTools // { inherit stdenv cmake libxml2 python3 isl release_version version fetch; });
+   in {
  
--    libcxx = callPackage ./libc++ {};
-+    libcxx = callPackage ./libcxx {};
- 
--    libcxxabi = callPackage ./libc++abi {};
-+    libcxxabi = callPackage ./libcxxabi {};
- 
-     openmp = callPackage ./openmp.nix {};
-   });
-diff --git a/pkgs/development/compilers/llvm/6/libc++/default.nix b/pkgs/development/compilers/llvm/6/libc++/default.nix
-deleted file mode 100644
-index 69314fbe2ba1..000000000000
---- a/pkgs/development/compilers/llvm/6/libc++/default.nix
-+++ /dev/null
-@@ -1,54 +0,0 @@
--{ lib, stdenv, fetch, cmake, python3, libcxxabi, fixDarwinDylibNames, version }:
--
--stdenv.mkDerivation {
--  pname = "libc++";
--  inherit version;
--
--  src = fetch "libcxx" "0rzw4qvxp6qx4l4h9amrq02gp7hbg8lw4m0sy3k60f50234gnm3n";
--
--  postUnpack = ''
--    unpackFile ${libcxxabi.src}
--    export LIBCXXABI_INCLUDE_DIR="$PWD/$(ls -d libcxxabi-${version}*)/include"
--  '';
--
--  outputs = [ "out" "dev" ];
--
--  patches = [
--    ./gnu-install-dirs.patch
--  ] ++ lib.optionals stdenv.hostPlatform.isMusl [
--    ../../libcxx-0001-musl-hacks.patch
--  ];
--
--  prePatch = ''
--    substituteInPlace lib/CMakeLists.txt --replace "/usr/lib/libc++" "\''${LIBCXX_LIBCXXABI_LIB_PATH}/libc++"
--  '';
--
--  preConfigure = ''
--    # Get headers from the cxxabi source so we can see private headers not installed by the cxxabi package
--    cmakeFlagsArray=($cmakeFlagsArray -DLIBCXX_CXX_ABI_INCLUDE_PATHS="$LIBCXXABI_INCLUDE_DIR")
--  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
--    patchShebangs utils/cat_files.py
--  '';
--  nativeBuildInputs = [ cmake ]
--    ++ lib.optional stdenv.hostPlatform.isMusl python3
--    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
--
--  buildInputs = [ libcxxabi ];
--
--  cmakeFlags = [
--    "-DLIBCXX_LIBCXXABI_LIB_PATH=${libcxxabi}/lib"
--    "-DLIBCXX_LIBCPPABI_VERSION=2"
--    "-DLIBCXX_CXX_ABI=libcxxabi"
--  ] ++ lib.optional stdenv.hostPlatform.isMusl "-DLIBCXX_HAS_MUSL_LIBC=1";
--
--  passthru = {
--    isLLVM = true;
--  };
--
--  meta = {
--    homepage = "https://libcxx.llvm.org/";
--    description = "A new implementation of the C++ standard library, targeting C++11";
--    license = with lib.licenses; [ ncsa mit ];
--    platforms = lib.platforms.unix;
--  };
--}
-diff --git a/pkgs/development/compilers/llvm/6/libc++/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/6/libc++/gnu-install-dirs.patch
-deleted file mode 100644
-index 33ff9ef123a4..000000000000
---- a/pkgs/development/compilers/llvm/6/libc++/gnu-install-dirs.patch
-+++ /dev/null
-@@ -1,72 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 9e8e9d5e3d9b..e1d6d2392b92 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -22,6 +22,8 @@ set(CMAKE_MODULE_PATH
-- if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
--   project(libcxx CXX C)
-- 
--+  include(GNUInstallDirs)
--+
--   set(PACKAGE_NAME libcxx)
--   set(PACKAGE_VERSION 6.0.0)
--   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
--diff --git a/cmake/Modules/HandleLibCXXABI.cmake b/cmake/Modules/HandleLibCXXABI.cmake
--index 558e11ba2cc1..c6a99cec0191 100644
----- a/cmake/Modules/HandleLibCXXABI.cmake
--+++ b/cmake/Modules/HandleLibCXXABI.cmake
--@@ -55,7 +55,7 @@ macro(setup_abi_lib abidefines abilib abifiles abidirs)
--           )
--         if (LIBCXX_INSTALL_HEADERS)
--           install(FILES "${LIBCXX_BINARY_INCLUDE_DIR}/${fpath}"
---            DESTINATION ${LIBCXX_INSTALL_PREFIX}include/c++/v1/${dstdir}
--+            DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dstdir}
--             COMPONENT cxx-headers
--             PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--             )
--diff --git a/include/CMakeLists.txt b/include/CMakeLists.txt
--index b98e09260ca1..c920f48697bc 100644
----- a/include/CMakeLists.txt
--+++ b/include/CMakeLists.txt
--@@ -20,7 +20,7 @@ endif()
-- 
-- if (LIBCXX_INSTALL_HEADERS)
--   install(DIRECTORY .
---    DESTINATION ${LIBCXX_INSTALL_PREFIX}include/c++/v1
--+    DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1
--     COMPONENT cxx-headers
--     FILES_MATCHING
--     ${LIBCXX_HEADER_PATTERN}
--@@ -44,7 +44,7 @@ if (LIBCXX_INSTALL_HEADERS)
--     set(generated_config_deps generate_config_header)
--     # Install the generated header as __config.
--     install(FILES ${LIBCXX_BINARY_DIR}/__generated_config
---      DESTINATION ${LIBCXX_INSTALL_PREFIX}include/c++/v1
--+      DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1
--       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--       RENAME __config
--       COMPONENT cxx-headers)
--diff --git a/lib/CMakeLists.txt b/lib/CMakeLists.txt
--index aa5ebf1568ec..36d85b94c3ba 100644
----- a/lib/CMakeLists.txt
--+++ b/lib/CMakeLists.txt
--@@ -357,8 +357,8 @@ if (LIBCXX_INSTALL_LIBRARY)
--     set(experimental_lib cxx_experimental)
--   endif()
--   install(TARGETS ${LIBCXX_TARGETS} ${experimental_lib}
---    LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
---    ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
--+    LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
--+    ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
--     )
--   # NOTE: This install command must go after the cxx install command otherwise
--   # it will not be executed after the library symlinks are installed.
--@@ -366,7 +366,7 @@ if (LIBCXX_INSTALL_LIBRARY)
--     # Replace the libc++ filename with $<TARGET_LINKER_FILE:cxx>
--     # after we required CMake 3.0.
--     install(FILES "${LIBCXX_LIBRARY_DIR}/libc++${CMAKE_SHARED_LIBRARY_SUFFIX}"
---      DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX}
--+      DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX}
--       COMPONENT libcxx)
--   endif()
-- endif()
-diff --git a/pkgs/development/compilers/llvm/6/libc++abi/default.nix b/pkgs/development/compilers/llvm/6/libc++abi/default.nix
-deleted file mode 100644
-index 04054f0ba0e7..000000000000
---- a/pkgs/development/compilers/llvm/6/libc++abi/default.nix
-+++ /dev/null
-@@ -1,57 +0,0 @@
--{ lib, stdenv, cmake, fetch, libcxx, libunwind, llvm, version }:
--
--stdenv.mkDerivation {
--  pname = "libc++abi";
--  inherit version;
--
--  src = fetch "libcxxabi" "0prqvdj317qrc8nddaq1hh2ag9algkd9wbkj3y4mr5588k12x7r0";
--
--  outputs = [ "out" "dev" ];
--
--  postUnpack = ''
--    unpackFile ${libcxx.src}
--    unpackFile ${llvm.src}
--    export cmakeFlags="-DLLVM_PATH=$PWD/$(ls -d llvm-*) -DLIBCXXABI_LIBCXX_PATH=$PWD/$(ls -d libcxx-*)"
--  '' + lib.optionalString stdenv.isDarwin ''
--    export TRIPLE=x86_64-apple-darwin
--  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
--    patch -p1 -d $(ls -d libcxx-*) -i ${../../libcxx-0001-musl-hacks.patch}
--  '';
--
--  patches = [
--    ./gnu-install-dirs.patch
--  ];
--
--  nativeBuildInputs = [ cmake ];
--  buildInputs = lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD) libunwind;
--
--  installPhase = if stdenv.isDarwin
--    then ''
--      for file in lib/*.dylib; do
--        # this should be done in CMake, but having trouble figuring out
--        # the magic combination of necessary CMake variables
--        # if you fancy a try, take a look at
--        # https://gitlab.kitware.com/cmake/community/-/wikis/doc/cmake/RPATH-handling
--        install_name_tool -id $out/$file $file
--      done
--      make install
--      install -d 755 $out/include
--      install -m 644 ../include/*.h $out/include
--    ''
--    else ''
--      install -d -m 755 $out/include $out/lib
--      install -m 644 lib/libc++abi.a $out/lib
--      install -m 644 lib/libc++abi.so.1.0 $out/lib
--      install -m 644 ../include/cxxabi.h $out/include
--      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so
--      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so.1
--    '';
--
--  meta = {
--    homepage = "https://libcxxabi.llvm.org/";
--    description = "A new implementation of low level support for a standard C++ library";
--    license = with lib.licenses; [ ncsa mit ];
--    maintainers = with lib.maintainers; [ vlstill ];
--    platforms = lib.platforms.unix;
--  };
--}
-diff --git a/pkgs/development/compilers/llvm/6/libc++abi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/6/libc++abi/gnu-install-dirs.patch
-deleted file mode 100644
-index 649d28d6c459..000000000000
---- a/pkgs/development/compilers/llvm/6/libc++abi/gnu-install-dirs.patch
-+++ /dev/null
-@@ -1,28 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 1adbdb338322..2978631e1c58 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -20,6 +20,8 @@ set(CMAKE_MODULE_PATH
-- if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
--   project(libcxxabi CXX C)
-- 
--+  include(GNUInstallDirs)
--+
--   set(PACKAGE_NAME libcxxabi)
--   set(PACKAGE_VERSION 6.0.0)
--   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
--diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
--index 240f6d0d103b..7ad5c31ec7b4 100644
----- a/src/CMakeLists.txt
--+++ b/src/CMakeLists.txt
--@@ -181,8 +181,8 @@ add_custom_target(cxxabi DEPENDS ${LIBCXXABI_TARGETS})
-- 
-- if (LIBCXXABI_INSTALL_LIBRARY)
--   install(TARGETS ${LIBCXXABI_TARGETS}
---    LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
---    ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
--+    LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
--+    ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
--     )
-- endif()
-- 
-diff --git a/pkgs/development/compilers/llvm/6/libcxx/default.nix b/pkgs/development/compilers/llvm/6/libcxx/default.nix
-new file mode 100644
-index 000000000000..001fa3ed6837
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/6/libcxx/default.nix
-@@ -0,0 +1,54 @@
-+{ lib, stdenv, fetch, cmake, python3, libcxxabi, fixDarwinDylibNames, version }:
+-    compiler-rt = callPackage ./compiler-rt ({} //
+-      (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
+-        stdenv = overrideCC stdenv buildLlvmTools.lldClangNoCompilerRt;
+-      }));
++    compiler-rt-libc = callPackage ./compiler-rt {
++      stdenv = if stdenv.hostPlatform.useLLVM or false
++               then overrideCC stdenv buildLlvmTools.lldClangNoCompilerRtWithLibc
++               else stdenv;
++    };
 +
++    compiler-rt-no-libc = callPackage ./compiler-rt {
++      stdenv = if stdenv.hostPlatform.useLLVM or false
++               then overrideCC stdenv buildLlvmTools.lldClangNoCompilerRt
++               else stdenv;
++    };
++
++    # N.B. condition is safe because without useLLVM both are the same.
++    compiler-rt = if stdenv.hostPlatform.isAndroid
++      then libraries.compiler-rt-libc
++      else libraries.compiler-rt-no-libc;
+ 
+     stdenv = overrideCC stdenv buildLlvmTools.clang;
+ 
+diff --git a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
+index 8ca01e44a548..895af8f2f020 100644
+--- a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
+@@ -9,7 +9,7 @@ let
+ 
+ in
+ 
+-stdenv.mkDerivation rec {
 +stdenv.mkDerivation {
-+  pname = "libcxx";
-+  inherit version;
+   pname = "compiler-rt" + lib.optionalString (haveLibc) "-libc";
+   inherit version;
+   src = fetch "compiler-rt" "0d444qihq9jhqnfv003cr704v363va72zl6qaw2algj1c85cva45";
+@@ -61,7 +61,6 @@ stdenv.mkDerivation rec {
+   ]# ++ lib.optional stdenv.hostPlatform.isMusl ./sanitizers-nongnu.patch
+     ++ lib.optional stdenv.hostPlatform.isAarch32 ./armv7l.patch;
+ 
+-
+   # TSAN requires XPC on Darwin, which we have no public/free source files for. We can depend on the Apple frameworks
+   # to get it, but they're unfree. Since LLVM is rather central to the stdenv, we patch out TSAN support so that Hydra
+   # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
+diff --git a/pkgs/development/compilers/llvm/12/default.nix b/pkgs/development/compilers/llvm/12/default.nix
+index 73a8b7a90a0e..2d3c1795bd2e 100644
+--- a/pkgs/development/compilers/llvm/12/default.nix
++++ b/pkgs/development/compilers/llvm/12/default.nix
+@@ -1,4 +1,5 @@
+-{ lowPrio, newScope, pkgs, lib, stdenv, cmake, gccForLibs
++{ lowPrio, newScope, pkgs, lib, stdenv, cmake
++, gccForLibs, preLibcCrossHeaders
+ , libxml2, python3, isl, fetchurl, overrideCC, wrapCCWith, wrapBintoolsWith
+ , buildLlvmTools # tools, but from the previous stage, for cross
+ , targetLlvmLibraries # libraries, but from the next stage, for cross
+@@ -112,7 +113,16 @@ let
+     # doesn’t support like LLVM. Probably we should move to some other
+     # file.
+ 
+-    bintools = callPackage ./bintools {};
++    bintools-unwrapped = callPackage ./bintools {};
 +
-+  src = fetch "libcxx" "0rzw4qvxp6qx4l4h9amrq02gp7hbg8lw4m0sy3k60f50234gnm3n";
++    bintoolsNoLibc = wrapBintoolsWith {
++      bintools = tools.bintools-unwrapped;
++      libc = preLibcCrossHeaders;
++    };
 +
-+  postUnpack = ''
-+    unpackFile ${libcxxabi.src}
-+    export LIBCXXABI_INCLUDE_DIR="$PWD/$(ls -d libcxxabi-${version}*)/include"
-+  '';
-+
-+  outputs = [ "out" "dev" ];
-+
-+  patches = [
-+    ./gnu-install-dirs.patch
-+  ] ++ lib.optionals stdenv.hostPlatform.isMusl [
-+    ../../libcxx-0001-musl-hacks.patch
-+  ];
-+
-+  prePatch = ''
-+    substituteInPlace lib/CMakeLists.txt --replace "/usr/lib/libc++" "\''${LIBCXX_LIBCXXABI_LIB_PATH}/libc++"
-+  '';
-+
-+  preConfigure = ''
-+    # Get headers from the cxxabi source so we can see private headers not installed by the cxxabi package
-+    cmakeFlagsArray=($cmakeFlagsArray -DLIBCXX_CXX_ABI_INCLUDE_PATHS="$LIBCXXABI_INCLUDE_DIR")
-+  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
-+    patchShebangs utils/cat_files.py
-+  '';
-+  nativeBuildInputs = [ cmake ]
-+    ++ lib.optional stdenv.hostPlatform.isMusl python3
-+    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
-+
-+  buildInputs = [ libcxxabi ];
-+
-+  cmakeFlags = [
-+    "-DLIBCXX_LIBCXXABI_LIB_PATH=${libcxxabi}/lib"
-+    "-DLIBCXX_LIBCPPABI_VERSION=2"
-+    "-DLIBCXX_CXX_ABI=libcxxabi"
-+  ] ++ lib.optional stdenv.hostPlatform.isMusl "-DLIBCXX_HAS_MUSL_LIBC=1";
-+
-+  passthru = {
-+    isLLVM = true;
-+  };
-+
-+  meta = {
-+    homepage = "https://libcxx.llvm.org/";
-+    description = "A new implementation of the C++ standard library, targeting C++11";
-+    license = with lib.licenses; [ ncsa mit ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/development/compilers/llvm/6/libcxx/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/6/libcxx/gnu-install-dirs.patch
++    bintools = wrapBintoolsWith {
++      bintools = tools.bintools-unwrapped;
++    };
+ 
+     lldClang = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+@@ -141,9 +151,7 @@ let
+     lldClangNoLibcxx = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+       libcxx = null;
+-      bintools = wrapBintoolsWith {
+-        inherit (tools) bintools;
+-      };
++      inherit (tools) bintools;
+       extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+@@ -157,10 +165,7 @@ let
+     lldClangNoLibc = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+       libcxx = null;
+-      bintools = wrapBintoolsWith {
+-        inherit (tools) bintools;
+-        libc = null;
+-      };
++      bintools = tools.bintoolsNoLibc;
+       extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+@@ -173,10 +178,7 @@ let
+     lldClangNoCompilerRt = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+       libcxx = null;
+-      bintools = wrapBintoolsWith {
+-        inherit (tools) bintools;
+-        libc = null;
+-      };
++      bintools = tools.bintoolsNoLibc;
+       extraPackages = [ ];
+       extraBuildCommands = ''
+         echo "-nostartfiles" >> $out/nix-support/cc-cflags
+@@ -186,9 +188,7 @@ let
+     lldClangNoCompilerRtWithLibc = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+       libcxx = null;
+-      bintools = wrapBintoolsWith {
+-        inherit (tools) bintools;
+-      };
++      inherit (tools) bintools;
+       extraPackages = [ ];
+       extraBuildCommands = mkExtraBuildCommands0 cc;
+     };
+@@ -199,15 +199,19 @@ let
+     callPackage = newScope (libraries // buildLlvmTools // { inherit stdenv cmake libxml2 python3 isl release_version version fetch; });
+   in {
+ 
+-    compiler-rt-libc = callPackage ./compiler-rt ({ inherit llvm_meta; } //
+-      (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
+-        stdenv = overrideCC stdenv buildLlvmTools.lldClangNoCompilerRtWithLibc;
+-      }));
++    compiler-rt-libc = callPackage ./compiler-rt {
++      inherit llvm_meta;
++      stdenv = if stdenv.hostPlatform.useLLVM or false
++               then overrideCC stdenv buildLlvmTools.lldClangNoCompilerRtWithLibc
++               else stdenv;
++    };
+ 
+-    compiler-rt-no-libc = callPackage ./compiler-rt ({ inherit llvm_meta; } //
+-      (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
+-        stdenv = overrideCC stdenv buildLlvmTools.lldClangNoCompilerRt;
+-      }));
++    compiler-rt-no-libc = callPackage ./compiler-rt {
++      inherit llvm_meta;
++      stdenv = if stdenv.hostPlatform.useLLVM or false
++               then overrideCC stdenv buildLlvmTools.lldClangNoCompilerRt
++               else stdenv;
++    };
+ 
+     # N.B. condition is safe because without useLLVM both are the same.
+     compiler-rt = if stdenv.hostPlatform.isAndroid
+diff --git a/pkgs/development/compilers/llvm/7/bintools.nix b/pkgs/development/compilers/llvm/7/bintools.nix
+deleted file mode 100644
+index 53f7941e3369..000000000000
+--- a/pkgs/development/compilers/llvm/7/bintools.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{ runCommand, stdenv, llvm, lld, version }:
+-
+-let
+-  prefix =
+-    if stdenv.hostPlatform != stdenv.targetPlatform
+-    then "${stdenv.targetPlatform.config}-"
+-    else "";
+-in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
+-   mkdir -p $out/bin
+-   for prog in ${lld}/bin/*; do
+-     ln -s $prog $out/bin/${prefix}$(basename $prog)
+-   done
+-   for prog in ${llvm}/bin/*; do
+-     ln -sf $prog $out/bin/${prefix}$(basename $prog)
+-   done
+-
+-   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
+-   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
+-   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
+-   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
+-   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
+-   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
+-   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
+-   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
+-   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
+-   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
+-
+-   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
+-''
+diff --git a/pkgs/development/compilers/llvm/7/bintools/default.nix b/pkgs/development/compilers/llvm/7/bintools/default.nix
 new file mode 100644
-index 000000000000..33ff9ef123a4
+index 000000000000..53f7941e3369
 --- /dev/null
-+++ b/pkgs/development/compilers/llvm/6/libcxx/gnu-install-dirs.patch
-@@ -0,0 +1,72 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 9e8e9d5e3d9b..e1d6d2392b92 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -22,6 +22,8 @@ set(CMAKE_MODULE_PATH
-+ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
-+   project(libcxx CXX C)
-+ 
-++  include(GNUInstallDirs)
-++
-+   set(PACKAGE_NAME libcxx)
-+   set(PACKAGE_VERSION 6.0.0)
-+   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
-+diff --git a/cmake/Modules/HandleLibCXXABI.cmake b/cmake/Modules/HandleLibCXXABI.cmake
-+index 558e11ba2cc1..c6a99cec0191 100644
-+--- a/cmake/Modules/HandleLibCXXABI.cmake
-++++ b/cmake/Modules/HandleLibCXXABI.cmake
-+@@ -55,7 +55,7 @@ macro(setup_abi_lib abidefines abilib abifiles abidirs)
-+           )
-+         if (LIBCXX_INSTALL_HEADERS)
-+           install(FILES "${LIBCXX_BINARY_INCLUDE_DIR}/${fpath}"
-+-            DESTINATION ${LIBCXX_INSTALL_PREFIX}include/c++/v1/${dstdir}
-++            DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dstdir}
-+             COMPONENT cxx-headers
-+             PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
-+             )
-+diff --git a/include/CMakeLists.txt b/include/CMakeLists.txt
-+index b98e09260ca1..c920f48697bc 100644
-+--- a/include/CMakeLists.txt
-++++ b/include/CMakeLists.txt
-+@@ -20,7 +20,7 @@ endif()
-+ 
-+ if (LIBCXX_INSTALL_HEADERS)
-+   install(DIRECTORY .
-+-    DESTINATION ${LIBCXX_INSTALL_PREFIX}include/c++/v1
-++    DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1
-+     COMPONENT cxx-headers
-+     FILES_MATCHING
-+     ${LIBCXX_HEADER_PATTERN}
-+@@ -44,7 +44,7 @@ if (LIBCXX_INSTALL_HEADERS)
-+     set(generated_config_deps generate_config_header)
-+     # Install the generated header as __config.
-+     install(FILES ${LIBCXX_BINARY_DIR}/__generated_config
-+-      DESTINATION ${LIBCXX_INSTALL_PREFIX}include/c++/v1
-++      DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1
-+       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
-+       RENAME __config
-+       COMPONENT cxx-headers)
-+diff --git a/lib/CMakeLists.txt b/lib/CMakeLists.txt
-+index aa5ebf1568ec..36d85b94c3ba 100644
-+--- a/lib/CMakeLists.txt
-++++ b/lib/CMakeLists.txt
-+@@ -357,8 +357,8 @@ if (LIBCXX_INSTALL_LIBRARY)
-+     set(experimental_lib cxx_experimental)
-+   endif()
-+   install(TARGETS ${LIBCXX_TARGETS} ${experimental_lib}
-+-    LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
-+-    ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
-++    LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
-++    ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
-+     )
-+   # NOTE: This install command must go after the cxx install command otherwise
-+   # it will not be executed after the library symlinks are installed.
-+@@ -366,7 +366,7 @@ if (LIBCXX_INSTALL_LIBRARY)
-+     # Replace the libc++ filename with $<TARGET_LINKER_FILE:cxx>
-+     # after we required CMake 3.0.
-+     install(FILES "${LIBCXX_LIBRARY_DIR}/libc++${CMAKE_SHARED_LIBRARY_SUFFIX}"
-+-      DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX}
-++      DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX}
-+       COMPONENT libcxx)
-+   endif()
-+ endif()
-diff --git a/pkgs/development/compilers/llvm/6/libcxxabi/default.nix b/pkgs/development/compilers/llvm/6/libcxxabi/default.nix
-new file mode 100644
-index 000000000000..109b5ef51bcc
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/6/libcxxabi/default.nix
-@@ -0,0 +1,57 @@
-+{ lib, stdenv, cmake, fetch, libcxx, libunwind, llvm, version }:
++++ b/pkgs/development/compilers/llvm/7/bintools/default.nix
+@@ -0,0 +1,29 @@
++{ runCommand, stdenv, llvm, lld, version }:
 +
-+stdenv.mkDerivation {
-+  pname = "libcxxabi";
-+  inherit version;
++let
++  prefix =
++    if stdenv.hostPlatform != stdenv.targetPlatform
++    then "${stdenv.targetPlatform.config}-"
++    else "";
++in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
++   mkdir -p $out/bin
++   for prog in ${lld}/bin/*; do
++     ln -s $prog $out/bin/${prefix}$(basename $prog)
++   done
++   for prog in ${llvm}/bin/*; do
++     ln -sf $prog $out/bin/${prefix}$(basename $prog)
++   done
 +
-+  src = fetch "libcxxabi" "0prqvdj317qrc8nddaq1hh2ag9algkd9wbkj3y4mr5588k12x7r0";
++   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
++   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
++   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
++   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
++   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
++   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
++   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
++   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
++   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
++   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
 +
-+  outputs = [ "out" "dev" ];
-+
-+  postUnpack = ''
-+    unpackFile ${libcxx.src}
-+    unpackFile ${llvm.src}
-+    export cmakeFlags="-DLLVM_PATH=$PWD/$(ls -d llvm-*) -DLIBCXXABI_LIBCXX_PATH=$PWD/$(ls -d libcxx-*)"
-+  '' + lib.optionalString stdenv.isDarwin ''
-+    export TRIPLE=x86_64-apple-darwin
-+  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
-+    patch -p1 -d $(ls -d libcxx-*) -i ${../../libcxx-0001-musl-hacks.patch}
-+  '';
-+
-+  patches = [
-+    ./gnu-install-dirs.patch
-+  ];
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD) libunwind;
-+
-+  installPhase = if stdenv.isDarwin
-+    then ''
-+      for file in lib/*.dylib; do
-+        # this should be done in CMake, but having trouble figuring out
-+        # the magic combination of necessary CMake variables
-+        # if you fancy a try, take a look at
-+        # https://gitlab.kitware.com/cmake/community/-/wikis/doc/cmake/RPATH-handling
-+        install_name_tool -id $out/$file $file
-+      done
-+      make install
-+      install -d 755 $out/include
-+      install -m 644 ../include/*.h $out/include
-+    ''
-+    else ''
-+      install -d -m 755 $out/include $out/lib
-+      install -m 644 lib/libc++abi.a $out/lib
-+      install -m 644 lib/libc++abi.so.1.0 $out/lib
-+      install -m 644 ../include/cxxabi.h $out/include
-+      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so
-+      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so.1
-+    '';
-+
-+  meta = {
-+    homepage = "https://libcxxabi.llvm.org/";
-+    description = "A new implementation of low level support for a standard C++ library";
-+    license = with lib.licenses; [ ncsa mit ];
-+    maintainers = with lib.maintainers; [ vlstill ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/development/compilers/llvm/6/libcxxabi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/6/libcxxabi/gnu-install-dirs.patch
-new file mode 100644
-index 000000000000..649d28d6c459
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/6/libcxxabi/gnu-install-dirs.patch
-@@ -0,0 +1,28 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 1adbdb338322..2978631e1c58 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -20,6 +20,8 @@ set(CMAKE_MODULE_PATH
-+ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
-+   project(libcxxabi CXX C)
-+ 
-++  include(GNUInstallDirs)
-++
-+   set(PACKAGE_NAME libcxxabi)
-+   set(PACKAGE_VERSION 6.0.0)
-+   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
-+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-+index 240f6d0d103b..7ad5c31ec7b4 100644
-+--- a/src/CMakeLists.txt
-++++ b/src/CMakeLists.txt
-+@@ -181,8 +181,8 @@ add_custom_target(cxxabi DEPENDS ${LIBCXXABI_TARGETS})
-+ 
-+ if (LIBCXXABI_INSTALL_LIBRARY)
-+   install(TARGETS ${LIBCXXABI_TARGETS}
-+-    LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
-+-    ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
-++    LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
-++    ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
-+     )
-+ endif()
-+ 
++   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
++''
+diff --git a/pkgs/development/compilers/llvm/7/compiler-rt/default.nix b/pkgs/development/compilers/llvm/7/compiler-rt/default.nix
+index 75d61a51e601..d97e54d8f494 100644
+--- a/pkgs/development/compilers/llvm/7/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/7/compiler-rt/default.nix
+@@ -4,12 +4,13 @@ let
+ 
+   useLLVM = stdenv.hostPlatform.useLLVM or false;
+   bareMetal = stdenv.hostPlatform.parsed.kernel.name == "none";
++  haveLibc = stdenv.cc.libc != null;
+   inherit (stdenv.hostPlatform) isMusl;
+ 
+ in
+ 
+ stdenv.mkDerivation {
+-  pname = "compiler-rt";
++  pname = "compiler-rt" + lib.optionalString (haveLibc) "-libc";
+   inherit version;
+   src = fetch "compiler-rt" "1n48p8gjarihkws0i2bay5w9bdwyxyxxbpwyng7ba58jb30dlyq5";
+ 
+@@ -29,14 +30,15 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+-  ] ++ lib.optionals (useLLVM || bareMetal) [
++  ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+     "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
++  ] ++ lib.optionals (useLLVM && !haveLibc) [
++    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+   ] ++ lib.optionals (useLLVM) [
+     "-DCOMPILER_RT_BUILD_BUILTINS=ON"
+-    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+     #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
+     "-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY"
+   ] ++ lib.optionals (bareMetal) [
+@@ -83,10 +85,9 @@ stdenv.mkDerivation {
+   postInstall = lib.optionalString (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isWasm) ''
+     ln -s "$out/lib"/*/* "$out/lib"
+   '' + lib.optionalString (useLLVM) ''
+-    ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/linux/crtbegin.o
+-    ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/linux/crtend.o
+-    ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/linux/crtbeginS.o
+-    ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/linux/crtendS.o
++    ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbegin.o
++    ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtend.o
++    ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/crtbeginS.o
++    ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/crtendS.o
+   '';
+-
+ }
 diff --git a/pkgs/development/compilers/llvm/7/default.nix b/pkgs/development/compilers/llvm/7/default.nix
-index 937bdb644a7c..fbae9840b24c 100644
+index fbae9840b24c..5060777c64a5 100644
 --- a/pkgs/development/compilers/llvm/7/default.nix
 +++ b/pkgs/development/compilers/llvm/7/default.nix
-@@ -180,12 +180,12 @@ let
+@@ -1,4 +1,5 @@
+-{ lowPrio, newScope, pkgs, lib, stdenv, cmake, gccForLibs
++{ lowPrio, newScope, pkgs, lib, stdenv, cmake
++, gccForLibs, preLibcCrossHeaders
+ , libxml2, python3, isl, fetchurl, overrideCC, wrapCCWith, wrapBintoolsWith
+ , buildLlvmTools # tools, but from the previous stage, for cross
+ , targetLlvmLibraries # libraries, but from the next stage, for cross
+@@ -95,7 +96,16 @@ let
+     # doesn’t support like LLVM. Probably we should move to some other
+     # file.
+ 
+-    bintools = callPackage ./bintools.nix {};
++    bintools-unwrapped = callPackage ./bintools {};
++
++    bintoolsNoLibc = wrapBintoolsWith {
++      bintools = tools.bintools-unwrapped;
++      libc = preLibcCrossHeaders;
++    };
++
++    bintools = wrapBintoolsWith {
++      bintools = tools.bintools-unwrapped;
++    };
+ 
+     lldClang = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+@@ -114,6 +124,8 @@ let
+         echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags
+       '' + lib.optionalString (!stdenv.targetPlatform.isWasm) ''
+         echo "--unwindlib=libunwind" >> $out/nix-support/cc-cflags
++      '' + lib.optionalString (stdenv.targetPlatform.isAndroid && stdenv.targetPlatform.useLLVM) ''
++        echo "-lunwind" >> $out/nix-support/cc-ldflags
+       '' + lib.optionalString stdenv.targetPlatform.isWasm ''
+         echo "-fno-exceptions" >> $out/nix-support/cc-cflags
+       '' + mkExtraBuildCommands cc;
+@@ -122,9 +134,7 @@ let
+     lldClangNoLibcxx = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+       libcxx = null;
+-      bintools = wrapBintoolsWith {
+-        inherit (tools) bintools;
+-      };
++      inherit (tools) bintools;
+       extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+@@ -138,10 +148,7 @@ let
+     lldClangNoLibc = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+       libcxx = null;
+-      bintools = wrapBintoolsWith {
+-        inherit (tools) bintools;
+-        libc = null;
+-      };
++      bintools = tools.bintoolsNoLibc;
+       extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+@@ -154,28 +161,44 @@ let
+     lldClangNoCompilerRt = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+       libcxx = null;
+-      bintools = wrapBintoolsWith {
+-        inherit (tools) bintools;
+-        libc = null;
+-      };
++      bintools = tools.bintoolsNoLibc;
+       extraPackages = [ ];
+       extraBuildCommands = ''
+         echo "-nostartfiles" >> $out/nix-support/cc-cflags
+       '' + mkExtraBuildCommands0 cc;
+     };
+ 
++    lldClangNoCompilerRtWithLibc = wrapCCWith rec {
++      cc = tools.clang-unwrapped;
++      libcxx = null;
++      inherit (tools) bintools;
++      extraPackages = [ ];
++      extraBuildCommands = mkExtraBuildCommands0 cc;
++    };
++
+   });
+ 
+   libraries = lib.makeExtensible (libraries: let
+     callPackage = newScope (libraries // buildLlvmTools // { inherit stdenv cmake libxml2 python3 isl release_version version fetch; });
+   in {
+ 
+-    compiler-rt = callPackage ./compiler-rt {
++    compiler-rt-libc = callPackage ./compiler-rt {
++      stdenv = if stdenv.hostPlatform.useLLVM or false
++               then overrideCC stdenv buildLlvmTools.lldClangNoCompilerRtWithLibc
++               else stdenv;
++    };
++
++    compiler-rt-no-libc = callPackage ./compiler-rt {
+       stdenv = if stdenv.hostPlatform.useLLVM or false
+                then overrideCC stdenv buildLlvmTools.lldClangNoCompilerRt
+                else stdenv;
+     };
+ 
++    # N.B. condition is safe because without useLLVM both are the same.
++    compiler-rt = if stdenv.hostPlatform.isAndroid
++      then libraries.compiler-rt-libc
++      else libraries.compiler-rt-no-libc;
++
+     stdenv = overrideCC stdenv buildLlvmTools.clang;
  
      libcxxStdenv = overrideCC stdenv buildLlvmTools.libcxxClang;
+diff --git a/pkgs/development/compilers/llvm/8/bintools.nix b/pkgs/development/compilers/llvm/8/bintools.nix
+deleted file mode 100644
+index 53f7941e3369..000000000000
+--- a/pkgs/development/compilers/llvm/8/bintools.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{ runCommand, stdenv, llvm, lld, version }:
+-
+-let
+-  prefix =
+-    if stdenv.hostPlatform != stdenv.targetPlatform
+-    then "${stdenv.targetPlatform.config}-"
+-    else "";
+-in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
+-   mkdir -p $out/bin
+-   for prog in ${lld}/bin/*; do
+-     ln -s $prog $out/bin/${prefix}$(basename $prog)
+-   done
+-   for prog in ${llvm}/bin/*; do
+-     ln -sf $prog $out/bin/${prefix}$(basename $prog)
+-   done
+-
+-   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
+-   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
+-   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
+-   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
+-   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
+-   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
+-   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
+-   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
+-   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
+-   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
+-
+-   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
+-''
+diff --git a/pkgs/development/compilers/llvm/8/bintools/default.nix b/pkgs/development/compilers/llvm/8/bintools/default.nix
+new file mode 100644
+index 000000000000..53f7941e3369
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/8/bintools/default.nix
+@@ -0,0 +1,29 @@
++{ runCommand, stdenv, llvm, lld, version }:
++
++let
++  prefix =
++    if stdenv.hostPlatform != stdenv.targetPlatform
++    then "${stdenv.targetPlatform.config}-"
++    else "";
++in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
++   mkdir -p $out/bin
++   for prog in ${lld}/bin/*; do
++     ln -s $prog $out/bin/${prefix}$(basename $prog)
++   done
++   for prog in ${llvm}/bin/*; do
++     ln -sf $prog $out/bin/${prefix}$(basename $prog)
++   done
++
++   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
++   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
++   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
++   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
++   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
++   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
++   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
++   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
++   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
++   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
++
++   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
++''
+diff --git a/pkgs/development/compilers/llvm/8/compiler-rt/default.nix b/pkgs/development/compilers/llvm/8/compiler-rt/default.nix
+index d370de031bb5..d7d5e36e79df 100644
+--- a/pkgs/development/compilers/llvm/8/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/8/compiler-rt/default.nix
+@@ -4,12 +4,13 @@ let
  
--    libcxx = callPackage ./libc++ ({} //
-+    libcxx = callPackage ./libcxx ({} //
-       (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
-         stdenv = overrideCC stdenv buildLlvmTools.lldClangNoLibcxx;
-       }));
+   useLLVM = stdenv.hostPlatform.useLLVM or false;
+   bareMetal = stdenv.hostPlatform.parsed.kernel.name == "none";
++  haveLibc = stdenv.cc.libc != null;
+   inherit (stdenv.hostPlatform) isMusl;
  
--    libcxxabi = callPackage ./libc++abi ({} //
-+    libcxxabi = callPackage ./libcxxabi ({} //
-       (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
-         stdenv = overrideCC stdenv buildLlvmTools.lldClangNoLibcxx;
-         libunwind = libraries.libunwind;
-diff --git a/pkgs/development/compilers/llvm/7/libc++/default.nix b/pkgs/development/compilers/llvm/7/libc++/default.nix
-deleted file mode 100644
-index afc59d911794..000000000000
---- a/pkgs/development/compilers/llvm/7/libc++/default.nix
-+++ /dev/null
-@@ -1,57 +0,0 @@
--{ lib, stdenv, fetch, cmake, python3, libcxxabi, fixDarwinDylibNames, version
--, enableShared ? !stdenv.hostPlatform.isStatic
--}:
+ in
+ 
+ stdenv.mkDerivation {
+-  pname = "compiler-rt";
++  pname = "compiler-rt" + lib.optionalString (haveLibc) "-libc";
+   inherit version;
+   src = fetch "compiler-rt" "0dqqf8f930l8gag4d9qjgn1n0pj0nbv2anviqqhdi1rkhas8z0hi";
+ 
+@@ -29,14 +30,15 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+-  ] ++ lib.optionals (useLLVM || bareMetal) [
++  ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+     "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
++  ] ++ lib.optionals (useLLVM && !haveLibc) [
++    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+   ] ++ lib.optionals (useLLVM) [
+     "-DCOMPILER_RT_BUILD_BUILTINS=ON"
+-    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+     #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
+     "-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY"
+   ] ++ lib.optionals (bareMetal) [
+@@ -88,5 +90,4 @@ stdenv.mkDerivation {
+     ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/crtbeginS.o
+     ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/crtendS.o
+   '';
 -
--stdenv.mkDerivation {
--  pname = "libc++";
--  inherit version;
--
--  src = fetch "libcxx" "0kmhcapm2cjwalyiqasj9dmqbw59mcwdl8fgl951wg7ax84b8hj4";
--
--  postUnpack = ''
--    unpackFile ${libcxxabi.src}
--    export LIBCXXABI_INCLUDE_DIR="$PWD/$(ls -d libcxxabi-${version}*)/include"
--  '';
--
--  outputs = [ "out" "dev" ];
--
--  patches = [
--    ./gnu-install-dirs.patch
--  ] ++ lib.optional stdenv.hostPlatform.isMusl ../../libcxx-0001-musl-hacks.patch;
--
--  prePatch = ''
--    substituteInPlace lib/CMakeLists.txt --replace "/usr/lib/libc++" "\''${LIBCXX_LIBCXXABI_LIB_PATH}/libc++"
--  '';
--
--  preConfigure = ''
--    # Get headers from the cxxabi source so we can see private headers not installed by the cxxabi package
--    cmakeFlagsArray=($cmakeFlagsArray -DLIBCXX_CXX_ABI_INCLUDE_PATHS="$LIBCXXABI_INCLUDE_DIR")
--  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
--    patchShebangs utils/cat_files.py
--  '';
--
--  nativeBuildInputs = [ cmake ]
--    ++ lib.optional stdenv.hostPlatform.isMusl python3
--    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
--
--  buildInputs = [ libcxxabi ] ;
--
--  cmakeFlags = [
--    "-DLIBCXX_LIBCXXABI_LIB_PATH=${libcxxabi}/lib"
--    "-DLIBCXX_LIBCPPABI_VERSION=2"
--    "-DLIBCXX_CXX_ABI=libcxxabi"
--  ] ++ lib.optional stdenv.hostPlatform.isMusl "-DLIBCXX_HAS_MUSL_LIBC=1"
--    ++ lib.optional (stdenv.hostPlatform.useLLVM or false) "-DLIBCXX_USE_COMPILER_RT=ON"
--    ++ lib.optional (!enableShared) "-DLIBCXX_ENABLE_SHARED=OFF" ;
--
--  passthru = {
--    isLLVM = true;
--  };
--
--  meta = {
--    homepage = "https://libcxx.llvm.org/";
--    description = "A new implementation of the C++ standard library, targeting C++11";
--    license = with lib.licenses; [ ncsa mit ];
--    platforms = lib.platforms.unix;
--  };
--}
-diff --git a/pkgs/development/compilers/llvm/7/libc++/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/7/libc++/gnu-install-dirs.patch
-deleted file mode 100644
-index 910e5287a866..000000000000
---- a/pkgs/development/compilers/llvm/7/libc++/gnu-install-dirs.patch
-+++ /dev/null
-@@ -1,72 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index acb49565ce97..6a863926cbca 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -26,6 +26,8 @@ set(CMAKE_MODULE_PATH
-- if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
--   project(libcxx CXX C)
-- 
--+  include(GNUInstallDirs)
--+
--   set(PACKAGE_NAME libcxx)
--   set(PACKAGE_VERSION 7.0.0)
--   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
--diff --git a/cmake/Modules/HandleLibCXXABI.cmake b/cmake/Modules/HandleLibCXXABI.cmake
--index 1c19d7e01af7..9c8aee8e8bb7 100644
----- a/cmake/Modules/HandleLibCXXABI.cmake
--+++ b/cmake/Modules/HandleLibCXXABI.cmake
--@@ -59,7 +59,7 @@ macro(setup_abi_lib abidefines abilib abifiles abidirs)
-- 
--         if (LIBCXX_INSTALL_HEADERS)
--           install(FILES "${LIBCXX_BINARY_INCLUDE_DIR}/${fpath}"
---            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dstdir}
--+            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dstdir}
--             COMPONENT cxx-headers
--             PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--             )
--diff --git a/include/CMakeLists.txt b/include/CMakeLists.txt
--index d9def18d725c..16494dacaf6f 100644
----- a/include/CMakeLists.txt
--+++ b/include/CMakeLists.txt
--@@ -243,7 +243,7 @@ if (LIBCXX_INSTALL_HEADERS)
--   foreach(file ${files})
--     get_filename_component(dir ${file} DIRECTORY)
--     install(FILES ${file}
---      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dir}
--+      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dir}
--       COMPONENT cxx-headers
--       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--     )
--@@ -252,7 +252,7 @@ if (LIBCXX_INSTALL_HEADERS)
--   if (LIBCXX_NEEDS_SITE_CONFIG)
--     # Install the generated header as __config.
--     install(FILES ${LIBCXX_BINARY_DIR}/__generated_config
---      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1
--+      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1
--       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--       RENAME __config
--       COMPONENT cxx-headers)
--diff --git a/lib/CMakeLists.txt b/lib/CMakeLists.txt
--index e068edc8a7af..b63ad92d1d78 100644
----- a/lib/CMakeLists.txt
--+++ b/lib/CMakeLists.txt
--@@ -399,8 +399,8 @@ if (LIBCXX_INSTALL_LIBRARY)
--     set(experimental_lib cxx_experimental)
--   endif()
--   install(TARGETS ${LIBCXX_INSTALL_TARGETS} ${filesystem_lib} ${experimental_lib}
---    LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
---    ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
--+    LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
--+    ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
--     )
--   # NOTE: This install command must go after the cxx install command otherwise
--   # it will not be executed after the library symlinks are installed.
--@@ -408,7 +408,7 @@ if (LIBCXX_INSTALL_LIBRARY)
--     # Replace the libc++ filename with $<TARGET_LINKER_FILE:cxx>
--     # after we required CMake 3.0.
--     install(FILES "${LIBCXX_LIBRARY_DIR}/libc++${CMAKE_SHARED_LIBRARY_SUFFIX}"
---      DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX}
--+      DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX}
--       COMPONENT libcxx)
--   endif()
-- endif()
-diff --git a/pkgs/development/compilers/llvm/7/libc++abi/default.nix b/pkgs/development/compilers/llvm/7/libc++abi/default.nix
-deleted file mode 100644
-index 31ead6eb4215..000000000000
---- a/pkgs/development/compilers/llvm/7/libc++abi/default.nix
-+++ /dev/null
-@@ -1,68 +0,0 @@
--{ lib, stdenv, cmake, fetch, libcxx, libunwind, llvm, version
--, standalone ? stdenv.hostPlatform.useLLVM or false
--, withLibunwind ? !stdenv.isDarwin && !stdenv.isFreeBSD && !stdenv.hostPlatform.isWasm
--  # on musl the shared objects don't build
--, enableShared ? !stdenv.hostPlatform.isStatic
--}:
--
--stdenv.mkDerivation {
--  pname = "libc++abi";
--  inherit version;
--
--  src = fetch "libcxxabi" "1zcqxsdjhawgz1cvpk07y3jl6fg9p3ay4nl69zsirqb2ghgyhhb2";
--
--  outputs = [ "out" "dev" ];
--
--  postUnpack = ''
--    unpackFile ${libcxx.src}
--    unpackFile ${llvm.src}
--    cmakeFlagsArray=($cmakeFlagsArray -DLLVM_PATH=$PWD/$(ls -d llvm-*) -DLIBCXXABI_LIBCXX_PATH=$PWD/$(ls -d libcxx-*) )
--  '' + lib.optionalString stdenv.isDarwin ''
--    export TRIPLE=x86_64-apple-darwin
--  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
--    patch -p1 -d $(ls -d libcxx-*) -i ${../../libcxx-0001-musl-hacks.patch}
--  '';
--
--  patches = [
--    ./gnu-install-dirs.patch
--  ];
--
--  nativeBuildInputs = [ cmake ];
--  buildInputs = lib.optional withLibunwind libunwind;
--
--  cmakeFlags = lib.optionals standalone [
--    "-DLLVM_ENABLE_LIBCXX=ON"
--  ] ++ lib.optionals (standalone && withLibunwind) [
--    "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
--  ] ++ lib.optional (!enableShared) "-DLIBCXXABI_ENABLE_SHARED=OFF";
--
--  installPhase = if stdenv.isDarwin
--    then ''
--      for file in lib/*.dylib; do
--        # this should be done in CMake, but having trouble figuring out
--        # the magic combination of necessary CMake variables
--        # if you fancy a try, take a look at
--        # https://gitlab.kitware.com/cmake/community/-/wikis/doc/cmake/RPATH-handling
--        install_name_tool -id $out/$file $file
--      done
--      make install
--      install -d 755 $out/include
--      install -m 644 ../include/*.h $out/include
--    ''
--    else ''
--      install -d -m 755 $out/include $out/lib
--      install -m 644 lib/libc++abi.a $out/lib
--      ${lib.optionalString enableShared "install -m 644 lib/libc++abi.so.1.0 $out/lib"}
--      install -m 644 ../include/cxxabi.h $out/include
--      ${lib.optionalString enableShared "ln -s libc++abi.so.1.0 $out/lib/libc++abi.so"}
--      ${lib.optionalString enableShared "ln -s libc++abi.so.1.0 $out/lib/libc++abi.so.1"}
--    '';
--
--  meta = {
--    homepage = "https://libcxxabi.llvm.org/";
--    description = "A new implementation of low level support for a standard C++ library";
--    license = with lib.licenses; [ ncsa mit ];
--    maintainers = with lib.maintainers; [ vlstill ];
--    platforms = lib.platforms.unix;
--  };
--}
-diff --git a/pkgs/development/compilers/llvm/7/libc++abi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/7/libc++abi/gnu-install-dirs.patch
-deleted file mode 100644
-index 92d9e94fdee7..000000000000
---- a/pkgs/development/compilers/llvm/7/libc++abi/gnu-install-dirs.patch
-+++ /dev/null
-@@ -1,28 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index d6648ede1f59..55a8f17ca5e6 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -20,6 +20,8 @@ set(CMAKE_MODULE_PATH
-- if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
--   project(libcxxabi CXX C)
-- 
--+  include(GNUInstallDirs)
--+
--   set(PACKAGE_NAME libcxxabi)
--   set(PACKAGE_VERSION 7.0.0svn)
--   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
--diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
--index 776c51294330..314b45feac69 100644
----- a/src/CMakeLists.txt
--+++ b/src/CMakeLists.txt
--@@ -195,8 +195,8 @@ add_custom_target(cxxabi DEPENDS ${LIBCXXABI_BUILD_TARGETS})
-- 
-- if (LIBCXXABI_INSTALL_LIBRARY)
--   install(TARGETS ${LIBCXXABI_INSTALL_TARGETS}
---    LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
---    ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
--+    LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
--+    ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
--     )
-- endif()
-- 
-diff --git a/pkgs/development/compilers/llvm/7/libcxx/default.nix b/pkgs/development/compilers/llvm/7/libcxx/default.nix
-new file mode 100644
-index 000000000000..954ac50658b3
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/7/libcxx/default.nix
-@@ -0,0 +1,57 @@
-+{ lib, stdenv, fetch, cmake, python3, libcxxabi, fixDarwinDylibNames, version
-+, enableShared ? !stdenv.hostPlatform.isStatic
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "libcxx";
-+  inherit version;
-+
-+  src = fetch "libcxx" "0kmhcapm2cjwalyiqasj9dmqbw59mcwdl8fgl951wg7ax84b8hj4";
-+
-+  postUnpack = ''
-+    unpackFile ${libcxxabi.src}
-+    export LIBCXXABI_INCLUDE_DIR="$PWD/$(ls -d libcxxabi-${version}*)/include"
-+  '';
-+
-+  outputs = [ "out" "dev" ];
-+
-+  patches = [
-+    ./gnu-install-dirs.patch
-+  ] ++ lib.optional stdenv.hostPlatform.isMusl ../../libcxx-0001-musl-hacks.patch;
-+
-+  prePatch = ''
-+    substituteInPlace lib/CMakeLists.txt --replace "/usr/lib/libc++" "\''${LIBCXX_LIBCXXABI_LIB_PATH}/libc++"
-+  '';
-+
-+  preConfigure = ''
-+    # Get headers from the cxxabi source so we can see private headers not installed by the cxxabi package
-+    cmakeFlagsArray=($cmakeFlagsArray -DLIBCXX_CXX_ABI_INCLUDE_PATHS="$LIBCXXABI_INCLUDE_DIR")
-+  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
-+    patchShebangs utils/cat_files.py
-+  '';
-+
-+  nativeBuildInputs = [ cmake ]
-+    ++ lib.optional stdenv.hostPlatform.isMusl python3
-+    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
-+
-+  buildInputs = [ libcxxabi ] ;
-+
-+  cmakeFlags = [
-+    "-DLIBCXX_LIBCXXABI_LIB_PATH=${libcxxabi}/lib"
-+    "-DLIBCXX_LIBCPPABI_VERSION=2"
-+    "-DLIBCXX_CXX_ABI=libcxxabi"
-+  ] ++ lib.optional stdenv.hostPlatform.isMusl "-DLIBCXX_HAS_MUSL_LIBC=1"
-+    ++ lib.optional (stdenv.hostPlatform.useLLVM or false) "-DLIBCXX_USE_COMPILER_RT=ON"
-+    ++ lib.optional (!enableShared) "-DLIBCXX_ENABLE_SHARED=OFF" ;
-+
-+  passthru = {
-+    isLLVM = true;
-+  };
-+
-+  meta = {
-+    homepage = "https://libcxx.llvm.org/";
-+    description = "A new implementation of the C++ standard library, targeting C++11";
-+    license = with lib.licenses; [ ncsa mit ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/development/compilers/llvm/7/libcxx/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/7/libcxx/gnu-install-dirs.patch
-new file mode 100644
-index 000000000000..910e5287a866
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/7/libcxx/gnu-install-dirs.patch
-@@ -0,0 +1,72 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index acb49565ce97..6a863926cbca 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -26,6 +26,8 @@ set(CMAKE_MODULE_PATH
-+ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
-+   project(libcxx CXX C)
-+ 
-++  include(GNUInstallDirs)
-++
-+   set(PACKAGE_NAME libcxx)
-+   set(PACKAGE_VERSION 7.0.0)
-+   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
-+diff --git a/cmake/Modules/HandleLibCXXABI.cmake b/cmake/Modules/HandleLibCXXABI.cmake
-+index 1c19d7e01af7..9c8aee8e8bb7 100644
-+--- a/cmake/Modules/HandleLibCXXABI.cmake
-++++ b/cmake/Modules/HandleLibCXXABI.cmake
-+@@ -59,7 +59,7 @@ macro(setup_abi_lib abidefines abilib abifiles abidirs)
-+ 
-+         if (LIBCXX_INSTALL_HEADERS)
-+           install(FILES "${LIBCXX_BINARY_INCLUDE_DIR}/${fpath}"
-+-            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dstdir}
-++            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dstdir}
-+             COMPONENT cxx-headers
-+             PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
-+             )
-+diff --git a/include/CMakeLists.txt b/include/CMakeLists.txt
-+index d9def18d725c..16494dacaf6f 100644
-+--- a/include/CMakeLists.txt
-++++ b/include/CMakeLists.txt
-+@@ -243,7 +243,7 @@ if (LIBCXX_INSTALL_HEADERS)
-+   foreach(file ${files})
-+     get_filename_component(dir ${file} DIRECTORY)
-+     install(FILES ${file}
-+-      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dir}
-++      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dir}
-+       COMPONENT cxx-headers
-+       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
-+     )
-+@@ -252,7 +252,7 @@ if (LIBCXX_INSTALL_HEADERS)
-+   if (LIBCXX_NEEDS_SITE_CONFIG)
-+     # Install the generated header as __config.
-+     install(FILES ${LIBCXX_BINARY_DIR}/__generated_config
-+-      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1
-++      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1
-+       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
-+       RENAME __config
-+       COMPONENT cxx-headers)
-+diff --git a/lib/CMakeLists.txt b/lib/CMakeLists.txt
-+index e068edc8a7af..b63ad92d1d78 100644
-+--- a/lib/CMakeLists.txt
-++++ b/lib/CMakeLists.txt
-+@@ -399,8 +399,8 @@ if (LIBCXX_INSTALL_LIBRARY)
-+     set(experimental_lib cxx_experimental)
-+   endif()
-+   install(TARGETS ${LIBCXX_INSTALL_TARGETS} ${filesystem_lib} ${experimental_lib}
-+-    LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
-+-    ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
-++    LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
-++    ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
-+     )
-+   # NOTE: This install command must go after the cxx install command otherwise
-+   # it will not be executed after the library symlinks are installed.
-+@@ -408,7 +408,7 @@ if (LIBCXX_INSTALL_LIBRARY)
-+     # Replace the libc++ filename with $<TARGET_LINKER_FILE:cxx>
-+     # after we required CMake 3.0.
-+     install(FILES "${LIBCXX_LIBRARY_DIR}/libc++${CMAKE_SHARED_LIBRARY_SUFFIX}"
-+-      DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX}
-++      DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX}
-+       COMPONENT libcxx)
-+   endif()
-+ endif()
-diff --git a/pkgs/development/compilers/llvm/7/libcxxabi/default.nix b/pkgs/development/compilers/llvm/7/libcxxabi/default.nix
-new file mode 100644
-index 000000000000..bb9fb684bc0a
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/7/libcxxabi/default.nix
-@@ -0,0 +1,68 @@
-+{ lib, stdenv, cmake, fetch, libcxx, libunwind, llvm, version
-+, standalone ? stdenv.hostPlatform.useLLVM or false
-+, withLibunwind ? !stdenv.isDarwin && !stdenv.isFreeBSD && !stdenv.hostPlatform.isWasm
-+  # on musl the shared objects don't build
-+, enableShared ? !stdenv.hostPlatform.isStatic
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "libcxxabi";
-+  inherit version;
-+
-+  src = fetch "libcxxabi" "1zcqxsdjhawgz1cvpk07y3jl6fg9p3ay4nl69zsirqb2ghgyhhb2";
-+
-+  outputs = [ "out" "dev" ];
-+
-+  postUnpack = ''
-+    unpackFile ${libcxx.src}
-+    unpackFile ${llvm.src}
-+    cmakeFlagsArray=($cmakeFlagsArray -DLLVM_PATH=$PWD/$(ls -d llvm-*) -DLIBCXXABI_LIBCXX_PATH=$PWD/$(ls -d libcxx-*) )
-+  '' + lib.optionalString stdenv.isDarwin ''
-+    export TRIPLE=x86_64-apple-darwin
-+  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
-+    patch -p1 -d $(ls -d libcxx-*) -i ${../../libcxx-0001-musl-hacks.patch}
-+  '';
-+
-+  patches = [
-+    ./gnu-install-dirs.patch
-+  ];
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = lib.optional withLibunwind libunwind;
-+
-+  cmakeFlags = lib.optionals standalone [
-+    "-DLLVM_ENABLE_LIBCXX=ON"
-+  ] ++ lib.optionals (standalone && withLibunwind) [
-+    "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
-+  ] ++ lib.optional (!enableShared) "-DLIBCXXABI_ENABLE_SHARED=OFF";
-+
-+  installPhase = if stdenv.isDarwin
-+    then ''
-+      for file in lib/*.dylib; do
-+        # this should be done in CMake, but having trouble figuring out
-+        # the magic combination of necessary CMake variables
-+        # if you fancy a try, take a look at
-+        # https://gitlab.kitware.com/cmake/community/-/wikis/doc/cmake/RPATH-handling
-+        install_name_tool -id $out/$file $file
-+      done
-+      make install
-+      install -d 755 $out/include
-+      install -m 644 ../include/*.h $out/include
-+    ''
-+    else ''
-+      install -d -m 755 $out/include $out/lib
-+      install -m 644 lib/libc++abi.a $out/lib
-+      ${lib.optionalString enableShared "install -m 644 lib/libc++abi.so.1.0 $out/lib"}
-+      install -m 644 ../include/cxxabi.h $out/include
-+      ${lib.optionalString enableShared "ln -s libc++abi.so.1.0 $out/lib/libc++abi.so"}
-+      ${lib.optionalString enableShared "ln -s libc++abi.so.1.0 $out/lib/libc++abi.so.1"}
-+    '';
-+
-+  meta = {
-+    homepage = "https://libcxxabi.llvm.org/";
-+    description = "A new implementation of low level support for a standard C++ library";
-+    license = with lib.licenses; [ ncsa mit ];
-+    maintainers = with lib.maintainers; [ vlstill ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/development/compilers/llvm/7/libcxxabi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/7/libcxxabi/gnu-install-dirs.patch
-new file mode 100644
-index 000000000000..92d9e94fdee7
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/7/libcxxabi/gnu-install-dirs.patch
-@@ -0,0 +1,28 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index d6648ede1f59..55a8f17ca5e6 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -20,6 +20,8 @@ set(CMAKE_MODULE_PATH
-+ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
-+   project(libcxxabi CXX C)
-+ 
-++  include(GNUInstallDirs)
-++
-+   set(PACKAGE_NAME libcxxabi)
-+   set(PACKAGE_VERSION 7.0.0svn)
-+   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
-+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-+index 776c51294330..314b45feac69 100644
-+--- a/src/CMakeLists.txt
-++++ b/src/CMakeLists.txt
-+@@ -195,8 +195,8 @@ add_custom_target(cxxabi DEPENDS ${LIBCXXABI_BUILD_TARGETS})
-+ 
-+ if (LIBCXXABI_INSTALL_LIBRARY)
-+   install(TARGETS ${LIBCXXABI_INSTALL_TARGETS}
-+-    LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
-+-    ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
-++    LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
-++    ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
-+     )
-+ endif()
-+ 
+ }
 diff --git a/pkgs/development/compilers/llvm/8/default.nix b/pkgs/development/compilers/llvm/8/default.nix
-index 2ff579d071d5..ccf80f3df2a8 100644
+index ccf80f3df2a8..78deb942c6e1 100644
 --- a/pkgs/development/compilers/llvm/8/default.nix
 +++ b/pkgs/development/compilers/llvm/8/default.nix
-@@ -180,12 +180,12 @@ let
+@@ -1,4 +1,5 @@
+-{ lowPrio, newScope, pkgs, lib, stdenv, cmake, gccForLibs
++{ lowPrio, newScope, pkgs, lib, stdenv, cmake
++, gccForLibs, preLibcCrossHeaders
+ , libxml2, python3, isl, fetchurl, overrideCC, wrapCCWith, wrapBintoolsWith
+ , buildLlvmTools # tools, but from the previous stage, for cross
+ , targetLlvmLibraries # libraries, but from the next stage, for cross
+@@ -96,7 +97,16 @@ let
+     # doesn’t support like LLVM. Probably we should move to some other
+     # file.
  
-     libcxxStdenv = overrideCC stdenv buildLlvmTools.libcxxClang;
- 
--    libcxx = callPackage ./libc++ ({} //
-+    libcxx = callPackage ./libcxx ({} //
-       (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
-         stdenv = overrideCC stdenv buildLlvmTools.lldClangNoLibcxx;
-       }));
- 
--    libcxxabi = callPackage ./libc++abi ({} //
-+    libcxxabi = callPackage ./libcxxabi ({} //
-       (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
-         stdenv = overrideCC stdenv buildLlvmTools.lldClangNoLibcxx;
-         libunwind = libraries.libunwind;
-diff --git a/pkgs/development/compilers/llvm/8/libc++/default.nix b/pkgs/development/compilers/llvm/8/libc++/default.nix
-deleted file mode 100644
-index d73600b441d1..000000000000
---- a/pkgs/development/compilers/llvm/8/libc++/default.nix
-+++ /dev/null
-@@ -1,60 +0,0 @@
--{ lib, stdenv, fetch, cmake, python3, libcxxabi, fixDarwinDylibNames, version
--, enableShared ? !stdenv.hostPlatform.isStatic
--}:
--
--stdenv.mkDerivation {
--  pname = "libc++";
--  inherit version;
--
--  src = fetch "libcxx" "0y4vc9z36c1zlq15cnibdzxnc1xi5glbc6klnm8a41q3db4541kz";
--
--  postUnpack = ''
--    unpackFile ${libcxxabi.src}
--    export LIBCXXABI_INCLUDE_DIR="$PWD/$(ls -d libcxxabi-${version}*)/include"
--  '';
--
--  outputs = [ "out" "dev" ];
--
--  patches = [
--    ./gnu-install-dirs.patch
--  ] ++ lib.optional stdenv.hostPlatform.isMusl ../../libcxx-0001-musl-hacks.patch;
--
--  prePatch = ''
--    substituteInPlace lib/CMakeLists.txt --replace "/usr/lib/libc++" "\''${LIBCXX_LIBCXXABI_LIB_PATH}/libc++"
--  '';
--
--  preConfigure = ''
--    # Get headers from the cxxabi source so we can see private headers not installed by the cxxabi package
--    cmakeFlagsArray=($cmakeFlagsArray -DLIBCXX_CXX_ABI_INCLUDE_PATHS="$LIBCXXABI_INCLUDE_DIR")
--  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
--    patchShebangs utils/cat_files.py
--  '';
--  nativeBuildInputs = [ cmake ]
--    ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) python3
--    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
--
--  buildInputs = [ libcxxabi ];
--
--  cmakeFlags = [
--    "-DLIBCXX_LIBCXXABI_LIB_PATH=${libcxxabi}/lib"
--    "-DLIBCXX_LIBCPPABI_VERSION=2"
--    "-DLIBCXX_CXX_ABI=libcxxabi"
--  ] ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
--    ++ lib.optional (stdenv.hostPlatform.useLLVM or false) "-DLIBCXX_USE_COMPILER_RT=ON"
--    ++ lib.optional stdenv.hostPlatform.isWasm [
--      "-DLIBCXX_ENABLE_THREADS=OFF"
--      "-DLIBCXX_ENABLE_FILESYSTEM=OFF"
--      "-DLIBCXX_ENABLE_EXCEPTIONS=OFF"
--    ] ++ lib.optional (!enableShared) "-DLIBCXX_ENABLE_SHARED=OFF";
--
--  passthru = {
--    isLLVM = true;
--  };
--
--  meta = {
--    homepage = "https://libcxx.llvm.org/";
--    description = "A new implementation of the C++ standard library, targeting C++11";
--    license = with lib.licenses; [ ncsa mit ];
--    platforms = lib.platforms.all;
--  };
--}
-diff --git a/pkgs/development/compilers/llvm/8/libc++/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/8/libc++/gnu-install-dirs.patch
-deleted file mode 100644
-index 6af403ac86b4..000000000000
---- a/pkgs/development/compilers/llvm/8/libc++/gnu-install-dirs.patch
-+++ /dev/null
-@@ -1,72 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 6b83bce1ae72..63cda3e4e80c 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -26,6 +26,8 @@ set(CMAKE_MODULE_PATH
-- if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
--   project(libcxx CXX C)
-- 
--+  include(GNUInstallDirs)
--+
--   set(PACKAGE_NAME libcxx)
--   set(PACKAGE_VERSION 8.0.1)
--   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
--diff --git a/cmake/Modules/HandleLibCXXABI.cmake b/cmake/Modules/HandleLibCXXABI.cmake
--index 1c19d7e01af7..9c8aee8e8bb7 100644
----- a/cmake/Modules/HandleLibCXXABI.cmake
--+++ b/cmake/Modules/HandleLibCXXABI.cmake
--@@ -59,7 +59,7 @@ macro(setup_abi_lib abidefines abilib abifiles abidirs)
-- 
--         if (LIBCXX_INSTALL_HEADERS)
--           install(FILES "${LIBCXX_BINARY_INCLUDE_DIR}/${fpath}"
---            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dstdir}
--+            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dstdir}
--             COMPONENT cxx-headers
--             PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--             )
--diff --git a/include/CMakeLists.txt b/include/CMakeLists.txt
--index 73f7cfc4d8e3..92cf0864ac7e 100644
----- a/include/CMakeLists.txt
--+++ b/include/CMakeLists.txt
--@@ -243,7 +243,7 @@ if (LIBCXX_INSTALL_HEADERS)
--   foreach(file ${files})
--     get_filename_component(dir ${file} DIRECTORY)
--     install(FILES ${file}
---      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dir}
--+      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dir}
--       COMPONENT cxx-headers
--       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--     )
--@@ -252,7 +252,7 @@ if (LIBCXX_INSTALL_HEADERS)
--   if (LIBCXX_NEEDS_SITE_CONFIG)
--     # Install the generated header as __config.
--     install(FILES ${LIBCXX_BINARY_DIR}/__generated_config
---      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1
--+      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1
--       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--       RENAME __config
--       COMPONENT cxx-headers)
--diff --git a/lib/CMakeLists.txt b/lib/CMakeLists.txt
--index 24489e8fb5e8..7327e5ee4b85 100644
----- a/lib/CMakeLists.txt
--+++ b/lib/CMakeLists.txt
--@@ -414,8 +414,8 @@ if (LIBCXX_INSTALL_LIBRARY)
--     set(experimental_lib cxx_experimental)
--   endif()
--   install(TARGETS ${LIBCXX_INSTALL_TARGETS} ${filesystem_lib} ${experimental_lib}
---    LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
---    ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
--+    LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
--+    ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
--     )
--   # NOTE: This install command must go after the cxx install command otherwise
--   # it will not be executed after the library symlinks are installed.
--@@ -423,7 +423,7 @@ if (LIBCXX_INSTALL_LIBRARY)
--     # Replace the libc++ filename with $<TARGET_LINKER_FILE:cxx>
--     # after we required CMake 3.0.
--     install(FILES "${LIBCXX_LIBRARY_DIR}/libc++${CMAKE_SHARED_LIBRARY_SUFFIX}"
---      DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX}
--+      DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX}
--       COMPONENT libcxx)
--   endif()
-- endif()
-diff --git a/pkgs/development/compilers/llvm/8/libc++abi/default.nix b/pkgs/development/compilers/llvm/8/libc++abi/default.nix
-deleted file mode 100644
-index 5659bb4f14ac..000000000000
---- a/pkgs/development/compilers/llvm/8/libc++abi/default.nix
-+++ /dev/null
-@@ -1,73 +0,0 @@
--{ lib, stdenv, cmake, fetch, libcxx, libunwind, llvm, version
--, enableShared ? !stdenv.hostPlatform.isStatic
--}:
--
--stdenv.mkDerivation {
--  pname = "libc++abi";
--  inherit version;
--
--  src = fetch "libcxxabi" "1vznz8n1z1h8af0ga451m98lc2hjnv4fyzl71napsvjhvk4g6nxp";
--
--  outputs = [ "out" "dev" ];
--
--  postUnpack = ''
--    unpackFile ${libcxx.src}
--    unpackFile ${llvm.src}
--    cmakeFlags+=" -DLLVM_PATH=$PWD/$(ls -d llvm-*) -DLIBCXXABI_LIBCXX_PATH=$PWD/$(ls -d libcxx-*)"
--  '' + lib.optionalString stdenv.isDarwin ''
--    export TRIPLE=x86_64-apple-darwin
--  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
--    patch -p1 -d $(ls -d libcxx-*) -i ${../../libcxx-0001-musl-hacks.patch}
--  '' + lib.optionalString stdenv.hostPlatform.isWasm ''
--    patch -p1 -d $(ls -d llvm-*) -i ${./wasm.patch}
--  '';
--
--  patches = [
--    ./no-threads.patch
--    ./gnu-install-dirs.patch
--  ];
--
--  nativeBuildInputs = [ cmake ];
--  buildInputs = lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD && !stdenv.hostPlatform.isWasm) libunwind;
--
--  cmakeFlags = lib.optionals (stdenv.hostPlatform.useLLVM or false) [
--    "-DLLVM_ENABLE_LIBCXX=ON"
--    "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
--  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
--    "-DLIBCXXABI_ENABLE_THREADS=OFF"
--    "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
--  ] ++ lib.optionals (!enableShared) [
--    "-DLIBCXXABI_ENABLE_SHARED=OFF"
--  ];
--
--  installPhase = if stdenv.isDarwin
--    then ''
--      for file in lib/*.dylib; do
--        # this should be done in CMake, but having trouble figuring out
--        # the magic combination of necessary CMake variables
--        # if you fancy a try, take a look at
--        # https://gitlab.kitware.com/cmake/community/-/wikis/doc/cmake/RPATH-handling
--        install_name_tool -id $out/$file $file
--      done
--      make install
--      install -d 755 $out/include
--      install -m 644 ../include/*.h $out/include
--    ''
--    else ''
--      install -d -m 755 $out/include $out/lib
--      install -m 644 lib/libc++abi.a $out/lib
--      install -m 644 ../include/cxxabi.h $out/include
--    '' + lib.optionalString enableShared ''
--      install -m 644 lib/libc++abi.so.1.0 $out/lib
--      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so
--      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so.1
--    '';
--
--  meta = {
--    homepage = "https://libcxxabi.llvm.org/";
--    description = "A new implementation of low level support for a standard C++ library";
--    license = with lib.licenses; [ ncsa mit ];
--    maintainers = with lib.maintainers; [ vlstill ];
--    platforms = lib.platforms.all;
--  };
--}
-diff --git a/pkgs/development/compilers/llvm/8/libc++abi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/8/libc++abi/gnu-install-dirs.patch
-deleted file mode 100644
-index 3f924b0efbea..000000000000
---- a/pkgs/development/compilers/llvm/8/libc++abi/gnu-install-dirs.patch
-+++ /dev/null
-@@ -1,28 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 92c7dc5dc557..556b3e05a042 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -20,6 +20,8 @@ set(CMAKE_MODULE_PATH
-- if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
--   project(libcxxabi CXX C)
-- 
--+  include(GNUInstallDirs)
--+
--   set(PACKAGE_NAME libcxxabi)
--   set(PACKAGE_VERSION 8.0.0)
--   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
--diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
--index 7e21fb2d7926..30711099a19c 100644
----- a/src/CMakeLists.txt
--+++ b/src/CMakeLists.txt
--@@ -220,8 +220,8 @@ add_custom_target(cxxabi DEPENDS ${LIBCXXABI_BUILD_TARGETS})
-- 
-- if (LIBCXXABI_INSTALL_LIBRARY)
--   install(TARGETS ${LIBCXXABI_INSTALL_TARGETS}
---    LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
---    ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
--+    LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
--+    ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
--     )
-- endif()
-- 
-diff --git a/pkgs/development/compilers/llvm/8/libc++abi/no-threads.patch b/pkgs/development/compilers/llvm/8/libc++abi/no-threads.patch
-deleted file mode 100644
-index 787f3e16500e..000000000000
---- a/pkgs/development/compilers/llvm/8/libc++abi/no-threads.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 4138acf..41b4763 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -362,6 +362,7 @@ if (NOT LIBCXXABI_ENABLE_THREADS)
--                         " is also set to ON.")
--   endif()
--   add_definitions(-D_LIBCXXABI_HAS_NO_THREADS)
--+  add_definitions(-D_LIBCPP_HAS_NO_THREADS)
-- endif()
-- 
-- if (LIBCXXABI_HAS_EXTERNAL_THREAD_API)
-diff --git a/pkgs/development/compilers/llvm/8/libc++abi/wasm.patch b/pkgs/development/compilers/llvm/8/libc++abi/wasm.patch
-deleted file mode 100644
-index 4ebfe46aa813..000000000000
---- a/pkgs/development/compilers/llvm/8/libc++abi/wasm.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
--diff --git a/cmake/modules/HandleLLVMOptions.cmake b/cmake/modules/HandleLLVMOptions.cmake
--index 15497d405e0..33f7f18193a 100644
----- a/cmake/modules/HandleLLVMOptions.cmake
--+++ b/cmake/modules/HandleLLVMOptions.cmake
--@@ -127,7 +127,10 @@ else(WIN32)
--       set(LLVM_HAVE_LINK_VERSION_SCRIPT 1)
--     endif()
--   else(FUCHSIA OR UNIX)
---    MESSAGE(SEND_ERROR "Unable to determine platform")
--+    if(${CMAKE_SYSTEM_NAME} MATCHES "Wasi")
--+    else()
--+      MESSAGE(SEND_ERROR "Unable to determine platform")
--+    endif()
--   endif(FUCHSIA OR UNIX)
-- endif(WIN32)
-- 
-diff --git a/pkgs/development/compilers/llvm/8/libcxx/default.nix b/pkgs/development/compilers/llvm/8/libcxx/default.nix
-new file mode 100644
-index 000000000000..5589cb7180a2
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/8/libcxx/default.nix
-@@ -0,0 +1,60 @@
-+{ lib, stdenv, fetch, cmake, python3, libcxxabi, fixDarwinDylibNames, version
-+, enableShared ? !stdenv.hostPlatform.isStatic
-+}:
+-    bintools = callPackage ./bintools.nix {};
++    bintools-unwrapped = callPackage ./bintools {};
 +
++    bintoolsNoLibc = wrapBintoolsWith {
++      bintools = tools.bintools-unwrapped;
++      libc = preLibcCrossHeaders;
++    };
++
++    bintools = wrapBintoolsWith {
++      bintools = tools.bintools-unwrapped;
++    };
+ 
+     lldClang = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+@@ -115,6 +125,8 @@ let
+         echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags
+       '' + lib.optionalString (!stdenv.targetPlatform.isWasm) ''
+         echo "--unwindlib=libunwind" >> $out/nix-support/cc-cflags
++      '' + lib.optionalString (stdenv.targetPlatform.isAndroid && stdenv.targetPlatform.useLLVM) ''
++        echo "-lunwind" >> $out/nix-support/cc-ldflags
+       '' + lib.optionalString stdenv.targetPlatform.isWasm ''
+         echo "-fno-exceptions" >> $out/nix-support/cc-cflags
+       '' + mkExtraBuildCommands cc;
+@@ -123,9 +135,7 @@ let
+     lldClangNoLibcxx = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+       libcxx = null;
+-      bintools = wrapBintoolsWith {
+-        inherit (tools) bintools;
+-      };
++      inherit (tools) bintools;
+       extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+@@ -139,10 +149,7 @@ let
+     lldClangNoLibc = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+       libcxx = null;
+-      bintools = wrapBintoolsWith {
+-        inherit (tools) bintools;
+-        libc = null;
+-      };
++      bintools = tools.bintoolsNoLibc;
+       extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+@@ -155,26 +162,43 @@ let
+     lldClangNoCompilerRt = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+       libcxx = null;
+-      bintools = wrapBintoolsWith {
+-        inherit (tools) bintools;
+-        libc = null;
+-      };
++      bintools = tools.bintoolsNoLibc;
+       extraPackages = [ ];
+       extraBuildCommands = ''
+         echo "-nostartfiles" >> $out/nix-support/cc-cflags
+       '' + mkExtraBuildCommands0 cc;
+     };
+ 
++    lldClangNoCompilerRtWithLibc = wrapCCWith rec {
++      cc = tools.clang-unwrapped;
++      libcxx = null;
++      inherit (tools) bintools;
++      extraPackages = [ ];
++      extraBuildCommands = mkExtraBuildCommands0 cc;
++    };
++
+   });
+ 
+   libraries = lib.makeExtensible (libraries: let
+     callPackage = newScope (libraries // buildLlvmTools // { inherit stdenv cmake libxml2 python3 isl release_version version fetch; });
+   in {
+ 
+-    compiler-rt = callPackage ./compiler-rt ({} //
+-      (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
+-        stdenv = overrideCC stdenv buildLlvmTools.lldClangNoCompilerRt;
+-      }));
++    compiler-rt-libc = callPackage ./compiler-rt {
++      stdenv = if stdenv.hostPlatform.useLLVM or false
++               then overrideCC stdenv buildLlvmTools.lldClangNoCompilerRtWithLibc
++               else stdenv;
++    };
++
++    compiler-rt-no-libc = callPackage ./compiler-rt {
++      stdenv = if stdenv.hostPlatform.useLLVM or false
++               then overrideCC stdenv buildLlvmTools.lldClangNoCompilerRt
++               else stdenv;
++    };
++
++    # N.B. condition is safe because without useLLVM both are the same.
++    compiler-rt = if stdenv.hostPlatform.isAndroid
++      then libraries.compiler-rt-libc
++      else libraries.compiler-rt-no-libc;
+ 
+     stdenv = overrideCC stdenv buildLlvmTools.clang;
+ 
+diff --git a/pkgs/development/compilers/llvm/9/bintools.nix b/pkgs/development/compilers/llvm/9/bintools.nix
+deleted file mode 100644
+index 53f7941e3369..000000000000
+--- a/pkgs/development/compilers/llvm/9/bintools.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{ runCommand, stdenv, llvm, lld, version }:
+-
+-let
+-  prefix =
+-    if stdenv.hostPlatform != stdenv.targetPlatform
+-    then "${stdenv.targetPlatform.config}-"
+-    else "";
+-in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
+-   mkdir -p $out/bin
+-   for prog in ${lld}/bin/*; do
+-     ln -s $prog $out/bin/${prefix}$(basename $prog)
+-   done
+-   for prog in ${llvm}/bin/*; do
+-     ln -sf $prog $out/bin/${prefix}$(basename $prog)
+-   done
+-
+-   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
+-   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
+-   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
+-   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
+-   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
+-   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
+-   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
+-   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
+-   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
+-   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
+-
+-   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
+-''
+diff --git a/pkgs/development/compilers/llvm/9/bintools/default.nix b/pkgs/development/compilers/llvm/9/bintools/default.nix
+new file mode 100644
+index 000000000000..53f7941e3369
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/9/bintools/default.nix
+@@ -0,0 +1,29 @@
++{ runCommand, stdenv, llvm, lld, version }:
++
++let
++  prefix =
++    if stdenv.hostPlatform != stdenv.targetPlatform
++    then "${stdenv.targetPlatform.config}-"
++    else "";
++in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
++   mkdir -p $out/bin
++   for prog in ${lld}/bin/*; do
++     ln -s $prog $out/bin/${prefix}$(basename $prog)
++   done
++   for prog in ${llvm}/bin/*; do
++     ln -sf $prog $out/bin/${prefix}$(basename $prog)
++   done
++
++   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
++   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
++   ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
++   ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
++   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
++   ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
++   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
++   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
++   ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
++   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
++
++   ln -s ${lld}/bin/lld $out/bin/${prefix}ld
++''
+diff --git a/pkgs/development/compilers/llvm/9/compiler-rt/default.nix b/pkgs/development/compilers/llvm/9/compiler-rt/default.nix
+index 285fe811514f..def3473a050b 100644
+--- a/pkgs/development/compilers/llvm/9/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/9/compiler-rt/default.nix
+@@ -4,14 +4,15 @@ let
+ 
+   useLLVM = stdenv.hostPlatform.useLLVM or false;
+   bareMetal = stdenv.hostPlatform.parsed.kernel.name == "none";
++  haveLibc = stdenv.cc.libc != null;
+   inherit (stdenv.hostPlatform) isMusl;
+ 
+ in
+ 
+-stdenv.mkDerivation rec {
+-  pname = "compiler-rt";
 +stdenv.mkDerivation {
-+  pname = "libcxx";
-+  inherit version;
-+
-+  src = fetch "libcxx" "0y4vc9z36c1zlq15cnibdzxnc1xi5glbc6klnm8a41q3db4541kz";
-+
-+  postUnpack = ''
-+    unpackFile ${libcxxabi.src}
-+    export LIBCXXABI_INCLUDE_DIR="$PWD/$(ls -d libcxxabi-${version}*)/include"
-+  '';
-+
-+  outputs = [ "out" "dev" ];
-+
-+  patches = [
-+    ./gnu-install-dirs.patch
-+  ] ++ lib.optional stdenv.hostPlatform.isMusl ../../libcxx-0001-musl-hacks.patch;
-+
-+  prePatch = ''
-+    substituteInPlace lib/CMakeLists.txt --replace "/usr/lib/libc++" "\''${LIBCXX_LIBCXXABI_LIB_PATH}/libc++"
-+  '';
-+
-+  preConfigure = ''
-+    # Get headers from the cxxabi source so we can see private headers not installed by the cxxabi package
-+    cmakeFlagsArray=($cmakeFlagsArray -DLIBCXX_CXX_ABI_INCLUDE_PATHS="$LIBCXXABI_INCLUDE_DIR")
-+  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
-+    patchShebangs utils/cat_files.py
-+  '';
-+  nativeBuildInputs = [ cmake ]
-+    ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) python3
-+    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
-+
-+  buildInputs = [ libcxxabi ];
-+
-+  cmakeFlags = [
-+    "-DLIBCXX_LIBCXXABI_LIB_PATH=${libcxxabi}/lib"
-+    "-DLIBCXX_LIBCPPABI_VERSION=2"
-+    "-DLIBCXX_CXX_ABI=libcxxabi"
-+  ] ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
-+    ++ lib.optional (stdenv.hostPlatform.useLLVM or false) "-DLIBCXX_USE_COMPILER_RT=ON"
-+    ++ lib.optional stdenv.hostPlatform.isWasm [
-+      "-DLIBCXX_ENABLE_THREADS=OFF"
-+      "-DLIBCXX_ENABLE_FILESYSTEM=OFF"
-+      "-DLIBCXX_ENABLE_EXCEPTIONS=OFF"
-+    ] ++ lib.optional (!enableShared) "-DLIBCXX_ENABLE_SHARED=OFF";
-+
-+  passthru = {
-+    isLLVM = true;
-+  };
-+
-+  meta = {
-+    homepage = "https://libcxx.llvm.org/";
-+    description = "A new implementation of the C++ standard library, targeting C++11";
-+    license = with lib.licenses; [ ncsa mit ];
-+    platforms = lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/development/compilers/llvm/8/libcxx/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/8/libcxx/gnu-install-dirs.patch
-new file mode 100644
-index 000000000000..6af403ac86b4
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/8/libcxx/gnu-install-dirs.patch
-@@ -0,0 +1,72 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 6b83bce1ae72..63cda3e4e80c 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -26,6 +26,8 @@ set(CMAKE_MODULE_PATH
-+ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
-+   project(libcxx CXX C)
-+ 
-++  include(GNUInstallDirs)
-++
-+   set(PACKAGE_NAME libcxx)
-+   set(PACKAGE_VERSION 8.0.1)
-+   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
-+diff --git a/cmake/Modules/HandleLibCXXABI.cmake b/cmake/Modules/HandleLibCXXABI.cmake
-+index 1c19d7e01af7..9c8aee8e8bb7 100644
-+--- a/cmake/Modules/HandleLibCXXABI.cmake
-++++ b/cmake/Modules/HandleLibCXXABI.cmake
-+@@ -59,7 +59,7 @@ macro(setup_abi_lib abidefines abilib abifiles abidirs)
-+ 
-+         if (LIBCXX_INSTALL_HEADERS)
-+           install(FILES "${LIBCXX_BINARY_INCLUDE_DIR}/${fpath}"
-+-            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dstdir}
-++            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dstdir}
-+             COMPONENT cxx-headers
-+             PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
-+             )
-+diff --git a/include/CMakeLists.txt b/include/CMakeLists.txt
-+index 73f7cfc4d8e3..92cf0864ac7e 100644
-+--- a/include/CMakeLists.txt
-++++ b/include/CMakeLists.txt
-+@@ -243,7 +243,7 @@ if (LIBCXX_INSTALL_HEADERS)
-+   foreach(file ${files})
-+     get_filename_component(dir ${file} DIRECTORY)
-+     install(FILES ${file}
-+-      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dir}
-++      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dir}
-+       COMPONENT cxx-headers
-+       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
-+     )
-+@@ -252,7 +252,7 @@ if (LIBCXX_INSTALL_HEADERS)
-+   if (LIBCXX_NEEDS_SITE_CONFIG)
-+     # Install the generated header as __config.
-+     install(FILES ${LIBCXX_BINARY_DIR}/__generated_config
-+-      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1
-++      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1
-+       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
-+       RENAME __config
-+       COMPONENT cxx-headers)
-+diff --git a/lib/CMakeLists.txt b/lib/CMakeLists.txt
-+index 24489e8fb5e8..7327e5ee4b85 100644
-+--- a/lib/CMakeLists.txt
-++++ b/lib/CMakeLists.txt
-+@@ -414,8 +414,8 @@ if (LIBCXX_INSTALL_LIBRARY)
-+     set(experimental_lib cxx_experimental)
-+   endif()
-+   install(TARGETS ${LIBCXX_INSTALL_TARGETS} ${filesystem_lib} ${experimental_lib}
-+-    LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
-+-    ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
-++    LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
-++    ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX} COMPONENT cxx
-+     )
-+   # NOTE: This install command must go after the cxx install command otherwise
-+   # it will not be executed after the library symlinks are installed.
-+@@ -423,7 +423,7 @@ if (LIBCXX_INSTALL_LIBRARY)
-+     # Replace the libc++ filename with $<TARGET_LINKER_FILE:cxx>
-+     # after we required CMake 3.0.
-+     install(FILES "${LIBCXX_LIBRARY_DIR}/libc++${CMAKE_SHARED_LIBRARY_SUFFIX}"
-+-      DESTINATION ${LIBCXX_INSTALL_PREFIX}lib${LIBCXX_LIBDIR_SUFFIX}
-++      DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX}
-+       COMPONENT libcxx)
-+   endif()
-+ endif()
-diff --git a/pkgs/development/compilers/llvm/8/libcxxabi/default.nix b/pkgs/development/compilers/llvm/8/libcxxabi/default.nix
-new file mode 100644
-index 000000000000..ccc43d7cb21a
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/8/libcxxabi/default.nix
-@@ -0,0 +1,73 @@
-+{ lib, stdenv, cmake, fetch, libcxx, libunwind, llvm, version
-+, enableShared ? !stdenv.hostPlatform.isStatic
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "libcxxabi";
-+  inherit version;
-+
-+  src = fetch "libcxxabi" "1vznz8n1z1h8af0ga451m98lc2hjnv4fyzl71napsvjhvk4g6nxp";
-+
-+  outputs = [ "out" "dev" ];
-+
-+  postUnpack = ''
-+    unpackFile ${libcxx.src}
-+    unpackFile ${llvm.src}
-+    cmakeFlags+=" -DLLVM_PATH=$PWD/$(ls -d llvm-*) -DLIBCXXABI_LIBCXX_PATH=$PWD/$(ls -d libcxx-*)"
-+  '' + lib.optionalString stdenv.isDarwin ''
-+    export TRIPLE=x86_64-apple-darwin
-+  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
-+    patch -p1 -d $(ls -d libcxx-*) -i ${../../libcxx-0001-musl-hacks.patch}
-+  '' + lib.optionalString stdenv.hostPlatform.isWasm ''
-+    patch -p1 -d $(ls -d llvm-*) -i ${./wasm.patch}
-+  '';
-+
-+  patches = [
-+    ./no-threads.patch
-+    ./gnu-install-dirs.patch
-+  ];
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD && !stdenv.hostPlatform.isWasm) libunwind;
-+
-+  cmakeFlags = lib.optionals (stdenv.hostPlatform.useLLVM or false) [
-+    "-DLLVM_ENABLE_LIBCXX=ON"
-+    "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
-+  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
-+    "-DLIBCXXABI_ENABLE_THREADS=OFF"
-+    "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
-+  ] ++ lib.optionals (!enableShared) [
-+    "-DLIBCXXABI_ENABLE_SHARED=OFF"
-+  ];
-+
-+  installPhase = if stdenv.isDarwin
-+    then ''
-+      for file in lib/*.dylib; do
-+        # this should be done in CMake, but having trouble figuring out
-+        # the magic combination of necessary CMake variables
-+        # if you fancy a try, take a look at
-+        # https://gitlab.kitware.com/cmake/community/-/wikis/doc/cmake/RPATH-handling
-+        install_name_tool -id $out/$file $file
-+      done
-+      make install
-+      install -d 755 $out/include
-+      install -m 644 ../include/*.h $out/include
-+    ''
-+    else ''
-+      install -d -m 755 $out/include $out/lib
-+      install -m 644 lib/libc++abi.a $out/lib
-+      install -m 644 ../include/cxxabi.h $out/include
-+    '' + lib.optionalString enableShared ''
-+      install -m 644 lib/libc++abi.so.1.0 $out/lib
-+      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so
-+      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so.1
-+    '';
-+
-+  meta = {
-+    homepage = "https://libcxxabi.llvm.org/";
-+    description = "A new implementation of low level support for a standard C++ library";
-+    license = with lib.licenses; [ ncsa mit ];
-+    maintainers = with lib.maintainers; [ vlstill ];
-+    platforms = lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/development/compilers/llvm/8/libcxxabi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/8/libcxxabi/gnu-install-dirs.patch
-new file mode 100644
-index 000000000000..3f924b0efbea
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/8/libcxxabi/gnu-install-dirs.patch
-@@ -0,0 +1,28 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 92c7dc5dc557..556b3e05a042 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -20,6 +20,8 @@ set(CMAKE_MODULE_PATH
-+ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
-+   project(libcxxabi CXX C)
-+ 
-++  include(GNUInstallDirs)
-++
-+   set(PACKAGE_NAME libcxxabi)
-+   set(PACKAGE_VERSION 8.0.0)
-+   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
-+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-+index 7e21fb2d7926..30711099a19c 100644
-+--- a/src/CMakeLists.txt
-++++ b/src/CMakeLists.txt
-+@@ -220,8 +220,8 @@ add_custom_target(cxxabi DEPENDS ${LIBCXXABI_BUILD_TARGETS})
-+ 
-+ if (LIBCXXABI_INSTALL_LIBRARY)
-+   install(TARGETS ${LIBCXXABI_INSTALL_TARGETS}
-+-    LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
-+-    ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}lib${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
-++    LIBRARY DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
-++    ARCHIVE DESTINATION ${LIBCXXABI_INSTALL_PREFIX}${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX} COMPONENT cxxabi
-+     )
-+ endif()
-+ 
-diff --git a/pkgs/development/compilers/llvm/8/libcxxabi/no-threads.patch b/pkgs/development/compilers/llvm/8/libcxxabi/no-threads.patch
-new file mode 100644
-index 000000000000..787f3e16500e
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/8/libcxxabi/no-threads.patch
-@@ -0,0 +1,12 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 4138acf..41b4763 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -362,6 +362,7 @@ if (NOT LIBCXXABI_ENABLE_THREADS)
-+                         " is also set to ON.")
-+   endif()
-+   add_definitions(-D_LIBCXXABI_HAS_NO_THREADS)
-++  add_definitions(-D_LIBCPP_HAS_NO_THREADS)
-+ endif()
-+ 
-+ if (LIBCXXABI_HAS_EXTERNAL_THREAD_API)
-diff --git a/pkgs/development/compilers/llvm/8/libcxxabi/wasm.patch b/pkgs/development/compilers/llvm/8/libcxxabi/wasm.patch
-new file mode 100644
-index 000000000000..4ebfe46aa813
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/8/libcxxabi/wasm.patch
-@@ -0,0 +1,16 @@
-+diff --git a/cmake/modules/HandleLLVMOptions.cmake b/cmake/modules/HandleLLVMOptions.cmake
-+index 15497d405e0..33f7f18193a 100644
-+--- a/cmake/modules/HandleLLVMOptions.cmake
-++++ b/cmake/modules/HandleLLVMOptions.cmake
-+@@ -127,7 +127,10 @@ else(WIN32)
-+       set(LLVM_HAVE_LINK_VERSION_SCRIPT 1)
-+     endif()
-+   else(FUCHSIA OR UNIX)
-+-    MESSAGE(SEND_ERROR "Unable to determine platform")
-++    if(${CMAKE_SYSTEM_NAME} MATCHES "Wasi")
-++    else()
-++      MESSAGE(SEND_ERROR "Unable to determine platform")
-++    endif()
-+   endif(FUCHSIA OR UNIX)
-+ endif(WIN32)
-+ 
++  pname = "compiler-rt" + lib.optionalString (haveLibc) "-libc";
+   inherit version;
+-  src = fetch pname "0xwh79g3zggdabxgnd0bphry75asm1qz7mv3hcqihqwqr6aspgy2";
++  src = fetch "compiler-rt" "0xwh79g3zggdabxgnd0bphry75asm1qz7mv3hcqihqwqr6aspgy2";
+ 
+   nativeBuildInputs = [ cmake python3 llvm.dev ];
+   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libcxxabi;
+@@ -29,14 +30,15 @@ stdenv.mkDerivation rec {
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+     "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+-  ] ++ lib.optionals (useLLVM || bareMetal) [
++  ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+     "-DCMAKE_CXX_COMPILER_WORKS=ON"
+     "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+     "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
++  ] ++ lib.optionals (useLLVM && !haveLibc) [
++    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+   ] ++ lib.optionals (useLLVM) [
+     "-DCOMPILER_RT_BUILD_BUILTINS=ON"
+-    "-DCMAKE_C_FLAGS=-nodefaultlibs"
+     #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
+     "-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY"
+   ] ++ lib.optionals (bareMetal) [
 diff --git a/pkgs/development/compilers/llvm/9/default.nix b/pkgs/development/compilers/llvm/9/default.nix
-index 8a1400dfd375..ff9a24626306 100644
+index ff9a24626306..39b285da2626 100644
 --- a/pkgs/development/compilers/llvm/9/default.nix
 +++ b/pkgs/development/compilers/llvm/9/default.nix
-@@ -180,12 +180,12 @@ let
+@@ -1,4 +1,5 @@
+-{ lowPrio, newScope, pkgs, lib, stdenv, cmake, gccForLibs
++{ lowPrio, newScope, pkgs, lib, stdenv, cmake
++, gccForLibs, preLibcCrossHeaders
+ , libxml2, python3, isl, fetchurl, overrideCC, wrapCCWith, wrapBintoolsWith
+ , buildLlvmTools # tools, but from the previous stage, for cross
+ , targetLlvmLibraries # libraries, but from the next stage, for cross
+@@ -96,7 +97,16 @@ let
+     # doesn’t support like LLVM. Probably we should move to some other
+     # file.
  
-     libcxxStdenv = overrideCC stdenv buildLlvmTools.libcxxClang;
+-    bintools = callPackage ./bintools.nix {};
++    bintools-unwrapped = callPackage ./bintools {};
++
++    bintoolsNoLibc = wrapBintoolsWith {
++      bintools = tools.bintools-unwrapped;
++      libc = preLibcCrossHeaders;
++    };
++
++    bintools = wrapBintoolsWith {
++      bintools = tools.bintools-unwrapped;
++    };
  
--    libcxx = callPackage ./libc++ ({} //
-+    libcxx = callPackage ./libcxx ({} //
-       (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
-         stdenv = overrideCC stdenv buildLlvmTools.lldClangNoLibcxx;
-       }));
+     lldClang = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+@@ -115,6 +125,8 @@ let
+         echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags
+       '' + lib.optionalString (!stdenv.targetPlatform.isWasm) ''
+         echo "--unwindlib=libunwind" >> $out/nix-support/cc-cflags
++      '' + lib.optionalString (stdenv.targetPlatform.isAndroid && stdenv.targetPlatform.useLLVM) ''
++        echo "-lunwind" >> $out/nix-support/cc-ldflags
+       '' + lib.optionalString stdenv.targetPlatform.isWasm ''
+         echo "-fno-exceptions" >> $out/nix-support/cc-cflags
+       '' + mkExtraBuildCommands cc;
+@@ -123,9 +135,7 @@ let
+     lldClangNoLibcxx = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+       libcxx = null;
+-      bintools = wrapBintoolsWith {
+-        inherit (tools) bintools;
+-      };
++      inherit (tools) bintools;
+       extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+@@ -139,10 +149,7 @@ let
+     lldClangNoLibc = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+       libcxx = null;
+-      bintools = wrapBintoolsWith {
+-        inherit (tools) bintools;
+-        libc = null;
+-      };
++      bintools = tools.bintoolsNoLibc;
+       extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+@@ -155,26 +162,43 @@ let
+     lldClangNoCompilerRt = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+       libcxx = null;
+-      bintools = wrapBintoolsWith {
+-        inherit (tools) bintools;
+-        libc = null;
+-      };
++      bintools = tools.bintoolsNoLibc;
+       extraPackages = [ ];
+       extraBuildCommands = ''
+         echo "-nostartfiles" >> $out/nix-support/cc-cflags
+       '' + mkExtraBuildCommands0 cc;
+     };
  
--    libcxxabi = callPackage ./libc++abi ({} //
-+    libcxxabi = callPackage ./libcxxabi ({} //
-       (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
-         stdenv = overrideCC stdenv buildLlvmTools.lldClangNoLibcxx;
-         libunwind = libraries.libunwind;
-diff --git a/pkgs/development/compilers/llvm/9/libc++/default.nix b/pkgs/development/compilers/llvm/9/libc++/default.nix
-deleted file mode 100644
-index 3cdb4f32a050..000000000000
---- a/pkgs/development/compilers/llvm/9/libc++/default.nix
-+++ /dev/null
-@@ -1,56 +0,0 @@
--{ lib, stdenv, fetch, cmake, python3, libcxxabi, fixDarwinDylibNames, version
--, enableShared ? !stdenv.hostPlatform.isStatic
--}:
--
--stdenv.mkDerivation {
--  pname = "libc++";
--  inherit version;
--
--  src = fetch "libcxx" "0d2bj5i6mk4caq7skd5nsdmz8c2m5w5anximl5wz3x32p08zz089";
--
--  postUnpack = ''
--    unpackFile ${libcxxabi.src}
--    export LIBCXXABI_INCLUDE_DIR="$PWD/$(ls -d libcxxabi-${version}*)/include"
--  '';
--
--  outputs = [ "out" "dev" ];
--
--  patches = [
--    ./gnu-install-dirs.patch
--  ] ++ lib.optional stdenv.hostPlatform.isMusl ../../libcxx-0001-musl-hacks.patch;
--
--  preConfigure = ''
--    # Get headers from the cxxabi source so we can see private headers not installed by the cxxabi package
--    cmakeFlagsArray=($cmakeFlagsArray -DLIBCXX_CXX_ABI_INCLUDE_PATHS="$LIBCXXABI_INCLUDE_DIR")
--  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
--    patchShebangs utils/cat_files.py
--  '';
--  nativeBuildInputs = [ cmake ]
--    ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) python3
--    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
--
--  buildInputs = [ libcxxabi ];
--
--  cmakeFlags = [
--    "-DLIBCXX_LIBCXXABI_LIB_PATH=${libcxxabi}/lib"
--    "-DLIBCXX_LIBCPPABI_VERSION=2"
--    "-DLIBCXX_CXX_ABI=libcxxabi"
--  ] ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
--    ++ lib.optional (stdenv.hostPlatform.useLLVM or false) "-DLIBCXX_USE_COMPILER_RT=ON"
--    ++ lib.optional stdenv.hostPlatform.isWasm [
--      "-DLIBCXX_ENABLE_THREADS=OFF"
--      "-DLIBCXX_ENABLE_FILESYSTEM=OFF"
--      "-DLIBCXX_ENABLE_EXCEPTIONS=OFF"
--    ] ++ lib.optional (!enableShared) "-DLIBCXX_ENABLE_SHARED=OFF";
--
--  passthru = {
--    isLLVM = true;
--  };
--
--  meta = {
--    homepage = "https://libcxx.llvm.org/";
--    description = "A new implementation of the C++ standard library, targeting C++11";
--    license = with lib.licenses; [ ncsa mit ];
--    platforms = lib.platforms.all;
--  };
--}
-diff --git a/pkgs/development/compilers/llvm/9/libc++/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/9/libc++/gnu-install-dirs.patch
-deleted file mode 100644
-index 424488bd2e52..000000000000
---- a/pkgs/development/compilers/llvm/9/libc++/gnu-install-dirs.patch
-+++ /dev/null
-@@ -1,99 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index ec1869ddc7ae..a1c040235c8d 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -26,6 +26,8 @@ set(CMAKE_MODULE_PATH
-- if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR OR LIBCXX_STANDALONE_BUILD)
--   project(libcxx CXX C)
-- 
--+  include(GNUInstallDirs)
--+
--   set(PACKAGE_NAME libcxx)
--   set(PACKAGE_VERSION 9.0.1)
--   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
--@@ -416,7 +418,7 @@ string(REGEX MATCH "[0-9]+\\.[0-9]+(\\.[0-9]+)?" CLANG_VERSION
-- if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
--   set(LIBCXX_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
--   set(LIBCXX_HEADER_DIR ${LLVM_BINARY_DIR})
---  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
--+  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
--   if(LIBCXX_LIBDIR_SUBDIR)
--     string(APPEND LIBCXX_LIBRARY_DIR /${LIBCXX_LIBDIR_SUBDIR})
--     string(APPEND LIBCXX_INSTALL_LIBRARY_DIR /${LIBCXX_LIBDIR_SUBDIR})
--@@ -424,10 +426,10 @@ if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
-- elseif(LLVM_LIBRARY_OUTPUT_INTDIR)
--   set(LIBCXX_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR})
--   set(LIBCXX_HEADER_DIR  ${LLVM_BINARY_DIR})
---  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LIBCXX_LIBDIR_SUFFIX})
--+  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX})
-- else()
--   set(LIBCXX_LIBRARY_DIR ${CMAKE_BINARY_DIR}/lib${LIBCXX_LIBDIR_SUFFIX})
---  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LIBCXX_LIBDIR_SUFFIX})
--+  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX})
-- endif()
-- 
-- file(MAKE_DIRECTORY "${LIBCXX_BINARY_INCLUDE_DIR}")
--diff --git a/cmake/Modules/HandleLibCXXABI.cmake b/cmake/Modules/HandleLibCXXABI.cmake
--index 10f100f7f0fb..95ed3978ab73 100644
----- a/cmake/Modules/HandleLibCXXABI.cmake
--+++ b/cmake/Modules/HandleLibCXXABI.cmake
--@@ -61,7 +61,7 @@ macro(setup_abi_lib abidefines abishared abistatic abifiles abidirs)
-- 
--         if (LIBCXX_INSTALL_HEADERS)
--           install(FILES "${LIBCXX_BINARY_INCLUDE_DIR}/${fpath}"
---            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dstdir}
--+            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dstdir}
--             COMPONENT cxx-headers
--             PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--             )
--diff --git a/include/CMakeLists.txt b/include/CMakeLists.txt
--index 7cbf82caa81f..7cbde7accd78 100644
----- a/include/CMakeLists.txt
--+++ b/include/CMakeLists.txt
--@@ -243,7 +243,7 @@ if (LIBCXX_INSTALL_HEADERS)
--   foreach(file ${files})
--     get_filename_component(dir ${file} DIRECTORY)
--     install(FILES ${file}
---      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dir}
--+      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dir}
--       COMPONENT ${CXX_HEADER_TARGET}
--       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--     )
--@@ -252,7 +252,7 @@ if (LIBCXX_INSTALL_HEADERS)
--   if (LIBCXX_NEEDS_SITE_CONFIG)
--     # Install the generated header as __config.
--     install(FILES ${LIBCXX_BINARY_DIR}/__generated_config
---      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1
--+      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1
--       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
--       RENAME __config
--       COMPONENT ${CXX_HEADER_TARGET})
--diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
--index 31cd24333a5e..a419cef662b0 100644
----- a/src/CMakeLists.txt
--+++ b/src/CMakeLists.txt
--@@ -437,21 +437,21 @@ if (LIBCXX_INSTALL_LIBRARY)
--     install(TARGETS cxx_shared
--       ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
--       LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
---      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}bin COMPONENT cxx)
--+      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
--   endif()
-- 
--   if (LIBCXX_INSTALL_STATIC_LIBRARY)
--     install(TARGETS cxx_static
--       ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
--       LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
---      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}bin COMPONENT cxx)
--+      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
--   endif()
-- 
--   if(LIBCXX_INSTALL_EXPERIMENTAL_LIBRARY)
--     install(TARGETS ${LIBCXX_INSTALL_TARGETS} ${experimental_lib}
--       LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
--       ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
---      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}bin COMPONENT cxx)
--+      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
--   endif()
-- 
--   # NOTE: This install command must go after the cxx install command otherwise
-diff --git a/pkgs/development/compilers/llvm/9/libc++abi/default.nix b/pkgs/development/compilers/llvm/9/libc++abi/default.nix
-deleted file mode 100644
-index 5358985f448e..000000000000
---- a/pkgs/development/compilers/llvm/9/libc++abi/default.nix
-+++ /dev/null
-@@ -1,73 +0,0 @@
--{ lib, stdenv, cmake, fetch, libcxx, libunwind, llvm, version
--, enableShared ? !stdenv.hostPlatform.isStatic
--}:
--
--stdenv.mkDerivation {
--  pname = "libc++abi";
--  inherit version;
--
--  src = fetch "libcxxabi" "1b4aiaa8cirx52vk2p5kfk57qmbqf1ipb4nqnjhdgqps9jm7iyg8";
--
--  outputs = [ "out" "dev" ];
--
--  postUnpack = ''
--    unpackFile ${libcxx.src}
--    unpackFile ${llvm.src}
--    cmakeFlags+=" -DLLVM_PATH=$PWD/$(ls -d llvm-*) -DLIBCXXABI_LIBCXX_PATH=$PWD/$(ls -d libcxx-*)"
--  '' + lib.optionalString stdenv.isDarwin ''
--    export TRIPLE=x86_64-apple-darwin
--  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
--    patch -p1 -d $(ls -d libcxx-*) -i ${../../libcxx-0001-musl-hacks.patch}
--  '' + lib.optionalString stdenv.hostPlatform.isWasm ''
--    patch -p1 -d $(ls -d llvm-*) -i ${./wasm.patch}
--  '';
--
--  patches = [
--    ./no-threads.patch
--    ./gnu-install-dirs.patch
--  ];
--
--  nativeBuildInputs = [ cmake ];
--  buildInputs = lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD && !stdenv.hostPlatform.isWasm) libunwind;
--
--  cmakeFlags = lib.optionals (stdenv.hostPlatform.useLLVM or false) [
--    "-DLLVM_ENABLE_LIBCXX=ON"
--    "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
--  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
--    "-DLIBCXXABI_ENABLE_THREADS=OFF"
--    "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
--  ] ++ lib.optionals (!enableShared) [
--    "-DLIBCXXABI_ENABLE_SHARED=OFF"
--  ];
--
--  installPhase = if stdenv.isDarwin
--    then ''
--      for file in lib/*.dylib; do
--        # this should be done in CMake, but having trouble figuring out
--        # the magic combination of necessary CMake variables
--        # if you fancy a try, take a look at
--        # https://gitlab.kitware.com/cmake/community/-/wikis/doc/cmake/RPATH-handling
--        install_name_tool -id $out/$file $file
--      done
--      make install
--      install -d 755 $out/include
--      install -m 644 ../include/*.h $out/include
--    ''
--    else ''
--      install -d -m 755 $out/include $out/lib
--      install -m 644 lib/libc++abi.a $out/lib
--      install -m 644 ../include/cxxabi.h $out/include
--    '' + lib.optionalString enableShared ''
--      install -m 644 lib/libc++abi.so.1.0 $out/lib
--      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so
--      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so.1
--    '';
--
--  meta = {
--    homepage = "https://libcxxabi.llvm.org/";
--    description = "A new implementation of low level support for a standard C++ library";
--    license = with lib.licenses; [ ncsa mit ];
--    maintainers = with lib.maintainers; [ vlstill ];
--    platforms = lib.platforms.all;
--  };
--}
-diff --git a/pkgs/development/compilers/llvm/9/libc++abi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/9/libc++abi/gnu-install-dirs.patch
-deleted file mode 100644
-index 70b41a6ff531..000000000000
---- a/pkgs/development/compilers/llvm/9/libc++abi/gnu-install-dirs.patch
-+++ /dev/null
-@@ -1,34 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index aa0b124fc3c4..d74373f465c5 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -20,6 +20,8 @@ set(CMAKE_MODULE_PATH
-- if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR OR LIBCXXABI_STANDALONE_BUILD)
--   project(libcxxabi CXX C)
-- 
--+  include(GNUInstallDirs)
--+
--   set(PACKAGE_NAME libcxxabi)
--   set(PACKAGE_VERSION 9.0.1)
--   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
--@@ -181,17 +183,17 @@ string(REGEX MATCH "[0-9]+\\.[0-9]+(\\.[0-9]+)?" CLANG_VERSION
-- 
-- if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
--   set(LIBCXXABI_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
---  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
--+  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
--   if(LIBCXX_LIBDIR_SUBDIR)
--     string(APPEND LIBCXXABI_LIBRARY_DIR /${LIBCXXABI_LIBDIR_SUBDIR})
--     string(APPEND LIBCXXABI_INSTALL_LIBRARY_DIR /${LIBCXXABI_LIBDIR_SUBDIR})
--   endif()
-- elseif(LLVM_LIBRARY_OUTPUT_INTDIR)
--   set(LIBCXXABI_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR})
---  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LIBCXXABI_LIBDIR_SUFFIX})
--+  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX})
-- else()
--   set(LIBCXXABI_LIBRARY_DIR ${CMAKE_BINARY_DIR}/lib${LIBCXXABI_LIBDIR_SUFFIX})
---  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LIBCXXABI_LIBDIR_SUFFIX})
--+  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX})
-- endif()
-- 
-- set(LIBCXXABI_INSTALL_PREFIX "" CACHE STRING "Define libc++abi destination prefix.")
-diff --git a/pkgs/development/compilers/llvm/9/libc++abi/no-threads.patch b/pkgs/development/compilers/llvm/9/libc++abi/no-threads.patch
-deleted file mode 100644
-index 787f3e16500e..000000000000
---- a/pkgs/development/compilers/llvm/9/libc++abi/no-threads.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 4138acf..41b4763 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -362,6 +362,7 @@ if (NOT LIBCXXABI_ENABLE_THREADS)
--                         " is also set to ON.")
--   endif()
--   add_definitions(-D_LIBCXXABI_HAS_NO_THREADS)
--+  add_definitions(-D_LIBCPP_HAS_NO_THREADS)
-- endif()
-- 
-- if (LIBCXXABI_HAS_EXTERNAL_THREAD_API)
-diff --git a/pkgs/development/compilers/llvm/9/libc++abi/wasm.patch b/pkgs/development/compilers/llvm/9/libc++abi/wasm.patch
-deleted file mode 100644
-index 4ebfe46aa813..000000000000
---- a/pkgs/development/compilers/llvm/9/libc++abi/wasm.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
--diff --git a/cmake/modules/HandleLLVMOptions.cmake b/cmake/modules/HandleLLVMOptions.cmake
--index 15497d405e0..33f7f18193a 100644
----- a/cmake/modules/HandleLLVMOptions.cmake
--+++ b/cmake/modules/HandleLLVMOptions.cmake
--@@ -127,7 +127,10 @@ else(WIN32)
--       set(LLVM_HAVE_LINK_VERSION_SCRIPT 1)
--     endif()
--   else(FUCHSIA OR UNIX)
---    MESSAGE(SEND_ERROR "Unable to determine platform")
--+    if(${CMAKE_SYSTEM_NAME} MATCHES "Wasi")
--+    else()
--+      MESSAGE(SEND_ERROR "Unable to determine platform")
--+    endif()
--   endif(FUCHSIA OR UNIX)
-- endif(WIN32)
-- 
-diff --git a/pkgs/development/compilers/llvm/9/libcxx/default.nix b/pkgs/development/compilers/llvm/9/libcxx/default.nix
-new file mode 100644
-index 000000000000..bfcd18a6e436
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/9/libcxx/default.nix
-@@ -0,0 +1,56 @@
-+{ lib, stdenv, fetch, cmake, python3, libcxxabi, fixDarwinDylibNames, version
-+, enableShared ? !stdenv.hostPlatform.isStatic
-+}:
++    lldClangNoCompilerRtWithLibc = wrapCCWith rec {
++      cc = tools.clang-unwrapped;
++      libcxx = null;
++      inherit (tools) bintools;
++      extraPackages = [ ];
++      extraBuildCommands = mkExtraBuildCommands0 cc;
++    };
 +
-+stdenv.mkDerivation {
-+  pname = "libcxx";
-+  inherit version;
+   });
+ 
+   libraries = lib.makeExtensible (libraries: let
+     callPackage = newScope (libraries // buildLlvmTools // { inherit stdenv cmake libxml2 python3 isl release_version version fetch; });
+   in {
+ 
+-    compiler-rt = callPackage ./compiler-rt ({} //
+-      (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
+-        stdenv = overrideCC stdenv buildLlvmTools.lldClangNoCompilerRt;
+-      }));
++    compiler-rt-libc = callPackage ./compiler-rt {
++      stdenv = if stdenv.hostPlatform.useLLVM or false
++               then overrideCC stdenv buildLlvmTools.lldClangNoCompilerRtWithLibc
++               else stdenv;
++    };
 +
-+  src = fetch "libcxx" "0d2bj5i6mk4caq7skd5nsdmz8c2m5w5anximl5wz3x32p08zz089";
++    compiler-rt-no-libc = callPackage ./compiler-rt {
++      stdenv = if stdenv.hostPlatform.useLLVM or false
++               then overrideCC stdenv buildLlvmTools.lldClangNoCompilerRt
++               else stdenv;
++    };
 +
-+  postUnpack = ''
-+    unpackFile ${libcxxabi.src}
-+    export LIBCXXABI_INCLUDE_DIR="$PWD/$(ls -d libcxxabi-${version}*)/include"
-+  '';
++    # N.B. condition is safe because without useLLVM both are the same.
++    compiler-rt = if stdenv.hostPlatform.isAndroid
++      then libraries.compiler-rt-libc
++      else libraries.compiler-rt-no-libc;
+ 
+     stdenv = overrideCC stdenv buildLlvmTools.clang;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ebedcb0e1682..499dde10f4f9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10345,14 +10345,17 @@ in
+   gerbil-support = callPackage ../development/compilers/gerbil/gerbil-support.nix { };
+   gerbilPackages-unstable = gerbil-support.gerbilPackages-unstable; # NB: don't recurseIntoAttrs for (unstable!) libraries
+ 
+-  gccFun = callPackage (if (with stdenv.targetPlatform; isVc4 || libc == "relibc")
+-    then ../development/compilers/gcc/6
+-    else ../development/compilers/gcc/10);
+-  gcc = if (with stdenv.targetPlatform; isVc4 || libc == "relibc")
+-    then gcc6 else
+-      # aarch64-darwin doesn't support earlier gcc
+-      if (stdenv.targetPlatform.isAarch64 && stdenv.isDarwin) then gcc11
+-      else if stdenv.targetPlatform.isAarch64 then gcc9 else gcc10;
++  inherit (let
++      num =
++        if (with stdenv.targetPlatform; isVc4 || libc == "relibc") then 6
++        else if (stdenv.targetPlatform.isAarch64 && stdenv.isDarwin) then 11
++        else if stdenv.targetPlatform.isAarch64 then 9
++        else 10;
++      numS = toString num;
++    in {
++      gcc = pkgs.${"gcc${numS}"};
++      gccFun = callPackage (../development/compilers/gcc + "/${numS}");
++    }) gcc gccFun;
+   gcc-unwrapped = gcc.cc;
+ 
+   wrapNonDeterministicGcc = stdenv: ccWrapper:
+@@ -10430,7 +10433,7 @@ in
+ 
+   crossLibcStdenv =
+     if stdenv.hostPlatform.useLLVM or false
+-    then overrideCC stdenv buildPackages.llvmPackages_8.lldClangNoLibc
++    then overrideCC stdenv buildPackages.llvmPackages.lldClangNoLibc
+     else gccCrossLibcStdenv;
+ 
+   # The GCC used to build libc for the target platform. Normal gccs will be
+@@ -11175,19 +11178,16 @@ in
+   llvm_6  = llvmPackages_6.llvm;
+   llvm_5  = llvmPackages_5.llvm;
+ 
+-  llvmPackages = with targetPlatform;
+-    if isDarwin then
+-      llvmPackages_7
+-    else if isFreeBSD then
+-      llvmPackages_7
+-    else if isAndroid then
+-      llvmPackages_12
+-    else if isLinux then
+-      llvmPackages_7
+-    else if isWasm then
+-      llvmPackages_8
+-    else
+-      llvmPackages_latest;
++  llvmPackages = let
++    choose = platform:
++      /**/ if platform.isDarwin then "7"
++      else if platform.isFreeBSD then "7"
++      else if platform.isAndroid then "12"
++      else if platform.isLinux then "7"
++      else if platform.isWasm then "8"
++      else "latest";
++    minSupported = lib.min (choose stdenv.hostPlatform) (choose stdenv.targetPlatform);
++  in pkgs.${"llvmPackages_${minSupported}"};
+ 
+   llvmPackages_5 = recurseIntoAttrs (callPackage ../development/compilers/llvm/5 {
+     inherit (stdenvAdapters) overrideCC;
+@@ -12602,11 +12602,7 @@ in
+   });
+   binutilsNoLibc = wrapBintoolsWith {
+     bintools = binutils-unwrapped;
+-    libc =
+-      /**/ if stdenv.targetPlatform.libc == "msvcrt" then targetPackages.windows.mingw_w64_headers
+-      else if stdenv.targetPlatform.libc == "libSystem" then darwin.xcode
+-      else if stdenv.targetPlatform.libc == "nblibc" then targetPackages.netbsdCross.headers
+-      else null;
++    libc = preLibcCrossHeaders;
+   };
+ 
+   bison = callPackage ../development/tools/parsing/bison { };
+@@ -14741,6 +14737,13 @@ in
+     stdenv = crossLibcStdenv;
+   };
+ 
++  # These are used when buiding compiler-rt / libgcc, prior to building libc.
++  preLibcCrossHeaders = let
++    inherit (stdenv.targetPlatform) libc;
++  in     if libc == "msvcrt" then targetPackages.windows.mingw_w64_headers
++    else if libc == "nblibc" then targetPackages.netbsdCross.headers
++    else null;
 +
-+  outputs = [ "out" "dev" ];
-+
-+  patches = [
-+    ./gnu-install-dirs.patch
-+  ] ++ lib.optional stdenv.hostPlatform.isMusl ../../libcxx-0001-musl-hacks.patch;
-+
-+  preConfigure = ''
-+    # Get headers from the cxxabi source so we can see private headers not installed by the cxxabi package
-+    cmakeFlagsArray=($cmakeFlagsArray -DLIBCXX_CXX_ABI_INCLUDE_PATHS="$LIBCXXABI_INCLUDE_DIR")
-+  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
-+    patchShebangs utils/cat_files.py
-+  '';
-+  nativeBuildInputs = [ cmake ]
-+    ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) python3
-+    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
-+
-+  buildInputs = [ libcxxabi ];
-+
-+  cmakeFlags = [
-+    "-DLIBCXX_LIBCXXABI_LIB_PATH=${libcxxabi}/lib"
-+    "-DLIBCXX_LIBCPPABI_VERSION=2"
-+    "-DLIBCXX_CXX_ABI=libcxxabi"
-+  ] ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
-+    ++ lib.optional (stdenv.hostPlatform.useLLVM or false) "-DLIBCXX_USE_COMPILER_RT=ON"
-+    ++ lib.optional stdenv.hostPlatform.isWasm [
-+      "-DLIBCXX_ENABLE_THREADS=OFF"
-+      "-DLIBCXX_ENABLE_FILESYSTEM=OFF"
-+      "-DLIBCXX_ENABLE_EXCEPTIONS=OFF"
-+    ] ++ lib.optional (!enableShared) "-DLIBCXX_ENABLE_SHARED=OFF";
-+
-+  passthru = {
-+    isLLVM = true;
-+  };
-+
-+  meta = {
-+    homepage = "https://libcxx.llvm.org/";
-+    description = "A new implementation of the C++ standard library, targeting C++11";
-+    license = with lib.licenses; [ ncsa mit ];
-+    platforms = lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/development/compilers/llvm/9/libcxx/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/9/libcxx/gnu-install-dirs.patch
-new file mode 100644
-index 000000000000..424488bd2e52
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/9/libcxx/gnu-install-dirs.patch
-@@ -0,0 +1,99 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index ec1869ddc7ae..a1c040235c8d 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -26,6 +26,8 @@ set(CMAKE_MODULE_PATH
-+ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR OR LIBCXX_STANDALONE_BUILD)
-+   project(libcxx CXX C)
-+ 
-++  include(GNUInstallDirs)
-++
-+   set(PACKAGE_NAME libcxx)
-+   set(PACKAGE_VERSION 9.0.1)
-+   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
-+@@ -416,7 +418,7 @@ string(REGEX MATCH "[0-9]+\\.[0-9]+(\\.[0-9]+)?" CLANG_VERSION
-+ if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
-+   set(LIBCXX_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
-+   set(LIBCXX_HEADER_DIR ${LLVM_BINARY_DIR})
-+-  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
-++  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
-+   if(LIBCXX_LIBDIR_SUBDIR)
-+     string(APPEND LIBCXX_LIBRARY_DIR /${LIBCXX_LIBDIR_SUBDIR})
-+     string(APPEND LIBCXX_INSTALL_LIBRARY_DIR /${LIBCXX_LIBDIR_SUBDIR})
-+@@ -424,10 +426,10 @@ if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
-+ elseif(LLVM_LIBRARY_OUTPUT_INTDIR)
-+   set(LIBCXX_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR})
-+   set(LIBCXX_HEADER_DIR  ${LLVM_BINARY_DIR})
-+-  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LIBCXX_LIBDIR_SUFFIX})
-++  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX})
-+ else()
-+   set(LIBCXX_LIBRARY_DIR ${CMAKE_BINARY_DIR}/lib${LIBCXX_LIBDIR_SUFFIX})
-+-  set(LIBCXX_INSTALL_LIBRARY_DIR lib${LIBCXX_LIBDIR_SUFFIX})
-++  set(LIBCXX_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXX_LIBDIR_SUFFIX})
-+ endif()
-+ 
-+ file(MAKE_DIRECTORY "${LIBCXX_BINARY_INCLUDE_DIR}")
-+diff --git a/cmake/Modules/HandleLibCXXABI.cmake b/cmake/Modules/HandleLibCXXABI.cmake
-+index 10f100f7f0fb..95ed3978ab73 100644
-+--- a/cmake/Modules/HandleLibCXXABI.cmake
-++++ b/cmake/Modules/HandleLibCXXABI.cmake
-+@@ -61,7 +61,7 @@ macro(setup_abi_lib abidefines abishared abistatic abifiles abidirs)
-+ 
-+         if (LIBCXX_INSTALL_HEADERS)
-+           install(FILES "${LIBCXX_BINARY_INCLUDE_DIR}/${fpath}"
-+-            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dstdir}
-++            DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dstdir}
-+             COMPONENT cxx-headers
-+             PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
-+             )
-+diff --git a/include/CMakeLists.txt b/include/CMakeLists.txt
-+index 7cbf82caa81f..7cbde7accd78 100644
-+--- a/include/CMakeLists.txt
-++++ b/include/CMakeLists.txt
-+@@ -243,7 +243,7 @@ if (LIBCXX_INSTALL_HEADERS)
-+   foreach(file ${files})
-+     get_filename_component(dir ${file} DIRECTORY)
-+     install(FILES ${file}
-+-      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1/${dir}
-++      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1/${dir}
-+       COMPONENT ${CXX_HEADER_TARGET}
-+       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
-+     )
-+@@ -252,7 +252,7 @@ if (LIBCXX_INSTALL_HEADERS)
-+   if (LIBCXX_NEEDS_SITE_CONFIG)
-+     # Install the generated header as __config.
-+     install(FILES ${LIBCXX_BINARY_DIR}/__generated_config
-+-      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}include/c++/v1
-++      DESTINATION ${LIBCXX_INSTALL_HEADER_PREFIX}${CMAKE_INSTALL_INCLUDEDIR}/c++/v1
-+       PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
-+       RENAME __config
-+       COMPONENT ${CXX_HEADER_TARGET})
-+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-+index 31cd24333a5e..a419cef662b0 100644
-+--- a/src/CMakeLists.txt
-++++ b/src/CMakeLists.txt
-+@@ -437,21 +437,21 @@ if (LIBCXX_INSTALL_LIBRARY)
-+     install(TARGETS cxx_shared
-+       ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
-+       LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
-+-      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}bin COMPONENT cxx)
-++      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
-+   endif()
-+ 
-+   if (LIBCXX_INSTALL_STATIC_LIBRARY)
-+     install(TARGETS cxx_static
-+       ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
-+       LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
-+-      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}bin COMPONENT cxx)
-++      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
-+   endif()
-+ 
-+   if(LIBCXX_INSTALL_EXPERIMENTAL_LIBRARY)
-+     install(TARGETS ${LIBCXX_INSTALL_TARGETS} ${experimental_lib}
-+       LIBRARY DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
-+       ARCHIVE DESTINATION ${LIBCXX_INSTALL_PREFIX}${LIBCXX_INSTALL_LIBRARY_DIR} COMPONENT cxx
-+-      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}bin COMPONENT cxx)
-++      RUNTIME DESTINATION ${LIBCXX_INSTALL_PREFIX}${CMAKE_INSTALL_BINDIR} COMPONENT cxx)
-+   endif()
-+ 
-+   # NOTE: This install command must go after the cxx install command otherwise
-diff --git a/pkgs/development/compilers/llvm/9/libcxxabi/default.nix b/pkgs/development/compilers/llvm/9/libcxxabi/default.nix
-new file mode 100644
-index 000000000000..1f0d7af25e4f
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/9/libcxxabi/default.nix
-@@ -0,0 +1,73 @@
-+{ lib, stdenv, cmake, fetch, libcxx, libunwind, llvm, version
-+, enableShared ? !stdenv.hostPlatform.isStatic
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "libcxxabi";
-+  inherit version;
-+
-+  src = fetch "libcxxabi" "1b4aiaa8cirx52vk2p5kfk57qmbqf1ipb4nqnjhdgqps9jm7iyg8";
-+
-+  outputs = [ "out" "dev" ];
-+
-+  postUnpack = ''
-+    unpackFile ${libcxx.src}
-+    unpackFile ${llvm.src}
-+    cmakeFlags+=" -DLLVM_PATH=$PWD/$(ls -d llvm-*) -DLIBCXXABI_LIBCXX_PATH=$PWD/$(ls -d libcxx-*)"
-+  '' + lib.optionalString stdenv.isDarwin ''
-+    export TRIPLE=x86_64-apple-darwin
-+  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
-+    patch -p1 -d $(ls -d libcxx-*) -i ${../../libcxx-0001-musl-hacks.patch}
-+  '' + lib.optionalString stdenv.hostPlatform.isWasm ''
-+    patch -p1 -d $(ls -d llvm-*) -i ${./wasm.patch}
-+  '';
-+
-+  patches = [
-+    ./no-threads.patch
-+    ./gnu-install-dirs.patch
-+  ];
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = lib.optional (!stdenv.isDarwin && !stdenv.isFreeBSD && !stdenv.hostPlatform.isWasm) libunwind;
-+
-+  cmakeFlags = lib.optionals (stdenv.hostPlatform.useLLVM or false) [
-+    "-DLLVM_ENABLE_LIBCXX=ON"
-+    "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
-+  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
-+    "-DLIBCXXABI_ENABLE_THREADS=OFF"
-+    "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
-+  ] ++ lib.optionals (!enableShared) [
-+    "-DLIBCXXABI_ENABLE_SHARED=OFF"
-+  ];
-+
-+  installPhase = if stdenv.isDarwin
-+    then ''
-+      for file in lib/*.dylib; do
-+        # this should be done in CMake, but having trouble figuring out
-+        # the magic combination of necessary CMake variables
-+        # if you fancy a try, take a look at
-+        # https://gitlab.kitware.com/cmake/community/-/wikis/doc/cmake/RPATH-handling
-+        install_name_tool -id $out/$file $file
-+      done
-+      make install
-+      install -d 755 $out/include
-+      install -m 644 ../include/*.h $out/include
-+    ''
-+    else ''
-+      install -d -m 755 $out/include $out/lib
-+      install -m 644 lib/libc++abi.a $out/lib
-+      install -m 644 ../include/cxxabi.h $out/include
-+    '' + lib.optionalString enableShared ''
-+      install -m 644 lib/libc++abi.so.1.0 $out/lib
-+      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so
-+      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so.1
-+    '';
-+
-+  meta = {
-+    homepage = "https://libcxxabi.llvm.org/";
-+    description = "A new implementation of low level support for a standard C++ library";
-+    license = with lib.licenses; [ ncsa mit ];
-+    maintainers = with lib.maintainers; [ vlstill ];
-+    platforms = lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/development/compilers/llvm/9/libcxxabi/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/9/libcxxabi/gnu-install-dirs.patch
-new file mode 100644
-index 000000000000..70b41a6ff531
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/9/libcxxabi/gnu-install-dirs.patch
-@@ -0,0 +1,34 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index aa0b124fc3c4..d74373f465c5 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -20,6 +20,8 @@ set(CMAKE_MODULE_PATH
-+ if (CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR OR LIBCXXABI_STANDALONE_BUILD)
-+   project(libcxxabi CXX C)
-+ 
-++  include(GNUInstallDirs)
-++
-+   set(PACKAGE_NAME libcxxabi)
-+   set(PACKAGE_VERSION 9.0.1)
-+   set(PACKAGE_STRING "${PACKAGE_NAME} ${PACKAGE_VERSION}")
-+@@ -181,17 +183,17 @@ string(REGEX MATCH "[0-9]+\\.[0-9]+(\\.[0-9]+)?" CLANG_VERSION
-+ 
-+ if(LLVM_ENABLE_PER_TARGET_RUNTIME_DIR AND NOT APPLE)
-+   set(LIBCXXABI_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
-+-  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
-++  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}/${LLVM_DEFAULT_TARGET_TRIPLE}/c++)
-+   if(LIBCXX_LIBDIR_SUBDIR)
-+     string(APPEND LIBCXXABI_LIBRARY_DIR /${LIBCXXABI_LIBDIR_SUBDIR})
-+     string(APPEND LIBCXXABI_INSTALL_LIBRARY_DIR /${LIBCXXABI_LIBDIR_SUBDIR})
-+   endif()
-+ elseif(LLVM_LIBRARY_OUTPUT_INTDIR)
-+   set(LIBCXXABI_LIBRARY_DIR ${LLVM_LIBRARY_OUTPUT_INTDIR})
-+-  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LIBCXXABI_LIBDIR_SUFFIX})
-++  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX})
-+ else()
-+   set(LIBCXXABI_LIBRARY_DIR ${CMAKE_BINARY_DIR}/lib${LIBCXXABI_LIBDIR_SUFFIX})
-+-  set(LIBCXXABI_INSTALL_LIBRARY_DIR lib${LIBCXXABI_LIBDIR_SUFFIX})
-++  set(LIBCXXABI_INSTALL_LIBRARY_DIR ${CMAKE_INSTALL_LIBDIR}${LIBCXXABI_LIBDIR_SUFFIX})
-+ endif()
-+ 
-+ set(LIBCXXABI_INSTALL_PREFIX "" CACHE STRING "Define libc++abi destination prefix.")
-diff --git a/pkgs/development/compilers/llvm/9/libcxxabi/no-threads.patch b/pkgs/development/compilers/llvm/9/libcxxabi/no-threads.patch
-new file mode 100644
-index 000000000000..787f3e16500e
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/9/libcxxabi/no-threads.patch
-@@ -0,0 +1,12 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 4138acf..41b4763 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -362,6 +362,7 @@ if (NOT LIBCXXABI_ENABLE_THREADS)
-+                         " is also set to ON.")
-+   endif()
-+   add_definitions(-D_LIBCXXABI_HAS_NO_THREADS)
-++  add_definitions(-D_LIBCPP_HAS_NO_THREADS)
-+ endif()
-+ 
-+ if (LIBCXXABI_HAS_EXTERNAL_THREAD_API)
-diff --git a/pkgs/development/compilers/llvm/9/libcxxabi/wasm.patch b/pkgs/development/compilers/llvm/9/libcxxabi/wasm.patch
-new file mode 100644
-index 000000000000..4ebfe46aa813
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/9/libcxxabi/wasm.patch
-@@ -0,0 +1,16 @@
-+diff --git a/cmake/modules/HandleLLVMOptions.cmake b/cmake/modules/HandleLLVMOptions.cmake
-+index 15497d405e0..33f7f18193a 100644
-+--- a/cmake/modules/HandleLLVMOptions.cmake
-++++ b/cmake/modules/HandleLLVMOptions.cmake
-+@@ -127,7 +127,10 @@ else(WIN32)
-+       set(LLVM_HAVE_LINK_VERSION_SCRIPT 1)
-+     endif()
-+   else(FUCHSIA OR UNIX)
-+-    MESSAGE(SEND_ERROR "Unable to determine platform")
-++    if(${CMAKE_SYSTEM_NAME} MATCHES "Wasi")
-++    else()
-++      MESSAGE(SEND_ERROR "Unable to determine platform")
-++    endif()
-+   endif(FUCHSIA OR UNIX)
-+ endif(WIN32)
-+ 
+   # We can choose:
+   libcCrossChooser = name:
+     # libc is hackily often used from the previous stage. This `or`
+@@ -14755,8 +14758,10 @@ in
+     else if name == "newlib" then targetPackages.newlibCross or newlibCross
+     else if name == "musl" then targetPackages.muslCross or muslCross
+     else if name == "msvcrt" then targetPackages.windows.mingw_w64 or windows.mingw_w64
+-    else if stdenv.targetPlatform.useiOSPrebuilt then targetPackages.darwin.iosSdkPkgs.libraries or darwin.iosSdkPkgs.libraries
+-    else if name == "libSystem" then targetPackages.darwin.xcode
++    else if name == "libSystem" then
++      if stdenv.targetPlatform.useiOSPrebuilt
++      then targetPackages.darwin.iosSdkPkgs.libraries or darwin.iosSdkPkgs.libraries
++      else throw "don't yet have a `targetPackages.darwin.LibsystemCross`"
+     else if name == "nblibc" then targetPackages.netbsdCross.libc or netbsdCross.libc
+     else if name == "wasilibc" then targetPackages.wasilibc or wasilibc
+     else if name == "relibc" then targetPackages.relibc or relibc
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index 5275a6f31232..2af799e56460 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -2,6 +2,7 @@
+ , buildPackages, pkgs, targetPackages
+ , pkgsBuildBuild, pkgsBuildHost, pkgsBuildTarget, pkgsHostHost, pkgsTargetTarget
+ , stdenv, splicePackages, newScope
++, preLibcCrossHeaders
+ }:
+ 
+ let
+@@ -52,7 +53,7 @@ impure-cmds // apple-source-releases // {
+   };
+ 
+   binutilsNoLibc = pkgs.wrapBintoolsWith {
+-    libc = null;
++    libc = preLibcCrossHeaders;
+     bintools = self.binutils-unwrapped;
+   };
+ 
