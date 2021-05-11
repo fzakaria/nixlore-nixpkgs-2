@@ -1,24 +1,25 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bomutils: fix darwin build
-Date: Tue, 11 May 2021 15:28:43 +0000
-Message-ID: <122591.rc630283943@nixpkgs.nixlore.dev>
-In-Reply-To: <122591.rc630261342@nixpkgs.nixlore.dev>
-References: <122591@nixpkgs.nixlore.dev> <122591.rc630261342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost-build: fix darwin build
+Date: Tue, 11 May 2021 15:29:12 +0000
+Message-ID: <122581.rc630284381@nixpkgs.nixlore.dev>
+In-Reply-To: <122581.patch.7bafbb9d8592@nixpkgs.nixlore.dev>
+References: <122581@nixpkgs.nixlore.dev> <122581.patch.7bafbb9d8592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122591#discussion_r630283943
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122581#discussion_r630284381
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/bomutils/default.nix b/pkgs/tools/archivers/bomutils/default.nix
-> @@ -13,7 +13,8 @@ stdenv.mkDerivation rec {
->      sha256 = "1i7nhbq1fcbrjwfg64znz8p4l7662f7qz2l6xcvwd5z93dnmgmdr";
+> diff --git a/pkgs/development/tools/boost-build/default.nix b/pkgs/development/tools/boost-build/default.nix
+> @@ -15,6 +15,11 @@ stdenv.mkDerivation rec {
+>      sha256 = "1r4rwlq87ydmsdqrik4ly5iai796qalvw7603mridg2nwcbbnf54";
 >    };
 >  
-> -  makeFlags = [ "PREFIX=$(out)" ];
-> +  makeFlags = [ "PREFIX=$(out)" ]
-> +    ++ lib.optional stdenv.isDarwin "CXX=clang++";
+> +  patches = [
+> +    # Upstream defaults to gcc on darwin, but we use clang.
+> +    ./darwin-default-toolset.patch
+> +  ];
 
-Ah, makes sense. In that case, would it not be beneficial to drop the optional entirely, and just apply it everywhere?
+Do we want to use gcc instead to build it?
