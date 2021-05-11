@@ -1,46 +1,192 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firmware-linux-nonfree: 2021-03-15 -> 2021-05-11
-Date: Tue, 11 May 2021 13:44:29 +0000
-Message-ID: <122583.patch.9380cb337c73@nixpkgs.nixlore.dev>
-In-Reply-To: <122583@nixpkgs.nixlore.dev>
-References: <122583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Quick patches
+Date: Tue, 11 May 2021 13:46:14 +0000
+Message-ID: <122578.c838503795@nixpkgs.nixlore.dev>
+In-Reply-To: <122578@nixpkgs.nixlore.dev>
+References: <122578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122583/commits/9380cb337c73af4c630e7d6896eec0168aee281f
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122578#issuecomment-838503795
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/firmware/firmware-linux-nonfree/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 122578` at 0d2bd739 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
-index b66c4e73084f..a54454885345 100644
---- a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
-+++ b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "firmware-linux-nonfree";
--  version = "2021-03-15";
-+  version = "2021-05-11";
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git";
-     rev = "refs/tags/" + lib.replaceStrings ["-"] [""] version;
--    sha256 = "sha256-BnYqveVFJk/tVYgYuggXgYGcUCZT9iPkCQIi48FOTWc=";
-+    sha256 = "015hajf3mq8dv2hw5wsyvi34zdqiwxp9p5dwdp8nrk4r9z5ysqxw";
-   };
- 
-   installFlags = [ "DESTDIR=$(out)" ];
-@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation rec {
- 
-   outputHashMode = "recursive";
-   outputHashAlgo = "sha256";
--  outputHash = "sha256-TzAMGj7IDhzXcFhHAd15aZvAqyN+OKlJTkIhVGoTkIs=";
-+  outputHash = "034bwbl616vzl7lhcbvyz9dzmpzwi12vca3r5mszdxqh3z3s1g6a";
- 
-   meta = with lib; {
-     description = "Binary firmware collection packaged by kernel.org";
+  397 packages marked as broken and skipped:
+
+- aldor
+- aqemu
+- avxsynth
+- beret
+- blastem
+- clickshare-csc1
+- dockbarx
+- epsxe
+- fakenes
+- ffmpeg_2
+- ...
+
+  2 packages failed to build:
+
+- appleseed <https://gist.github.com/22f1cee041480c09191a52d217d13b3d>
+- skribilo <https://gist.github.com/48c91e0e90a35d4ac69295c865314b4d>
+
+  2957 packages skipped due to time constraints:
+
+- CHOWTapeModel
+- DisnixWebService
+- EmptyEpsilon
+- MIDIVisualizer
+- MMA
+- SDL2_gfx
+- SDL2_mixer
+- SDL2_net
+- SDL_Pango
+- SDL_gfx
+- ...
+
+  32 packages built successfully:
+
+- SDL
+- SDL2
+- SDL2_image
+- SDL2_ttf
+- SDL_image
+- SDL_ttf
+- autogen
+- chromaprint
+- eterm
+- ffmpeg (ffmpeg_4)
+- fluidsynth
+- gst_all_1.gst-libav
+- guile (guile_2_2)
+- guile-lib
+- guile-reader
+- guile_1_8
+- icewm
+- kakounePlugins.kakoune-rainbow
+- libbs2b
+- libcanberra-gtk3
+- libjack2
+- libmikmod
+- libpulseaudio (libpulseaudio-vanilla)
+- libsamplerate
+- libsndfile
+- lilv
+- lv2
+- openal (openalSoft)
+- sbc
+- slibGuile
+- sratom
+- twolame
+
+  3 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+libtool is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/interpreters/guile/2.0.nix:40:3:
+```
+   |
+40 |   buildInputs = [ readline libtool libunistring libffi ];
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+libtool is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/interpreters/guile/1.8.nix:47:3:
+```
+   |
+47 |   buildInputs = [
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+libtool is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/interpreters/guile/default.nix:40:3:
+```
+   |
+40 |   buildInputs = [ readline libtool libunistring libffi ];
+   |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 122578` at b4569ffe run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  411 packages marked as broken and skipped:
+
+- ams-lv2
+- aqemu
+- artyFX
+- avxsynth
+- beret
+- betaflight-configurator
+- blastem
+- bless
+- devede
+- dockbarx
+- ...
+
+  2 packages failed to build:
+
+- appleseed <https://gist.github.com/fd0fad667ea6d872389b90ec7663924c>
+- skribilo <https://gist.github.com/5e80780da58b6ecc006566a11f0101cf>
+
+  2134 packages skipped due to time constraints:
+
+- CHOWTapeModel
+- EmptyEpsilon
+- MIDIVisualizer
+- MMA
+- SDL2_gfx
+- SDL2_mixer
+- SDL2_net
+- SDL_Pango
+- SDL_gfx
+- SDL_gpu
+- ...
+
+  31 packages built successfully:
+
+- SDL
+- SDL2
+- SDL2_image
+- SDL2_ttf
+- SDL_image
+- SDL_ttf
+- aubio
+- autogen
+- eterm
+- fluidsynth
+- guile (guile_2_2)
+- guile-lib
+- guile-reader
+- guile_1_8
+- guile_2_0
+- icewm
+- libao
+- libbs2b
+- libcanberra-gtk3
+- libjack2
+- libmikmod
+- libpulseaudio (libpulseaudio-vanilla)
+- libsamplerate
+- libsndfile
+- lilv
+- lv2
+- openal (openalSoft)
+- qrencode
+- sbc
+- sratom
+- twolame
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
