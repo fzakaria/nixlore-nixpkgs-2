@@ -1,53 +1,62 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] kwin: add optional dependencies
-Date: Tue, 11 May 2021 17:18:23 +0000
-Message-ID: <122609.patch.2df0eaf41b00@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] plasma-desktop: add optional dependencies
+Date: Tue, 11 May 2021 17:18:24 +0000
+Message-ID: <122609.patch.e1ba6e312b84@nixpkgs.nixlore.dev>
 In-Reply-To: <122609@nixpkgs.nixlore.dev>
 References: <122609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122609/commits/2df0eaf41b00d60378e1e28da27dad3b8257b4c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122609/commits/e1ba6e312b84ff03001e8a78ed0a107649caf030
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/kwin/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ .../plasma-5/plasma-desktop/default.nix       | 24 ++++++++++---------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/kwin/default.nix b/pkgs/desktops/plasma-5/kwin/default.nix
-index d1e3790a983f..e6e49a591810 100644
---- a/pkgs/desktops/plasma-5/kwin/default.nix
-+++ b/pkgs/desktops/plasma-5/kwin/default.nix
-@@ -2,8 +2,8 @@
-   mkDerivation, lib, fetchpatch,
-   extra-cmake-modules, kdoctools,
+diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
+index a07a50f04927..e6b161a07232 100644
+--- a/pkgs/desktops/plasma-5/plasma-desktop/default.nix
++++ b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
+@@ -6,13 +6,14 @@
+   libxkbfile, xf86inputevdev, xf86inputsynaptics, xinput, xkeyboard_config,
+   xorgserver, util-linux,
  
--  epoxy,libICE, libSM, libinput, libxkbcommon, udev, wayland, xcb-util-cursor,
--  xwayland,
-+  epoxy, lcms2, libICE, libSM, libcap, libdrm, libinput, libxkbcommon, mesa,
-+  pipewire, udev, wayland, xcb-util-cursor, xwayland,
+-  qtdeclarative, qtquickcontrols, qtquickcontrols2, qtsvg, qtx11extras,
++  accounts-qt, qtdeclarative, qtquickcontrols, qtquickcontrols2, qtsvg,
++  qtx11extras,
  
-   qtdeclarative, qtmultimedia, qtquickcontrols2, qtscript, qtsensors,
-   qtvirtualkeyboard, qtx11extras,
-@@ -13,7 +13,6 @@
-   kiconthemes, kidletime, kinit, kio, knewstuff, knotifications, kpackage,
-   krunner, kscreenlocker, kservice, kwayland, kwayland-server, kwidgetsaddons,
-   kwindowsystem, kxmlgui, plasma-framework,
--  libcap, libdrm, mesa, pipewire
+-  attica, baloo, kactivities, kactivities-stats, kauth, kcmutils, kdbusaddons,
+-  kdeclarative, kded, kdelibs4support, kemoticons, kglobalaccel, ki18n,
+-  kitemmodels, knewstuff, knotifications, knotifyconfig, kpeople, krunner,
+-  kscreenlocker, ksysguard, kwallet, kwin, phonon, plasma-framework,
+-  plasma-workspace, qqc2-desktop-style, xf86inputlibinput
++  attica, baloo, kaccounts-integration, kactivities, kactivities-stats, kauth,
++  kcmutils, kdbusaddons, kdeclarative, kded, kdelibs4support, kemoticons,
++  kglobalaccel, ki18n, kitemmodels, knewstuff, knotifications, knotifyconfig,
++  kpeople, krunner, kscreenlocker, ksysguard, kwallet, kwin, phonon,
++  plasma-framework, plasma-workspace, qqc2-desktop-style, xf86inputlibinput
  }:
  
- # TODO (ttuegel): investigate qmlplugindump failure
-@@ -22,9 +21,8 @@ mkDerivation {
-   name = "kwin";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    epoxy libICE libSM libinput libxkbcommon udev wayland xcb-util-cursor
--    xwayland
--    libcap libdrm mesa pipewire
-+    epoxy lcms2 libICE libSM libcap libdrm libinput libxkbcommon mesa pipewire
-+    udev wayland xcb-util-cursor xwayland
+ mkDerivation {
+@@ -22,12 +23,13 @@ mkDerivation {
+     boost fontconfig ibus libcanberra_kde libpulseaudio libXcursor libXft xorgserver
+     libxkbfile phonon xf86inputevdev xf86inputsynaptics xinput xkeyboard_config
  
-     qtdeclarative qtmultimedia qtquickcontrols2 qtscript qtsensors
-     qtvirtualkeyboard qtx11extras
+-    qtdeclarative qtquickcontrols qtquickcontrols2 qtsvg qtx11extras
++    accounts-qt qtdeclarative qtquickcontrols qtquickcontrols2 qtsvg qtx11extras
+ 
+-    attica baloo kactivities kactivities-stats kauth kcmutils kdbusaddons
+-    kdeclarative kded kdelibs4support kemoticons kglobalaccel ki18n kitemmodels
+-    knewstuff knotifications knotifyconfig kpeople krunner kscreenlocker
+-    ksysguard kwallet kwin plasma-framework plasma-workspace qqc2-desktop-style
++    attica baloo kaccounts-integration kactivities kactivities-stats kauth
++    kcmutils kdbusaddons kdeclarative kded kdelibs4support kemoticons
++    kglobalaccel ki18n kitemmodels knewstuff knotifications knotifyconfig
++    kpeople krunner kscreenlocker ksysguard kwallet kwin plasma-framework
++    plasma-workspace qqc2-desktop-style
+   ];
+ 
+   patches = [
