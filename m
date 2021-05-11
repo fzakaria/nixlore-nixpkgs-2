@@ -1,19 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.20.6+k3s1 -> 1.21.0+k3s1
-Date: Tue, 11 May 2021 09:02:15 +0000
-Message-ID: <122514.rc629985065@nixpkgs.nixlore.dev>
-In-Reply-To: <122514.rc629977798@nixpkgs.nixlore.dev>
-References: <122514@nixpkgs.nixlore.dev> <122514.rc629977798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm*Packages: fix output selection (lib.get*)
+Date: Tue, 11 May 2021 09:03:45 +0000
+Message-ID: <122554.c838115783@nixpkgs.nixlore.dev>
+In-Reply-To: <122554@nixpkgs.nixlore.dev>
+References: <122554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122514#discussion_r629985065
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122554#issuecomment-838115783
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
-> @@ -137,6 +138,10 @@ let
->      nativeBuildInputs = [ git pkg-config ];
+It's fallout from PR #111487.
 
-It builds without `git`. Removed it.
+Well, maybe the old generic logic around `lib.get*` could be improved, but I would certainly avoid trying to do that for 21.05.  If I remember right, this arose once upon a time, when multiple outputs were being introduced.  There was a desire for `nix-env` (and similar others like `buildEnv`) to choose some outputs for each package **unless** the user explicitly specified they want a particular output.  And that's how we ended up with the output selections _everywhere_ working like this: if you select output once, further calls to `lib.get*` won't change that choice.
