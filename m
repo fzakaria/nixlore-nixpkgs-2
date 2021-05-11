@@ -1,17 +1,18 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fastapi: fix build
-Date: Tue, 11 May 2021 17:56:45 +0000
-Message-ID: <122457.r657044660@nixpkgs.nixlore.dev>
-In-Reply-To: <122457@nixpkgs.nixlore.dev>
-References: <122457@nixpkgs.nixlore.dev>
+Subject: Re: Unable to Build Qt5 Project
+Date: Tue, 11 May 2021 18:09:14 +0000
+Message-ID: <122444.c838931447@nixpkgs.nixlore.dev>
+In-Reply-To: <122444@nixpkgs.nixlore.dev>
+References: <122444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122457#pullrequestreview-657044660
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122444#issuecomment-838931447
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: costrouc <costrouc@users.noreply.github.com>
+Can you:
+* uninstall all compilation-related packages from your profile (ie cmake, qt, pkg-config, gcc etc)
+* retry compiling inside `nix-shell -p cmake qt5full pkg-config anything_you-might_want`
+* provide more concrete reproduction steps by providing example code and actual commands you ran
