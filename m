@@ -1,31 +1,63 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] dpdk: 20.05 -> 21.02
-Date: Tue, 11 May 2021 14:03:32 +0000
-Message-ID: <122588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] dpdk: 20.05 -> 21.02
+Date: Tue, 11 May 2021 14:03:33 +0000
+Message-ID: <122588.patch.a443ea7d0142@nixpkgs.nixlore.dev>
+In-Reply-To: <122588@nixpkgs.nixlore.dev>
+References: <122588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122588/commits/a443ea7d0142ac3f8c27a40a3dcc5723cb49d62e
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122588
-base-commit: b15dddd9e1101fb8e2eae3a68faabf8a73dc6d5b
+ pkgs/os-specific/linux/dpdk/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+index e71da643bb42..f974dc8eb1c7 100644
+--- a/pkgs/os-specific/linux/dpdk/default.nix
++++ b/pkgs/os-specific/linux/dpdk/default.nix
+@@ -8,14 +8,14 @@
+ 
+ let
+   mod = kernel != null;
+-
++  dpdkVersion = "21.02";
+ in stdenv.mkDerivation rec {
+-  name = "dpdk-${version}" + lib.optionalString mod "-${kernel.version}";
+-  version = "20.05";
++  pname = "dpdk";
++  version = "${dpdkVersion}" + lib.optionalString mod "-${kernel.version}";
+ 
+   src = fetchurl {
+-    url = "https://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
+-    sha256 = "0h0xv2zwb91b9n29afg5ihn06a8q28in64hag2f112kc19f79jj8";
++    url = "https://fast.dpdk.org/rel/dpdk-${dpdkVersion}.tar.xz";
++    sha256 = "sha256-CZJKKoJVGqKZeKNoYYT4oQX1L1ZAsb4of1QLLJHpSJs==";
+   };
+ 
+   nativeBuildInputs = [
+@@ -25,6 +25,7 @@ in stdenv.mkDerivation rec {
+     pkg-config
+     python3
+     python3.pkgs.sphinx
++    python3.pkgs.pyelftools
+   ];
+   buildInputs = [
+     jansson
+@@ -42,9 +43,12 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   mesonFlags = [
++    "-Dtests=false"
+     "-Denable_docs=true"
+     "-Denable_kmods=${lib.boolToString mod}"
+   ]
++  # kni kernel driver is currently not compatble with 5.11
++  ++ lib.optional (mod && kernel.kernelOlder "5.11") "-Ddisable_drivers=kni"
+   ++ lib.optional (!shared) "-Ddefault_library=static"
+   ++ lib.optional stdenv.isx86_64 "-Dmachine=nehalem"
+   ++ lib.optional mod "-Dkernel_dir=${placeholder "kmod"}/lib/modules/${kernel.modDirVersion}";
