@@ -1,15 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.14.1 -> 1.14.2
-Date: Tue, 11 May 2021 12:53:58 +0000
-Message-ID: <122328.c838422348@nixpkgs.nixlore.dev>
-In-Reply-To: <122328@nixpkgs.nixlore.dev>
-References: <122328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-make: 0.32.17 -> 0.33.0
+Date: Tue, 11 May 2021 12:54:14 +0000
+Message-ID: <122519.merged.1620737654@nixpkgs.nixlore.dev>
+In-Reply-To: <122519@nixpkgs.nixlore.dev>
+References: <122519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122328#issuecomment-838422348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122519
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ported to stable as 6e83cfb005c6281ab10e908f6386fe1499b67feb.
+Merged into master as d40c505e1da58a499f733876e57dcddb44222e9e.
