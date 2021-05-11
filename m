@@ -1,31 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyright: also add to all-packages for better visibility
-Date: Tue, 11 May 2021 04:58:26 +0000
-Message-ID: <122533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyright: also add to all-packages for better visibility
+Date: Tue, 11 May 2021 04:58:27 +0000
+Message-ID: <122533.patch.7443049b93b6@nixpkgs.nixlore.dev>
+In-Reply-To: <122533@nixpkgs.nixlore.dev>
+References: <122533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122533/commits/7443049b93b6ca4c96c9ba1d610a6de3d2b4ca26
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122533
-base-commit: f93d83d21b6a2d485006c4832f4850545ab7824e
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5ac694822162..be1d8ff31b50 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25083,6 +25083,8 @@ in
+ 
+   ptex = callPackage ../development/libraries/ptex {};
+ 
++  pyright = nodePackages.pyright;
++
+   qbec = callPackage ../applications/networking/cluster/qbec { };
+ 
+   qemacs = callPackage ../applications/editors/qemacs { };
