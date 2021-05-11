@@ -1,27 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11_legacy304: remove
-Date: Tue, 11 May 2021 06:43:38 +0000
-Message-ID: <122540.rc629887959@nixpkgs.nixlore.dev>
-In-Reply-To: <122540.patch.0f0660d8ef5d@nixpkgs.nixlore.dev>
-References: <122540@nixpkgs.nixlore.dev> <122540.patch.0f0660d8ef5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minikube: 1.19.0 -> 1.20.0
+Date: Tue, 11 May 2021 06:48:21 +0000
+Message-ID: <122541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122540#discussion_r629887959
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122541
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-> @@ -73,32 +64,4 @@ rec {
-> [...]
-> -    persistencedSha256 = null;
-> -    useGLVND = false;
-> -    useProfiles = false;
-> -    settings32Bit = true;
-> -
-> -    prePatch = let
-> -      debPatches = fetchurl {
-> -        url = "mirror://debian/pool/non-free/n/nvidia-graphics-drivers-legacy-304xx/"
+https://github.com/kubernetes/minikube/releases/tag/v1.20.0
 
-This url also no longer exists.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122541
+base-commit: fa10f148d5886710d3d7ef723672041c705f42df
