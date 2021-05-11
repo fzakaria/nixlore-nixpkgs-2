@@ -1,24 +1,29 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "diogox" <diogox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 1.3.1 -> 1.4.0
-Date: Tue, 11 May 2021 13:48:41 +0000
-Message-ID: <122571.rc630184730@nixpkgs.nixlore.dev>
-In-Reply-To: <122571.patch.38f289db3308@nixpkgs.nixlore.dev>
-References: <122571@nixpkgs.nixlore.dev> <122571.patch.38f289db3308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] evans: init at 0.9.3
+Date: Tue, 11 May 2021 13:48:42 +0000
+Message-ID: <122584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122571#discussion_r630184730
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122584
+X-GitHub-Login: diogox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-> @@ -7,30 +7,36 @@
->  , libiconv
->  , zlib
->  , Security
-> +, oniguruma
-> +, pkg-config
-> +, libgit2
+###### Things done
 
-Would be nice if this could be kept in order: lib -> stdenv -> library functions -> nativeBuildInputs -> buildInputs.
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122584
+base-commit: dac4b0ad97b03b8ec6c0ad9e385ef740b4482cc2
