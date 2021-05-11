@@ -1,15 +1,21 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland: fix build on darwin
-Date: Tue, 11 May 2021 10:20:04 +0000
-Message-ID: <122475.c838220668@nixpkgs.nixlore.dev>
-In-Reply-To: <122475@nixpkgs.nixlore.dev>
-References: <122475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang: 23.3.2 -> 23.3.4
+Date: Tue, 11 May 2021 10:23:36 +0000
+Message-ID: <122536.c838225471@nixpkgs.nixlore.dev>
+In-Reply-To: <122536@nixpkgs.nixlore.dev>
+References: <122536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122475#issuecomment-838220668
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122536#issuecomment-838225471
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stephank yes, I've just moved it for you (requires rebasing onto `git merge-base origin/staging origin/master` to prevent CI from "spamming" people when switching the base branch on GH).
+@gleber Thanks for testing this!
+I don't see anything in the changelog that would signify something like that.
+I'm on elixir 1.11.4 and I don't have that behavior (on macos).
+Perhaps your version of nixpkgs is a little old? The default 1.11 version should be 1.11.4
+there has been some bug fixes brought to 1.11.2, maybe that is related?
+https://github.com/elixir-lang/elixir/blob/v1.11/CHANGELOG.md
+Could you update nixpkgs and try again with 1.11.4 ?
