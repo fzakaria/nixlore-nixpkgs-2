@@ -1,27 +1,25 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.relation-algebra: init
-Date: Tue, 11 May 2021 12:41:15 +0000
-Message-ID: <122362.rc630129104@nixpkgs.nixlore.dev>
-In-Reply-To: <122362.rc629355999@nixpkgs.nixlore.dev>
-References: <122362@nixpkgs.nixlore.dev> <122362.rc629355999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bochs: Fix compilation [ZHF]
+Date: Tue, 11 May 2021 12:42:56 +0000
+Message-ID: <122453.rc630130420@nixpkgs.nixlore.dev>
+In-Reply-To: <122453.patch.8fe0744dd152@nixpkgs.nixlore.dev>
+References: <122453@nixpkgs.nixlore.dev> <122453.patch.8fe0744dd152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122362#discussion_r630129104
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122453#discussion_r630130420
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/aac-tactics/default.nix b/pkgs/development/coq-modules/aac-tactics/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  defaultVersion = with versions; switch coq.coq-version [
-> +    { case = "8.13"; out = "8.13.0"; }
-> +    { case = "8.12"; out = "8.12.0"; }
-> +    { case = "8.11"; out = "8.11.0"; }
-> +    { case = "8.10"; out = "8.10.0"; }
-> +    { case = "8.9"; out = "8.9.0"; }
-> +    { case = "8.8"; out = "8.8.0"; }
-> +    { case = "8.6"; out = "8.6.0"; }
+> diff --git a/pkgs/applications/virtualization/bochs/default.nix b/pkgs/applications/virtualization/bochs/default.nix
+> @@ -26,7 +26,11 @@ stdenv.mkDerivation rec {
+>      sha256 = "0ql8q6y1k356li1g9gbvl21448mlxphxxi6kjb2b3pxvzd0pp2b3";
+>    };
+>  
+> -  patches = [ ./bochs-2.6.11-glibc-2.26.patch ./fix-build-smp.patch ];
+> +  patches = [
 
-Ok, version `8.6.1` seems to work with Coq `8.6`.
+According to our beloved bots, we need to put explicit comments.
+
+Just add ```Self-explanatory``` to them.
