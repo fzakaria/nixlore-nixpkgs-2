@@ -1,35 +1,44 @@
-From: "legendofmiracles" <legendofmiracles@protonmail.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.behave: disable tests
-Date: Tue, 11 May 2021 12:33:10 +0000
-Message-ID: <122577.patch.e34fbefba356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.behave: disable tests
+Date: Tue, 11 May 2021 12:36:07 +0000
+Message-ID: <122577.c838398662@nixpkgs.nixlore.dev>
 In-Reply-To: <122577@nixpkgs.nixlore.dev>
 References: <122577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122577/commits/e34fbefba356e1e3d0066ccfdc21b2cf2137ee9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122577#issuecomment-838398662
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/behave/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Copy paste of the test that was failing:
+```
+FAILURE in step 'the file "test_results/TESTS-bob.xml" should contain' (issue.features/issue0330.feature:82):
+Assertion Failed:
+Expected: a string containing '<testsuite errors="0" failures="0" name="bob.Bob" skipped="1" tests="1" time="0.0">'
+     but: was '<testsuite name="bob.Bob" tests="1" errors="0" failures="0" skipped="1" time="0.0"><testcase classname="bob.Bob" name="Bob1" status="skipped" time="0"><skipped /><system-out>\n<![CDATA[\n@scenario.begin\nScenario: Bob1\nGiven another step passes ... skipped in 0.000s\n@scenario.end\n--------------------------------------------------------------------------------\n]]>\n</system-out></testcase></testsuite>'
 
-diff --git a/pkgs/development/python-modules/behave/default.nix b/pkgs/development/python-modules/behave/default.nix
-index 43c74fc95716..1198f034d00a 100644
---- a/pkgs/development/python-modules/behave/default.nix
-+++ b/pkgs/development/python-modules/behave/default.nix
-@@ -17,6 +17,12 @@ buildPythonApplication rec {
-   };
- 
-   checkInputs = [ pytestCheckHook mock pathpy pyhamcrest pytest-html ];
+Captured stdout:
+DIFF (+ ACTUAL, - EXPECTED):
+- <testsuite errors="0" failures="0" name="bob.Bob" skipped="1" tests="1" time="0.0">
++ <testsuite name="bob.Bob" tests="1" errors="0" failures="0" skipped="1" time="0.0"><testcase classname="bob.Bob" name="Bob1" status="skipped" time="0"><skipped /><system-out>
++ <![CDATA[
++ @scenario.begin
++   Scenario: Bob1
++     Given another step passes ... skipped in 0.000s
 +
-+  # upstream tests are failing, so instead we only check if we can import it
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "behave" ];
-+
-   buildInputs = [ glibcLocales ];
-   propagatedBuildInputs = [ colorama cucumber-tag-expressions parse parse-type six ];
- 
++ @scenario.end
++ --------------------------------------------------------------------------------
++ ]]>
++ </system-out></testcase></testsuite>
+--------------------------------------------------------------------------------
+
+
+Failing scenarios:
+  issue.features/issue0330.feature:74  Junit report for skipped feature is created with --show-skipped
+
+67 features passed, 2 failed, 1 skipped, 26 untested
+173 scenarios passed, 1 failed, 1 skipped, 63 untested
+841 steps passed, 1 failed, 6 skipped, 0 undefined, 376 untested
+```
