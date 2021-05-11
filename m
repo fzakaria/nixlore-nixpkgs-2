@@ -1,141 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.behave: disable tests
-Date: Tue, 11 May 2021 12:57:14 +0000
-Message-ID: <122577.c838427252@nixpkgs.nixlore.dev>
-In-Reply-To: <122577@nixpkgs.nixlore.dev>
-References: <122577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aioasuswrt: 1.3.3 -> 1.3.4
+Date: Tue, 11 May 2021 13:02:10 +0000
+Message-ID: <122579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122577#issuecomment-838427252
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122579
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122577` at 3da66069 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 1.3.4
 
-  1 package failed to build:
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/50414
+- Target Home Assistant release: current, only dependency update no changes
 
-- nrfutil <https://gist.github.com/04a550c9e3a91106fa0e6ba375e1cd3c>
+###### Things done
 
-  4 packages built successfully:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python38Packages.behave
-- python38Packages.python-docx
-- python39Packages.behave
-- python39Packages.python-docx
-
-  5 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `mock`.
-Near pkgs/development/python-modules/behave/default.nix:3:20:
-```
-  |
-3 | , pytestCheckHook, mock, pathpy, pyhamcrest, pytest-html
-  |                    ^
-```
-- warning: unused-argument
-
-Unused argument: `pytest-html`.
-Near pkgs/development/python-modules/behave/default.nix:3:46:
-```
-  |
-3 | , pytestCheckHook, mock, pathpy, pyhamcrest, pytest-html
-  |                                              ^
-```
-- warning: unused-argument
-
-Unused argument: `pyhamcrest`.
-Near pkgs/development/python-modules/behave/default.nix:3:34:
-```
-  |
-3 | , pytestCheckHook, mock, pathpy, pyhamcrest, pytest-html
-  |                                  ^
-```
-- warning: unused-argument
-
-Unused argument: `pathpy`.
-Near pkgs/development/python-modules/behave/default.nix:3:26:
-```
-  |
-3 | , pytestCheckHook, mock, pathpy, pyhamcrest, pytest-html
-  |                          ^
-```
-- warning: unused-argument
-
-Unused argument: `pytestCheckHook`.
-Near pkgs/development/python-modules/behave/default.nix:3:3:
-```
-  |
-3 | , pytestCheckHook, mock, pathpy, pyhamcrest, pytest-html
-  |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 122577` at 3da66069 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- nrfutil <https://gist.github.com/fceef6430fee95ac5e9b944610712547>
-
-  4 packages built successfully:
-
-- python38Packages.behave
-- python38Packages.python-docx
-- python39Packages.behave
-- python39Packages.python-docx
-
-  5 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `pytestCheckHook`.
-Near pkgs/development/python-modules/behave/default.nix:3:3:
-```
-  |
-3 | , pytestCheckHook, mock, pathpy, pyhamcrest, pytest-html
-  |   ^
-```
-- warning: unused-argument
-
-Unused argument: `mock`.
-Near pkgs/development/python-modules/behave/default.nix:3:20:
-```
-  |
-3 | , pytestCheckHook, mock, pathpy, pyhamcrest, pytest-html
-  |                    ^
-```
-- warning: unused-argument
-
-Unused argument: `pyhamcrest`.
-Near pkgs/development/python-modules/behave/default.nix:3:34:
-```
-  |
-3 | , pytestCheckHook, mock, pathpy, pyhamcrest, pytest-html
-  |                                  ^
-```
-- warning: unused-argument
-
-Unused argument: `pytest-html`.
-Near pkgs/development/python-modules/behave/default.nix:3:46:
-```
-  |
-3 | , pytestCheckHook, mock, pathpy, pyhamcrest, pytest-html
-  |                                              ^
-```
-- warning: unused-argument
-
-Unused argument: `pathpy`.
-Near pkgs/development/python-modules/behave/default.nix:3:26:
-```
-  |
-3 | , pytestCheckHook, mock, pathpy, pyhamcrest, pytest-html
-  |                          ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122579
+base-commit: d40c505e1da58a499f733876e57dcddb44222e9e
