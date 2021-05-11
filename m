@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dendrite: use umask and chmod to protect configuration
-Date: Tue, 11 May 2021 10:09:44 +0000
-Message-ID: <121728.c838207099@nixpkgs.nixlore.dev>
-In-Reply-To: <121728@nixpkgs.nixlore.dev>
-References: <121728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio: set version to a valid datetime string
+Date: Tue, 11 May 2021 10:14:23 +0000
+Message-ID: <121786.c838213071@nixpkgs.nixlore.dev>
+In-Reply-To: <121786@nixpkgs.nixlore.dev>
+References: <121786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121728#issuecomment-838207099
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121786#issuecomment-838213071
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should use `preStart` after all since we should be able to use `envsubst` there.
+Adding the following to the bottom of your commit would be appreciated but not required 🙂
+
+`Co-authored-by: 06kellyjac <dev@j-k.io>`
+
+https://docs.github.com/en/github/committing-changes-to-your-project/creating-a-commit-with-multiple-authors
