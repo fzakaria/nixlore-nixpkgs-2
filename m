@@ -1,41 +1,19 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "dlesl" <dlesl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/29] prometheus-bind-exporter: fix options for new version
-Date: Tue, 11 May 2021 20:57:48 +0000
-Message-ID: <122637.patch.b2956ce654d7@nixpkgs.nixlore.dev>
-In-Reply-To: <122637@nixpkgs.nixlore.dev>
-References: <122637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rebar3-nix: init at 0.1.0
+Date: Tue, 11 May 2021 20:57:49 +0000
+Message-ID: <122632.c839161896@nixpkgs.nixlore.dev>
+In-Reply-To: <122632@nixpkgs.nixlore.dev>
+References: <122632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122637/commits/b2956ce654d741d66d3e2d3e7a8ef7897e80c182
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122632#issuecomment-839161896
+X-GitHub-Login: dlesl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../monitoring/prometheus/exporters/bind.nix         | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+More context at #119452. This is a rebar3 plugin that can generate nix expressions for `rebar3` projects. It is also intended to replace the [rebar3 bootstrap script](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/build-managers/rebar3/rebar3-nix-bootstrap) (but before making that change there's an alternative approach I'd like to investigate in #122633).
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/bind.nix b/nixos/modules/services/monitoring/prometheus/exporters/bind.nix
-index 972632b5a24a..16c2920751d9 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/bind.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/bind.nix
-@@ -41,12 +41,12 @@ in
-     serviceConfig = {
-       ExecStart = ''
-         ${pkgs.prometheus-bind-exporter}/bin/bind_exporter \
--          -web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
--          -bind.pid-file /var/run/named/named.pid \
--          -bind.timeout ${toString cfg.bindTimeout} \
--          -bind.stats-url ${cfg.bindURI} \
--          -bind.stats-version ${cfg.bindVersion} \
--          -bind.stats-groups ${concatStringsSep "," cfg.bindGroups} \
-+          --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
-+          --bind.pid-file /var/run/named/named.pid \
-+          --bind.timeout ${toString cfg.bindTimeout} \
-+          --bind.stats-url ${cfg.bindURI} \
-+          --bind.stats-version ${cfg.bindVersion} \
-+          --bind.stats-groups ${concatStringsSep "," cfg.bindGroups} \
-           ${concatStringsSep " \\\n  " cfg.extraFlags}
-       '';
-     };
+Before merging we should tag `rebar3_nix` and give it a version number, @gleber would 0.1.0 be OK with you?
+
+As an example of how it can be used I've included an `updateScript` for rebar3.
