@@ -1,40 +1,71 @@
 From: "Adrian Gierakowski" <agierakowski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] flatten_references_graph: fix typo egdes => edges
-Date: Tue, 11 May 2021 17:15:09 +0000
-Message-ID: <122608.patch.88bdfb156538@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] build-support/docker: use runCommand in make-layers.nix
+Date: Tue, 11 May 2021 17:15:10 +0000
+Message-ID: <122608.patch.266283bec3ae@nixpkgs.nixlore.dev>
 In-Reply-To: <122608@nixpkgs.nixlore.dev>
 References: <122608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122608/commits/88bdfb156538de8f45e04bafc8152b6faf0ce54b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122608/commits/266283bec3ae3ba1616da7b705c4c133f2ad51a6
 X-GitHub-Login: adrian-gierakowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../src/flatten_references_graph/lib.py                       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/docker/make-layers.nix | 31 +++++++++++++----------
+ 1 file changed, 17 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/lib.py b/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/lib.py
-index bca665379ce0..e3277177f401 100644
---- a/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/lib.py
-+++ b/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/lib.py
-@@ -114,7 +114,7 @@ def subcomponent_multi(graph, vertices, mode="out"):
+diff --git a/pkgs/build-support/docker/make-layers.nix b/pkgs/build-support/docker/make-layers.nix
+index dbb54d738744..0c13673ee7b0 100644
+--- a/pkgs/build-support/docker/make-layers.nix
++++ b/pkgs/build-support/docker/make-layers.nix
+@@ -3,7 +3,7 @@
+   flattenReferencesGraph,
+   lib,
+   jq,
+-  stdenvNoCC,
++  runCommand,
+ }:
+ {
+   closureRoots,
+@@ -16,17 +16,21 @@
+ if closureRoots == [ ] then
+   builtins.toFile "docker-layers-empty" "[]"
+ else
+-  stdenvNoCC.mkDerivation {
+-    name = "docker-layers";
+-    __structuredAttrs = true;
+-    # graph, exclude_paths and pipeline are expected by the
+-    # flatten_references_graph executable.
+-    exportReferencesGraph.graph = closureRoots;
+-    exclude_paths = excludePaths;
+-    inherit pipeline;
+-    # builder cannot refer to derivation outputs
+-    PATH = "${coreutils}/bin:${flattenReferencesGraph}/bin:${jq}/bin";
+-    builder = builtins.toFile "docker-make-layers-builder" ''
++  runCommand "docker-layers"
++    {
++      __structuredAttrs = true;
++      # graph, exclude_paths and pipeline are expected by the
++      # flatten_references_graph executable.
++      exportReferencesGraph.graph = closureRoots;
++      exclude_paths = excludePaths;
++      inherit pipeline;
++      nativeBuildInputs = [
++        coreutils
++        flattenReferencesGraph
++        jq
++      ];
++    }
++    ''
+       . .attrs.sh
  
+       flatten_references_graph_arg=.attrs.json
+@@ -43,5 +47,4 @@ else
  
- @curry
--def egdes_for_reference_graph_node(path_to_size_dict, reference_graph_node):
-+def edges_for_reference_graph_node(path_to_size_dict, reference_graph_node):
-     source = reference_graph_node["path"]
-     return map(
-         lambda x: {"source": source, "target": x},
-@@ -170,7 +170,7 @@ def references_graph_to_igraph(references_graph):
-     return igraph.Graph.DictList(
-         map(vertex_from_reference_graph_node, references_graph),
-         unnest_iterable(map(
--            egdes_for_reference_graph_node(path_to_size_dict),
-+            edges_for_reference_graph_node(path_to_size_dict),
-             references_graph
-         )),
-         directed=True
+       ${lib.optionalString debug "export DEBUG=True"}
+       flatten_references_graph "$flatten_references_graph_arg" > ''${outputs[out]}
+-    '';
+-  }
++    ''
