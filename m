@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.thunar: patch code execution vulnerability
-Date: Tue, 11 May 2021 15:25:51 +0000
-Message-ID: <122384.c838678324@nixpkgs.nixlore.dev>
-In-Reply-To: <122384@nixpkgs.nixlore.dev>
-References: <122384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm*Packages: fix output selection (lib.get*)
+Date: Tue, 11 May 2021 15:27:26 +0000
+Message-ID: <122554.c838680660@nixpkgs.nixlore.dev>
+In-Reply-To: <122554@nixpkgs.nixlore.dev>
+References: <122554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122384#issuecomment-838678324
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122554#issuecomment-838680660
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nvd.nist.gov/vuln/detail/CVE-2021-32563
+@vcunat I think `buildInputs`'s `lib.getDev` is going to be causing the mass rebuild. But clever idea.
 
-> An issue was discovered in Thunar before 4.16.7 and 4.17.x before 4.17.2. When called with a regular file as a command-line argument, it delegates to a different program (based on the file type) without user confirmation. This could be used to achieve code execution.
+It might also help to do `out` and `bin` instead of `out` and `lib`: i.e. just make it a library by default.
