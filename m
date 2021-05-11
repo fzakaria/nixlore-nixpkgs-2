@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/modules: pass specialArgs to modules
-Date: Tue, 11 May 2021 13:43:13 +0000
-Message-ID: <121870.c838499193@nixpkgs.nixlore.dev>
-In-Reply-To: <121870@nixpkgs.nixlore.dev>
-References: <121870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.lark-parser: 0.11.2 -> 0.11.3, python3Packages.cassandra-driver: 3.24.0 -> 3.25.0, pythonPackages.gremlinpython: unbreak
+Date: Tue, 11 May 2021 13:52:23 +0000
+Message-ID: <121719.c838513519@nixpkgs.nixlore.dev>
+In-Reply-To: <121719@nixpkgs.nixlore.dev>
+References: <121719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121870#issuecomment-838499193
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121719#issuecomment-838513519
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: This broke my nixops configuration
-
-```
-nixops deploy -d server --check --include server
-error: anonymous function at .../configuration.nix:1:1 called with unexpected argument 'specialArgs'
-
-       at nixpkgs/lib/modules.nix:312:8:
-
-          311|       # works.
-          312|     in f (args // extraArgs)
-             |        ^
-          313|   else
-(use '--show-trace' to show detailed location information)
-error: evaluation of the deployment specification failed
-make: *** [Makefile:34: sodium] Error 1
-```
+@ofborg build python3.pkgs.cassandra-driver
