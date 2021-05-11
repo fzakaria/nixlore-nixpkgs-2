@@ -1,28 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.behave: disable tests
-Date: Tue, 11 May 2021 15:16:58 +0000
-Message-ID: <122577.rc630273536@nixpkgs.nixlore.dev>
-In-Reply-To: <122577.patch.e34fbefba356@nixpkgs.nixlore.dev>
-References: <122577@nixpkgs.nixlore.dev> <122577.patch.e34fbefba356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tbb: install pkg-config file
+Date: Tue, 11 May 2021 15:17:30 +0000
+Message-ID: <122587.rc630274290@nixpkgs.nixlore.dev>
+In-Reply-To: <122587.patch.d8258b513d6a@nixpkgs.nixlore.dev>
+References: <122587@nixpkgs.nixlore.dev> <122587.patch.d8258b513d6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122577#discussion_r630273536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122587#discussion_r630274290
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/behave/default.nix b/pkgs/development/python-modules/behave/default.nix
-> @@ -16,7 +16,9 @@ buildPythonApplication rec {
->      sha256 = "1ssgixmqlg8sxsyalr83a1970njc2wg3zl8idsmxnsljwacv7qwv";
+> diff --git a/pkgs/development/libraries/tbb/default.nix b/pkgs/development/libraries/tbb/default.nix
+> @@ -1,22 +1,46 @@
+> [...]
+> +    repo = "oneTBB";
+> +    rev = "v${version}";
+> +    sha256 = "prO2O5hd+Wz5iA0vfrqmyHFr0Ptzk64so5KpSpvuKmU=";
 >    };
 >  
-> -  checkInputs = [ pytestCheckHook mock pathpy pyhamcrest pytest-html ];
-> +  # checkInputs = [ pytestCheckHook mock pathpy pyhamcrest pytest-html ];
-> +  doCheck = false;
+> -  nativeBuildInputs = optional stdenv.isDarwin fixDarwinDylibNames;
+> +  patches = [
+> +    (fetchurl {
 
-```suggestion
-  doCheck = false;
-  
-  pythonImportsCheck = [ "behave" ];
-```
+Please use fetchpatch.
