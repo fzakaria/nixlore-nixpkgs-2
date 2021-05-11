@@ -1,103 +1,34 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnonograms: init at 1.4.5
-Date: Tue, 11 May 2021 20:01:24 +0000
-Message-ID: <122625.patch.76db02360aef@nixpkgs.nixlore.dev>
-In-Reply-To: <122625@nixpkgs.nixlore.dev>
-References: <122625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomecast: switch from ffmpeg_3 to ffmpeg
+Date: Tue, 11 May 2021 20:02:08 +0000
+Message-ID: <122626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122625/commits/76db02360aefa00e8cc85df788b8a25ec23dc45e
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122626
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/gnonograms/default.nix | 64 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/games/gnonograms/default.nix
+###### Motivation for this change
+#120705
 
-diff --git a/pkgs/games/gnonograms/default.nix b/pkgs/games/gnonograms/default.nix
-new file mode 100644
-index 000000000000..7a696001a15f
---- /dev/null
-+++ b/pkgs/games/gnonograms/default.nix
-@@ -0,0 +1,64 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, vala
-+, meson
-+, ninja
-+, pkg-config
-+, desktop-file-utils
-+, appstream
-+, python3
-+, shared-mime-info
-+, wrapGAppsHook
-+, gtk3
-+, pantheon
-+, libgee
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gnonograms";
-+  version = "1.4.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "jeremypw";
-+    repo = "gnonograms";
-+    rev = "v${version}";
-+    sha256 = "1ly3inp6dvjrixdysz5hdfwlhbs49ks0lf8062z2iq6gaf8ivkb2";
-+  };
-+
-+  postPatch = ''
-+    patchShebangs meson/post_install.py
-+  '';
-+
-+  nativeBuildInputs = [
-+    vala
-+    meson
-+    ninja
-+    pkg-config
-+    desktop-file-utils
-+    appstream
-+    python3
-+    shared-mime-info
-+    wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-+    gtk3
-+    pantheon.granite
-+    libgee
-+  ];
-+
-+  meta = with lib; {
-+    description = "Nonograms puzzle game";
-+    longDescription = ''
-+      An implementation of the Japanese logic puzzle "Nonograms" written in
-+      Vala, allowing the user to:
-+      * Draw puzzles
-+      * Generate random puzzles of chosen difficulty
-+    '';
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ fgaz ];
-+    homepage = "https://github.com/jeremypw/gnonograms";
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5f632b5fda83..bfe18bf02232 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28743,6 +28743,8 @@ in
- 
-   gmad = callPackage ../games/gmad { };
- 
-+  gnonograms = callPackage ../games/gnonograms { };
-+
-   gnubg = callPackage ../games/gnubg { };
- 
-   gnuchess = callPackage ../games/gnuchess { };
+Tested as still working.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122626
+base-commit: d4a651f448258c5df7b373557348b6f73203595b
