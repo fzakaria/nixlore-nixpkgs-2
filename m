@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helmsman: 3.6.7 -> 3.6.10
-Date: Tue, 11 May 2021 04:57:25 +0000
-Message-ID: <122532.patch.c43de3407909@nixpkgs.nixlore.dev>
-In-Reply-To: <122532@nixpkgs.nixlore.dev>
-References: <122532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyright: also add to all-packages for better visibility
+Date: Tue, 11 May 2021 04:58:26 +0000
+Message-ID: <122533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122532/commits/c43de3407909c488c98d8f5a8eef9f3e290457f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122533
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/helmsman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/helmsman/default.nix b/pkgs/applications/networking/cluster/helmsman/default.nix
-index dc777ad0298c..b223621d1342 100644
---- a/pkgs/applications/networking/cluster/helmsman/default.nix
-+++ b/pkgs/applications/networking/cluster/helmsman/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "helmsman";
--  version = "3.6.7";
-+  version = "3.6.10";
- 
-   src = fetchFromGitHub {
-     owner = "Praqma";
-     repo = "helmsman";
-     rev = "v${version}";
--    sha256 = "sha256-6w2CV6Uj1b8b3vwB933eNHPe1rK+TRyUL++Vy38cKqo=";
-+    sha256 = "sha256-0Epff1NYfZXza27/5RBuICIj2455K31BGFr6PMLkNVE=";
-   };
- 
-   vendorSha256 = "sha256-icX8mOc8g+DhfAjD1pzneLWTXY17lXyAjdPOWAxkHwI=";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122533
+base-commit: f93d83d21b6a2d485006c4832f4850545ab7824e
