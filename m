@@ -1,30 +1,32 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] restore buildMix and its bootstrapper
-Date: Tue, 11 May 2021 00:10:43 +0000
-Message-ID: <122374.rc629760270@nixpkgs.nixlore.dev>
-In-Reply-To: <122374.patch.235df706b63f@nixpkgs.nixlore.dev>
-References: <122374@nixpkgs.nixlore.dev> <122374.patch.235df706b63f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bottom: add missing dependencies when on darwin
+Date: Tue, 11 May 2021 00:13:59 +0000
+Message-ID: <122508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122374#discussion_r629760270
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122508
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +
-> +  bootstrapper = ./mix-bootstrap;
-> +
-> +  pkg = self: stdenv.mkDerivation ( attrs // {
-> +    name = "${name}-${version}";
-> +    inherit version;
-> +
-> +    dontStrip = true;
+###### Motivation for this change
+https://hydra.nixos.org/build/142849916/nixlog/3
 
-If we could find the explanation again I would add a comment here too.
-Somebody was explaining why erlang binaries should never be stripped.
-At least what I remember is that it doesn't do anything, so maybe just adding a comment like
-`Stripping doesn't work on beam binaries`
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122508
+base-commit: e1ce68683f67050af23c3626ced1198d3289e40c
