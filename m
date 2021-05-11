@@ -1,44 +1,29 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "dlesl" <dlesl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: 92.0.4496.0 -> 92.0.4503.0
-Date: Tue, 11 May 2021 21:59:03 +0000
-Message-ID: <122648.patch.ee727dfdb73b@nixpkgs.nixlore.dev>
-In-Reply-To: <122648@nixpkgs.nixlore.dev>
-References: <122648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildRebar3: use `rebar3 bare compile`
+Date: Tue, 11 May 2021 21:59:05 +0000
+Message-ID: <122633.rc630568116@nixpkgs.nixlore.dev>
+In-Reply-To: <122633.rc630560766@nixpkgs.nixlore.dev>
+References: <122633@nixpkgs.nixlore.dev> <122633.rc630560766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122648/commits/ee727dfdb73bc1cf56eb2c15bb8333ccd163a740
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122633#discussion_r630568116
+X-GitHub-Login: dlesl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/beam-modules/build-rebar3.nix b/pkgs/development/beam-modules/build-rebar3.nix
+> @@ -52,29 +49,19 @@ let
+> [...]
+> -      runHook postConfigure
+> -    '';
+> -
+>      buildPhase = ''
+>        runHook preBuild
+> -      HOME=. rebar3 compile
+> -      ${if compilePorts then ''
+> -        HOME=. rebar3 pc compile
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index cbd45bfbd19f..42b3feebfe2f 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -31,15 +31,15 @@
-     }
-   },
-   "dev": {
--    "version": "92.0.4496.0",
--    "sha256": "1kk1bybl6nx3z80agyljsvdb7yi3nna14aag71xhv4n6pygqfgdi",
--    "sha256bin64": "0b12ab20g5vay9x8j1zpj9zapdmm3him7rrm15jvsdakn60czdpr",
-+    "version": "92.0.4503.0",
-+    "sha256": "1fp4xz6x80m3ipcy4myzazyy1yj95qamyl6wf38mk2i6302gi2gb",
-+    "sha256bin64": "0fwq8rn3v1dijj9xh6z7jw3xx2ihq0qcyh3bbcdd066w5ny6padm",
-     "deps": {
-       "gn": {
--        "version": "2021-04-29",
-+        "version": "2021-05-07",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "6771ce569fb4803dad7a427aa2e2c23e960b917e",
--        "sha256": "0lv1zs38qr862hwxrd3g6wz3l6v8j6p7b60nxyc5fhiglqxqz0im"
-+        "rev": "39a87c0b36310bdf06b692c098f199a0d97fc810",
-+        "sha256": "0x63jr5hssm9dl6la4q5ahy669k4gxvbapqxi5w32vv107jrj8v4"
-       }
-     }
-   },
+My thinking was that if a project used the `pc` configuration with `provider_hooks`, then hopefully it would be sufficient to make `pc` available through the `buildPlugins` argument? I guess what we need to do is find a few packages with native dependencies and test them.
+
+Regarding the rebar3 logic we might be missing out on, I'm also worried about this. From [these docs](https://rebar3.readme.io/docs/plugins) it looks like `compile` depends on `install_deps` which depends on `lock`. I'll look into what those steps do
