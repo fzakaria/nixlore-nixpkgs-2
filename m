@@ -1,47 +1,36 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apacheHttpdPackages.mod_python: fix darwin build
-Date: Tue, 11 May 2021 12:08:13 +0000
-Message-ID: <122572.patch.34d988e673ac@nixpkgs.nixlore.dev>
-In-Reply-To: <122572@nixpkgs.nixlore.dev>
-References: <122572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildPythonPackage: add output `wheel`
+Date: Tue, 11 May 2021 12:08:21 +0000
+Message-ID: <122573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122572/commits/34d988e673ac351b0daee5875c1a461ffbef53d1
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122573
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../servers/http/apache-modules/mod_python/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+###### Motivation for this change
+It would be useful if one was able access the wheel files which are built already by buildPythonPackage.
+This makes it easier to use different installation methods.
+My current personal motivation behind this is to create manylinux compatible wheels with nix at some point
 
-diff --git a/pkgs/servers/http/apache-modules/mod_python/default.nix b/pkgs/servers/http/apache-modules/mod_python/default.nix
-index 3d9d4b21c409..1b8ef94fae95 100644
---- a/pkgs/servers/http/apache-modules/mod_python/default.nix
-+++ b/pkgs/servers/http/apache-modules/mod_python/default.nix
-@@ -1,10 +1,11 @@
--{ lib, stdenv, fetchurl, apacheHttpd, python2 }:
-+{ lib, stdenv, fetchurl, apacheHttpd, python2, libintl }:
- 
- stdenv.mkDerivation rec {
--  name = "mod_python-3.5.0";
-+  pname = "mod_python";
-+  version = "3.5.0";
- 
-   src = fetchurl {
--    url = "http://dist.modpython.org/dist/${name}.tgz";
-+    url = "http://dist.modpython.org/dist/${pname}-${version}.tgz";
-     sha256 = "146apll3yfqk05s8fkf4acmxzqncl08bgn4rv0c1rd4qxmc91w0f";
-   };
- 
-@@ -24,7 +25,8 @@ stdenv.mkDerivation rec {
- 
-   passthru = { inherit apacheHttpd; };
- 
--  buildInputs = [ apacheHttpd python2 ];
-+  buildInputs = [ apacheHttpd python2 ]
-+    ++ lib.optional stdenv.isDarwin libintl;
- 
-   meta = {
-     homepage = "http://modpython.org/";
+###### Things done
+- add output `wheel` if pip install is used.
+- set outputsToInstall to `out`, to not install the wheel artifact if it's not needed.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122573
+base-commit: 3a28f72e7b780ebe759cbc4919ea5504f5835110
