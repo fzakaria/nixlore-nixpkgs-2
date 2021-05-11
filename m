@@ -1,15 +1,29 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [ZHF] perlPackages.TextBibTeX: use lib instead of lib64 on aarch64
-Date: Tue, 11 May 2021 14:26:44 +0000
-Message-ID: <122567.c838573477@nixpkgs.nixlore.dev>
-In-Reply-To: <122567@nixpkgs.nixlore.dev>
-References: <122567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firmware-linux-nonfree: 2021-03-15 -> 2021-05-11
+Date: Tue, 11 May 2021 14:29:52 +0000
+Message-ID: <122583.c838578608@nixpkgs.nixlore.dev>
+In-Reply-To: <122583@nixpkgs.nixlore.dev>
+References: <122583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122567#issuecomment-838573477
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122583#issuecomment-838578608
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be clear, I don't have an AArch64 linux available myself. If somebody can build this to check whether the patch works, that would be great as I am not 100% sure this is the right fix. It might be a good idea to check this does not break Darwin on ARM.
+Result of `nixpkgs-review pr 122583` at 9380cb33 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- firmwareLinuxNonfree
+- microcodeAmd
+
+--------
+
+Result of `nixpkgs-review pr 122583` at 9380cb33 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- firmwareLinuxNonfree
+- microcodeAmd
