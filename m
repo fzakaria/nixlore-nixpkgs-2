@@ -1,38 +1,54 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boost-build: fix darwin build
-Date: Tue, 11 May 2021 13:09:02 +0000
-Message-ID: <122581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boost-build: fix darwin build
+Date: Tue, 11 May 2021 13:09:03 +0000
+Message-ID: <122581.patch.7bafbb9d8592@nixpkgs.nixlore.dev>
+In-Reply-To: <122581@nixpkgs.nixlore.dev>
+References: <122581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122581/commits/7bafbb9d8592e2cbcb7e5a4bc2585129a4f7b7e0
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-
-Hydra failure: https://hydra.nixos.org/build/141987985/log
-
-Would like a quick Linux review. Example dependant package is luabind.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122581
-base-commit: 905694feb3e139b678ef3ed49d055ba6d89c7dee
+ .../tools/boost-build/darwin-default-toolset.patch   | 12 ++++++++++++
+ pkgs/development/tools/boost-build/default.nix       |  5 +++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/tools/boost-build/darwin-default-toolset.patch
+
+diff --git a/pkgs/development/tools/boost-build/darwin-default-toolset.patch b/pkgs/development/tools/boost-build/darwin-default-toolset.patch
+new file mode 100644
+index 000000000000..ebe3f8d2e1ea
+--- /dev/null
++++ b/pkgs/development/tools/boost-build/darwin-default-toolset.patch
+@@ -0,0 +1,12 @@
++diff --git a/src/build-system.jam b/src/build-system.jam
++index 60425c54..c6842217 100644
++--- a/src/build-system.jam
+++++ b/src/build-system.jam
++@@ -644,7 +644,7 @@ local rule should-clean-project ( project )
++             }
++             else if [ os.name ] = MACOSX
++             {
++-                default-toolset = darwin ;
+++                default-toolset = clang-darwin ;
++             }
++         }
+diff --git a/pkgs/development/tools/boost-build/default.nix b/pkgs/development/tools/boost-build/default.nix
+index a821e661a604..5016aa590b5f 100644
+--- a/pkgs/development/tools/boost-build/default.nix
++++ b/pkgs/development/tools/boost-build/default.nix
+@@ -15,6 +15,11 @@ stdenv.mkDerivation rec {
+     sha256 = "1r4rwlq87ydmsdqrik4ly5iai796qalvw7603mridg2nwcbbnf54";
+   };
+ 
++  patches = [
++    # Upstream defaults to gcc on darwin, but we use clang.
++    ./darwin-default-toolset.patch
++  ];
++
+   nativeBuildInputs = [
+     bison
+   ];
