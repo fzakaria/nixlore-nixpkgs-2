@@ -1,29 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 0.11.13 -> 0.12.3
-Date: Tue, 11 May 2021 16:07:33 +0000
-Message-ID: <122594.rc630323874@nixpkgs.nixlore.dev>
-In-Reply-To: <122594.patch.f0c88117e842@nixpkgs.nixlore.dev>
-References: <122594@nixpkgs.nixlore.dev> <122594.patch.f0c88117e842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: remove unzip where not needed
+Date: Tue, 11 May 2021 16:11:56 +0000
+Message-ID: <122580.rc630327323@nixpkgs.nixlore.dev>
+In-Reply-To: <122580.rc630278529@nixpkgs.nixlore.dev>
+References: <122580@nixpkgs.nixlore.dev> <122580.rc630278529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122594#discussion_r630323874
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122580#discussion_r630327323
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
-> @@ -30,12 +30,12 @@ let
+> diff --git a/pkgs/applications/office/ib/controller/default.nix b/pkgs/applications/office/ib/controller/default.nix
+> @@ -1,12 +1,14 @@
 > [...]
->  in stdenv.mkDerivation rec {
->    pname = "obsidian";
-> -  version = "0.11.13";
-> +  version = "0.12.3";
->  
->    src = fetchurl {
->      url =
->        "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/obsidian-${version}.tar.gz";
+> -  src = fetchurl {
+> -    url = "https://github.com/ib-controller/ib-controller/archive/${version}.tar.gz";
+> -    sha256 = "17a8bcgg9z3b4y38k035hm2lgvhmf8srlz59c7n2q3fdw2i95i68";
+> +  src = fetchFromGitHub {
+> +    owner = "ib-controller";
+> +    repo = "ib-controller";
+> +    rev = version;
+> +    sha256 = "17a8bcgg9z3b4y38k035hm2lgvhmf8srlz59c7n2q3f0w2i95i68";
 
-```suggestion
-    url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/obsidian-${version}.tar.gz";
-```
+I think he means changing the fetcher.
+
+However fetchFromGitHub automatically unpacks the source, so it is related
