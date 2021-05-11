@@ -1,80 +1,35 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] odp-dpdk: 1.22.0.0_DPDK_18.11 -> 1.27.0.0_DPDK_19.11
-Date: Tue, 11 May 2021 14:03:36 +0000
-Message-ID: <122588.patch.b50d58d9884b@nixpkgs.nixlore.dev>
-In-Reply-To: <122588@nixpkgs.nixlore.dev>
-References: <122588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 1.33.1 -> 1.33.2
+Date: Tue, 11 May 2021 14:05:40 +0000
+Message-ID: <122589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122588/commits/b50d58d9884bcd9216376e0f2c8f8f096572e7bf
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122589
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/odp-dpdk/default.nix | 26 +++++++--------------
- 1 file changed, 8 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/odp-dpdk/default.nix b/pkgs/os-specific/linux/odp-dpdk/default.nix
-index b5610d35ddea..5e2284b489c7 100644
---- a/pkgs/os-specific/linux/odp-dpdk/default.nix
-+++ b/pkgs/os-specific/linux/odp-dpdk/default.nix
-@@ -1,21 +1,21 @@
- { lib, stdenv, fetchurl, autoreconfHook, pkg-config
--, dpdk, libconfig, libpcap, numactl, openssl, zlib, libbsd, libelf, jansson
-+, dpdk, libbpf, libconfig, libpcap, numactl, openssl, zlib, libbsd, libelf, jansson
- }: let
--  dpdk_18_11 = dpdk.overrideAttrs (old: rec {
--    version = "18.11.5";
-+  dpdk_19_11 = dpdk.overrideAttrs (old: rec {
-+    version = "19.11";
-     src = fetchurl {
-       url = "https://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
--      sha256 = "1n6nfaj7703l19jcw540lm8avni48hj9q1rq4mfp8b8gd4zjprj0";
-+      sha256 = "sha256-RnEzlohDZ3uxwna7dKNFiqfAAswh4pXFHjvWVJexEqs=";
-     };
-   });
- 
- in stdenv.mkDerivation rec {
-   pname = "odp-dpdk";
--  version = "1.22.0.0_DPDK_18.11";
-+  version = "1.27.0.0_DPDK_19.11";
- 
-   src = fetchurl {
-     url = "https://git.linaro.org/lng/odp-dpdk.git/snapshot/${pname}-${version}.tar.gz";
--    sha256 = "1m8xhmfjqlj2gkkigq5ka3yh0xgzrcpfpaxp1pnh8d1g99094vbx";
-+    sha256 = "sha256-/4m2NqnEXyenNUrCq3c2ozJzPWFFs/Qp7MAVm9B2biA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -23,7 +23,7 @@ in stdenv.mkDerivation rec {
-     pkg-config
-   ];
-   buildInputs = [
--    dpdk_18_11
-+    dpdk_19_11
-     libconfig
-     libpcap
-     numactl
-@@ -32,19 +32,9 @@ in stdenv.mkDerivation rec {
-     libbsd
-     libelf
-     jansson
-+    libbpf
-   ];
- 
--  NIX_CFLAGS_COMPILE = [ "-Wno-error=address-of-packed-member" ];
--
--  # for some reason, /build/odp-dpdk-1.22.0.0_DPDK_18.11/lib/.libs ends up in all binaries,
--  # while it should be $out/lib instead.
--  # prepend rpath with the proper location, the /build will get removed during rpath shrinking
--  preFixup = ''
--    for prog in $out/bin/*; do
--      patchelf --set-rpath $out/lib:`patchelf --print-rpath $prog` $prog
--    done
--  '';
--
-   # binaries will segfault otherwise
-   dontStrip = true;
- 
+###### Motivation for this change
+ChangeLog: https://github.com/matrix-org/synapse/releases/tag/v1.33.2
+
+Also contains a fix for https://github.com/matrix-org/synapse/security/advisories/GHSA-x345-32rc-8h85.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122589
+base-commit: ca26ea50d66737922d0edfaaf07449576ece7f8c
