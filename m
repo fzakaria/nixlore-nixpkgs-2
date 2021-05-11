@@ -1,27 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libsForQt5.qtfeedback: init at unstable-2018-09-03
-Date: Tue, 11 May 2021 08:53:56 +0000
-Message-ID: <121934.rc629978519@nixpkgs.nixlore.dev>
-In-Reply-To: <121934.patch.d4af467dc1e2@nixpkgs.nixlore.dev>
-References: <121934@nixpkgs.nixlore.dev> <121934.patch.d4af467dc1e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: Add defaultText for 'boot.zfs.package'-option
+Date: Tue, 11 May 2021 08:59:16 +0000
+Message-ID: <122002.c838109242@nixpkgs.nixlore.dev>
+In-Reply-To: <122002@nixpkgs.nixlore.dev>
+References: <122002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121934#discussion_r629978519
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122002#issuecomment-838109242
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qtfeedback/default.nix b/pkgs/development/libraries/qtfeedback/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +      -exec sed -i -e '/^QMAKE_PRL_BUILD_DIR/d' {} \;
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Qt Tactile Feedback";
-> +    homepage = "https://github.com/qt/qtfeedback";
-> +    license = with licenses; [ lgpl3Only /* or */ gpl2Plus ];
-> +    maintainers = with maintainers; [ dotlambda ];
+**Reminder: Please review!**
 
-@OPNA2608 Should I add you?
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
