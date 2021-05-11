@@ -1,27 +1,22 @@
-From: "iclanzan" <iclanzan@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GNOME Session Crashes with Auto-Login
-Date: Mon, 10 May 2021 14:00:09 +0000
-Message-ID: <103746.c836737333@nixpkgs.nixlore.dev>
+Date: Tue, 11 May 2021 15:05:47 +0000
+Message-ID: <103746.c838643366@nixpkgs.nixlore.dev>
 In-Reply-To: <103746@nixpkgs.nixlore.dev>
 References: <103746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-836737333
-X-GitHub-Login: iclanzan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-838643366
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The workaround of adding a delay doesn’t seem to work anymore either. It just disables `autoLogin`.
-
-These errors seem related:
+I can reproduce this as well. Tested in a VM with the following configuration:
 
 ```
-gnome-session-binary[1838]: WARNING: Failed to upload environment to systemd: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.systemd1" does not exis
-gnome-session-binary[1838]: WARNING: Failed to upload environment to systemd: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.systemd1" does not exist
-gnome-session-binary[1838]: WARNING: Failed to reset failed state of units: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.systemd1" does not exist
-gnome-session-binary[1838]: WARNING: Failed to reset failed state of units: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.systemd1" does not exist
-gnome-session-binary[1838]: WARNING: Falling back to non-systemd startup procedure due to error: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.systemd1" does not exist
-gnome-session-binary[1838]: WARNING: Falling back to non-systemd startup procedure due to error: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.systemd1" does not exist
-
+services.xserver.displayManager.autoLogin.user = "daniel";
+services.xserver.displayManager.autoLogin.enable = true;
 ```
+
+The result is: user lands at a tty login instead of getting to `gdm`
