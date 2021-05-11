@@ -1,44 +1,45 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caddy: 2.3.0 -> 2.4.0
-Date: Tue, 11 May 2021 01:33:10 +0000
-Message-ID: <122517.patch.c35d77d13a71@nixpkgs.nixlore.dev>
-In-Reply-To: <122517@nixpkgs.nixlore.dev>
-References: <122517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: 1.20.6+k3s1 -> 1.21.0+k3s1
+Date: Tue, 11 May 2021 01:33:20 +0000
+Message-ID: <122514.c837610119@nixpkgs.nixlore.dev>
+In-Reply-To: <122514@nixpkgs.nixlore.dev>
+References: <122514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122517/commits/c35d77d13a712cffb41327e9f9fba2556c56854f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122514#issuecomment-837610119
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/caddy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 122514` at 1a74fb25 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/caddy/default.nix b/pkgs/servers/caddy/default.nix
-index 3e6641b8d26f..3d461d022de5 100644
---- a/pkgs/servers/caddy/default.nix
-+++ b/pkgs/servers/caddy/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "caddy";
--  version = "2.3.0";
-+  version = "2.4.0";
- 
-   subPackages = [ "cmd/caddy" ];
- 
-@@ -10,10 +10,10 @@ buildGoModule rec {
-     owner = "caddyserver";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "03cbbr8z9g156lgx7pyn1p1i4mh8ayhhhv24r1z3h1vgq6y4ka7r";
-+    sha256 = "sha256-gPw6o9B1jV1XQ86zlfrbJqUtVWMWArV8zMHIm6Wkz1M=";
-   };
- 
--  vendorSha256 = "0gpzxjiyv7l1nibh1gas4mvinamiyyfgidd8cy4abz95v6z437lp";
-+  vendorSha256 = "sha256-ZOrhR03m+cs+mTQio3qEIf+1B0IP0i2+x+vcml5AMco=";
- 
-   passthru.tests = { inherit (nixosTests) caddy; };
- 
+  1 package failed to build:
+
+- k3s <https://gist.github.com/4ded7b17f072ac6eb92690970eab1ba0>
+
+  1 suggestion:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+util-linux is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/networking/cluster/k3s/default.nix:251:3:
+```
+    |
+251 |   buildInputs = [
+    |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 122514` at 1a74fb25 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- k3s <https://gist.github.com/703c5c923d0279c724343b3a356ec7e5>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
