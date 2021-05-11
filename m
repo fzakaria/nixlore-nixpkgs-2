@@ -1,33 +1,100 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openconnect-head: init at 2021-05-05
-Date: Tue, 11 May 2021 18:41:36 +0000
-Message-ID: <122617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openconnect-head: init at 2021-05-05
+Date: Tue, 11 May 2021 18:41:37 +0000
+Message-ID: <122617.patch.2d1090a0588f@nixpkgs.nixlore.dev>
+In-Reply-To: <122617@nixpkgs.nixlore.dev>
+References: <122617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122617/commits/2d1090a0588f8130f7b49582b552f4402b39bc23
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Needed fortinet and IPv6 support which is in HEAD but not in 8.10 (the latest stable release)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change
-- [x] Tested execution of all binary files
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122617
-base-commit: 010661db264f408da24cef0601ea812f51b1a3a0
+ pkgs/tools/networking/openconnect/default.nix | 43 ++++++++++++++-----
+ pkgs/top-level/all-packages.nix               |  5 +++
+ 2 files changed, 37 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/tools/networking/openconnect/default.nix b/pkgs/tools/networking/openconnect/default.nix
+index da4dab4980c0..c2300c819025 100644
+--- a/pkgs/tools/networking/openconnect/default.nix
++++ b/pkgs/tools/networking/openconnect/default.nix
+@@ -1,4 +1,19 @@
+-{ lib, stdenv, fetchurl, pkg-config, openssl ? null, gnutls ? null, gmp, libxml2, stoken, zlib, fetchgit, darwin } :
++{ lib
++, stdenv
++, fetchurl
++, pkg-config
++, openssl ? null
++, gnutls ? null
++, gmp
++, libxml2
++, stoken
++, zlib
++, fetchgit
++, darwin
++, head ? false
++  , fetchFromGitLab
++  , autoreconfHook
++}:
+ 
+ assert (openssl != null) == (gnutls == null);
+ 
+@@ -9,15 +24,20 @@ let vpnc = fetchgit {
+ };
+ 
+ in stdenv.mkDerivation rec {
+-  pname = "openconnect";
+-  version = "8.10";
+-
+-  src = fetchurl {
+-    urls = [
+-      "ftp://ftp.infradead.org/pub/openconnect/${pname}-${version}.tar.gz"
+-    ];
+-    sha256 = "1cdsx4nsrwawbsisfkldfc9i4qn60g03vxb13nzppr2br9p4rrih";
+-  };
++  pname = "openconnect${lib.optionalString head "-head"}";
++  version = if head then "2021-05-05" else "8.10";
++
++  src =
++    if head then fetchFromGitLab {
++      owner = "openconnect";
++      repo = "openconnect";
++      rev = "684f6db1aef78e61e01f511c728bf658c30b9114";
++      sha256 = "0waclawcymgd8sq9xbkn2q8mnqp4pd0gpyv5wrnb7i0nsv860wz8";
++    }
++    else fetchurl {
++      url = "ftp://ftp.infradead.org/pub/openconnect/${pname}-${version}.tar.gz";
++      sha256 = "1cdsx4nsrwawbsisfkldfc9i4qn60g03vxb13nzppr2br9p4rrih";
++    };
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -29,7 +49,8 @@ in stdenv.mkDerivation rec {
+ 
+   buildInputs = [ openssl gnutls gmp libxml2 stoken zlib ]
+     ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.PCSC;
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [ pkg-config ]
++    ++ lib.optional head autoreconfHook;
+ 
+   meta = with lib; {
+     description = "VPN Client for Cisco's AnyConnect SSL VPN";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b10e50f9503e..ab8a2c7bb250 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9278,6 +9278,11 @@ in
+     openssl = null;
+   };
+ 
++  openconnect_head = callPackage ../tools/networking/openconnect {
++    head = true;
++    openssl = null;
++  };
++
+   ding-libs = callPackage ../tools/misc/ding-libs { };
+ 
+   sssd = callPackage ../os-specific/linux/sssd {
