@@ -1,31 +1,41 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] llvmPackages_7.lldClang: add libunwind to extraLibraries
-Date: Tue, 11 May 2021 23:11:55 +0000
-Message-ID: <122655.patch.894a09dfd215@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] llvmPackages_12.libunwind: Make sure we get right llvm version
+Date: Tue, 11 May 2021 23:11:56 +0000
+Message-ID: <122655.patch.4caedc060f7a@nixpkgs.nixlore.dev>
 In-Reply-To: <122655@nixpkgs.nixlore.dev>
 References: <122655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122655/commits/894a09dfd215916f7fe61c273b29108d47d4f125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122655/commits/4caedc060f7a664413373a92287f31c9bd90bed4
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/7/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/compilers/llvm/12/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/7/default.nix b/pkgs/development/compilers/llvm/7/default.nix
-index 7aa3f9099cc9..937bdb644a7c 100644
---- a/pkgs/development/compilers/llvm/7/default.nix
-+++ b/pkgs/development/compilers/llvm/7/default.nix
-@@ -106,6 +106,8 @@ let
-       extraPackages = [
-         targetLlvmLibraries.libcxxabi
-         targetLlvmLibraries.compiler-rt
-+      ] ++ lib.optionals (!stdenv.targetPlatform.isWasm) [
-+        targetLlvmLibraries.libunwind
-       ];
-       extraBuildCommands = ''
-         echo "-rtlib=compiler-rt -Wno-unused-command-line-argument" >> $out/nix-support/cc-cflags
+diff --git a/pkgs/development/compilers/llvm/12/default.nix b/pkgs/development/compilers/llvm/12/default.nix
+index e5d6b316cd1f..9a2bfb3fb40e 100644
+--- a/pkgs/development/compilers/llvm/12/default.nix
++++ b/pkgs/development/compilers/llvm/12/default.nix
+@@ -229,12 +229,13 @@ let
+         libunwind = libraries.libunwind;
+       }));
+ 
+-    openmp = callPackage ./openmp { inherit llvm_meta; };
++    libunwind = callPackage ./libunwind ({
++      inherit (buildLlvmTools) llvm;
++    } // lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
++      stdenv = overrideCC stdenv buildLlvmTools.lldClangNoLibcxx;
++    });
+ 
+-    libunwind = callPackage ./libunwind ({ inherit llvm_meta; } //
+-      (lib.optionalAttrs (stdenv.hostPlatform.useLLVM or false) {
+-        stdenv = overrideCC stdenv buildLlvmTools.lldClangNoLibcxx;
+-      }));
++    openmp = callPackage ./openmp { inherit llvm_meta; };
+ 
+   });
+ 
