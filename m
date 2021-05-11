@@ -1,23 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcr: enable on darwin
-Date: Tue, 11 May 2021 07:31:40 +0000
-Message-ID: <122530.rc629917041@nixpkgs.nixlore.dev>
-In-Reply-To: <122530.rc629899823@nixpkgs.nixlore.dev>
-References: <122530@nixpkgs.nixlore.dev> <122530.rc629899823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11_legacy304: remove
+Date: Tue, 11 May 2021 07:41:50 +0000
+Message-ID: <122540.c838003911@nixpkgs.nixlore.dev>
+In-Reply-To: <122540@nixpkgs.nixlore.dev>
+References: <122540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122530#discussion_r629917041
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122540#issuecomment-838003911
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gcr/default.nix b/pkgs/development/libraries/gcr/default.nix
-> @@ -89,7 +89,7 @@ stdenv.mkDerivation rec {
->    };
->  
->    meta = with lib; {
-> -    platforms = platforms.linux;
-> +    platforms = platforms.linux ++ platforms.darwin;
-
-Okay
+The main problem is in the debian patches.  We'll still have even older kernels than 4.14 for a year or two.
