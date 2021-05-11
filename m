@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbb: 2019_U9 -> 2020_U3
-Date: Tue, 11 May 2021 13:24:45 +0000
-Message-ID: <115653.merged.1620739485@nixpkgs.nixlore.dev>
-In-Reply-To: <115653@nixpkgs.nixlore.dev>
-References: <115653@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 3B is missing wlan0 interface
+Date: Tue, 11 May 2021 13:47:31 +0000
+Message-ID: <115652.c838505822@nixpkgs.nixlore.dev>
+In-Reply-To: <115652@nixpkgs.nixlore.dev>
+References: <115652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115653
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115652#issuecomment-838505822
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ff66dca33bb3a5b7ca54512771b116458acc0ed.
+You could try https://github.com/NixOS/nixpkgs/pull/122583
