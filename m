@@ -1,18 +1,27 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] restore buildMix and its bootstrapper
-Date: Tue, 11 May 2021 01:00:33 +0000
-Message-ID: <122374.c837578460@nixpkgs.nixlore.dev>
-In-Reply-To: <122374@nixpkgs.nixlore.dev>
-References: <122374@nixpkgs.nixlore.dev>
+Date: Tue, 11 May 2021 01:01:23 +0000
+Message-ID: <122374.rc629776977@nixpkgs.nixlore.dev>
+In-Reply-To: <122374.patch.235df706b63f@nixpkgs.nixlore.dev>
+References: <122374@nixpkgs.nixlore.dev> <122374.patch.235df706b63f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122374#issuecomment-837578460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122374#discussion_r629776977
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, so after giving it some thought, here is what I understand from the build-mix file.
-The variable ERL_LIBS is used to define all the dependencies (this is legacy from rebar3). This variable doesn't have any other use that saying that all the dependencies are there.
-This is read inside the mix-bootstrap escript to make all the symlinks.
-Rather than going from nix to escript to nix (which seems a little convoluted), why don't we directly, inside the configure step make the symlinks?
+> diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +
+> +    setupHook = attrs.setupHook or
+> +      writeText "setupHook.sh" ''
+> +        addToSearchPath ERL_LIBS "$1/lib/erlang/lib"
+> +      '';
+> +
+> +    inherit buildInputs;
+> +    propagatedBuildInputs = [ hex elixir ] ++ beamDeps;
+
+We should definitely remove this `[ hex elixir ] ++` part. I don't think we want symlinks to hex and elixir everywhere.
