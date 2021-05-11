@@ -1,27 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin packages: Get ready for cross
-Date: Tue, 11 May 2021 16:58:48 +0000
-Message-ID: <122527.rc630362474@nixpkgs.nixlore.dev>
-In-Reply-To: <122527.rc629832420@nixpkgs.nixlore.dev>
-References: <122527@nixpkgs.nixlore.dev> <122527.rc629832420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-embed: 0.8.0 -> 0.10.1
+Date: Tue, 11 May 2021 16:59:37 +0000
+Message-ID: <122513.c838830934@nixpkgs.nixlore.dev>
+In-Reply-To: <122513@nixpkgs.nixlore.dev>
+References: <122513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122527#discussion_r630362474
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122513#issuecomment-838830934
+X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-> @@ -220,17 +220,22 @@ let
-> [...]
-> +  applePackage'_ = stdenv: namePath: version: sdkName: sha256:
->      let
->        pname = builtins.head (lib.splitString "/" namePath);
-> -      appleDerivation = appleDerivation' pname version sdkName sha256;
-> -      callPackage = self.newScope { inherit appleDerivation; };
-> +      appleDerivation' = stdenv: appleDerivation'' stdenv pname version sdkName sha256;
-> +      appleDerivation = appleDerivation' stdenv;
-> +      callPackage = self.newScope { inherit appleDerivation' appleDerivation; };
+Update to 0.10.1.
 
-Well `appleDerivation'` takes an arbitrary `stdenv`. I think I would like that to just replace `appleDerivation` eventually.
+Switch from fetchFromGithub to fetchCrate because upstream didn't tag the 0.10.1 release on github (but did release a crate on crates.io).
+
+Compiles with the ftdi feature by default.
