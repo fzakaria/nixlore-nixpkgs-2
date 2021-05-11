@@ -1,35 +1,32 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpir: fix darwin
-Date: Tue, 11 May 2021 15:11:51 +0000
-Message-ID: <122593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpir: fix darwin
+Date: Tue, 11 May 2021 15:11:52 +0000
+Message-ID: <122593.patch.93deff3962a9@nixpkgs.nixlore.dev>
+In-Reply-To: <122593@nixpkgs.nixlore.dev>
+References: <122593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122593/commits/93deff3962a9c9d29ac448a0e2133e898876edce
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nix-cache.s3.amazonaws.com/log/8xf72163ksh33592a0fxkba4vgjcfnvr-mpir-3.0.0.drv
-ZHF: #122042
-
-Relevant issues #119791, https://github.com/wbhart/mpir/issues/212#issuecomment-425577381
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122593
-base-commit: ca26ea50d66737922d0edfaaf07449576ece7f8c
+ pkgs/development/libraries/mpir/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/mpir/default.nix b/pkgs/development/libraries/mpir/default.nix
+index 5e68ad80fc2e..36505b4a6670 100644
+--- a/pkgs/development/libraries/mpir/default.nix
++++ b/pkgs/development/libraries/mpir/default.nix
+@@ -11,7 +11,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1fvmhrqdjs925hzr2i8bszm50h00gwsh17p2kn2pi51zrxck9xjj";
+   };
+ 
+-  configureFlags = [ "--enable-cxx" "--enable-fat" ];
++  configureFlags = [ "--enable-cxx" ]
++    ++ lib.optionals stdenv.isLinux [ "--enable-fat" ];
+ 
+   meta = {
+     inherit version;
