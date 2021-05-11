@@ -1,68 +1,31 @@
-From: "arijoon" <arijoon@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `solc` package fails during testing phase post build
-Date: Tue, 11 May 2021 11:20:42 +0000
-Message-ID: <122568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ejabberd: 20.12 -> 21.04
+Date: Tue, 11 May 2021 11:23:18 +0000
+Message-ID: <122569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122568
-X-GitHub-Login: arijoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122569
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`solc` package installation fails post build during testing phase
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Attempt to install `solc` package
+###### Things done
 
-**Expected behavior**
-Install package
-
-**Additional context**
-Ubuntu 20.10
-
-**Notify maintainers**
-@dbrock @akru @lionello @sifmelcara 
-
-**Metadata**
-```
-0%   10   20   30   40   50   60   70   80   90   100%
-|----|----|----|----|----|----|----|----|----|----|
-***********/solidity/test/boostTest.cpp(114): error: in "yulOptimizerTests/reasoningBasedSimplifier/addmod": Test expectation mismatch.
-Expected result:
-  step: reasoningBasedSimplifier
-
-  {
-      let x := calldataload(0)
-      let y := calldataload(32)
-      let z := calldataload(64)
-      let result := addmod(x, y, z)
-      if 0 { }
-      if and(and(lt(x, 1000), lt(y, 1000)), lt(z, 1000)) { if 1 { sstore(0, 9) } }
-      if and(and(gt(x, sub(0, 5)), gt(y, sub(0, 2))), eq(z, 3)) { if 0 { } }
-  }
-Obtained result:
-  step: reasoningBasedSimplifier
-
-  {
-      let x := calldataload(0)
-      let y := calldataload(32)
-      let z := calldataload(64)
-      let result := addmod(x, y, z)
-      if 0 { }
-      if and(and(lt(x, 1000), lt(y, 1000)), lt(z, 1000))
-      {
-          if eq(result, mod(add(x, y), z)) { sstore(0, 9) }
-      }
-      if and(and(gt(x, sub(0, 5)), gt(y, sub(0, 2))), eq(z, 3)) { if 0 { } }
-  }
-
-****************************************
-
-*** 1 failure is detected in the test module "SolidityTests"
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/122568
+GitHub: https://github.com/NixOS/nixpkgs/pull/122569
+base-commit: 93123faae0281d2e97d12641a7cfad07c8028aff
