@@ -1,74 +1,80 @@
 From: "David" <dlesl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rebar3-nix: init at 0.1.0
-Date: Tue, 11 May 2021 20:36:26 +0000
-Message-ID: <122632.patch.1064e2f612f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rebar3: add updateScript
+Date: Tue, 11 May 2021 20:36:27 +0000
+Message-ID: <122632.patch.91f3dea4feb5@nixpkgs.nixlore.dev>
 In-Reply-To: <122632@nixpkgs.nixlore.dev>
 References: <122632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122632/commits/1064e2f612f9de700df3022263b12edbef63483b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122632/commits/91f3dea4feb562d75ff0b0b77c2aa95543a845bf
 X-GitHub-Login: dlesl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix                |  6 ++++++
- pkgs/development/beam-modules/default.nix      |  1 +
- .../beam-modules/rebar3-nix/default.nix        | 18 ++++++++++++++++++
- 3 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/beam-modules/rebar3-nix/default.nix
+ .../tools/build-managers/rebar3/default.nix   | 30 +++++++++++++++++--
+ .../build-managers/rebar3/rebar-deps.nix      |  3 +-
+ 2 files changed, 30 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7ff4d03b7652..c2ff17e72276 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2511,6 +2511,12 @@
-     githubId = 1316469;
-     name = "Naomi Morse";
+diff --git a/pkgs/development/tools/build-managers/rebar3/default.nix b/pkgs/development/tools/build-managers/rebar3/default.nix
+index 16b630f36b9d..95ffc0c957cc 100644
+--- a/pkgs/development/tools/build-managers/rebar3/default.nix
++++ b/pkgs/development/tools/build-managers/rebar3/default.nix
+@@ -1,10 +1,11 @@
+ { lib, stdenv, fetchFromGitHub,
+-  fetchHex, erlang, makeWrapper }:
++  fetchHex, erlang, makeWrapper,
++  writeScript, common-updater-scripts, coreutils, git, gnused, nix, rebar3-nix }:
+ 
+ let
+   version = "3.15.1";
+   owner = "erlang";
+-  deps = import ./rebar-deps.nix { inherit fetchHex; };
++  deps = import ./rebar-deps.nix { inherit fetchFromGitHub fetchHex; };
+   rebar3 = stdenv.mkDerivation rec {
+     pname = "rebar3";
+     inherit version erlang;
+@@ -63,6 +64,31 @@ let
+       license = lib.licenses.asl20;
+     };
+ 
++    passthru.updateScript = writeScript "update.sh" ''
++      #!${stdenv.shell}
++      set -ox errexit
++      PATH=${
++        lib.makeBinPath [
++          common-updater-scripts
++          coreutils
++          git
++          gnused
++          nix
++          (rebar3WithPlugins { globalPlugins = [rebar3-nix]; })
++        ]
++      }
++      latest=$(list-git-tags https://github.com/${owner}/${pname}.git | sed -n '/[\d\.]\+/p' | sort -V | tail -1)
++      if [ "$latest" != "${version}" ]; then
++        nixpkgs="$(git rev-parse --show-toplevel)"
++        nix_path="$nixpkgs/pkgs/development/tools/build-managers/rebar3"
++        update-source-version rebar3 "$latest" --version-key=version --print-changes --file="$nix_path/default.nix"
++        tmpdir=$(mktemp -d)
++        cp -R $(nix-build $nixpkgs --no-out-link -A rebar3.src)/* "$tmpdir"
++        (cd "$tmpdir" && rebar3 nix lock -o "$nix_path/rebar-deps.nix")
++      else
++        echo "rebar3 is already up-to-date"
++      fi
++    '';
    };
-+  dlesl = {
-+    email = "dlesl@dlesl.com";
-+    github = "dlesl";
-+    githubId = 28980797;
-+    name = "David Leslie";
-+  };
-   dmalikov = {
-     email = "malikov.d.y@gmail.com";
-     github = "dmalikov";
-diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
-index 19b5c122d9e3..e7297f890697 100644
---- a/pkgs/development/beam-modules/default.nix
-+++ b/pkgs/development/beam-modules/default.nix
-@@ -23,6 +23,7 @@ let
- 
-       # rebar3 port compiler plugin is required by buildRebar3
-       pc = callPackage ./pc { };
-+      rebar3-nix = callPackage ./rebar3-nix { };
- 
-       fetchHex = callPackage ./fetch-hex.nix { };
- 
-diff --git a/pkgs/development/beam-modules/rebar3-nix/default.nix b/pkgs/development/beam-modules/rebar3-nix/default.nix
-new file mode 100644
-index 000000000000..ff248700d783
---- /dev/null
-+++ b/pkgs/development/beam-modules/rebar3-nix/default.nix
-@@ -0,0 +1,18 @@
-+{ lib, buildRebar3, fetchFromGitHub }:
-+buildRebar3 rec {
-+  name = "rebar3_nix";
-+  version = "0.1.0";
-+  src = fetchFromGitHub {
-+    owner = "erlang-nix";
-+    repo = name;
-+    rev = "v${version}";
-+    sha256 = "17w8m4aqqgvhpx3xyc7x2qzsrd3ybzc83ay50zs1gyd1b8csh2wf";
-+  };
-+
-+  meta = {
-+    description = "nix integration for rebar3";
-+    license = lib.licenses.bsd3;
-+    homepage = "https://github.com/erlang-nix/rebar3_nix";
-+    maintainers = with lib.maintainers; [ dlesl gleber ];
-+  };
-+}
+   rebar3WithPlugins = { plugins ? [ ], globalPlugins ? [ ] }:
+     let
+diff --git a/pkgs/development/tools/build-managers/rebar3/rebar-deps.nix b/pkgs/development/tools/build-managers/rebar3/rebar-deps.nix
+index 60dfc0b5b83f..3aa1d1c165d3 100644
+--- a/pkgs/development/tools/build-managers/rebar3/rebar-deps.nix
++++ b/pkgs/development/tools/build-managers/rebar3/rebar-deps.nix
+@@ -1,4 +1,5 @@
+-{ fetchHex }:
++# Generated by rebar3_nix
++{ fetchHex, fetchFromGitHub }:
+ {
+   ssl_verify_fun = fetchHex {
+     pkg = "ssl_verify_fun";
