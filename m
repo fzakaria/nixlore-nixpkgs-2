@@ -1,55 +1,55 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] kinfocenter: clean up 80-column violations
-Date: Tue, 11 May 2021 17:18:21 +0000
-Message-ID: <122609.patch.08c61d45c522@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] kwin: add optional krunner dependency
+Date: Tue, 11 May 2021 17:18:22 +0000
+Message-ID: <122609.patch.11702307c7d3@nixpkgs.nixlore.dev>
 In-Reply-To: <122609@nixpkgs.nixlore.dev>
 References: <122609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122609/commits/08c61d45c52247db1dda8c5f2cf231086127efb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122609/commits/11702307c7d3e1b2474b17f289c5c3214ea86b75
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/kinfocenter.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/desktops/plasma-5/kwin/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/kinfocenter.nix b/pkgs/desktops/plasma-5/kinfocenter.nix
-index 14bd3ffc34fe..e9b9f5148164 100644
---- a/pkgs/desktops/plasma-5/kinfocenter.nix
-+++ b/pkgs/desktops/plasma-5/kinfocenter.nix
-@@ -3,9 +3,9 @@
-   extra-cmake-modules, kdoctools,
-   qtbase,
-   kcmutils, kcompletion, kconfig, kconfigwidgets, kcoreaddons, kdbusaddons,
--  kdeclarative, ki18n, kiconthemes, kio, kirigami2, kpackage,
--  kservice, kwayland, kwidgetsaddons, kxmlgui, libraw1394, libGLU, pciutils,
--  solid, systemsettings
-+  kdeclarative, ki18n, kiconthemes, kio, kirigami2, kpackage, kservice,
-+  kwayland, kwidgetsaddons, kxmlgui, solid, systemsettings,
-+  libraw1394, libGLU, pciutils,
+diff --git a/pkgs/desktops/plasma-5/kwin/default.nix b/pkgs/desktops/plasma-5/kwin/default.nix
+index 2008529a38bc..d1e3790a983f 100644
+--- a/pkgs/desktops/plasma-5/kwin/default.nix
++++ b/pkgs/desktops/plasma-5/kwin/default.nix
+@@ -11,8 +11,9 @@
+   breeze-qt5, kactivities, kcompletion, kcmutils, kconfig, kconfigwidgets,
+   kcoreaddons, kcrash, kdeclarative, kdecoration, kglobalaccel, ki18n,
+   kiconthemes, kidletime, kinit, kio, knewstuff, knotifications, kpackage,
+-  kscreenlocker, kservice, kwayland, kwayland-server, kwidgetsaddons, kwindowsystem, kxmlgui,
+-  plasma-framework, libcap, libdrm, mesa, pipewire
++  krunner, kscreenlocker, kservice, kwayland, kwayland-server, kwidgetsaddons,
++  kwindowsystem, kxmlgui, plasma-framework,
++  libcap, libdrm, mesa, pipewire
  }:
  
- mkDerivation {
-@@ -13,12 +13,15 @@ mkDerivation {
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+ # TODO (ttuegel): investigate qmlplugindump failure
+@@ -23,15 +24,17 @@ mkDerivation {
    buildInputs = [
-     kcmutils kcompletion kconfig kconfigwidgets kcoreaddons kdbusaddons
--    kdeclarative ki18n kiconthemes kio kirigami2 kpackage
--    kservice kwayland kwidgetsaddons kxmlgui libraw1394 libGLU pciutils solid systemsettings
-+    kdeclarative ki18n kiconthemes kio kirigami2 kpackage kservice kwayland
-+    kwidgetsaddons kxmlgui solid systemsettings
+     epoxy libICE libSM libinput libxkbcommon udev wayland xcb-util-cursor
+     xwayland
++    libcap libdrm mesa pipewire
+ 
+     qtdeclarative qtmultimedia qtquickcontrols2 qtscript qtsensors
+     qtvirtualkeyboard qtx11extras
+ 
+     breeze-qt5 kactivities kcmutils kcompletion kconfig kconfigwidgets
+     kcoreaddons kcrash kdeclarative kdecoration kglobalaccel ki18n kiconthemes
+-    kidletime kinit kio knewstuff knotifications kpackage kscreenlocker kservice
+-    kwayland kwayland-server kwidgetsaddons kwindowsystem kxmlgui plasma-framework
+-    libcap libdrm mesa pipewire
++    kidletime kinit kio knewstuff knotifications kpackage krunner kscreenlocker
++    kservice kwayland kwayland-server kwidgetsaddons kwindowsystem kxmlgui
++    plasma-framework
 +
-+    libraw1394 libGLU pciutils
    ];
-   preFixup = ''
--    # fix wrong symlink of infocenter pointing to a 'systemsettings5' binary in the same directory,
--    # while it is actually located in a completely different store path
-+    # fix wrong symlink of infocenter pointing to a 'systemsettings5' binary in
-+    # the same directory, while it is actually located in a completely different
-+    # store path
-     ln -sf ${lib.getBin systemsettings}/bin/systemsettings5 $out/bin/kinfocenter
-   '';
- }
+   outputs = [ "dev" "out" ];
+   patches = [
