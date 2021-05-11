@@ -1,32 +1,27 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "dlesl" <dlesl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] squashfs-tools-ng: enableParallelBuilding
-Date: Tue, 11 May 2021 22:00:26 +0000
-Message-ID: <122649.patch.93be5378ca7c@nixpkgs.nixlore.dev>
-In-Reply-To: <122649@nixpkgs.nixlore.dev>
-References: <122649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildRebar3: use `rebar3 bare compile`
+Date: Tue, 11 May 2021 22:00:50 +0000
+Message-ID: <122633.rc630568913@nixpkgs.nixlore.dev>
+In-Reply-To: <122633.rc630560766@nixpkgs.nixlore.dev>
+References: <122633@nixpkgs.nixlore.dev> <122633.rc630560766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122649/commits/93be5378ca7c1b1de0cdcbce50c89396fd44f2bc
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122633#discussion_r630568913
+X-GitHub-Login: dlesl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested at -j48.
----
- pkgs/tools/filesystems/squashfs-tools-ng/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/beam-modules/build-rebar3.nix b/pkgs/development/beam-modules/build-rebar3.nix
+> @@ -52,29 +49,19 @@ let
+> [...]
+> -      runHook postConfigure
+> -    '';
+> -
+>      buildPhase = ''
+>        runHook preBuild
+> -      HOME=. rebar3 compile
+> -      ${if compilePorts then ''
+> -        HOME=. rebar3 pc compile
 
-diff --git a/pkgs/tools/filesystems/squashfs-tools-ng/default.nix b/pkgs/tools/filesystems/squashfs-tools-ng/default.nix
-index 6a56d915c4a4..d0ad7803c791 100644
---- a/pkgs/tools/filesystems/squashfs-tools-ng/default.nix
-+++ b/pkgs/tools/filesystems/squashfs-tools-ng/default.nix
-@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ doxygen graphviz pkg-config perl ];
-   buildInputs = [ bzip2 zlib xz lz4 lzo zstd ];
- 
-+  enableParallelBuilding = true;
-+
-   meta = with lib; {
-     homepage = "https://github.com/AgentD/squashfs-tools-ng";
-     license = licenses.gpl3Plus;
+Thanks for the link to packages using `compilePorts`, that looks like a good starting point for testing this!
