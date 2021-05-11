@@ -1,15 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_5_12: init at 5.12.2
-Date: Tue, 11 May 2021 12:46:47 +0000
-Message-ID: <122438.c838412430@nixpkgs.nixlore.dev>
-In-Reply-To: <122438@nixpkgs.nixlore.dev>
-References: <122438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm*Packages: fix output selection (lib.get*)
+Date: Tue, 11 May 2021 12:51:22 +0000
+Message-ID: <122554.c838418772@nixpkgs.nixlore.dev>
+In-Reply-To: <122554@nixpkgs.nixlore.dev>
+References: <122554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122438#issuecomment-838412430
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122554#issuecomment-838418772
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TredwellGit zfs is a kernel module like any other. Or do you also want to have `linuxPackages_latest_bbswitch_exfat_nvidia_x11_beta_virtualbox_wireguard_zfsUnstable`?
+Hmm, no luck with verifying ruby on OfBorg &ndash; it timed out.  I expect the change also caused rebuild of some of its deeper dependencies.
