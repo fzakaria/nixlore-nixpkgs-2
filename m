@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: update hardening settings
-Date: Tue, 11 May 2021 17:42:38 +0000
-Message-ID: <121222.c838892509@nixpkgs.nixlore.dev>
-In-Reply-To: <121222@nixpkgs.nixlore.dev>
-References: <121222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.arrow: 1.0.3 -> 1.1.0
+Date: Tue, 11 May 2021 18:48:18 +0000
+Message-ID: <121481.c838989366@nixpkgs.nixlore.dev>
+In-Reply-To: <121481@nixpkgs.nixlore.dev>
+References: <121481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121222#issuecomment-838892509
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121481#issuecomment-838989366
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is an variant to try to collect all system filters - [Securing systemd services with seccomp profiles](https://prefetch.net/blog/2017/11/27/securing-systemd-services-with-seccomp-profiles/)
-
-Mentions neither ipc nor pipe, so I think we're good.
-
-You can certainly try to minimize the `SystemCallFilter`, but creating the seccomp profile by logging used syscalls requires you to iterate all of nginx' features, so that doesn't sound very feasible given the broad featureset of nginx. I think we are better off with these groups honestly.
+Thanks for your feedback. I rebased my branch onto @dotlambda's `arrow-merge` branch.
