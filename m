@@ -1,33 +1,44 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] octant: 0.19.0 -> 0.20.0, octant-desktop: 0.19.0 -> 0.20.0
-Date: Tue, 11 May 2021 21:30:49 +0000
-Message-ID: <122641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] octant: 0.19.0 -> 0.20.0
+Date: Tue, 11 May 2021 21:30:50 +0000
+Message-ID: <122641.patch.273ab793b655@nixpkgs.nixlore.dev>
+In-Reply-To: <122641@nixpkgs.nixlore.dev>
+References: <122641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122641/commits/273ab793b655b0a20c27c43218b185dc609a9189
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump octant and octant-desktop to `0.20.0`
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122641
-base-commit: 85784a66c8848de93c6ee3d0fb47ec425491f404
+ pkgs/applications/networking/cluster/octant/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/octant/default.nix b/pkgs/applications/networking/cluster/octant/default.nix
+index 6f97be468f57..ff86b64fec74 100644
+--- a/pkgs/applications/networking/cluster/octant/default.nix
++++ b/pkgs/applications/networking/cluster/octant/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "octant";
+-  version = "0.19.0";
++  version = "0.20.0";
+ 
+   src =
+     let
+@@ -18,9 +18,9 @@ stdenv.mkDerivation rec {
+       };
+     in
+     fetchsrc version {
+-      x86_64-linux = "sha256-TKvUBof4TLcHr9hg6AOLjVd1NcAX9HHVuuABdFKRNQA=";
+-      aarch64-linux = "sha256-BJb7h6kJZ3QhdlEqNHkiFp91uYLXzYHvKftxEAhjY38=";
+-      x86_64-darwin = "sha256-Ig98IqLmlN9D4iXrP9SXYwTrQOvbtQ/tQW+uEmntm+I=";
++      x86_64-linux = "sha256-VFlZP5d6/YhzVIhveqMc4HfapBt0K/XjtqjCQNc514A=";
++      aarch64-linux = "sha256-RfdMfimmoHG4ixBtUVJ/V+mDhQ9aD+yeohkeUMUP8Zg=";
++      x86_64-darwin = "sha256-2Qgl3RdA4mMRTqR7o3Q86Zip5wtgvFp1vZn689FUtSI=";
+     };
+ 
+   dontConfigure = true;
