@@ -1,24 +1,23 @@
 From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bomutils: fix darwin build
-Date: Tue, 11 May 2021 17:52:35 +0000
-Message-ID: <122591.rc630402070@nixpkgs.nixlore.dev>
-In-Reply-To: <122591.rc630261342@nixpkgs.nixlore.dev>
-References: <122591@nixpkgs.nixlore.dev> <122591.rc630261342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_python: fix darwin build
+Date: Tue, 11 May 2021 17:55:52 +0000
+Message-ID: <122572.rc630404368@nixpkgs.nixlore.dev>
+In-Reply-To: <122572.rc630281897@nixpkgs.nixlore.dev>
+References: <122572@nixpkgs.nixlore.dev> <122572.rc630281897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122591#discussion_r630402070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122572#discussion_r630404368
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/bomutils/default.nix b/pkgs/tools/archivers/bomutils/default.nix
-> @@ -13,7 +13,8 @@ stdenv.mkDerivation rec {
->      sha256 = "1i7nhbq1fcbrjwfg64znz8p4l7662f7qz2l6xcvwd5z93dnmgmdr";
->    };
+> diff --git a/pkgs/servers/http/apache-modules/mod_python/default.nix b/pkgs/servers/http/apache-modules/mod_python/default.nix
+> @@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
 >  
-> -  makeFlags = [ "PREFIX=$(out)" ];
-> +  makeFlags = [ "PREFIX=$(out)" ]
-> +    ++ lib.optional stdenv.isDarwin "CXX=clang++";
+>    passthru = { inherit apacheHttpd; };
+>  
+> -  buildInputs = [ apacheHttpd python2 ];
+> +  buildInputs = [ apacheHttpd python2 libintl ];
 
-Did a quick test on mac and linux, and looks good. 👍
+I don't mind, but also feel like someone will end up having to rethink all of this if, e.g., *bsd support becomes serious. 🙂
