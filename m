@@ -1,27 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnuradio 3.9 is missing Qt5 wrapper
-Date: Tue, 11 May 2021 07:29:06 +0000
-Message-ID: <122486.c837987223@nixpkgs.nixlore.dev>
-In-Reply-To: <122486@nixpkgs.nixlore.dev>
-References: <122486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbp2018-bridge-drv: fix source
+Date: Tue, 11 May 2021 07:30:31 +0000
+Message-ID: <122542.c837989040@nixpkgs.nixlore.dev>
+In-Reply-To: <122542@nixpkgs.nixlore.dev>
+References: <122542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122486#issuecomment-837987223
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122542#issuecomment-837989040
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tried to change [https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/radio/gnuradio/wrapper.nix#L99](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/radio/gnuradio/wrapper.nix?rgh-link-date=2021-05-10T21%3A04%3A53Z#L99) with
-> 
-> ```diff
->      ++ lib.optionals (unwrapped.hasFeature "gr-qtgui" unwrapped.features)
->        # 3.7 builds with qt4
-> -      (if unwrapped.versionAttr.major == "3.8" then
-> +      (if lib.versionAtLeast unwrapped.versionAttr.major "3.8" then
->          [
-> ```
-> 
-> Now everything is working fine !
+I tested it and rebooted
 
-That's great! thanks for trying. Could you please make a PR?
+```
+    extraModulePackages = [
+      ....other stuff....
+      (pkgs.callPackage (pkgs.fetchurl {url="https://raw.githubusercontent.com/NixOS/nixpkgs/101c75faad269ae9d2bf07d97a21cf3872254f98/pkgs/os-specific/linux/mbp-modules/mbp2018-bridge-drv/default.nix"; sha256="127xj0xgdk86ilk768wiy02znaa7wycwl076iq39rx4d2vljjs6f";}) { kernel = pkgs.linuxPackages_latest.kernel; })
+    ];
+```
+
+lgtm, it's the same stuff
