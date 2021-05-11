@@ -1,76 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: 23.3.2 -> 23.3.4
-Date: Tue, 11 May 2021 06:30:56 +0000
-Message-ID: <122536.c837918165@nixpkgs.nixlore.dev>
-In-Reply-To: <122536@nixpkgs.nixlore.dev>
-References: <122536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia_x11_legacy304: remove
+Date: Tue, 11 May 2021 06:36:39 +0000
+Message-ID: <122540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122536#issuecomment-837918165
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122540
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122536` at cd4cd541 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The patch used to build is no longer available.
+We only have one kernel 4.14 that could theoretical build with it?
 
-  2 packages marked as broken and skipped:
+###### Motivation for this change
 
-- cl
-- wings
+###### Things done
 
-  7 packages skipped due to time constraints:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- erlang_javac
-- erlang_nox
-- erlang_odbc
-- erlang_odbc_javac
-- mercury
-- notmuch-bower
-- rabbitmq-server
-
-  12 packages built successfully:
-
-- ejabberd
-- elixir (elixir_1_11)
-- elixir_1_10
-- elixir_1_7
-- elixir_1_8
-- elixir_1_9
-- elixir_ls
-- erlang (erlangR23)
-- rebar
-- rebar3
-- relxExe
-- tsung
-
---------
-
-Result of `nixpkgs-review pr 122536` at cd4cd541 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages skipped due to time constraints:
-
-- erlang_javac
-- erlang_nox
-- erlang_odbc
-- erlang_odbc_javac
-- mercury
-- notmuch-bower
-- rabbitmq-server
-
-  14 packages built successfully:
-
-- cl
-- ejabberd
-- elixir (elixir_1_11)
-- elixir_1_10
-- elixir_1_7
-- elixir_1_8
-- elixir_1_9
-- elixir_ls
-- erlang (erlangR23)
-- rebar
-- rebar3
-- relxExe
-- tsung
-- wings
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122540
+base-commit: 06f7b90cd4224b96926056736b623935f0423358
