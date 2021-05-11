@@ -1,15 +1,15 @@
-From: "zeratax" <zeratax@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mangohud:_0.4.1_=E2=86=92_0.6.1?=
-Date: Tue, 11 May 2021 16:50:10 +0000
-Message-ID: <122465.c838817759@nixpkgs.nixlore.dev>
-In-Reply-To: <122465@nixpkgs.nixlore.dev>
-References: <122465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm*Packages: fix output selection (lib.get*)
+Date: Tue, 11 May 2021 16:54:02 +0000
+Message-ID: <122554.c838823168@nixpkgs.nixlore.dev>
+In-Reply-To: <122554@nixpkgs.nixlore.dev>
+References: <122554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122465#issuecomment-838817759
-X-GitHub-Login: zeratax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122554#issuecomment-838823168
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh looks good and yeah I would definitely appreciate if you could add yourself as a maintainer
+I clearly managed to forget a lot of the context since then, so I'm probably not really special in this respect (anymore).  I suppose we'll try it then; perhaps I'll wait a bit in case someone else wants to have a look, too.
