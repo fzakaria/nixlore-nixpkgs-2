@@ -1,40 +1,39 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.containers:_3.0.1_=E2=86=92_3.4?=
-Date: Tue, 11 May 2021 20:16:12 +0000
-Message-ID: <122628.patch.0141dc52014d@nixpkgs.nixlore.dev>
-In-Reply-To: <122628@nixpkgs.nixlore.dev>
-References: <122628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.connexion: 2.4.0 -> 2.7.0
+Date: Tue, 11 May 2021 20:16:52 +0000
+Message-ID: <122629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122628/commits/0141dc52014d122089c84d32cc8d1e7ee4b9fe29
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122629
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/containers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream 2.7.0
 
-diff --git a/pkgs/development/ocaml-modules/containers/default.nix b/pkgs/development/ocaml-modules/containers/default.nix
-index c3847acb9594..b0df52061520 100644
---- a/pkgs/development/ocaml-modules/containers/default.nix
-+++ b/pkgs/development/ocaml-modules/containers/default.nix
-@@ -5,7 +5,7 @@
- }:
- 
- buildDunePackage rec {
--  version = "3.0.1";
-+  version = "3.4";
-   pname = "containers";
- 
-   useDune2 = true;
-@@ -14,7 +14,7 @@ buildDunePackage rec {
-     owner = "c-cube";
-     repo = "ocaml-containers";
-     rev = "v${version}";
--    sha256 = "1m19cfcwks3xcj16nqldfb49dg0vdc7by1q1j8bpac3z2mjvks0l";
-+    sha256 = "0ixpy81p6rc3lq71djfndb2sg2hfj20j1jbzzrrmgqsysqdjsgzz";
-   };
- 
-   buildInputs = [ dune-configurator ];
+Change log: https://github.com/zalando/connexion/releases/tag/2.7.0
+
+Ref: https://hydra.nixos.org/build/142738018#tabs-summary
+ZHF: #122042
+
+CC @NixOS/nixos-release-managers
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122629
+base-commit: d4a651f448258c5df7b373557348b6f73203595b
