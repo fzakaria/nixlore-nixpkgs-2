@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tnat64: init at 0.05
-Date: Tue, 11 May 2021 13:34:49 +0000
-Message-ID: <121714.c838486624@nixpkgs.nixlore.dev>
-In-Reply-To: <121714@nixpkgs.nixlore.dev>
-References: <121714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kops_1_19: init at 1.19.2
+Date: Tue, 11 May 2021 13:35:35 +0000
+Message-ID: <122013.c838487808@nixpkgs.nixlore.dev>
+In-Reply-To: <122013@nixpkgs.nixlore.dev>
+References: <122013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121714#issuecomment-838486624
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122013#issuecomment-838487808
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you. It looks like `dlsym` is not working as expected on darwin, I'll mark it as a bad platform.
+Result of `nixpkgs-review pr 122013` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kops (kops_1_19)
