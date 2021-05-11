@@ -1,17 +1,15 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_5_12: init at 5.12.2
-Date: Tue, 11 May 2021 09:19:49 +0000
-Message-ID: <122438.r656478606@nixpkgs.nixlore.dev>
-In-Reply-To: <122438@nixpkgs.nixlore.dev>
-References: <122438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: fix build on darwin
+Date: Tue, 11 May 2021 09:21:18 +0000
+Message-ID: <122475.c838140676@nixpkgs.nixlore.dev>
+In-Reply-To: <122475@nixpkgs.nixlore.dev>
+References: <122475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122438#pullrequestreview-656478606
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122475#issuecomment-838140676
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>
+I suppose we should move this to staging, then?
