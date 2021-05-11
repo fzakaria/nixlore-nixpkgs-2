@@ -1,22 +1,19 @@
-From: "ProofOfKeags" <ProofOfKeags@users.noreply.github.com>
+From: "ydlr" <ydlr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] faraday: init at 0.2.3
-Date: Tue, 11 May 2021 18:25:09 +0000
-Message-ID: <122477.rc630422908@nixpkgs.nixlore.dev>
-In-Reply-To: <122477.rc629726599@nixpkgs.nixlore.dev>
-References: <122477@nixpkgs.nixlore.dev> <122477.rc629726599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] restore buildMix and its bootstrapper
+Date: Tue, 11 May 2021 18:27:17 +0000
+Message-ID: <122374.c838957686@nixpkgs.nixlore.dev>
+In-Reply-To: <122374@nixpkgs.nixlore.dev>
+References: <122374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122477#discussion_r630422908
-X-GitHub-Login: ProofOfKeags
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122374#issuecomment-838957686
+X-GitHub-Login: ydlr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -27532,6 +27532,8 @@ in
->  
->    exodus = callPackage ../applications/blockchains/exodus { };
->  
-> +  faraday = callPackage ../applications/blockchains/faraday.nix { };
+@happysalada I have a couple of questions about your proposed changes to to build-mix.nix.
 
-this is not how the rest of the file tree appears to work.
+First, I don't understand why your installPhase is copying the _build instead of just the compiled assets. Your comment mentioned phoenix, but I was able to build phoenix just fine.
+
+Second, your configurePhase is doing some things I don't quite follow. Why are Elixir dependencies treated different than other beam dependencies? Is it just to accommodate the changes your made in the installPhase? Also, you are looping over beamDeps, when you really need to be looping over the paths in ERL_LIBS. By looping over beamDeps, you fail to capture transitive dependencies.
