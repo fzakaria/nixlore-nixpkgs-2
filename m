@@ -1,12 +1,12 @@
 From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-bisect-rustc: init at 0.6.0
-Date: Tue, 11 May 2021 10:07:27 +0000
-Message-ID: <122561.rc630031735@nixpkgs.nixlore.dev>
-In-Reply-To: <122561.rc630026214@nixpkgs.nixlore.dev>
-References: <122561@nixpkgs.nixlore.dev> <122561.rc630026214@nixpkgs.nixlore.dev>
+Date: Tue, 11 May 2021 10:07:31 +0000
+Message-ID: <122561.rc630031778@nixpkgs.nixlore.dev>
+In-Reply-To: <122561.rc630025711@nixpkgs.nixlore.dev>
+References: <122561@nixpkgs.nixlore.dev> <122561.rc630025711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122561#discussion_r630031735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122561#discussion_r630031778
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/rust/cargo-bisect-rustc/default.nix b/pkgs/development/tools/rust/cargo-bisect-rustc/default.nix
 > @@ -0,0 +1,60 @@
 > [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-LEmILWVU6hbh2FmdnQVV1Ob2MQvj+/lCr1hdRoTIOkI=";
+> +    homepage = "https://github.com/rust-lang/${pname}";
+> +    license = with licenses; [ asl20 mit ];
+> +    maintainers = with maintainers; [ davidtwco ];
+> +    platforms = platforms.all;
 > +  };
+> +}
 > +
-> +  patches =
-> +    let
-> +      patchelfPatch = runCommand "0001-dynamically-patchelf-binaries.patch"
-> +        {
+> +# vim:foldmethod=marker:foldlevel=0:ts=2:sts=2:sw=2:et:nowrap
 
-Fixed!
+Oops, meant to remove this, fixed.
