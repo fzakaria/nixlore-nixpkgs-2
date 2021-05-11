@@ -1,109 +1,78 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atinout: fix darwin build
-Date: Tue, 11 May 2021 23:17:08 +0000
-Message-ID: <122634.c839272512@nixpkgs.nixlore.dev>
-In-Reply-To: <122634@nixpkgs.nixlore.dev>
-References: <122634@nixpkgs.nixlore.dev>
+Subject: MangoHud: glxinfo: not found
+Date: Tue, 11 May 2021 23:17:09 +0000
+Message-ID: <122656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122634#issuecomment-839272512
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122656
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122634` at 72c48163 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+I see this error in terminal when starting a game in steam:
 
-  1 package failed to build:
+`sh: 1: glxinfo: not found`
 
-- atinout <https://gist.github.com/f0a055b12706dcd2d8dc739e44d2e2ce>
-
-  3 suggestions:
-
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/tools/networking/atinout/default.nix:4:3:
+Maybe it's related to MangoHud.
 ```
-  |
-4 |   name = "atinout-${version}";
-  |   ^
+>>> Adding process 190115 for game ID 688420
+Loading player data from Z:/home/davidak/.local/share/Steam/steamapps/common/BadNorth/BadNorth_Data/data.unity3d
+MANGOHUD: Failed to open 32bit libnvidia-ml.so.1: libnvidia-ml.so.1: cannot open shared object file: No such file or directory
+MANGOHUD: Failed to open 32bit libXNVCtrl.so.0: libXNVCtrl.so.0: cannot open shared object file: No such file or directory
+skipping config: /home/davidak/.config/MangoHud/wine-BadNorth.conf [ not found ]
+skipping config: /home/davidak/.local/share/Steam/steamapps/common/Proton 6.3/dist/bin/MangoHud.conf [ not found ]
+skipping config: /home/davidak/.config/MangoHud/wine-preloader.conf [ not found ]
+parsing config: /home/davidak/.config/MangoHud/MangoHud.conf [ ok ]
+Unknown option 'output_folder'
+Unknown option 'cpu_load_change'
+Unknown option 'cpu_mhz'
+Unknown option 'legacy_layout'
+Unknown option 'gpu_load_value'
+Unknown option 'gpu_load_change'
+Unknown option 'cpu_power'
+Unknown option 'gpu_load_color'
+Unknown option 'cpu_load_value'
+Unknown option 'cpu_load_color'
+Unknown option 'wine_color'
+Unknown option 'io_stats'
+Fossilize INFO: Overriding serialization path: "/home/davidak/.local/share/Steam/steamapps/shadercache/688420/fozpipelinesv5/steamapprun_pipeline_cache".
+sh: 1: glxinfo: not found
+Game update: AppID 688420 "", ProcID 190113, IP 0.0.0.0:0
 ```
-Near pkgs/tools/networking/atinout/default.nix:5:3:
+**To Reproduce**
+Steps to reproduce the behavior:
+1. open steam from terminal
+2. start a game
+3. look at the terminal output of steam
+
+**Expected behavior**
+no errors
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.12.2, NixOS, 21.05.git.db0294aa60c (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"home-manager, nixos-21.05pre287333.63586475587, nixos-hardware, nixos-unstable-21.05pre287333.63586475587"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+testing pr for 5.12 kernel
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
 ```
-  |
-5 |   version = "0.9.2-alpha";
-  |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/networking/atinout/default.nix:27:5:
-```
-   |
-27 |     license = licenses.gpl3;
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/networking/atinout/default.nix:19:3:
-```
-   |
-19 |   installPhase = ''
-   |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 122634` at 72c48163 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- atinout <https://gist.github.com/37bb8756b7e39249346c4af669f2ccf1>
-
-  3 suggestions:
-
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/tools/networking/atinout/default.nix:4:3:
-```
-  |
-4 |   name = "atinout-${version}";
-  |   ^
-```
-Near pkgs/tools/networking/atinout/default.nix:5:3:
-```
-  |
-5 |   version = "0.9.2-alpha";
-  |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/networking/atinout/default.nix:27:5:
-```
-   |
-27 |     license = licenses.gpl3;
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/networking/atinout/default.nix:19:3:
-```
-   |
-19 |   installPhase = ''
-   |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/122656
