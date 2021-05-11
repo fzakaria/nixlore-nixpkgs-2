@@ -1,17 +1,21 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.lark-parser: 0.11.2 -> 0.11.3, python3Packages.cassandra-driver: 3.24.0 -> 3.25.0, pythonPackages.gremlinpython: unbreak
-Date: Tue, 11 May 2021 13:57:24 +0000
-Message-ID: <121719.r656742140@nixpkgs.nixlore.dev>
-In-Reply-To: <121719@nixpkgs.nixlore.dev>
-References: <121719@nixpkgs.nixlore.dev>
+Subject: Re: New GCE NixOS images can't be listed
+Date: Tue, 11 May 2021 14:04:57 +0000
+Message-ID: <121789.c838534224@nixpkgs.nixlore.dev>
+In-Reply-To: <121789@nixpkgs.nixlore.dev>
+References: <121789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121719#pullrequestreview-656742140
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121789#issuecomment-838534224
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+So far I haven't found anything, just that certain images are only supported by the community, like Debian, but no information on how to submit a new image in this "format".
 
-Reviewed-by: rmcgibbo <rmcgibbo@users.noreply.github.com>
+https://cloud.google.com/compute/docs/images#os-compute-support
+
+https://cloud.google.com/compute/docs/images#lifecycle_policy
+
+Maybe by contacting GCP or talking to someone from Debian we can get an idea of ​​what we need to do.
