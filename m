@@ -1,62 +1,58 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] plasma-desktop: add optional dependencies
-Date: Tue, 11 May 2021 17:18:24 +0000
-Message-ID: <122609.patch.e1ba6e312b84@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] plasma-nm: add optional dependencies
+Date: Tue, 11 May 2021 17:18:25 +0000
+Message-ID: <122609.patch.a2c9b68f347f@nixpkgs.nixlore.dev>
 In-Reply-To: <122609@nixpkgs.nixlore.dev>
 References: <122609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122609/commits/e1ba6e312b84ff03001e8a78ed0a107649caf030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122609/commits/a2c9b68f347f990b85152520e1ada91a5ab81ab2
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plasma-5/plasma-desktop/default.nix       | 24 ++++++++++---------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ pkgs/desktops/plasma-5/plasma-nm/default.nix | 22 ++++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
-index a07a50f04927..e6b161a07232 100644
---- a/pkgs/desktops/plasma-5/plasma-desktop/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
-@@ -6,13 +6,14 @@
-   libxkbfile, xf86inputevdev, xf86inputsynaptics, xinput, xkeyboard_config,
-   xorgserver, util-linux,
- 
--  qtdeclarative, qtquickcontrols, qtquickcontrols2, qtsvg, qtx11extras,
-+  accounts-qt, qtdeclarative, qtquickcontrols, qtquickcontrols2, qtsvg,
-+  qtx11extras,
- 
--  attica, baloo, kactivities, kactivities-stats, kauth, kcmutils, kdbusaddons,
--  kdeclarative, kded, kdelibs4support, kemoticons, kglobalaccel, ki18n,
--  kitemmodels, knewstuff, knotifications, knotifyconfig, kpeople, krunner,
--  kscreenlocker, ksysguard, kwallet, kwin, phonon, plasma-framework,
--  plasma-workspace, qqc2-desktop-style, xf86inputlibinput
-+  attica, baloo, kaccounts-integration, kactivities, kactivities-stats, kauth,
-+  kcmutils, kdbusaddons, kdeclarative, kded, kdelibs4support, kemoticons,
-+  kglobalaccel, ki18n, kitemmodels, knewstuff, knotifications, knotifyconfig,
-+  kpeople, krunner, kscreenlocker, ksysguard, kwallet, kwin, phonon,
-+  plasma-framework, plasma-workspace, qqc2-desktop-style, xf86inputlibinput
+diff --git a/pkgs/desktops/plasma-5/plasma-nm/default.nix b/pkgs/desktops/plasma-5/plasma-nm/default.nix
+index d81d2d365b2d..e563bdd837ec 100644
+--- a/pkgs/desktops/plasma-5/plasma-nm/default.nix
++++ b/pkgs/desktops/plasma-5/plasma-nm/default.nix
+@@ -2,22 +2,26 @@
+   mkDerivation, lib, substituteAll,
+   extra-cmake-modules, kdoctools,
+   kcompletion, kconfigwidgets, kcoreaddons, kdbusaddons, kdeclarative,
+-  ki18n, kiconthemes, kinit, kio, kitemviews, knotifications,
+-  kservice, kwallet, kwidgetsaddons, kwindowsystem, kxmlgui,
+-  mobile-broadband-provider-info, modemmanager-qt, networkmanager-qt,
+-  openconnect, openvpn, plasma-framework, qca-qt5, qtbase, qtdeclarative,
+-  qttools, solid
++  ki18n, kiconthemes, kinit, kio, kitemviews, knotifications, kservice, kwallet,
++  kwidgetsaddons, kwindowsystem, kxmlgui, plasma-framework, prison, solid,
++
++  mobile-broadband-provider-info, openconnect, openvpn,
++  modemmanager-qt, networkmanager-qt, qca-qt5,
++  qtbase, qtdeclarative, qttools,
  }:
  
  mkDerivation {
-@@ -22,12 +23,13 @@ mkDerivation {
-     boost fontconfig ibus libcanberra_kde libpulseaudio libXcursor libXft xorgserver
-     libxkbfile phonon xf86inputevdev xf86inputsynaptics xinput xkeyboard_config
- 
--    qtdeclarative qtquickcontrols qtquickcontrols2 qtsvg qtx11extras
-+    accounts-qt qtdeclarative qtquickcontrols qtquickcontrols2 qtsvg qtx11extras
- 
--    attica baloo kactivities kactivities-stats kauth kcmutils kdbusaddons
--    kdeclarative kded kdelibs4support kemoticons kglobalaccel ki18n kitemmodels
--    knewstuff knotifications knotifyconfig kpeople krunner kscreenlocker
--    ksysguard kwallet kwin plasma-framework plasma-workspace qqc2-desktop-style
-+    attica baloo kaccounts-integration kactivities kactivities-stats kauth
-+    kcmutils kdbusaddons kdeclarative kded kdelibs4support kemoticons
-+    kglobalaccel ki18n kitemmodels knewstuff knotifications knotifyconfig
-+    kpeople krunner kscreenlocker ksysguard kwallet kwin plasma-framework
-+    plasma-workspace qqc2-desktop-style
+   name = "plasma-nm";
+   nativeBuildInputs = [ extra-cmake-modules kdoctools qttools ];
+   buildInputs = [
+-    kdeclarative ki18n kio kwindowsystem plasma-framework
+-    qtdeclarative kcompletion kconfigwidgets kcoreaddons kdbusaddons kiconthemes
++    kdeclarative ki18n kio kwindowsystem plasma-framework kcompletion
++    kconfigwidgets kcoreaddons kdbusaddons kiconthemes
+     kinit kitemviews knotifications kservice kwallet kwidgetsaddons kxmlgui
+-    mobile-broadband-provider-info modemmanager-qt networkmanager-qt openconnect
+-    qca-qt5 solid
++    prison solid
++
++    qtdeclarative
++    modemmanager-qt networkmanager-qt qca-qt5
++    mobile-broadband-provider-info openconnect
    ];
- 
    patches = [
+     (substituteAll {
