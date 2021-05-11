@@ -1,31 +1,55 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obsidian: 0.11.13 -> 0.12.3
-Date: Tue, 11 May 2021 15:13:25 +0000
-Message-ID: <122594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obsidian: 0.11.13 -> 0.12.3
+Date: Tue, 11 May 2021 15:13:26 +0000
+Message-ID: <122594.patch.f0c88117e842@nixpkgs.nixlore.dev>
+In-Reply-To: <122594@nixpkgs.nixlore.dev>
+References: <122594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122594/commits/f0c88117e842875c306469f9b61b32eeca80f927
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122594
-base-commit: 010661db264f408da24cef0601ea812f51b1a3a0
+ pkgs/applications/misc/obsidian/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
+index d7906c7dcbdf..39044301ec7c 100644
+--- a/pkgs/applications/misc/obsidian/default.nix
++++ b/pkgs/applications/misc/obsidian/default.nix
+@@ -30,17 +30,18 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "obsidian";
+-  version = "0.11.13";
++  version = "0.12.3";
+ 
+   src = fetchurl {
+-    url =
+-      "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/obsidian-${version}.tar.gz";
+-    sha256 = "0QL1rP37pmdIdGM9eHa7PfW1GVrvn2fX4bQPqQ8FOpI=";
++    url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/obsidian-${version}.tar.gz";
++    sha256 = "sha256-nwtQp7BkMZwMzfnA5wdcMAhfezM//Lm9cf0pbvnOVZE=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper graphicsmagick ];
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/bin
+ 
+     makeWrapper ${electron}/bin/electron $out/bin/obsidian \
+@@ -56,6 +57,8 @@ in stdenv.mkDerivation rec {
+       mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
+       gm convert -resize "$size"x"$size" ${icon} $out/share/icons/hicolor/"$size"x"$size"/apps/obsidian.png
+     done
++
++    runHook postInstall
+   '';
+ 
+   passthru.updateScript = updateScript;
