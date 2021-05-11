@@ -1,33 +1,31 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] update linux_latest, add release notes
-Date: Tue, 11 May 2021 15:46:18 +0000
-Message-ID: <122598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages_latest: update to 5.12
+Date: Tue, 11 May 2021 15:46:19 +0000
+Message-ID: <122598.patch.755db9a1e9a3@nixpkgs.nixlore.dev>
+In-Reply-To: <122598@nixpkgs.nixlore.dev>
+References: <122598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122598/commits/755db9a1e9a35c185f7d6c0463025e94ef44622e
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See discussion at #122438 (on which this pr depends)
-
-~~* this still needs release notes to be written~~
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122598
-base-commit: 54d306ae9a5e53147dfa56ee2530aeb0da638b89
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 67d5cd2f4754..ec02d44318f0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20446,7 +20446,7 @@ in
+ 
+   # Update this when adding the newest kernel major version!
+   # And update linux_latest_for_hardened below if the patches are already available
+-  linuxPackages_latest = linuxPackages_5_11;
++  linuxPackages_latest = linuxPackages_5_12;
+   linux_latest = linuxPackages_latest.kernel;
+ 
+   # Realtime kernel packages.
