@@ -1,40 +1,56 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/29] prometheus-jmx-httpserver: 0.10 -> 0.15.0
-Date: Tue, 11 May 2021 20:57:33 +0000
-Message-ID: <122637.patch.21bf56687d01@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/29] prometheus-json-exporter: 0.2.0 -> 0.3.0
+Date: Tue, 11 May 2021 20:57:34 +0000
+Message-ID: <122637.patch.b3c592bf085d@nixpkgs.nixlore.dev>
 In-Reply-To: <122637@nixpkgs.nixlore.dev>
 References: <122637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122637/commits/21bf56687d01b6bb434e2fad98cdfba8d6bc7533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122637/commits/b3c592bf085d68a5305639d660db7d3628dd3ca3
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/prometheus/jmx-httpserver.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/prometheus-exporters.nix                 | 2 +-
+ pkgs/servers/monitoring/prometheus/json-exporter.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/jmx-httpserver.nix b/pkgs/servers/monitoring/prometheus/jmx-httpserver.nix
-index e6505857bf57..2c08374ec736 100644
---- a/pkgs/servers/monitoring/prometheus/jmx-httpserver.nix
-+++ b/pkgs/servers/monitoring/prometheus/jmx-httpserver.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchurl, jre, makeWrapper }:
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index 2b17d0ff78ff..cc27e6b40c60 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -302,7 +302,7 @@ let
+         url = "http://localhost";
+         configFile = pkgs.writeText "json-exporter-conf.json" (builtins.toJSON {
+           metrics = [
+-            { name = "json_test_metric"; path = "$.test"; }
++            { name = "json_test_metric"; path = "{ .test }"; }
+           ];
+         });
+       };
+diff --git a/pkgs/servers/monitoring/prometheus/json-exporter.nix b/pkgs/servers/monitoring/prometheus/json-exporter.nix
+index 796eb065e63c..268cdff93485 100644
+--- a/pkgs/servers/monitoring/prometheus/json-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/json-exporter.nix
+@@ -2,16 +2,16 @@
  
- let
--  version = "0.10";
-+  version = "0.15.0";
-   jarName = "jmx_prometheus_httpserver-${version}-jar-with-dependencies.jar";
-   mavenUrl = "mirror://maven/io/prometheus/jmx/jmx_prometheus_httpserver/${version}/${jarName}";
- in stdenv.mkDerivation {
-@@ -11,7 +11,7 @@ in stdenv.mkDerivation {
+ buildGoModule rec {
+   pname = "prometheus-json-exporter";
+-  version = "0.2.0";
++  version = "0.3.0";
  
-   src = fetchurl {
-     url = mavenUrl;
--    sha256 = "1pvqphrirq48xhmx0aa6vkxz6qy1cx2q6jxsh7rin432iap7j62f";
-+    sha256 = "0fr3svn8kjp7bq1wzbkvv5awylwn8b01bngj04zvk7fpzqpgs7mz";
+   src = fetchFromGitHub {
+     owner = "prometheus-community";
+     repo = "json_exporter";
+     rev = "v${version}";
+-    sha256 = "1aabvd75a2223x5wnbyryigj7grw6l05jhr3g3s97b1f1hfigz6d";
++    sha256 = "0nhww7pbyqpiikcli1ysqa15d4y76h3jaij1j0sj8i3mhv1nsjz9";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+-  vendorSha256 = "03kb0gklq08krl7qnvs7267siw1pkyy346b42dsk1d9gr5302wsw";
++  vendorSha256 = "1fiy6x06mqxbv9c4rxfl4q7hvblbzhknkpcp0alz61f3fk5wxsgp";
+ 
+   passthru.tests = { inherit (nixosTests.prometheus-exporters) json; };
+ 
