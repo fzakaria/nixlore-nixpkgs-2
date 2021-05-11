@@ -1,99 +1,74 @@
 From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] gap: 4.11.0 -> 4.11.1
-Date: Tue, 11 May 2021 15:03:20 +0000
-Message-ID: <122592.patch.2a95fe1aea19@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pynac: add more patches, link to sage trac
+Date: Tue, 11 May 2021 15:03:21 +0000
+Message-ID: <122592.patch.391028eb3ac5@nixpkgs.nixlore.dev>
 In-Reply-To: <122592@nixpkgs.nixlore.dev>
 References: <122592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122592/commits/2a95fe1aea19e6f93a0c8553df0d3504ebbe5e12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122592/commits/391028eb3ac5102c24bbd7a38303fabb26ef7494
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/science/math/gap/default.nix | 26 +++----------------
- .../mark-genstackfuncbags-as-noinline.patch   | 13 ----------
- 2 files changed, 4 insertions(+), 35 deletions(-)
- delete mode 100644 pkgs/applications/science/math/gap/mark-genstackfuncbags-as-noinline.patch
+ .../science/math/pynac/default.nix            | 35 +++++++++++++++----
+ 1 file changed, 28 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/science/math/gap/default.nix b/pkgs/applications/science/math/gap/default.nix
-index 3b3d8a58b569..c309423f142a 100644
---- a/pkgs/applications/science/math/gap/default.nix
-+++ b/pkgs/applications/science/math/gap/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , lib
- , fetchurl
--, fetchpatch
- , makeWrapper
- , readline
- , gmp
-@@ -35,7 +34,7 @@ let
-     "autpgrp-*"
-     "alnuth-*"
-     "crisp-*"
--    "ctbllib"
-+    "ctbllib-*"
-     "FactInt-*"
-     "fga"
-     "irredsol-*"
-@@ -62,11 +61,11 @@ in
- stdenv.mkDerivation rec {
-   pname = "gap";
-   # https://www.gap-system.org/Releases/
--  version = "4.11.0";
-+  version = "4.11.1";
- 
-   src = fetchurl {
--    url = "https://files.gap-system.org/gap-${lib.versions.major version}.${lib.versions.minor version}/tar.bz2/gap-${version}.tar.bz2";
--    sha256 = "sha256-vwcKENwqxgWT/mXfD4c9ctTWdQHobrJipva9SPyGhgI=";
-+    url = "https://github.com/gap-system/gap/releases/download/v${version}/gap-${version}.tar.gz";
-+    sha256 = "sha256-ZjXF2n2CdV+DOUhrnKwzdm9YcS8pfoI0+6QIGJAuowQ=";
+diff --git a/pkgs/applications/science/math/pynac/default.nix b/pkgs/applications/science/math/pynac/default.nix
+index 9cdcd2b9ea30..54e26cd2ee85 100644
+--- a/pkgs/applications/science/math/pynac/default.nix
++++ b/pkgs/applications/science/math/pynac/default.nix
+@@ -22,23 +22,44 @@ stdenv.mkDerivation rec {
    };
  
-   # remove all non-essential packages (which take up a lot of space)
-@@ -84,23 +83,6 @@ stdenv.mkDerivation rec {
-     makeWrapper
+   patches = [
+-    (fetchpatch {
+-      name = "handle_factor.patch";
+-      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/pynac/patches/handle_factor.patch?h=9.3.rc3";
+-      sha256 = "sha256-U1lb5qwBqZZgklfDMhBX4K5u8bz5x42O4w7hyNy2YVw=";
+-    })
++    # the five patches below are included with sage 9.3. since pynac
++    # is a self-described "Sage Math support library", we include them
++    # here.
+ 
++    # https://trac.sagemath.org/ticket/30688
+     (fetchpatch {
+       name = "power_inf_loop.patch";
+-      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/pynac/patches/power_inf_loop.patch?h=9.3.rc3";
++      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/pynac/patches/power_inf_loop.patch?h=9.3";
+       sha256 = "sha256-VYeaJl8u2wl7FQ/6xnpZv1KpdNYEmJoPhuMrBADyTRs=";
+     })
+ 
++    # https://trac.sagemath.org/ticket/31479
++    (fetchpatch {
++      name = "disable_poly_mul_expand.patch";
++      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/pynac/patches/disable_poly_mul_expand.patch?h=9.3";
++      sha256 = "sha256-gRjoltU9Tzj7fjNyE25fY+iyDxERzSTOMigzxFpUqPo=";
++    })
++
++    # https://trac.sagemath.org/ticket/31530
+     (fetchpatch {
+       name = "too_much_sub.patch";
+-      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/pynac/patches/too_much_sub.patch?h=9.3.rc3";
++      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/pynac/patches/too_much_sub.patch?h=9.3";
+       sha256 = "sha256-lw7xSQ/l+rzPu+ghWF4omYF0mKksGGPuuHJTktvbdis=";
+     })
++
++    # https://trac.sagemath.org/ticket/31554
++    (fetchpatch {
++      name = "handle_factor.patch";
++      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/pynac/patches/handle_factor.patch?h=9.3";
++      sha256 = "sha256-U1lb5qwBqZZgklfDMhBX4K5u8bz5x42O4w7hyNy2YVw=";
++    })
++
++    # https://trac.sagemath.org/ticket/31645
++    (fetchpatch {
++      name = "seriesbug.patch";
++      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/pynac/patches/seriesbug.patch?h=9.3";
++      sha256 = "sha256-b3//oirN7JHDYqrvE+tDYcnKpSYQJ08yBzcNlII2Dts=";
++    })
    ];
  
--  patches = [
--    # Fix for locale specific tests causing issues. Already upstream.
--    # Backport of https://github.com/gap-system/gap/pull/4022
--    (fetchpatch {
--      name = "remove-locale-specific-tests.patch";
--      url = "https://github.com/gap-system/gap/commit/c18b0c4215b5212a2cc4f305e2d5b94ba716bee8.patch";
--      sha256 = "sha256-De+T9Y7ewRT6plJrj2VR8axRvD/JCTYKOBWB7Bw0oq0=";
--    })
--
--    # fixes aarch64 gc crashes: https://github.com/gap-system/gap/pull/3965
--    (fetchpatch {
--      name = "mark-genstackfuncbags-as-noinline.patch";
--      url = "https://github.com/gap-system/gap/commit/f0a8f49ff8dad0a5fa77253d45457c6f40f96778.patch";
--      sha256 = "sha256-GU9tOP1stX2vn8m8kXOBupEpxIYArA76ibKL8eLn0MY=";
--    })
--  ];
--
-   # "teststandard" is a superset of testinstall. It takes ~1h instead of ~1min.
-   # tests are run twice, once with all packages loaded and once without
-   # checkTarget = "teststandard";
-diff --git a/pkgs/applications/science/math/gap/mark-genstackfuncbags-as-noinline.patch b/pkgs/applications/science/math/gap/mark-genstackfuncbags-as-noinline.patch
-deleted file mode 100644
-index 3a2f7231c091..000000000000
---- a/pkgs/applications/science/math/gap/mark-genstackfuncbags-as-noinline.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/gasman.c b/src/gasman.c
--index 417811401..314a74190 100644
----- a/src/gasman.c
--+++ b/src/gasman.c
--@@ -1861,7 +1861,7 @@ void SparcStackFuncBags( void )
-- #endif
-- 
-- 
---void GenStackFuncBags ( void )
--+NOINLINE void GenStackFuncBags ( void )
-- {
--     Bag *               top;            /* top of stack                    */
--     Bag *               p;              /* loop variable                   */
+   buildInputs = [
