@@ -1,17 +1,19 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mix2nix: init at 0.1.2
-Date: Tue, 11 May 2021 07:46:05 +0000
-Message-ID: <121555.c838009069@nixpkgs.nixlore.dev>
+Date: Tue, 11 May 2021 11:17:33 +0000
+Message-ID: <121555.c838295174@nixpkgs.nixlore.dev>
 In-Reply-To: <121555@nixpkgs.nixlore.dev>
 References: <121555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121555#issuecomment-838009069
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121555#issuecomment-838295174
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada I am a bit confused. As far as I know `rebar3 compile` builds stuff into `_build/default/lib/$APP/ebin` directory for each APP present in the project. Since `buildRebar3` does use `rebar3 compile` under the hood, the beam files also land inside `_build` directory. IIUC this makes it not possible to distinguish between rebar3- and mix-built dependencies.
-
-For `rebar3`, If there's a `_checkout` directory with a dependency, the dependency gets compiled in place and then both path types `_build/default/lib/$APP/ebin` and `_checkouts/$APP/ebin` show up in the output of `code:get_path()`.
+@gleber thanks a lot for this clarification. I wonder where the `lib/erlang/lib` stuff comes from then.
+I will test tomorrow removing things from the `lib` directory, if only things from the _build directory should be there, I'll add the `default` directory too.
+I won't touch the rebar boostrap thing.
+The only thing I'm still kind of wondering is if the rebar depencies should still work with the `buildMix`. Something like https://github.com/deadtrickster/ssl_verify_fun.erl, should that be compiled only with buildRebar3 or is it supposed to work with buildMix too?
+If it's supposed to work with buildMix, then we have to include a conditional compilation step if there is a rebar.lock file. It's probably easier to just expect the erl stuff to compile with rebar3 at first.
