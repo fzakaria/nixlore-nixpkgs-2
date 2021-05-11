@@ -1,33 +1,47 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mbp2018-bridge-drv: fix source
-Date: Tue, 11 May 2021 06:50:58 +0000
-Message-ID: <122542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mbp2018-bridge-drv: fix source
+Date: Tue, 11 May 2021 06:50:59 +0000
+Message-ID: <122542.patch.e661b70903d7@nixpkgs.nixlore.dev>
+In-Reply-To: <122542@nixpkgs.nixlore.dev>
+References: <122542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122542/commits/e661b70903d7a4021b7d5b2268183978541ec6c6
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 the 0.01 tag was deleted
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122542
-base-commit: b5227312c84e17dadbcc35eeb555151a85e795cd
+ .../linux/mbp-modules/mbp2018-bridge-drv/default.nix       | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/mbp-modules/mbp2018-bridge-drv/default.nix b/pkgs/os-specific/linux/mbp-modules/mbp2018-bridge-drv/default.nix
+index 258f4296e2e0..070b4a6207e1 100644
+--- a/pkgs/os-specific/linux/mbp-modules/mbp2018-bridge-drv/default.nix
++++ b/pkgs/os-specific/linux/mbp-modules/mbp2018-bridge-drv/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mbp2018-bridge-drv";
+-  version = "0.01";
++  version = "2020-01-31";
+ 
+   src = fetchFromGitHub {
+     owner = "MCMrARM";
+     repo = "mbp2018-bridge-drv";
+-    rev = "${version}";
+-    sha256 = "0ac2l51ybfrvg8m36x67rsvgjqs1vwp7c89ssvbjkrcq3y4qdb53";
++    rev = "b43fcc069da73e051072fde24af4014c9c487286";
++    sha256 = "sha256-o6yGiR+Y5SnX1johdi7fQWP5ts7HdDMqeju75UOhgik=";
+   };
+ 
+   buildPhase = ''
+@@ -30,5 +30,6 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl2Only;
+     platforms = platforms.linux;
+     maintainers = [ lib.maintainers.hlolli ];
++    broken = kernel.kernelOlder "5.4";
+   };
+ }
