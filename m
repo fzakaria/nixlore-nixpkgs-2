@@ -1,20 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: 2.3.0 -> 2.4.0
-Date: Tue, 11 May 2021 02:31:02 +0000
-Message-ID: <122517.c837667706@nixpkgs.nixlore.dev>
-In-Reply-To: <122517@nixpkgs.nixlore.dev>
-References: <122517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.12 -> 0.0.16
+Date: Tue, 11 May 2021 02:33:14 +0000
+Message-ID: <122140.rc629805417@nixpkgs.nixlore.dev>
+In-Reply-To: <122140.rc629731696@nixpkgs.nixlore.dev>
+References: <122140@nixpkgs.nixlore.dev> <122140.rc629731696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122517#issuecomment-837667706
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122140#discussion_r629805417
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122517` at c35d77d1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/misc/emulators/rpcs3/default.nix b/pkgs/misc/emulators/rpcs3/default.nix
+> @@ -1,23 +1,26 @@
+> [...]
+> -    url = "https://github.com/RPCS3/rpcs3";
+> -    rev = "v${majorVersion}";
+> -    sha256 = "182rkmbnnlcfzam4bwas7lwv10vqiqvvaw3299a3hariacd7rq8x";
+> +  src = fetchFromGitHub {
+> +    owner = "RPCS3";
+> +    repo = "rpcs3";
+> +    rev = "a4f4b81e6b0c00f4c30f9f5f182e5fe56f9fb03c";
+> +    fetchSubmodules = true;
 
-  2 packages built successfully:
-
-- caddy
-- styx
+There are `USE_SYSTEM_ZLIB` and `USE_SYSTEM_LIBUSB` flags I missed, using them now
