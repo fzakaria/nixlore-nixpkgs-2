@@ -1,39 +1,15 @@
-From: "arijoon" <arijoon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `solc` package fails during testing phase post build
-Date: Tue, 11 May 2021 15:19:48 +0000
-Message-ID: <122568.c838669062@nixpkgs.nixlore.dev>
-In-Reply-To: <122568@nixpkgs.nixlore.dev>
-References: <122568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evans: init at 0.9.3
+Date: Tue, 11 May 2021 15:21:28 +0000
+Message-ID: <122584.merged.1620746488@nixpkgs.nixlore.dev>
+In-Reply-To: <122584@nixpkgs.nixlore.dev>
+References: <122584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122568#issuecomment-838669062
-X-GitHub-Login: arijoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122584
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix-repl> (import <nixpkgs> {}).lib.version 
-"21.03pre269834.5852a218195"
-nix-repl> (import <nixpkgs> {}).z3.version 
-"4.8.10"
-```
-Packages defined as:
-```
-let
-  pkgs = import <nixpkgs> {};
-in
-  pkgs.mkShell {
-    name = "node";
-    buildInputs = [
-        pkgs.jq
-        pkgs.nodejs-10_x
-        pkgs.direnv
-        pkgs.yarn
-        pkgs.z3
-        (pkgs.callPackage(import ./nix/evmone.nix) {})
-        (pkgs.callPackage(import ./nix/solc.nix) {})
-    ];
-  }
-```
-For the time being I have created `nix/solc` which is just downloading binaries from `solc`, but I was using `pkgs.solc` in its place before
+Merged into master as c14ea7e2ddc93c32d05aeb41f4f75e38896bc3d2.
