@@ -1,31 +1,31 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: enable debugpy tests
-Date: Tue, 11 May 2021 01:39:28 +0000
-Message-ID: <122419.rc629789162@nixpkgs.nixlore.dev>
-In-Reply-To: <122419.patch.ac4b1133ad19@nixpkgs.nixlore.dev>
-References: <122419@nixpkgs.nixlore.dev> <122419.patch.ac4b1133ad19@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] vimPlugins: add aurora, fwatch-nvim, floating-nvim, Shade-nvim
+Date: Tue, 11 May 2021 01:44:23 +0000
+Message-ID: <122518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122419#discussion_r629789162
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122518
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-> @@ -225,6 +225,7 @@ in with py.pkgs; buildPythonApplication rec {
->      "conversation"
->      "counter"
->      "cover"
-> +    "debugpy"
+###### Motivation for this change
 
-This can be conditionally added when `stdenv.hostPlatform.system` is supported by `debugpy`:
-```nix
-{
-  componentTests = [
-    ...
-  ] ++ lib.optionals (builtins.any (s: s == stdenv.hostPlatform.system) debugpy.meta.platforms) [
-    "debugpy"
-  ];
-}
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122518
+base-commit: d67b19f2237477a59503f58b69c5c704f55a0837
