@@ -1,23 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcr: enable on darwin
-Date: Tue, 11 May 2021 07:04:44 +0000
-Message-ID: <122530.rc629899823@nixpkgs.nixlore.dev>
-In-Reply-To: <122530.patch.4bb528424ef9@nixpkgs.nixlore.dev>
-References: <122530@nixpkgs.nixlore.dev> <122530.patch.4bb528424ef9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findomain: 4.1.0 -> 4.1.1
+Date: Tue, 11 May 2021 07:05:13 +0000
+Message-ID: <122523.r656350648@nixpkgs.nixlore.dev>
+In-Reply-To: <122523@nixpkgs.nixlore.dev>
+References: <122523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122530#discussion_r629899823
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122523#pullrequestreview-656350648
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gcr/default.nix b/pkgs/development/libraries/gcr/default.nix
-> @@ -89,7 +89,7 @@ stdenv.mkDerivation rec {
->    };
->  
->    meta = with lib; {
-> -    platforms = platforms.linux;
-> +    platforms = platforms.linux ++ platforms.darwin;
+Approved.
 
-Can we just use unix here?
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/122523#issuecomment-837952348)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-122523]$ ./results/findomain/bin/findomain -t nixos.org
+[...]
+nixos.org
+channels.nixos.org
+discourse.nixos.org
+[...]           
+```
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
