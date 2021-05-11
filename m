@@ -1,27 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/botamusique: init
-Date: Tue, 11 May 2021 18:10:06 +0000
-Message-ID: <121626.rc630413563@nixpkgs.nixlore.dev>
-In-Reply-To: <121626.rc625392880@nixpkgs.nixlore.dev>
-References: <121626@nixpkgs.nixlore.dev> <121626.rc625392880@nixpkgs.nixlore.dev>
+Date: Tue, 11 May 2021 18:11:58 +0000
+Message-ID: <121626.c838935224@nixpkgs.nixlore.dev>
+In-Reply-To: <121626@nixpkgs.nixlore.dev>
+References: <121626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121626#discussion_r630413563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121626#issuecomment-838935224
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/botamusique.nix b/nixos/modules/services/audio/botamusique.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +        host = lib.mkDefault cfg.host;
-> +        port = lib.mkDefault cfg.port;
-> +        channel = lib.mkDefault cfg.channel;
-> +      };
-> +      bot = {
-> +        username = lib.mkDefault cfg.username;
-> +        comment = lib.mkDefault cfg.comment;
-> +      };
-
-I've reworked this to use the freeform type.
+Added a nixos test and configured it as a passthru test. I think feature-wise this is as far as I would go in this iteration. No certificate handling.
