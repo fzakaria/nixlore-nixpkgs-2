@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agi: 1.1.0-dev-20210506 -> 1.1.0-dev-20210507
-Date: Tue, 11 May 2021 00:35:23 +0000
-Message-ID: <122509.patch.4b9a7b96dc36@nixpkgs.nixlore.dev>
-In-Reply-To: <122509@nixpkgs.nixlore.dev>
-References: <122509@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] Update haskellPackages including a bump of Hackage and Stackage pin
+Date: Tue, 11 May 2021 00:36:10 +0000
+Message-ID: <122510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122509/commits/4b9a7b96dc36ae87da93152c8f57c91823ae9969
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122510
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/agi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### This Merge
 
-diff --git a/pkgs/tools/graphics/agi/default.nix b/pkgs/tools/graphics/agi/default.nix
-index b7cfefe70cbf..9c9356371b6f 100644
---- a/pkgs/tools/graphics/agi/default.nix
-+++ b/pkgs/tools/graphics/agi/default.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "agi";
--  version = "1.1.0-dev-20210506";
-+  version = "1.1.0-dev-20210507";
- 
-   src = fetchzip {
-     url = "https://github.com/google/agi-dev-releases/releases/download/v${version}/agi-${version}-linux.zip";
--    sha256 = "sha256-VB9AL2h+e+92lhsfdYHbSgv5AIrgEPJsa74VGncDHGo=";
-+    sha256 = "sha256-Tbxbsh40Lel4kGnCIWyNRge15Y71ao+oUixClBdj4f4=";
-   };
- 
-   nativeBuildInputs = [
+This is the regularly happening merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually build and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates.
+
+I will aim to merge this PR **until 2021-05-14**. If I can merge it earlier, there might be successor PRs in that time window. As part of our rotation @cdepillabout will continue these merges from 2021-05-15 to 2021-05-28.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described at https://github.com/NixOS/nixpkgs/issues/121140#issuecomment-830816599.
+
+The short version is this:
+* We regularly update the stackage and hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the `mergeable` job is succeeding on hydra.
+* If a maintained package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+---
+This is the follow-up to #122286.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122510
+base-commit: 881d2af5ee33ade5635e39fb3ad37bd2175ab58a
