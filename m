@@ -1,43 +1,35 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/29] prometheus-exporter tests: fix eval/deprecation
-Date: Tue, 11 May 2021 20:57:51 +0000
-Message-ID: <122637.patch.b3d30fac67bf@nixpkgs.nixlore.dev>
-In-Reply-To: <122637@nixpkgs.nixlore.dev>
-References: <122637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wireguard-tools: 1.0.20210315 -> 1.0.20210424, linuxPackages.wireguard: 1.0.20210219 -> 1.0.20210424
+Date: Tue, 11 May 2021 21:01:59 +0000
+Message-ID: <122638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122637/commits/b3d30fac67bf23950bd8bc7e9eebbf576c91eafd
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122638
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lnd exporter test still fails but evaluates now
----
- nixos/tests/prometheus-exporters.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-index cc27e6b40c60..d32aca5f6084 100644
---- a/nixos/tests/prometheus-exporters.nix
-+++ b/nixos/tests/prometheus-exporters.nix
-@@ -406,8 +406,8 @@ let
-       };
-       metricProvider = {
-         systemd.services.prometheus-lnd-exporter.serviceConfig.DynamicUser = false;
--        services.bitcoind.enable = true;
--        services.bitcoind.extraConfig = ''
-+        services.bitcoind.main.enable = true;
-+        services.bitcoind.main.extraConfig = ''
-           rpcauth=bitcoinrpc:e8fe33f797e698ac258c16c8d7aadfbe$872bdb8f4d787367c26bcfd75e6c23c4f19d44a69f5d1ad329e5adf3f82710f7
-           bitcoind.zmqpubrawblock=tcp://127.0.0.1:28332
-           bitcoind.zmqpubrawtx=tcp://127.0.0.1:28333
-@@ -1021,7 +1021,7 @@ let
-         # Note: this does not connect the test environment to the Tor network.
-         # Client, relay, bridge or exit connectivity are disabled by default.
-         services.tor.enable = true;
--        services.tor.controlPort = 9051;
-+        services.tor.settings.ControlPort = 9051;
-       };
-       exporterTest = ''
-         wait_for_unit("tor.service")
+###### Motivation for this change
+
+* https://lists.zx2c4.com/pipermail/wireguard/2021-April/006663.html (wireguard-tools release notes)
+* https://lists.zx2c4.com/pipermail/wireguard/2021-April/006664.html (wireguard-linux-compat release notes)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122638
+base-commit: 85784a66c8848de93c6ee3d0fb47ec425491f404
