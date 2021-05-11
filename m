@@ -1,27 +1,27 @@
 From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustup-toolchain-install-master: init at 1.7.3
-Date: Tue, 11 May 2021 10:02:31 +0000
-Message-ID: <122558.rc630028485@nixpkgs.nixlore.dev>
-In-Reply-To: <122558.rc630020160@nixpkgs.nixlore.dev>
-References: <122558@nixpkgs.nixlore.dev> <122558.rc630020160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-bisect-rustc: init at 0.6.0
+Date: Tue, 11 May 2021 10:07:22 +0000
+Message-ID: <122561.rc630031678@nixpkgs.nixlore.dev>
+In-Reply-To: <122561.rc630025833@nixpkgs.nixlore.dev>
+References: <122561@nixpkgs.nixlore.dev> <122561.rc630025833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122558#discussion_r630028485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122561#discussion_r630031678
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/rustup-toolchain-install-master/default.nix b/pkgs/development/tools/rust/rustup-toolchain-install-master/default.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/development/tools/rust/cargo-bisect-rustc/default.nix b/pkgs/development/tools/rust/cargo-bisect-rustc/default.nix
+> @@ -0,0 +1,60 @@
 > [...]
-> +    CoreServices Security
-> +  ]);
-> +
-> +  cargoSha256 = "sha256:n7t8Ap9hdhrjmtKjfdyozf26J7yhu57pedm19CunLF4=";
+> +  cargoSha256 = "sha256:Ls51DQ0yScRhpkuEInCfR45+/WeaUoG935w4BJvwSRk=";
 > +
 > +  meta = with lib; {
-> +    description = "Install a rustc master toolchain usable from rustup";
-> +    homepage = "https://github.com/kennytm/${pname}";
+> +    description = "Bisects rustc, either nightlies or CI artifacts";
+> +    homepage = "https://github.com/rust-lang/${pname}";
+> +    license = with licenses; [ asl20 mit ];
+> +    maintainers = with maintainers; [ davidtwco ];
+> +    platforms = platforms.all;
 
 Fixed!
