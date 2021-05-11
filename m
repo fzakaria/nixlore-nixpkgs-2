@@ -1,12 +1,12 @@
 From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] vimPlugins.fwatch-nvim: init at 2021-04-26
-Date: Tue, 11 May 2021 01:44:27 +0000
-Message-ID: <122518.patch.11b32ef681c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] vimPlugins.aurora: init at 2021-05-10
+Date: Tue, 11 May 2021 01:44:28 +0000
+Message-ID: <122518.patch.9aa8eaed01b0@nixpkgs.nixlore.dev>
 In-Reply-To: <122518@nixpkgs.nixlore.dev>
 References: <122518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122518/commits/11b32ef681c9a0378f678f8e1668720e9110819d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122518/commits/9aa8eaed01b0216f2e3a3c4a3aea895df111ea91
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index f7890b076ca4..349cc7c42b68 100644
+index 349cc7c42b68..459f768a379e 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1545,6 +1545,18 @@ let
-     meta.homepage = "https://github.com/shumphrey/fugitive-gitlab.vim/";
+@@ -183,6 +183,18 @@ let
+     meta.homepage = "https://github.com/vmchale/ats-vim/";
    };
  
-+  fwatch-nvim = buildVimPluginFrom2Nix {
-+    pname = "fwatch-nvim";
-+    version = "2021-04-26";
++  aurora = buildVimPluginFrom2Nix {
++    pname = "aurora";
++    version = "2021-05-10";
 +    src = fetchFromGitHub {
-+      owner = "rktjmp";
-+      repo = "fwatch.nvim";
-+      rev = "5fd6bff00d7fa432cdc847819563dad90bcf649d";
-+      sha256 = "1jc3kv0w3767593p9capif3p0msf8ac5xal170757ghfiy2jhsp9";
++      owner = "ray-x";
++      repo = "aurora";
++      rev = "bf185b9c5aaaad7cfd20f29f92d3b77164f8f1e7";
++      sha256 = "17ir0daw3rsfgprgvrskip2r19g15z05spdk14dz105nrgv4hh4y";
 +    };
-+    meta.homepage = "https://github.com/rktjmp/fwatch.nvim/";
++    meta.homepage = "https://github.com/ray-x/aurora/";
 +  };
 +
-   fzf-lsp-nvim = buildVimPluginFrom2Nix {
-     pname = "fzf-lsp-nvim";
-     version = "2021-02-04";
+   auto-git-diff = buildVimPluginFrom2Nix {
+     pname = "auto-git-diff";
+     version = "2019-09-23";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index fec947713897..58a8bb61890e 100644
+index 58a8bb61890e..8dd07b20256f 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -531,6 +531,7 @@ rhysd/vim-grammarous
- rhysd/vim-operator-surround
- RishabhRD/nvim-lsputils
- RishabhRD/popfix
-+rktjmp/fwatch.nvim@main
- rktjmp/lush.nvim@main
- rmagatti/auto-session@main
- rodjek/vim-puppet
+@@ -521,6 +521,7 @@ raghur/fruzzy
+ raghur/vim-ghost
+ Raimondi/delimitMate
+ rakr/vim-one
++ray-x/aurora
+ rbgrouleff/bclose.vim
+ rbong/vim-flog
+ rhysd/committia.vim
