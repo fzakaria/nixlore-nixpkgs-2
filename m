@@ -1,66 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbp2018-bridge-drv: fix source
-Date: Tue, 11 May 2021 07:43:04 +0000
-Message-ID: <122542.c838005363@nixpkgs.nixlore.dev>
-In-Reply-To: <122542@nixpkgs.nixlore.dev>
-References: <122542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.adafruit-platformdetect: 3.11.0 -> 3.13.0
+Date: Tue, 11 May 2021 07:46:37 +0000
+Message-ID: <122545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122542#issuecomment-838005363
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122545
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122542` at 101c75fa run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 3.13.0
 
-  6 packages marked as broken and skipped:
+Change log:
 
-- linuxPackages-libre.mbp2018-bridge-drv
-- linuxPackages_hardkernel_4_14.mbp2018-bridge-drv
-- linuxPackages_hardkernel_latest.mbp2018-bridge-drv
-- linuxPackages_latest-libre.mbp2018-bridge-drv
-- linuxPackages_testing_bcachefs.mbp2018-bridge-drv
-- linuxPackages_xanmod.mbp2018-bridge-drv
+- https://github.com/adafruit/Adafruit_Python_PlatformDetect/releases/tag/3.13.0
+- https://github.com/adafruit/Adafruit_Python_PlatformDetect/releases/tag/3.12.0
 
-  4 packages failed to build:
+###### Things done
 
-- linuxPackages_4_14.mbp2018-bridge-drv <https://gist.github.com/56faa9e4a779309c49da5baa8f64ac8f>
-- linuxPackages_4_19.mbp2018-bridge-drv <https://gist.github.com/405f7bd2dca7824bd6359fd620639b14>
-- linuxPackages_4_4.mbp2018-bridge-drv <https://gist.github.com/5d70c474342a760a6569c634ad4a0405>
-- linuxPackages_4_9.mbp2018-bridge-drv <https://gist.github.com/eaa02b451c52d13782e158a03fa19671>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  7 packages built successfully:
-
-- linuxPackages.mbp2018-bridge-drv (linuxPackages_5_10.mbp2018-bridge-drv)
-- linuxPackages_5_11.mbp2018-bridge-drv (linuxPackages_latest.mbp2018-bridge-drv)
-- linuxPackages_5_4.mbp2018-bridge-drv
-- linuxPackages_hardened.mbp2018-bridge-drv
-- linuxPackages_latest_hardened.mbp2018-bridge-drv
-- linuxPackages_lqx.mbp2018-bridge-drv
-- linuxPackages_zen.mbp2018-bridge-drv
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/os-specific/linux/mbp-modules/mbp2018-bridge-drv/default.nix:19:3:
-```
-   |
-19 |   installPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/os-specific/linux/mbp-modules/mbp2018-bridge-drv/default.nix:14:3:
-```
-   |
-14 |   buildPhase = ''
-   |   ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122545
+base-commit: 0249e0417e2a53d34fc54aacf6c9beab81bc3bf7
