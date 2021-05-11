@@ -1,48 +1,31 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/29] prometheus-statsd-exporter: 0.9.0 -> 0.20.2
-Date: Tue, 11 May 2021 20:57:46 +0000
-Message-ID: <122637.patch.0a75e25dacf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/29] prometheus-rspamd-exporter: fix for new json exporter syntax
+Date: Tue, 11 May 2021 20:57:47 +0000
+Message-ID: <122637.patch.da85657a6cb0@nixpkgs.nixlore.dev>
 In-Reply-To: <122637@nixpkgs.nixlore.dev>
 References: <122637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122637/commits/0a75e25dacf1c1b025a7fdf4fc08e7cded8116b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122637/commits/da85657a6cb0f957eb1e19804cfbd19829e06fd9
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../monitoring/prometheus/statsd-exporter.nix       | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ .../modules/services/monitoring/prometheus/exporters/rspamd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/statsd-exporter.nix b/pkgs/servers/monitoring/prometheus/statsd-exporter.nix
-index 31bd583280cc..51fb56382dfc 100644
---- a/pkgs/servers/monitoring/prometheus/statsd-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/statsd-exporter.nix
-@@ -1,19 +1,18 @@
--{ lib, buildGoPackage, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub }:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "statsd_exporter";
--  version = "0.9.0";
--  rev = version;
--
--  goPackagePath = "github.com/prometheus/statsd_exporter";
-+  version = "0.20.2";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "prometheus";
-     repo = "statsd_exporter";
--    sha256 = "0bgi00005j41p650rb6n1iz2w9m4p22d1w91f2hwlh5bqxf55al3";
-+    sha256 = "1k98dmjn2mfwg36khpbxg7yk6rn4sk4v264i4rmqs4v8gss2h3kn";
-   };
- 
-+  vendorSha256 = "1fihbchl5g5z9xrca68kaq26l674chcby634k8iz5h31dai8hpyh";
-+
-   meta = with lib; {
-     description = "Receives StatsD-style metrics and exports them to Prometheus";
-     homepage = "https://github.com/prometheus/statsd_exporter";
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/rspamd.nix b/nixos/modules/services/monitoring/prometheus/exporters/rspamd.nix
+index 78fe120e4d93..d95e5ed9e83c 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/rspamd.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/rspamd.nix
+@@ -13,7 +13,7 @@ let
+   generateConfig = extraLabels: {
+     metrics = (map (path: {
+       name = "rspamd_${replaceStrings [ "." " " ] [ "_" "_" ] path}";
+-      path = "$.${path}";
++      path = "{ .${path} }";
+       labels = extraLabels;
+     }) [
+       "actions.'add header'"
