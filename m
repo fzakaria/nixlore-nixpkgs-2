@@ -1,64 +1,40 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] communi: partial fix for darwin app
-Date: Tue, 11 May 2021 10:11:17 +0000
-Message-ID: <122563.patch.64945fc77e86@nixpkgs.nixlore.dev>
-In-Reply-To: <122563@nixpkgs.nixlore.dev>
-References: <122563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-bisect-rustc: init at 0.6.0
+Date: Tue, 11 May 2021 10:13:24 +0000
+Message-ID: <122561.c838211798@nixpkgs.nixlore.dev>
+In-Reply-To: <122561@nixpkgs.nixlore.dev>
+References: <122561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122563/commits/64945fc77e864cc8b1606041dbec7fa211bebf7f
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122561#issuecomment-838211798
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/irc/communi/default.nix         | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 122561` at 0351d75b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/irc/communi/default.nix b/pkgs/applications/networking/irc/communi/default.nix
-index 0d0144fbf915..ab698ea9c560 100644
---- a/pkgs/applications/networking/irc/communi/default.nix
-+++ b/pkgs/applications/networking/irc/communi/default.nix
-@@ -1,4 +1,4 @@
--{ fetchgit, libcommuni, qtbase, qmake, lib, stdenv }:
-+{ fetchgit, libcommuni, qtbase, qmake, lib, stdenv, wrapQtAppsHook }:
- 
- stdenv.mkDerivation rec {
-   pname = "communi";
-@@ -11,7 +11,8 @@ stdenv.mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ qmake ];
-+  nativeBuildInputs = [ qmake ]
-+    ++ lib.optional stdenv.isDarwin wrapQtAppsHook;
- 
-   buildInputs = [ libcommuni qtbase ];
- 
-@@ -25,14 +26,23 @@ stdenv.mkDerivation rec {
- 
-   qmakeFlags = [
-     "COMMUNI_INSTALL_PREFIX=${placeholder "out"}"
--    "COMMUNI_INSTALL_BINS=${placeholder "out"}/bin"
-     "COMMUNI_INSTALL_PLUGINS=${placeholder "out"}/lib/communi/plugins"
-     "COMMUNI_INSTALL_ICONS=${placeholder "out"}/share/icons/hicolor"
-     "COMMUNI_INSTALL_DESKTOP=${placeholder "out"}/share/applications"
-     "COMMUNI_INSTALL_THEMES=${placeholder "out"}/share/communi/themes"
-+    (if stdenv.isDarwin
-+      then [ "COMMUNI_INSTALL_BINS=${placeholder "out"}/Applications" ]
-+      else [ "COMMUNI_INSTALL_BINS=${placeholder "out"}/bin" ])
-   ];
- 
--  postInstall = lib.optionalString stdenv.isLinux ''
-+  postInstall = if stdenv.isDarwin then ''
-+    # Nix qmake does not add the bundle rpath by default.
-+    install_name_tool \
-+      -add_rpath @executable_path/../Frameworks \
-+      $out/Applications/Communi.app/Contents/MacOS/Communi
-+
-+    wrapQtApp $out/Applications/Communi.app/Contents/MacOS/Communi
-+  '' else ''
-     substituteInPlace "$out/share/applications/communi.desktop" \
-       --replace "/usr/bin" "$out/bin"
-   '';
+  1 package built successfully:
+
+- cargo-bisect-rustc
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/tools/rust/cargo-bisect-rustc/default.nix:30:61:
+```
+   |
+30 |           libPath = "$ORIGIN/../lib:${lib.makeLibraryPath [ zlib ]}";
+   |                                                             ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/tools/rust/cargo-bisect-rustc/default.nix:40:36:
+```
+   |
+40 |     lib.optionals stdenv.isLinux [ patchelfPatch ];
+   |                                    ^
+```
