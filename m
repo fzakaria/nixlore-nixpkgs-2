@@ -1,34 +1,37 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xplr: add libiconv as dependency when on darwin
-Date: Tue, 11 May 2021 01:02:40 +0000
-Message-ID: <122515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xplr: add libiconv as dependency when on darwin
+Date: Tue, 11 May 2021 01:02:41 +0000
+Message-ID: <122515.patch.9fea194ecda0@nixpkgs.nixlore.dev>
+In-Reply-To: <122515@nixpkgs.nixlore.dev>
+References: <122515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122515/commits/9fea194ecda04ce4a4d3f0d86f12f8e5337706d7
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #122042
-
-https://hydra.nixos.org/build/142850033/nixlog/3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122515
-base-commit: d67b19f2237477a59503f58b69c5c704f55a0837
+ pkgs/applications/misc/xplr/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/xplr/default.nix b/pkgs/applications/misc/xplr/default.nix
+index 1bc02e8952eb..f32aa8456e2a 100644
+--- a/pkgs/applications/misc/xplr/default.nix
++++ b/pkgs/applications/misc/xplr/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, rustPlatform, fetchFromGitHub }:
++{ lib, stdenv, rustPlatform, fetchFromGitHub, libiconv }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "xplr";
+@@ -11,6 +11,8 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "00kmmdwwf9cll25bkszgin2021ggf9b28jlcpicin5kgw4iwlhkj";
+   };
+ 
++  buildInputs = lib.optional stdenv.isDarwin libiconv;
++
+   cargoSha256 = "1j43vwb885h355wdmjijz1qpkqn1dmb93hwi6vc035vkbbxs1g4r";
+ 
+   meta = with lib; {
