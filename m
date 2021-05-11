@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [staging-next] More llvm fixes
-Date: Tue, 11 May 2021 08:56:54 +0000
-Message-ID: <122272.c838105773@nixpkgs.nixlore.dev>
-In-Reply-To: <122272@nixpkgs.nixlore.dev>
-References: <122272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: 1.20.6+k3s1 -> 1.21.0+k3s1
+Date: Tue, 11 May 2021 09:02:15 +0000
+Message-ID: <122514.rc629985065@nixpkgs.nixlore.dev>
+In-Reply-To: <122514.rc629977798@nixpkgs.nixlore.dev>
+References: <122514@nixpkgs.nixlore.dev> <122514.rc629977798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122272#issuecomment-838105773
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122514#discussion_r629985065
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect https://github.com/NixOS/nixpkgs/pull/122554 would solve (many of) these generically.
+> diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
+> @@ -137,6 +138,10 @@ let
+>      nativeBuildInputs = [ git pkg-config ];
+
+It builds without `git`. Removed it.
