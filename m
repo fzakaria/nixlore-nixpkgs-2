@@ -1,27 +1,19 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "dlesl" <dlesl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtorrent-jesec: init at 0.9.8-r11
-Date: Tue, 11 May 2021 19:55:13 +0000
-Message-ID: <121058.rc630485413@nixpkgs.nixlore.dev>
-In-Reply-To: <121058.rc629827143@nixpkgs.nixlore.dev>
-References: <121058@nixpkgs.nixlore.dev> <121058.rc629827143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mix2nix: init at 0.1.2
+Date: Tue, 11 May 2021 21:01:56 +0000
+Message-ID: <121555.c839165496@nixpkgs.nixlore.dev>
+In-Reply-To: <121555@nixpkgs.nixlore.dev>
+References: <121555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121058#discussion_r630485413
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121555#issuecomment-839165496
+X-GitHub-Login: dlesl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/p2p/rtorrent-jesec/default.nix b/pkgs/tools/networking/p2p/rtorrent-jesec/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    substituteInPlace src/main.cc \
-> +      --replace "/etc/rtorrent/rtorrent.rc" "${placeholder "out"}/etc/rtorrent/rtorrent.rc"
-> +  '';
-> +
-> +  postFixup = ''
-> +    mkdir -p $out/etc/rtorrent
-> +    cp $src/doc/rtorrent.rc $out/etc/rtorrent/rtorrent.rc
-> +    wrapProgram $out/bin/rtorrent --set RTORRENT_CA_BUNDLE ${cacert}/etc/ssl/certs/ca-bundle.crt
+> @dlesl thanks a lot for the quick feedback!
+> Do you think that bare rebar3 would be useful everywhere? If you think it would be ok, then perhaps you can issue a separate PR for it, and we can ask people to try it.
+> I like the approach of not using the bootstrapper!
 
-@jesec Thank you for the info, incorporated those changes.
+Opened #122633 to gather feedback :)
