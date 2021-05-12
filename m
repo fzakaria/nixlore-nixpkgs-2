@@ -1,39 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.denonavr: 0.10.7 -> 0.10.8
-Date: Wed, 12 May 2021 15:39:29 +0000
-Message-ID: <122740.patch.e628524df8e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: 2021.5.2 -> 2021.5.3
+Date: Wed, 12 May 2021 15:39:30 +0000
+Message-ID: <122740.patch.9a6ef56d8666@nixpkgs.nixlore.dev>
 In-Reply-To: <122740@nixpkgs.nixlore.dev>
 References: <122740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122740/commits/e628524df8e61cd7afc0d6f96758665893d1e6df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122740/commits/9a6ef56d866677456ce3defbcb8b8d5bb4731f2b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/denonavr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/denonavr/default.nix b/pkgs/development/python-modules/denonavr/default.nix
-index 57a1b9b582db..e4e36a196fe0 100644
---- a/pkgs/development/python-modules/denonavr/default.nix
-+++ b/pkgs/development/python-modules/denonavr/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index afaef82d3725..844ea8976d7c 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "denonavr";
--  version = "0.10.7";
-+  version = "0.10.8";
-   disabled = pythonOlder "3.6";
+ {
+-  version = "2021.5.2";
++  version = "2021.5.3";
+   components = {
+     "abode" = ps: with ps; [ abodepy ];
+     "accuweather" = ps: with ps; [ accuweather ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 11bf2c744d30..a9d3ae02ea1f 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -114,7 +114,7 @@ let
+   extraBuildInputs = extraPackages py.pkgs;
  
-   src = fetchFromGitHub {
-     owner = "scarface-4711";
-     repo = pname;
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2021.5.2";
++  hassVersion = "2021.5.3";
+ 
+ in with py.pkgs; buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -133,7 +133,7 @@ in with py.pkgs; buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
      rev = version;
--    sha256 = "sha256-IGfU9nnlfZf8U6pCzG7cegmqxmDNONom0U14PZHHaYY=";
-+    sha256 = "02q76mbmg2rkm4shy2apwbw9pvicy9j5v4zgpjwzxif9yf7m8aqk";
+-    sha256 = "1v1ah0kdkhx0pkma2qnk56iv00r2lb4i3sfpwlcr64gfkpzpakv8";
++    sha256 = "1zc21d70n24sk8y42xq3gzisj44kn6w6fhgqrcani470hhph24ba";
    };
  
-   propagatedBuildInputs = [
+   # leave this in, so users don't have to constantly update their downstream patch handling
