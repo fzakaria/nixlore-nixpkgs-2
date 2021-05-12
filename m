@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] maintainers/teams: add gcc
-Date: Wed, 12 May 2021 09:01:22 +0000
-Message-ID: <121135.c839599839@nixpkgs.nixlore.dev>
-In-Reply-To: <121135@nixpkgs.nixlore.dev>
-References: <121135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proton-caller: init at 2.2.3
+Date: Wed, 12 May 2021 11:09:24 +0000
+Message-ID: <121471.c839685576@nixpkgs.nixlore.dev>
+In-Reply-To: <121471@nixpkgs.nixlore.dev>
+References: <121471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121135#issuecomment-839599839
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121471#issuecomment-839685576
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So what now?  Just rebase, extend by gcc11 change and merge?
+sorry for not responding @Kho-Dialga 
+you have to `git rebase -i HEAD~7` and then `fixup` all the commits into one. You can find plenty of tutorials online
