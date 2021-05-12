@@ -1,17 +1,20 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.8.0 -> 1.8.3
-Date: Wed, 12 May 2021 07:10:31 +0000
-Message-ID: <122631.r657533641@nixpkgs.nixlore.dev>
-In-Reply-To: <122631@nixpkgs.nixlore.dev>
-References: <122631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ics: fix build
+Date: Wed, 12 May 2021 07:11:20 +0000
+Message-ID: <122684.c839523549@nixpkgs.nixlore.dev>
+In-Reply-To: <122684@nixpkgs.nixlore.dev>
+References: <122684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122631#pullrequestreview-657533641
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122684#issuecomment-839523549
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 122684` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: karolchmist <karolchmist@users.noreply.github.com>
+  2 packages built:
+
+- python38Packages.ics
+- python39Packages.ics
