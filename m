@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 0verkill: fix darwin build
-Date: Wed, 12 May 2021 21:13:13 +0000
-Message-ID: <122657.merged.1620853993@nixpkgs.nixlore.dev>
-In-Reply-To: <122657@nixpkgs.nixlore.dev>
-References: <122657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mono: 5 -> 6
+Date: Wed, 12 May 2021 21:13:31 +0000
+Message-ID: <122759.c840100801@nixpkgs.nixlore.dev>
+In-Reply-To: <122759@nixpkgs.nixlore.dev>
+References: <122759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122657
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122759#issuecomment-840100801
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3186b98608d0b9128b7ee8158c1e1bbadbad42a.
+> Well, `supertux-editor` is abandoned at this point (there is an in-game editor instead), so it should probably be removed
+
+Would you mind doing that in a PR?
