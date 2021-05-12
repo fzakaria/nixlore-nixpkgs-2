@@ -1,33 +1,77 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.django-pipeline: drop
-Date: Wed, 12 May 2021 20:20:28 +0000
-Message-ID: <122763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.django-pipeline: drop
+Date: Wed, 12 May 2021 20:20:29 +0000
+Message-ID: <122763.patch.42ee87ee796c@nixpkgs.nixlore.dev>
+In-Reply-To: <122763@nixpkgs.nixlore.dev>
+References: <122763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122763/commits/42ee87ee796cbd3eadb16d55477bbd280774929e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 It is marked as broken since October 2019.
-Also see https://github.com/NixOS/nixpkgs/pull/122354#issuecomment-835834098.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122763
-base-commit: 1299c42d88a220f887db3ca435dd6cbafdbca323
+ .../django-pipeline/default.nix               | 37 -------------------
+ pkgs/top-level/python-packages.nix            |  2 -
+ 2 files changed, 39 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/django-pipeline/default.nix
+
+diff --git a/pkgs/development/python-modules/django-pipeline/default.nix b/pkgs/development/python-modules/django-pipeline/default.nix
+deleted file mode 100644
+index 92aefe4a408b..000000000000
+--- a/pkgs/development/python-modules/django-pipeline/default.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, isPy3k
+-, django, futures ? null, mock ? null, jinja2, jsmin, slimit }:
+-
+-buildPythonPackage rec {
+-  pname = "django-pipeline";
+-  version = "1.6.14";
+-
+-  # no tests on PyPI
+-  src = fetchFromGitHub {
+-    owner = "jazzband";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "1xf732bd17mgha75jfhlnms46ib2pffhpfa0ca7bmng9jhbvsl9j";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace tests/tests/test_compiler.py \
+-      --replace "/usr/bin/env" ""
+-  '';
+-
+-  propagatedBuildInputs = [ django ] ++ lib.optional (!isPy3k) futures;
+-
+-  checkInputs = [ jinja2 jsmin slimit ] ++ lib.optional (!isPy3k) mock;
+-
+-  checkPhase = ''
+-    export PYTHONPATH=.:$PYTHONPATH
+-    export DJANGO_SETTINGS_MODULE=tests.settings
+-    ${django}/bin/django-admin.py test tests
+-  '';
+-
+-  meta = with lib; {
+-    description = "Pipeline is an asset packaging library for Django";
+-    homepage = "https://github.com/cyberdelia/django-pipeline";
+-    license = licenses.mit;
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0d75625019bf..ee800b2490b1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1928,8 +1928,6 @@ in {
+ 
+   django-picklefield = callPackage ../development/python-modules/django-picklefield { };
+ 
+-  django_pipeline = callPackage ../development/python-modules/django-pipeline { };
+-
+   django_polymorphic = callPackage ../development/python-modules/django-polymorphic { };
+ 
+   django-postgresql-netfields = callPackage ../development/python-modules/django-postgresql-netfields { };
