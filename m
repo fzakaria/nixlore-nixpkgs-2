@@ -1,40 +1,36 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] chromium: get-commit-message.py: Deduplicate the CVE list
-Date: Wed, 12 May 2021 18:28:06 +0000
-Message-ID: <122750.patch.5a55fb08f5a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] chromiumBeta: 90.0.4430.70 -> 90.0.4430.72
+Date: Wed, 12 May 2021 18:28:07 +0000
+Message-ID: <122750.patch.e78c71881f0a@nixpkgs.nixlore.dev>
 In-Reply-To: <122750@nixpkgs.nixlore.dev>
 References: <122750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/5a55fb08f5a100292d7020d1c90fdc37f02ab3d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/e78c71881f0adc91d5f183eabcf64738e8985dea
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit de2edb81da1ad1d73cc02bca86bb65823b070702)
+(cherry picked from commit 14ec94a2fe40e1d9524c32792680d887ee8cfe3a)
 ---
- .../networking/browsers/chromium/get-commit-message.py         | 3 +++
- 1 file changed, 3 insertions(+)
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/get-commit-message.py b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
-index 1aafc6147fd9..e14e36426439 100755
---- a/pkgs/applications/networking/browsers/chromium/get-commit-message.py
-+++ b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
-@@ -6,6 +6,8 @@
- import re
- import textwrap
- 
-+from collections import OrderedDict
-+
- import feedparser
- import requests
- 
-@@ -30,6 +32,7 @@ for entry in feed.entries:
-             fixes += " " + zero_days.group(0)
-         print('\n' + '\n'.join(textwrap.wrap(fixes, width=72)))
-     if cve_list := re.findall(r'CVE-[^: ]+', content):
-+        cve_list = list(OrderedDict.fromkeys(cve_list))  # Remove duplicates but preserve the order
-         cve_string = ' '.join(cve_list)
-         print("\nCVEs:\n" + '\n'.join(textwrap.wrap(cve_string, width=72)))
-     break  # We only care about the most recent stable channel update
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 81f9eff820f1..61cd10df3d5b 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -18,9 +18,9 @@
+     }
+   },
+   "beta": {
+-    "version": "90.0.4430.70",
+-    "sha256": "0jnyqnqwdccv3i55grd12wr2w5ffxyzmj2l3c1i24xawf2zdzyym",
+-    "sha256bin64": "1lv9gz6llphyvlvn92yw1cyhj4i6jzhy1l7hk01418prmhb4nfws",
++    "version": "90.0.4430.72",
++    "sha256": "0hw916j55lm3qnidfp92i8w6zywdd47rhihn9pn23b7ziz58ik55",
++    "sha256bin64": "1ddj2pk4m26dpl1ja0r56fvm67c1z1hq5rq5an8px6ixy78s2760",
+     "deps": {
+       "gn": {
+         "version": "2021-02-09",
