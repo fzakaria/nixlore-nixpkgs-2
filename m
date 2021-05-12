@@ -1,59 +1,43 @@
-From: "Yurii Matsiuk" <24990891+ymatsiuk@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] swaylock-effects: 1.6-2 -> 1.6-3 (#119869)
-Date: Wed, 12 May 2021 18:27:17 +0000
-Message-ID: <122750.patch.7c23e16b6569@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] oauth2_proxy: add patch for CVE-2021-21291
+Date: Wed, 12 May 2021 18:27:18 +0000
+Message-ID: <122750.patch.d266f7e938d4@nixpkgs.nixlore.dev>
 In-Reply-To: <122750@nixpkgs.nixlore.dev>
 References: <122750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/7c23e16b65694437fcfbc4101755934cc0f56213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/d266f7e938d41a899f3efce8d90464849bd73507
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* swaylock-effects: 1.6-2 -> 1.6-3
-
-* Apply suggestions from code review
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-
-Co-authored-by: Yurii Matsiuk <ymatsiuk@users.noreply.github.com>
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-(cherry picked from commit 92f5c75e80becfd87e7ee4231066c725f9880ae7)
 ---
- .../applications/window-managers/sway/lock-effects.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/servers/oauth2_proxy/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/window-managers/sway/lock-effects.nix b/pkgs/applications/window-managers/sway/lock-effects.nix
-index 4bb4225d394d..bf6f6580e9e7 100644
---- a/pkgs/applications/window-managers/sway/lock-effects.nix
-+++ b/pkgs/applications/window-managers/sway/lock-effects.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/servers/oauth2_proxy/default.nix b/pkgs/servers/oauth2_proxy/default.nix
+index 4c506c9fd3a3..199d949c2289 100644
+--- a/pkgs/servers/oauth2_proxy/default.nix
++++ b/pkgs/servers/oauth2_proxy/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, fetchpatch }:
  
- stdenv.mkDerivation rec {
-   pname = "swaylock-effects";
--  version = "v1.6-2";
-+  version = "1.6-3";
- 
-   src = fetchFromGitHub {
-     owner = "mortie";
-     repo = "swaylock-effects";
--    rev = version;
--    sha256 = "0fs3c4liajgkax0a2pdc7117v1g9k73nv87g3kyv9wsnkfbbz534";
-+    rev = "v${version}";
-+    sha256 = "sha256-71IX0fC4xCPP6pK63KtvDMb3KoP1rw/Iz3S7BgiLSpg=";
+ buildGoModule rec {
+   pname = "oauth2-proxy";
+@@ -11,6 +11,14 @@ buildGoModule rec {
+     rev = "v${version}";
    };
  
-   postPatch = ''
-@@ -23,7 +23,9 @@ stdenv.mkDerivation rec {
-   buildInputs = [ wayland wayland-protocols libxkbcommon cairo gdk-pixbuf pam ];
++  patches = [
++    (fetchpatch {
++      name = "CVE-2021-21291.patch";
++      url = "https://github.com/oauth2-proxy/oauth2-proxy/commit/780ae4f3c99b579cb2ea9845121caebb6192f725.patch";
++      sha256 = "066cr6ml69pinw3j9rspjy2h3dvqmf4bvmdxvalb1ws3z0xkn4ag";
++    })
++  ];
++
+   vendorSha256 = "1hrk3h729kcc77fq44kiywmyzk5a78v7bm5d2yl76lfxxdcdric7";
  
-   mesonFlags = [
--    "-Dpam=enabled" "-Dgdk-pixbuf=enabled" "-Dman-pages=enabled"
-+    "-Dpam=enabled"
-+    "-Dgdk-pixbuf=enabled"
-+    "-Dman-pages=enabled"
-   ];
- 
-   meta = with stdenv.lib; {
+   # Taken from https://github.com/oauth2-proxy/oauth2-proxy/blob/master/Makefile
