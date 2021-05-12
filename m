@@ -1,34 +1,32 @@
-From: "chrisportela" <chrisportela@users.noreply.github.com>
+From: "NULLx76" <NULLx76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: awscli2-2.2.1 fails to build on darwin
-Date: Wed, 12 May 2021 22:07:02 +0000
-Message-ID: <122736.c840126170@nixpkgs.nixlore.dev>
-In-Reply-To: <122736@nixpkgs.nixlore.dev>
-References: <122736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rtorrent-jesec: 0.9.8-r10 -> 0.9.8-r13
+Date: Wed, 12 May 2021 22:07:46 +0000
+Message-ID: <122779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122736#issuecomment-840126170
-X-GitHub-Login: chrisportela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122779
+X-GitHub-Login: NULLx76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is also happening on Big Sur (recently updated)
+###### Motivation for this change
+Update rtorrent-jesec to latest: https://github.com/jesec/rtorrent/releases/tag/v0.9.8-r13
 
-```
-cportela@mbp> nix-shell -p nix-info --run "nix-info -m"                                                                                                                                                                                                              ~
-warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
-these paths will be fetched (0.32 MiB download, 1.90 MiB unpacked):
-  /nix/store/cqriycvp0h2cpkd2wjhyws2002v3gxw4-bash-interactive-4.4-p23-dev
-  /nix/store/kd7azfw8riv2rbamjplpq7cbv98g2339-bash-interactive-4.4-p23-doc
-copying path '/nix/store/kd7azfw8riv2rbamjplpq7cbv98g2339-bash-interactive-4.4-p23-doc' from 'https://cache.nixos.org'...
-copying path '/nix/store/cqriycvp0h2cpkd2wjhyws2002v3gxw4-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
-warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
- - system: `"x86_64-darwin"`
- - host os: `Darwin 20.4.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.10`
- - channels(cportela): `"darwin, home-manager-20.09, nixpkgs-20.09pre246842.c5429e84111, nixpkgs-unstable-21.05pre288963.acd49fab8ec"`
-warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
- - nixpkgs: `/Users/cportela/.nix-defexpr/channels/nixpkgs`
- ```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122779
+base-commit: 012cb9d3e28012ef176d96e69f07c991a3514060
