@@ -1,12 +1,12 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] restore buildMix and its bootstrapper
-Date: Wed, 12 May 2021 03:16:41 +0000
-Message-ID: <122374.rc630695967@nixpkgs.nixlore.dev>
-In-Reply-To: <122374.rc630642473@nixpkgs.nixlore.dev>
-References: <122374@nixpkgs.nixlore.dev> <122374.rc630642473@nixpkgs.nixlore.dev>
+Date: Wed, 12 May 2021 03:35:16 +0000
+Message-ID: <122374.rc630701127@nixpkgs.nixlore.dev>
+In-Reply-To: <122374.rc630626566@nixpkgs.nixlore.dev>
+References: <122374@nixpkgs.nixlore.dev> <122374.rc630626566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122374#discussion_r630695967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122374#discussion_r630701127
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,31 +16,17 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,89 @@
 > [...]
 > +
-> +    MIX_ENV = mixEnv;
-> +    MIX_DEBUG = if enableDebugInfo then 1 else 0;
-> +    HEX_OFFLINE = 1;
+> +    buildInputs = buildInputs ++ [ elixir hex ];
+> +    propagatedBuildInputs = propagatedBuildInputs ++ beamDeps;
 > +
-> +    setupHook = attrs.setupHook or
-> +      writeText "setupHook.sh" ''
-> +      addToSearchPath ERL_LIBS "$1/lib/erlang/lib"
+> +    configurePhase = attrs.configurePhase or ''
+> +      runHook preConfigure
+> +
+> +      mkdir -p _build/$MIX_ENV/lib
 
-I had added a debug line to see which dependencies where being imported
-```
-SETUP HOOK FOR /nix/store/37il3svijbcj67k2lfzz9hmwc9wdnqsl-ssl_verify_fun-1.1.6
-SETUP HOOK FOR /nix/store/0w9i4f9rd39ap41six42rf6xdqv8ryaa-jason-1.2.2
-SETUP HOOK FOR /nix/store/plcb89d9mkxnil0fgfaj5cncia7209ss-decimal-2.0.0
-SETUP HOOK FOR /nix/store/37il3svijbcj67k2lfzz9hmwc9wdnqsl-ssl_verify_fun-1.1.6
-SETUP HOOK FOR /nix/store/37il3svijbcj67k2lfzz9hmwc9wdnqsl-ssl_verify_fun-1.1.6
-SETUP HOOK FOR /nix/store/0w9i4f9rd39ap41six42rf6xdqv8ryaa-jason-1.2.2
-SETUP HOOK FOR /nix/store/plcb89d9mkxnil0fgfaj5cncia7209ss-decimal-2.0.0
-SETUP HOOK FOR /nix/store/pq4zbzymfjssgfw961ihlwc185ibnn81-uri_query-0.1.2
-SETUP HOOK FOR /nix/store/37il3svijbcj67k2lfzz9hmwc9wdnqsl-ssl_verify_fun-1.1.6
-SETUP HOOK FOR /nix/store/0w9i4f9rd39ap41six42rf6xdqv8ryaa-jason-1.2.2
-SETUP HOOK FOR /nix/store/plcb89d9mkxnil0fgfaj5cncia7209ss-decimal-2.0.0
-SETUP HOOK FOR /nix/store/dm1jas9bacbd69l8k8x2xdwzv5yivzl1-plug-1.11.1
-SETUP HOOK FOR /nix/store/pqhc5dp2l0rvcwgzdxx0qwkppg5whsj4-mime-1.6.0
-SETUP HOOK FOR /nix/store/njlns3zbl9wr9kvmgsc8x7jvywz04hak-plug_crypto-1.2.2
-SETUP HOOK FOR /nix/store/1kgn5nzp0g2q94f3jknd4h864fnl3cas-plug_cowboy-2.5.0
-```
-As I was seeing stuff appear twice in there i assumed the ERL_LIBS were being duplicated.
-echoing the ERL_LIBS confirmed it wasn't. The logs are just stuff running on different cores. My bad.
+I think you're right here, we shouldn't rely on this behavior if it's not documented anywhere.
+I've tried to look for reference to the ERL_LIBS in the mix source code but could only find this one
+https://github.com/elixir-lang/elixir/blob/78732f428f78f0031ac4e2c6c144f409e4da1d64/lib/mix/lib/mix/tasks/deps.compile.ex#L310
+And it doesn't seem that meaningful.
+On thee other hand, I couldn't find any mention on the mix behavior with regards to the build directory.
+Let me ask on the elixir mailing list so we can try to get a clear answer.
