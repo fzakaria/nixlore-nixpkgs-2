@@ -1,40 +1,53 @@
-From: "Bryan A. S" <bryanasdev000@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gojsontoyaml: unstable-2020-06-02 -> unstable-2020-12-16
-Date: Wed, 12 May 2021 05:16:30 +0000
-Message-ID: <122678.patch.a4417d8c148f@nixpkgs.nixlore.dev>
-In-Reply-To: <122678@nixpkgs.nixlore.dev>
-References: <122678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgig: 4.2.0 -> 4.3.0
+Date: Wed, 12 May 2021 05:23:45 +0000
+Message-ID: <122676.c839451639@nixpkgs.nixlore.dev>
+In-Reply-To: <122676@nixpkgs.nixlore.dev>
+References: <122676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122678/commits/a4417d8c148f6f842869d62fa5799b9cfa6e5943
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122676#issuecomment-839451639
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Bryan A. S <bryanasdev000@gmail.com>
----
- pkgs/development/tools/gojsontoyaml/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 122676` at d9ac006c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/gojsontoyaml/default.nix b/pkgs/development/tools/gojsontoyaml/default.nix
-index 0fd45598a837..659532e04e01 100644
---- a/pkgs/development/tools/gojsontoyaml/default.nix
-+++ b/pkgs/development/tools/gojsontoyaml/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "gojsontoyaml";
--  version = "unstable-2020-06-02";
-+  version = "unstable-2020-12-16";
- 
-   src = fetchFromGitHub {
-     owner = "brancz";
-     repo = "gojsontoyaml";
--    rev = "3697ded27e8cfea8e547eb082ebfbde36f1b5ee6";
--    sha256 = "07sisadpfnzbylzirs5ski8wl9fl18dm7xhbv8imw6ksxq4v467a";
-+    rev = "202f76bf8c1f8fb74941a845b349941064603185";
-+    sha256 = "sha256-N49iHQh28nAZBGJnLKG/aZPdn5fwPKQpdrXXtX28yss=";
-   };
- 
-   vendorSha256 = null;
+  1 package failed to build:
+
+- linuxsampler <https://gist.github.com/0d52da86cee2629003147317294752a5>
+
+  3 packages built successfully:
+
+- gigedit
+- libgig
+- qsampler
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 122676` at d9ac006c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built successfully:
+
+- gigedit
+- libgig
+- linuxsampler
+- lmms
+- qsampler
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/libraries/libgig/default.nix:23:5:
+```
+   |
+23 |     license = licenses.gpl2;
+   |     ^
+```
