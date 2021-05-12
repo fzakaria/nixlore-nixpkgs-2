@@ -1,48 +1,35 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] ungoogled-chromium: 89.0.4389.90 -> 89.0.4389.114
-Date: Wed, 12 May 2021 19:46:40 +0000
-Message-ID: <122758.patch.42a03e4728fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] bind: add patch for CVE-2020-8621
+Date: Wed, 12 May 2021 19:46:41 +0000
+Message-ID: <122758.patch.cf42e33b9f03@nixpkgs.nixlore.dev>
 In-Reply-To: <122758@nixpkgs.nixlore.dev>
 References: <122758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/42a03e4728fc05cb9f123057670e41967f628360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/cf42e33b9f03a0e0fd81ba82352787b609ad0087
 X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d40c8f62792bfa85b8c48ae37e7e86c634217aba)
-Backport of #118166.
+single line of code affected
 ---
- .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/servers/dns/bind/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index bf3d02fc823e..c948745d82d7 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -44,9 +44,9 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "89.0.4389.90",
--    "sha256": "16i7bgk2jbcqs2p28nk5mlf0k6wah594pcsfm8b154nxbyf0iihi",
--    "sha256bin64": "1hgpx7isp9krarj7jpbhs97ym4i9j9a1srywv9pdfzbhw6cid2pk",
-+    "version": "89.0.4389.114",
-+    "sha256": "007df9p78bbmk3iyfi8qn57mmn68qqrdhx6z8n2hl8ksd7lspw7j",
-+    "sha256bin64": "06wblyvyr93032fbzwm6qpzz4jjm6adziq4i4n6kmfdix2ajif8a",
-     "deps": {
-       "gn": {
-         "version": "2021-01-07",
-@@ -55,8 +55,8 @@
-         "sha256": "08y7cjlgjdbzja5ij31wxc9i191845m01v1hc7y176svk9y0hj1d"
-       },
-       "ungoogled-patches": {
--        "rev": "89.0.4389.90-1",
--        "sha256": "0pr756d1b4wc67d61b21yszi7mx1hsjy14i44j0kvcwm05pgnf79"
-+        "rev": "89.0.4389.114-1",
-+        "sha256": "0cr2i51gxhgl55c8f9w0ra3m5q2dk03sf7p2qn4bqq1l1l72hw6s"
-       }
-     }
-   }
+diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
+index 2aae5634cc5e..9c6e532dc02c 100644
+--- a/pkgs/servers/dns/bind/default.nix
++++ b/pkgs/servers/dns/bind/default.nix
+@@ -22,6 +22,11 @@ stdenv.mkDerivation rec {
+   patches = [
+     ./dont-keep-configure-flags.patch
+     ./remove-mkdir-var.patch
++    (fetchpatch {
++      name = "CVE-2020-8621.patch";
++      url = "https://gitlab.isc.org/isc-projects/bind9/commit/81514ff925dfc6e0c293745e0fc8320a8af95586.patch";
++      sha256 = "1h3p60xcxj1zd3ksqllhgr4z43li13n2famyvb8kyydycw0rhi4d";
++    })
+   ];
+ 
+   nativeBuildInputs = [ perl ];
