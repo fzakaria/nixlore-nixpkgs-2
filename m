@@ -1,35 +1,36 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vsftpd: fix build with gcc9
-Date: Wed, 12 May 2021 12:09:32 +0000
-Message-ID: <122709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vsftpd: fix build with gcc9
+Date: Wed, 12 May 2021 12:09:33 +0000
+Message-ID: <122709.patch.892631123864@nixpkgs.nixlore.dev>
+In-Reply-To: <122709@nixpkgs.nixlore.dev>
+References: <122709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122709/commits/89263112386467419a4ddc7bd54b39318a21d788
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 We still use that version on aarch64.
-ZHF: #122042
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @NixOS/nixos-release-managers
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122709
-base-commit: 73b68d330474082fa7c8ff22f49c772405c1516e
+ pkgs/servers/ftp/vsftpd/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/ftp/vsftpd/default.nix b/pkgs/servers/ftp/vsftpd/default.nix
+index 1a5bd4370d72..b87d11809b11 100644
+--- a/pkgs/servers/ftp/vsftpd/default.nix
++++ b/pkgs/servers/ftp/vsftpd/default.nix
+@@ -24,7 +24,11 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   NIX_LDFLAGS = "-lcrypt -lssl -lcrypto -lpam -lcap";
+-  NIX_CFLAGS_COMPILE = "-Wno-error=enum-conversion";
++
++  # On gcc9, this would produce
++  #   error: '-Werror=enum-conversion': no option -Wenum-conversion
++  NIX_CFLAGS_COMPILE = lib.optionalString (lib.versionAtLeast stdenv.cc.version "10")
++    "-Wno-error=enum-conversion";
+ 
+   enableParallelBuilding = true;
+ 
