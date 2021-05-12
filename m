@@ -1,17 +1,20 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anydesk: Add minizip as buildInputs
-Date: Wed, 12 May 2021 12:49:35 +0000
-Message-ID: <122713.r657842018@nixpkgs.nixlore.dev>
-In-Reply-To: <122713@nixpkgs.nixlore.dev>
-References: <122713@nixpkgs.nixlore.dev>
+Subject: Rename `nixos-rebuild` to `nixos`
+Date: Wed, 12 May 2021 12:50:08 +0000
+Message-ID: <122715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122713#pullrequestreview-657842018
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122715
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Given that Nix commands are now all subcommands of `nix` CLI, it feels appropriate (with respect to user expectations) to do the same with `nixos` command.
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+Another reason is that some commands have little to do with rebuilding and there's no inherent reason they shouldn't be part of the toolkit. A good existing example is `nixos-rebuild edit`.
+
+(keep around nixos-rebuild for backwards compatibility)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/122715
