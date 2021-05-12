@@ -1,34 +1,27 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang-ls: init at 0.15.0
-Date: Wed, 12 May 2021 07:56:52 +0000
-Message-ID: <122646.rc630810838@nixpkgs.nixlore.dev>
-In-Reply-To: <122646.patch.a451d1e75b8e@nixpkgs.nixlore.dev>
-References: <122646@nixpkgs.nixlore.dev> <122646.patch.a451d1e75b8e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome-inform7: init at unstable-2021-04-06
+Date: Wed, 12 May 2021 07:58:48 +0000
+Message-ID: <122642.rc630812159@nixpkgs.nixlore.dev>
+In-Reply-To: <122642.patch.9172a9d3b6d9@nixpkgs.nixlore.dev>
+References: <122642@nixpkgs.nixlore.dev> <122642.patch.9172a9d3b6d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122646#discussion_r630810838
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122642#discussion_r630812159
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/erlang-ls/default.nix b/pkgs/development/beam-modules/erlang-ls/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/applications/editors/gnome-inform7/default.nix b/pkgs/applications/editors/gnome-inform7/default.nix
+> @@ -0,0 +1,94 @@
 > [...]
-> +    cp _build/dap/bin/els_dap $out/bin/
-> +  '';
-> +  meta = {
-> +    homepage = "https://github.com/erlang-ls/erlang_ls";
-> +    description = "The Erlang Language Server";
-> +    platforms = lib.platforms.unix;
-> +    license = lib.licenses.asl20;
-> +  };
+> +    [ meson ninja pkg-config inform7 python3 desktop-file-utils wrapGAppsHook ];
+> +  buildInputs = [
+> +    gettext
+> +    libossp_uuid
+> +    gnome3.gtk
+> +    gnome3.gtksourceview
+> +    gnome3.gspell
+> +    webkit
 
-```suggestion
-  meta = with lib; {
-    homepage = "https://github.com/erlang-ls/erlang_ls";
-    description = "The Erlang Language Server";
-    platforms = platforms.unix;
-    license = licenses.asl20;
-  };
-```
+`gtksourceview3`, `gspell`, and `webkitgtk`.
