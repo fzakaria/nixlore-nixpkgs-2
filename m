@@ -1,18 +1,24 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildRebar3: use `rebar3 bare compile`
-Date: Wed, 12 May 2021 00:38:30 +0000
-Message-ID: <122633.c839337650@nixpkgs.nixlore.dev>
-In-Reply-To: <122633@nixpkgs.nixlore.dev>
-References: <122633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gdcm: 3.0.8 -> 3.0.9
+Date: Wed, 12 May 2021 00:41:31 +0000
+Message-ID: <122654.c839338721@nixpkgs.nixlore.dev>
+In-Reply-To: <122654@nixpkgs.nixlore.dev>
+References: <122654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122633#issuecomment-839337650
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122654#issuecomment-839338721
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One more question I have is around the making of symlinks.
-if rebar3 finds dependencies with $ERL_LIBS is there a need even to make the symlinks in the first place?
-The initial bootstrap script is making symlinks into _build/default/lib . Is the reason so that rebar does not compile it again?
-Therefore using `rebar3 bare compile` would mean that those symlinks are no longer needed?
+Result of `nixpkgs-review pr 122654` at 3594161d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built successfully:
+
+- gdcm
+- octavePackages.dicom
+- python38Packages.dicom2nifti
+- python38Packages.gdcm
+- python39Packages.dicom2nifti
+- python39Packages.gdcm
