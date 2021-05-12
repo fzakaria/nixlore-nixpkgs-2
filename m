@@ -1,39 +1,44 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] thunderbird: 78.9.1 -> 78.10.0
-Date: Wed, 12 May 2021 18:27:25 +0000
-Message-ID: <122750.patch.e43cab38845f@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] spice-protocol: 0.14.1 -> 0.14.3
+Date: Wed, 12 May 2021 18:27:26 +0000
+Message-ID: <122750.patch.50cc09c502f8@nixpkgs.nixlore.dev>
 In-Reply-To: <122750@nixpkgs.nixlore.dev>
 References: <122750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/e43cab38845f7fa85f4a3e55898cb76a36ee5e59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/50cc09c502f886b17ede812e24b35a88c80f9a10
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e969f518939816c9a2134a89ee5d936296ec6565)
+(cherry picked from commit 38c68e1da330625c1c1074c70f42ecc2d62cf6ed)
 ---
- .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/spice-protocol/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index 1269aab18a5b..38d57848c8c8 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -72,13 +72,13 @@ assert waylandSupport -> gtk3Support == true;
+diff --git a/pkgs/development/libraries/spice-protocol/default.nix b/pkgs/development/libraries/spice-protocol/default.nix
+index cae975b9a589..d625c5561906 100644
+--- a/pkgs/development/libraries/spice-protocol/default.nix
++++ b/pkgs/development/libraries/spice-protocol/default.nix
+@@ -1,14 +1,16 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchurl, meson, ninja }:
  
  stdenv.mkDerivation rec {
-   pname = "thunderbird";
--  version = "78.9.1";
-+  version = "78.10.0";
+   pname = "spice-protocol";
+-  version = "0.14.1";
++  version = "0.14.3";
  
    src = fetchurl {
-     url =
-       "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
-     sha512 =
--      "3370ngycp6syvxfnindzz06xg39vb2knfi2zshsm87aqrapk52vmfbdagv5a85vwlmd2h5gd47zcmz2mj5360mcfxlc380hrqks69zs";
-+      "0nywhw1y9g78fpfgmcp6vphdidpnhfxif18qx23j7p20ayymvi2gd3smm4qfr6rlb0dkzyk1vxc2dj47zd8169wlkvr6l1kfsgvrj49";
+-    url = "https://www.spice-space.org/download/releases/${pname}-${version}.tar.bz2";
+-    sha256 = "0ahk5hlanwhbc64r80xmchdav3ls156cvh9l68a0l22bhdhxmrkr";
++    url = "https://www.spice-space.org/download/releases/${pname}-${version}.tar.xz";
++    sha256 = "0yj8k7gcirrsf21w0q6146n5g4nzn2pqky4p90n5760m5ayfb1pr";
    };
  
-   nativeBuildInputs = [
++  nativeBuildInputs = [ meson ninja ];
++
+   postInstall = ''
+     mkdir -p $out/lib
+     ln -sv ../share/pkgconfig $out/lib/pkgconfig
