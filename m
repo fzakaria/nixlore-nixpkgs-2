@@ -1,15 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] auditwheel: init at 4.0.0
-Date: Wed, 12 May 2021 11:04:51 +0000
-Message-ID: <122607.r657749880@nixpkgs.nixlore.dev>
-In-Reply-To: <122607@nixpkgs.nixlore.dev>
-References: <122607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aisleriot: 3.22.13 -> 3.22.16
+Date: Wed, 12 May 2021 11:06:03 +0000
+Message-ID: <122640.c839683225@nixpkgs.nixlore.dev>
+In-Reply-To: <122640@nixpkgs.nixlore.dev>
+References: <122640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122607#pullrequestreview-657749880
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122640#issuecomment-839683225
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@jtojnar I just opened a new PR where I changed the update script as requested.
+https://github.com/NixOS/nixpkgs/pull/122701/files
+
+Should we migrate away from `gnome.updateScript`?
