@@ -1,27 +1,31 @@
-From: "ydlr" <ydlr@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] restore buildMix and its bootstrapper
-Date: Wed, 12 May 2021 13:13:54 +0000
-Message-ID: <122374.rc631028662@nixpkgs.nixlore.dev>
-In-Reply-To: <122374.rc630622203@nixpkgs.nixlore.dev>
-References: <122374@nixpkgs.nixlore.dev> <122374.rc630622203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.12 -> 0.0.16
+Date: Wed, 12 May 2021 13:21:59 +0000
+Message-ID: <122140.rc631035344@nixpkgs.nixlore.dev>
+In-Reply-To: <122140.rc629731696@nixpkgs.nixlore.dev>
+References: <122140@nixpkgs.nixlore.dev> <122140.rc629731696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122374#discussion_r631028662
-X-GitHub-Login: ydlr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122140#discussion_r631035344
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
-> @@ -0,0 +1,89 @@
+> diff --git a/pkgs/misc/emulators/rpcs3/default.nix b/pkgs/misc/emulators/rpcs3/default.nix
+> @@ -1,23 +1,26 @@
 > [...]
-> +    inherit src;
-> +
-> +    MIX_ENV = mixEnv;
-> +    MIX_DEBUG = if enableDebugInfo then 1 else 0;
-> +    HEX_OFFLINE = 1;
-> +
-> +    setupHook = attrs.setupHook or
-> +      writeText "setupHook.sh" ''
+> -    url = "https://github.com/RPCS3/rpcs3";
+> -    rev = "v${majorVersion}";
+> -    sha256 = "182rkmbnnlcfzam4bwas7lwv10vqiqvvaw3299a3hariacd7rq8x";
+> +  src = fetchFromGitHub {
+> +    owner = "RPCS3";
+> +    repo = "rpcs3";
+> +    rev = "a4f4b81e6b0c00f4c30f9f5f182e5fe56f9fb03c";
+> +    fetchSubmodules = true;
 
-The setup hook executes when setting up the environment. It is not only executed when building. It is also executed whenever the environment is constructed ( for example, when using `nix-shell` ). The configurePhase is part of the build process. They should remain separate.
+Both curl and ffmpeg are de-vendored, see:
+ ```nix
+    "-DUSE_SYSTEM_FFMPEG=ON"
+    "-DUSE_SYSTEM_CURL=ON"
+```
