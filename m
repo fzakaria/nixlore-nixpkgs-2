@@ -1,37 +1,43 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Bouke van der Bijl" <i@bou.ke>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] ldb: 2.2.0 -> 2.2.1
-Date: Wed, 12 May 2021 19:46:59 +0000
-Message-ID: <122758.patch.bb6bd0ba60dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] swagger-codegen: 2.3.1 -> 2.4.17
+Date: Wed, 12 May 2021 19:47:00 +0000
+Message-ID: <122758.patch.ae4bd2b0cdb2@nixpkgs.nixlore.dev>
 In-Reply-To: <122758@nixpkgs.nixlore.dev>
 References: <122758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/bb6bd0ba60dc6199d742d57096a3c73312f7ceda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/ae4bd2b0cdb2cde051a1a180f1c12d0fe3c1232d
 X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addressing CVE-2020-27840 & CVE-2021-20277
+(cherry picked from commit 2facfb8949a3cfd98fc75cfc72c81abc731a49b5)
 ---
- pkgs/development/libraries/ldb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/swagger-codegen/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/ldb/default.nix b/pkgs/development/libraries/ldb/default.nix
-index 9810234eefa6..d947a948e795 100644
---- a/pkgs/development/libraries/ldb/default.nix
-+++ b/pkgs/development/libraries/ldb/default.nix
-@@ -16,11 +16,11 @@
+diff --git a/pkgs/tools/networking/swagger-codegen/default.nix b/pkgs/tools/networking/swagger-codegen/default.nix
+index ac4c1e24e3ba..c5026851f50e 100644
+--- a/pkgs/tools/networking/swagger-codegen/default.nix
++++ b/pkgs/tools/networking/swagger-codegen/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, jre, makeWrapper }:
  
  stdenv.mkDerivation rec {
-   pname = "ldb";
--  version = "2.2.0";
-+  version = "2.2.1";
+-  version = "2.3.1";
++  version = "2.4.17";
+   pname = "swagger-codegen";
+ 
+   jarfilename = "${pname}-cli-${version}.jar";
+@@ -11,8 +11,8 @@ stdenv.mkDerivation rec {
+   ];
  
    src = fetchurl {
-     url = "mirror://samba/ldb/${pname}-${version}.tar.gz";
--    sha256 = "0pxxb3sn9lignkf80kndd84shxqk9m2qwimz62gzb6khd4bvajqk";
-+    sha256 = "014qgsm226k4b8yzbib3qnzsrk2idwdmk3pyy2k40wlw75pqzszp";
+-    url = "https://oss.sonatype.org/content/repositories/releases/io/swagger/${pname}-cli/${version}/${jarfilename}";
+-    sha256 = "171qr0zx7i6cykv54vqjf3mplrf7w4a1fpq47wsj861lbf8xm322";
++    url = "https://repo1.maven.org/maven2/io/swagger/${pname}-cli/${version}/${jarfilename}";
++    sha256 = "06xx42ayh4xqpr71lq1hj7kv1v6m9ld9jm1d15fhs935zqckv32a";
    };
  
-   outputs = [ "out" "dev" ];
+   phases = [ "installPhase" ];
