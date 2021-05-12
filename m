@@ -1,27 +1,52 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome-inform7: init at unstable-2021-04-06
-Date: Wed, 12 May 2021 08:00:37 +0000
-Message-ID: <122642.rc630813405@nixpkgs.nixlore.dev>
-In-Reply-To: <122642.patch.9172a9d3b6d9@nixpkgs.nixlore.dev>
-References: <122642@nixpkgs.nixlore.dev> <122642.patch.9172a9d3b6d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.requests-http-signature: 0.1.0 -> 0.2.0
+Date: Wed, 12 May 2021 08:00:43 +0000
+Message-ID: <122686.c839554339@nixpkgs.nixlore.dev>
+In-Reply-To: <122686@nixpkgs.nixlore.dev>
+References: <122686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122642#discussion_r630813405
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122686#issuecomment-839554339
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/gnome-inform7/default.nix b/pkgs/applications/editors/gnome-inform7/default.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Inform 7 for the Gnome platform";
-> +    longDescription =
-> +      "This version of Inform 7 for the Gnome platform was created by Philip Chimento, based on a design by Graham Nelson and Andrew Hunter.";
-> +    homepage = "https://github.com/ptomato/gnome-inform7";
-> +    license = licenses.gpl3;
+Result of `nixpkgs-review pr 122686` at 72f5a13c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`gpl3` is unclear, use `gpl3Plus` or `gpl3Only`. See https://discourse.nixos.org/t/lib-licenses-gpl3-co-are-now-deprecated/8206 for more details.
+  2 packages built successfully:
+
+- python38Packages.requests-http-signature
+- python39Packages.requests-http-signature
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `python`.
+Near pkgs/development/python-modules/requests-http-signature/default.nix:6:3:
+```
+  |
+6 | , python
+  |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 122686` at 72f5a13c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.requests-http-signature
+- python39Packages.requests-http-signature
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `python`.
+Near pkgs/development/python-modules/requests-http-signature/default.nix:6:3:
+```
+  |
+6 | , python
+  |   ^
+```
