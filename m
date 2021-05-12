@@ -1,45 +1,56 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] chromiumDev: 91.0.4455.2 -> 91.0.4464.5
-Date: Wed, 12 May 2021 18:27:57 +0000
-Message-ID: <122750.patch.36488fa86800@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] chromium{Beta,Dev}: Use LLVM 12
+Date: Wed, 12 May 2021 18:27:58 +0000
+Message-ID: <122750.patch.c30f85132bcf@nixpkgs.nixlore.dev>
 In-Reply-To: <122750@nixpkgs.nixlore.dev>
 References: <122750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/36488fa86800acd3a6044604b573a5b016033f64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/c30f85132bcf1321b66c0d7600ca39d9ecd1e2fa
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 985e98f4c4b51f75170b15f71e39a440dd4476c6)
----
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+LLVM 12 is required but the build still fails due to other changes that
+where introduced in the meantime (and Chromium 90.0.4430.51 introduced
+another LLVM failure).
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 62e0593aa226..5ee46e366278 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -31,15 +31,15 @@
-     }
-   },
-   "dev": {
--    "version": "91.0.4455.2",
--    "sha256": "0nqw1jxysyl72dg2bqls7w9cm366j6i1p4sadf3s5vc0i7yr7h3i",
--    "sha256bin64": "0d7s7bg58489ph4i92yj4vkww0cl7473pk9sir64gcmm9z18yjc3",
-+    "version": "91.0.4464.5",
-+    "sha256": "1djwlb74cgfc5ns7w2m10qcd2d2fz0i90k5szcfsm899c7x3zgyf",
-+    "sha256bin64": "0kqr5mlbq23ahmyg67lh15j5sqa29wi301s8rvfgh0gxf10vgc2l",
-     "deps": {
-       "gn": {
--        "version": "2021-03-12",
-+        "version": "2021-03-30",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "64b3b9401c1c3ed5f3c43c1cac00b91f83597ab8",
--        "sha256": "14whk4gyx21cqxy1560xm8p1mc1581dh9g7xy120g8vvcylknjlm"
-+        "rev": "5667cc61018864b17542e0baff8b790f245583b0",
-+        "sha256": "0mr7jqk1r46ngrx4hrg8gxnzqxfxc1c9a966gpsjlgc00k390m5s"
-       }
-     }
-   },
+(cherry picked from commit 166520812e9127532a64ed1707f2a978d2edcd9b)
+---
+ pkgs/applications/networking/browsers/chromium/browser.nix | 2 +-
+ pkgs/applications/networking/browsers/chromium/default.nix | 4 +++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
+index 1470a2e19f55..e6df84cb0005 100644
+--- a/pkgs/applications/networking/browsers/chromium/browser.nix
++++ b/pkgs/applications/networking/browsers/chromium/browser.nix
+@@ -89,6 +89,6 @@ mkChromiumDerivation (base: rec {
+       then ["aarch64-linux" "x86_64-linux"]
+       else [];
+     timeout = 172800; # 48 hours (increased from the Hydra default of 10h)
+-    broken = elem channel [ "beta" "dev" ]; # Build requires LLVM 12
++    broken = elem channel [ "beta" "dev" ];
+   };
+ })
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 5cb8ef5c3aba..78292b5f5cea 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -1,5 +1,5 @@
+ { newScope, config, stdenv, fetchurl, makeWrapper
+-, llvmPackages_11, ed, gnugrep, coreutils, xdg_utils
++, llvmPackages_11, llvmPackages_12, ed, gnugrep, coreutils, xdg_utils
+ , glib, gtk3, gnome3, gsettings-desktop-schemas, gn, fetchgit
+ , libva ? null
+ , pipewire
+@@ -41,6 +41,8 @@ let
+           inherit (upstream-info.deps.gn) url rev sha256;
+         };
+       });
++    } // lib.optionalAttrs (lib.versionAtLeast upstream-info.version "90") {
++      llvmPackages = llvmPackages_12;
+     });
+ 
+     browser = callPackage ./browser.nix { inherit channel enableWideVine ungoogled; };
