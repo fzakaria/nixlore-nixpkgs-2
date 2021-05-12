@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "critbase" <critbase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llvmPackages_7: misc improvements for lldClang
-Date: Tue, 11 May 2021 23:58:49 +0000
-Message-ID: <120790.r657322210@nixpkgs.nixlore.dev>
-In-Reply-To: <120790@nixpkgs.nixlore.dev>
-References: <120790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djangorestframework-jwt: fix build error
+Date: Wed, 12 May 2021 01:27:13 +0000
+Message-ID: <120957.c839363876@nixpkgs.nixlore.dev>
+In-Reply-To: <120957@nixpkgs.nixlore.dev>
+References: <120957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120790#pullrequestreview-657322210
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120957#issuecomment-839363876
+X-GitHub-Login: critbase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+@dotlambda Is that fork a drop-in replacement? If so, I think that's a good idea; I don't like the idea of keeping an unmaintained library in repos, especially when there's a good fork.
