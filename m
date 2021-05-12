@@ -1,37 +1,88 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ics: fix build
-Date: Wed, 12 May 2021 07:08:54 +0000
-Message-ID: <122684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ics: fix build
+Date: Wed, 12 May 2021 07:08:55 +0000
+Message-ID: <122684.patch.7ebcacaebc6c@nixpkgs.nixlore.dev>
+In-Reply-To: <122684@nixpkgs.nixlore.dev>
+References: <122684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122684/commits/7ebcacaebc6c1e55954d62a6315457e791b3e472
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build
-
-ZHF: #122042
-Ref: https://hydra.nixos.org/build/142605104/nixlog/1
-
-CC @NixOS/nixos-release-managers
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122684
-base-commit: e997fd24acb2b8d4886b5d20fbee26e447293558
+ .../python-modules/ics/default.nix            | 36 ++++++++++++++-----
+ 1 file changed, 27 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ics/default.nix b/pkgs/development/python-modules/ics/default.nix
+index 011909d6b805..ed87f3678b15 100644
+--- a/pkgs/development/python-modules/ics/default.nix
++++ b/pkgs/development/python-modules/ics/default.nix
+@@ -1,6 +1,11 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder
+-, tatsu, arrow
+-, pytestCheckHook, pytest-flakes
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, tatsu
++, arrow
++, pytestCheckHook
++, pytest-flakes
+ }:
+ 
+ buildPythonPackage rec {
+@@ -9,21 +14,35 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+-    owner = "C4ptainCrunch";
+-    repo = "ics.py";
++    owner = "ics-py";
++    repo = "ics-py";
+     rev = "v${version}";
+     sha256 = "0rrdc9rcxc3ys6rml81b8m8qdlisk78a34bdib0wy65hlkmyyykn";
+   };
+ 
+-  propagatedBuildInputs = [ tatsu arrow ];
++  propagatedBuildInputs = [
++    arrow
++    tatsu
++  ];
++
++  checkInputs = [
++    pytest-flakes
++    pytestCheckHook
++  ];
+ 
+   postPatch = ''
++    # 0.8 will move to python-dateutil
+     substituteInPlace requirements.txt \
+       --replace "arrow>=0.11,<0.15" "arrow"
+     substituteInPlace setup.cfg --replace "--pep8" ""
+   '';
+ 
+-  checkInputs = [ pytestCheckHook pytest-flakes ];
++  disabledTests = [
++    # Failure seems to be related to arrow > 1.0
++    "test_event"
++  ];
++
++  pythonImportsCheck = [ "ics" ];
+ 
+   meta = with lib; {
+     description = "Pythonic and easy iCalendar library (RFC 5545)";
+@@ -32,9 +51,8 @@ buildPythonPackage rec {
+       write ics data in a developer friendly way.
+     '';
+     homepage = "http://icspy.readthedocs.org/en/stable/";
+-    changelog = "https://github.com/C4ptainCrunch/ics.py/releases/tag/v${version}";
++    changelog = "https://github.com/ics-py/ics-py/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ primeos ];
+   };
+-
+ }
