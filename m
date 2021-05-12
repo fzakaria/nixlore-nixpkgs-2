@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dogecoin: 1.14.2 -> 1.14.3
-Date: Wed, 12 May 2021 17:04:40 +0000
-Message-ID: <114769.c839945188@nixpkgs.nixlore.dev>
+Date: Wed, 12 May 2021 17:20:43 +0000
+Message-ID: <114769.c839955367@nixpkgs.nixlore.dev>
 In-Reply-To: <114769@nixpkgs.nixlore.dev>
 References: <114769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114769#issuecomment-839945188
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114769#issuecomment-839955367
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another PR (which implements things not included in this PR) https://github.com/NixOS/nixpkgs/pull/121941
+Looks like I can incorporate those changes here.
