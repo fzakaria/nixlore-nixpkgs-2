@@ -1,19 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "solson" <solson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/peertube: init service
-Date: Wed, 12 May 2021 09:50:35 +0000
-Message-ID: <119110.c839636834@nixpkgs.nixlore.dev>
-In-Reply-To: <119110@nixpkgs.nixlore.dev>
-References: <119110@nixpkgs.nixlore.dev>
+Subject: Re: Flatpak can't access system fonts and icons
+Date: Wed, 12 May 2021 19:36:58 +0000
+Message-ID: <119433.c840045476@nixpkgs.nixlore.dev>
+In-Reply-To: <119433@nixpkgs.nixlore.dev>
+References: <119433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-839636834
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119433#issuecomment-840045476
+X-GitHub-Login: solson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @Chocobozzz PeerTube uses IPC calls and any memory locks?
-> 
-> I don't think we do, but since we use nodejs and some modules and run processes like youtube-dl and ffmpeg I'm not 100% sure.
+I recently switched from the nixpkgs spotify to spotify in flatpak and I didn't notice this issue until today, but it's a pretty severe issue. Here's an example of a Japanese artist's page when there is no access to system fonts for CJK fallback:
 
-At the moment, I have not seen any errors in the logs.
+![image](https://user-images.githubusercontent.com/26806/118034205-9ea8e300-b361-11eb-834a-008b368ae88b.png)
