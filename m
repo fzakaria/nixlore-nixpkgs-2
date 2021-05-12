@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixFlakes: enable flakes
-Date: Wed, 12 May 2021 00:07:17 +0000
-Message-ID: <120141.merged.1620778037@nixpkgs.nixlore.dev>
-In-Reply-To: <120141@nixpkgs.nixlore.dev>
-References: <120141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: 2.6.7 -> 2.7.3
+Date: Wed, 12 May 2021 08:41:47 +0000
+Message-ID: <120058.c839586290@nixpkgs.nixlore.dev>
+In-Reply-To: <120058@nixpkgs.nixlore.dev>
+References: <120058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120141
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120058#issuecomment-839586290
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c19ef7cf2a4af99d13a1744a53d223edfc002f0.
+Ruby build succeeded again on Hydra: https://hydra.nixos.org/build/142889679
