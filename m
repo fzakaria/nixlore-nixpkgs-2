@@ -1,29 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curaengine: 4.9.0 -> 4.9.1
-Date: Wed, 12 May 2021 20:14:20 +0000
-Message-ID: <122755.c840067132@nixpkgs.nixlore.dev>
-In-Reply-To: <122755@nixpkgs.nixlore.dev>
-References: <122755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mono: 5 -> 6
+Date: Wed, 12 May 2021 20:14:51 +0000
+Message-ID: <122759.r658335920@nixpkgs.nixlore.dev>
+In-Reply-To: <122759@nixpkgs.nixlore.dev>
+References: <122759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122755#issuecomment-840067132
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122759#pullrequestreview-658335920
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122755` at ca2ca8e1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built successfully:
-
-- cura
-- curaengine
-
---------
-
-Result of `nixpkgs-review pr 122755` at ca2ca8e1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- cura
-- curaengine
+Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
