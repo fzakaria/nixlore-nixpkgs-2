@@ -1,53 +1,52 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgig: 4.2.0 -> 4.3.0
-Date: Wed, 12 May 2021 05:23:45 +0000
-Message-ID: <122676.c839451639@nixpkgs.nixlore.dev>
-In-Reply-To: <122676@nixpkgs.nixlore.dev>
-References: <122676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdivecomputer: 0.6.0 -> 0.7.0
+Date: Wed, 12 May 2021 05:26:20 +0000
+Message-ID: <122677.c839453253@nixpkgs.nixlore.dev>
+In-Reply-To: <122677@nixpkgs.nixlore.dev>
+References: <122677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122676#issuecomment-839451639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122677#issuecomment-839453253
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122676` at d9ac006c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 122677` at 93c95d75 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  1 package built successfully:
 
-- linuxsampler <https://gist.github.com/0d52da86cee2629003147317294752a5>
-
-  3 packages built successfully:
-
-- gigedit
-- libgig
-- qsampler
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 122676` at d9ac006c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built successfully:
-
-- gigedit
-- libgig
-- linuxsampler
-- lmms
-- qsampler
+- libdivecomputer
 
   1 suggestion:
 
 - warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
 
-Near pkgs/development/libraries/libgig/default.nix:23:5:
+Near pkgs/development/libraries/libdivecomputer/default.nix:18:5:
 ```
    |
-23 |     license = licenses.gpl2;
+18 |     license = licenses.lgpl21;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 122677` at 93c95d75 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- libdivecomputer
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
+
+Near pkgs/development/libraries/libdivecomputer/default.nix:18:5:
+```
+   |
+18 |     license = licenses.lgpl21;
    |     ^
 ```
