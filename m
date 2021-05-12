@@ -1,33 +1,40 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Bryan A. S" <bryanasdev000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gojsontoyaml: unstable-2020-06-02 -> unstable-2020-12-16
-Date: Wed, 12 May 2021 05:16:29 +0000
-Message-ID: <122678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gojsontoyaml: unstable-2020-06-02 -> unstable-2020-12-16
+Date: Wed, 12 May 2021 05:16:30 +0000
+Message-ID: <122678.patch.a4417d8c148f@nixpkgs.nixlore.dev>
+In-Reply-To: <122678@nixpkgs.nixlore.dev>
+References: <122678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122678/commits/a4417d8c148f6f842869d62fa5799b9cfa6e5943
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to the latest commit.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Bryan A. S <bryanasdev000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122678
-base-commit: 363d7c6f86bbb4c40be43e9e07e496a9cbd12ba3
+ pkgs/development/tools/gojsontoyaml/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/gojsontoyaml/default.nix b/pkgs/development/tools/gojsontoyaml/default.nix
+index 0fd45598a837..659532e04e01 100644
+--- a/pkgs/development/tools/gojsontoyaml/default.nix
++++ b/pkgs/development/tools/gojsontoyaml/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "gojsontoyaml";
+-  version = "unstable-2020-06-02";
++  version = "unstable-2020-12-16";
+ 
+   src = fetchFromGitHub {
+     owner = "brancz";
+     repo = "gojsontoyaml";
+-    rev = "3697ded27e8cfea8e547eb082ebfbde36f1b5ee6";
+-    sha256 = "07sisadpfnzbylzirs5ski8wl9fl18dm7xhbv8imw6ksxq4v467a";
++    rev = "202f76bf8c1f8fb74941a845b349941064603185";
++    sha256 = "sha256-N49iHQh28nAZBGJnLKG/aZPdn5fwPKQpdrXXtX28yss=";
+   };
+ 
+   vendorSha256 = null;
