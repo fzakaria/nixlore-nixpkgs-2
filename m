@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] md4c: 0.4.7 -> 0.4.8
-Date: Wed, 12 May 2021 12:11:16 +0000
-Message-ID: <122707.merged.1620821476@nixpkgs.nixlore.dev>
-In-Reply-To: <122707@nixpkgs.nixlore.dev>
-References: <122707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] auditwheel: init at 4.0.0
+Date: Wed, 12 May 2021 12:12:13 +0000
+Message-ID: <122607.rc630983013@nixpkgs.nixlore.dev>
+In-Reply-To: <122607.rc630966247@nixpkgs.nixlore.dev>
+References: <122607@nixpkgs.nixlore.dev> <122607.rc630966247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122707
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122607#discussion_r630983013
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79424d9e3a837fd7194fde4d937567fd53f39fed.
+> diff --git a/pkgs/tools/package-management/auditwheel/default.nix b/pkgs/tools/package-management/auditwheel/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +  checkInputs = [
+> +    pretend
+> +    pytestCheckHook
+> +  ];
+> +
+> +  makeWrapperArgs = [
+> +    ''--prefix PATH : ${patchelf}/bin''
+
+Actually `"--prefix" "PATH" ":" (lib.makeBinPath [ patchelf ])` would be even better.
