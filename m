@@ -1,42 +1,31 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/58] haskellPackages: disable failing doctests on aarch64
-Date: Wed, 12 May 2021 13:06:30 +0000
-Message-ID: <122719.patch.f4c038f03024@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/58] haskellPackages: fix eval of configuration-nix.nix
+Date: Wed, 12 May 2021 13:06:31 +0000
+Message-ID: <122719.patch.c7e74545ee37@nixpkgs.nixlore.dev>
 In-Reply-To: <122719@nixpkgs.nixlore.dev>
 References: <122719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122719/commits/f4c038f0302494e3f65ea4eb08be46b7b9df335a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122719/commits/c7e74545ee378bebf8f4c60dac8c01ce9a46017d
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New hydra evaluation brought some additional intstances of this
-happening to light.
 ---
- pkgs/development/haskell-modules/configuration-arm.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/haskell-modules/configuration-nix.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-arm.nix b/pkgs/development/haskell-modules/configuration-arm.nix
-index ebdfbf819bf3..57e71f0e00e9 100644
---- a/pkgs/development/haskell-modules/configuration-arm.nix
-+++ b/pkgs/development/haskell-modules/configuration-arm.nix
-@@ -70,6 +70,8 @@ self: super: {
-   html-validator-cli = dontCheck super.html-validator-cli;
-   hw-fingertree-strict = dontCheck super.hw-fingertree-strict;
-   hw-prim = dontCheck super.hw-prim;
-+  hw-packed-vector = dontCheck super.hw-packed-vector;
-+  hw-xml = dontCheck super.hw-xml;
-   lens-regex = dontCheck super.lens-regex;
-   meep = dontCheck super.meep;
-   ranged-list = dontCheck super.ranged-list;
-@@ -82,6 +84,8 @@ self: super: {
-   vulkan-utils = dontCheck super.vulkan-utils;
-   yaml-combinators = dontCheck super.yaml-combinators;
-   yesod-paginator = dontCheck super.yesod-paginator;
-+  grammatical-parsers = dontCheck super.grammatical-parsers;
-+  construct = dontCheck super.construct;
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 5c9c74310221..afebab004525 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -796,7 +796,7 @@ self: super: builtins.intersectAttrs super {
  
-   # https://github.com/ekmett/half/issues/35
-   half = dontCheck super.half;
+   # uses x86 assembler
+   inline-asm = overrideCabal super.inline-asm {
+-    platforms = pkgs.lib.platforms.isx86;
++    platforms = pkgs.lib.platforms.x86;
+   };
+ 
+   # uses x86 assembler in C bits
