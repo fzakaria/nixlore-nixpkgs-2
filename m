@@ -1,15 +1,19 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "herrwiese" <herrwiese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gonic: fix transcoding support
-Date: Wed, 12 May 2021 22:24:56 +0000
-Message-ID: <121787.merged.1620858296@nixpkgs.nixlore.dev>
-In-Reply-To: <121787@nixpkgs.nixlore.dev>
-References: <121787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chrysalis: 0.7.9 -> 0.8.4
+Date: Wed, 12 May 2021 22:52:38 +0000
+Message-ID: <121753.r658444510@nixpkgs.nixlore.dev>
+In-Reply-To: <121753@nixpkgs.nixlore.dev>
+References: <121753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121787
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121753#pullrequestreview-658444510
+X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6475a8f907053a9e742fab46d34c123876d18fd.
+Approved.
+
+Sorry for the delay, LGTM!
+
+Reviewed-by: herrwiese <herrwiese@users.noreply.github.com>
