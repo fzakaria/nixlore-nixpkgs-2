@@ -1,16 +1,15 @@
-From: "ekpyron" <ekpyron@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `solc` package fails during testing phase post build
-Date: Wed, 12 May 2021 08:34:15 +0000
-Message-ID: <122568.c839581078@nixpkgs.nixlore.dev>
-In-Reply-To: <122568@nixpkgs.nixlore.dev>
-References: <122568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.33.1 -> 1.33.2
+Date: Wed, 12 May 2021 08:34:44 +0000
+Message-ID: <122589.merged.1620808484@nixpkgs.nixlore.dev>
+In-Reply-To: <122589@nixpkgs.nixlore.dev>
+References: <122589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122568#issuecomment-839581078
-X-GitHub-Login: ekpyron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122589
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the record: the component being tested there, i.e. the "ReasoningBasedSimplifier", is a highly experimental optimizer stage that is not enabled unless it is explicitly requested, partly because it is not always deterministic in its current state (see https://docs.soliditylang.org/en/v0.8.4/yul.html?highlight=ReasoningBasedSimplifier#optimization-step-sequence). This particular test is known to sometimes produce differing results even with a matching version of Z3.
-So this test potentially failing in the test suite is indeed a known issue and nothing to worry about.
+Merged into master as 03db1757fe40af96afb48f8ab0bd3b54f2349868.
