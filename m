@@ -1,27 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: 0.0.12 -> 0.0.16
-Date: Wed, 12 May 2021 12:55:50 +0000
-Message-ID: <122140.rc631014707@nixpkgs.nixlore.dev>
-In-Reply-To: <122140.rc629731696@nixpkgs.nixlore.dev>
-References: <122140@nixpkgs.nixlore.dev> <122140.rc629731696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/alsa: added sound.hdaJackRetask option
+Date: Wed, 12 May 2021 13:02:36 +0000
+Message-ID: <122497.c839754269@nixpkgs.nixlore.dev>
+In-Reply-To: <122497@nixpkgs.nixlore.dev>
+References: <122497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122140#discussion_r631014707
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122497#issuecomment-839754269
+X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/rpcs3/default.nix b/pkgs/misc/emulators/rpcs3/default.nix
-> @@ -1,23 +1,26 @@
-> [...]
-> -    url = "https://github.com/RPCS3/rpcs3";
-> -    rev = "v${majorVersion}";
-> -    sha256 = "182rkmbnnlcfzam4bwas7lwv10vqiqvvaw3299a3hariacd7rq8x";
-> +  src = fetchFromGitHub {
-> +    owner = "RPCS3";
-> +    repo = "rpcs3";
-> +    rev = "a4f4b81e6b0c00f4c30f9f5f182e5fe56f9fb03c";
-> +    fetchSubmodules = true;
+`hdajackretask` creates a `modprobe.conf` patch file. It is not intended to be used as a `systemd` service.
+It is hard to serialize `systemd` services.
 
-I am mostly concerned about curl and ffmpeg which should be updated regularly.
+If `hdajackretask` isn't working properly under NixOS, you can try running it on another distro and then copy its output into `boot.extraModprobeConfig` under NixOS.
