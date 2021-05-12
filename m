@@ -1,33 +1,42 @@
-From: "jnetod" <jnetod@users.noreply.github.com>
+From: "J. Neto" <jnetod@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sniffglue: 0.12.0 -> 0.12.1
-Date: Wed, 12 May 2021 08:27:05 +0000
-Message-ID: <122691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sniffglue: 0.12.0 -> 0.12.1
+Date: Wed, 12 May 2021 08:27:06 +0000
+Message-ID: <122691.patch.19fa85a66d79@nixpkgs.nixlore.dev>
+In-Reply-To: <122691@nixpkgs.nixlore.dev>
+References: <122691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122691/commits/19fa85a66d79f643be22587fb81f31a36758b6ec
 X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122691
-base-commit: 5c57c26a7efea1e792e4893288728fe75aa1705b
+ pkgs/tools/networking/sniffglue/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/sniffglue/default.nix b/pkgs/tools/networking/sniffglue/default.nix
+index 68b4859a5fbb..13efa6e999cf 100644
+--- a/pkgs/tools/networking/sniffglue/default.nix
++++ b/pkgs/tools/networking/sniffglue/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "sniffglue";
+-  version = "0.12.0";
++  version = "0.12.1";
+ 
+   src = fetchFromGitHub {
+     owner = "kpcyrd";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-bvLkeC5Hm1enaWJtYmnnINgpSO3tlg1SsEzeMSF9OXk=";
++    sha256 = "sha256-2LyCiW1MrAahpbzyxot0INPMzo0Vl/JToMZTinCQdgs=";
+   };
+ 
+-  cargoSha256 = "sha256-BUo3Y2tLvhOrk2w2GzYeWKpXH7TAOEdBI6vVtW2/cCs=";
++  cargoSha256 = "sha256-AGwiyC7Zf8KHQIHfHByL06sdbS4vEXUyj1wGw7Q1N9I=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
