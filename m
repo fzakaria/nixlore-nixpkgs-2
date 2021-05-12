@@ -1,19 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang-ls: init at 0.15.0
-Date: Wed, 12 May 2021 02:37:51 +0000
-Message-ID: <122646.c839388862@nixpkgs.nixlore.dev>
-In-Reply-To: <122646@nixpkgs.nixlore.dev>
-References: <122646@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/httpd:_provide_a_stable_path_stable_path_?= =?utf-8?q?to_the_configuration_f=E2=80=A6?=
+Date: Wed, 12 May 2021 02:38:33 +0000
+Message-ID: <122658.c839389070@nixpkgs.nixlore.dev>
+In-Reply-To: <122658@nixpkgs.nixlore.dev>
+References: <122658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122646#issuecomment-839388862
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122658#issuecomment-839389070
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122646` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- erlang-ls
+Thanks for catching that @lukegb ... I had done my testing in a different `git` worktree and missed copying the two `restartTriggers` lines :man_facepalming:
