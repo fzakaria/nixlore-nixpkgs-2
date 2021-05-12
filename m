@@ -1,40 +1,114 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] Ansible 2.10
-Date: Wed, 12 May 2021 02:56:53 +0000
-Message-ID: <122670@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] python3Packages.ansible-base: init at 2.10.9
+Date: Wed, 12 May 2021 02:56:54 +0000
+Message-ID: <122670.patch.7c722dc5cde9@nixpkgs.nixlore.dev>
+In-Reply-To: <122670@nixpkgs.nixlore.dev>
+References: <122670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122670/commits/7c722dc5cde91db4b0a4f4759a3ecb093b994866
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Updates ansible to 2.10 (`python3Package.ansible-base`)
-- Updates ansible_2_9 to 2.9.21 (`python3Packages.ansible` for `ansible<3.0`)
-- Drops ansible_2_8 (EOL)
-- Packaged `ansible==3.4.0` (collections) as `ansible-collections`, because we still rely on `python3Packages.ansible` for `ansible_2_9`, the upstream made a mess.
-- Packaged all missing dependencies for collections maintained by the upstream (`ansible.{netcommon,posix,utils,windows}`), as well as those for junos and netbox collections, which I use personally for work
-- And one more fun fact: Ansible 2.11 will be `ansible-core` :facepalm:
-
-Supersedes #118290, #100147.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122670
-base-commit: 48c25a9eaf149527c0c5d12ddfd91e39a520b522
+ .../python-modules/ansible/base.nix           | 75 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ansible/base.nix
+
+diff --git a/pkgs/development/python-modules/ansible/base.nix b/pkgs/development/python-modules/ansible/base.nix
+new file mode 100644
+index 000000000000..73785a748174
+--- /dev/null
++++ b/pkgs/development/python-modules/ansible/base.nix
+@@ -0,0 +1,75 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, installShellFiles
++, cryptography
++, jinja2
++, junit-xml
++, lxml
++, ncclient
++, packaging
++, paramiko
++, pexpect
++, psutil
++, pycrypto
++, pyyaml
++, requests
++, scp
++, windowsSupport ? false, pywinrm
++, xmltodict
++}:
++
++buildPythonPackage rec {
++  pname = "ansible-base";
++  version = "2.10.9";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0l91bwbavjnaqsnb4c6f17xl7r0cvglz3rxqfs63aagw10z5sqq4";
++  };
++
++  # ansible_connection is already wrapped, so don't pass it through
++  # the python interpreter again, as it would break execution of
++  # connection plugins.
++  postPatch = ''
++    substituteInPlace lib/ansible/executor/task_executor.py \
++      --replace "[python," "["
++  '';
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  propagatedBuildInputs = [
++    # from requirements.txt
++    cryptography
++    jinja2
++    packaging
++    pyyaml
++    # optional dependencies
++    junit-xml
++    lxml
++    ncclient
++    paramiko
++    pexpect
++    psutil
++    pycrypto
++    requests
++    scp
++    xmltodict
++  ] ++ lib.optional windowsSupport pywinrm;
++
++  postInstall = ''
++    installManPage docs/man/man1/*.1
++  '';
++
++  # internal import errors, missing dependencies
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Radically simple IT automation";
++    homepage = "https://www.ansible.com";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ddb470a35d7f..0e865ec85c08 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -411,6 +411,8 @@ in {
+ 
+   ansible = callPackage ../development/python-modules/ansible { };
+ 
++  ansible-base = callPackage ../development/python-modules/ansible/base.nix { };
++
+   ansible-kernel = callPackage ../development/python-modules/ansible-kernel { };
+ 
+   ansible-lint = callPackage ../development/python-modules/ansible-lint { };
