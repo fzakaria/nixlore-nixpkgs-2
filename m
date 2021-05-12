@@ -1,19 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terra: 1.0.0pre1175_ef6a75f -> 1.0.0-beta3
-Date: Wed, 12 May 2021 04:40:28 +0000
-Message-ID: <122665.r657454076@nixpkgs.nixlore.dev>
-In-Reply-To: <122665@nixpkgs.nixlore.dev>
-References: <122665@nixpkgs.nixlore.dev>
+Subject: Re: alacritty: startup fails with `Could not create EGL display object`
+Date: Wed, 12 May 2021 04:51:38 +0000
+Message-ID: <122671.c839431596@nixpkgs.nixlore.dev>
+In-Reply-To: <122671@nixpkgs.nixlore.dev>
+References: <122671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122665#pullrequestreview-657454076
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122671#issuecomment-839431596
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sweet, thanks @cole-h ! That did the trick.
 
-lgtm
-
-Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
+I'm especially hoping that we can make some progress on https://github.com/guibou/nixGL/issues/16, and get nixGL integrated into nixpkgs with wrappers so that everything "just works".
