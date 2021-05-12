@@ -1,15 +1,40 @@
-From: "balodja" <balodja@users.noreply.github.com>
+From: "Wanderson Ferreira" <wand@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] Merge pull request #117574 from taku0/firefox-bin-87.0_release-20.09
-Date: Wed, 12 May 2021 19:45:51 +0000
-Message-ID: <122758.patch.d88cdc7bc1a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] maintainers: add bartuka
+Date: Wed, 12 May 2021 19:45:52 +0000
+Message-ID: <122758.patch.d6048a5a4366@nixpkgs.nixlore.dev>
 In-Reply-To: <122758@nixpkgs.nixlore.dev>
 References: <122758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/d88cdc7bc1a7b3d5a50369bf4d2c7844e4868be2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/d6048a5a43663367adb9ec866cd8f2fa13549f36
 X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d88cdc7bc1a7b3d5a50369bf4d2c7844e4868be2 is a merge and has no patch of its own.]
+(cherry picked from commit 2f9d5ad739c541074029e113b12653c431877370)
+---
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 14889bdd4ec1..a85f62b37910 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -926,6 +926,16 @@
+     githubId = 75235;
+     name = "Michael Walker";
+   };
++  bartuka = {
++    email = "wand@hey.com";
++    github = "wandersoncferreira";
++    githubId = 17708295;
++    name = "Wanderson Ferreira";
++    keys = [{
++      longkeyid = "rsa4096/0x56840A614DBE37AE";
++      fingerprint = "A3E1 C409 B705 50B3 BF41  492B 5684 0A61 4DBE 37AE";
++    }];
++  };
+   basvandijk = {
+     email = "v.dijk.bas@gmail.com";
+     github = "basvandijk";
