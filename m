@@ -1,41 +1,46 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] pythonPackages.lxml: 4.6.2 -> 4.6.3
-Date: Wed, 12 May 2021 19:45:46 +0000
-Message-ID: <122758.patch.caa06e96d546@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python3Packages.pygments: add patch for CVE-2021-27291
+Date: Wed, 12 May 2021 19:45:47 +0000
+Message-ID: <122758.patch.4d12ddff3f9f@nixpkgs.nixlore.dev>
 In-Reply-To: <122758@nixpkgs.nixlore.dev>
 References: <122758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/caa06e96d54649234da65810942d90aba89eb533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/4d12ddff3f9f5e5a807f5c13cc8a1cf37c5b7aa0
 X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addressing CVE-2021-28957
-
-(cherry picked from commit c1360ac05f7d34232b7febcda7dd2d0a9146f3fe)
 ---
- pkgs/development/python-modules/lxml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/Pygments/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/lxml/default.nix b/pkgs/development/python-modules/lxml/default.nix
-index b58376031039..764a520aaa22 100644
---- a/pkgs/development/python-modules/lxml/default.nix
-+++ b/pkgs/development/python-modules/lxml/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/Pygments/default.nix b/pkgs/development/python-modules/Pygments/default.nix
+index e0c5539299dd..d181abba90d8 100644
+--- a/pkgs/development/python-modules/Pygments/default.nix
++++ b/pkgs/development/python-modules/Pygments/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , docutils
+ }:
  
- buildPythonPackage rec {
-   pname = "lxml";
--  version = "4.6.2";
-+  version = "4.6.3";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "${pname}-${version}";
--    sha256 = "1zidx62sxh2r4fmjfjzd4f6i4yxgzkpd20nafbyr0i0wnw9da3fd";
-+    sha256 = "1rhkv75qr4ij3653l97sy752gyp6f20sxfpiqp1vp08fpy47q8qn";
+@@ -13,6 +14,15 @@ buildPythonPackage rec {
+     sha256 = "647344a061c249a3b74e230c739f434d7ea4d8b1d5f3721bc0f3558049b38f44";
    };
  
-   # setuptoolsBuildPhase needs dependencies to be passed through nativeBuildInputs
++  patches = [
++    (fetchpatch {
++      name = "CVE-2021-27291.patch";
++      url = "https://github.com/pygments/pygments/commit/2e7e8c4a7b318f4032493773732754e418279a14.patch";
++      sha256 = "0ap7jgkmvkkzijabsgnfrwl376cjsxa4jmzvqysrkwpjq3q4rxpa";
++      excludes = ["CHANGES"];
++    })
++  ];
++
+   propagatedBuildInputs = [ docutils ];
+ 
+   # Circular dependency with sphinx
