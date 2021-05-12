@@ -1,15 +1,28 @@
-From: "bmwalters" <bmwalters@users.noreply.github.com>
+From: "jeffutter" <jeffutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minipro: init at 0.5
-Date: Wed, 12 May 2021 00:32:51 +0000
-Message-ID: <121766.c839335274@nixpkgs.nixlore.dev>
-In-Reply-To: <121766@nixpkgs.nixlore.dev>
-References: <121766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password: 1.8.0 -> 1.9.1
+Date: Wed, 12 May 2021 01:00:25 +0000
+Message-ID: <121828.c839353998@nixpkgs.nixlore.dev>
+In-Reply-To: <121828@nixpkgs.nixlore.dev>
+References: <121828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121766#issuecomment-839335274
-X-GitHub-Login: bmwalters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121828#issuecomment-839353998
+X-GitHub-Login: jeffutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed #89689 patches out the `date` invocation in the Makefile, but it doesn't look like the date string shows up in the built binary [anymore](https://gitlab.com/DavidGriffith/minipro/-/commit/726cc0d4f51a66b0c56436fedcad4b9a677778e5) anyway. I built twice and got the same binaries + diffoscope was happy.
+Can confirm that: 
+
+```nix
+  my_1password = pkgs._1password.overrideAttrs (oldAttrs: rec {
+    unpackPhase = ''
+      xar -xf $src
+      zcat op.pkg/Payload | cpio -i
+    '';
+  });
+```
+
+fixes things for me. I'll maybe see if I can open a PR for this.
+
+Edit: https://github.com/NixOS/nixpkgs/pull/122662
