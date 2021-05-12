@@ -1,15 +1,20 @@
-From: "solson" <solson@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rq: fix compilation by disabling '-Werror'
-Date: Wed, 12 May 2021 22:11:37 +0000
-Message-ID: <121536.c840128147@nixpkgs.nixlore.dev>
-In-Reply-To: <121536@nixpkgs.nixlore.dev>
-References: <121536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libnixxml: fix build, enable tests, fix cross-compile
+Date: Wed, 12 May 2021 23:21:50 +0000
+Message-ID: <121533.c840156530@nixpkgs.nixlore.dev>
+In-Reply-To: <121533@nixpkgs.nixlore.dev>
+References: <121533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121536#issuecomment-840128147
-X-GitHub-Login: solson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121533#issuecomment-840156530
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest commit builds & runs successfully on my machine.
+Result of `nixpkgs-review pr 121533` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- dydisnix
+- libnixxml
