@@ -1,88 +1,85 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.mdformat: init at 0.7.6
-Date: Wed, 12 May 2021 14:23:29 +0000
-Message-ID: <122734.patch.1998a4243b53@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.fpyutils: init at 2.0.0
+Date: Wed, 12 May 2021 14:23:30 +0000
+Message-ID: <122734.patch.c5f430a1660a@nixpkgs.nixlore.dev>
 In-Reply-To: <122734@nixpkgs.nixlore.dev>
 References: <122734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122734/commits/1998a4243b53b3187bac44c93ee8231fb9c24663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122734/commits/c5f430a1660ad9a6b4d31cfd6944b213bad19763
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mdformat/default.nix       | 49 +++++++++++++++++++
+ .../python-modules/fpyutils/default.nix       | 46 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/mdformat/default.nix
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fpyutils/default.nix
 
-diff --git a/pkgs/development/python-modules/mdformat/default.nix b/pkgs/development/python-modules/mdformat/default.nix
+diff --git a/pkgs/development/python-modules/fpyutils/default.nix b/pkgs/development/python-modules/fpyutils/default.nix
 new file mode 100644
-index 000000000000..159310035b8f
+index 000000000000..0120391aee1b
 --- /dev/null
-+++ b/pkgs/development/python-modules/mdformat/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/fpyutils/default.nix
+@@ -0,0 +1,46 @@
 +{ lib
++, atomicwrites
 +, buildPythonPackage
 +, fetchFromGitHub
-+, importlib-metadata
-+, markdown-it-py
-+, poetry-core
 +, pytestCheckHook
 +, pythonOlder
-+, typing-extensions
++, requests
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "mdformat";
-+  version = "0.7.6";
-+  format = "pyproject";
-+  disabled = pythonOlder "3.6";
++  pname = "fpyutils";
++  version = "2.0.0";
++  disabled = pythonOlder "3.5";
 +
 +  src = fetchFromGitHub {
-+    owner = "executablebooks";
++    owner = "frnmst";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "0mnbi3vp7zgllpcpf6vrjw9y6jas95shphn99ayr8b8wgxsaqkif";
++    sha256 = "1n15fvd6191ixxsza49fdd8j43hs0agagg8k9v6rc7by1ffqnl2b";
 +  };
 +
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
 +  propagatedBuildInputs = [
-+    markdown-it-py
-+  ] ++ lib.optionals (pythonOlder "3.10") [
-+    importlib-metadata
-+  ] ++ lib.optionals (pythonOlder "3.7") [
-+    typing-extensions
++    atomicwrites
++    requests
 +  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "mdformat" ];
++  pytestFlagsArray = [ "fpyutils/tests/*.py" ];
++
++  disabledTests = [
++    # Don't run test which requires bash
++    "test_execute_command_live_output"
++  ];
++
++  pythonImportsCheck = [ "fpyutils" ];
 +
 +  meta = with lib; {
-+    description = "CommonMark compliant Markdown formatter";
-+    homepage = "https://mdformat.rtfd.io/";
-+    license = with licenses; [ mit ];
++    description = "Collection of useful non-standard Python functions";
++    homepage = "https://github.com/frnmst/fpyutils";
++    license = with licenses; [ gpl3Plus ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0d75625019bf..a1825d4cd241 100644
+index a1825d4cd241..77c2f4b83cc5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4125,6 +4125,8 @@ in {
+@@ -2567,6 +2567,8 @@ in {
  
-   md2gemini = callPackage ../development/python-modules/md2gemini { };
+   fpylll = callPackage ../development/python-modules/fpylll { };
  
-+  mdformat = callPackage ../development/python-modules/mdformat { };
++  fpyutils = callPackage ../development/python-modules/fpyutils { };
 +
-   mdit-py-plugins = callPackage ../development/python-modules/mdit-py-plugins { };
+   freebox-api = callPackage ../development/python-modules/freebox-api { };
  
-   MDP = callPackage ../development/python-modules/mdp { };
+   freetype-py = callPackage ../development/python-modules/freetype-py { };
