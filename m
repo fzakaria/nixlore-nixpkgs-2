@@ -1,19 +1,29 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.taffybar: fix build
-Date: Wed, 12 May 2021 11:45:16 +0000
-Message-ID: <122705.c839705262@nixpkgs.nixlore.dev>
-In-Reply-To: <122705@nixpkgs.nixlore.dev>
-References: <122705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] auditwheel: init at 4.0.0
+Date: Wed, 12 May 2021 11:45:31 +0000
+Message-ID: <122607.rc630966247@nixpkgs.nixlore.dev>
+In-Reply-To: <122607.patch.00abc69da3e6@nixpkgs.nixlore.dev>
+References: <122607@nixpkgs.nixlore.dev> <122607.patch.00abc69da3e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122705#issuecomment-839705262
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122607#discussion_r630966247
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does it? I knew that taffybar was broken. I even opened an issue. But taffybar does not have a maintainer. So I didn‘t care very much. Before we put stuff in mergeable we should find maintainers for those packages.
+> diff --git a/pkgs/tools/package-management/auditwheel/default.nix b/pkgs/tools/package-management/auditwheel/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +  checkInputs = [
+> +    pretend
+> +    pytestCheckHook
+> +  ];
+> +
+> +  makeWrapperArgs = [
+> +    ''--prefix PATH : ${patchelf}/bin''
 
-IMO that is too careless an approach. People use taffybar as part of their desktop setup and as far as I am aware it is not part of any test which controls the `unstable` channel. Thus we risk breaking downstream user's machines via channel updates if we adopt such a carefree well-it-doesn't-have-a-maintainer approach.
-
-I'm more comfortable with breaking development tools and library dependencies, but I feel like we should invest extra time in keeping user-facing derivations working. The channel may be called `unstable`, but that doesn't mean we shouldn't care about breaking stuff.
+```suggestion
+    "--prefix PATH : ${lib.makeBinPath [ patchelf ]}"
+```
