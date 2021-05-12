@@ -1,26 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aisleriot: changed updateScript
-Date: Wed, 12 May 2021 11:33:50 +0000
-Message-ID: <122701.rc630959205@nixpkgs.nixlore.dev>
-In-Reply-To: <122701.rc630951167@nixpkgs.nixlore.dev>
-References: <122701@nixpkgs.nixlore.dev> <122701.rc630951167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] auditwheel: init at 4.0.0
+Date: Wed, 12 May 2021 11:34:14 +0000
+Message-ID: <122607.rc630959443@nixpkgs.nixlore.dev>
+In-Reply-To: <122607.patch.00abc69da3e6@nixpkgs.nixlore.dev>
+References: <122607@nixpkgs.nixlore.dev> <122607.patch.00abc69da3e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122701#discussion_r630959205
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122607#discussion_r630959443
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/games/aisleriot/default.nix b/pkgs/desktops/gnome/games/aisleriot/default.nix
-> @@ -61,9 +61,8 @@ stdenv.mkDerivation rec {
->    ];
->  
->    passthru = {
-> -    updateScript = gnome.updateScript {
-> -      packageName = pname;
-> -      attrPath = "gnome.${pname}";
-> +    updateScript = nix-update-script {
-> +      attrPath = pname;
+> diff --git a/pkgs/tools/package-management/auditwheel/default.nix b/pkgs/tools/package-management/auditwheel/default.nix
+> @@ -1,26 +1,26 @@
+> [...]
+> -, buildPythonPackage
+> +, buildPythonApplication
+>  , fetchPypi
+>  , patchelf
+>  , pbr
+>  , pretend
+>  , pyelftools
+>  , pytestCheckHook
 
-Yeah. Or we need to move aisleriot to all-packages.nix.
+```suggestion
+, python3
+```
