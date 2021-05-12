@@ -1,15 +1,15 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ErlangR24: init at 24.0
-Date: Wed, 12 May 2021 14:25:56 +0000
-Message-ID: <122723.c839816779@nixpkgs.nixlore.dev>
-In-Reply-To: <122723@nixpkgs.nixlore.dev>
-References: <122723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump Azure Terraform provider and set Keycloak provider source
+Date: Wed, 12 May 2021 14:26:02 +0000
+Message-ID: <122643.c839816857@nixpkgs.nixlore.dev>
+In-Reply-To: <122643@nixpkgs.nixlore.dev>
+References: <122643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122723#issuecomment-839816779
-X-GitHub-Login: ankhers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122643#issuecomment-839816857
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be a known issue. I will wait for erlang/otp#4821 to be resolved and I will get this fixed afterwards.
+Thanks @timstott!
