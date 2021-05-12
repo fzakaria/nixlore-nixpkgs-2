@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Adoption of some packages from worldofpeace
-Date: Wed, 12 May 2021 23:25:10 +0000
-Message-ID: <122712.rc631466038@nixpkgs.nixlore.dev>
-In-Reply-To: <122712.rc631224777@nixpkgs.nixlore.dev>
-References: <122712@nixpkgs.nixlore.dev> <122712.rc631224777@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_wally-cli:_remove_unnecessary_line_(zsa/wally-c?= =?utf-8?q?li/pulls/1_has_long_been_m=E2=80=A6?=
+Date: Wed, 12 May 2021 23:25:28 +0000
+Message-ID: <122730.c840163394@nixpkgs.nixlore.dev>
+In-Reply-To: <122730@nixpkgs.nixlore.dev>
+References: <122730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122712#discussion_r631466038
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122730#issuecomment-840163394
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/celluloid/default.nix b/pkgs/applications/video/celluloid/default.nix
-> @@ -50,22 +50,20 @@ stdenv.mkDerivation rec {
-> [...]
-> -    maintainers = with maintainers; [ ];
-> +    maintainers = with maintainers; [ AndersonTorres ];
->      platforms = platforms.linux;
->    };
-> +
-> +  passthru.updateScript = nix-update-script {
-> +    attrPath = pname;
-> +  };
-
-How?
+I think I like the fetchpatch option best if that's sufficient, since it's the least intrusive. It would be great if the maintainer would create a new release, but we could simply bump to unstable if needed.
