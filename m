@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustPlatform.buildRustPackage: support direct use of Cargo.lock
-Date: Wed, 12 May 2021 08:48:05 +0000
-Message-ID: <122158.c839590615@nixpkgs.nixlore.dev>
-In-Reply-To: <122158@nixpkgs.nixlore.dev>
-References: <122158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mastodon: 3.3.0 -> 3.4.0
+Date: Wed, 12 May 2021 10:07:43 +0000
+Message-ID: <122287.c839648356@nixpkgs.nixlore.dev>
+In-Reply-To: <122287@nixpkgs.nixlore.dev>
+References: <122287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122158#issuecomment-839590615
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122287#issuecomment-839648356
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/why-dont-nix-hashes-use-base-16/11325/27
+@erictapen in version `3.4.0` added support for Ruby 3.0.
