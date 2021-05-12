@@ -1,21 +1,27 @@
-From: "jnetod" <jnetod@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terra: 1.0.0pre1175_ef6a75f -> 1.0.0-beta3
-Date: Wed, 12 May 2021 15:01:14 +0000
-Message-ID: <122665.c839844302@nixpkgs.nixlore.dev>
-In-Reply-To: <122665@nixpkgs.nixlore.dev>
-References: <122665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Ansible 2.10
+Date: Wed, 12 May 2021 15:11:58 +0000
+Message-ID: <122670.rc631133125@nixpkgs.nixlore.dev>
+In-Reply-To: <122670.rc630972806@nixpkgs.nixlore.dev>
+References: <122670@nixpkgs.nixlore.dev> <122670.rc630972806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122665#issuecomment-839844302
-X-GitHub-Login: jnetod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122670#discussion_r631133125
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tried set an environment variable without success.
+> diff --git a/pkgs/development/python-modules/pynetbox/default.nix b/pkgs/development/python-modules/pynetbox/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  version = "6.1.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "netbox-community";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0di07rny3gqdfb0rf7hm3x03rpn7rydpv3lrl7cak2ccpqm0wzhl";
+> +    leaveDotGit = true;
 
-I don't know how cmake gets LLVM_INSTALL_PREFIX but terralang expects llvm and clang to be in the same place - not true for nixpkgs.
-
-Check how seylerius do it: https://github.com/terralang/terra/blob/b924f9d043f93ad2cbf2506d2fe0f71ad75cd9cb/default.nix#L35-L38
-
-I could` substituteInPlace` too; cleaner than my patch solution.
+Neat! Thanks for the tip.
