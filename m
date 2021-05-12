@@ -1,30 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jeffutter" <jeffutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.56.0 -> 1.56.1
-Date: Wed, 12 May 2021 01:10:56 +0000
-Message-ID: <122659.c839357984@nixpkgs.nixlore.dev>
-In-Reply-To: <122659@nixpkgs.nixlore.dev>
-References: <122659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _1password: Fix Darwin Builds
+Date: Wed, 12 May 2021 01:13:23 +0000
+Message-ID: <122662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122659#issuecomment-839357984
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122662
+X-GitHub-Login: jeffutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122659` at 2ca5a4e2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built successfully:
+The latest update to 1.9.1 broke builds on darwin (noted here: https://github.com/NixOS/nixpkgs/pull/121828), due to some paths
+changing in the unpacked darwin package.
 
-- vscode
-- vscode-with-extensions
+This updates the darwin unpackPhase to use the updated path.
 
---------
+###### Things done
 
-Result of `nixpkgs-review pr 122659` at 2ca5a4e2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  3 packages built successfully:
-
-- vscode
-- vscode-fhs
-- vscode-with-extensions
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122662
+base-commit: afc1b5220e6dc52272e304d8a4f29805e13fe68b
