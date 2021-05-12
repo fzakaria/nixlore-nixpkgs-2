@@ -1,17 +1,27 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wally-cli:_remove_unnecessary_line_(zsa/wally-c?= =?utf-8?q?li/pulls/1_has_long_been_m=E2=80=A6?=
-Date: Wed, 12 May 2021 15:12:39 +0000
-Message-ID: <122730.c839853780@nixpkgs.nixlore.dev>
-In-Reply-To: <122730@nixpkgs.nixlore.dev>
-References: <122730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Ansible 2.10
+Date: Wed, 12 May 2021 15:13:05 +0000
+Message-ID: <122670.rc631134092@nixpkgs.nixlore.dev>
+In-Reply-To: <122670.rc630973516@nixpkgs.nixlore.dev>
+References: <122670@nixpkgs.nixlore.dev> <122670.rc630973516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122730#issuecomment-839853780
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122670#discussion_r631134092
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've pinged the [wally-cli](https://github.com/zsa/wally-cli) maintainer [to try to fix this build issue](https://twitter.com/fuzzybear3965/status/1392495817999753223?s=20). It's just a linting error, though, so we can either:
-1) Wait on a new release (trying to contact maintainer)
-2) Pin the `rev` in `default.nix` to something equal or later to https://github.com/zsa/wally-cli/commit/0cf3dd904c5d67278d04182debb310c370754da6 .
+> diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
+> @@ -3,30 +3,8 @@
+> [...]
+> -    };
+> -  }));
+> +  ansible_2_10 = python3Packages.toPythonApplication python3Packages.ansible-base;
+>  
+> +  # End of support 2021/10/02, End of life 2021/12/31
+>    ansible_2_9 = python3Packages.toPythonApplication python3Packages.ansible;
+> -
+> -  ansible_2_8 = python3Packages.toPythonApplication (python3Packages.ansible.overridePythonAttrs (old: rec {
+
+I'll add a throw instead of removing it, and will remove the throw after branch-off. Nobody should be surprised that Ansible 2.8 went EOL tbh.
