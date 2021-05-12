@@ -1,22 +1,17 @@
-From: "fitzgibbon" <fitzgibbon@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome-inform7: init at unstable-2021-04-06
-Date: Wed, 12 May 2021 15:39:42 +0000
-Message-ID: <122642.rc631158395@nixpkgs.nixlore.dev>
-In-Reply-To: <122642.rc631043105@nixpkgs.nixlore.dev>
-References: <122642@nixpkgs.nixlore.dev> <122642.rc631043105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exim: fix enableMySQL (use libmysqlclient.dev)
+Date: Wed, 12 May 2021 15:39:58 +0000
+Message-ID: <122693.c839875221@nixpkgs.nixlore.dev>
+In-Reply-To: <122693@nixpkgs.nixlore.dev>
+References: <122693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122642#discussion_r631158395
-X-GitHub-Login: fitzgibbon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122693#issuecomment-839875221
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -11479,4 +11479,10 @@
->      github = "zupo";
->      githubId = 311580;
->    };
-> +  nfitzgibbon = {
+Ah, I probably forgot to unset my `NIX_PATH`, when I tested the backport.
 
-This was in a separate commit within this PR -- I've now also changed the handle to match my github username and alphabetized it in the latest commit.
+Nobody seems to have complained on 20.09 so far, but I'd still say this is worth backporting.
