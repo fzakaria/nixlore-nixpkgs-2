@@ -1,34 +1,46 @@
 From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/58] haskellPackages: add cdepillabout as maintainer for password and termonad
-Date: Wed, 12 May 2021 13:06:07 +0000
-Message-ID: <122719.patch.5c455dace174@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/58] haskellPackages: regenerate hackage-packages after adding cdepillabout as maintainer
+Date: Wed, 12 May 2021 13:06:08 +0000
+Message-ID: <122719.patch.c59b436a6199@nixpkgs.nixlore.dev>
 In-Reply-To: <122719@nixpkgs.nixlore.dev>
 References: <122719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122719/commits/5c455dace174830a6f308ce5ececaa2368f28442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122719/commits/c59b436a61996b1d49f928e4625093d7da4b7563
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix/main.yaml        | 3 +++
+ pkgs/development/haskell-modules/hackage-packages.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 35b59cf2d6e7..02b3f6d67105 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -177,8 +177,11 @@ package-maintainers:
-     - hercules-ci-cnix-expr
-     - hercules-ci-cnix-store
-   cdepillabout:
-+    - password
-+    - password-instances
-     - pretty-simple
-     - spago
-+    - termonad
-   terlar:
-     - nix-diff
-   maralorn:
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 547ba1c6b38d..679c15fdc2e7 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -195938,6 +195938,7 @@ self: {
+        description = "Hashing and checking of passwords";
+        license = lib.licenses.bsd3;
+        platforms = [ "i686-linux" "x86_64-darwin" "x86_64-linux" ];
++       maintainers = with lib.maintainers; [ cdepillabout ];
+      }) {};
+ 
+   "password-instances" = callPackage
+@@ -195962,6 +195963,7 @@ self: {
+        description = "typeclass instances for password package";
+        license = lib.licenses.bsd3;
+        platforms = [ "i686-linux" "x86_64-darwin" "x86_64-linux" ];
++       maintainers = with lib.maintainers; [ cdepillabout ];
+      }) {};
+ 
+   "password-types" = callPackage
+@@ -256451,6 +256453,7 @@ self: {
+        platforms = [
+          "aarch64-linux" "armv7l-linux" "i686-linux" "x86_64-linux"
+        ];
++       maintainers = with lib.maintainers; [ cdepillabout ];
+      }) {inherit (pkgs) gtk3; inherit (pkgs) pcre2; 
+          vte_291 = pkgs.vte;};
+ 
