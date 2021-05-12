@@ -1,53 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] squid: 4.14 -> 4.15
-Date: Wed, 12 May 2021 12:05:08 +0000
-Message-ID: <122708.patch.4b66107509da@nixpkgs.nixlore.dev>
-In-Reply-To: <122708@nixpkgs.nixlore.dev>
-References: <122708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aisleriot: changed updateScript
+Date: Wed, 12 May 2021 12:06:56 +0000
+Message-ID: <122701.merged.1620821216@nixpkgs.nixlore.dev>
+In-Reply-To: <122701@nixpkgs.nixlore.dev>
+References: <122701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122708/commits/4b66107509daee791f7675d7866322d770a1aca9
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122701
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-28116, CVE-2021-31806, CVE-2021-31807, CVE-2021-31808,
-CVE-2021-28652, CVE-2021-28662 and CVE-2021-28651.
-
-https://github.com/squid-cache/squid/security/advisories/GHSA-pxwq-f3qr-w2xf
-https://github.com/squid-cache/squid/security/advisories/GHSA-m47m-9hvw-7447
-https://github.com/squid-cache/squid/security/advisories/GHSA-jjq6-mh2h-g39h
-https://github.com/squid-cache/squid/security/advisories/GHSA-572g-rvwr-6c7f
-https://github.com/squid-cache/squid/security/advisories/GHSA-ch36-9jhx-phm4
----
- pkgs/servers/squid/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/squid/default.nix b/pkgs/servers/squid/default.nix
-index 5c980f7e401b..dd3405d35312 100644
---- a/pkgs/servers/squid/default.nix
-+++ b/pkgs/servers/squid/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "squid";
--  version = "4.14";
-+  version = "4.15";
- 
-   src = fetchurl {
-     url = "http://www.squid-cache.org/Versions/v4/${pname}-${version}.tar.xz";
--    sha256 = "sha256-8Ql9qmQ0iXwVm8EAl4tRNHwDOQQWEIRdCvoSgVFyn/w=";
-+    sha256 = "sha256-tpOk5asoEaioVPYN4KYq+786lSux0EeVLJrgEyH4SiU=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "A caching proxy for the Web supporting HTTP, HTTPS, FTP, and more";
-     homepage = "http://www.squid-cache.org";
--    license = licenses.gpl2;
-+    license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ fpletz raskin ];
-   };
+Merged into master as 73b68d330474082fa7c8ff22f49c772405c1516e.
