@@ -1,42 +1,58 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqsh: fix build with freetds
-Date: Wed, 12 May 2021 09:03:31 +0000
-Message-ID: <122688.c839601447@nixpkgs.nixlore.dev>
-In-Reply-To: <122688@nixpkgs.nixlore.dev>
-References: <122688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exim: fix enableMySQL (use libmysqlclient.dev)
+Date: Wed, 12 May 2021 09:11:37 +0000
+Message-ID: <122693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122688#issuecomment-839601447
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122693
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122688` at 941c14f3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+When setting `enableMySQL=true` for exim via an overlay the build fails, because the `mysql.h` file cannot be found. That file exists in the dev-output of `libmysqlclient`.
 
-  1 package built successfully:
+For testing i ran `nix-build -E 'with (import ./default.nix {}); exim.override { enableMySQL = true; }'`.
 
-- sqsh
-
-  2 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/tools/sqsh/default.nix:38:3:
+before:
+```sh
+make[2]: Entering directory '/build/exim-4.94.2/build-Linux-x86_64/lookups'
+cc dbmdb.c
+cc dnsdb.c
+cc dsearch.c
+cc lsearch.c
+cc mysql.c
+mysql.c:16:10: fatal error: mysql.h: No such file or directory
+   16 | #include <mysql.h>       /* The system header */
+      |          ^~~~~~~~~
+compilation terminated.
+make[2]: *** [Makefile:25: mysql.o] Error 1
+make[2]: Leaving directory '/build/exim-4.94.2/build-Linux-x86_64/lookups'
+make[1]: *** [Makefile:1012: buildlookups] Error 2
+make[1]: Leaving directory '/build/exim-4.94.2/build-Linux-x86_64'
+make: *** [Makefile:35: all] Error 2
 ```
-   |
-38 |   meta = with lib; {
-   |   ^
+after:
+```sh
+❯ ./result/bin/exim -bV | grep mysql
+[...]
+Lookups (built-in): [...] mysql
 ```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+###### Things done
 
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Near pkgs/development/tools/sqsh/default.nix:45:5:
-```
-   |
-45 |     license = licenses.gpl2;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122693
+base-commit: 1f69514445e77932529a4f9b131ade51ba460ea4
