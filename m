@@ -1,50 +1,19 @@
-From: "John Rinehart" <john.rinehart@ardanlabs.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wally-cli: 2.0.0 -> 2.0.1
-Date: Wed, 12 May 2021 13:58:56 +0000
-Message-ID: <122730.patch.c0b364323a9e@nixpkgs.nixlore.dev>
-In-Reply-To: <122730@nixpkgs.nixlore.dev>
-References: <122730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.9.2 -> 1.10.1
+Date: Wed, 12 May 2021 14:00:11 +0000
+Message-ID: <122729.c839796514@nixpkgs.nixlore.dev>
+In-Reply-To: <122729@nixpkgs.nixlore.dev>
+References: <122729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122730/commits/c0b364323a9e88aa55e16c9b8afb54deaab798d1
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122729#issuecomment-839796514
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-chore: remove unnecessary line (zsa/wally-cli/pulls/1 has long been merged)
----
- pkgs/development/tools/wally-cli/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+Result of `nixpkgs-review pr 122729` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/wally-cli/default.nix b/pkgs/development/tools/wally-cli/default.nix
-index 4c843d04b8cf..bc0ca398fb9e 100644
---- a/pkgs/development/tools/wally-cli/default.nix
-+++ b/pkgs/development/tools/wally-cli/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "wally-cli";
--  version = "2.0.0";
-+  version = "2.0.1";
- 
-   subPackages = [ "." ];
- 
-@@ -14,15 +14,12 @@ buildGoModule rec {
-     owner = "zsa";
-     repo = "wally-cli";
-     rev = "${version}-linux";
--    sha256 = "0xz3z18bbnf736ngjj6jhnp3p2j55m5jhnb2xl6l5hybracfyhm7";
-+    sha256 = "NuyQHEygy4LNqLtrpdwfCR+fNy3ZUxOClVdRen6AXMc=";
-   };
- 
--  vendorSha256 = "0jqx38x5qvir6zc5yq9p2adafwqhy4hil1k5g81rr1fvbn06k3a6";
-+  vendorSha256 = "AVYG+aLpAXohUOORV/uPw7vro+Kg98+AmSmYGHtOals=";
-   runVend = true;
- 
--  # Can be removed when https://github.com/zsa/wally-cli/pull/1 is merged.
--  doCheck = false;
--
-   meta = with lib; {
-     description = "A tool to flash firmware to mechanical keyboards";
-     homepage = "https://ergodox-ez.com/pages/wally-planck";
+  1 package built:
+
+- deno
