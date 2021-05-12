@@ -1,26 +1,33 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "jnetod" <jnetod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.behave: disable tests
-Date: Wed, 12 May 2021 05:51:06 +0000
-Message-ID: <122577.c839469416@nixpkgs.nixlore.dev>
-In-Reply-To: <122577@nixpkgs.nixlore.dev>
-References: <122577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swaglyrics: bump unidecode version constraint
+Date: Wed, 12 May 2021 06:14:12 +0000
+Message-ID: <122680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122577#issuecomment-839469416
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122680
+X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122577` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build:
+ZHF: #122042
 
-- nrfutil
+###### Things done
 
-  4 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python38Packages.behave
-- python38Packages.python-docx
-- python39Packages.behave
-- python39Packages.python-docx
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122680
+base-commit: 4beb9ae8831de4cdb4a6f7e866955ee41d4e562b
