@@ -1,38 +1,50 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curaengine: 4.9.0 -> 4.9.1
-Date: Wed, 12 May 2021 19:10:32 +0000
-Message-ID: <122755.patch.ca2ca8e1e2c8@nixpkgs.nixlore.dev>
-In-Reply-To: <122755@nixpkgs.nixlore.dev>
-References: <122755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telfhash: add support for new TLSH hash format, which has been the default since TLSH 4.0.0. Deprecate support for the old format.
+Date: Wed, 12 May 2021 19:12:22 +0000
+Message-ID: <122746.c840031940@nixpkgs.nixlore.dev>
+In-Reply-To: <122746@nixpkgs.nixlore.dev>
+References: <122746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122755/commits/ca2ca8e1e2c82eadf0769b764f19fc45def91ded
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122746#issuecomment-840031940
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/curaengine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 122746` at f11beaae run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/curaengine/default.nix b/pkgs/applications/misc/curaengine/default.nix
-index 76947c1ed946..05f63c548035 100644
---- a/pkgs/applications/misc/curaengine/default.nix
-+++ b/pkgs/applications/misc/curaengine/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "curaengine";
--  version = "4.9.0";
-+  version = "4.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "Ultimaker";
-     repo = "CuraEngine";
-     rev = version;
--    sha256 = "0b82hwn7pb73h1azaandq93bkzlzskhgk71pwf4yws0j9bm6z084";
-+    sha256 = "sha256-1hCjtnI1EnfyQ0QfU8qZoSLIjE5pyDYpu8H4J91cWYM=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+  2 packages built successfully:
+
+- python38Packages.telfhash
+- python39Packages.telfhash
+
+  3 suggestions:
+
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.056s’
+Near pkgs/development/python-modules/telfhash/default.nix:46:0:
+```
+   |
+46 |     description = "Symbol hash for ELF files";
+   | ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/python-modules/telfhash/default.nix:20:15:
+```
+   |
+20 |   patches = [ ./telfhash-new-tlsh-hash.patch ];
+   |               ^
+```
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.085s’
+Near pkgs/development/python-modules/telfhash/default.nix:46:0:
+```
+   |
+46 |     description = "Symbol hash for ELF files";
+   | ^
+```
