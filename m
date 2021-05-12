@@ -1,31 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam-tui: init at 0.1.0
-Date: Wed, 12 May 2021 11:16:25 +0000
-Message-ID: <122699.c839689308@nixpkgs.nixlore.dev>
-In-Reply-To: <122699@nixpkgs.nixlore.dev>
-References: <122699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] haskellPackages.taffybar: fix build
+Date: Wed, 12 May 2021 11:16:48 +0000
+Message-ID: <122705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122699#issuecomment-839689308
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122705
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122699` at 3a55b18e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+Add patches to allow building with gi-gdkpixbuf_2_0_26
 
-- steam-tui
+Upstream PRs:
+ - https://github.com/taffybar/gtk-sni-tray/pull/25
+ - https://github.com/taffybar/taffybar/pull/507
 
-  1 suggestion:
+###### Things done
 
-- warning: unused-argument
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Unused argument: `makeWrapper`.
-Near pkgs/games/steam-tui/default.nix:7:1:
-```
-  |
-7 | makeWrapper,
-  | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122705
+base-commit: 32c14664e8d00c5739b86aa3a534895c1c67d7ba
