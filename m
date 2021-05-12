@@ -1,36 +1,38 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] terraform-providers.local: 2.0.0 -> 2.1.0
-Date: Wed, 12 May 2021 15:00:03 +0000
-Message-ID: <122737.patch.39a55d73d45d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] terraform-providers.kubectl: init at 1.10.0
+Date: Wed, 12 May 2021 15:00:04 +0000
+Message-ID: <122737.patch.744c2ac836c7@nixpkgs.nixlore.dev>
 In-Reply-To: <122737@nixpkgs.nixlore.dev>
 References: <122737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122737/commits/39a55d73d45d8202016c0a9105518a1c1fbff09d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122737/commits/744c2ac836c7cc2da58fc83157046793c4de5336
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../cluster/terraform-providers/providers.json           | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 0a58777eb162..0df2d41bed51 100644
+index 0df2d41bed51..930f59cae477 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -556,10 +556,10 @@
-     "owner": "hashicorp",
-     "provider-source-address": "registry.terraform.io/hashicorp/local",
-     "repo": "terraform-provider-local",
--    "rev": "v2.0.0",
--    "sha256": "0c1mk63lh3qmj8pl80lyvvsgyg4gg7673abr8cfxrj45635h74z5",
-+    "rev": "v2.1.0",
-+    "sha256": "0lv1mvy4pkx0sc49xny4j0h30m64lvr3rnmqk85i5p0xhyn77gf2",
-     "vendorSha256": null,
--    "version": "2.0.0"
-+    "version": "2.1.0"
+@@ -513,6 +513,15 @@
+     "sha256": "1vcx612bz2p0rjsrx11j6fdc0f0q2jm5m3xl94wrpx9jjb7aczvc",
+     "version": "1.0.0"
    },
-   "logentries": {
-     "owner": "terraform-providers",
++  "kubectl": {
++    "owner": "gavinbunney",
++    "provider-source-address": "registry.terraform.io/gavinbunney/kubectl",
++    "repo": "terraform-provider-kubectl",
++    "rev": "v1.10.0",
++    "sha256": "1w8g47dh77i7bhvxwysn7ldrcxl999sivxc7ws71ly5mnsljhhz0",
++    "vendorSha256": "1qrw2mg8ik2n6xlrnbcrgs9zhr9mwh1niv47kzhbp3mxvj5vdskk",
++    "version": "1.10.0"
++  },
+   "kubernetes": {
+     "owner": "hashicorp",
+     "provider-source-address": "registry.terraform.io/hashicorp/kubernetes",
