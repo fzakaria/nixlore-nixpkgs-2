@@ -1,32 +1,34 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytorch-bin: use CUDA 11 wheels
-Date: Wed, 12 May 2021 13:06:09 +0000
-Message-ID: <122720@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/58] haskell.compiler.ghcHEAD: mark broken on aarch64
+Date: Wed, 12 May 2021 13:06:10 +0000
+Message-ID: <122719.patch.d1de348fdc00@nixpkgs.nixlore.dev>
+In-Reply-To: <122719@nixpkgs.nixlore.dev>
+References: <122719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122720
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122719/commits/d1de348fdc0055e7abe86f90d65abc939f39440e
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-CUDA 11 support newer GPUs.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122720
-base-commit: 65aee7c2ef1639bdddb4819985d905fe67f291d5
+ pkgs/development/compilers/ghc/head.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 74e03550255a..60371ec5a1b8 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -258,7 +258,10 @@ stdenv.mkDerivation (rec {
+     homepage = "http://haskell.org/ghc";
+     description = "The Glasgow Haskell Compiler";
+     maintainers = with lib.maintainers; [ marcweber andres peti ];
+-    inherit (ghc.meta) license platforms;
++    inherit (ghc.meta) license;
++    # GHC-HEAD does not appear to compile on aarch64.
++    broken = stdenv.isAarch64;
++    platforms = builtins.filter (p: p != "aarch64-linux") ghc.meta.platforms;
+   };
+ 
+   dontStrip = (targetPlatform.useAndroidPrebuilt || targetPlatform.isWasm);
