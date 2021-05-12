@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.56.0 -> 1.56.1
+Subject: [PATCH 09/58] Merge pull request #122706 from sternenseemann/hnix-fix
 Date: Wed, 12 May 2021 13:05:45 +0000
-Message-ID: <122659.merged.1620824745@nixpkgs.nixlore.dev>
-In-Reply-To: <122659@nixpkgs.nixlore.dev>
-References: <122659@nixpkgs.nixlore.dev>
+Message-ID: <122719.patch.dac6cc83d161@nixpkgs.nixlore.dev>
+In-Reply-To: <122719@nixpkgs.nixlore.dev>
+References: <122719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122659
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122719/commits/dac6cc83d1611f9467bd8e084e44c50db1b89c8e
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65aee7c2ef1639bdddb4819985d905fe67f291d5.
+[nixlore: commit dac6cc83d1611f9467bd8e084e44c50db1b89c8e is a merge and has no patch of its own.]
