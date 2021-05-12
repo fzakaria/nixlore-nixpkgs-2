@@ -1,26 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "solson" <solson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rq: fix compilation by disabling '-Werror'
-Date: Wed, 12 May 2021 22:06:25 +0000
-Message-ID: <121536.rc631432257@nixpkgs.nixlore.dev>
-In-Reply-To: <121536.rc631430876@nixpkgs.nixlore.dev>
-References: <121536@nixpkgs.nixlore.dev> <121536.rc631430876@nixpkgs.nixlore.dev>
+Date: Wed, 12 May 2021 22:11:37 +0000
+Message-ID: <121536.c840128147@nixpkgs.nixlore.dev>
+In-Reply-To: <121536@nixpkgs.nixlore.dev>
+References: <121536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121536#discussion_r631432257
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121536#issuecomment-840128147
+X-GitHub-Login: solson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rq/default.nix b/pkgs/development/tools/rq/default.nix
-> @@ -11,6 +11,13 @@ rustPlatform.buildRustPackage rec {
->      sha256 = "0km9d751jr6c5qy4af6ks7nv3xfn13iqi03wq59a1c73rnf0zinp";
->    };
->  
-> +  postPatch = ''
-> +    # Remove #[deny(warnings)] which is equivalent to -Werror in C.
-> +    # Prevents build failures when upgrading rustc, which may give more warnings.
-> +    substituteInPlace src/lib.rs \
-> +      --replace "#[deny(warnings)]" ""
-
-Yes indeed, thanks!
+The latest commit builds & runs successfully on my machine.
