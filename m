@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.ics: fix build
-Date: Wed, 12 May 2021 07:25:48 +0000
-Message-ID: <122684.rc630790242@nixpkgs.nixlore.dev>
+Date: Wed, 12 May 2021 07:28:28 +0000
+Message-ID: <122684.rc630791977@nixpkgs.nixlore.dev>
 In-Reply-To: <122684.rc630786106@nixpkgs.nixlore.dev>
 References: <122684@nixpkgs.nixlore.dev> <122684.rc630786106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122684#discussion_r630790242
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122684#discussion_r630791977
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    owner = "ics.py";
 >      repo = "ics.py";
 
-I guess that it would help if I clean my :eyeglasses: 
-
-Thanks, updated.
+Hehe, LGTM now :)
