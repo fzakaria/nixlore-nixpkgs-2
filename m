@@ -1,38 +1,27 @@
-From: "Noah D. Brenowitz" <nbren12@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flufl_lock: fix darwin build
-Date: Wed, 12 May 2021 08:11:58 +0000
-Message-ID: <122689.patch.1473a2bf1a54@nixpkgs.nixlore.dev>
-In-Reply-To: <122689@nixpkgs.nixlore.dev>
-References: <122689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnonograms: init at 1.4.5
+Date: Wed, 12 May 2021 08:12:28 +0000
+Message-ID: <122625.rc630821828@nixpkgs.nixlore.dev>
+In-Reply-To: <122625.rc630820758@nixpkgs.nixlore.dev>
+References: <122625@nixpkgs.nixlore.dev> <122625.rc630820758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122689/commits/1473a2bf1a541b4b791a5bb98bd88d312da752e1
-X-GitHub-Login: nbren12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122625#discussion_r630821828
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The code coverage requirement of 100% was too stringent on Darwin.
+> diff --git a/pkgs/games/gnonograms/default.nix b/pkgs/games/gnonograms/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    repo = "gnonograms";
+> +    rev = "v${version}";
+> +    sha256 = "1ly3inp6dvjrixdysz5hdfwlhbs49ks0lf8062z2iq6gaf8ivkb2";
+> +  };
+> +
+> +  # Don't update mime/desktop/icon/schemas caches
+> +  postPatch = ''
+> +    sed -i '/post_install/d' meson.build
 
-Since there is no way that we can address a lack of code coverage
-downstream we remove this check.
----
- pkgs/development/python-modules/flufl/lock.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/python-modules/flufl/lock.nix b/pkgs/development/python-modules/flufl/lock.nix
-index b44a7f3cdfee..ce2ead246f95 100644
---- a/pkgs/development/python-modules/flufl/lock.nix
-+++ b/pkgs/development/python-modules/flufl/lock.nix
-@@ -14,6 +14,11 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [ atpublic psutil ];
-   checkInputs = [ pytestCheckHook pytestcov sybil ];
- 
-+  # disable code coverage checks for all OS. Upstream does not enforce these
-+  # checks on Darwin, and code coverage cannot be improved downstream nor is it
-+  # relevant to the user.
-+  pytestFlagsArray = [ "--no-cov" ];
-+
-   meta = with lib; {
-     homepage = "https://flufllock.readthedocs.io/";
-     description = "NFS-safe file locking with timeouts for POSIX and Windows";
+Typically, you would do `patchShebangs meson/post_install.py` in `postPatch` to be able to run the script.
