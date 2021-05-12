@@ -1,15 +1,33 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gojsontoyaml: unstable-2020-06-02 -> unstable-2020-12-16
-Date: Wed, 12 May 2021 12:18:07 +0000
-Message-ID: <122678.merged.1620821887@nixpkgs.nixlore.dev>
-In-Reply-To: <122678@nixpkgs.nixlore.dev>
-References: <122678@nixpkgs.nixlore.dev>
+Subject: php fails to build on aarch64
+Date: Wed, 12 May 2021 12:18:43 +0000
+Message-ID: <122711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122678
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122711
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79eb39fed91a655d9fda9876b1f1412d4c0c5208.
+**Describe the bug**
+```
+=====================================================================
+FAILED TEST SUMMARY
+---------------------------------------------------------------------
+Bug #66731: file: extensive backtraking, with pcre.jit=0 [tests/cve-2014-3538-nojit.phpt]
+Bug #66731: file: extensive backtraking [tests/cve-2014-3538.phpt]
+=====================================================================
+```
+**To Reproduce**
+```
+nix-build -A php --argstr system aarch64-linux
+```
+(works if you have `boot.binfmt.emulatedSystems = [ "aarch64-linux" ]` in your `configuration.nix`)
+
+**Notify maintainers**
+
+@NixOS/php
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/122711
