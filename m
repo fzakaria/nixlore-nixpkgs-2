@@ -1,12 +1,12 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/mastodon: remove duplicates SystemCallFilters
-Date: Wed, 12 May 2021 09:14:14 +0000
-Message-ID: <122695.patch.cce06c0fa221@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/mastodon: add '@ipc' SystemCallFilter
+Date: Wed, 12 May 2021 09:14:15 +0000
+Message-ID: <122695.patch.b69d20455eda@nixpkgs.nixlore.dev>
 In-Reply-To: <122695@nixpkgs.nixlore.dev>
 References: <122695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122695/commits/cce06c0fa221eed47b6dd9494de0e62b433cf2b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122695/commits/b69d20455edaad194470a33f2a9161df6f1c6c63
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-index 27b5e542107c..0e36ce56f9be 100644
+index 0e36ce56f9be..2a75a4202fb6 100644
 --- a/nixos/modules/services/web-apps/mastodon.nix
 +++ b/nixos/modules/services/web-apps/mastodon.nix
 @@ -38,7 +38,7 @@ let
    // (if cfg.smtp.authenticate then { SMTP_LOGIN  = cfg.smtp.user; } else {})
    // cfg.extraConfig;
  
--  systemCallsList = [ "@clock" "@cpu-emulation" "@debug" "@keyring" "@module" "@mount" "@obsolete" "@raw-io" "@reboot" "@setuid" "@swap" ];
-+  systemCallsList = [ "@cpu-emulation" "@debug" "@keyring" "@mount" "@obsolete" "@privileged" "@setuid" ];
+-  systemCallsList = [ "@cpu-emulation" "@debug" "@keyring" "@mount" "@obsolete" "@privileged" "@setuid" ];
++  systemCallsList = [ "@cpu-emulation" "@debug" "@keyring" "@ipc" "@mount" "@obsolete" "@privileged" "@setuid" ];
  
    cfgService = {
      # User and group
@@ -33,8 +33,8 @@ index 27b5e542107c..0e36ce56f9be 100644
          Type = "oneshot";
          WorkingDirectory = cfg.package;
          # System Call Filtering
--        SystemCallFilter = "~" + lib.concatStringsSep " " (systemCallsList ++ [ "@resources" ]);
-+        SystemCallFilter = [ ("~" + lib.concatStringsSep " " (systemCallsList ++ [ "@resources" ])) "@chown" ];
+-        SystemCallFilter = [ ("~" + lib.concatStringsSep " " (systemCallsList ++ [ "@resources" ])) "@chown" ];
++        SystemCallFilter = [ ("~" + lib.concatStringsSep " " (systemCallsList ++ [ "@resources" ])) "@chown" "pipe" "pipe2" ];
        } // cfgService;
  
        after = [ "network.target" ];
@@ -42,8 +42,8 @@ index 27b5e542107c..0e36ce56f9be 100644
          EnvironmentFile = "/var/lib/mastodon/.secrets_env";
          WorkingDirectory = cfg.package;
          # System Call Filtering
--        SystemCallFilter = "~" + lib.concatStringsSep " " (systemCallsList ++ [ "@resources" ]);
-+        SystemCallFilter = [ ("~" + lib.concatStringsSep " " (systemCallsList ++ [ "@resources" ])) "@chown" ];
+-        SystemCallFilter = [ ("~" + lib.concatStringsSep " " (systemCallsList ++ [ "@resources" ])) "@chown" ];
++        SystemCallFilter = [ ("~" + lib.concatStringsSep " " (systemCallsList ++ [ "@resources" ])) "@chown" "pipe" "pipe2" ];
        } // cfgService;
        after = [ "mastodon-init-dirs.service" "network.target" ] ++ (if databaseActuallyCreateLocally then [ "postgresql.service" ] else []);
        wantedBy = [ "multi-user.target" ];
@@ -51,8 +51,8 @@ index 27b5e542107c..0e36ce56f9be 100644
          RuntimeDirectory = "mastodon-streaming";
          RuntimeDirectoryMode = "0750";
          # System Call Filtering
--        SystemCallFilter = "~" + lib.concatStringsSep " " (systemCallsList ++ [ "@privileged" "@resources" ]);
-+        SystemCallFilter = "~" + lib.concatStringsSep " " (systemCallsList ++ [ "@resources" ]);
+-        SystemCallFilter = "~" + lib.concatStringsSep " " (systemCallsList ++ [ "@resources" ]);
++        SystemCallFilter = [ ("~" + lib.concatStringsSep " " (systemCallsList ++ [ "@resources" ])) "pipe" "pipe2" ];
        } // cfgService;
      };
  
@@ -60,8 +60,8 @@ index 27b5e542107c..0e36ce56f9be 100644
          RuntimeDirectory = "mastodon-web";
          RuntimeDirectoryMode = "0750";
          # System Call Filtering
--        SystemCallFilter = "~" + lib.concatStringsSep " " (systemCallsList ++ [ "@resources" ]);
-+        SystemCallFilter = [ ("~" + lib.concatStringsSep " " (systemCallsList ++ [ "@resources" ])) "@chown" ];
+-        SystemCallFilter = [ ("~" + lib.concatStringsSep " " (systemCallsList ++ [ "@resources" ])) "@chown" ];
++        SystemCallFilter = [ ("~" + lib.concatStringsSep " " (systemCallsList ++ [ "@resources" ])) "@chown" "pipe" "pipe2" ];
        } // cfgService;
        path = with pkgs; [ file imagemagick ffmpeg ];
      };
@@ -69,8 +69,8 @@ index 27b5e542107c..0e36ce56f9be 100644
          EnvironmentFile = "/var/lib/mastodon/.secrets_env";
          WorkingDirectory = cfg.package;
          # System Call Filtering
--        SystemCallFilter = "~" + lib.concatStringsSep " " systemCallsList;
-+        SystemCallFilter = [ ("~" + lib.concatStringsSep " " systemCallsList) "@chown" ];
+-        SystemCallFilter = [ ("~" + lib.concatStringsSep " " systemCallsList) "@chown" ];
++        SystemCallFilter = [ ("~" + lib.concatStringsSep " " systemCallsList) "@chown" "pipe" "pipe2" ];
        } // cfgService;
        path = with pkgs; [ file imagemagick ffmpeg ];
      };
