@@ -1,15 +1,22 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] haskell-updates: add documentation for workflow
-Date: Wed, 12 May 2021 13:54:25 +0000
-Message-ID: <122728.c839792166@nixpkgs.nixlore.dev>
-In-Reply-To: <122728@nixpkgs.nixlore.dev>
-References: <122728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ErlangR24: init at 24.0
+Date: Wed, 12 May 2021 13:55:50 +0000
+Message-ID: <122723.c839793242@nixpkgs.nixlore.dev>
+In-Reply-To: <122723@nixpkgs.nixlore.dev>
+References: <122723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122728#issuecomment-839792166
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122723#issuecomment-839793242
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I plan on continuing to update this document while I work on getting https://github.com/NixOS/nixpkgs/pull/122719 ready to merge in.  I will try to document everything I do in detail.
+All checks appear to have passed, but I am trying to run `nixpkgs-review pr 122723` and I am getting an error saying
+
+```
+checking for OpenSSL in /nix/store/8iyzxj2ysxnknxc7jrldcsk2zzhv7ff1-openssl-1.1.1k-dev... configure: error: neither static nor dynamic crypto library found in /nix/store/8iyzxj2ysxnknxc7jrldcsk2zzhv7ff1-openssl-1.1.1k-dev
+ERROR: /build/source/lib/crypto/configure failed!
+```
+
+I am trying to run on this on NixOS.
