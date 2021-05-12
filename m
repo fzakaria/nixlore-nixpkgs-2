@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-docs: 0.12.1 -> 0.13.0
-Date: Wed, 12 May 2021 01:05:20 +0000
-Message-ID: <121770.c839355926@nixpkgs.nixlore.dev>
-In-Reply-To: <121770@nixpkgs.nixlore.dev>
-References: <121770@nixpkgs.nixlore.dev>
+Subject: Re: 21.05 Feature Freeze
+Date: Wed, 12 May 2021 02:57:52 +0000
+Message-ID: <121972.c839394830@nixpkgs.nixlore.dev>
+In-Reply-To: <121972@nixpkgs.nixlore.dev>
+References: <121972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121770#issuecomment-839355926
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121972#issuecomment-839394830
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/520
+I'd like to get Ansible updates in and EOL versions out, they're over in #122670.
