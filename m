@@ -1,70 +1,83 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] python3Packages.pyxb: init at 1.2.6
-Date: Wed, 12 May 2021 02:56:56 +0000
-Message-ID: <122670.patch.d0cef156a48b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] python3Packages.yangson: init at 1.4.8
+Date: Wed, 12 May 2021 02:56:57 +0000
+Message-ID: <122670.patch.e2a1b3ac5217@nixpkgs.nixlore.dev>
 In-Reply-To: <122670@nixpkgs.nixlore.dev>
 References: <122670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122670/commits/d0cef156a48bc8802aa26ef735923cc22d527bfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122670/commits/e2a1b3ac52179a6254440380fd1340ed52887301
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyxb/default.nix           | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyxb/default.nix
+ .../python-modules/yangson/default.nix        | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/yangson/default.nix
 
-diff --git a/pkgs/development/python-modules/pyxb/default.nix b/pkgs/development/python-modules/pyxb/default.nix
+diff --git a/pkgs/development/python-modules/yangson/default.nix b/pkgs/development/python-modules/yangson/default.nix
 new file mode 100644
-index 000000000000..3be79736e555
+index 000000000000..44ac6cf9fe1e
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyxb/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/yangson/default.nix
+@@ -0,0 +1,44 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, python
++, setuptools-scm
++, pyxb
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "PyXB";
-+  version = "1.2.6";
++  pname = "yangson";
++  version = "1.4.8";
 +  format = "setuptools";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1d17pyixbfvjyi2lb0cfp0ch8wwdf44mmg3r5pwqhyyqs66z601a";
++    sha256 = "11w4aq0w2rnkz1axgmw003z2snd4kc49dil6kp1ajlqnfh1pcx8m";
 +  };
 +
-+  pythonImportsCheck = [
-+    "pyxb"
++  nativeBuildInputs = [
++    setuptools-scm
 +  ];
 +
-+  # tests don't complete
-+  # https://github.com/pabigot/pyxb/issues/130
-+  doCheck = false;
++  propagatedBuildInputs = [
++    pyxb
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "yangson"
++  ];
 +
 +  meta = with lib; {
-+    description = "Python XML Schema Bindings";
-+    homepage = "https://github.com/pabigot/pyxb";
-+    license = licenses.asl20;
++    description = "Library for working with data modelled in YANG";
++    homepage = "https://github.com/CZ-NIC/yangson";
++    license = with licenses; [
++      gpl3Plus
++      lgpl3Plus
++    ];
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cda892eead5b..c8680542974a 100644
+index c8680542974a..9c010a43ce35 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6887,6 +6887,8 @@ in {
+@@ -8866,6 +8866,8 @@ in {
  
-   pyx = callPackage ../development/python-modules/pyx { };
+   yanc = callPackage ../development/python-modules/yanc { };
  
-+  pyxb = callPackage ../development/python-modules/pyxb { };
++  yangson = callPackage ../development/python-modules/yangson { };
 +
-   pyxbe = callPackage ../development/python-modules/pyxbe { };
+   yapf = callPackage ../development/python-modules/yapf { };
  
-   pyxdg = callPackage ../development/python-modules/pyxdg { };
+   yappi = callPackage ../development/python-modules/yappi { };
