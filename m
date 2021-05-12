@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dlesl" <dlesl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 21.4.0 -> 21.5.2
-Date: Wed, 12 May 2021 16:39:54 +0000
-Message-ID: <122600.rc631215734@nixpkgs.nixlore.dev>
-In-Reply-To: <122600.patch.83e545362df5@nixpkgs.nixlore.dev>
-References: <122600@nixpkgs.nixlore.dev> <122600.patch.83e545362df5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildRebar3: use `rebar3 bare compile`
+Date: Wed, 12 May 2021 16:41:16 +0000
+Message-ID: <122633.rc631216664@nixpkgs.nixlore.dev>
+In-Reply-To: <122633.rc630560766@nixpkgs.nixlore.dev>
+References: <122633@nixpkgs.nixlore.dev> <122633.rc630560766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122600#discussion_r631215734
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122633#discussion_r631216664
+X-GitHub-Login: dlesl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-> @@ -1,27 +1,28 @@
+> diff --git a/pkgs/development/beam-modules/build-rebar3.nix b/pkgs/development/beam-modules/build-rebar3.nix
+> @@ -52,29 +49,19 @@ let
 > [...]
-> -  meta = with lib; {
-> -    description = "Plain-text file notepad and todo-list manager with markdown support and ownCloud / Nextcloud integration";
-> +  buildInputs = [ qtbase qtsvg qtdeclarative qtxmlpatterns qtwebsockets qtx11extras ]
-> +    ++ lib.optionals stdenv.isLinux [ qtwayland ];
-> 
-> +  meta = with lib; {
-> +    description = "Plain-text file notepad and todo-list manager with markdown support and Nextcloud integration.";
-> +    longDescription = "QOwnNotes is a plain-text file notepad and todo-list manager with markdown support and Nextcloud / ownCloud integration.";
+> -      runHook postConfigure
+> -    '';
+> -
+>      buildPhase = ''
+>        runHook preBuild
+> -      HOME=. rebar3 compile
+> -      ${if compilePorts then ''
+> -        HOME=. rebar3 pc compile
 
-```suggestion
-    description = "Plain-text file notepad and todo-list manager with markdown support and Nextcloud/ownCloud integration";
-```
+Fortunately it looks like `rebar3 bare compile` still triggers the `provider_hooks`! I tested a few different nif-containing packages below (some use `pc`, others like `katipo` and `jiffy` have their own custom compilation) and it all seems to work, I'm quite surprised actually. So I think we can drop `compilePorts`, at this stage I think if we encounter any packages for which it doesn't work, the best approach would be to fix those specific packages
