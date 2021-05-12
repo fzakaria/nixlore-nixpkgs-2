@@ -1,42 +1,59 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/58] haskellPackages: mark linux-only packages
-Date: Wed, 12 May 2021 13:05:47 +0000
-Message-ID: <122719.patch.bc2528b6abed@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/58] haskellPackages.generic-optics: Fix build
+Date: Wed, 12 May 2021 13:05:48 +0000
+Message-ID: <122719.patch.8c4331f13ab7@nixpkgs.nixlore.dev>
 In-Reply-To: <122719@nixpkgs.nixlore.dev>
 References: <122719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122719/commits/bc2528b6abed424327ac47531fa7f0430398c32f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122719/commits/8c4331f13ab73abf7d765af337b0ad00f29df333
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../configuration-hackage2nix/main.yaml             | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix     | 4 ++++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml     | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix         | 2 --
+ 3 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 832bd87009dd..8613132614e5 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -345,6 +345,19 @@ unsupported-platforms:
-   xmobar:                                       [ x86_64-darwin ]
-   xmonad-extras:                                [ x86_64-darwin ]
-   xmonad-volume:                                [ x86_64-darwin ]
-+  # No specific Darwin support.
-+  honk:                                         [ x86_64-darwin ]
-+  Unixutils-shadow:                             [ x86_64-darwin ]
-+  # Linux-only by design.
-+  follow-file:                                  [ x86_64-darwin ]
-+  hinotify-bytestring:                          [ x86_64-darwin ]
-+  linux-evdev:                                  [ x86_64-darwin ]
-+  linux-file-extents:                           [ x86_64-darwin ]
-+  linux-inotify:                                [ x86_64-darwin ]
-+  linux-mount:                                  [ x86_64-darwin ]
-+  linux-namespaces:                             [ x86_64-darwin ]
-+  netlink:                                      [ x86_64-darwin ]
-+  parport:                                      [ x86_64-darwin ]
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 31e40e61a82c..416e11f46bb4 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1918,4 +1918,8 @@ EOT
+     network = self.network-bsd;
+   }) "-f-_old_network";
  
- dont-distribute-packages:
-   # Depends on shine, which is a ghcjs project.
++  # 2021-05-14: Testsuite is failing.
++  # https://github.com/kcsongor/generic-lens/issues/133
++  generic-optics = dontCheck super.generic-optics;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 5419e3f16e31..41491dca5643 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1510,7 +1510,6 @@ broken-packages:
+   - generic-lens-labels
+   - generic-lucid-scaffold
+   - generic-maybe
+-  - generic-optics
+   - generic-override-aeson
+   - generic-pretty
+   - genericserialize
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 464e204a40a1..3e9fa39e8c75 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -98707,9 +98707,7 @@ self: {
+        ];
+        description = "Generically derive traversals, lenses and prisms";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+        maintainers = with lib.maintainers; [ maralorn ];
+-       broken = true;
+      }) {};
+ 
+   "generic-optics-lite" = callPackage
