@@ -1,55 +1,37 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Brian Olsen" <brian@maven-group.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] Merge #117408: pidgin: add dbus-python
-Date: Wed, 12 May 2021 19:46:26 +0000
-Message-ID: <122758.patch.0267cf5d3489@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] nixos/kresd: Fix unsupported regex
+Date: Wed, 12 May 2021 19:46:27 +0000
+Message-ID: <122758.patch.c923a2511389@nixpkgs.nixlore.dev>
 In-Reply-To: <122758@nixpkgs.nixlore.dev>
 References: <122758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/0267cf5d3489c52dd9e075a2b63232c224ed39a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/c923a25113895e1a3cb665fe19fad19ef6e4fa2f
 X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a411f18ba8ee9877d4e0f2c870b0c203c88bdcea)
----
- .../instant-messengers/pidgin/default.nix         | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+Regex supported by `builtins.match` differ on Linux and Darwin
+(see NixOS/Nix#1537) and the empty match group errors on Darwin.
+But simply removing it does not change the logic in the module in any
+way.
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-index a269eead708a..5a9596fc31c8 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-@@ -29,11 +29,13 @@ let unwrapped = stdenv.mkDerivation rec {
- 
-   NIX_CFLAGS_COMPILE = "-I${gst_all_1.gst-plugins-base.dev}/include/gstreamer-1.0";
- 
--  buildInputs = [
-+  buildInputs = let
-+    python-with-dbus = python.withPackages (pp: with pp; [ dbus-python ]);
-+  in [
-     aspell startupnotification
-     gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good
-     libxml2 nss nspr
--    libXScrnSaver ncurses python
-+    libXScrnSaver ncurses python-with-dbus
-     avahi dbus dbus-glib intltool libidn
-     libICE libXext libSM cyrus_sasl
-   ]
-@@ -72,6 +74,15 @@ let unwrapped = stdenv.mkDerivation rec {
-       --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
-   '';
- 
-+  doInstallCheck = stdenv.hostPlatform == stdenv.buildPlatform;
-+  # In particular, this detects missing python imports in some of the tools.
-+  postInstallCheck = ''
-+    for f in "''${!outputBin}"/bin/{purple-remote,pidgin}; do
-+      echo "Testing: $f --help"
-+      "$f" --help
-+    done
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "Multi-protocol instant messaging client";
-     homepage = "http://pidgin.im";
+(cherry picked from commit ab94ea66fae3ab, PR #100592)
+---
+ nixos/modules/services/networking/kresd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/kresd.nix b/nixos/modules/services/networking/kresd.nix
+index ccb34163d5f3..bdadc5970e62 100644
+--- a/nixos/modules/services/networking/kresd.nix
++++ b/nixos/modules/services/networking/kresd.nix
+@@ -10,7 +10,7 @@ let
+   mkListen = kind: addr: let
+     al_v4 = builtins.match "([0-9.]\+):([0-9]\+)" addr;
+     al_v6 = builtins.match "\\[(.\+)]:([0-9]\+)" addr;
+-    al_portOnly = builtins.match "()([0-9]\+)" addr;
++    al_portOnly = builtins.match "([0-9]\+)" addr;
+     al = findFirst (a: a != null)
+       (throw "services.kresd.*: incorrect address specification '${addr}'")
+       [ al_v4 al_v6 al_portOnly ];
