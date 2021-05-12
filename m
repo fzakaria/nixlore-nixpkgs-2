@@ -1,64 +1,33 @@
-From: "Rodney Lorrimar" <dev@rodney.id.au>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskellPackages.taffybar: add rvl to meta.maintainers
-Date: Wed, 12 May 2021 11:16:51 +0000
-Message-ID: <122705.patch.a7d76a6cf03c@nixpkgs.nixlore.dev>
-In-Reply-To: <122705@nixpkgs.nixlore.dev>
-References: <122705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.hnix: unbreak
+Date: Wed, 12 May 2021 11:17:18 +0000
+Message-ID: <122706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122705/commits/a7d76a6cf03c8ed1034b966684100626de672e20
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122706
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add myself as a "maintainer" of taffybar, and also arbtt and lentil,
-for which I have made build fixes in the past.
----
- .../haskell-modules/configuration-hackage2nix/main.yaml       | 4 ++++
- pkgs/development/haskell-modules/hackage-packages.nix         | 3 +++
- 2 files changed, 7 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index e1031bc72556..1fb67026d111 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -233,6 +233,10 @@ package-maintainers:
-     - hinit
-   bdesham:
-     - pinboard-notes-backup
-+  rvl:
-+    - taffybar
-+    - arbtt
-+    - lentil
- 
- unsupported-platforms:
-   Allure:                                       [ x86_64-darwin ]
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 5e934b23f92a..edf0d51783ee 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -32045,6 +32045,7 @@ self: {
-        ];
-        description = "Automatic Rule-Based Time Tracker";
-        license = lib.licenses.gpl2Only;
-+       maintainers = with lib.maintainers; [ rvl ];
-      }) {};
- 
-   "arcgrid" = callPackage
-@@ -160371,6 +160372,7 @@ self: {
-        ];
-        description = "frugal issue tracker";
-        license = lib.licenses.gpl3Only;
-+       maintainers = with lib.maintainers; [ rvl ];
-      }) {};
- 
-   "lenz" = callPackage
-@@ -252596,6 +252598,7 @@ self: {
-        platforms = [
-          "aarch64-linux" "armv7l-linux" "i686-linux" "x86_64-linux"
-        ];
-+       maintainers = with lib.maintainers; [ rvl ];
-      }) {inherit (pkgs) gtk3;};
- 
-   "tag-bits" = callPackage
+Get hnix working on haskell-updates again. See commit messages.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122706
+base-commit: bc10fb732be0cd1a4b8012f51b17ebeaa76fc2ad
