@@ -1,37 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gencfsm: 1.8.19 -> 1.9
-Date: Wed, 12 May 2021 11:49:24 +0000
-Message-ID: <122698.rc630968643@nixpkgs.nixlore.dev>
-In-Reply-To: <122698.patch.c818dec738ba@nixpkgs.nixlore.dev>
-References: <122698@nixpkgs.nixlore.dev> <122698.patch.c818dec738ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] auditwheel: init at 4.0.0
+Date: Wed, 12 May 2021 11:49:44 +0000
+Message-ID: <122607.c839707781@nixpkgs.nixlore.dev>
+In-Reply-To: <122607@nixpkgs.nixlore.dev>
+References: <122607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122698#discussion_r630968643
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122607#issuecomment-839707781
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/gencfsm/default.nix b/pkgs/tools/security/gencfsm/default.nix
-> @@ -1,21 +1,22 @@
-> [...]
->    };
->  
-> -  nativeBuildInputs = [ pkg-config ];
-> -  buildInputs = [ autoconf automake intltool libtool vala glib encfs
-> -    gtk3 libgnome-keyring libgee xorg.libSM xorg.libICE
-> -    wrapGAppsHook gobject-introspection  ];
-> +  nativeBuildInputs = [ autoconf automake intltool libtool pkg-config vala
-> +                        wrapGAppsHook ];
-
-```suggestion
-  nativeBuildInputs = [
-    autoconf
-    automake
-    intltool
-    libtool
-    pkg-config
-    vala
-    wrapGAppsHook
-  ];
-```
+@dotlambda Thanks, I removed the usage of python3Packages.callPackage now.
+If this is the wrong way, then why don't we remove all of its usage from nixpkgs?
+It really makes it harder to learn how to do things right when nixpkgs is full with examples of bad usage.
