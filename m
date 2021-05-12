@@ -1,37 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] firefox-esr: 78.9.0esr -> 78.10.0esr
-Date: Wed, 12 May 2021 18:27:19 +0000
-Message-ID: <122750.patch.e2dcc2dac57d@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] firefox: 87.0 -> 88.0
+Date: Wed, 12 May 2021 18:27:20 +0000
+Message-ID: <122750.patch.a0de6a26fb20@nixpkgs.nixlore.dev>
 In-Reply-To: <122750@nixpkgs.nixlore.dev>
 References: <122750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/e2dcc2dac57d82411a0cc8792fa5b8716569ae7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/a0de6a26fb209c76d569a5f7db4a245d419795a0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/78.10.0/releasenotes/
-(cherry picked from commit af13285fff5d893eb8426e6cc88056f52cb5a9ac)
+https://www.mozilla.org/en-US/firefox/88.0/releasenotes/
+(cherry picked from commit 8fe28fb308763ec3cad29d2ed0d3ff3cb105cc05)
 ---
  pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index dffaa7142921..084c8c9d9f1d 100644
+index 084c8c9d9f1d..d430067f437f 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -33,10 +33,10 @@ rec {
- 
-   firefox-esr-78 = commonCP rec {
-     pname = "firefox-esr";
--    ffversion = "78.9.0esr";
-+    ffversion = "78.10.0esr";
+@@ -7,10 +7,10 @@ in
+ rec {
+   firefox = commonCP rec {
+     pname = "firefox";
+-    ffversion = "87.0";
++    ffversion = "88.0";
      src = fetchurl {
        url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "28582fc0a03fb50c0a817deb1083817bb7f2f5d38e98439bf655ed4ee18c83568b3002a59ef76edf357bfb11f55832a221d14130f116aac19d850768fba3ac8b";
-+      sha512 = "5e2cf137dc781855542c29df6152fa74ba749801640ade3cf01487ce993786b87a4f603d25c0af9323e67c7e15c75655523428c1c1426527b8623c7ded9f5946";
+-      sha512 = "c1c08be2283e7a162c8be2f2647ec2bb85cab592738dc45e4b4ffb72969229cc0019a30782a4cb27f09a13b088c63841071dd202b3543dfba295140a7d6246a4";
++      sha512 = "f58f44f2f0d0f54eae5ab4fa439205feb8b9209b1bf2ea2ae0c9691e9e583bae2cbd4033edb5bdf4e37eda5b95fca688499bed000fe26ced8ff4bbc49347ce31";
      };
  
      meta = {
