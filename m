@@ -1,27 +1,30 @@
-From: "sengaya" <sengaya@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.ansible-lint: 5.0.2 -> 5.0.8
-Date: Wed, 12 May 2021 16:44:10 +0000
-Message-ID: <122442.rc631218701@nixpkgs.nixlore.dev>
-In-Reply-To: <122442.rc630692845@nixpkgs.nixlore.dev>
-References: <122442@nixpkgs.nixlore.dev> <122442.rc630692845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/docker: ensure ipv4 forwarding is enabled
+Date: Wed, 12 May 2021 16:45:05 +0000
+Message-ID: <122099.c839932634@nixpkgs.nixlore.dev>
+In-Reply-To: <122099@nixpkgs.nixlore.dev>
+References: <122099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122442#discussion_r631218701
-X-GitHub-Login: sengaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122099#issuecomment-839932634
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ansible-lint/default.nix b/pkgs/development/python-modules/ansible-lint/default.nix
-> @@ -31,9 +29,35 @@ buildPythonPackage rec {
-> [...]
-> -  checkInputs = [ pytestCheckHook pytest-xdist git ];
-> +  postPatch = ''
-> +    # fixes test_get_yaml_files_umlaut and test_run_inside_role_dir
-> +    substituteInPlace src/ansiblelint/file_utils.py \
-> +      --replace 'os.path.join(root, name)' 'os.path.normpath(os.path.join(root, name))'
-> +    # fixes test_custom_kinds
-> +    substituteInPlace src/ansiblelint/file_utils.py \
-> +      --replace "if name.endswith('.yaml') or name.endswith('.yml')" ""
-
-Yes, I'll do that
+I think this should be reverted for now then. I am thinking if the following change would be useful though (I actually have little knowledge of the internals of the options system):
+```patch
+diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
+index e59c7a32c28..a5ee435c956 100644
+--- a/nixos/modules/config/sysctl.nix
++++ b/nixos/modules/config/sysctl.nix
+@@ -11,7 +11,7 @@ let
+         checkType = x: isBool x || isString x || isInt x || x == null;
+       in
+         checkType val || (val._type or "" == "override" && checkType val.content);
+-    merge = loc: defs: mergeOneOption loc (filterOverrides defs);
++    merge = loc: defs: mergeEqualOption loc (filterOverrides defs);
+   };
+ 
+ in
+```
