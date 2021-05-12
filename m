@@ -1,38 +1,44 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] youtube-dl: 2021.03.25 -> 2021.03.31
-Date: Wed, 12 May 2021 19:46:08 +0000
-Message-ID: <122758.patch.e0deff88c5a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] gh: 1.7.0 -> 1.8.0
+Date: Wed, 12 May 2021 19:46:09 +0000
+Message-ID: <122758.patch.7640739f71e7@nixpkgs.nixlore.dev>
 In-Reply-To: <122758@nixpkgs.nixlore.dev>
 References: <122758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/e0deff88c5a210ce3e3a5ec056d764f302da44a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/7640739f71e7afd18ad771255fa225d7753ab636
 X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ytdl-org/youtube-dl/releases/tag/2021.03.31
-(cherry picked from commit 124564d5d212c8c9a74252ed718e6f1d65f3a5a0)
+https://github.com/cli/cli/releases/tag/v1.8.0
+(cherry picked from commit 7248f89da2dab8bca3a9f4f11d0407d0c8e25e89)
 ---
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../version-management/git-and-tools/gh/default.nix         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index c09f44b793e1..3ef3280a90bd 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -18,11 +18,11 @@ buildPythonPackage rec {
-   # The websites youtube-dl deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2021.03.25";
-+  version = "2021.03.31";
+diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+index 153a948d8ed4..89fce0050ba1 100644
+--- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+@@ -2,16 +2,16 @@
  
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0ps8ydx4hbj6sl0m760zdm9pvhccjmwvx680i4akz3lk4z9wy0x3";
-+    sha256 = "1svcgrhq1yxpcd6k3piqs5paalrcsq9bm79h5ras1g7yjzid05gj";
+ buildGoModule rec {
+   pname = "gh";
+-  version = "1.7.0";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cli";
+     repo = "cli";
+     rev = "v${version}";
+-    sha256 = "0ndi264rrssqin03qmv7n0fpzs3kasfqykidrlcyizw1ngyfgc1a";
++    sha256 = "009jh1i1ji7d773ismifdw4qvwlb8s1zn14d0n84j9h3n0hyynbc";
    };
  
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
+-  vendorSha256 = "0ywh5d41b1c5ivwngsgn46d6yb7s1wqyzl5b0j1x4mcvydi5yi98";
++  vendorSha256 = "1wv30z0jg195nkpz3rwvhixyw81lg2wzwwajq9g6s3rfjj8gs9v2";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
