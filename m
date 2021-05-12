@@ -1,37 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Michael Francis" <edude03@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] networkmanager: 1.26.6 -> 1.26.8
-Date: Wed, 12 May 2021 18:27:07 +0000
-Message-ID: <122750.patch.d9dd1100c961@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] Added mime info path for mimemagic
+Date: Wed, 12 May 2021 18:27:08 +0000
+Message-ID: <122750.patch.5b191cfe0a0e@nixpkgs.nixlore.dev>
 In-Reply-To: <122750@nixpkgs.nixlore.dev>
 References: <122750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/d9dd1100c96112990cafa9c494321731000901f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/5b191cfe0a0e0dc6dd7009abcb6e8f22c060bad6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2021-20297
+(cherry picked from commit cb7b5a0dfdf30747164204c69927df26af338111)
 ---
- pkgs/tools/networking/network-manager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/ruby-modules/gem-config/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
-index 59ac28f28b06..660fd861c1ca 100644
---- a/pkgs/tools/networking/network-manager/default.nix
-+++ b/pkgs/tools/networking/network-manager/default.nix
-@@ -10,11 +10,11 @@ let
-   pythonForDocs = python3.withPackages (pkgs: with pkgs; [ pygobject3 ]);
- in stdenv.mkDerivation rec {
-   pname = "network-manager";
--  version = "1.26.6";
-+  version = "1.26.8";
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index d9ece64caedd..1897f90344d5 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -25,7 +25,7 @@
+ , cairo, re2, rake, gobject-introspection, gdk-pixbuf, zeromq, czmq, graphicsmagick, libcxx
+ , file, libvirt, glib, vips, taglib, libopus, linux-pam, libidn, protobuf, fribidi, harfbuzz
+ , bison, flex, pango, python3, patchelf, binutils, freetds, wrapGAppsHook, atk
+-, bundler, libsass, libselinux ? null, libsepol ? null
++, bundler, libsass, libselinux ? null, libsepol ? null, shared-mime-info
+ }@args:
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/NetworkManager/${stdenv.lib.versions.majorMinor version}/NetworkManager-${version}.tar.xz";
--    sha256 = "00wn7rjr588ipd2nc2v8d48a4rna0qlbrzkkfi5kskz7is6x4dqn";
-+    sha256 = "1lcv7rxz22fxclawd6v9clm1mpl9vlvhlyfckwgbwymlfah0klp5";
+ let
+@@ -378,6 +378,10 @@ in
+       export HOME=$TMPDIR
+     '';
    };
++  
++  mimemagic = attrs: {
++    FREEDESKTOP_MIME_TYPES_PATH="${shared-mime-info}";
++  };
  
-   outputs = [ "out" "dev" "devdoc" "man" "doc" ];
+   msgpack = attrs: {
+     buildInputs = [ msgpack ];
