@@ -1,15 +1,27 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ErlangR24: init at 24.0
-Date: Wed, 12 May 2021 14:03:49 +0000
-Message-ID: <122723.c839799443@nixpkgs.nixlore.dev>
-In-Reply-To: <122723@nixpkgs.nixlore.dev>
-References: <122723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.taffybar: fix build
+Date: Wed, 12 May 2021 14:09:03 +0000
+Message-ID: <122705.rc631076669@nixpkgs.nixlore.dev>
+In-Reply-To: <122705.rc631037238@nixpkgs.nixlore.dev>
+References: <122705@nixpkgs.nixlore.dev> <122705.rc631037238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122723#issuecomment-839799443
-X-GitHub-Login: ankhers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122705#discussion_r631076669
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, this does not switch the default Erlang to 24, it keeps it at 23. I don't know the full repercussions for changing the default. We can do that in a different PR.
+> diff --git a/pkgs/applications/window-managers/taffybar/default.nix b/pkgs/applications/window-managers/taffybar/default.nix
+> @@ -15,5 +15,11 @@ in stdenv.mkDerivation {
+> [...]
+>    '';
+>  
+> -  inherit (haskellPackages.taffybar) meta;
+> +  # For hacking purposes
+> +  passthru.env = taffybarEnv;
+> +
+> +  # Will be faster to build the wrapper locally than to fetch it from a binary cache.
+> +  preferLocalBuild = true;
+
+We can leave the flag. (It doesn‘t really matter that much either way.) I just believe the comment is wrong.
