@@ -1,22 +1,45 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.taffybar: fix build
-Date: Wed, 12 May 2021 12:00:13 +0000
-Message-ID: <122705.c839713546@nixpkgs.nixlore.dev>
-In-Reply-To: <122705@nixpkgs.nixlore.dev>
-References: <122705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] squid: 4.14 -> 4.15
+Date: Wed, 12 May 2021 12:05:07 +0000
+Message-ID: <122708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122705#issuecomment-839713546
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122708
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> IMO that is too careless an approach. People use taffybar as part of their desktop setup and as far as I am aware it is not part of any test which controls the `unstable` channel. Thus we risk breaking downstream user's machines via channel updates if we adopt such a carefree well-it-doesn't-have-a-maintainer approach.
+###### Motivation for this change
 
-Well, I didn‘t know that. That’s my point. I have no clue how many users taffybar has. I have heard about maybe 3. The point about maintained+mergeable jobs is that I don‘t have to make these judgement calls. If taffybar is that essential it should at least have a maintainer.
-(I am pretty certain that peti didn‘t watch out for breaking taffybar.)
+Fixes CVE-2021-28116, CVE-2021-31806, CVE-2021-31807, CVE-2021-31808, CVE-2021-28652, CVE-2021-28662 and CVE-2021-28651.
 
-> I'm more comfortable with breaking development tools and library dependencies, but I feel like we should invest extra time in keeping user-facing derivations working. The channel may be called `unstable`, but that doesn't mean we shouldn't care about breaking stuff.
+https://github.com/squid-cache/squid/security/advisories/GHSA-pxwq-f3qr-w2xf
+https://github.com/squid-cache/squid/security/advisories/GHSA-m47m-9hvw-7447
+https://github.com/squid-cache/squid/security/advisories/GHSA-jjq6-mh2h-g39h
+https://github.com/squid-cache/squid/security/advisories/GHSA-572g-rvwr-6c7f
+https://github.com/squid-cache/squid/security/advisories/GHSA-ch36-9jhx-phm4
 
-In general I totally agree.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- squid (squid4)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122708
+base-commit: 092a05da726c7f4ffae620698f61d7db3bd8e581
