@@ -1,29 +1,57 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnonograms: init at 1.4.5
-Date: Wed, 12 May 2021 08:39:05 +0000
-Message-ID: <122625.rc630842805@nixpkgs.nixlore.dev>
-In-Reply-To: <122625.rc630820758@nixpkgs.nixlore.dev>
-References: <122625@nixpkgs.nixlore.dev> <122625.rc630820758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flufl_lock: fix darwin build
+Date: Wed, 12 May 2021 08:40:31 +0000
+Message-ID: <122689.c839585412@nixpkgs.nixlore.dev>
+In-Reply-To: <122689@nixpkgs.nixlore.dev>
+References: <122689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122625#discussion_r630842805
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122689#issuecomment-839585412
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/gnonograms/default.nix b/pkgs/games/gnonograms/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    repo = "gnonograms";
-> +    rev = "v${version}";
-> +    sha256 = "1ly3inp6dvjrixdysz5hdfwlhbs49ks0lf8062z2iq6gaf8ivkb2";
-> +  };
-> +
-> +  # Don't update mime/desktop/icon/schemas caches
-> +  postPatch = ''
-> +    sed -i '/post_install/d' meson.build
+Result of `nixpkgs-review pr 122689` at 90075dd1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh? I thought wrapGAppsHook took care of that, the program does work for me.
+  2 packages failed to build:
 
-I'll re-enable the script then.
+- python38Packages.cartopy <https://gist.github.com/2900837fd9fb2d6da9d1eedb8a2e1d49>
+- python39Packages.cartopy <https://gist.github.com/bb0d2c5f4caba9d7d858fce71beeba2a>
+
+  11 packages built successfully:
+
+- mailman
+- mailman-web (python38Packages.mailman-web)
+- python38Packages.flufl_lock
+- python38Packages.hyperkitty
+- python38Packages.mailman
+- python38Packages.mailman-hyperkitty
+- python39Packages.flufl_lock
+- python39Packages.hyperkitty
+- python39Packages.mailman
+- python39Packages.mailman-hyperkitty
+- python39Packages.mailman-web
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 122689` at 90075dd1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  13 packages built successfully:
+
+- mailman
+- mailman-web (python38Packages.mailman-web)
+- python38Packages.cartopy
+- python38Packages.flufl_lock
+- python38Packages.hyperkitty
+- python38Packages.mailman
+- python38Packages.mailman-hyperkitty
+- python39Packages.cartopy
+- python39Packages.flufl_lock
+- python39Packages.hyperkitty
+- python39Packages.mailman
+- python39Packages.mailman-hyperkitty
+- python39Packages.mailman-web
