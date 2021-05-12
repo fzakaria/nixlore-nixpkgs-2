@@ -1,77 +1,45 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] chromium: Switch from PipeWire 0.2 to the current 0.3.x releases
-Date: Wed, 12 May 2021 18:27:56 +0000
-Message-ID: <122750.patch.75c3cebc8363@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] chromiumDev: 91.0.4455.2 -> 91.0.4464.5
+Date: Wed, 12 May 2021 18:27:57 +0000
+Message-ID: <122750.patch.36488fa86800@nixpkgs.nixlore.dev>
 In-Reply-To: <122750@nixpkgs.nixlore.dev>
 References: <122750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/75c3cebc83631cc9667fadcc10764adec10cb8db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/36488fa86800acd3a6044604b573a5b016033f64
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should make it work more reliable and support additional features
-like window sharing. See [0] for more details.
-
-[0]: https://jgrulich.cz/2020/12/18/webrtc-chromium-updates-in-2020/
-
-(cherry picked from commit 36e5fe006a5fae3d8a8a528340520aaf0be4658c)
+(cherry picked from commit 985e98f4c4b51f75170b15f71e39a440dd4476c6)
 ---
- pkgs/applications/networking/browsers/chromium/common.nix  | 5 +++--
- pkgs/applications/networking/browsers/chromium/default.nix | 4 ++--
- 2 files changed, 5 insertions(+), 4 deletions(-)
+ .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 06595a432c3d..49442aa824c2 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -17,7 +17,7 @@
- , protobuf, speechd, libXdamage, cups
- , ffmpeg, libxslt, libxml2, at-spi2-core
- , jre8
--, pipewire_0_2
-+, pipewire
- , libva
- , libdrm, wayland, mesa, libxkbcommon # Ozone
- 
-@@ -140,7 +140,7 @@ let
-       libXScrnSaver libXcursor libXtst libxshmfence libGLU libGL
-       pciutils protobuf speechd libXdamage at-spi2-core
-       jre
--      pipewire_0_2
-+      pipewire
-       libva
-       libdrm wayland mesa.drivers libxkbcommon
-     ] ++ optional gnomeKeyringSupport libgnome-keyring3
-@@ -263,6 +263,7 @@ let
-       use_pulseaudio = true;
-       link_pulseaudio = true;
-     } // optionalAttrs (chromiumVersionAtLeast "89") {
-+      rtc_pipewire_version = "0.3"; # TODO: Can be removed once ungoogled-chromium is at M90
-       # Disable PGO (defaults to 2 since M89) because it fails without additional changes:
-       # error: Could not read profile ../../chrome/build/pgo_profiles/chrome-linux-master-1610647094-405a32bcf15e5a84949640f99f84a5b9f61e2f2e.profdata: Unsupported instrumentation profile format version
-       chrome_pgo_phase = 0;
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 8c0bea17e044..5cb8ef5c3aba 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -2,7 +2,7 @@
- , llvmPackages_11, ed, gnugrep, coreutils, xdg_utils
- , glib, gtk3, gnome3, gsettings-desktop-schemas, gn, fetchgit
- , libva ? null
--, pipewire_0_2
-+, pipewire
- , gcc, nspr, nss, runCommand
- , lib
- 
-@@ -169,7 +169,7 @@ in stdenv.mkDerivation {
- 
-   buildCommand = let
-     browserBinary = "${chromiumWV}/libexec/chromium/chromium";
--    libPath = stdenv.lib.makeLibraryPath [ libva pipewire_0_2 ];
-+    libPath = stdenv.lib.makeLibraryPath [ libva pipewire ];
- 
-   in with stdenv.lib; ''
-     mkdir -p "$out/bin"
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 62e0593aa226..5ee46e366278 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -31,15 +31,15 @@
+     }
+   },
+   "dev": {
+-    "version": "91.0.4455.2",
+-    "sha256": "0nqw1jxysyl72dg2bqls7w9cm366j6i1p4sadf3s5vc0i7yr7h3i",
+-    "sha256bin64": "0d7s7bg58489ph4i92yj4vkww0cl7473pk9sir64gcmm9z18yjc3",
++    "version": "91.0.4464.5",
++    "sha256": "1djwlb74cgfc5ns7w2m10qcd2d2fz0i90k5szcfsm899c7x3zgyf",
++    "sha256bin64": "0kqr5mlbq23ahmyg67lh15j5sqa29wi301s8rvfgh0gxf10vgc2l",
+     "deps": {
+       "gn": {
+-        "version": "2021-03-12",
++        "version": "2021-03-30",
+         "url": "https://gn.googlesource.com/gn",
+-        "rev": "64b3b9401c1c3ed5f3c43c1cac00b91f83597ab8",
+-        "sha256": "14whk4gyx21cqxy1560xm8p1mc1581dh9g7xy120g8vvcylknjlm"
++        "rev": "5667cc61018864b17542e0baff8b790f245583b0",
++        "sha256": "0mr7jqk1r46ngrx4hrg8gxnzqxfxc1c9a966gpsjlgc00k390m5s"
+       }
+     }
+   },
