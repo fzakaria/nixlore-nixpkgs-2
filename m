@@ -1,38 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] spamassassin: 3.4.4 -> 3.4.5
-Date: Wed, 12 May 2021 19:45:39 +0000
-Message-ID: <122758.patch.fb4824563e5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] metrics: drop requiredSystemFeatures; /cc #76776
+Date: Wed, 12 May 2021 19:45:40 +0000
+Message-ID: <122758.patch.f32d08af802c@nixpkgs.nixlore.dev>
 In-Reply-To: <122758@nixpkgs.nixlore.dev>
 References: <122758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/fb4824563e5b7fdbb40914d04811e6d74829907c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/f32d08af802c5bcdef31cdd1ff0deea2be366b41
 X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2020-1946
-(cherry picked from commit 50850a2e3acbb03d48db387c72fb2490d99b5526)
----
- pkgs/servers/mail/spamassassin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The build hasn't worked for months (even on 20.09).  Now also my
+dedicated machine broke, and I don't feel like maintaining it until
+the job has any chance of succeeding.
+(I don't know why exactly it's failing.)
 
-diff --git a/pkgs/servers/mail/spamassassin/default.nix b/pkgs/servers/mail/spamassassin/default.nix
-index afdd2ea860d3..b1baaa9d1606 100644
---- a/pkgs/servers/mail/spamassassin/default.nix
-+++ b/pkgs/servers/mail/spamassassin/default.nix
-@@ -2,11 +2,11 @@
+(cherry picked from commit c7aef6dedb29392ef2aad8fe70fa9745597c84ea)
+Additionally marked as broken; it seems unlikely to get fixed on 20.09
+before it gets fixed on master.
+---
+ pkgs/top-level/metrics.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/metrics.nix b/pkgs/top-level/metrics.nix
+index 2bfcb9d5d80a..4df4fa041e7c 100644
+--- a/pkgs/top-level/metrics.nix
++++ b/pkgs/top-level/metrics.nix
+@@ -4,7 +4,9 @@ with pkgs;
  
- perlPackages.buildPerlPackage rec {
-   pname = "SpamAssassin";
--  version = "3.4.4";
-+  version = "3.4.5";
- 
-   src = fetchurl {
-     url = "mirror://apache/spamassassin/source/Mail-${pname}-${version}.tar.bz2";
--    sha256 = "0ga5mi2nv2v91kakk9xakkg71rnxnddlzv76ca13vfyd4jgcfasf";
-+    sha256 = "0qsl18p2swdbq4zizvs9ahl2bkilpcyzq817lk16jj5g4rqzivb7";
-   };
- 
-   buildInputs = [ makeWrapper ] ++ (with perlPackages; [
+ runCommand "nixpkgs-metrics"
+   { nativeBuildInputs = with pkgs.lib; map getBin [ nix time jq ];
+-    requiredSystemFeatures = [ "benchmark" ];
++    #FIXME: the job doesn't work, see issue #76776
++    #requiredSystemFeatures = [ "benchmark" ]; # dedicated machine, by @vcunat last time
++    meta.broken = true;
+   }
+   ''
+     export NIX_STATE_DIR=$TMPDIR
