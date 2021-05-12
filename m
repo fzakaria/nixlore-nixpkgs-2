@@ -1,15 +1,72 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-dns: 3.0.5 -> 3.0.6
-Date: Wed, 12 May 2021 14:42:16 +0000
-Message-ID: <122700.merged.1620830536@nixpkgs.nixlore.dev>
-In-Reply-To: <122700@nixpkgs.nixlore.dev>
-References: <122700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.dependency-injector: 4.31.1 -> 4.32.2
+Date: Wed, 12 May 2021 14:42:25 +0000
+Message-ID: <122734.c839829532@nixpkgs.nixlore.dev>
+In-Reply-To: <122734@nixpkgs.nixlore.dev>
+References: <122734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122700
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122734#issuecomment-839829532
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65d6153aec85c8cb46023f0a7248628f423ca4ee.
+Result of `nixpkgs-review pr 122734` at 478fc269 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built successfully:
+
+- python38Packages.dependency-injector
+- python38Packages.fpyutils
+- python38Packages.md-toc
+- python38Packages.mdformat
+- python38Packages.mypy-boto3-builder
+- python38Packages.mypy-boto3-s3
+- python39Packages.dependency-injector
+- python39Packages.fpyutils
+- python39Packages.md-toc
+- python39Packages.mdformat
+- python39Packages.mypy-boto3-builder
+- python39Packages.mypy-boto3-s3
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `pythonOlder`.
+Near pkgs/development/python-modules/dependency-injector/default.nix:14:3:
+```
+   |
+14 | , pythonOlder
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 122734` at 478fc269 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built successfully:
+
+- python38Packages.dependency-injector
+- python38Packages.fpyutils
+- python38Packages.md-toc
+- python38Packages.mdformat
+- python38Packages.mypy-boto3-builder
+- python38Packages.mypy-boto3-s3
+- python39Packages.dependency-injector
+- python39Packages.fpyutils
+- python39Packages.md-toc
+- python39Packages.mdformat
+- python39Packages.mypy-boto3-builder
+- python39Packages.mypy-boto3-s3
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `pythonOlder`.
+Near pkgs/development/python-modules/dependency-injector/default.nix:14:3:
+```
+   |
+14 | , pythonOlder
+   |   ^
+```
