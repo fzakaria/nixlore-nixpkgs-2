@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome-inform7: init at unstable-2021-04-06
-Date: Wed, 12 May 2021 21:11:44 +0000
-Message-ID: <122642.rc631405221@nixpkgs.nixlore.dev>
-In-Reply-To: <122642.patch.9172a9d3b6d9@nixpkgs.nixlore.dev>
-References: <122642@nixpkgs.nixlore.dev> <122642.patch.9172a9d3b6d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dcs: use yuicompressor instead of slimit and CSSMinifier
+Date: Wed, 12 May 2021 21:11:56 +0000
+Message-ID: <122764.r658386553@nixpkgs.nixlore.dev>
+In-Reply-To: <122764@nixpkgs.nixlore.dev>
+References: <122764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122642#discussion_r631405221
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122764#pullrequestreview-658386553
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/gnome-inform7/default.nix b/pkgs/applications/editors/gnome-inform7/default.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +      gtk3
-> +      gobject-introspection
-> +      vala gtk-doc
-> +      wrapGAppsHook
-> +    ];
-> +  });
-> +
-> +  chimara = (stdenv.mkDerivation {
+Approved.
 
-Why are those not packaged so that they are available to other packages?
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
