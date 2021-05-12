@@ -1,22 +1,35 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ErlangR24: init at 24.0
-Date: Wed, 12 May 2021 13:55:50 +0000
-Message-ID: <122723.c839793242@nixpkgs.nixlore.dev>
-In-Reply-To: <122723@nixpkgs.nixlore.dev>
-References: <122723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deno: 1.9.2 -> 1.10.1
+Date: Wed, 12 May 2021 13:57:37 +0000
+Message-ID: <122729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122723#issuecomment-839793242
-X-GitHub-Login: ankhers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122729
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All checks appear to have passed, but I am trying to run `nixpkgs-review pr 122723` and I am getting an error saying
+###### Motivation for this change
 
-```
-checking for OpenSSL in /nix/store/8iyzxj2ysxnknxc7jrldcsk2zzhv7ff1-openssl-1.1.1k-dev... configure: error: neither static nor dynamic crypto library found in /nix/store/8iyzxj2ysxnknxc7jrldcsk2zzhv7ff1-openssl-1.1.1k-dev
-ERROR: /build/source/lib/crypto/configure failed!
-```
+Bump deno to `1.10.1` (`1.10.0` didn't actually make an official GH release by the looks of it)
 
-I am trying to run on this on NixOS.
+Release notes: <https://deno.com/blog/v1.10>
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122729
+base-commit: 7c419234700dffe221d9cf879d8be68087636c5e
