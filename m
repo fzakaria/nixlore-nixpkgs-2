@@ -1,12 +1,12 @@
 From: "fitzgibbon" <fitzgibbon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gnome-inform7: init at unstable-2021-04-06
-Date: Wed, 12 May 2021 17:01:48 +0000
-Message-ID: <122642.rc631231022@nixpkgs.nixlore.dev>
-In-Reply-To: <122642.rc631220898@nixpkgs.nixlore.dev>
-References: <122642@nixpkgs.nixlore.dev> <122642.rc631220898@nixpkgs.nixlore.dev>
+Date: Wed, 12 May 2021 17:01:54 +0000
+Message-ID: <122642.rc631231112@nixpkgs.nixlore.dev>
+In-Reply-To: <122642.rc631221193@nixpkgs.nixlore.dev>
+References: <122642@nixpkgs.nixlore.dev> <122642.rc631221193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122642#discussion_r631231022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122642#discussion_r631231112
 X-GitHub-Login: fitzgibbon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/editors/gnome-inform7/default.nix b/pkgs/applications/editors/gnome-inform7/default.nix
 > @@ -0,0 +1,121 @@
 > [...]
-> +      meson
-> +      ninja
-> +      pkg-config
-> +      inform7
-> +      python3
-> +      desktop-file-utils
-> +      wrapGAppsHook
-> +    ];
+> +        pkg-config
+> +        perl
+> +        bison
+> +        texinfo
+> +        python3
+> +        glib
+> +        wrapGAppsHook
+> +      ];
 
 Amended commit with these format changes. Thanks!
