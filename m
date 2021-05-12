@@ -1,51 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] ansible_2_9: 2.9.12 -> 2.9.21
-Date: Wed, 12 May 2021 02:57:04 +0000
-Message-ID: <122670.patch.359bd15419c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] ansible_2_8: drop
+Date: Wed, 12 May 2021 02:57:05 +0000
+Message-ID: <122670.patch.af40f3666dc1@nixpkgs.nixlore.dev>
 In-Reply-To: <122670@nixpkgs.nixlore.dev>
 References: <122670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122670/commits/359bd15419c2981f59d135f818002482d602e321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122670/commits/af40f3666dc14becc216bacdc61f776aa11e220f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The version went end of life on 2021/01/21.
 ---
- pkgs/development/python-modules/ansible/legacy.nix | 4 ++--
- pkgs/tools/admin/ansible/default.nix               | 1 +
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/ansible/default.nix | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible/legacy.nix b/pkgs/development/python-modules/ansible/legacy.nix
-index 245375c26be0..2779feffee87 100644
---- a/pkgs/development/python-modules/ansible/legacy.nix
-+++ b/pkgs/development/python-modules/ansible/legacy.nix
-@@ -18,13 +18,13 @@
- 
- buildPythonPackage rec {
-   pname = "ansible";
--  version = "2.9.12";
-+  version = "2.9.21";
- 
-   src = fetchFromGitHub {
-     owner = "ansible";
-     repo = "ansible";
-     rev = "v${version}";
--    sha256 = "0c794k0cyl54807sh9in0l942ah6g6wlz5kf3qvy5lhd581zlgyb";
-+    sha256 = "1pfiwq2wfw11vmxdq2yhk86hm5jljlrnphlzfjr01kwzfikkdp5m";
-   };
- 
-   prePatch = ''
 diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
-index 7ed6d80bc1cc..a211143cb007 100644
+index a211143cb007..63ef76469599 100644
 --- a/pkgs/tools/admin/ansible/default.nix
 +++ b/pkgs/tools/admin/ansible/default.nix
-@@ -5,6 +5,7 @@ rec {
- 
-   ansible_2_10 = python3Packages.toPythonApplication python3Packages.ansible-base;
- 
-+  # End of support 2021/10/02, End of life 2021/12/31
+@@ -8,13 +8,5 @@ rec {
+   # End of support 2021/10/02, End of life 2021/12/31
    ansible_2_9 = python3Packages.toPythonApplication python3Packages.ansible;
  
-   ansible_2_8 = python3Packages.toPythonApplication (python3Packages.ansible.overridePythonAttrs (old: rec {
+-  ansible_2_8 = python3Packages.toPythonApplication (python3Packages.ansible.overridePythonAttrs (old: rec {
+-    pname = "ansible";
+-    version = "2.8.14";
+-
+-    src = fetchurl {
+-      url = "https://releases.ansible.com/ansible/${pname}-${version}.tar.gz";
+-      sha256 = "19ga0c9qs2b216qjg5k2yknz8ksjn8qskicqspg2d4b8x2nr1294";
+-    };
+-  }));
++  ansible_2_8 = throw "Ansible 2.8 went end of life on 2021/01/03 and has subsequently been dropped";
+ }
