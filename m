@@ -1,39 +1,38 @@
-From: "nbren12" <nbren12@users.noreply.github.com>
+From: "Noah D. Brenowitz" <nbren12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.flufl_lock: fix darwin build
-Date: Wed, 12 May 2021 08:11:57 +0000
-Message-ID: <122689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.flufl_lock: fix darwin build
+Date: Wed, 12 May 2021 08:11:58 +0000
+Message-ID: <122689.patch.1473a2bf1a54@nixpkgs.nixlore.dev>
+In-Reply-To: <122689@nixpkgs.nixlore.dev>
+References: <122689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122689/commits/1473a2bf1a541b4b791a5bb98bd88d312da752e1
 X-GitHub-Login: nbren12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The code coverage requirement of 100% was too stringent on Darwin.
 
-Darwin builds were failing: https://hydra.nixos.org/build/142007699
-
-This package is a dependency of cartopy (which is a key package for me).
-
-ZHF: #122042
-
-@jonringer
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Since there is no way that we can address a lack of code coverage
+downstream we remove this check.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122689
-base-commit: c4a2f86ebef28abfbd02d37577b7c7405ae997d4
+ pkgs/development/python-modules/flufl/lock.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/flufl/lock.nix b/pkgs/development/python-modules/flufl/lock.nix
+index b44a7f3cdfee..ce2ead246f95 100644
+--- a/pkgs/development/python-modules/flufl/lock.nix
++++ b/pkgs/development/python-modules/flufl/lock.nix
+@@ -14,6 +14,11 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ atpublic psutil ];
+   checkInputs = [ pytestCheckHook pytestcov sybil ];
+ 
++  # disable code coverage checks for all OS. Upstream does not enforce these
++  # checks on Darwin, and code coverage cannot be improved downstream nor is it
++  # relevant to the user.
++  pytestFlagsArray = [ "--no-cov" ];
++
+   meta = with lib; {
+     homepage = "https://flufllock.readthedocs.io/";
+     description = "NFS-safe file locking with timeouts for POSIX and Windows";
