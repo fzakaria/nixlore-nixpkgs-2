@@ -1,88 +1,35 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] celluloid: 0.20 -> 0.21
-Date: Wed, 12 May 2021 12:19:09 +0000
-Message-ID: <122712.patch.9cb3114a547a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] fondo: adoption
+Date: Wed, 12 May 2021 12:19:10 +0000
+Message-ID: <122712.patch.ac31cfa66b57@nixpkgs.nixlore.dev>
 In-Reply-To: <122712@nixpkgs.nixlore.dev>
 References: <122712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122712/commits/9cb3114a547a7234b341bb01caa811707cba831e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122712/commits/ac31cfa66b578e7e0a2b1021e63c65384c2b5db4
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, adopts from worldofpeace (in memoriam?).
 ---
- pkgs/applications/video/celluloid/default.nix | 52 +++++++++----------
- 1 file changed, 25 insertions(+), 27 deletions(-)
+ pkgs/applications/graphics/fondo/default.nix | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/video/celluloid/default.nix b/pkgs/applications/video/celluloid/default.nix
-index 838d306c6854..f6bc0561b0c6 100644
---- a/pkgs/applications/video/celluloid/default.nix
-+++ b/pkgs/applications/video/celluloid/default.nix
-@@ -1,42 +1,42 @@
+diff --git a/pkgs/applications/graphics/fondo/default.nix b/pkgs/applications/graphics/fondo/default.nix
+index 34dd4926a49f..c2cb4c92d47e 100644
+--- a/pkgs/applications/graphics/fondo/default.nix
++++ b/pkgs/applications/graphics/fondo/default.nix
+@@ -1,4 +1,5 @@
 -{ lib, stdenv
 +{ lib
 +, stdenv
  , fetchFromGitHub
--, nix-update-script
--, meson
--, ninja
--, python3
--, gettext
--, pkg-config
--, desktop-file-utils
--, wrapGAppsHook
- , appstream-glib
-+, desktop-file-utils
- , epoxy
-+, gettext
- , glib
- , gtk3
-+, meson
- , mpv
-+, ninja
-+, nix-update-script
-+, pkg-config
-+, python3
-+, wrapGAppsHook
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "celluloid";
--  version = "0.20";
-+  version = "0.21";
- 
-   src = fetchFromGitHub {
-     owner = "celluloid-player";
-     repo = "celluloid";
-     rev = "v${version}";
--    hash = "sha256-fEZnH8EqU6CykgKINXnKChuBUlisroa97B1vjcx2cWA=";
-+    hash = "sha256-1Jeg1uqWxURGKR/Xg4j4roZ9Pg5MR7geyttdzlOU+rA=";
-   };
- 
-   nativeBuildInputs = [
--    meson
--    ninja
--    python3
-     appstream-glib
-+    desktop-file-utils
-     gettext
-+    meson
-+    ninja
-     pkg-config
--    desktop-file-utils
-+    python3
-     wrapGAppsHook
-   ];
--
-   buildInputs = [
-     epoxy
-     glib
-@@ -50,22 +50,20 @@ stdenv.mkDerivation rec {
- 
-   doCheck = true;
+ , nix-update-script
+ , pantheon
+@@ -57,18 +58,15 @@ stdenv.mkDerivation rec {
+     patchShebangs meson/post_install.py
+   '';
  
 -  passthru = {
 -    updateScript = nix-update-script {
@@ -90,19 +37,12 @@ index 838d306c6854..f6bc0561b0c6 100644
 -    };
 -  };
 -
+-
    meta = with lib; {
-+    homepage = "https://github.com/celluloid-player/celluloid";
-     description = "Simple GTK frontend for the mpv video player";
-     longDescription = ''
--      GNOME MPV interacts with mpv via the client API exported by libmpv,
--      allowing access to mpv's powerful playback capabilities through an
--      easy-to-use user interface.
-+      Celluloid (formerly GNOME MPV) is a simple GTK+ frontend for mpv.
-+      Celluloid interacts with mpv via the client API exported by libmpv,
-+      allowing access to mpv's powerful playback capabilities.
-     '';
--    homepage = "https://github.com/celluloid-player/celluloid";
-     license = licenses.gpl3Plus;
+-    description = "Find the most beautiful wallpapers for your desktop";
+     homepage = "https://github.com/calo001/fondo";
++    description = "Find the most beautiful wallpapers for your desktop";
+     license = licenses.agpl3Plus;
 -    maintainers = with maintainers; [ ];
 +    maintainers = with maintainers; [ AndersonTorres ];
      platforms = platforms.linux;
