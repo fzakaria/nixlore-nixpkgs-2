@@ -1,39 +1,64 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] subversion_1_10: 1.10.6 -> 1.10.7
-Date: Wed, 12 May 2021 18:26:52 +0000
-Message-ID: <122750.patch.b6ff29c640ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] jhead: 3.04 -> 3.06.0.1
+Date: Wed, 12 May 2021 18:26:53 +0000
+Message-ID: <122750.patch.d3524effbe4c@nixpkgs.nixlore.dev>
 In-Reply-To: <122750@nixpkgs.nixlore.dev>
 References: <122750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/b6ff29c640abe0dcf98975966865f5ed7e2295e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/d3524effbe4c3fc4c628d7f70cc3c9ae4643d3d5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2020-17525.
+Fixes CVE-2020-6624 and CVE-2020-6625.
 
-Release announcement:
-https://lists.apache.org/thread.html/r86eb93bd4e12c126203f61e9bd42f9a3905117842b481d20e15fd61f%40%3Cannounce.subversion.apache.org%3E
-
-(cherry picked from commit b660a15ba8845592942589f4d5d215134d8bd7b2)
+(cherry picked from commit 7050620e332eaf117dca4fd8130ae16a8f942b60)
 ---
- pkgs/applications/version-management/subversion/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/graphics/jhead/default.nix | 25 +++++++------------------
+ 1 file changed, 7 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
-index dffe3fadd74b..c045c9378836 100644
---- a/pkgs/applications/version-management/subversion/default.nix
-+++ b/pkgs/applications/version-management/subversion/default.nix
-@@ -117,8 +117,8 @@ in {
+diff --git a/pkgs/tools/graphics/jhead/default.nix b/pkgs/tools/graphics/jhead/default.nix
+index 19a0e26d9ccf..5d1752576bef 100644
+--- a/pkgs/tools/graphics/jhead/default.nix
++++ b/pkgs/tools/graphics/jhead/default.nix
+@@ -1,31 +1,20 @@
+-{ stdenv, fetchurl, fetchpatch, libjpeg }:
++{ stdenv, fetchFromGitHub, libjpeg }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "jhead";
+-  version = "3.04";
++  version = "3.06.0.1";
+ 
+-  src = fetchurl {
+-    url = "http://www.sentex.net/~mwandel/jhead/${pname}-${version}.tar.gz";
+-    sha256 = "1j831bqw1qpkbchdriwcy3sgzvbagaj45wlc124fs9bc9z7vp2gg";
++  src = fetchFromGitHub {
++    owner = "Matthias-Wandel";
++    repo = "jhead";
++    rev = version;
++    sha256 = "0zgh36486cpcnf7xg6dwf7rhz2h4gpayqvdk8hmrx6y418b2pfyf";
    };
  
-   subversion_1_10 = common {
--    version = "1.10.6";
--    sha256 = "19zc215mhpnm92mlyl5jbv57r5zqp6cavr3s2g9yglp6j4kfgj0q";
-+    version = "1.10.7";
-+    sha256 = "1nhrd8z6c94sc0ryrzpyd98qdn5a5g3x0xv1kdb9da4drrk8y2ww";
-     extraBuildInputs = [ lz4 utf8proc ];
-   };
+-  patches = [
+-    (fetchpatch {
+-      url = "https://sources.debian.org/data/main/j/jhead/1:3.04-2/debian/patches/01_gpsinfo.c";
+-      sha256 = "0r8hdbfrdxip4dwz5wqsv47a29j33cx7w5zx4jdhp5l1ihg003lz";
+-    })
+-  ];
+-
+   buildInputs = [ libjpeg ];
  
+   makeFlags = [ "CPPFLAGS=" "CFLAGS=-O3" "LDFLAGS=" ];
+ 
+-  patchPhase = ''
+-    sed -i '/dpkg-buildflags/d' makefile
+-    substituteInPlace jhead.c \
+-      --replace "jpegtran -trim" "${libjpeg.bin}/bin/jpegtran -trim"
+-  '';
+-
+   installPhase = ''
+     mkdir -p \
+       $out/bin \
