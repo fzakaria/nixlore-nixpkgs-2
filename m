@@ -1,20 +1,19 @@
-From: "Gargron" <Gargron@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mastodon: 3.3.0 -> 3.4.0
-Date: Wed, 12 May 2021 12:40:46 +0000
-Message-ID: <122287.c839738377@nixpkgs.nixlore.dev>
-In-Reply-To: <122287@nixpkgs.nixlore.dev>
-References: <122287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/alsa: added sound.hdaJackRetask option
+Date: Wed, 12 May 2021 12:46:47 +0000
+Message-ID: <122497.c839742943@nixpkgs.nixlore.dev>
+In-Reply-To: <122497@nixpkgs.nixlore.dev>
+References: <122497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122287#issuecomment-839738377
-X-GitHub-Login: Gargron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122497#issuecomment-839742943
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Gargron is it possible to skip this step?:
-> 
-> > 1. Run the pre-deployment database migrations by specifying the SKIP_POST_DEPLOYMENT_MIGRATIONS=true environment variable:
-> >    Non-Docker: SKIP_POST_DEPLOYMENT_MIGRATIONS=true RAILS_ENV=production bundle exec rails db:migrate
+It's not for a specific sound card, there are many guides on the internet about hdajackretask that would not work on NixOS as it requires write access to `/lib`.
 
-You could do all the migrations in a single step. Post-deployment migrations are a zero-downtime measure. If you are okay with temporary errors or some downtime during upgrade, you don’t need it.
+In essence is for all sound cards requring hdajackretask.
+
+Also, why the objection to doing it as a systemd service?
