@@ -1,52 +1,59 @@
-From: "(cdep)illabout" <cdep.illabout@gmail.com>
+From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] haskell-updates: small fixes
-Date: Wed, 12 May 2021 13:53:10 +0000
-Message-ID: <122728.patch.efd291080d09@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] haskell-updates: more fixes for workflow documentation
+Date: Wed, 12 May 2021 13:53:11 +0000
+Message-ID: <122728.patch.532ce05a4e8e@nixpkgs.nixlore.dev>
 In-Reply-To: <122728@nixpkgs.nixlore.dev>
 References: <122728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122728/commits/efd291080d09150c3c13e1cec2643f63043c1b2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122728/commits/532ce05a4e8e131bedb9bfd7145b717bb3066923
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: sterni <sternenseemann@systemli.org>
 ---
- pkgs/development/haskell-modules/HACKING.md | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/haskell-modules/HACKING.md | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/HACKING.md b/pkgs/development/haskell-modules/HACKING.md
-index 2c1f13763284..3f1baa7a4346 100644
+index 3f1baa7a4346..d1779c88fd20 100644
 --- a/pkgs/development/haskell-modules/HACKING.md
 +++ b/pkgs/development/haskell-modules/HACKING.md
-@@ -63,7 +63,7 @@ I will aim to merge this PR **by 2021-TODO-TODO**. If I can merge it earlier, th
- Our workflow is currently described at `pkgs/development/haskell-modules/HACKING.md`.
+@@ -28,7 +28,7 @@ In this section we create the PR for merging `haskell-updates` into `master`.
+ 1.  Update the Stackage Nightly resolver used by Nixpkgs and create a commit:
  
- The short version is this:
--* We regularly update the stackage and hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
- * The community fixes builds of Haskell packages on that branch.
- * We aim at at least one merge of `haskell-updates` into `master` every two weeks.
- * We only do the merge if the `mergeable` job is succeeding on hydra.
-@@ -208,8 +208,9 @@ Here are some additional tips that didn't fit in above.
-     mass-rebuilds on the `haskell-updates` jobset.
+     ```console
+-    $ maintainers/scripts/haskell/update-stackage.sh --do-commit
++    $ ./maintainers/scripts/haskell/update-stackage.sh --do-commit
+     ```
  
- -   Make sure never to update the Hackage package hashes in
--    `pkgs/data/misc/hackage/`, or the pinned Stackage Nightly versions on the
--    release branches (like `release-21.05`).
-+    [`pkgs/data/misc/hackage/`](../../../pkgs/data/misc/hackage/), or the
-+    pinned Stackage Nightly versions on the release branches (like
-+    `release-21.05`).
+ 1.  Update the Hackage package set used by Nixpkgs and create a commit:
+@@ -100,7 +100,7 @@ comment describes which Haskell packages are now failing to build.  It also
+ pings the maintainers so that they know to fix up their packages.
  
-     This means that the
-     [`update-hackage.sh`](../../../maintainers/scripts/haskell/update-hackage.sh)
-@@ -219,7 +220,7 @@ Here are some additional tips that didn't fit in above.
+ It may be helpful to pipe `hydra-report.hs ping-maintainers` into `xclip`
+-(XOrg) or `wl-clip` (Wayland) in order to post on GitHub.
++(XOrg) or `wl-copy` (Wayland) in order to post on GitHub.
  
-     However, changing other files in `./.` and regenerating the package set is encouraged.
-     This can be done with
--    [`regenerated-hackage-packages.sh`](../../../maintainers/scripts/haskell/regenerated-hackage-packages.sh)
-+    [`regenerate-hackage-packages.sh`](../../../maintainers/scripts/haskell/regenerate-hackage-packages.sh)
-     as described above.
+ This build report can be fetched and re-generated for new Hydra evaluations.
+ It may help contributors to try to keep the GitHub comment updated with the
+@@ -139,7 +139,7 @@ $ maintainers/scripts/haskell/hydra-report.hs get-report
+ $ maintainers/scripts/haskell/hydra-report.hs mark-broken-list
+ ```
  
- ## Contributor Workflow
+-This shows a list of packages that reported broken on `x86_64-linux` on Hydra.
++This shows a list of packages that reported a build failure on `x86_64-linux` on Hydra.
+ 
+ Next, run the following command:
+ 
+@@ -198,7 +198,7 @@ Here are some additional tips that didn't fit in above.
+     merging `haskell-updates` into `master`, `master` should occasionally be
+     merged into the `haskell-updates` branch.
+ 
+-    This is especially important after `staging` is merged into `master`, since
++    This is especially important after `staging-next` is merged into `master`, since
+     there is a high chance that this will cause all the Haskell packages to
+     rebuild.
+ 
