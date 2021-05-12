@@ -1,36 +1,21 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "jnetod" <jnetod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] terraform-providers.random: 3.0.0 -> 3.1.0
-Date: Wed, 12 May 2021 15:00:07 +0000
-Message-ID: <122737.patch.743ee177bb08@nixpkgs.nixlore.dev>
-In-Reply-To: <122737@nixpkgs.nixlore.dev>
-References: <122737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terra: 1.0.0pre1175_ef6a75f -> 1.0.0-beta3
+Date: Wed, 12 May 2021 15:01:14 +0000
+Message-ID: <122665.c839844302@nixpkgs.nixlore.dev>
+In-Reply-To: <122665@nixpkgs.nixlore.dev>
+References: <122665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122737/commits/743ee177bb08f3211f2e987be2fea84bc61ad36c
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122665#issuecomment-839844302
+X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I've tried set an environment variable without success.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index acf2619a8864..067ccf307af9 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -849,10 +849,10 @@
-     "owner": "hashicorp",
-     "provider-source-address": "registry.terraform.io/hashicorp/random",
-     "repo": "terraform-provider-random",
--    "rev": "v3.0.0",
--    "sha256": "00dkpcri9ckp0kxwgh3p8175cyd44m8z13cb013pm4mrr61n4wq9",
-+    "rev": "v3.1.0",
-+    "sha256": "1677mia6bbydqa8w50f1y85rynpv9lhg9ar5s6japsr5g78lrcqf",
-     "vendorSha256": null,
--    "version": "3.0.0"
-+    "version": "3.1.0"
-   },
-   "rightscale": {
-     "owner": "terraform-providers",
+I don't know how cmake gets LLVM_INSTALL_PREFIX but terralang expects llvm and clang to be in the same place - not true for nixpkgs.
+
+Check how seylerius do it: https://github.com/terralang/terra/blob/b924f9d043f93ad2cbf2506d2fe0f71ad75cd9cb/default.nix#L35-L38
+
+I could` substituteInPlace` too; cleaner than my patch solution.
