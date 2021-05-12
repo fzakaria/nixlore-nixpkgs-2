@@ -1,72 +1,70 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] python3Packages.jxmlease: init at 1.0.3
-Date: Wed, 12 May 2021 02:56:55 +0000
-Message-ID: <122670.patch.189ed4c10314@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] python3Packages.pyxb: init at 1.2.6
+Date: Wed, 12 May 2021 02:56:56 +0000
+Message-ID: <122670.patch.d0cef156a48b@nixpkgs.nixlore.dev>
 In-Reply-To: <122670@nixpkgs.nixlore.dev>
 References: <122670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122670/commits/189ed4c10314d60e8291c2e1344c11b2e5cfda77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122670/commits/d0cef156a48bc8802aa26ef735923cc22d527bfa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jxmlease/default.nix       | 33 +++++++++++++++++++
+ .../python-modules/pyxb/default.nix           | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/jxmlease/default.nix
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyxb/default.nix
 
-diff --git a/pkgs/development/python-modules/jxmlease/default.nix b/pkgs/development/python-modules/jxmlease/default.nix
+diff --git a/pkgs/development/python-modules/pyxb/default.nix b/pkgs/development/python-modules/pyxb/default.nix
 new file mode 100644
-index 000000000000..727548f21d50
+index 000000000000..3be79736e555
 --- /dev/null
-+++ b/pkgs/development/python-modules/jxmlease/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/pyxb/default.nix
+@@ -0,0 +1,31 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, lxml
 +, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "jxmlease";
-+  version = "1.0.3";
++  pname = "PyXB";
++  version = "1.2.6";
++  format = "setuptools";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "17l3w3ak07p72s8kv8hg0ilxs0kkxjn7bfwnl3g2cw58v1siab31";
++    sha256 = "1d17pyixbfvjyi2lb0cfp0ch8wwdf44mmg3r5pwqhyyqs66z601a";
 +  };
 +
-+  propagatedBuildInputs = [
-+    lxml
++  pythonImportsCheck = [
++    "pyxb"
 +  ];
 +
-+  checkPhase = ''
-+    runHook preCheck
-+    ${python.interpreter} -m unittest discover -v
-+    runHook postCheck
-+  '';
++  # tests don't complete
++  # https://github.com/pabigot/pyxb/issues/130
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Converts between XML and intelligent Python data structures";
-+    homepage = "https://github.com/Juniper/jxmlease";
-+    license = licenses.mit;
++    description = "Python XML Schema Bindings";
++    homepage = "https://github.com/pabigot/pyxb";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0e865ec85c08..cda892eead5b 100644
+index cda892eead5b..c8680542974a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3583,6 +3583,8 @@ in {
+@@ -6887,6 +6887,8 @@ in {
  
-   jwcrypto = callPackage ../development/python-modules/jwcrypto { };
+   pyx = callPackage ../development/python-modules/pyx { };
  
-+  jxmlease = callPackage ../development/python-modules/jxmlease { };
++  pyxb = callPackage ../development/python-modules/pyxb { };
 +
-   k5test = callPackage ../development/python-modules/k5test {
-     inherit (pkgs) krb5Full findutils which;
-   };
+   pyxbe = callPackage ../development/python-modules/pyxbe { };
+ 
+   pyxdg = callPackage ../development/python-modules/pyxdg { };
