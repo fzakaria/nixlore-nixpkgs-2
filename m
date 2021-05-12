@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dlesl" <dlesl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atinout: fix darwin build
-Date: Wed, 12 May 2021 15:44:57 +0000
-Message-ID: <122634.rc631162851@nixpkgs.nixlore.dev>
-In-Reply-To: <122634.patch.23f0506b4256@nixpkgs.nixlore.dev>
-References: <122634@nixpkgs.nixlore.dev> <122634.patch.23f0506b4256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildRebar3: use `rebar3 bare compile`
+Date: Wed, 12 May 2021 15:45:29 +0000
+Message-ID: <122633.rc631163235@nixpkgs.nixlore.dev>
+In-Reply-To: <122633.rc630603317@nixpkgs.nixlore.dev>
+References: <122633@nixpkgs.nixlore.dev> <122633.rc630603317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122634#discussion_r631162851
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122633#discussion_r631163235
+X-GitHub-Login: dlesl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/atinout/default.nix b/pkgs/tools/networking/atinout/default.nix
-> @@ -4,8 +4,8 @@ stdenv.mkDerivation rec {
->    name = "atinout-${version}";
->    version = "0.9.2-alpha";
->  
-> -  NIX_CFLAGS_COMPILE = "-Werror=implicit-fallthrough=0";
-> -  LANG = "C.UTF-8";
-> +  NIX_CFLAGS_COMPILE = lib.optionalString (!stdenv.cc.isClang) "-Werror=implicit-fallthrough=0";
-> +  LANG = if stdenv.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+> diff --git a/pkgs/development/beam-modules/build-rebar3.nix b/pkgs/development/beam-modules/build-rebar3.nix
+> @@ -52,29 +49,19 @@ let
+> [...]
+>        runHook preInstall
+>        mkdir -p "$out/lib/erlang/lib/${name}-${version}"
+>        for reldir in src ebin priv include; do
+> -        fd="_build/default/lib/${name}/$reldir"
+> -        [ -d "$fd" ] || continue
+> -        cp -Hrt "$out/lib/erlang/lib/${name}-${version}" "$fd"
+> -        success=1
+> +        [ -d "$reldir" ] || continue
 
-```suggestion
-  LC_LANG = if stdenv.isDarwin then "en_US.UTF-8" else "C.UTF-8";
-```
-Maybe that works
+Hi, yes you've got this exactly right. AFAIK the only documentation for `rebar3 bare compile` is the source code, there's a parameter called `outdir` but it defaults to the working directory.
