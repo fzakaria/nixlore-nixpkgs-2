@@ -1,27 +1,18 @@
-From: "dlesl" <dlesl@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildRebar3: use `rebar3 bare compile`
-Date: Wed, 12 May 2021 16:41:16 +0000
-Message-ID: <122633.rc631216664@nixpkgs.nixlore.dev>
-In-Reply-To: <122633.rc630560766@nixpkgs.nixlore.dev>
-References: <122633@nixpkgs.nixlore.dev> <122633.rc630560766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ErlangR24: init at 24.0
+Date: Wed, 12 May 2021 16:42:25 +0000
+Message-ID: <122723.c839930871@nixpkgs.nixlore.dev>
+In-Reply-To: <122723@nixpkgs.nixlore.dev>
+References: <122723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122633#discussion_r631216664
-X-GitHub-Login: dlesl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122723#issuecomment-839930871
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/build-rebar3.nix b/pkgs/development/beam-modules/build-rebar3.nix
-> @@ -52,29 +49,19 @@ let
-> [...]
-> -      runHook postConfigure
-> -    '';
-> -
->      buildPhase = ''
->        runHook preBuild
-> -      HOME=. rebar3 compile
-> -      ${if compilePorts then ''
-> -        HOME=. rebar3 pc compile
-
-Fortunately it looks like `rebar3 bare compile` still triggers the `provider_hooks`! I tested a few different nif-containing packages below (some use `pc`, others like `katipo` and `jiffy` have their own custom compilation) and it all seems to work, I'm quite surprised actually. So I think we can drop `compilePorts`, at this stage I think if we encounter any packages for which it doesn't work, the best approach would be to fix those specific packages
+on my box I applied the config change they sugggested
+`    configureFlags = [ "--disable-parallel-configure" ];`
+but it seems to not be able to find ssl regardless
+`configure: WARNING: No (usable) OpenSSL found, skipping ssl, ssh and crypto applications`
