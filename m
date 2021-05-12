@@ -1,12 +1,12 @@
 From: "ydlr" <ydlr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] restore buildMix and its bootstrapper
-Date: Wed, 12 May 2021 14:15:01 +0000
-Message-ID: <122374.rc631081992@nixpkgs.nixlore.dev>
+Date: Wed, 12 May 2021 14:18:03 +0000
+Message-ID: <122374.rc631084790@nixpkgs.nixlore.dev>
 In-Reply-To: <122374.rc630626566@nixpkgs.nixlore.dev>
 References: <122374@nixpkgs.nixlore.dev> <122374.rc630626566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122374#discussion_r631081992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122374#discussion_r631084790
 X-GitHub-Login: ydlr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      mkdir -p _build/$MIX_ENV/lib
 
-It appears that mix does use ERL_LIBS at compile time. Here is what I've found from trial and error:
+After doing it the hard way, I confirmed the easy way: https://github.com/elixir-lang/elixir/blob/78732f428f78f0031ac4e2c6c144f409e4da1d64/lib/mix/lib/mix/tasks/deps.compile.ex#L310
 
-* Running `mix compile --no-deps-check` in an environment without the dependencies in ERL_LIBS fails with an error.
-* Running `mix compile --no-deps-check` in an environment with the dependencies in ERL_LIBS will compile.
-* Running `mix compile` without `--no-deps-check` will always fail if dependencies are not in _build/$MIX_ENV/lib
+Mix does use ERL_LIBS when compiling. And has for about 6 years: https://github.com/elixir-lang/elixir/commit/c7e9e4f304264c8fc47b799d672a4b0b6fadd7b9
+
+I think we can completely remove the configurePhase.
