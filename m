@@ -1,114 +1,72 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] python3Packages.ansible-base: init at 2.10.9
-Date: Wed, 12 May 2021 02:56:54 +0000
-Message-ID: <122670.patch.7c722dc5cde9@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] python3Packages.jxmlease: init at 1.0.3
+Date: Wed, 12 May 2021 02:56:55 +0000
+Message-ID: <122670.patch.189ed4c10314@nixpkgs.nixlore.dev>
 In-Reply-To: <122670@nixpkgs.nixlore.dev>
 References: <122670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122670/commits/7c722dc5cde91db4b0a4f4759a3ecb093b994866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122670/commits/189ed4c10314d60e8291c2e1344c11b2e5cfda77
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ansible/base.nix           | 75 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 77 insertions(+)
- create mode 100644 pkgs/development/python-modules/ansible/base.nix
+ .../python-modules/jxmlease/default.nix       | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jxmlease/default.nix
 
-diff --git a/pkgs/development/python-modules/ansible/base.nix b/pkgs/development/python-modules/ansible/base.nix
+diff --git a/pkgs/development/python-modules/jxmlease/default.nix b/pkgs/development/python-modules/jxmlease/default.nix
 new file mode 100644
-index 000000000000..73785a748174
+index 000000000000..727548f21d50
 --- /dev/null
-+++ b/pkgs/development/python-modules/ansible/base.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/development/python-modules/jxmlease/default.nix
+@@ -0,0 +1,33 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, installShellFiles
-+, cryptography
-+, jinja2
-+, junit-xml
 +, lxml
-+, ncclient
-+, packaging
-+, paramiko
-+, pexpect
-+, psutil
-+, pycrypto
-+, pyyaml
-+, requests
-+, scp
-+, windowsSupport ? false, pywinrm
-+, xmltodict
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ansible-base";
-+  version = "2.10.9";
++  pname = "jxmlease";
++  version = "1.0.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0l91bwbavjnaqsnb4c6f17xl7r0cvglz3rxqfs63aagw10z5sqq4";
++    sha256 = "17l3w3ak07p72s8kv8hg0ilxs0kkxjn7bfwnl3g2cw58v1siab31";
 +  };
 +
-+  # ansible_connection is already wrapped, so don't pass it through
-+  # the python interpreter again, as it would break execution of
-+  # connection plugins.
-+  postPatch = ''
-+    substituteInPlace lib/ansible/executor/task_executor.py \
-+      --replace "[python," "["
-+  '';
-+
-+  nativeBuildInputs = [
-+    installShellFiles
++  propagatedBuildInputs = [
++    lxml
 +  ];
 +
-+  propagatedBuildInputs = [
-+    # from requirements.txt
-+    cryptography
-+    jinja2
-+    packaging
-+    pyyaml
-+    # optional dependencies
-+    junit-xml
-+    lxml
-+    ncclient
-+    paramiko
-+    pexpect
-+    psutil
-+    pycrypto
-+    requests
-+    scp
-+    xmltodict
-+  ] ++ lib.optional windowsSupport pywinrm;
-+
-+  postInstall = ''
-+    installManPage docs/man/man1/*.1
++  checkPhase = ''
++    runHook preCheck
++    ${python.interpreter} -m unittest discover -v
++    runHook postCheck
 +  '';
 +
-+  # internal import errors, missing dependencies
-+  doCheck = false;
-+
 +  meta = with lib; {
-+    description = "Radically simple IT automation";
-+    homepage = "https://www.ansible.com";
-+    license = licenses.gpl3Plus;
++    description = "Converts between XML and intelligent Python data structures";
++    homepage = "https://github.com/Juniper/jxmlease";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ddb470a35d7f..0e865ec85c08 100644
+index 0e865ec85c08..cda892eead5b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -411,6 +411,8 @@ in {
+@@ -3583,6 +3583,8 @@ in {
  
-   ansible = callPackage ../development/python-modules/ansible { };
+   jwcrypto = callPackage ../development/python-modules/jwcrypto { };
  
-+  ansible-base = callPackage ../development/python-modules/ansible/base.nix { };
++  jxmlease = callPackage ../development/python-modules/jxmlease { };
 +
-   ansible-kernel = callPackage ../development/python-modules/ansible-kernel { };
- 
-   ansible-lint = callPackage ../development/python-modules/ansible-lint { };
+   k5test = callPackage ../development/python-modules/k5test {
+     inherit (pkgs) krb5Full findutils which;
+   };
