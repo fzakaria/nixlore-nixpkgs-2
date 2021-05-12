@@ -1,10 +1,12 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anydesk: Add minizip as buildInputs
-Date: Wed, 12 May 2021 12:24:44 +0000
-Message-ID: <122713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anydesk: Add minizip as buildInputs
+Date: Wed, 12 May 2021 12:24:45 +0000
+Message-ID: <122713.patch.306d756ea9ec@nixpkgs.nixlore.dev>
+In-Reply-To: <122713@nixpkgs.nixlore.dev>
+References: <122713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122713/commits/306d756ea9ecc0edb8b74d01da4e107dba0a8c50
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,20 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 The anydesk links to minizip now; fix runtime error.
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122713
-base-commit: 79eb39fed91a655d9fda9876b1f1412d4c0c5208
+ pkgs/applications/networking/remote/anydesk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/anydesk/default.nix b/pkgs/applications/networking/remote/anydesk/default.nix
+index 0e779d6654ec..4a741ab2b165 100644
+--- a/pkgs/applications/networking/remote/anydesk/default.nix
++++ b/pkgs/applications/networking/remote/anydesk/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, makeWrapper, makeDesktopItem, genericUpdater, writeShellScript
+-, atk, cairo, gdk-pixbuf, glib, gnome2, gtk2, libGLU, libGL, pango, xorg
++, atk, cairo, gdk-pixbuf, glib, gnome2, gtk2, libGLU, libGL, pango, xorg, minizip
+ , lsb-release, freetype, fontconfig, polkit, polkit_gnome
+ , pulseaudio }:
+ 
+@@ -43,8 +43,8 @@ in stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     atk cairo gdk-pixbuf glib gtk2 stdenv.cc.cc pango
+-    gnome2.gtkglext libGLU libGL freetype fontconfig
+-    polkit polkit_gnome pulseaudio
++    gnome2.gtkglext libGLU libGL minizip freetype
++    fontconfig polkit polkit_gnome pulseaudio
+   ] ++ (with xorg; [
+     libxcb libxkbfile libX11 libXdamage libXext libXfixes libXi libXmu
+     libXrandr libXtst libXt libICE libSM libXrender
