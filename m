@@ -1,26 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marwaita: 9.1 -> 9.2
-Date: Wed, 12 May 2021 15:32:57 +0000
-Message-ID: <122739.rc631151528@nixpkgs.nixlore.dev>
-In-Reply-To: <122739.patch.8eb8191866af@nixpkgs.nixlore.dev>
-References: <122739@nixpkgs.nixlore.dev> <122739.patch.8eb8191866af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exoscale-cli: 1.28.0 -> 1.29.0
+Date: Wed, 12 May 2021 15:33:36 +0000
+Message-ID: <122722.merged.1620833616@nixpkgs.nixlore.dev>
+In-Reply-To: <122722@nixpkgs.nixlore.dev>
+References: <122722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122739#discussion_r631151528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122722
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/marwaita/default.nix b/pkgs/data/themes/marwaita/default.nix
-> @@ -8,7 +8,7 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "marwaita";
-> -  version = "9.1";
-> +  version = "9.2";
->  
->    src = fetchFromGitHub {
->      owner = "darkomarko42";
-
-Missing hash update.
+Merged into master as f0469663b8f3b5e5ae56c85a4c3cdf4ab16e0823.
