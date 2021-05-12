@@ -1,34 +1,29 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "ydlr" <ydlr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottom: add missing dependencies when on darwin
-Date: Wed, 12 May 2021 01:53:22 +0000
-Message-ID: <122508.c839372316@nixpkgs.nixlore.dev>
-In-Reply-To: <122508@nixpkgs.nixlore.dev>
-References: <122508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] restore buildMix and its bootstrapper
+Date: Wed, 12 May 2021 01:58:49 +0000
+Message-ID: <122374.rc630664836@nixpkgs.nixlore.dev>
+In-Reply-To: <122374.rc630626566@nixpkgs.nixlore.dev>
+References: <122374@nixpkgs.nixlore.dev> <122374.rc630626566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122508#issuecomment-839372316
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122374#discussion_r630664836
+X-GitHub-Login: ydlr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> here are the logs
-> 
-> ```
-> error: linking with `/nix/store/47vpv5i10dwfg1cf5wca1k40f982g5fm-clang-wrapper-7.1.0/bin/cc` failed: exit
->   |
->   = note: "/nix/store/47vpv5i10dwfg1cf5wca1k40f982g5fm-clang-wrapper-7.1.0/bin/cc" "-m64" "-arch" "x86_64"
->   = note: ld: framework not found Foundation
->           clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
-> 
-> 
-> error: aborting due to previous error
-> 
-> error: could not compile `sysinfo`
-> ```
-> 
-> sorry that this is so step by step.
-> Ping me when it's good to test again.
-> Hopefully that should be the last one.
+> diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +
+> +    buildInputs = buildInputs ++ [ elixir hex ];
+> +    propagatedBuildInputs = propagatedBuildInputs ++ beamDeps;
+> +
+> +    configurePhase = attrs.configurePhase or ''
+> +      runHook preConfigure
+> +
+> +      mkdir -p _build/$MIX_ENV/lib
 
-Added `Foundation`.
+My understanding is the compiled modules use $ERL_LIBS to find imports at runtime, but mix does not. Mix expects everything to be in the _build directory.
+
+Maybe everything worked without the configurePhase because the dependencies weren't actually required to build the project. You still want to list them so they will be installed and added to ERL_LIBS, which will be needed at runtime.
