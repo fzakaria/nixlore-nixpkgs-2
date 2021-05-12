@@ -1,45 +1,48 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] libmodsecurity: 3.0.3 -> 3.0.4
-Date: Wed, 12 May 2021 18:26:56 +0000
-Message-ID: <122750.patch.5311789af040@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] awstats: 7.7.0 -> 7.8.0
+Date: Wed, 12 May 2021 18:26:57 +0000
+Message-ID: <122750.patch.a9ac9c8dcf39@nixpkgs.nixlore.dev>
 In-Reply-To: <122750@nixpkgs.nixlore.dev>
 References: <122750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/5311789af040b146ce1cac68dad4afc4e2d885be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/a9ac9c8dcf39a660442f5a90c49993feb919660b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2019-19889.
+Fixes CVE-2020-29600.
 
-Release notes:
-https://github.com/SpiderLabs/ModSecurity/releases/tag/v3.0.4
-
-(cherry picked from commit 7a07dc0a07bd98f97d83453cec2bb0bf448d6f77)
+(cherry picked from commit c2834fd6dd1cf3a8e8eaf90b5d865e0911a92b45)
 ---
- pkgs/tools/security/libmodsecurity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/system/awstats/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/libmodsecurity/default.nix b/pkgs/tools/security/libmodsecurity/default.nix
-index 01e9a3847920..3a347d02ef52 100644
---- a/pkgs/tools/security/libmodsecurity/default.nix
-+++ b/pkgs/tools/security/libmodsecurity/default.nix
-@@ -4,14 +4,14 @@
+diff --git a/pkgs/tools/system/awstats/default.nix b/pkgs/tools/system/awstats/default.nix
+index 9da6ac59f3de..95f0ee00bbfe 100644
+--- a/pkgs/tools/system/awstats/default.nix
++++ b/pkgs/tools/system/awstats/default.nix
+@@ -2,11 +2,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "libmodsecurity";
--  version = "3.0.3";
-+  version = "3.0.4";
+ perlPackages.buildPerlPackage rec {
+   pname = "awstats";
+-  version = "7.7";
++  version = "7.8";
  
-   src = fetchFromGitHub {
-     owner = "SpiderLabs";
-     repo = "ModSecurity";
-     fetchSubmodules = true;
-     rev = "v${version}";
--    sha256 = "00g2407g2679zv73q67zd50z0f1g1ij734ssv2pp77z4chn5dzib";
-+    sha256 = "07vry10cdll94sp652hwapn0ppjv3mb7n2s781yhy7hssap6f2vp";
+   src = fetchurl {
+     url = "mirror://sourceforge/awstats/${pname}-${version}.tar.gz";
+-    sha256 = "0z3p77jnpjilajs9yv87r8xla2x1gjqlvrhpbgbh5ih73386v3j2";
++    sha256 = "1f6l0hd01jmz7hpg0py8qixxiq50n8gl37iypayskxmy05z8craa";
    };
  
-   nativeBuildInputs = [ autoreconfHook pkgconfig doxygen ];
+   postPatch = ''
+@@ -54,7 +54,7 @@ perlPackages.buildPerlPackage rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Real-time logfile analyzer to get advanced statistics";
+-    homepage = "http://awstats.org";
++    homepage = "https://awstats.org";
+     license = licenses.gpl3Plus;
+     platforms = platforms.unix;
+   };
