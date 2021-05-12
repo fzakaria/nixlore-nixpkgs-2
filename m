@@ -1,31 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Quick patches
-Date: Wed, 12 May 2021 03:20:37 +0000
-Message-ID: <122578.rc630696992@nixpkgs.nixlore.dev>
-In-Reply-To: <122578.rc630280369@nixpkgs.nixlore.dev>
-References: <122578@nixpkgs.nixlore.dev> <122578.rc630280369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] treewide: Some LLVM / bootstrapping / cross cleanups especially for consistency
+Date: Wed, 12 May 2021 03:32:24 +0000
+Message-ID: <122655.c839406470@nixpkgs.nixlore.dev>
+In-Reply-To: <122655@nixpkgs.nixlore.dev>
+References: <122655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122578#discussion_r630696992
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122655#issuecomment-839406470
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs-modes/sunrise-commander/default.nix b/pkgs/applications/editors/emacs-modes/sunrise-commander/default.nix
-> @@ -1,30 +1,42 @@
-> [...]
-> +, emacs
-> +}:
->  
-> -stdenv.mkDerivation {
-> -  name = "sunrise-commander-6r435";
-> +stdenv.mkDerivation rec {
-> +  pname = "sunrise-commander";
-> +  version = "0.0.0-unstable=2021-04-23";
-
-@adisbladis are you talking about the old format?
-
-How is this versioning obtained?
-
-On the other hand, Sunrise Commander is not on MELPA, and its Github page has no release, only the raw tree.
+I'm going to merge this as it's should be all churn no risk, and I am nervous about making the cut-off.
