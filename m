@@ -1,51 +1,38 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] libmspack: 0.7.1alpha -> 0.10.1alpha
-Date: Wed, 12 May 2021 19:45:38 +0000
-Message-ID: <122758.patch.29d29d0f03ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] spamassassin: 3.4.4 -> 3.4.5
+Date: Wed, 12 May 2021 19:45:39 +0000
+Message-ID: <122758.patch.fb4824563e5b@nixpkgs.nixlore.dev>
 In-Reply-To: <122758@nixpkgs.nixlore.dev>
 References: <122758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/29d29d0f03ab20179f3b6fb96117c22bdb6addf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/fb4824563e5b7fdbb40914d04811e6d74829907c
 X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2019-1010305, CVE-2018-18586, CVE-2018-18585 and
-CVE-2018-18584.
-
-(cherry picked from commit d945ac0367b517e0dc0d7976bba3a4b239c6aa2b)
+Fixes: CVE-2020-1946
+(cherry picked from commit 50850a2e3acbb03d48db387c72fb2490d99b5526)
 ---
- pkgs/development/libraries/libmspack/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/servers/mail/spamassassin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libmspack/default.nix b/pkgs/development/libraries/libmspack/default.nix
-index 70fdd7e913ed..35f68b890abd 100644
---- a/pkgs/development/libraries/libmspack/default.nix
-+++ b/pkgs/development/libraries/libmspack/default.nix
-@@ -1,17 +1,18 @@
--{stdenv, fetchurl}:
-+{ stdenv, lib, fetchurl }:
+diff --git a/pkgs/servers/mail/spamassassin/default.nix b/pkgs/servers/mail/spamassassin/default.nix
+index afdd2ea860d3..b1baaa9d1606 100644
+--- a/pkgs/servers/mail/spamassassin/default.nix
++++ b/pkgs/servers/mail/spamassassin/default.nix
+@@ -2,11 +2,11 @@
  
- stdenv.mkDerivation rec {
--  name = "libmspack-0.7.1alpha";
-+  pname = "libmspack";
-+  version = "0.10.1alpha";
+ perlPackages.buildPerlPackage rec {
+   pname = "SpamAssassin";
+-  version = "3.4.4";
++  version = "3.4.5";
  
    src = fetchurl {
--    url = "https://www.cabextract.org.uk/libmspack/${name}.tar.gz";
--    sha256 = "0zn4vwzk5ankgd0l88cipan19pzbzv0sm3fba17lvqwka3dp1acp";
-+    url = "https://www.cabextract.org.uk/libmspack/${pname}-${version}.tar.gz";
-+    sha256 = "13janaqsvm7aqc4agjgd4819pbgqv50j88bh5kci1z70wvg65j5s";
+     url = "mirror://apache/spamassassin/source/Mail-${pname}-${version}.tar.bz2";
+-    sha256 = "0ga5mi2nv2v91kakk9xakkg71rnxnddlzv76ca13vfyd4jgcfasf";
++    sha256 = "0qsl18p2swdbq4zizvs9ahl2bkilpcyzq817lk16jj5g4rqzivb7";
    };
  
-   meta = {
-     description = "A de/compression library for various Microsoft formats";
-     homepage = "https://www.cabextract.org.uk/libmspack";
--    license = stdenv.lib.licenses.lgpl2;
--    platforms = stdenv.lib.platforms.unix;
-+    license = lib.licenses.lgpl2Only;
-+    platforms = lib.platforms.unix;
-   };
- }
+   buildInputs = [ makeWrapper ] ++ (with perlPackages; [
