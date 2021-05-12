@@ -1,15 +1,17 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapnik: fix missing proj and libxml2 support
-Date: Wed, 12 May 2021 07:44:20 +0000
-Message-ID: <122610.c839543766@nixpkgs.nixlore.dev>
-In-Reply-To: <122610@nixpkgs.nixlore.dev>
-References: <122610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wireguard-tools: 1.0.20210315 -> 1.0.20210424, linuxPackages.wireguard: 1.0.20210219 -> 1.0.20210424
+Date: Wed, 12 May 2021 07:46:37 +0000
+Message-ID: <122638.r657564833@nixpkgs.nixlore.dev>
+In-Reply-To: <122638@nixpkgs.nixlore.dev>
+References: <122638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122610#issuecomment-839543766
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122638#pullrequestreview-657564833
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for those fixes and considerate information!
+Approved.
+
+Reviewed-by: d-xo <d-xo@users.noreply.github.com>
