@@ -1,17 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php80Extensions.apcu_bc: mark as broken
-Date: Wed, 12 May 2021 08:30:36 +0000
-Message-ID: <122692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php80Extensions.apcu_bc: mark as broken
+Date: Wed, 12 May 2021 08:30:37 +0000
+Message-ID: <122692.patch.2fe7087430f4@nixpkgs.nixlore.dev>
+In-Reply-To: <122692@nixpkgs.nixlore.dev>
+References: <122692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122692/commits/2fe7087430f4216e233c0a0f6a33454b74fa906a
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 ZHF #122042
 Failing Hydra build: https://hydra.nixos.org/build/142591498
@@ -28,21 +27,17 @@ the package after that.
 
 [1] https://pecl.php.net/package/apcu_bc
 [2] https://www.php.net/manual/en/book.apcu.php
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122692
-base-commit: 5c57c26a7efea1e792e4893288728fe75aa1705b
+ pkgs/development/php-packages/apcu_bc/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/php-packages/apcu_bc/default.nix b/pkgs/development/php-packages/apcu_bc/default.nix
+index 132a25a2df4c..a9c34a8d778f 100644
+--- a/pkgs/development/php-packages/apcu_bc/default.nix
++++ b/pkgs/development/php-packages/apcu_bc/default.nix
+@@ -15,4 +15,5 @@ buildPecl {
+   '';
+ 
+   meta.maintainers = lib.teams.php.members;
++  meta.broken = lib.versionAtLeast php.version "8";
+ }
