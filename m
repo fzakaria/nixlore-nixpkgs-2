@@ -1,32 +1,35 @@
-From: "legendofmiracles" <legendofmiracles@protonmail.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam-tui: adds missing runtime dependencies
-Date: Wed, 12 May 2021 20:32:31 +0000
-Message-ID: <122765.patch.65380bc3389f@nixpkgs.nixlore.dev>
-In-Reply-To: <122765@nixpkgs.nixlore.dev>
-References: <122765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitwarden-cli: set meta.mainProgram
+Date: Wed, 12 May 2021 20:33:53 +0000
+Message-ID: <122766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122765/commits/65380bc3389f6749acdc362d3f52445bf74bc32b
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122766
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/steam-tui/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/steam-tui/default.nix b/pkgs/games/steam-tui/default.nix
-index 219bac701dc5..968f529421d6 100644
---- a/pkgs/games/steam-tui/default.nix
-+++ b/pkgs/games/steam-tui/default.nix
-@@ -28,7 +28,8 @@ rustPlatform.buildRustPackage rec {
-     mv $out/bin/steam-tui $out/bin/.steam-tui-unwrapped
-     cat > $out/bin/steam-tui <<EOF
-     #!${runtimeShell}
--    exec steam-run $out/bin/.steam-tui-unwrapped '$@'
-+    export PATH=${steamcmd}/bin:\$PATH
-+    exec ${steam-run-native}/bin/steam-run $out/bin/.steam-tui-unwrapped '\$@'
-     EOF
-     chmod +x $out/bin/steam-tui
-   '';
+Allows running `nix run nixpkgs#bitwarden-cli`.
+
+I'm not sure why the previous version used `overrideDerivation`, but given that it is written in the manual to avoid using it for `nixpkgs`, and that `override` seems to work fine I changed it.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122766
+base-commit: 1299c42d88a220f887db3ca435dd6cbafdbca323
