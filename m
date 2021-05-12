@@ -1,35 +1,41 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aisleriot: changed updateScript
-Date: Wed, 12 May 2021 11:02:58 +0000
-Message-ID: <122701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aisleriot: changed updateScript
+Date: Wed, 12 May 2021 11:02:59 +0000
+Message-ID: <122701.patch.424a3e8b3c45@nixpkgs.nixlore.dev>
+In-Reply-To: <122701@nixpkgs.nixlore.dev>
+References: <122701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122701/commits/424a3e8b3c4590f1c32e15e63f8980f94f254552
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Changed update script as requested here: https://github.com/NixOS/nixpkgs/pull/122640#issuecomment-839664414
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @jtojnar
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122701
-base-commit: 9fdac85f66fb079d4d71e654efcfa5818cfa5444
+ pkgs/desktops/gnome/games/aisleriot/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/games/aisleriot/default.nix b/pkgs/desktops/gnome/games/aisleriot/default.nix
+index 16dc9d6509b9..bdd7c9cc1a32 100644
+--- a/pkgs/desktops/gnome/games/aisleriot/default.nix
++++ b/pkgs/desktops/gnome/games/aisleriot/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv
+ , fetchFromGitLab
++, nix-update-script
+ , pkg-config
+-, gnome
+ , itstool
+ , gtk3
+ , wrapGAppsHook
+@@ -61,8 +61,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   passthru = {
+-    updateScript = gnome.updateScript {
+-      packageName = pname;
++    updateScript = nix-update-script {
+       attrPath = "gnome.${pname}";
+     };
+   };
