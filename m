@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] natron: 2.3.15 -> 2.4.0
-Date: Wed, 12 May 2021 12:53:41 +0000
-Message-ID: <121212.c839747818@nixpkgs.nixlore.dev>
-In-Reply-To: <121212@nixpkgs.nixlore.dev>
-References: <121212@nixpkgs.nixlore.dev>
+Subject: Re: Bring the Haskell documentation back into nixpkgs
+Date: Wed, 12 May 2021 13:55:31 +0000
+Message-ID: <121403.c839793018@nixpkgs.nixlore.dev>
+In-Reply-To: <121403@nixpkgs.nixlore.dev>
+References: <121403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121212#issuecomment-839747818
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121403#issuecomment-839793018
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vojta001 please fix the build failure on arm64
+I sent a PR for documenting the haskell maintainer workflow in nixpkgs in #122728.
