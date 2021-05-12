@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "billksun" <billksun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-docs: 0.12.1 -> 0.13.0
-Date: Wed, 12 May 2021 05:25:01 +0000
-Message-ID: <121770.merged.1620797101@nixpkgs.nixlore.dev>
-In-Reply-To: <121770@nixpkgs.nixlore.dev>
-References: <121770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chrysalis: 0.7.9 -> 0.8.4
+Date: Wed, 12 May 2021 06:33:27 +0000
+Message-ID: <121753.c839500672@nixpkgs.nixlore.dev>
+In-Reply-To: <121753@nixpkgs.nixlore.dev>
+References: <121753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121770
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121753#issuecomment-839500672
+X-GitHub-Login: billksun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d34e5f6425c11dc3eebdd26670e41aa284124edd.
+@herrwiese, can you take a look? This should be a quick review.
