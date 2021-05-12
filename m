@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "arijoon" <arijoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 1.3.1 -> 1.4.0
-Date: Wed, 12 May 2021 08:41:54 +0000
-Message-ID: <122571.merged.1620808914@nixpkgs.nixlore.dev>
-In-Reply-To: <122571@nixpkgs.nixlore.dev>
-References: <122571@nixpkgs.nixlore.dev>
+Subject: Re: `solc` package fails during testing phase post build
+Date: Wed, 12 May 2021 08:48:00 +0000
+Message-ID: <122568.c839590566@nixpkgs.nixlore.dev>
+In-Reply-To: <122568@nixpkgs.nixlore.dev>
+References: <122568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122571
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122568#issuecomment-839590566
+X-GitHub-Login: arijoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f69514445e77932529a4f9b131ade51ba460ea4.
+Is it possible to skip experimental tests during the post compilation check? as this is currently failing the entire build and therefore the package cannot be installed
