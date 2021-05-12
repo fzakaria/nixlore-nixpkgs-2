@@ -1,39 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ted: move pkg-config to nativeBuildInputs
-Date: Wed, 12 May 2021 06:44:22 +0000
-Message-ID: <122679.c839507945@nixpkgs.nixlore.dev>
-In-Reply-To: <122679@nixpkgs.nixlore.dev>
-References: <122679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.connexion: 2.4.0 -> 2.7.0
+Date: Wed, 12 May 2021 06:46:42 +0000
+Message-ID: <122629.merged.1620802002@nixpkgs.nixlore.dev>
+In-Reply-To: <122629@nixpkgs.nixlore.dev>
+References: <122629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122679#issuecomment-839507945
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122629
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122679` at a9a9d51f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- ted
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/typesetting/ted/default.nix:79:5:
-```
-   |
-79 |     license     = licenses.gpl2;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 122679` at a9a9d51f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- ted
+Merged into master as 1a2c4384f26ecd97b6aee8cf9cbdbd4602e43bc1.
