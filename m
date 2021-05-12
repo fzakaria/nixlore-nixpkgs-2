@@ -1,47 +1,41 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] bundix: 2.5.0 -> 2.5.1 (#118220)
-Date: Wed, 12 May 2021 19:46:18 +0000
-Message-ID: <122758.patch.da7f4c484252@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] chromiumBeta,chromiumDev: Mark as broken
+Date: Wed, 12 May 2021 19:46:19 +0000
+Message-ID: <122758.patch.607d7b5df526@nixpkgs.nixlore.dev>
 In-Reply-To: <122758@nixpkgs.nixlore.dev>
 References: <122758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/da7f4c4842520167f65c20ad75ecdbd14e27ae91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/607d7b5df5260862430042927d788b94bf74fb20
 X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* bundix: add final newline patch
+The builds currently fail with (should work with LLVM 12 [0]):
+../../base/check.h:88:3: error: 'nomerge' attribute cannot be applied to a declaration
+  NOMERGE ~CheckError();
+  ^       ~
+../../base/compiler_specific.h:344:19: note: expanded from macro 'NOMERGE'
+#define NOMERGE [[clang::nomerge]]
+                  ^
+1 error generated.
 
-(cherry picked from commit 0ebfeaeca15e58909aa91237489beadb277b2349)
+[0]: https://github.com/llvm/llvm-project/commit/fb0f7288051eb2745bb9211306f53ff9aa6f73e2
 
-* bundix: 2.5.0 -> 2.5.1
-
-(cherry picked from commit eaba4b04af54414f16c206f4dee72887c99d0a9e)
-
-Co-authored-by: zowoq <59103226+zowoq@users.noreply.github.com>
+(cherry picked from commit 5e42fea124a2882cd6ac5e27c9827bdf97c29282)
 ---
- pkgs/development/ruby-modules/bundix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/chromium/browser.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/ruby-modules/bundix/default.nix b/pkgs/development/ruby-modules/bundix/default.nix
-index 34114ad9a4f1..58af7b7c8d60 100644
---- a/pkgs/development/ruby-modules/bundix/default.nix
-+++ b/pkgs/development/ruby-modules/bundix/default.nix
-@@ -6,13 +6,13 @@ buildRubyGem rec {
- 
-   name = "${gemName}-${version}";
-   gemName = "bundix";
--  version = "2.5.0";
-+  version = "2.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "bundix";
-     rev = version;
--    sha256 = "05y8sy6v9km1dwvpjzkjxpfzv95g6yzac1b5blac2f1r2kw167p8";
-+    sha256 = "sha256-iMp6Yj7TSWDqge3Lw855/igOWdTIuFH1LGeIN/cpq7U=";
+diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
+index b9a42e825f31..1470a2e19f55 100644
+--- a/pkgs/applications/networking/browsers/chromium/browser.nix
++++ b/pkgs/applications/networking/browsers/chromium/browser.nix
+@@ -89,5 +89,6 @@ mkChromiumDerivation (base: rec {
+       then ["aarch64-linux" "x86_64-linux"]
+       else [];
+     timeout = 172800; # 48 hours (increased from the Hydra default of 10h)
++    broken = elem channel [ "beta" "dev" ]; # Build requires LLVM 12
    };
- 
-   buildInputs = [ ruby bundler ];
+ })
