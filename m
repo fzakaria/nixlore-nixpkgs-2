@@ -1,24 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acl2: fix darwin build
-Date: Wed, 12 May 2021 15:58:12 +0000
-Message-ID: <122621.rc631177039@nixpkgs.nixlore.dev>
-In-Reply-To: <122621.patch.38dd4303f057@nixpkgs.nixlore.dev>
-References: <122621@nixpkgs.nixlore.dev> <122621.patch.38dd4303f057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atinout: fix darwin build
+Date: Wed, 12 May 2021 15:58:17 +0000
+Message-ID: <122634.rc631177171@nixpkgs.nixlore.dev>
+In-Reply-To: <122634.rc631162851@nixpkgs.nixlore.dev>
+References: <122634@nixpkgs.nixlore.dev> <122634.rc631162851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122621#discussion_r631177039
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122634#discussion_r631177171
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/acl2/libipasirglucose4/default.nix b/pkgs/development/interpreters/acl2/libipasirglucose4/default.nix
-> @@ -18,13 +23,16 @@ stdenv.mkDerivation rec {
->    sourceRoot = "sat/glucose4";
->    patches = [ ./0001-Support-shared-library-build.patch ];
+> diff --git a/pkgs/tools/networking/atinout/default.nix b/pkgs/tools/networking/atinout/default.nix
+> @@ -4,8 +4,8 @@ stdenv.mkDerivation rec {
+>    name = "atinout-${version}";
+>    version = "0.9.2-alpha";
 >  
-> +  makeFlags = [ "CXX=${cxx}" ];
+> -  NIX_CFLAGS_COMPILE = "-Werror=implicit-fallthrough=0";
+> -  LANG = "C.UTF-8";
+> +  NIX_CFLAGS_COMPILE = lib.optionalString (!stdenv.cc.isClang) "-Werror=implicit-fallthrough=0";
+> +  LANG = if stdenv.isDarwin then "en_US.UTF-8" else "C.UTF-8";
 
-```suggestion
-  makeFlags = [ "CXX=${stdenv.cc.targetPrefix}c++" ];
-```
+LC_ALL works, instead of LANG, if that's better? But it still breaks without the if-statement.
