@@ -1,37 +1,37 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] brave: 1.21.74 -> 1.21.76
-Date: Wed, 12 May 2021 18:27:48 +0000
-Message-ID: <122750.patch.a1e98367c480@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] brave: 1.21.76 -> 1.21.77 (#116597)
+Date: Wed, 12 May 2021 18:27:49 +0000
+Message-ID: <122750.patch.8e404e2c6fbd@nixpkgs.nixlore.dev>
 In-Reply-To: <122750@nixpkgs.nixlore.dev>
 References: <122750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/a1e98367c480c3f7cf08ad2a985a2b858ab89be2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/8e404e2c6fbdc503a75b23efdd64ab0bc8d5439e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0755e16e30203ebf869d95208714d1a42d448486)
+(cherry picked from commit d1d081daee3c38a8058dd5b50fd37a39b16daffa)
 ---
  pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 87f75bb45834..e227866da83a 100644
+index e227866da83a..7a786ac01b8d 100644
 --- a/pkgs/applications/networking/browsers/brave/default.nix
 +++ b/pkgs/applications/networking/browsers/brave/default.nix
 @@ -90,11 +90,11 @@ in
  
  stdenv.mkDerivation rec {
    pname = "brave";
--  version = "1.21.74";
-+  version = "1.21.76";
+-  version = "1.21.76";
++  version = "1.21.77";
  
    src = fetchurl {
      url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "2csyjwn5j5+cRmjq0+gHLWvIVjtaSaN9rVZ8ikI0gec=";
-+    sha256 = "JFZaPS9NmwZeyEdDqOrKG9VEQP7wIyqkR/Sk44GVxps=";
+-    sha256 = "JFZaPS9NmwZeyEdDqOrKG9VEQP7wIyqkR/Sk44GVxps=";
++    sha256 = "Q7paeGAvdmc4+FP28ASLlJhN1ui7M5fDpxnrh+gbEm4=";
    };
  
    dontConfigure = true;
