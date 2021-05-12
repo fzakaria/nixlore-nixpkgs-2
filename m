@@ -1,26 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marwaita: 9.1 -> 9.2
-Date: Wed, 12 May 2021 21:08:49 +0000
-Message-ID: <122739.rc631403549@nixpkgs.nixlore.dev>
-In-Reply-To: <122739.rc631151528@nixpkgs.nixlore.dev>
-References: <122739@nixpkgs.nixlore.dev> <122739.rc631151528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiProlog: fix darwin
+Date: Wed, 12 May 2021 21:09:02 +0000
+Message-ID: <122653.c840098483@nixpkgs.nixlore.dev>
+In-Reply-To: <122653@nixpkgs.nixlore.dev>
+References: <122653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122739#discussion_r631403549
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122653#issuecomment-840098483
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/marwaita/default.nix b/pkgs/data/themes/marwaita/default.nix
-> @@ -8,7 +8,7 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "marwaita";
-> -  version = "9.1";
-> +  version = "9.2";
->  
->    src = fetchFromGitHub {
->      owner = "darkomarko42";
-
-There is https://github.com/darkomarko42/Marwaita/compare/9.1...master
+#122622
