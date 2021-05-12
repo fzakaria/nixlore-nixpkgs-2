@@ -1,27 +1,24 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.taffybar: fix build
-Date: Wed, 12 May 2021 14:09:03 +0000
-Message-ID: <122705.rc631076669@nixpkgs.nixlore.dev>
-In-Reply-To: <122705.rc631037238@nixpkgs.nixlore.dev>
-References: <122705@nixpkgs.nixlore.dev> <122705.rc631037238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terra: 1.0.0pre1175_ef6a75f -> 1.0.0-beta3
+Date: Wed, 12 May 2021 14:09:23 +0000
+Message-ID: <122665.c839803800@nixpkgs.nixlore.dev>
+In-Reply-To: <122665@nixpkgs.nixlore.dev>
+References: <122665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122705#discussion_r631076669
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122665#issuecomment-839803800
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/taffybar/default.nix b/pkgs/applications/window-managers/taffybar/default.nix
-> @@ -15,5 +15,11 @@ in stdenv.mkDerivation {
-> [...]
->    '';
->  
-> -  inherit (haskellPackages.taffybar) meta;
-> +  # For hacking purposes
-> +  passthru.env = taffybarEnv;
-> +
-> +  # Will be faster to build the wrapper locally than to fetch it from a binary cache.
-> +  preferLocalBuild = true;
+sorry for doing this via email I don't have access to my github at this time.
 
-We can leave the flag. (It doesn‘t really matter that much either way.) I just believe the comment is wrong.
+On Tue, May 11, 2021 at 10:42:55PM -0300, J. Neto wrote:
+>+diff --git a/cmake/Modules/FindClang.cmake b/cmake/Modules/FindClang.cmake
+>+index c0bafdf..6ab263e 100644
+>+-set(CLANG_RESOURCE_DIR ${LLVM_INSTALL_PREFIX}/lib/clang/${LLVM_PACKAGE_VERSION})
+>++set(CLANG_RESOURCE_DIR @LLVM_INSTALL_PREFIX@/lib/clang/${LLVM_PACKAGE_VERSION})
+
+do we need a patch here? can cmake get LLVM_INSTALL_PREFIX from the
+environment or from a pass variable somehow?
