@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmtpd-filter-rspamd: init at 0.1.7
-Date: Wed, 12 May 2021 21:14:18 +0000
-Message-ID: <122403.rc631406550@nixpkgs.nixlore.dev>
-In-Reply-To: <122403.patch.8ed5344377b8@nixpkgs.nixlore.dev>
-References: <122403@nixpkgs.nixlore.dev> <122403.patch.8ed5344377b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-embed: 0.8.0 -> 0.10.1
+Date: Wed, 12 May 2021 21:21:35 +0000
+Message-ID: <122513.rc631410339@nixpkgs.nixlore.dev>
+In-Reply-To: <122513.rc631223842@nixpkgs.nixlore.dev>
+References: <122513@nixpkgs.nixlore.dev> <122513.rc631223842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122403#discussion_r631406550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122513#discussion_r631410339
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/opensmtpd/filter-rspamd.nix b/pkgs/servers/mail/opensmtpd/filter-rspamd.nix
-> @@ -0,0 +1,21 @@
+> diff --git a/pkgs/development/tools/rust/cargo-embed/default.nix b/pkgs/development/tools/rust/cargo-embed/default.nix
+> @@ -1,22 +1,22 @@
 > [...]
-> +  };
-> +
-> +  vendorSha256 = "0wp87lziry8x4gd94qbqk1sd2admrbyh790kl75cn55nxmrpdldh";
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/poolpOrg/filter-rspamd";
-> +    description = "OpenSMTPD filter integration for the Rspamd daemon";
-> +    license = licenses.isc;
+> -    owner = "probe-rs";
+> -    repo = pname;
+> -    rev = "v${version}";
+> -    sha256 = "0klkgl7c42vhqxj6svw26lcr7rccq89bl17jn3p751x6281zvr35";
+> +  src = fetchCrate {
+> +    inherit pname version;
+> +    sha256 = "1s6qwsqrr9y7hdpn23k2vcic19j4zbwisbxyp8bi7qc68329hf44";
+>    };
 
-Missing maintainer.
+> I could pester upstream to push the tags, but it's easier to just fetch the crate
+
+Yes, please. Anything can be uploaded to crates.io pretending to be the release.
