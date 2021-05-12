@@ -1,46 +1,51 @@
 From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] shellhub-agent: 0.5.2 -> 0.6.0
-Date: Wed, 12 May 2021 19:46:47 +0000
-Message-ID: <122758.patch.84689272919c@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] shellhub-agent: set passthru.updateScript using genericUpdater
+Date: Wed, 12 May 2021 19:46:48 +0000
+Message-ID: <122758.patch.95b9c50f86bd@nixpkgs.nixlore.dev>
 In-Reply-To: <122758@nixpkgs.nixlore.dev>
 References: <122758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/84689272919c2f9b82191cc62d5a1526e2214f38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/95b9c50f86bd204bab4fe212e1407f6c0d3b8bf3
 X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
-(cherry picked from commit a3d421785731468c40bf0f05e1a6f100fb265fa5)
+(cherry picked from commit d6de45d7de2e5466357cb3e7279fc94265b1ac07)
 ---
- pkgs/applications/networking/shellhub-agent/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/shellhub-agent/default.nix        | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
-index d95f1589f475..33b7aff8023b 100644
+index 33b7aff8023b..41d62800ec8c 100644
 --- a/pkgs/applications/networking/shellhub-agent/default.nix
 +++ b/pkgs/applications/networking/shellhub-agent/default.nix
-@@ -2,18 +2,18 @@
+@@ -1,4 +1,9 @@
+-{ stdenv, buildGoModule, fetchFromGitHub }:
++{ stdenv
++, buildGoModule
++, fetchFromGitHub
++, genericUpdater
++, common-updater-scripts
++}:
  
  buildGoModule rec {
    pname = "shellhub-agent";
--  version = "0.5.2";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "shellhub-io";
-     repo = "shellhub";
-     rev = "v${version}";
--    sha256 = "1g3sjkc6p9w3mm7lnr513zwjh7y945hx311b6g068q2lywisqf0x";
-+    sha256 = "0vdasz3qph73xb9y831bnr1hpcw0669n9zckqn95v1bsjc936313";
-   };
- 
-   modRoot = "./agent";
- 
--  vendorSha256 = "1l8x9cvisjb8smnsg91v04j1vvawpjzp0lcq0ahw8slz8rfdm80c";
-+  vendorSha256 = "059772rd1l7zyf2vlqjm35hg8ibmjc1p6cfazqd47n8mqqlqkilw";
+@@ -17,6 +22,15 @@ buildGoModule rec {
  
    buildFlagsArray = [ "-ldflags=-s -w -X main.AgentVersion=v${version}" ];
  
++  passthru = {
++    updateScript = genericUpdater {
++      inherit pname version;
++      versionLister = "${common-updater-scripts}/bin/list-git-tags ${src.meta.homepage}";
++      rev-prefix = "v";
++      ignoredVersions = ".(rc|beta).*";
++    };
++  };
++
+   meta = with stdenv.lib; {
+     description =
+       "Enables easy access any Linux device behind firewall and NAT";
