@@ -1,24 +1,27 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] haskellPackages.taffybar: fix build
-Date: Wed, 12 May 2021 12:29:03 +0000
-Message-ID: <122705.rc630994690@nixpkgs.nixlore.dev>
-In-Reply-To: <122705.rc630952657@nixpkgs.nixlore.dev>
-References: <122705@nixpkgs.nixlore.dev> <122705.rc630952657@nixpkgs.nixlore.dev>
+Date: Wed, 12 May 2021 12:38:03 +0000
+Message-ID: <122705.rc631001046@nixpkgs.nixlore.dev>
+In-Reply-To: <122705.patch.c46059f732af@nixpkgs.nixlore.dev>
+References: <122705@nixpkgs.nixlore.dev> <122705.patch.c46059f732af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122705#discussion_r630994690
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122705#discussion_r631001046
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1271,6 +1271,20 @@ self: super: {
->    # Created upstream PR @ https://github.com/ghcjs/jsaddle/pull/119
->    jsaddle-webkit2gtk = appendPatch super.jsaddle-webkit2gtk ./patches/jsaddle-webkit2gtk.patch;
+> diff --git a/pkgs/applications/window-managers/taffybar/default.nix b/pkgs/applications/window-managers/taffybar/default.nix
+> @@ -15,5 +15,13 @@ in stdenv.mkDerivation {
+> [...]
+>    '';
 >  
-> +  # 2021-05-12: gi-gdkpixbuf_2_0_26 fix
-> +  # https://github.com/taffybar/gtk-sni-tray/pull/25
-> +  gtk-sni-tray = markUnbroken (appendPatch super.gtk-sni-tray (pkgs.fetchpatch {
+> -  inherit (haskellPackages.taffybar) meta;
+> +  # For hacking purposes
+> +  passthru.env = taffybarEnv;
+> +
+> +  meta = taffybar.meta // {
+> +    maintainers = with lib.maintainers; [ rvl ];
 
-OK thanks, fixed.
+It'd be preferrable if you added yourself in `haskellPackages` already: You can do that by adding an to `package-maintainers` in `pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml` (and rerunning `./maintainers/scripts/haskell/regenerate-haskell-packages.nix`).
