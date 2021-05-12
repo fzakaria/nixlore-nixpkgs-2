@@ -1,52 +1,38 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "kolaente" <k@knt.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] electron: keep v11 as default
-Date: Wed, 12 May 2021 18:26:46 +0000
-Message-ID: <122750.patch.f313cc1b8589@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] gitea: 1.14.0 -> 1.14.1
+Date: Wed, 12 May 2021 18:26:47 +0000
+Message-ID: <122750.patch.c7e905b6a971@nixpkgs.nixlore.dev>
 In-Reply-To: <122750@nixpkgs.nixlore.dev>
 References: <122750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/f313cc1b8589343b0a87188f4222ce16915a05a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/c7e905b6a971dad2c26a31960053176c770a812a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 01fa878ebc52b55cc511de3eb06910ee43903b63)
 ---
- .../networking/instant-messengers/element/element-desktop.nix  | 3 ++-
- pkgs/development/tools/electron/default.nix                    | 2 +-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/version-management/gitea/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-index cec336dbeafb..95f2cb045399 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub
- , makeWrapper, makeDesktopItem, mkYarnPackage
--, electron, element-web
-+, electron_12, element-web
- }:
- # Notes for maintainers:
- # * versions of `element-web` and `element-desktop` should be kept in sync.
-@@ -15,6 +15,7 @@ let
-     rev = "v${version}";
-     sha256 = "sha256-q8hVmTLt/GdLc6NSldLggogObQcPFp+lAeS3wmO0qPo=";
+diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+index 4bde2f662f77..aebd01fba2d4 100644
+--- a/pkgs/applications/version-management/gitea/default.nix
++++ b/pkgs/applications/version-management/gitea/default.nix
+@@ -15,12 +15,12 @@ with lib;
+ 
+ buildGoPackage rec {
+   pname = "gitea";
+-  version = "1.14.0";
++  version = "1.14.1";
+ 
+   # not fetching directly from the git repo, because that lacks several vendor files for the web UI
+   src = fetchurl {
+     url = "https://github.com/go-gitea/gitea/releases/download/v${version}/gitea-src-${version}.tar.gz";
+-    sha256 = "sha256-SE+YqcRNkhRQXDzgv72YrQX9bG/URYj4NAFvTg4bE3Y=";
++    sha256 = "1hpwc5jmkbnn6qf3li8g38qz2l87vk6jq2zxijq92jyfp54kj03p";
    };
-+  electron = electron_12;
  
- in mkYarnPackage rec {
-   name = "element-desktop-${version}";
-diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
-index 744504d73caf..73da13073b97 100644
---- a/pkgs/development/tools/electron/default.nix
-+++ b/pkgs/development/tools/electron/default.nix
-@@ -22,7 +22,7 @@ let
- in
- rec {
- 
--  electron = electron_12;
-+  electron = electron_11;
- 
-   electron_3 = mkElectron "3.1.13" {
-     x86_64-linux = "1psmbplz6jhnnf6hmfhxbmmhn4n1dpnhzbc12pxn645xhfpk9ark";
+   unpackPhase = ''
