@@ -1,30 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cmakeWithQt4Gui: add a throw-alias
-Date: Wed, 12 May 2021 09:23:33 +0000
-Message-ID: <122696.patch.20f595774df8@nixpkgs.nixlore.dev>
-In-Reply-To: <122696@nixpkgs.nixlore.dev>
-References: <122696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wireguard-tools: 1.0.20210315 -> 1.0.20210424, linuxPackages.wireguard: 1.0.20210219 -> 1.0.20210424
+Date: Wed, 12 May 2021 09:25:50 +0000
+Message-ID: <122638.c839616609@nixpkgs.nixlore.dev>
+In-Reply-To: <122638@nixpkgs.nixlore.dev>
+References: <122638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122696/commits/20f595774df8527d8fbb88d0dd456745254a625c
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122638#issuecomment-839616609
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/aliases.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index b8a804f9aaa1..6a9d88d910ad 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -114,6 +114,7 @@ mapAliases ({
-   clangAnalyzer = clang-analyzer;  # added 2015-02-20
-   clawsMail = claws-mail; # added 2016-04-29
-   clutter_gtk = clutter-gtk; # added 2018-02-25
-+  cmakeWithQt4Gui = throw "cmakeWithQt4Gui has been removed in favor of cmakeWithGui (Qt 5)"; # added 2021-05
-   codimd = hedgedoc; # added 2020-11-29
-   compton = picom; # added 2019-12-02
-   compton-git = compton; # added 2019-05-20
+Ported to stable as 16d1eb3a5e1fc0d319240d10d4ba0e5986fccddb, 327368f98c6a927a84aed3c2f2fd1a7f6983e855.
