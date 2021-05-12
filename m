@@ -1,100 +1,15 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] notejot: 1.6.3 -> 3.0.4
-Date: Wed, 12 May 2021 12:19:11 +0000
-Message-ID: <122712.patch.8352b700e9ef@nixpkgs.nixlore.dev>
-In-Reply-To: <122712@nixpkgs.nixlore.dev>
-References: <122712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.hnix: unbreak
+Date: Wed, 12 May 2021 12:22:14 +0000
+Message-ID: <122706.c839726544@nixpkgs.nixlore.dev>
+In-Reply-To: <122706@nixpkgs.nixlore.dev>
+References: <122706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122712/commits/8352b700e9efdbbdf2fe7fcc1be5f08a07a1c5f4
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122706#issuecomment-839726544
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/notejot/default.nix | 46 ++++++++++++++--------
- 1 file changed, 30 insertions(+), 16 deletions(-)
-
-diff --git a/pkgs/applications/misc/notejot/default.nix b/pkgs/applications/misc/notejot/default.nix
-index 724d9285ec2b..bd30fa2bb211 100644
---- a/pkgs/applications/misc/notejot/default.nix
-+++ b/pkgs/applications/misc/notejot/default.nix
-@@ -1,15 +1,30 @@
--{ lib, stdenv, fetchFromGitHub, nix-update-script, vala, pkg-config, meson, ninja, python3, pantheon
--, gtk3, gtksourceview, json-glib, libgee, wrapGAppsHook }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, gtk4
-+, gtksourceview
-+, json-glib
-+, libadwaita
-+, libgee
-+, meson
-+, ninja
-+, nix-update-script
-+, pantheon
-+, pkg-config
-+, python3
-+, vala
-+, wrapGAppsHook
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "notejot";
--  version = "1.6.3";
-+  version = "3.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "lainsce";
-     repo = pname;
-     rev = version;
--    sha256 = "170dzgd6cnf2k3hfifjysmdggpskx6v1pjmblqgbwaj2d3snf3h8";
-+    hash = "sha256-p8rca3PsnT/3Lp6W30VvqR9aPr6EIuNrH5gsxL0lZ0Q=";
-   };
- 
-   nativeBuildInputs = [
-@@ -20,31 +35,30 @@ stdenv.mkDerivation rec {
-     python3
-     wrapGAppsHook
-   ];
--
-   buildInputs = [
--    gtk3
-+    gtk4
-     gtksourceview
-     json-glib
-+    libadwaita
-     libgee
-     pantheon.elementary-icon-theme
-     pantheon.granite
-   ];
- 
-   postPatch = ''
--    patchShebangs meson/post_install.py
-+    chmod +x build-aux/post_install.py
-+    patchShebangs build-aux/post_install.py
-   '';
- 
--  passthru = {
--    updateScript = nix-update-script {
--      attrPath = pname;
--    };
--  };
--
-   meta = with lib; {
--    description = "Stupidly-simple sticky notes applet";
-     homepage = "https://github.com/lainsce/notejot";
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ ];
-+    description = "Stupidly-simple sticky notes applet";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ AndersonTorres ];
-     platforms = platforms.linux;
-   };
-+
-+  passthru.updateScript = nix-update-script {
-+    attrPath = pname;
-+  };
- }
+Oh, I am sorry. I take that back. I thought it had been broken for a while, but it only broke last night. So there wasn‘t even a maintainer ping yet.
