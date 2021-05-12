@@ -1,39 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tinyproxy: 1.10.0 -> 1.11.0
-Date: Wed, 12 May 2021 20:15:32 +0000
-Message-ID: <122757.c840067843@nixpkgs.nixlore.dev>
-In-Reply-To: <122757@nixpkgs.nixlore.dev>
-References: <122757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.django-pipeline: drop
+Date: Wed, 12 May 2021 20:20:28 +0000
+Message-ID: <122763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122757#issuecomment-840067843
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122763
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122757` at 99979d20 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+It is marked as broken since October 2019.
+Also see https://github.com/NixOS/nixpkgs/pull/122354#issuecomment-835834098.
 
-  1 package built successfully:
+###### Things done
 
-- tinyproxy
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/networking/tinyproxy/default.nix:33:5:
-```
-   |
-33 |     license = licenses.gpl2;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 122757` at eaba5e0e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- tinyproxy
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122763
+base-commit: 1299c42d88a220f887db3ca435dd6cbafdbca323
