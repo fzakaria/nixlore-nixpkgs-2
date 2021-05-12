@@ -1,38 +1,51 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnustep.gorm: 1.2.26 -> 1.2.28
-Date: Wed, 12 May 2021 01:23:29 +0000
-Message-ID: <122663.patch.c98977186b60@nixpkgs.nixlore.dev>
-In-Reply-To: <122663@nixpkgs.nixlore.dev>
-References: <122663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] groonga: 11.0.1 -> 11.0.2
+Date: Wed, 12 May 2021 01:30:59 +0000
+Message-ID: <122661.c839365271@nixpkgs.nixlore.dev>
+In-Reply-To: <122661@nixpkgs.nixlore.dev>
+References: <122661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122663/commits/c98977186b60ab7b8d0b6e16ce355436a10ec6d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122661#issuecomment-839365271
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnustep/gorm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 122661` at fceba0eb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/desktops/gnustep/gorm/default.nix b/pkgs/desktops/gnustep/gorm/default.nix
-index 3817edad36bd..c2eb18b49f92 100644
---- a/pkgs/desktops/gnustep/gorm/default.nix
-+++ b/pkgs/desktops/gnustep/gorm/default.nix
-@@ -1,13 +1,13 @@
- { fetchurl, base, back, gsmakeDerivation, gui }:
- let
--  version = "1.2.26";
-+  version = "1.2.28";
- in
- gsmakeDerivation {
-   name = "gorm-${version}";
- 
-   src = fetchurl {
-     url = "ftp://ftp.gnustep.org/pub/gnustep/dev-apps/gorm-${version}.tar.gz";
--    sha256 = "063f8rlz8py931hfrh95jxvr68bzs33bvckfigzbagp73n892jnw";
-+    sha256 = "sha256-ik83f1djfkFbL92T4JReNlL5wl9TIFqgytAZjtFTfDc=";
-   };
-   buildInputs = [ base back gui ];
- 
+  2 packages built successfully:
+
+- groonga
+- postgresqlPackages.pgroonga (postgresql11Packages.pgroonga)
+
+  2 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+pkg-config is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/servers/search/groonga/default.nix:17:3:
+```
+   |
+17 |   buildInputs = with lib;
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/search/groonga/default.nix:33:5:
+```
+   |
+33 |     license     = licenses.lgpl21;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 122661` at fceba0eb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- groonga
+- postgresqlPackages.pgroonga (postgresql11Packages.pgroonga)
