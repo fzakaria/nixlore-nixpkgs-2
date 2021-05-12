@@ -1,43 +1,38 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3status-rust: 0.20.0 -> 0.20.1
-Date: Wed, 12 May 2021 13:02:49 +0000
-Message-ID: <122718.patch.c49f63cddfd6@nixpkgs.nixlore.dev>
-In-Reply-To: <122718@nixpkgs.nixlore.dev>
-References: <122718@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/58] haskell: update package set
+Date: Wed, 12 May 2021 13:05:36 +0000
+Message-ID: <122719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122718/commits/c49f63cddfd63a41e764e4e6686a89d916088983
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122719
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- pkgs/applications/window-managers/i3/status-rust.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### This Merge
 
-diff --git a/pkgs/applications/window-managers/i3/status-rust.nix b/pkgs/applications/window-managers/i3/status-rust.nix
-index 7a58db2bbd91..043c9f44bcfa 100644
---- a/pkgs/applications/window-managers/i3/status-rust.nix
-+++ b/pkgs/applications/window-managers/i3/status-rust.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "i3status-rust";
--  version = "0.20.0";
-+  version = "0.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "greshake";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-rio+3S3bA8KfosKAE9Txzftr/q2PVyd8Z9crz1O/ysc=";
-+    sha256 = "00gzm3g297s9bfp13vnb623p7dfac3g6cdhz2b3lc6l0kmnnqs1s";
-   };
- 
--  cargoSha256 = "sha256-17bIeK/mPE+rAO/c65IWvMGqAU6sOClJQC8z+O36cmU=";
-+  cargoSha256 = "1dpklyv1b9h4n4k3ar5qbzivds8r4mml76986ic8zj71fy5fxn08";
- 
-   nativeBuildInputs = [ pkg-config makeWrapper ];
- 
+This PR is the regularly merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates.
+
+I will aim to merge this PR **by 2021-05-28**. If I can merge it earlier, there might be successor PRs in that time window. As part of our rotation @sternenseemann  will continue these merges from 2021-05-28 to 2021-06-11.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described at `pkgs/development/haskell-modules/HACKING.md`.
+
+The short version is this:
+* We regularly update the stackage and hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the `mergeable` job is succeeding on hydra.
+* If a maintained package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+---
+
+This is the follow-up to #122510.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122719
+base-commit: 66201e2c1de3b385f79286c956a15f5b6d227126
