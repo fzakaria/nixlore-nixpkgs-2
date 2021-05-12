@@ -1,43 +1,37 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] panotools: 2.9.19 -> 2.9.20
-Date: Wed, 12 May 2021 18:26:33 +0000
-Message-ID: <122750.patch.e4168617083e@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] postfix: 3.5.6 -> 3.5.7
+Date: Wed, 12 May 2021 18:26:34 +0000
+Message-ID: <122750.patch.a3644357f360@nixpkgs.nixlore.dev>
 In-Reply-To: <122750@nixpkgs.nixlore.dev>
 References: <122750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/e4168617083e1d395cc8c8d15aaf49039575df79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/a3644357f3605da8accdb2e6c45a32ec28ad7a2c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-20307.
-
-Changelog:
-https://sourceforge.net/projects/panotools/files/libpano13/libpano13-2.9.20/
-(cherry picked from commit 8469abb6f5f030fb602569e05f87dc675a88c697)
+(cherry picked from commit 2e6b023570a278d4edbc4d720703ca21b6e57fef)
 ---
- pkgs/applications/graphics/panotools/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/servers/mail/postfix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/panotools/default.nix b/pkgs/applications/graphics/panotools/default.nix
-index c03bdd8331be..18ba24cd697a 100644
---- a/pkgs/applications/graphics/panotools/default.nix
-+++ b/pkgs/applications/graphics/panotools/default.nix
-@@ -1,11 +1,12 @@
- { fetchurl, stdenv, libjpeg, libpng, libtiff, perl }:
+diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
+index 14fab1fb8963..6bd891722ff6 100644
+--- a/pkgs/servers/mail/postfix/default.nix
++++ b/pkgs/servers/mail/postfix/default.nix
+@@ -26,11 +26,11 @@ in stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
--  name = "libpano13-2.9.19";
-+  pname = "libpano13";
-+  version = "2.9.20";
+   pname = "postfix";
+ 
+-  version = "3.5.6";
++  version = "3.5.7";
  
    src = fetchurl {
--    url = "mirror://sourceforge/panotools/${name}.tar.gz";
--    sha256 = "1a4m3plmfcrrplqs9zfzhc5apibn10m5sajpizm1sd3q74w5fwq3";
-+    url = "mirror://sourceforge/panotools/${pname}-${version}.tar.gz";
-+    sha256 = "12cv4886l1czfjwy7k6ipgf3zjksgwhdjzr2s9fdg33vqcv2hlrv";
+     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${pname}-${version}.tar.gz";
+-    sha256 = "0shyxk83adv4pbfilmskyrgjpb57vyhmvqbmfqawxbc22mksmh4f";
++    sha256 = "0q89iwan5yd84yrzdv3sqg1zanmw56bl2f5gyv5wfg8m9vqp995p";
    };
  
-   buildInputs = [ perl libjpeg libpng libtiff ];
+   nativeBuildInputs = [ makeWrapper m4 ];
