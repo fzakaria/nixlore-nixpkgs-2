@@ -1,19 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.56.0 -> 1.56.1
-Date: Wed, 12 May 2021 16:04:12 +0000
-Message-ID: <122710.r658088249@nixpkgs.nixlore.dev>
-In-Reply-To: <122710@nixpkgs.nixlore.dev>
-References: <122710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octant: 0.19.0 -> 0.20.0, octant-desktop: 0.19.0 -> 0.20.0
+Date: Wed, 12 May 2021 16:04:57 +0000
+Message-ID: <122641.merged.1620835497@nixpkgs.nixlore.dev>
+In-Reply-To: <122641@nixpkgs.nixlore.dev>
+References: <122641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122710#pullrequestreview-658088249
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122641
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested as working on x86_64.
-
-Reviewed-by: amaxine <amaxine@users.noreply.github.com>
+Merged into master as 82cbdfc88a82100cfebe332358f72b20ca493b59.
