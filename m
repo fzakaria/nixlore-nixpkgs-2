@@ -1,16 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python39Packages.slimit: mark as disabled
-Date: Wed, 12 May 2021 20:15:28 +0000
-Message-ID: <122354.c840067792@nixpkgs.nixlore.dev>
+Date: Wed, 12 May 2021 20:25:22 +0000
+Message-ID: <122354.c840073698@nixpkgs.nixlore.dev>
 In-Reply-To: <122354@nixpkgs.nixlore.dev>
 References: <122354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122354#issuecomment-840067792
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122354#issuecomment-840073698
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, slimit is used by dcs. So  I guess we have to keep it and merge this.
-cc @cole-h
+We do have `yuicompressor` in Nixpkgs (I missed it because I was looking for the `yui-compressor` binary), and `dcs` can use `yuicompressor` instead of `slimit`. This can be removed (if that's desired) after that's done. I'll file a PR shortly.
+
+EDIT: Done in https://github.com/NixOS/nixpkgs/pull/122764.
