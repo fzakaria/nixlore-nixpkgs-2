@@ -1,15 +1,31 @@
-From: "dlesl" <dlesl@users.noreply.github.com>
+From: "erikbackman" <erikbackman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildRebar3: use `rebar3 bare compile`
-Date: Wed, 12 May 2021 19:52:52 +0000
-Message-ID: <122633.c840054562@nixpkgs.nixlore.dev>
-In-Reply-To: <122633@nixpkgs.nixlore.dev>
-References: <122633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] numworks-epsilon: 15.3.2 -> 15.5.0
+Date: Wed, 12 May 2021 19:53:24 +0000
+Message-ID: <122760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122633#issuecomment-840054562
-X-GitHub-Login: dlesl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122760
+X-GitHub-Login: erikbackman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It had some hooks in its `rebar.config` that were trying to write to `$REBAR_DEPS_DIR` (ie. `_build`). We could look into creating a `_build` directory for that, especially if this turns out to be a common pattern, but probably `lfe` is a bit special there? I updated the `rebar.config` patch to fix it
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122760
+base-commit: 77523d2c66ebc2628032fda4bb0318e211c4214a
