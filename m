@@ -1,64 +1,44 @@
-From: "NomisIV" <NomisIV@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: RX 6700 XT not supported by amdgpu driver
-Date: Wed, 12 May 2021 21:34:38 +0000
-Message-ID: <122776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.09] signal-desktop: 5.0.0 -> 5.1.0
+Date: Wed, 12 May 2021 21:36:48 +0000
+Message-ID: <122777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122776
-X-GitHub-Login: NomisIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122777
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When upgrading to my new gpu, I wouldn't be able to get any driver working. No matter which driver I chose, I get the same error (see below) and the TTY freezes. I can still log in with ssh. And if I rollback to the current linux version, amdgpu fails to load and thereby fail to crash as well. However, since no driver detected the card, nothing works anyway.
+This is the most important Signal-Desktop release in a while as we
+finally have Wayland support via Electron 12 \o/ #YAY :D
 
-**To Reproduce**
-1. Buy an RX 6700 XT (good luck)
-2. Use any of the mesa, amdgpu or ati video drivers
-3. Use linuxPackages_latest
-4. rebuild and restart
+https://github.com/signalapp/Signal-Desktop/issues/3411
 
-**Expected behavior**
-It should preferrably just work
+https://github.com/signalapp/Signal-Desktop/commit/5bcf50ede96fed18dccc207e89bbae7ceb2d2dff#diff-7ae45ad102eab3b6d7e7896acd08c427a9b25b346470d7bc6507b6481575d519R231
+https://github.com/signalapp/Signal-Desktop/commit/c6d5d852a9f9668268803bb5a20d94b4a505dd87#diff-7ae45ad102eab3b6d7e7896acd08c427a9b25b346470d7bc6507b6481575d519R232
+https://en.wikipedia.org/wiki/Electron_(software_framework)#Versions
+(cherry picked from commit fd4f20bce4fd0b08fcc704eab54c6bf07dffd3e9)
 
-**Screenshots**
-No screenshot, but relevant snippet from dmesg:
-```
-[    2.768311] amdgpu 0000:0b:00.0: Direct firmware load for amdgpu/navy_flounder_sos.bin failed with error -2
-[    2.768314] amdgpu 0000:0b:00.0: amdgpu: failed to init sos firmware
-[    2.768319] [drm:psp_sw_init [amdgpu]] *ERROR* Failed to load psp firmware!
-[    2.768494] [drm:amdgpu_device_init.cold [amdgpu]] *ERROR* sw_init of IP block <psp> failed -2
-[    2.768690] amdgpu 0000:0b:00.0: amdgpu: amdgpu_device_ip_init failed
-[    2.768698] amdgpu 0000:0b:00.0: amdgpu: Fatal error during GPU init
-[    2.768730] amdgpu: probe of 0000:0b:00.0 failed with error -2
-```
-**Additional context**
-I have found [this archwiki post](https://bbs.archlinux.org/viewtopic.php?id=241528) highlighting the same issue but with a different graphics card.
-It seems that the file `amdgpu/navy_flounder_sos.bin` should be included in the initramfs, if I understand correctly.
+###### Motivation for this change
 
-**Notify maintainers**
+Backport of #121149.
+Note: This might be the last Signal-Desktop backport for NixOS 20.09 and will work for 3 months.
 
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.11.19, NixOS, 21.05.20210511.ca26ea5 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210503_6d2553a`
- - channels(root): `"home-manager, nixos-21.05pre286880.7cb76200088, nixos-hardware"`
- - channels(simon): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-I'm using flakes, btw.
+###### Things done
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/122776
+GitHub: https://github.com/NixOS/nixpkgs/pull/122777
+base-commit: 1ac1bd6fc5a960544d20cead4ef9ddf3d3514ae5
