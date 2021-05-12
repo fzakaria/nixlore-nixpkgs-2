@@ -1,28 +1,17 @@
-From: "jeffutter" <jeffutter@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password: 1.8.0 -> 1.9.1
-Date: Wed, 12 May 2021 01:00:25 +0000
-Message-ID: <121828.c839353998@nixpkgs.nixlore.dev>
-In-Reply-To: <121828@nixpkgs.nixlore.dev>
-References: <121828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-docs: 0.12.1 -> 0.13.0
+Date: Wed, 12 May 2021 01:05:20 +0000
+Message-ID: <121770.c839355926@nixpkgs.nixlore.dev>
+In-Reply-To: <121770@nixpkgs.nixlore.dev>
+References: <121770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121828#issuecomment-839353998
-X-GitHub-Login: jeffutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121770#issuecomment-839355926
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm that: 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```nix
-  my_1password = pkgs._1password.overrideAttrs (oldAttrs: rec {
-    unpackPhase = ''
-      xar -xf $src
-      zcat op.pkg/Payload | cpio -i
-    '';
-  });
-```
-
-fixes things for me. I'll maybe see if I can open a PR for this.
-
-Edit: https://github.com/NixOS/nixpkgs/pull/122662
+https://discourse.nixos.org/t/prs-ready-for-review/3032/520
