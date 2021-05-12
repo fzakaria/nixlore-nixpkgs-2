@@ -1,27 +1,25 @@
-From: "fitzgibbon" <fitzgibbon@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome-inform7: init at unstable-2021-04-06
-Date: Wed, 12 May 2021 17:01:54 +0000
-Message-ID: <122642.rc631231112@nixpkgs.nixlore.dev>
-In-Reply-To: <122642.rc631221193@nixpkgs.nixlore.dev>
-References: <122642@nixpkgs.nixlore.dev> <122642.rc631221193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 0verkill: fix darwin build
+Date: Wed, 12 May 2021 17:02:12 +0000
+Message-ID: <122657.rc631231344@nixpkgs.nixlore.dev>
+In-Reply-To: <122657.rc631204773@nixpkgs.nixlore.dev>
+References: <122657@nixpkgs.nixlore.dev> <122657.rc631204773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122642#discussion_r631231112
-X-GitHub-Login: fitzgibbon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122657#discussion_r631231344
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/gnome-inform7/default.nix b/pkgs/applications/editors/gnome-inform7/default.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +        pkg-config
-> +        perl
-> +        bison
-> +        texinfo
-> +        python3
-> +        glib
-> +        wrapGAppsHook
-> +      ];
+> diff --git a/pkgs/games/0verkill/default.nix b/pkgs/games/0verkill/default.nix
+> @@ -5,6 +5,7 @@
+>  , xorgproto
+>  , libX11
+>  , libXpm
+> +, gcc
+>  }:
+>  
+>  stdenv.mkDerivation rec {
 
-Amended commit with these format changes. Thanks!
+Neat, I didn't know about `gccStdenv`, thanks!
