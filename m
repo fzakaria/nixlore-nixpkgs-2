@@ -1,15 +1,17 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "afontaine" <afontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minipro: init at 0.5
-Date: Wed, 12 May 2021 18:45:57 +0000
-Message-ID: <121766.c840015692@nixpkgs.nixlore.dev>
-In-Reply-To: <121766@nixpkgs.nixlore.dev>
-References: <121766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] plexamp: 3.4.4 -> 3.4.6
+Date: Wed, 12 May 2021 19:12:36 +0000
+Message-ID: <121887.r658285473@nixpkgs.nixlore.dev>
+In-Reply-To: <121887@nixpkgs.nixlore.dev>
+References: <121887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121766#issuecomment-840015692
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121887#pullrequestreview-658285473
+X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Approved.
+
+Reviewed-by: afontaine <afontaine@users.noreply.github.com>
