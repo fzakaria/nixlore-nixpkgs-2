@@ -1,46 +1,56 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] mautrix-whatsapp: 0.1.5 -> 0.1.6
-Date: Wed, 12 May 2021 19:46:32 +0000
-Message-ID: <122758.patch.acb37a9e3d99@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] grafana: 7.4.5 -> 7.5.2
+Date: Wed, 12 May 2021 19:46:33 +0000
+Message-ID: <122758.patch.dedd7d1c2cda@nixpkgs.nixlore.dev>
 In-Reply-To: <122758@nixpkgs.nixlore.dev>
 References: <122758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/acb37a9e3d9920189b77d3211c950b4b6404d81e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/dedd7d1c2cdab71161dd6a9275ef6005ea6f78ee
 X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/tulir/mautrix-whatsapp/releases/tag/v0.1.6
-(cherry picked from commit 8d3ecb19f2d8a39411d43f7c44381f174df29cf2)
----
- pkgs/servers/mautrix-whatsapp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ChangeLog:
+* https://github.com/grafana/grafana/releases/tag/v7.5.2
+* https://github.com/grafana/grafana/releases/tag/v7.5.1
+* https://github.com/grafana/grafana/releases/tag/v7.5.0
 
-diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
-index d6ab3ec34b86..904c13b84f86 100644
---- a/pkgs/servers/mautrix-whatsapp/default.nix
-+++ b/pkgs/servers/mautrix-whatsapp/default.nix
-@@ -2,18 +2,18 @@
+(cherry picked from commit 763933b3d026b4894a84aaee88707cc4b718fc5f)
+---
+ pkgs/servers/monitoring/grafana/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index 9bf10165e007..364d2e443536 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -2,7 +2,7 @@
  
  buildGoModule rec {
-   pname = "mautrix-whatsapp";
--  version = "0.1.5";
-+  version = "0.1.6";
+   pname = "grafana";
+-  version = "7.4.5";
++  version = "7.5.2";
  
-   src = fetchFromGitHub {
-     owner = "tulir";
-     repo = "mautrix-whatsapp";
+   excludedPackages = [ "release_publisher" ];
+ 
+@@ -10,15 +10,15 @@ buildGoModule rec {
      rev = "v${version}";
--    sha256 = "sha256-RkMgzYu6r30uqUCtCS/FuvJQiTInRYWiWhlTtDQQh5g=";
-+    sha256 = "sha256-0nwE3+GkJAvz5s8G23TvLVO8ykQK0ZIwEWAaTWHHOuU=";
+     owner = "grafana";
+     repo = "grafana";
+-    sha256 = "10pnwd4d19ry7w2x46acc3j8gjn73b45fzc579gz1hc8hx2b3s0s";
++    sha256 = "sha256-8Qy5YgJZpvaAjeBAi092Jxg4yAD1fYmMteTRm5b0Q+g=";
    };
  
-   buildInputs = [ olm ];
+   srcStatic = fetchurl {
+     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
+-    sha256 = "1x9jx3ww37cn6r6cn6gqlavmllxydks23vm8w4934bv8zppj1zwz";
++    sha256 = "sha256-yVswMNOLX/AFtv45TXm8WcHEytyYgtjvi7V0dRewDdc=";
+   };
  
--  vendorSha256 = "sha256-p6TW5ACXjqCR5IAVleMEIWYW4SHI1ZRL5KJFZpPc7yU=";
-+  vendorSha256 = "sha256-FRXG0HmYfum9G/LYm6oWLLx1ZYQ3Jq7qV/mq6ofN9f5=";
+-  vendorSha256 = "0ig0f9pa3l0nj2fs8yz8h42y1j07xi9imk7kzmla6vav6s889grc";
++  vendorSha256 = "sha256-oh3GB6Iaqy05IS2MU5LJqTXnlr0vtkACZA6wpmW7W2Q=";
  
-   doCheck = false;
- 
+   postPatch = ''
+     substituteInPlace pkg/cmd/grafana-server/main.go \
