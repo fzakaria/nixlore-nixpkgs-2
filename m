@@ -1,23 +1,17 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "ekpyron" <ekpyron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bump Azure Terraform provider and set Keycloak provider source
-Date: Wed, 12 May 2021 09:01:46 +0000
-Message-ID: <122643.r657640416@nixpkgs.nixlore.dev>
-In-Reply-To: <122643@nixpkgs.nixlore.dev>
-References: <122643@nixpkgs.nixlore.dev>
+Subject: Re: `solc` package fails during testing phase post build
+Date: Wed, 12 May 2021 09:03:04 +0000
+Message-ID: <122568.c839601088@nixpkgs.nixlore.dev>
+In-Reply-To: <122568@nixpkgs.nixlore.dev>
+References: <122568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122643#pullrequestreview-657640416
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122568#issuecomment-839601088
+X-GitHub-Login: ekpyron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-All providers builds successful :ok_hand: 
-```
-4 packages built:
-terraform-full terraform-providers.azuread terraform-providers.azurerm terraform-providers.azurestack
-```
-
-Reviewed-by: timstott <timstott@users.noreply.github.com>
+We currently don't mark tests specifically as experimental, but I'll bring it up for discussion, so we might do that in the future.
+For now you can consider blacklisting this particular test using ``soltest -t '!yulOptimizerTests/reasoningBasedSimplifier/addmod'`` or all "ReasoningBasedSimplifier" tests with ``soltest -t '!yulOptimizerTests/reasoningBasedSimplifier/*'``.
+Apart from this particular test, all others are expected to pass given a matching version of Z3 (and it looks like they indeed do for your build).
