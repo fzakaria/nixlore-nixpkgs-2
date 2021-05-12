@@ -1,17 +1,21 @@
-From: "bb2020" <bb2020@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/alsa: added sound.hdaJackRetask option
-Date: Wed, 12 May 2021 10:50:03 +0000
-Message-ID: <122497.c839673820@nixpkgs.nixlore.dev>
-In-Reply-To: <122497@nixpkgs.nixlore.dev>
-References: <122497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mirakurun: add polkit rule for smart card access
+Date: Wed, 12 May 2021 10:53:03 +0000
+Message-ID: <122066.c839675552@nixpkgs.nixlore.dev>
+In-Reply-To: <122066@nixpkgs.nixlore.dev>
+References: <122066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122497#issuecomment-839673820
-X-GitHub-Login: bb2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122066#issuecomment-839675552
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Modifying `alsa` module for a specific sound card seems excessive to me. I think this should be done at `modprobe` or `udev` level not as a `systemd` service.
+**Reminder: Please review!**
 
-Example: https://bbs.archlinux.org/viewtopic.php?id=259661.
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
