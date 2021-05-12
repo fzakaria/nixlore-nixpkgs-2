@@ -1,38 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.inputstream-ffmpegdirect: 1.21.2 -> 1.21.3
-Date: Wed, 12 May 2021 04:19:42 +0000
-Message-ID: <122672.patch.425618115d75@nixpkgs.nixlore.dev>
-In-Reply-To: <122672@nixpkgs.nixlore.dev>
-References: <122672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sage: 9.3rc4 -> 9.3
+Date: Wed, 12 May 2021 04:31:04 +0000
+Message-ID: <122592.r657451102@nixpkgs.nixlore.dev>
+In-Reply-To: <122592@nixpkgs.nixlore.dev>
+References: <122592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122672/commits/425618115d756aac237bdda974b9bb6689bae83c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122592#pullrequestreview-657451102
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/kodi-packages/inputstream-ffmpegdirect/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/video/kodi-packages/inputstream-ffmpegdirect/default.nix b/pkgs/applications/video/kodi-packages/inputstream-ffmpegdirect/default.nix
-index 10912e489e27..1e91c2679855 100644
---- a/pkgs/applications/video/kodi-packages/inputstream-ffmpegdirect/default.nix
-+++ b/pkgs/applications/video/kodi-packages/inputstream-ffmpegdirect/default.nix
-@@ -3,13 +3,13 @@
- buildKodiBinaryAddon rec {
-   pname = "inputstream-ffmpegdirect";
-   namespace = "inputstream.ffmpegdirect";
--  version = "1.21.2";
-+  version = "1.21.3";
- 
-   src = fetchFromGitHub {
-     owner = "xbmc";
-     repo = "inputstream.ffmpegdirect";
-     rev = "${version}-${rel}";
--    sha256 = "sha256-FXtjR/4/f434gp78PBSt+QrYtMYcnljO3Htxss/wH7U=";
-+    sha256 = "sha256-OShd6sPGXXu0rlSwuQFMWqrLscE6Y0I2eV2YJYyZNMs=";
-   };
- 
-   extraBuildInputs = [ bzip2 zlib kodi.ffmpeg ];
+LGTBorg
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
