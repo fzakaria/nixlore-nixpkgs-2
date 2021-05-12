@@ -1,38 +1,40 @@
-From: "kolaente" <k@knt.li>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] gitea: 1.14.0 -> 1.14.1
-Date: Wed, 12 May 2021 18:26:47 +0000
-Message-ID: <122750.patch.c7e905b6a971@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] consul: 1.8.6 -> 1.8.10
+Date: Wed, 12 May 2021 18:26:48 +0000
+Message-ID: <122750.patch.26fc3595de31@nixpkgs.nixlore.dev>
 In-Reply-To: <122750@nixpkgs.nixlore.dev>
 References: <122750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/c7e905b6a971dad2c26a31960053176c770a812a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/26fc3595de3169c77755ac31315f86ac9f77af49
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 01fa878ebc52b55cc511de3eb06910ee43903b63)
 ---
- pkgs/applications/version-management/gitea/default.nix | 4 ++--
+ pkgs/servers/consul/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index 4bde2f662f77..aebd01fba2d4 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -15,12 +15,12 @@ with lib;
+diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
+index eef9054ae701..b1377bfb3e47 100644
+--- a/pkgs/servers/consul/default.nix
++++ b/pkgs/servers/consul/default.nix
+@@ -2,7 +2,7 @@
  
- buildGoPackage rec {
-   pname = "gitea";
--  version = "1.14.0";
-+  version = "1.14.1";
+ buildGoModule rec {
+   pname = "consul";
+-  version = "1.8.6";
++  version = "1.8.10";
+   rev = "v${version}";
  
-   # not fetching directly from the git repo, because that lacks several vendor files for the web UI
-   src = fetchurl {
-     url = "https://github.com/go-gitea/gitea/releases/download/v${version}/gitea-src-${version}.tar.gz";
--    sha256 = "sha256-SE+YqcRNkhRQXDzgv72YrQX9bG/URYj4NAFvTg4bE3Y=";
-+    sha256 = "1hpwc5jmkbnn6qf3li8g38qz2l87vk6jq2zxijq92jyfp54kj03p";
+   # Note: Currently only release tags are supported, because they have the Consul UI
+@@ -17,7 +17,7 @@ buildGoModule rec {
+     owner = "hashicorp";
+     repo = pname;
+     inherit rev;
+-    sha256 = "1jrvh4khxr12dzmsyfn8ch26rlk4cd65fqafsr7prjjbbjnpmgck";
++    sha256 = "sha256-YJ5hIpNhkdBfQsK/b7cwd7T1bQtXXfQr1QrNjMAncks=";
    };
  
-   unpackPhase = ''
+   passthru.tests.consul = nixosTests.consul;
