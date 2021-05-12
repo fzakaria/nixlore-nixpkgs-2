@@ -1,85 +1,82 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.fpyutils: init at 2.0.0
-Date: Wed, 12 May 2021 14:23:30 +0000
-Message-ID: <122734.patch.c5f430a1660a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.md-toc: init 7.2.0
+Date: Wed, 12 May 2021 14:23:31 +0000
+Message-ID: <122734.patch.28dbe247f95d@nixpkgs.nixlore.dev>
 In-Reply-To: <122734@nixpkgs.nixlore.dev>
 References: <122734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122734/commits/c5f430a1660ad9a6b4d31cfd6944b213bad19763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122734/commits/28dbe247f95dd33fc841aca6c5af50deceaeaa1e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fpyutils/default.nix       | 46 +++++++++++++++++++
+ .../python-modules/md-toc/default.nix         | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/fpyutils/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/md-toc/default.nix
 
-diff --git a/pkgs/development/python-modules/fpyutils/default.nix b/pkgs/development/python-modules/fpyutils/default.nix
+diff --git a/pkgs/development/python-modules/md-toc/default.nix b/pkgs/development/python-modules/md-toc/default.nix
 new file mode 100644
-index 000000000000..0120391aee1b
+index 000000000000..aaec77a9ace8
 --- /dev/null
-+++ b/pkgs/development/python-modules/fpyutils/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/md-toc/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
-+, atomicwrites
 +, buildPythonPackage
 +, fetchFromGitHub
++, fpyutils
 +, pytestCheckHook
 +, pythonOlder
-+, requests
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "fpyutils";
-+  version = "2.0.0";
++  pname = "md-toc";
++  version = "7.2.0";
 +  disabled = pythonOlder "3.5";
 +
 +  src = fetchFromGitHub {
 +    owner = "frnmst";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "1n15fvd6191ixxsza49fdd8j43hs0agagg8k9v6rc7by1ffqnl2b";
++    sha256 = "1v74iddfk5d6170frg89vzrkz9xrycl1f50g59imc7x7g50i6c2x";
 +  };
 +
 +  propagatedBuildInputs = [
-+    atomicwrites
-+    requests
++    fpyutils
 +  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
 +  ];
 +
-+  pytestFlagsArray = [ "fpyutils/tests/*.py" ];
++  postPatch = ''
++    substituteInPlace setup.py --replace "fpyutils>=1.2,<1.3" "fpyutils>=1.2"
++  '';
 +
-+  disabledTests = [
-+    # Don't run test which requires bash
-+    "test_execute_command_live_output"
-+  ];
++  pytestFlagsArray = [ "md_toc/tests/*.py" ];
 +
-+  pythonImportsCheck = [ "fpyutils" ];
++  pythonImportsCheck = [ "md_toc" ];
 +
 +  meta = with lib; {
-+    description = "Collection of useful non-standard Python functions";
-+    homepage = "https://github.com/frnmst/fpyutils";
++    description = "Table of contents generator for Markdown";
++    homepage = "https://docs.franco.net.eu.org/md-toc/";
 +    license = with licenses; [ gpl3Plus ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a1825d4cd241..77c2f4b83cc5 100644
+index 77c2f4b83cc5..37c212c8be7c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2567,6 +2567,8 @@ in {
+@@ -4125,6 +4125,8 @@ in {
  
-   fpylll = callPackage ../development/python-modules/fpylll { };
+   mcstatus = callPackage ../development/python-modules/mcstatus { };
  
-+  fpyutils = callPackage ../development/python-modules/fpyutils { };
++  md-toc = callPackage ../development/python-modules/md-toc { };
 +
-   freebox-api = callPackage ../development/python-modules/freebox-api { };
+   md2gemini = callPackage ../development/python-modules/md2gemini { };
  
-   freetype-py = callPackage ../development/python-modules/freetype-py { };
+   mdformat = callPackage ../development/python-modules/mdformat { };
