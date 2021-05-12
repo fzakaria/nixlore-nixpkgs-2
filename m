@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "masaeedu" <masaeedu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] py-dmidecode: init at 0.1.0
-Date: Wed, 12 May 2021 13:47:29 +0000
-Message-ID: <122555.merged.1620827249@nixpkgs.nixlore.dev>
-In-Reply-To: <122555@nixpkgs.nixlore.dev>
-References: <122555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] chromium: 90.0.4430.93 -> 90.0.4430.212
+Date: Wed, 12 May 2021 14:08:00 +0000
+Message-ID: <122507.c839802788@nixpkgs.nixlore.dev>
+In-Reply-To: <122507@nixpkgs.nixlore.dev>
+References: <122507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122555
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122507#issuecomment-839802788
+X-GitHub-Login: masaeedu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c419234700dffe221d9cf879d8be68087636c5e.
+Hello there. Would you have any idea why the build failed here? For some reason even though this change is not merged it seems like there is no cached chromium in Hydra.
