@@ -1,38 +1,53 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] element-web: 1.7.23 -> 1.7.24
-Date: Wed, 12 May 2021 19:45:54 +0000
-Message-ID: <122758.patch.16cc07b3de67@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] element-desktop: 1.7.23 -> 1.7.24
+Date: Wed, 12 May 2021 19:45:55 +0000
+Message-ID: <122758.patch.d73b7fae1ba0@nixpkgs.nixlore.dev>
 In-Reply-To: <122758@nixpkgs.nixlore.dev>
 References: <122758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/16cc07b3de67a696c5859f4f2ea5e9150b265979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/d73b7fae1ba0cd6d768bff4f6cb703ecda83e2fd
 X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/vector-im/element-web/releases/tag/v1.7.24
-(cherry picked from commit 2c059dd4622dc2f9dc10984b727437411a51a2e1)
+ChangeLog: https://github.com/vector-im/element-desktop/releases/tag/v1.7.24
+(cherry picked from commit 1ca0f5bafef272b50b5b8764fa0aa77201e2dc11)
 ---
- .../networking/instant-messengers/element/element-web.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../instant-messengers/element/element-desktop-package.json   | 2 +-
+ .../networking/instant-messengers/element/element-desktop.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-index 8b60136d419f..a16a2771944f 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-web.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-@@ -12,11 +12,11 @@ let
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
+index 19c499b3199d..72a5b86c6256 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
++++ b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
+@@ -2,7 +2,7 @@
+   "name": "element-desktop",
+   "productName": "Element",
+   "main": "src/electron-main.js",
+-  "version": "1.7.23",
++  "version": "1.7.24",
+   "description": "A feature-rich client for Matrix.org",
+   "author": "Element",
+   "repository": {
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+index d2bc35102413..01d9d8730333 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+@@ -8,12 +8,12 @@
  
- in stdenv.mkDerivation rec {
-   pname = "element-web";
+ let
+   executableName = "element-desktop";
 -  version = "1.7.23";
 +  version = "1.7.24";
- 
-   src = fetchurl {
-     url = "https://github.com/vector-im/element-web/releases/download/v${version}/element-v${version}.tar.gz";
--    sha256 = "10n899gc3qcjy2cskk0whwz60pnvh500x1b57kn22l9bhkg9xkvp";
-+    sha256 = "sha256-u6mcO+MMjrr2YujVVcsaA7qsruirmHJz3o8nAPOecSU=";
+   src = fetchFromGitHub {
+     owner = "vector-im";
+     repo = "element-desktop";
+     rev = "v${version}";
+-    sha256 = "0vvjbh81h6sg6dbm9d6ffav0dim9sadvs67jcm702677qgigkc53";
++    sha256 = "sha256-16sqiOwJvKTs6MPmdkuiPhnr1G7ErWCT5ctp5xqZRlk=";
    };
+   electron = electron_9;
  
-   installPhase = ''
