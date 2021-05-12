@@ -1,43 +1,36 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] chromium: 89.0.4389.90 -> 89.0.4389.114
-Date: Wed, 12 May 2021 19:46:24 +0000
-Message-ID: <122758.patch.fd9f8cf3b9c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] chromiumBeta: 90.0.4430.40 -> 90.0.4430.51
+Date: Wed, 12 May 2021 19:46:25 +0000
+Message-ID: <122758.patch.267ac70cad85@nixpkgs.nixlore.dev>
 In-Reply-To: <122758@nixpkgs.nixlore.dev>
 References: <122758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/fd9f8cf3b9c2c751dda97b3369190a6d06088daa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/267ac70cad858a730b10577fe5c2d9dfd6b34752
 X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2021/03/stable-channel-update-for-desktop_30.html
-
-This update includes 8 security fixes.
-
-CVEs:
-CVE-2021-21194 CVE-2021-21195 CVE-2021-21196 CVE-2021-21197
-CVE-2021-21198 CVE-2021-21199
-
-(cherry picked from commit 9495de73ddb74e1ace3a8650e6aa6714cfd7ec94)
+(cherry picked from commit e8c1d93f49ab0c7b23ba25e0338d052042b88a66)
 ---
  .../networking/browsers/chromium/upstream-info.json         | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 723ea6235c2f..cc99017a0972 100644
+index cc99017a0972..bf3d02fc823e 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "89.0.4389.90",
--    "sha256": "16i7bgk2jbcqs2p28nk5mlf0k6wah594pcsfm8b154nxbyf0iihi",
--    "sha256bin64": "1hgpx7isp9krarj7jpbhs97ym4i9j9a1srywv9pdfzbhw6cid2pk",
-+    "version": "89.0.4389.114",
-+    "sha256": "007df9p78bbmk3iyfi8qn57mmn68qqrdhx6z8n2hl8ksd7lspw7j",
-+    "sha256bin64": "06wblyvyr93032fbzwm6qpzz4jjm6adziq4i4n6kmfdix2ajif8a",
+@@ -18,9 +18,9 @@
+     }
+   },
+   "beta": {
+-    "version": "90.0.4430.40",
+-    "sha256": "0n7g4j981h3fn5wgpb3azpili9682nq0yikhd4z7dr7agvpnfr3k",
+-    "sha256bin64": "120rbh8bpcj3z5kqdaicqnsd2mh0xcr8y1411kl0zpwa6hfvgm3r",
++    "version": "90.0.4430.51",
++    "sha256": "1k87fw0pv0d2zlxm0il9b5p60gdz6l44jssmsns4zy2fmd9316wr",
++    "sha256bin64": "0q5yx7bc266azs3nl29ksz4yafvy2nmzn09ifcgr69fjkvsr1qh7",
      "deps": {
        "gn": {
-         "version": "2021-01-07",
+         "version": "2021-02-09",
