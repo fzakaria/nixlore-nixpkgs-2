@@ -1,46 +1,70 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Viacheslav Lotsmanov" <lotsmanov89@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] chromium: 89.0.4389.114 -> 89.0.4389.128
-Date: Wed, 12 May 2021 18:26:39 +0000
-Message-ID: <122750.patch.389249fa9b35@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] place-cursor-at: init at 1.0.1
+Date: Wed, 12 May 2021 18:26:40 +0000
+Message-ID: <122750.patch.eb47cc02dd07@nixpkgs.nixlore.dev>
 In-Reply-To: <122750@nixpkgs.nixlore.dev>
 References: <122750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/389249fa9b35b3071b4ccf71a3c065e7791934df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/eb47cc02dd07fa423b9e7f43a4948b521bfdafae
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2021/04/stable-channel-update-for-desktop.html
-
-This update includes 2 security fixes. Google is aware of reports that
-exploits for CVE-2021-21206 and CVE-2021-21220 exist in the wild.
-
-CVEs:
-CVE-2021-21206 CVE-2021-21220
-
-(cherry picked from commit a8937cc97b9d274b1dbe5ded6ae21125d20fe3c1)
-Backport of #119401. Skipped CI as this should be fine (tested on
-nixos-unstable and we have nixosTests.chromium), is a minor update, and
-contains two critical security fixes (exploits exist in the wild).
+To make it available in “release-20.09” as top-level package.
 ---
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../misc/place-cursor-at/default.nix          | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/misc/place-cursor-at/default.nix
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index c948745d82d7..62e0593aa226 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "89.0.4389.114",
--    "sha256": "007df9p78bbmk3iyfi8qn57mmn68qqrdhx6z8n2hl8ksd7lspw7j",
--    "sha256bin64": "06wblyvyr93032fbzwm6qpzz4jjm6adziq4i4n6kmfdix2ajif8a",
-+    "version": "89.0.4389.128",
-+    "sha256": "0nysvsck91yxcb3wf6v3nzar77k7j9bby7xfzsvd7wlqxdmflx8s",
-+    "sha256bin64": "07m43yqq6j7mfhdnm127p29b2611l8lmbq87iszlgg6dgkqxa0qr",
-     "deps": {
-       "gn": {
-         "version": "2021-01-07",
+diff --git a/pkgs/applications/misc/place-cursor-at/default.nix b/pkgs/applications/misc/place-cursor-at/default.nix
+new file mode 100644
+index 000000000000..6a11f1b1258d
+--- /dev/null
++++ b/pkgs/applications/misc/place-cursor-at/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv
++, fetchFromGitHub
++, haskellPackages
++, libXinerama
++}:
++let inherit (haskellPackages) base base-unicode-symbols X11; in
++haskellPackages.mkDerivation rec {
++  pname = "place-cursor-at";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "unclechu";
++    repo = "place-cursor-at";
++    rev = "v${version}";
++    sha256 = "1kryqcjnj33v6dva8nfb46qjw7ar9x7lhrns1ncns53xy2mdl9f0";
++  };
++
++  isExecutable = true;
++  isLibrary = false;
++  enableSharedExecutables = false;
++  enableLibraryProfiling = false;
++  doHaddock = false;
++  postFixup = "rm -rf $out/lib $out/nix-support $out/share/doc";
++
++  executableHaskellDepends = [ base base-unicode-symbols X11 ];
++  executableSystemDepends = [ libXinerama ];
++  homepage = "https://github.com/unclechu/place-cursor-at#readme";
++  description = "A utility for X11 that moves the mouse cursor using the keyboard";
++  license = stdenv.lib.licenses.gpl3;
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c266569a70da..3b5e75300848 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25135,6 +25135,8 @@ in
+ 
+   pioneers = callPackage ../games/pioneers { };
+ 
++  place-cursor-at = callPackage ../applications/misc/place-cursor-at {};
++
+   planetary_annihilation = callPackage ../games/planetaryannihilation { };
+ 
+   pong3d = callPackage ../games/pong3d { };
