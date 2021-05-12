@@ -1,44 +1,59 @@
-From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37.pkgs.prettytable: Fix build
-Date: Wed, 12 May 2021 19:13:40 +0000
-Message-ID: <122756.patch.c94913045f12@nixpkgs.nixlore.dev>
-In-Reply-To: <122756@nixpkgs.nixlore.dev>
-References: <122756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipgrab: use ffmpeg4
+Date: Wed, 12 May 2021 19:14:19 +0000
+Message-ID: <122751.c840032959@nixpkgs.nixlore.dev>
+In-Reply-To: <122751@nixpkgs.nixlore.dev>
+References: <122751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122756/commits/c94913045f12d52d3514a05a5eedbfe14fb345f5
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122751#issuecomment-840032959
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/prettytable/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 122751` at b051d3c0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/prettytable/default.nix b/pkgs/development/python-modules/prettytable/default.nix
-index d349a58960a1..50b9eb57630e 100644
---- a/pkgs/development/python-modules/prettytable/default.nix
-+++ b/pkgs/development/python-modules/prettytable/default.nix
-@@ -4,6 +4,8 @@
- , glibcLocales
- , setuptools_scm
- , wcwidth
-+, importlib-metadata
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-@@ -18,7 +20,11 @@ buildPythonPackage rec {
-   nativeBuildInputs = [ setuptools_scm ];
-   buildInputs = [ glibcLocales ];
- 
--  propagatedBuildInputs = [ wcwidth ];
-+  propagatedBuildInputs = [
-+    wcwidth
-+  ] ++ lib.optionals (pythonOlder "3.8") [
-+    importlib-metadata
-+  ];
- 
-   preCheck = ''
-     export LANG="en_US.UTF-8"
+  1 package built successfully:
+
+- clipgrab
+
+  3 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/video/clipgrab/default.nix:45:3:
+```
+   |
+45 |   meta = with lib; {
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/video/clipgrab/default.nix:39:3:
+```
+   |
+39 |   installPhase = ''
+   |   ^
+```
+- warning: unnecessary-parallel-building <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unnecessary-parallel-building.md>
+
+Meson, CMake and qmake already set `enableParallelBuilding = true` by default so it is not necessary.
+
+Near pkgs/applications/video/clipgrab/default.nix:27:3:
+```
+   |
+27 |   enableParallelBuilding = true;
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 122751` at b051d3c0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- clipgrab
