@@ -1,38 +1,69 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] ansible_2_8: drop
-Date: Wed, 12 May 2021 02:57:05 +0000
-Message-ID: <122670.patch.af40f3666dc1@nixpkgs.nixlore.dev>
-In-Reply-To: <122670@nixpkgs.nixlore.dev>
-References: <122670@nixpkgs.nixlore.dev>
+Subject: alacritty: startup fails with `Could not create EGL display object`
+Date: Wed, 12 May 2021 03:05:38 +0000
+Message-ID: <122671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122670/commits/af40f3666dc14becc216bacdc61f776aa11e220f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122671
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version went end of life on 2021/01/21.
----
- pkgs/tools/admin/ansible/default.nix | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+**Describe the bug**
+Alacritty refuses to start:
+```
+> alacritty
+Created log file at "/tmp/Alacritty-21045.log"
+[2021-05-11 19:43:37.692188357] [ERROR] [alacritty] Alacritty encountered an unrecoverable error:
+                                                    
+                                                    	Error creating GL context; Received multiple errors. Errors: `[OsError("Could not create EGL display object"), OsError("`glXQueryExtensionsString` found no glX extensions")]`
+```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install alacritty
+2. Run alacritty
 
-diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
-index a211143cb007..63ef76469599 100644
---- a/pkgs/tools/admin/ansible/default.nix
-+++ b/pkgs/tools/admin/ansible/default.nix
-@@ -8,13 +8,5 @@ rec {
-   # End of support 2021/10/02, End of life 2021/12/31
-   ansible_2_9 = python3Packages.toPythonApplication python3Packages.ansible;
- 
--  ansible_2_8 = python3Packages.toPythonApplication (python3Packages.ansible.overridePythonAttrs (old: rec {
--    pname = "ansible";
--    version = "2.8.14";
--
--    src = fetchurl {
--      url = "https://releases.ansible.com/ansible/${pname}-${version}.tar.gz";
--      sha256 = "19ga0c9qs2b216qjg5k2yknz8ksjn8qskicqspg2d4b8x2nr1294";
--    };
--  }));
-+  ansible_2_8 = throw "Ansible 2.8 went end of life on 2021/01/03 and has subsequently been dropped";
- }
+**Expected behavior**
+Alacritty to operate normally.
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+I'm running Ubuntu 20.04.2 LTS with nix installed.
+```
+> alacritty --version
+alacritty 0.7.2
+```
+Doing a bit of snooping, https://github.com/NixOS/nixpkgs/issues/80702 seems related. However, their fix of just updating packages doesn't work for me.
+
+**Notify maintainers**
+
+@Br1ght0ne @mic92 @cole-h @ma27
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+> nix-shell -p nix-info --run "nix-info -m"
+these paths will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/rcw3a87m7jycgr6hfbg6zrnr3fj6wg20-nix-info
+copying path '/nix/store/rcw3a87m7jycgr6hfbg6zrnr3fj6wg20-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.0-73-generic, Ubuntu, 20.04.2 LTS (Focal Fossa)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(skainswo): `"home-manager, nixpkgs-21.05pre287374.1c16013bd6e"`
+ - nixpkgs: `/home/skainswo/.nix-defexpr/channels/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: alacritty
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/122671
