@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.20.6+k3s1 -> 1.21.0+k3s1
-Date: Wed, 12 May 2021 13:34:38 +0000
-Message-ID: <122514.merged.1620826478@nixpkgs.nixlore.dev>
-In-Reply-To: <122514@nixpkgs.nixlore.dev>
-References: <122514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] py-dmidecode: init at 0.1.0
+Date: Wed, 12 May 2021 13:47:29 +0000
+Message-ID: <122555.merged.1620827249@nixpkgs.nixlore.dev>
+In-Reply-To: <122555@nixpkgs.nixlore.dev>
+References: <122555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122514
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122555
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2d88e0ae36b43608cfc8b5ce0c74aefdb8cfa8b.
+Merged into master as 7c419234700dffe221d9cf879d8be68087636c5e.
