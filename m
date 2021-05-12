@@ -1,35 +1,37 @@
-From: "Dmytro Shkyra" <38437899+dshkyra@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] dhcpcd: Fix patch url (#118264)
-Date: Wed, 12 May 2021 19:47:07 +0000
-Message-ID: <122758.patch.cadb0637829d@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] openldap: 2.4.57 -> 2.4.58
+Date: Wed, 12 May 2021 19:47:08 +0000
+Message-ID: <122758.patch.c33650807407@nixpkgs.nixlore.dev>
 In-Reply-To: <122758@nixpkgs.nixlore.dev>
 References: <122758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/cadb0637829d34543265dddf08291ead6ecd986a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/c33650807407497fa523ce73b9ee4e5ea795292a
 X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-Co-authored-by: Dmitry Kalinkin <dmitry.kalinkin@gmail.com>
-(cherry picked from commit 54c1e44240d8a527a8f4892608c4bce5440c3ecb)
+(cherry picked from commit 37e7ad02d3a243debf3c37cd4004149d95479b86)
 ---
- pkgs/tools/networking/dhcpcd/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/openldap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
-index 1a16645cc9b6..70215f4e8a29 100644
---- a/pkgs/tools/networking/dhcpcd/default.nix
-+++ b/pkgs/tools/networking/dhcpcd/default.nix
-@@ -24,7 +24,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index db25363593a8..cfa6e5bb6e1d 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -2,11 +2,11 @@
  
-   patches = [
-     (fetchpatch {
--      url = "https://roy.marples.name/cgit/dhcpcd.git/patch/?id=114870290a8d3d696bc4049c32eef3eed03d6070";
-+      name = "?id=114870290a8d3d696bc4049c32eef3eed03d6070";
-+      url = "https://roy.marples.name/git/dhcpcd/commitdiff_plain/114870290a8d3d696bc4049c32eef3eed03d6070";
-       sha256 = "0kzpwjh2gzvl5lvlnw6lis610p67nassk3apns68ga2pyxlky8qb";
-     })
-   ];
+ stdenv.mkDerivation rec {
+   pname = "openldap";
+-  version = "2.4.57";
++  version = "2.4.58";
+ 
+   src = fetchurl {
+     url = "https://www.openldap.org/software/download/OpenLDAP/openldap-release/${pname}-${version}.tgz";
+-    sha256 = "sha256-x7pH4ebstbQ289Qygd9Xq+/6mSYhQa7IImKLwiD2tFo=";
++    sha256 = "sha256-V7WSVL4V0L9qmrPVFMHAV3ewISMpFTMTSofJRGj49Hs=";
+   };
+ 
+   # TODO: separate "out" and "bin"
