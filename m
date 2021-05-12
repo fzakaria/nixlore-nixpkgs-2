@@ -1,36 +1,55 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] linux/hardened/patches/5.11: 5.11.9-hardened1 -> 5.11.10-hardened1
-Date: Wed, 12 May 2021 19:46:13 +0000
-Message-ID: <122758.patch.371fe559696c@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3Packages.humanize: cleanup
+Date: Wed, 12 May 2021 19:46:14 +0000
+Message-ID: <122758.patch.001dcf640b64@nixpkgs.nixlore.dev>
 In-Reply-To: <122758@nixpkgs.nixlore.dev>
 References: <122758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/371fe559696c8c038755104d0c69d010a1df796e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/001dcf640b649b45fe326dbae8bd8685010a283f
 X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit efd912178772c255a59997bbe1369927d5684424)
+(cherry picked from commit b7f4d3d949b6a9f73f475fba3d839a3ea5b5708e)
 ---
- pkgs/os-specific/linux/kernel/hardened/patches.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/humanize/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 9075850fcbe2..a3f67106781a 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -19,9 +19,9 @@
-     },
-     "5.11": {
-         "extra": "-hardened1",
--        "name": "linux-hardened-5.11.9-hardened1.patch",
--        "sha256": "169jcalr81ckad08vx489h8j6k42s0rzxbpkr6knyrd7rv06ddk0",
--        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.11.9-hardened1/linux-hardened-5.11.9-hardened1.patch"
-+        "name": "linux-hardened-5.11.10-hardened1.patch",
-+        "sha256": "16083fvl5km751dps7mzjc2fl1qp9jqnyn7lg8jlfxc8w32bbxwv",
-+        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.11.10-hardened1/linux-hardened-5.11.10-hardened1.patch"
-     },
-     "5.4": {
-         "extra": "-hardened1",
+diff --git a/pkgs/development/python-modules/humanize/default.nix b/pkgs/development/python-modules/humanize/default.nix
+index 4676c300471d..2800a7539d40 100644
+--- a/pkgs/development/python-modules/humanize/default.nix
++++ b/pkgs/development/python-modules/humanize/default.nix
+@@ -2,8 +2,10 @@
+ , buildPythonPackage
+ , fetchPypi
+ , isPy27
+-, mock
+ , setuptools_scm
++, setuptools
++, pytestCheckHook
++, freezegun
+ }:
+ 
+ buildPythonPackage rec {
+@@ -17,16 +19,14 @@ buildPythonPackage rec {
+   };
+ 
+   nativeBuildInputs = [ setuptools_scm ];
+-  checkInputs = [ mock ];
+-
+-  doCheck = false;
++  propagatedBuildInputs = [ setuptools ];
++  checkInputs = [ pytestCheckHook freezegun ];
+ 
+   meta = with stdenv.lib; {
+     description = "Python humanize utilities";
+     homepage = "https://github.com/jmoiron/humanize";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ];
+-    platforms = platforms.unix;
++    maintainers = with maintainers; [ rmcgibbo ];
+   };
+ 
+ }
