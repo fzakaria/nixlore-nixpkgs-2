@@ -1,51 +1,54 @@
 From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] shellhub-agent: set passthru.updateScript using genericUpdater
-Date: Wed, 12 May 2021 19:46:48 +0000
-Message-ID: <122758.patch.95b9c50f86bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] shellhub-agent: Fix scp support
+Date: Wed, 12 May 2021 19:46:49 +0000
+Message-ID: <122758.patch.e59870d36bc2@nixpkgs.nixlore.dev>
 In-Reply-To: <122758@nixpkgs.nixlore.dev>
 References: <122758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/95b9c50f86bd204bab4fe212e1407f6c0d3b8bf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/e59870d36bc2050c16c59f12bb34e258c1fb7a0a
 X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We need to have access to the scp binary so we can use it to the
+transfer of files or the file transfer fails to run.
+
 Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
-(cherry picked from commit d6de45d7de2e5466357cb3e7279fc94265b1ac07)
+(cherry picked from commit a3fa479eae88e8ed7f1fd49fd71badca38fe0a15)
 ---
- .../networking/shellhub-agent/default.nix        | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ .../networking/shellhub-agent/default.nix            | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
-index 33b7aff8023b..41d62800ec8c 100644
+index 41d62800ec8c..fa129baabc14 100644
 --- a/pkgs/applications/networking/shellhub-agent/default.nix
 +++ b/pkgs/applications/networking/shellhub-agent/default.nix
-@@ -1,4 +1,9 @@
--{ stdenv, buildGoModule, fetchFromGitHub }:
-+{ stdenv
-+, buildGoModule
-+, fetchFromGitHub
-+, genericUpdater
-+, common-updater-scripts
-+}:
+@@ -1,8 +1,10 @@
+-{ stdenv
++{ lib
+ , buildGoModule
+ , fetchFromGitHub
+ , genericUpdater
+ , common-updater-scripts
++, makeWrapper
++, openssh
+ }:
  
  buildGoModule rec {
-   pname = "shellhub-agent";
-@@ -17,6 +22,15 @@ buildGoModule rec {
+@@ -31,7 +33,13 @@ buildGoModule rec {
+     };
+   };
  
-   buildFlagsArray = [ "-ldflags=-s -w -X main.AgentVersion=v${version}" ];
- 
-+  passthru = {
-+    updateScript = genericUpdater {
-+      inherit pname version;
-+      versionLister = "${common-updater-scripts}/bin/list-git-tags ${src.meta.homepage}";
-+      rev-prefix = "v";
-+      ignoredVersions = ".(rc|beta).*";
-+    };
-+  };
+-  meta = with stdenv.lib; {
++  nativeBuildInputs = [ makeWrapper ];
 +
-   meta = with stdenv.lib; {
++  postInstall = ''
++    wrapProgram $out/bin/agent --prefix PATH : ${lib.makeBinPath [ openssh ]}
++  '';
++
++  meta = with lib; {
      description =
        "Enables easy access any Linux device behind firewall and NAT";
+     longDescription = ''
