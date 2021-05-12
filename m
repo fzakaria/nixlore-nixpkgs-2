@@ -1,35 +1,49 @@
-From: "asp437" <asp437@users.noreply.github.com>
+From: "Aleksandr Parfenov" <asp437@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kbdd: unstable-2017-01-30 -> unstable-2021-04-26
-Date: Wed, 12 May 2021 20:38:50 +0000
-Message-ID: <122768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kbdd: unstable-2017-01-30 -> unstable-2021-04-26
+Date: Wed, 12 May 2021 20:38:51 +0000
+Message-ID: <122768.patch.bf005f318c2b@nixpkgs.nixlore.dev>
+In-Reply-To: <122768@nixpkgs.nixlore.dev>
+References: <122768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122768/commits/bf005f318c2b8278e40e635a6d453abbd7e02c4a
 X-GitHub-Login: asp437
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-There was a bug in previous version, which was fixed in yearly 2021.
-The bug was in EWMH compatability check in case of no active window at the time of kbdd initialization.
-
-Also, previous update included commit which changed licence from GPL3 to GPL2, but licence in nix file wasn't updated.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Update to include fix of EWMH compatability check
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122768
-base-commit: 1299c42d88a220f887db3ca435dd6cbafdbca323
+ pkgs/applications/window-managers/kbdd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/kbdd/default.nix b/pkgs/applications/window-managers/kbdd/default.nix
+index 8f684fec620f..faec3f5dc185 100644
+--- a/pkgs/applications/window-managers/kbdd/default.nix
++++ b/pkgs/applications/window-managers/kbdd/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "kbdd";
+-  version = "unstable-2017-01-29";
++  version = "unstable-2021-04-26";
+ 
+   src = fetchFromGitHub {
+     owner = "qnikst";
+     repo = "kbdd";
+-    rev = "0e1056f066ab6e3c74fd0db0c9710a9a2b2538c3";
+-    sha256 = "068iqkqxh7928xlmz2pvnykszn9bcq2qgkkiwf37k1vm8fdmgzlj";
++    rev = "3145099e1fbbe65b27678be72465aaa5b5872874";
++    sha256 = "1gzcjnflgdqnjgphiqpzwbcx60hm0h2cprncm7i8xca3ln5q6ba1";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+@@ -17,7 +17,7 @@ stdenv.mkDerivation {
+   meta = {
+     description = "Simple daemon and library to make per window layout using XKB";
+     homepage = "https://github.com/qnikst/kbdd";
+-    license = lib.licenses.gpl3;
++    license = lib.licenses.gpl2;
+     platforms = lib.platforms.linux;
+     maintainers = [ lib.maintainers.wedens ];
+   };
