@@ -1,44 +1,46 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] clamav: add patch for CVE-2021-1405
-Date: Wed, 12 May 2021 18:27:40 +0000
-Message-ID: <122750.patch.7d8cf3e2703b@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] tor-browser-bundle-bin: 10.0.15 -> 10.0.16
+Date: Wed, 12 May 2021 18:27:41 +0000
+Message-ID: <122750.patch.5c0e6a8c319d@nixpkgs.nixlore.dev>
 In-Reply-To: <122750@nixpkgs.nixlore.dev>
 References: <122750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/7d8cf3e2703bdbbb3939604ba754fa63518a3e60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122750/commits/5c0e6a8c319dfeff5365615266de8522386d7e5d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-using upstream master patch, just as debian have done
+(cherry picked from commit 9c39fef460574d2177d726b6bd7115debfedbeeb)
 ---
- pkgs/tools/security/clamav/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/clamav/default.nix b/pkgs/tools/security/clamav/default.nix
-index fb523c5299ce..98e9bb3fc1a6 100644
---- a/pkgs/tools/security/clamav/default.nix
-+++ b/pkgs/tools/security/clamav/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig
-+{ stdenv, fetchurl, fetchpatch, pkgconfig
- , zlib, bzip2, libiconv, libxml2, openssl, ncurses, curl, libmilter, pcre2
- , libmspack, systemd, Foundation
- }:
-@@ -12,6 +12,14 @@ stdenv.mkDerivation rec {
-     sha256 = "06rrzyrhnr0rswryijpbbzywr6387rv8qjq8sb8cl3h2d1m45ggf";
-   };
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+index 5fe3957e1a56..3c204d614506 100644
+--- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+@@ -88,19 +88,19 @@ let
+   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
  
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2021-1405.patch";
-+      url = "https://github.com/Cisco-Talos/clamav-devel/commit/0c1ec30f9a292b0a5eca4aaaa651150aa5712d6d.patch";
-+      sha256 = "0ygqiv9ldwhhnlwxkz91bab4hnzfwczf96mqm1bsa4gz9wmshlks";
-+    })
-+  ];
-+
-   # don't install sample config files into the absolute sysconfdir folder
-   postPatch = ''
-     substituteInPlace Makefile.in --replace ' etc ' ' '
+   # Upstream source
+-  version = "10.0.15";
++  version = "10.0.16";
+ 
+   lang = "en-US";
+ 
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
+-      sha256 = "1ah69jmfgik063f9gkvyv9d4k706pqihmzc4k7cc95zyd17v8wrs";
++      sha256 = "07h2gd6cwwq17lrwjpfah1xvr8ny8700qvi971qacrr7ssicw2pw";
+     };
+ 
+     i686-linux = fetchurl {
+       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
+-      sha256 = "0gyhxfs4qpg6ys038d52cxnmb4khbng1w4hcsavi2rlgv18bz75p";
++      sha256 = "145kniiby5nnd0ll3v2gggzxz52bqbrdp72hvh96i8qnzi0fq25a";
+     };
+   };
+ in
