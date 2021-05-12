@@ -1,17 +1,24 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netlify-cli: fix build
-Date: Wed, 12 May 2021 18:16:25 +0000
-Message-ID: <122498.r658231471@nixpkgs.nixlore.dev>
-In-Reply-To: <122498@nixpkgs.nixlore.dev>
-References: <122498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: fix build on darwin
+Date: Wed, 12 May 2021 18:18:07 +0000
+Message-ID: <122475.r658235921@nixpkgs.nixlore.dev>
+In-Reply-To: <122475@nixpkgs.nixlore.dev>
+References: <122475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122498#pullrequestreview-658231471
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122475#pullrequestreview-658235921
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-This is missing the `fetchFromGitHub` argument at the top of the file. Otherwise this looks okay and the result works.
+I ran the Sway test manually to be absolutely sure and it succeeded.
+Thanks for the PR!
+
+> Please use @ofborg
+
+Force of habit... :o Thanks :)
+
+Reviewed-by: primeos <primeos@users.noreply.github.com>
