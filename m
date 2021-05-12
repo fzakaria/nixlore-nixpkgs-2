@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] auditwheel: init at 4.0.0
-Date: Wed, 12 May 2021 11:35:14 +0000
-Message-ID: <122607.r657773698@nixpkgs.nixlore.dev>
-In-Reply-To: <122607@nixpkgs.nixlore.dev>
-References: <122607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-dns: 3.0.5 -> 3.0.6
+Date: Wed, 12 May 2021 11:35:24 +0000
+Message-ID: <122700.r657775030@nixpkgs.nixlore.dev>
+In-Reply-To: <122700@nixpkgs.nixlore.dev>
+References: <122700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122607#pullrequestreview-657773698
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122700#pullrequestreview-657775030
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-`pythonPackages.callPackage` shouldn't be used because that makes it hard to override specific Python dependencies.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
