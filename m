@@ -1,85 +1,88 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] taxi: 0.0.1 -> 0.0.1-unstable=2020-09-03
-Date: Wed, 12 May 2021 12:19:08 +0000
-Message-ID: <122712.patch.284e71527761@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] celluloid: 0.20 -> 0.21
+Date: Wed, 12 May 2021 12:19:09 +0000
+Message-ID: <122712.patch.9cb3114a547a@nixpkgs.nixlore.dev>
 In-Reply-To: <122712@nixpkgs.nixlore.dev>
 References: <122712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122712/commits/284e71527761ee75c6676f1e526605863a3b8edd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122712/commits/9cb3114a547a7234b341bb01caa811707cba831e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also, adopts from worldofpeace (in memoriam?).
 ---
- .../networking/ftp/taxi/default.nix           | 49 ++++++++++++-------
- 1 file changed, 31 insertions(+), 18 deletions(-)
+ pkgs/applications/video/celluloid/default.nix | 52 +++++++++----------
+ 1 file changed, 25 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/applications/networking/ftp/taxi/default.nix b/pkgs/applications/networking/ftp/taxi/default.nix
-index 9e6ee864137b..66692f96c669 100644
---- a/pkgs/applications/networking/ftp/taxi/default.nix
-+++ b/pkgs/applications/networking/ftp/taxi/default.nix
-@@ -1,33 +1,48 @@
--{ lib, stdenv, fetchFromGitHub, nix-update-script, pantheon, pkg-config, meson, ninja, python3, vala
--, gtk3, libgee, libsoup, libsecret, gobject-introspection, wrapGAppsHook }:
+diff --git a/pkgs/applications/video/celluloid/default.nix b/pkgs/applications/video/celluloid/default.nix
+index 838d306c6854..f6bc0561b0c6 100644
+--- a/pkgs/applications/video/celluloid/default.nix
++++ b/pkgs/applications/video/celluloid/default.nix
+@@ -1,42 +1,42 @@
+-{ lib, stdenv
 +{ lib
 +, stdenv
-+, fetchFromGitHub
-+, gobject-introspection
-+, gtk3
-+, libgee
-+, libsecret
-+, libsoup
+ , fetchFromGitHub
+-, nix-update-script
+-, meson
+-, ninja
+-, python3
+-, gettext
+-, pkg-config
+-, desktop-file-utils
+-, wrapGAppsHook
+ , appstream-glib
++, desktop-file-utils
+ , epoxy
++, gettext
+ , glib
+ , gtk3
 +, meson
+ , mpv
 +, ninja
 +, nix-update-script
-+, pantheon
 +, pkg-config
 +, python3
-+, vala
 +, wrapGAppsHook
-+}:
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "taxi";
--  version = "0.0.1";
-+  version = "0.0.1-unstable=2020-09-03";
+   pname = "celluloid";
+-  version = "0.20";
++  version = "0.21";
  
    src = fetchFromGitHub {
-     owner = "Alecaddd";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "01c552w68576pnsyqbwy3hjhbww6vys3r3s0wxjdiscjqj1aawqg";
-+    rev = "74aade67fd9ba9e5bc10c950ccd8d7e48adc2ea1";
-+    sha256 = "sha256-S/FeKJxIdA30CpfFVrQsALdq7Gy4F4+P50Ky5tmqKvM=";
+     owner = "celluloid-player";
+     repo = "celluloid";
+     rev = "v${version}";
+-    hash = "sha256-fEZnH8EqU6CykgKINXnKChuBUlisroa97B1vjcx2cWA=";
++    hash = "sha256-1Jeg1uqWxURGKR/Xg4j4roZ9Pg5MR7geyttdzlOU+rA=";
    };
  
    nativeBuildInputs = [
--    vala
-     gobject-introspection
-     meson
-     ninja
+-    meson
+-    ninja
+-    python3
+     appstream-glib
++    desktop-file-utils
+     gettext
++    meson
++    ninja
      pkg-config
-     python3
-+    vala
+-    desktop-file-utils
++    python3
      wrapGAppsHook
    ];
- 
+-
    buildInputs = [
--    pantheon.granite
--    libgee
-     gtk3
-+    libgee
-     libsecret
-     libsoup
-+    pantheon.granite
-   ];
+     epoxy
+     glib
+@@ -50,22 +50,20 @@ stdenv.mkDerivation rec {
  
-   postPatch = ''
-@@ -35,17 +50,15 @@ stdenv.mkDerivation rec {
-     patchShebangs meson/post_install.py
-   '';
+   doCheck = true;
  
 -  passthru = {
 -    updateScript = nix-update-script {
@@ -88,18 +91,24 @@ index 9e6ee864137b..66692f96c669 100644
 -  };
 -
    meta = with lib; {
-+    homepage = "https://github.com/Alecaddd/taxi";
-     description = "The FTP Client that drives you anywhere";
--    homepage    = "https://github.com/Alecaddd/taxi";
--    license     = licenses.gpl3Plus;
++    homepage = "https://github.com/celluloid-player/celluloid";
+     description = "Simple GTK frontend for the mpv video player";
+     longDescription = ''
+-      GNOME MPV interacts with mpv via the client API exported by libmpv,
+-      allowing access to mpv's powerful playback capabilities through an
+-      easy-to-use user interface.
++      Celluloid (formerly GNOME MPV) is a simple GTK+ frontend for mpv.
++      Celluloid interacts with mpv via the client API exported by libmpv,
++      allowing access to mpv's powerful playback capabilities.
+     '';
+-    homepage = "https://github.com/celluloid-player/celluloid";
+     license = licenses.gpl3Plus;
 -    maintainers = with maintainers; [ ];
--    platforms   = platforms.linux;
-+    license = licenses.lgpl3Plus;
 +    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = platforms.linux;
-+  };
+     platforms = platforms.linux;
+   };
 +
 +  passthru.updateScript = nix-update-script {
 +    attrPath = pname;
-   };
++  };
  }
