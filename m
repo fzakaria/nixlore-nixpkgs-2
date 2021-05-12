@@ -1,16 +1,17 @@
-From: "critbase" <critbase@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ulauncher throws an error on launch
-Date: Wed, 12 May 2021 01:38:45 +0000
-Message-ID: <119350.c839367612@nixpkgs.nixlore.dev>
-In-Reply-To: <119350@nixpkgs.nixlore.dev>
-References: <119350@nixpkgs.nixlore.dev>
+Subject: Re: wireguard: `-post-stop` command not found if publicKey has "\n".
+Date: Wed, 12 May 2021 07:30:02 +0000
+Message-ID: <119312.c839534649@nixpkgs.nixlore.dev>
+In-Reply-To: <119312@nixpkgs.nixlore.dev>
+References: <119312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119350#issuecomment-839367612
-X-GitHub-Login: critbase
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119312#issuecomment-839534649
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps this is a good fit for a home-manager module?
-In any case, this issue can probably be closed once #121557 is merged. Maybe a new issue should be opened to track the addition of an unlauncher module?
+I don't think that the wireguard module should concern itself with this kind of thing, attempting to santise or modify user input here seems like a somewhat sisyphean task that will result in unexpected behaviour and unnesscessary maintaince overhead.
+
+As a side note are you aware of [`lib.strings.fileContents`](https://github.com/NixOS/nixpkgs/blob/03afdb6962ca66c4ace18e22300ef353d4f11d17/lib/strings.nix#L731)?
