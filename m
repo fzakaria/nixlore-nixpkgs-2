@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: biber fails to build on aarch64
-Date: Wed, 12 May 2021 12:39:33 +0000
-Message-ID: <122714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.taffybar: fix build
+Date: Wed, 12 May 2021 12:43:12 +0000
+Message-ID: <122705.c839740498@nixpkgs.nixlore.dev>
+In-Reply-To: <122705@nixpkgs.nixlore.dev>
+References: <122705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122714
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122705#issuecomment-839740498
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-https://hydra.nixos.org/build/142042799/nixlog/2
-
-**To Reproduce**
-```
-nix-build -A biber --argstr system aarch64-linux
-```
-(works if you have `boot.binfmt.emulatedSystems = [ "aarch64-linux" ]` in your `configuration.nix`)
-
-**Notify maintainers**
-
-@ttuegel
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/122714
+Yes I remember that it was broken for good parts of the last year. But we can certainly try to increase the quality level here.
