@@ -1,40 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firecracker: 0.24.2 -> 0.24.3
-Date: Wed, 12 May 2021 13:49:03 +0000
-Message-ID: <122727.patch.72568e154ef6@nixpkgs.nixlore.dev>
-In-Reply-To: <122727@nixpkgs.nixlore.dev>
-References: <122727@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] haskell-updates: add documentation for workflow
+Date: Wed, 12 May 2021 13:53:05 +0000
+Message-ID: <122728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122727/commits/72568e154ef63fd002925735f2f1da944d34cf07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122728
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/firecracker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This some documentation for is the workflow for the `haskell-updates` branch.  This would mostly be a reference for @maralorn, @sternenseemann, and me.  This would also be useful if someone else joined the nixpkgs haskell maintainer group.
 
-diff --git a/pkgs/applications/virtualization/firecracker/default.nix b/pkgs/applications/virtualization/firecracker/default.nix
-index a632640e9009..a8fbb1d09c16 100644
---- a/pkgs/applications/virtualization/firecracker/default.nix
-+++ b/pkgs/applications/virtualization/firecracker/default.nix
-@@ -1,7 +1,7 @@
- { fetchurl, lib, stdenv }:
- 
- let
--  version = "0.24.2";
-+  version = "0.24.3";
- 
-   suffix = {
-     x86_64-linux  = "x86_64";
-@@ -22,7 +22,7 @@ stdenv.mkDerivation {
- 
-   sourceRoot = ".";
-   src = dlbin {
--    x86_64-linux  = "0l7x9sfyx52n0mwrmicdcnhm8z10q57kk1a5wf459l8lvp59xw08";
-+    x86_64-linux  = "sha256-i6NMVFoLm4hQJH7RnhfC0t+0DJCINoP5b/iCv9JyRdk=";
-     aarch64-linux = "0m7xs12g97z1ipzaf7dgknf3azlah0p6bdr9i454azvzg955238b";
-   };
- 
+I welcome any bikeshedding on what to name this document or where to put it.
+
+This document will mostly be based on the comment from @maralorn in https://github.com/NixOS/nixpkgs/pull/122510#issuecomment-839254154.
+
+This is related to #121403.
+
+-----------------------------
+
+[Rendered](https://github.com/cdepillabout/nixpkgs/blob/haskell-updates-workflow/pkgs/development/haskell-modules/HACKING.md)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122728
+base-commit: aa21d85259eb3f84272685ceb9ea029966361262
