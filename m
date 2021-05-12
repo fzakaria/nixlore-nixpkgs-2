@@ -1,45 +1,40 @@
-From: "Lucas Savva" <lucas@m1cr0man.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] nixos/acme: Add permissions tests
-Date: Wed, 12 May 2021 19:46:38 +0000
-Message-ID: <122758.patch.3e42bfa71269@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] gh: 1.8.0 -> 1.8.1
+Date: Wed, 12 May 2021 19:46:39 +0000
+Message-ID: <122758.patch.e619019dca19@nixpkgs.nixlore.dev>
 In-Reply-To: <122758@nixpkgs.nixlore.dev>
 References: <122758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/3e42bfa71269919459499b12b616595f8458b367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122758/commits/e619019dca19c1741be64c6822536c6e4f69e40e
 X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2dd7973751e411e5dd6dc06e19b8c23e42ff2c3d)
+https://github.com/cli/cli/releases/tag/v1.8.1
+(cherry picked from commit 941cb99cf27df1ae170a66229e979515c7f74394)
 ---
- nixos/tests/acme.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ .../version-management/git-and-tools/gh/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/acme.nix b/nixos/tests/acme.nix
-index ef5021bf1a00..99dd8ec6fd3c 100644
---- a/nixos/tests/acme.nix
-+++ b/nixos/tests/acme.nix
-@@ -334,6 +334,21 @@ in import ./make-test-python.nix ({ lib, ... }: {
-           check_issuer(webserver, "a.example.test", "pebble")
-           check_connection(client, "a.example.test")
+diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+index 89fce0050ba1..6b79d152380a 100644
+--- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
+@@ -2,13 +2,13 @@
  
-+      with subtest("Certificates and accounts have safe + valid permissions"):
-+          group = "${nodes.webserver.config.security.acme.certs."a.example.test".group}"
-+          webserver.succeed(
-+              f"test $(stat -L -c \"%a %U %G\" /var/lib/acme/a.example.test/* | tee /dev/stderr | grep '640 acme {group}' | wc -l) -eq 5"
-+          )
-+          webserver.succeed(
-+              f"test $(stat -L -c \"%a %U %G\" /var/lib/acme/.lego/a.example.test/**/* | tee /dev/stderr | grep '640 acme {group}' | wc -l) -eq 5"
-+          )
-+          webserver.succeed(
-+              f"test $(stat -L -c \"%a %U %G\" /var/lib/acme/a.example.test | tee /dev/stderr | grep '750 acme {group}' | wc -l) -eq 1"
-+          )
-+          webserver.succeed(
-+              f"test $(find /var/lib/acme/accounts -type f -exec stat -L -c \"%a %U %G\" {{}} \\; | tee /dev/stderr | grep -v '600 acme {group}' | wc -l) -eq 0"
-+          )
-+
-       with subtest("Can generate valid selfsigned certs"):
-           webserver.succeed("systemctl clean acme-a.example.test.service --what=state")
-           webserver.succeed("systemctl start acme-selfsigned-a.example.test.service")
+ buildGoModule rec {
+   pname = "gh";
+-  version = "1.8.0";
++  version = "1.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "cli";
+     repo = "cli";
+     rev = "v${version}";
+-    sha256 = "009jh1i1ji7d773ismifdw4qvwlb8s1zn14d0n84j9h3n0hyynbc";
++    sha256 = "1q0vc9wr4n813mxkf7jjj3prw1n7xv4l985qd57pg4a2js1dqa1y";
+   };
+ 
+   vendorSha256 = "1wv30z0jg195nkpz3rwvhixyw81lg2wzwwajq9g6s3rfjj8gs9v2";
