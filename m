@@ -1,32 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiscamera: 0.11.1 -> 0.13.1
-Date: Wed, 12 May 2021 05:16:22 +0000
-Message-ID: <122675.c839446574@nixpkgs.nixlore.dev>
-In-Reply-To: <122675@nixpkgs.nixlore.dev>
-References: <122675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gojsontoyaml: unstable-2020-06-02 -> unstable-2020-12-16
+Date: Wed, 12 May 2021 05:16:29 +0000
+Message-ID: <122678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122675#issuecomment-839446574
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122678
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122675` at f75b9fe4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+Update to the latest commit.
 
-- tiscamera
+###### Things done
 
-  1 suggestion:
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
-
-Near pkgs/os-specific/linux/tiscamera/default.nix:86:3:
-```
-   |
-86 |   checkPhase = "ctest --force-new-ctest-process -E gstreamer";
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122678
+base-commit: 363d7c6f86bbb4c40be43e9e07e496a9cbd12ba3
