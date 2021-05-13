@@ -1,41 +1,42 @@
-From: "Michael Roitzsch" <reactorcontrol@icloud.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fakeroot: apply all brew patches to fix Darwin
-Date: Thu, 13 May 2021 13:47:48 +0000
-Message-ID: <122832.patch.a474001e5a31@nixpkgs.nixlore.dev>
-In-Reply-To: <122832@nixpkgs.nixlore.dev>
-References: <122832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cxxopts: fix darwin build
+Date: Thu, 13 May 2021 13:51:52 +0000
+Message-ID: <122800.rc631825766@nixpkgs.nixlore.dev>
+In-Reply-To: <122800.rc631796321@nixpkgs.nixlore.dev>
+References: <122800@nixpkgs.nixlore.dev> <122800.rc631796321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122832/commits/a474001e5a310118fee934f04d33e5ffd9fa8844
-X-GitHub-Login: mroi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122800#discussion_r631825766
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/fakeroot/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+> diff --git a/pkgs/development/libraries/cxxopts/default.nix b/pkgs/development/libraries/cxxopts/default.nix
+> @@ -17,11 +17,14 @@ stdenv.mkDerivation rec {
+>  
+>    doCheck = true;
+>  
+> +  # Conflict on case-insensitive filesystems.
+> +  dontUseCmakeBuildDir = true;
 
-diff --git a/pkgs/tools/system/fakeroot/default.nix b/pkgs/tools/system/fakeroot/default.nix
-index 57a986e3da99..0e4f51c7ea6c 100644
---- a/pkgs/tools/system/fakeroot/default.nix
-+++ b/pkgs/tools/system/fakeroot/default.nix
-@@ -37,6 +37,18 @@ stdenv.mkDerivation rec {
-     sed -i -e "s@getopt@$(type -p getopt)@g" -e "s@sed@$(type -p sed)@g" ${pname}-${version}/scripts/fakeroot.in
-   '';
- 
-+  postConfigure = let
-+    # additional patch from brew, but needs to be applied to a generated file
-+    patch-wraptmpf = fetchpatch {
-+      name = "fakeroot-patch-wraptmpf-h.patch";
-+      url = "https://bugs.debian.org/cgi-bin/bugreport.cgi?att=3;bug=766649;filename=fakeroot-patch-wraptmpf-h.patch;msg=20";
-+      sha256 = "1jhsi4bv6nnnjb4vmmmbhndqg719ckg860hgw98bli8m05zwbx6a";
-+    };
-+  in lib.optional stdenv.isDarwin ''
-+    make wraptmpf.h
-+    patch -p1 < ${patch-wraptmpf}
-+  '';
-+
-   meta = {
-     homepage = "https://salsa.debian.org/clint/fakeroot";
-     description = "Give a fake root environment through LD_PRELOAD";
+This just seemed more concise and doesn't fail. I think an alternate dir would look like:
+
+```nix
+{
+  dontUseCmakeBuildDir = true;
+  preConfigure = ''
+    mkdir _build
+    cd _build
+    cmakeDir=..
+  '';
+}
+```
+
+> Maybe you can ask upstream to make a release with those fixes?
+
+I'm not familiar with these packages to know what that would do with ydotool.
+
+> Anyway, I think we should rather mark it as broken.
+
+Good point, I made a change for this.
