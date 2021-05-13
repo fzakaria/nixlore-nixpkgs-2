@@ -1,40 +1,39 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/docker: fix evaluation when NAT is enabled too
-Date: Thu, 13 May 2021 10:30:09 +0000
-Message-ID: <122810.patch.ca6255bf0bc1@nixpkgs.nixlore.dev>
-In-Reply-To: <122810@nixpkgs.nixlore.dev>
-References: <122810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ergo: 4.0.9 -> 4.0.10
+Date: Thu, 13 May 2021 10:31:45 +0000
+Message-ID: <122809.c840470446@nixpkgs.nixlore.dev>
+In-Reply-To: <122809@nixpkgs.nixlore.dev>
+References: <122809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122810/commits/ca6255bf0bc158481e39d6a8d2d5b554cccf77e2
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122809#issuecomment-840470446
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both networking.nat.enable and virtualisation.docker.enable now want to
-make sure that the IP forwarding sysctl is enabled, but the module
-system dislikes that both modules contain this option.
+Result of `nixpkgs-review pr 122809` at 15dd18a4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Realistically this should be refactored a bit, so that the Docker module
-automatically enables the NAT module instead, but this is a more obvious
-fix.
----
- nixos/modules/virtualisation/docker.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  1 package built successfully:
 
-diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-index 954e33ff24a3..29f133786d8d 100644
---- a/nixos/modules/virtualisation/docker.nix
-+++ b/nixos/modules/virtualisation/docker.nix
-@@ -151,8 +151,8 @@ in
-   config = mkIf cfg.enable (mkMerge [{
-       boot.kernelModules = [ "bridge" "veth" ];
-       boot.kernel.sysctl = {
--        "net.ipv4.conf.all.forwarding" = mkOverride 99 true;
--        "net.ipv4.conf.default.forwarding" = mkOverride 99 true;
-+        "net.ipv4.conf.all.forwarding" = mkOverride 98 true;
-+        "net.ipv4.conf.default.forwarding" = mkOverride 98 true;
-       };
-       environment.systemPackages = [ cfg.package ]
-         ++ optional cfg.enableNvidia pkgs.nvidia-docker;
+- ergo
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/blockchains/ergo/default.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 122809` at 15dd18a4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- ergo
