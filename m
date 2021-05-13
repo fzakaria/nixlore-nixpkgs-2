@@ -1,34 +1,39 @@
-From: "dlesl" <dlesl@users.noreply.github.com>
+From: "David" <dlesl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] erlang-ls: add erlang to buildInputs
-Date: Thu, 13 May 2021 11:01:22 +0000
-Message-ID: <122813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] erlang-ls: add erlang to buildInputs
+Date: Thu, 13 May 2021 11:01:23 +0000
+Message-ID: <122813.patch.a76b4cacbc2d@nixpkgs.nixlore.dev>
+In-Reply-To: <122813@nixpkgs.nixlore.dev>
+References: <122813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122813/commits/a76b4cacbc2d3b49f0e123470c1051378b036e99
 X-GitHub-Login: dlesl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This enables patch-shebangs to find `escript` and patch the interpreter
-path correctly, so that `erlang_ls` works without erlang available on PATH
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+path correctly
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122813
-base-commit: d1601a40c48426ae460eede1675fd1d6ee23e198
+ pkgs/development/beam-modules/erlang-ls/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/beam-modules/erlang-ls/default.nix b/pkgs/development/beam-modules/erlang-ls/default.nix
+index 3f2ae6e7e2f5..ff68af8d5217 100644
+--- a/pkgs/development/beam-modules/erlang-ls/default.nix
++++ b/pkgs/development/beam-modules/erlang-ls/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchFromGitHub, fetchHex, stdenv, rebar3WithPlugins, lib }:
++{ fetchFromGitHub, fetchHex, stdenv, erlang, rebar3WithPlugins, lib }:
+ let
+   version = "0.15.0";
+   owner = "erlang-ls";
+@@ -7,7 +7,7 @@ let
+ in stdenv.mkDerivation {
+   inherit version;
+   pname = "erlang-ls";
+-  buildInputs = [ (rebar3WithPlugins { }) ];
++  buildInputs = [ erlang (rebar3WithPlugins { }) ];
+   src = fetchFromGitHub {
+     inherit owner repo;
+     sha256 = "1s6zk8r5plm7ajifz17mvfrnk5mzbhj7alayink9phqbmzrypnfg";
