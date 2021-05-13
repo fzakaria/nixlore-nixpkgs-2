@@ -1,27 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysonos: 0.0.45 -> 0.0.46
-Date: Thu, 13 May 2021 21:09:30 +0000
-Message-ID: <122880.c840836163@nixpkgs.nixlore.dev>
-In-Reply-To: <122880@nixpkgs.nixlore.dev>
-References: <122880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.accuweather: 0.1.1 -> 0.2.0
+Date: Thu, 13 May 2021 21:10:07 +0000
+Message-ID: <122898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122880#issuecomment-840836163
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122898
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122880` at 6b788d75 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 0.2.0
 
-  1 package failed to build:
+Change log: https://github.com/bieniu/accuweather/releases/tag/0.2.0
 
-- home-assistant
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/50573
+- Target Home Assistant release: current, only dependency update no changes
 
-  2 packages built successfully:
+###### Things done
 
-- python38Packages.pysonos
-- python39Packages.pysonos
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122898
+base-commit: bfd4c121ffac698e4255c928c97044418024bc6f
