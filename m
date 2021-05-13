@@ -1,120 +1,143 @@
 From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] pythonPackages.keyrings-cryptfile: init at 1.3.4
-Date: Thu, 13 May 2021 20:14:51 +0000
-Message-ID: <122883.patch.d4fdd9a19cf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] pythonPackages.blspy: init at 1.0.2
+Date: Thu, 13 May 2021 20:14:52 +0000
+Message-ID: <122883.patch.ffdf830cdde8@nixpkgs.nixlore.dev>
 In-Reply-To: <122883@nixpkgs.nixlore.dev>
 References: <122883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/d4fdd9a19cf149ea4009bb344f4100930ad39ff1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/ffdf830cdde81cde4b4c2b72bd344dc2e57a7680
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../keyrings-cryptfile/default.nix            | 59 +++++++++++++++++++
- .../keyrings-cryptfile/fix-testsuite.patch    | 14 +++++
+ .../python-modules/blspy/default.nix          | 58 +++++++++++++++++++
+ .../blspy/dont_fetch_dependencies.patch       | 38 ++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 75 insertions(+)
- create mode 100644 pkgs/development/python-modules/keyrings-cryptfile/default.nix
- create mode 100644 pkgs/development/python-modules/keyrings-cryptfile/fix-testsuite.patch
+ 3 files changed, 98 insertions(+)
+ create mode 100644 pkgs/development/python-modules/blspy/default.nix
+ create mode 100644 pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch
 
-diff --git a/pkgs/development/python-modules/keyrings-cryptfile/default.nix b/pkgs/development/python-modules/keyrings-cryptfile/default.nix
+diff --git a/pkgs/development/python-modules/blspy/default.nix b/pkgs/development/python-modules/blspy/default.nix
 new file mode 100644
-index 000000000000..7f2cacea6294
+index 000000000000..e75e474bdab1
 --- /dev/null
-+++ b/pkgs/development/python-modules/keyrings-cryptfile/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/development/python-modules/blspy/default.nix
+@@ -0,0 +1,58 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, fetchpatch
-+, argon2_cffi
-+, keyring
-+, pycryptodome
-+, pytestCheckHook
++, fetchFromGitHub
++, setuptools-scm
++, substituteAll
++, cmake
++, boost
++, gmp
++, pybind11
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "keyrings.cryptfile";
-+  # NOTE: newer releases are bugged/incompatible
-+  # https://github.com/frispete/keyrings.cryptfile/issues/15
-+  version = "1.3.4";
-+  disabled = pythonOlder "3.5";
++  pname = "blspy";
++  version = "1.0.2";
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-jW+cKMm+xef8C+fl0CGe+6SEkYBHDjFX2/kLCZ62j6c=";
++    hash = "sha256-N1mk83uZrzSty2DyXfKiVp85z/jmztiUSRXKfNBRJV4=";
 +  };
 +
 +  patches = [
-+    # upstream setup.cfg has an option that is not supported
-+    ./fix-testsuite.patch
-+    # change of API in keyrings.testing
-+    (fetchpatch {
-+      url = "https://github.com/frispete/keyrings.cryptfile/commit/6fb9e45f559b8b69f7a0a519c0bece6324471d79.patch";
-+      sha256 = "sha256-1878pMO9Ed1zs1pl+7gMjwx77HbDHdE1CryN8TPfPdU=";
++    # prevent CMake from trying to get libraries on the Internet
++    (substituteAll {
++      src = ./dont_fetch_dependencies.patch;
++      pybind11_src = pybind11.src;
++      relic_src = fetchFromGitHub {
++        owner = "relic-toolkit";
++        repo = "relic";
++        rev = "1885ae3b681c423c72b65ce1fe70910142cf941c"; # pinned by blspy
++        hash = "sha256-tsSZTcssl8t7Nqdex4BesgQ+ACPgTdtHnJFvS9josN0=";
++      };
 +    })
 +  ];
 +
-+  propagatedBuildInputs = [
-+    argon2_cffi
-+    keyring
-+    pycryptodome
-+  ];
++  nativeBuildInputs = [ cmake setuptools-scm ];
++
++  buildInputs = [ boost gmp.static pybind11 ];
 +
 +  pythonImportsCheck = [
-+    "keyrings.cryptfile"
++    "blspy"
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
++  # Note: upstream testsuite is just a single test.py script outside of any framework
++  doCheck = false;
 +
-+  disabledTests = [
-+    "test_set_properties"
-+    "UncryptedFileKeyringTestCase"
-+  ];
++  # CMake needs to be run by setuptools rather than by its hook
++  dontConfigure = true;
 +
 +  meta = with lib; {
-+    description = "Encrypted file keyring backend";
-+    homepage = "https://github.com/frispete/keyrings.cryptfile";
-+    license = licenses.mit;
++    description = "BLS signatures with aggregation";
++    homepage = "https://github.com/Chia-Network/bls-signatures/";
++    license = licenses.asl20;
 +    maintainers = teams.chia.members;
 +  };
 +}
-diff --git a/pkgs/development/python-modules/keyrings-cryptfile/fix-testsuite.patch b/pkgs/development/python-modules/keyrings-cryptfile/fix-testsuite.patch
+diff --git a/pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch b/pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch
 new file mode 100644
-index 000000000000..8e32a64e5292
+index 000000000000..f9c41d9420be
 --- /dev/null
-+++ b/pkgs/development/python-modules/keyrings-cryptfile/fix-testsuite.patch
-@@ -0,0 +1,14 @@
-+diff --git a/setup.cfg b/setup.cfg
-+index ec7eb30..7ffd831 100644
-+--- a/setup.cfg
-++++ b/setup.cfg
-+@@ -5,9 +5,6 @@ dists = clean --all sdist bdist_wheel
-+ [wheel]
-+ universal = 1
++++ b/pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch
+@@ -0,0 +1,38 @@
++diff --git a/python-bindings/CMakeLists.txt b/python-bindings/CMakeLists.txt
++index 255e3bb..5f99c3a 100644
++--- a/python-bindings/CMakeLists.txt
+++++ b/python-bindings/CMakeLists.txt
++@@ -6,8 +6,7 @@ include(FetchContent)
 + 
-+-[tool:pytest]
-+-addopts = -s --cov=keyrings/cryptfile
++ FetchContent_Declare(
++   pybind11
++-  GIT_REPOSITORY https://github.com/pybind/pybind11.git
++-  GIT_TAG        v2.6.2
+++  SOURCE_DIR @pybind11_src@
++ )
++ FetchContent_MakeAvailable(pybind11 relic)
++ 
++diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
++index faecc61..3272116 100644
++--- a/src/CMakeLists.txt
+++++ b/src/CMakeLists.txt
++@@ -4,18 +4,9 @@ set (CMAKE_CXX_STANDARD 17)
++ # CMake 3.14+
++ include(FetchContent)
++ 
++-if (DEFINED ENV{RELIC_MAIN})
++-  set(RELIC_GIT_TAG "origin/main")
++-else ()
++-  set(RELIC_GIT_TAG "1885ae3b681c423c72b65ce1fe70910142cf941c")
++-endif ()
 +-
-+ [egg_info]
-+ tag_build = 
-+ tag_date = 0
++-message(STATUS "Relic will be built from: ${RELIC_GIT_TAG}")
++-
++ FetchContent_Declare(
++   relic
++-  GIT_REPOSITORY https://github.com/relic-toolkit/relic.git
++-  GIT_TAG        ${RELIC_GIT_TAG}
+++  SOURCE_DIR @relic_src@
++ )
++ FetchContent_MakeAvailable(relic)
++ 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a5dfeb101184..79779fa9f1df 100644
+index 79779fa9f1df..9425a7871292 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3661,6 +3661,8 @@ in {
+@@ -1091,6 +1091,8 @@ in {
  
-   keyring = callPackage ../development/python-modules/keyring { };
+   block-io = callPackage ../development/python-modules/block-io { };
  
-+  keyrings-cryptfile = callPackage ../development/python-modules/keyrings-cryptfile { };
++  blspy = callPackage ../development/python-modules/blspy { };
 +
-   keyrings-alt = callPackage ../development/python-modules/keyrings-alt { };
+   bluepy = callPackage ../development/python-modules/bluepy { };
  
-   keystone-engine = callPackage ../development/python-modules/keystone-engine { };
+   bluepy-devices = callPackage ../development/python-modules/bluepy-devices { };
