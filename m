@@ -1,37 +1,47 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.hnix: unbreak
-Date: Thu, 13 May 2021 12:47:55 +0000
-Message-ID: <122706.c840532285@nixpkgs.nixlore.dev>
-In-Reply-To: <122706@nixpkgs.nixlore.dev>
-References: <122706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: remove duplicates SystemCallFilters
+Date: Thu, 13 May 2021 12:49:05 +0000
+Message-ID: <122825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122706#issuecomment-840532285
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122825
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Arrived too late to the party.
+###### Motivation for this change
+Remove duplicates SystemCallFilters.
+The `@privileged` filter already includes the following filters:
+```
+systemd-analyze syscall-filter
+...
+@privileged
+    # All system calls which need super-user capabilities
+    @chown
+    @clock
+    @module
+    @raw-io
+    @reboot
+    @swap
+...
 
-@sternenseemann Thanks :partying_face:.
+```
+cc @aanderse @Mic92 @flokli
+###### Things done
 
-https://github.com/NixOS/nixpkgs/pull/122706#issuecomment-840447881 & https://github.com/NixOS/nixpkgs/pull/122706#issuecomment-840493972 It is interesting, since my main strategy always to go to use overrides. See it as design & package stores misalignment & that out of Stackage line overrides can be handled in an automatic manner someday.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-
-https://github.com/NixOS/nixpkgs/pull/122706#issuecomment-839722319
-
-@sorki - Somehow notification did not arrive. Checked the settings, settings everywhere seems Ok and allow those notifications.
-
-![Screenshot-2021-05-13-16:05:43](https://user-images.githubusercontent.com/20933385/118129635-17ad4680-b405-11eb-937b-9e7a506f18d3.png)
-
-You are a member, I am a member - no notification - weird. Internet so far did not provided info. I receive Zero Hydra Failures group team mentions, but not Haskell-Nix, bummer, need to figure that one out.
-
----
-
-This sort of backporting patching seems interesting.
-
-> I share your concern that it will be annoying for downstream users if we override.
-
-I do not understand why. Please, @maralorn, can you help understand why?
+GitHub: https://github.com/NixOS/nixpkgs/pull/122825
+base-commit: 5687a345be5806c3ba6fc3ca33b38525f28c905a
