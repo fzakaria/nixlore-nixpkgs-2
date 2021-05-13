@@ -1,38 +1,32 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trivy: 0.18.0 -> 0.18.1
-Date: Thu, 13 May 2021 20:56:54 +0000
-Message-ID: <122894.patch.75d16dd3ab75@nixpkgs.nixlore.dev>
-In-Reply-To: <122894@nixpkgs.nixlore.dev>
-References: <122894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sc-im: 0.8.1 -> 0.8.2
+Date: Thu, 13 May 2021 20:58:50 +0000
+Message-ID: <122895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122894/commits/75d16dd3ab753af8d3d53800dfe309e02c617220
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122895
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/trivy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/andmarti1424/sc-im/releases/tag/v0.8.2
 
-diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
-index f9f343116539..cbb4b875d591 100644
---- a/pkgs/tools/admin/trivy/default.nix
-+++ b/pkgs/tools/admin/trivy/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "trivy";
--  version = "0.18.0";
-+  version = "0.18.1";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-D4oqLyH5JU8AycRZuA0isQmE3UP/0WmBmKW3xvSzk2M=";
-+    sha256 = "sha256-Ocoz+sYzbTQ31ZWSrW6UVHI7PGog0BrVhO0y0N8T1Zo=";
-   };
- 
-   vendorSha256 = "sha256-R50alGFyb2ZR7PT1jIsYWMIO45CPet+A5wq+clC1NIY=";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122895
+base-commit: 4ad801ba3a5f578438f59284fb333682354ef859
