@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to Build Qt5 Project
-Date: Thu, 13 May 2021 15:49:54 +0000
-Message-ID: <122444.c840652350@nixpkgs.nixlore.dev>
-In-Reply-To: <122444@nixpkgs.nixlore.dev>
-References: <122444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mindforger: remove use of deprecated QtWebKit
+Date: Thu, 13 May 2021 16:02:08 +0000
+Message-ID: <122476.c840659964@nixpkgs.nixlore.dev>
+In-Reply-To: <122476@nixpkgs.nixlore.dev>
+References: <122476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122444#issuecomment-840652350
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122476#issuecomment-840659964
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we close the issue then?
+@cyplo Would you mind submitting your nice patch upstream?
