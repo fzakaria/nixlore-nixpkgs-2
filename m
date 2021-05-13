@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thelegy" <thelegy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt: 0.29.1 -> 0.29.2
-Date: Thu, 13 May 2021 20:23:36 +0000
-Message-ID: <121690.merged.1620937416@nixpkgs.nixlore.dev>
-In-Reply-To: <121690@nixpkgs.nixlore.dev>
-References: <121690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: Add defaultText for 'boot.zfs.package'-option
+Date: Thu, 13 May 2021 21:26:53 +0000
+Message-ID: <122002.r659316365@nixpkgs.nixlore.dev>
+In-Reply-To: <122002@nixpkgs.nixlore.dev>
+References: <122002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121690
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122002#pullrequestreview-659316365
+X-GitHub-Login: thelegy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78632afef9e704a765c297ebc8867ae5326f5e21.
+Approved.
+
+LGTM
+
+Reviewed-by: thelegy <thelegy@users.noreply.github.com>
