@@ -1,23 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "servalcatty" <servalcatty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rq: fix compilation by disabling '-Werror'
-Date: Thu, 13 May 2021 16:55:07 +0000
-Message-ID: <121536.r659104733@nixpkgs.nixlore.dev>
-In-Reply-To: <121536@nixpkgs.nixlore.dev>
-References: <121536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray: 4.37.3 -> 4.38.3
+Date: Thu, 13 May 2021 17:27:28 +0000
+Message-ID: <121500.c840711348@nixpkgs.nixlore.dev>
+In-Reply-To: <121500@nixpkgs.nixlore.dev>
+References: <121500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121536#pullrequestreview-659104733
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121500#issuecomment-840711348
+X-GitHub-Login: servalcatty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@karolchmist 
+> Not sure how to test it more.
 
-LGTM
-
-Result of nixpkgs-review pr 121536 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- rq
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+There is a test `v2ray.tests.simple-vmess-proxy-test` which covers a common use case. When it builds, it should work.
