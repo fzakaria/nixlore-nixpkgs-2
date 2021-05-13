@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] ois: 1.5 -> 1.5.1
-Date: Thu, 13 May 2021 22:26:56 +0000
-Message-ID: <122891.c840870807@nixpkgs.nixlore.dev>
-In-Reply-To: <122891@nixpkgs.nixlore.dev>
-References: <122891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.0.43 -> 6.0.44
+Date: Thu, 13 May 2021 22:28:24 +0000
+Message-ID: <122908.c840871339@nixpkgs.nixlore.dev>
+In-Reply-To: <122908@nixpkgs.nixlore.dev>
+References: <122908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122891#issuecomment-840870807
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122908#issuecomment-840871339
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ogre cegui opendungeons
+Result of `nixpkgs-review pr 122908` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- msf (metasploit)
