@@ -1,22 +1,30 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fancy-motd: init at unstable-2021-05-15
-Date: Thu, 13 May 2021 23:22:32 +0000
-Message-ID: <122885.c840890502@nixpkgs.nixlore.dev>
-In-Reply-To: <122885@nixpkgs.nixlore.dev>
-References: <122885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sentry-sdk: 1.0.0 -> 1.1.0
+Date: Thu, 13 May 2021 23:25:26 +0000
+Message-ID: <122911.r659373103@nixpkgs.nixlore.dev>
+In-Reply-To: <122911@nixpkgs.nixlore.dev>
+References: <122911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122885#issuecomment-840890502
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122911#pullrequestreview-659373103
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> While this builds, when I try to run this i always get this error, regardless of if it's installed inside with my user profile or inside the nix-review shell:
-> 
-> ```
-> $ motd
-> /nix/store/02c63zqrbzqbrxk4nr2qy4zxki6i30gm-fancy-motd-20211305/lib/framework.sh: line 2: /nix/store/02c63zqrbzqbrxk4nr2qy4zxki6i30gm-fancy-motd-20211305/lib/config.sh: No such file or directory
-> ```
+Approved.
 
-I've made some upstream changes today and forgot to include the `config.sh`. It should work now if you run `motd`.
+LGTM
+
+Result of nixpkgs-review pr 122911 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
+
+- alerta-server
+- cura
+- gns3-gui
+- gns3-server
+- moodle-dl
+- octoprint
+- python38Packages.sentry-sdk
+- python39Packages.sentry-sdk
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
