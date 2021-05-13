@@ -1,42 +1,17 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cxxopts: fix darwin build
-Date: Thu, 13 May 2021 13:51:52 +0000
-Message-ID: <122800.rc631825766@nixpkgs.nixlore.dev>
-In-Reply-To: <122800.rc631796321@nixpkgs.nixlore.dev>
-References: <122800@nixpkgs.nixlore.dev> <122800.rc631796321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scikitlearn: disable flaky test
+Date: Thu, 13 May 2021 13:55:15 +0000
+Message-ID: <122687.c840577857@nixpkgs.nixlore.dev>
+In-Reply-To: <122687@nixpkgs.nixlore.dev>
+References: <122687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122800#discussion_r631825766
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122687#issuecomment-840577857
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cxxopts/default.nix b/pkgs/development/libraries/cxxopts/default.nix
-> @@ -17,11 +17,14 @@ stdenv.mkDerivation rec {
->  
->    doCheck = true;
->  
-> +  # Conflict on case-insensitive filesystems.
-> +  dontUseCmakeBuildDir = true;
+> Can you reproduce this locally? I am on macos 10.15 as well and the tests pass locally. I thought this fails on hydra only.
 
-This just seemed more concise and doesn't fail. I think an alternate dir would look like:
-
-```nix
-{
-  dontUseCmakeBuildDir = true;
-  preConfigure = ''
-    mkdir _build
-    cd _build
-    cmakeDir=..
-  '';
-}
-```
-
-> Maybe you can ask upstream to make a release with those fixes?
-
-I'm not familiar with these packages to know what that would do with ydotool.
-
-> Anyway, I think we should rather mark it as broken.
-
-Good point, I made a change for this.
+Based on my understanding of the issue (unaligned memory access in vector instructions), I believe whether or not it fails locally is going to depend on the CPU model you have. It doesn't fail on my particular 2016 Macbook, but it seems like @risicle is lucky/unlucky enough to have the right hardware to get it to fail.
