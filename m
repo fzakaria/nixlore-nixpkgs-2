@@ -1,230 +1,74 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reposurgeon: 3.44 -> 4.26
-Date: Thu, 13 May 2021 17:43:51 +0000
-Message-ID: <122854.c840720748@nixpkgs.nixlore.dev>
-In-Reply-To: <122854@nixpkgs.nixlore.dev>
-References: <122854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: restore subliminal in python3 set
+Date: Thu, 13 May 2021 17:44:17 +0000
+Message-ID: <122853.c840721029@nixpkgs.nixlore.dev>
+In-Reply-To: <122853@nixpkgs.nixlore.dev>
+References: <122853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122854#issuecomment-840720748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122853#issuecomment-840721029
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122854` at bd752b94 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 122853` at 6ee84d8d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  2 packages built successfully:
 
-- reposurgeon
+- python38Packages.subliminal
+- python39Packages.subliminal
 
-  11 suggestions:
+  2 suggestions:
 
-- warning: unused-argument
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-Unused argument: `monotone`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:4:21:
-```
-  |
-4 | , mercurial ? null, monotone ? null, rcs ? null
-  |                     ^
-```
-- warning: unused-argument
+Package does not have a maintainer. Consider adding yourself?
 
-Unused argument: `cvs_fast_export`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:5:22:
+Near pkgs/development/python-modules/subliminal/default.nix:51:3:
 ```
-  |
-5 | , subversion ? null, cvs_fast_export ? null }:
-  |                      ^
+   |
+51 |   meta = with lib; {
+   |   ^
 ```
-- warning: unused-argument
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
 
-Unused argument: `makeWrapper`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:1:26:
-```
-  |
-1 | { lib, stdenv, fetchurl, makeWrapper, buildGoModule, git
-  |                          ^
-```
-- warning: unused-argument
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
 
-Unused argument: `cvs`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:3:18:
+Near pkgs/development/python-modules/subliminal/default.nix:53:0:
 ```
-  |
-3 | , breezy ? null, cvs ? null, darcs ? null, fossil ? null
-  |                  ^
-```
-- warning: unused-argument
-
-Unused argument: `subversion`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:5:3:
-```
-  |
-5 | , subversion ? null, cvs_fast_export ? null }:
-  |   ^
-```
-- warning: unused-argument
-
-Unused argument: `mercurial`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:4:3:
-```
-  |
-4 | , mercurial ? null, monotone ? null, rcs ? null
-  |   ^
-```
-- warning: unused-argument
-
-Unused argument: `darcs`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:3:30:
-```
-  |
-3 | , breezy ? null, cvs ? null, darcs ? null, fossil ? null
-  |                              ^
-```
-- warning: unused-argument
-
-Unused argument: `rcs`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:4:38:
-```
-  |
-4 | , mercurial ? null, monotone ? null, rcs ? null
-  |                                      ^
-```
-- warning: unused-argument
-
-Unused argument: `breezy`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:3:3:
-```
-  |
-3 | , breezy ? null, cvs ? null, darcs ? null, fossil ? null
-  |   ^
-```
-- warning: unused-argument
-
-Unused argument: `git`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:1:54:
-```
-  |
-1 | { lib, stdenv, fetchurl, makeWrapper, buildGoModule, git
-  |                                                      ^
-```
-- warning: unused-argument
-
-Unused argument: `fossil`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:3:44:
-```
-  |
-3 | , breezy ? null, cvs ? null, darcs ? null, fossil ? null
-  |                                            ^
+   |
+53 |     description = "Python library to search and download subtitles";
+   | ^
 ```
 --------
 
-Result of `nixpkgs-review pr 122854` at bd752b94 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 122853` at 6ee84d8d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  2 packages built successfully:
 
-- reposurgeon
+- python38Packages.subliminal
+- python39Packages.subliminal
 
-  11 suggestions:
+  2 suggestions:
 
-- warning: unused-argument
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-Unused argument: `breezy`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:3:3:
-```
-  |
-3 | , breezy ? null, cvs ? null, darcs ? null, fossil ? null
-  |   ^
-```
-- warning: unused-argument
+Package does not have a maintainer. Consider adding yourself?
 
-Unused argument: `cvs`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:3:18:
+Near pkgs/development/python-modules/subliminal/default.nix:51:3:
 ```
-  |
-3 | , breezy ? null, cvs ? null, darcs ? null, fossil ? null
-  |                  ^
+   |
+51 |   meta = with lib; {
+   |   ^
 ```
-- warning: unused-argument
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
 
-Unused argument: `mercurial`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:4:3:
-```
-  |
-4 | , mercurial ? null, monotone ? null, rcs ? null
-  |   ^
-```
-- warning: unused-argument
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
 
-Unused argument: `git`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:1:54:
+Near pkgs/development/python-modules/subliminal/default.nix:53:0:
 ```
-  |
-1 | { lib, stdenv, fetchurl, makeWrapper, buildGoModule, git
-  |                                                      ^
-```
-- warning: unused-argument
-
-Unused argument: `cvs_fast_export`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:5:22:
-```
-  |
-5 | , subversion ? null, cvs_fast_export ? null }:
-  |                      ^
-```
-- warning: unused-argument
-
-Unused argument: `monotone`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:4:21:
-```
-  |
-4 | , mercurial ? null, monotone ? null, rcs ? null
-  |                     ^
-```
-- warning: unused-argument
-
-Unused argument: `rcs`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:4:38:
-```
-  |
-4 | , mercurial ? null, monotone ? null, rcs ? null
-  |                                      ^
-```
-- warning: unused-argument
-
-Unused argument: `darcs`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:3:30:
-```
-  |
-3 | , breezy ? null, cvs ? null, darcs ? null, fossil ? null
-  |                              ^
-```
-- warning: unused-argument
-
-Unused argument: `makeWrapper`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:1:26:
-```
-  |
-1 | { lib, stdenv, fetchurl, makeWrapper, buildGoModule, git
-  |                          ^
-```
-- warning: unused-argument
-
-Unused argument: `fossil`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:3:44:
-```
-  |
-3 | , breezy ? null, cvs ? null, darcs ? null, fossil ? null
-  |                                            ^
-```
-- warning: unused-argument
-
-Unused argument: `subversion`.
-Near pkgs/applications/version-management/reposurgeon/default.nix:5:3:
-```
-  |
-5 | , subversion ? null, cvs_fast_export ? null }:
-  |   ^
+   |
+53 |     description = "Python library to search and download subtitles";
+   | ^
 ```
