@@ -1,32 +1,21 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: plasma/wayland: ssh-add: Could not open a connection to your authentication agent.
-Date: Thu, 13 May 2021 17:05:40 +0000
-Message-ID: <122865@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.9.10_=E2=86=92_2.9.12?=
+Date: Thu, 13 May 2021 17:08:28 +0000
+Message-ID: <122851.c840700125@nixpkgs.nixlore.dev>
+In-Reply-To: <122851@nixpkgs.nixlore.dev>
+References: <122851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122865
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122851#issuecomment-840700125
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-After switching to the wayland session of plasma it seems ssh-agent is no longer working.
+Adding `pkg-config` and dropping the `--with-libxml-prefix` configure flag will trigger this branch using `pkg-config`:
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Boot into wayland session
-2. Try to unlock ssh keys with ssh-add
+https://github.com/GNOME/libxslt/blob/v1.1.34/configure.ac#L533-L542
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.11.19, NixOS, 21.05.git.03e6c33e523 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-21.05pre288911.65d6153aec8"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-   - nixos-unstable + #117102
+That is much better but I still do not understand what triggered the issue with `xml2-config` and if other packages can suffer from it.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/122865
+There is weird `print` on this line https://github.com/GNOME/libxslt/blob/v1.1.34/configure.ac#L549 but that worked before so :woman_shrugging:
