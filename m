@@ -1,27 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlsh: 4.5.0 -> 4.6.0
-Date: Thu, 13 May 2021 20:26:35 +0000
-Message-ID: <122745.rc632083119@nixpkgs.nixlore.dev>
-In-Reply-To: <122745.rc631404172@nixpkgs.nixlore.dev>
-References: <122745@nixpkgs.nixlore.dev> <122745.rc631404172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] topgrade: 6.9.0 -> 6.9.1
+Date: Thu, 13 May 2021 20:27:40 +0000
+Message-ID: <122887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122745#discussion_r632083119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122887
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tlsh/default.nix b/pkgs/development/python-modules/tlsh/default.nix
-> @@ -6,13 +6,13 @@
-> [...]
-> +  version = "4.6.0";
->  
->    src = fetchFromGitHub {
->      owner = "trendmicro";
->      repo = "tlsh";
-> -    rev = "f2bb7a97cfb0f9418a750ba92c182d1091e6c159";
-> -    sha256 = "1kxfhdwqjd4pjdlr1gjh2am8mxpaqmfq7rrxkjfi0mbisl1krkwb";
-> +    rev = "b2ff80316a66bbb6f4560df12bdf5d00461f491f";
+###### Motivation for this change
 
-There is a tag right now and we can use that. In the future just hit them up to tag the relase.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122887
+base-commit: 78632afef9e704a765c297ebc8867ae5326f5e21
