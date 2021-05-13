@@ -1,33 +1,48 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] firmware-linux-nonfree: 2020-05-19 -> 2021-05-11
-Date: Thu, 13 May 2021 21:02:48 +0000
-Message-ID: <122897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firmware-linux-nonfree: 2021-03-15 -> 2021-05-11
+Date: Thu, 13 May 2021 21:02:49 +0000
+Message-ID: <122897.patch.7d7297205990@nixpkgs.nixlore.dev>
+In-Reply-To: <122897@nixpkgs.nixlore.dev>
+References: <122897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122897/commits/7d7297205990f7e4b432743e0453779fb994816d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-backport #122583
-
 (cherry picked from commit 9380cb337c73af4c630e7d6896eec0168aee281f)
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122897
-base-commit: 35d5d0d0676bac12b587580fa1d15c88efc879dc
+ .../linux/firmware/firmware-linux-nonfree/default.nix     | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
+index e480b449007a..c7cf0ba922f7 100644
+--- a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
++++ b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "firmware-linux-nonfree";
+-  version = "2020-05-19";
++  version = "2021-05-11";
+ 
+   src = fetchgit {
+     url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git";
+-    rev = lib.replaceStrings ["-"] [""] version;
+-    sha256 = "13yrpgfqxp5l457p3s1c61is410nv0kv6picx9r0m8h1b0v6aym3";
++    rev = "refs/tags/" + lib.replaceStrings ["-"] [""] version;
++    sha256 = "015hajf3mq8dv2hw5wsyvi34zdqiwxp9p5dwdp8nrk4r9z5ysqxw";
+   };
+ 
+   installFlags = [ "DESTDIR=$(out)" ];
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+ 
+   outputHashMode = "recursive";
+   outputHashAlgo = "sha256";
+-  outputHash = "0pjl70nwarnknxah8vikb051c75mkg25a5m4h3344cw86x8hcx10";
++  outputHash = "034bwbl616vzl7lhcbvyz9dzmpzwi12vca3r5mszdxqh3z3s1g6a";
+ 
+   meta = with stdenv.lib; {
+     description = "Binary firmware collection packaged by kernel.org";
