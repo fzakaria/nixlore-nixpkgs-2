@@ -1,38 +1,25 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] starboard: 0.10.2 -> 0.10.3
-Date: Thu, 13 May 2021 20:32:37 +0000
-Message-ID: <122888.patch.4bc54ac7f1e0@nixpkgs.nixlore.dev>
-In-Reply-To: <122888@nixpkgs.nixlore.dev>
-References: <122888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-x11: 460.73.01 -> 460.80
+Date: Thu, 13 May 2021 20:33:30 +0000
+Message-ID: <122807.rc632086836@nixpkgs.nixlore.dev>
+In-Reply-To: <122807.rc632006158@nixpkgs.nixlore.dev>
+References: <122807@nixpkgs.nixlore.dev> <122807.rc632006158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122888/commits/4bc54ac7f1e0d569d6e41d0ba67b85f032a0ca35
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122807#discussion_r632086836
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/starboard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+> @@ -19,8 +19,10 @@ rec {
+>    # Policy: use the highest stable version as the default (on our master).
+>    stable = if stdenv.hostPlatform.system == "x86_64-linux"
+>      then generic {
+> -      version = "460.73.01";
+> -      sha256_64bit = "120ymf59l6nipczszf82lrm2p4ihhqyv2pfwwfg9wy96vqcckc8i";
+> +      version = "460.80";
+> +      persistencedVersion = "460.73.01";
 
-diff --git a/pkgs/applications/networking/cluster/starboard/default.nix b/pkgs/applications/networking/cluster/starboard/default.nix
-index 5ed0ed2272dc..121611fd197d 100644
---- a/pkgs/applications/networking/cluster/starboard/default.nix
-+++ b/pkgs/applications/networking/cluster/starboard/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "starboard";
--  version = "0.10.2";
-+  version = "0.10.3";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Y3Gu43Z+oqJ+RmAHeAIgzQm1AZyWZaU7ELJod8T8HXE=";
-+    sha256 = "sha256-SJogepww3IJt+NAkJ0G/lLgZ3rMWDTC+jHIrzzkzJGA=";
-   };
- 
-   vendorSha256 = "sha256-vNsYGlcVIj/cDijCFz8fG5Ht/s7koM62GV8zkOyA/fA=";
+This should have a synchronized version pushed to the GitHub repository within 24 hours usually.
