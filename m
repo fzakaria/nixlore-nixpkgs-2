@@ -1,25 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11: 460.73.01 -> 460.80
-Date: Thu, 13 May 2021 20:33:30 +0000
-Message-ID: <122807.rc632086836@nixpkgs.nixlore.dev>
-In-Reply-To: <122807.rc632006158@nixpkgs.nixlore.dev>
-References: <122807@nixpkgs.nixlore.dev> <122807.rc632006158@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.9.10_=E2=86=92_2.9.12?=
+Date: Thu, 13 May 2021 20:33:59 +0000
+Message-ID: <122851.c840817435@nixpkgs.nixlore.dev>
+In-Reply-To: <122851@nixpkgs.nixlore.dev>
+References: <122851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122807#discussion_r632086836
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122851#issuecomment-840817435
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-> @@ -19,8 +19,10 @@ rec {
->    # Policy: use the highest stable version as the default (on our master).
->    stable = if stdenv.hostPlatform.system == "x86_64-linux"
->      then generic {
-> -      version = "460.73.01";
-> -      sha256_64bit = "120ymf59l6nipczszf82lrm2p4ihhqyv2pfwwfg9wy96vqcckc8i";
-> +      version = "460.80";
-> +      persistencedVersion = "460.73.01";
-
-This should have a synchronized version pushed to the GitHub repository within 24 hours usually.
+Is it still embargoed? Mitre tells me the id is reserved and the issue is confidential: https://gitlab.gnome.org/GNOME/libxml2/-/issues/228
