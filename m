@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.ansible: split into ansible and ansible-base, update to 2.10.x
-Date: Wed, 12 May 2021 15:26:21 +0000
-Message-ID: <100147.closed.1620833181@nixpkgs.nixlore.dev>
-In-Reply-To: <100147@nixpkgs.nixlore.dev>
-References: <100147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-xmpp-alerts: 0.4.2 -> 0.5.1; apply RFC 42
+Date: Thu, 13 May 2021 12:31:36 +0000
+Message-ID: <100274.c840524567@nixpkgs.nixlore.dev>
+In-Reply-To: <100274@nixpkgs.nixlore.dev>
+References: <100274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100147
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100274#issuecomment-840524567
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+LGTM, but other people in this thread are more familiar with these parts of nixpkgs.
