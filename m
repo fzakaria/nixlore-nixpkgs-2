@@ -1,17 +1,32 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.8.0 -> 1.8.3
-Date: Thu, 13 May 2021 03:04:40 +0000
-Message-ID: <122631.c840256057@nixpkgs.nixlore.dev>
-In-Reply-To: <122631@nixpkgs.nixlore.dev>
-References: <122631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] html-xml-utils: 7.9 -> 8.0
+Date: Thu, 13 May 2021 03:10:54 +0000
+Message-ID: <122788.c840258931@nixpkgs.nixlore.dev>
+In-Reply-To: <122788@nixpkgs.nixlore.dev>
+References: <122788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122631#issuecomment-840256057
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122788#issuecomment-840258931
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 122788` at e8e999b2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/377
+  1 package built successfully:
+
+- html-xml-utils
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/text/xml/html-xml-utils/default.nix:14:3:
+```
+   |
+14 |   meta = with lib; {
+   |   ^
+```
