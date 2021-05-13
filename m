@@ -1,106 +1,38 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] gnomeExtensions.fuzzy-app-search: 4 -> 4.0.1
-Date: Thu, 13 May 2021 20:13:51 +0000
-Message-ID: <122883.patch.3b34293b2843@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] gensio: 2.2.4 -> 2.2.5
+Date: Thu, 13 May 2021 20:13:52 +0000
+Message-ID: <122883.patch.a9b5556d30fb@nixpkgs.nixlore.dev>
 In-Reply-To: <122883@nixpkgs.nixlore.dev>
 References: <122883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/3b34293b284357cacf4fb35cf56166d3b13a93cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/a9b5556d30fbace0584d1181f72d497eb54ab0d0
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../extensions/fuzzy-app-search/default.nix   |  8 ++-
- .../fix-desktop-file-paths.patch              | 50 -------------------
- 2 files changed, 3 insertions(+), 55 deletions(-)
- delete mode 100755 pkgs/desktops/gnome/extensions/fuzzy-app-search/fix-desktop-file-paths.patch
+ pkgs/development/libraries/gensio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/extensions/fuzzy-app-search/default.nix b/pkgs/desktops/gnome/extensions/fuzzy-app-search/default.nix
-index 302b21f2aefc..9ba9ddaf09b1 100755
---- a/pkgs/desktops/gnome/extensions/fuzzy-app-search/default.nix
-+++ b/pkgs/desktops/gnome/extensions/fuzzy-app-search/default.nix
-@@ -2,21 +2,19 @@
+diff --git a/pkgs/development/libraries/gensio/default.nix b/pkgs/development/libraries/gensio/default.nix
+index aef412468a95..a0c4f5a3e216 100644
+--- a/pkgs/development/libraries/gensio/default.nix
++++ b/pkgs/development/libraries/gensio/default.nix
+@@ -8,13 +8,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-shell-extension-fuzzy-app-search";
--  version = "4";
-+  version = "4.0.1";
+   pname = "gensio";
+-  version = "2.2.4";
++  version = "2.2.5";
  
-   src = fetchFromGitLab {
-     owner = "Czarlie";
-     repo = "gnome-fuzzy-app-search";
--    rev = "da9c15d39958d9c3b38df3b616fd40b85aed24e5";
--    sha256 = "1r3qha530s97x818znn1wi76f4x9bhlgi7jlxfwjnrwys62cv5fn";
-+    rev = "v${version}";
-+    sha256 = "127n3jc5d6cl0yrpjf8acdj76br97knks1wx4f6jcswkx9x47w0a";
+   src = fetchFromGitHub {
+     owner = "cminyard";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-tdMdIudB8zZWXF+Q0YhFo9Q4VHjLJh3rdfQsYhgo2DU=";
++    sha256 = "sha256-QC07NGgZa++qHyGZY3fjosjJVuRFfc7HYmdGxQHAz4s=";
    };
  
-   uuid = "gnome-fuzzy-app-search@gnome-shell-extensions.Czarlie.gitlab.com";
- 
-   nativeBuildInputs = [ glib ];
- 
--  patches = [ ./fix-desktop-file-paths.patch ];
--
-   makeFlags = [ "INSTALL_PATH=$(out)/share/gnome-shell/extensions" ];
- 
-   meta = with lib; {
-diff --git a/pkgs/desktops/gnome/extensions/fuzzy-app-search/fix-desktop-file-paths.patch b/pkgs/desktops/gnome/extensions/fuzzy-app-search/fix-desktop-file-paths.patch
-deleted file mode 100755
-index 1795f998c9bd..000000000000
---- a/pkgs/desktops/gnome/extensions/fuzzy-app-search/fix-desktop-file-paths.patch
-+++ /dev/null
-@@ -1,50 +0,0 @@
--diff --git a/applicationsUtils.js b/applicationsUtils.js
--index 728223b..aa9f291 100644
----- a/applicationsUtils.js
--+++ b/applicationsUtils.js
--@@ -44,27 +44,24 @@ var Search = new Lang.Class({
--      * @return {Void}
--      */
--     _init: function () {
---        let dir = [
---            "/usr/share/applications",
---            GLib.get_home_dir() + "/.local/share/applications",
---        ];
---
---        // listen object - file/monitor list
---        this._listen = dir.map((path) => {
---            let file = Gio.File.new_for_path(path);
---            let monitor = file.monitor(Gio.FileMonitorFlags.NONE, null);
---
---            // refresh on each directory change
---            monitor.connect(
---                "changed",
---                Lang.bind(this, this._handleMonitorChanged)
---            );
---
---            return {
---                file: file,
---                monitor: monitor,
---            };
---        });
--+        this._listen = [...new Set(GLib.get_system_data_dirs())]
--+            .filter((path) => path.endsWith("/share"))
--+            .map((path) => Gio.File.new_for_path(path + "/applications"))
--+            .filter((file) => file.query_exists(null))
--+            .map((file) => {
--+                let monitor = file.monitor(Gio.FileMonitorFlags.NONE, null);
--+
--+                // refresh on each directory change
--+                monitor.connect(
--+                    "changed",
--+                    Lang.bind(this, this._handleMonitorChanged)
--+                );
--+
--+                return {
--+                    file: file,
--+                    monitor: monitor,
--+                };
--+            });
--         this._interval = null;
--         this._data = {};
-- 
-\ No newline at end of file
+   passthru = {
