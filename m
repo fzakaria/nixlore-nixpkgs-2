@@ -1,19 +1,15 @@
-From: "hjones2199" <hjones2199@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siril: fix build with glib-2.68 dependency
-Date: Thu, 13 May 2021 18:43:44 +0000
-Message-ID: <122874.c840755847@nixpkgs.nixlore.dev>
-In-Reply-To: <122874@nixpkgs.nixlore.dev>
-References: <122874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ErlangR24: init at 24.0
+Date: Thu, 13 May 2021 18:47:34 +0000
+Message-ID: <122723.c840758152@nixpkgs.nixlore.dev>
+In-Reply-To: <122723@nixpkgs.nixlore.dev>
+References: <122723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122874#issuecomment-840755847
-X-GitHub-Login: hjones2199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122723#issuecomment-840758152
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- siril
+downstream package updates and improvements to the erlang ecosystem can be done in subsequent PRs. I think this PR is good as-is.
