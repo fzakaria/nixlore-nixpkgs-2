@@ -1,15 +1,17 @@
-From: "alekna" <alekna@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/docker: ensure ipv4 forwarding is enabled
-Date: Thu, 13 May 2021 12:19:10 +0000
-Message-ID: <122099.c840518690@nixpkgs.nixlore.dev>
-In-Reply-To: <122099@nixpkgs.nixlore.dev>
-References: <122099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmtpd-filter-rspamd: init at 0.1.7
+Date: Thu, 13 May 2021 13:38:11 +0000
+Message-ID: <122403.c840567248@nixpkgs.nixlore.dev>
+In-Reply-To: <122403@nixpkgs.nixlore.dev>
+References: <122403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122099#issuecomment-840518690
-X-GitHub-Login: alekna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122403#issuecomment-840567248
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @mohe2015, I will do some research into it and then submit a PR. I kind of feel responsible for fixing this issue. I will then tag you in for review, if you don't mind.
+> Do you think you could add a test based on `nixos/tests/opensmtpd.nix` (feel free to copy/paste it into another file), so that it is easy to check that this package keeps working and being compatible with opensmtpd as time pass?
+
+Technically I think I could do that, but unfortunately it would be too much work for me right now... sorry!
