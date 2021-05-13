@@ -1,37 +1,34 @@
-From: "kinnison" <kinnison@users.noreply.github.com>
+From: "Daniel Silverstone" <dsilvers@digital-scurf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Vscode extension updates
-Date: Thu, 13 May 2021 22:39:36 +0000
-Message-ID: <122913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-extensions.ms-vsliveshare.vsliveshare: 1.0.4131 -> 1.0.4272
+Date: Thu, 13 May 2021 22:39:37 +0000
+Message-ID: <122913.patch.d57837abb005@nixpkgs.nixlore.dev>
+In-Reply-To: <122913@nixpkgs.nixlore.dev>
+References: <122913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122913/commits/d57837abb005168f91af06d69a251a66ba730e81
 X-GitHub-Login: kinnison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-As we approach the final release of 21.05 it would be good to keep vscode extensions as up-to-date as we can.  Especially the live-share extension whose compatibility might depend on being up-to-date between systems.  This change updates the live-share extension and further updates the python extension relative to the last PR I submitted.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-  - `ms-python.python`: 692M -> 681M
-  - `ms-vsliveshare-vsliveshare`: 752M -> 752M
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @lukegb
-
+Signed-off-by: Daniel Silverstone <dsilvers@digital-scurf.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122913
-base-commit: 79b32cae23a6de13b013567758886f76ce924dd6
+ .../vscode-extensions/ms-vsliveshare-vsliveshare/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
+index fb58c94cde9a..f429d11e79d5 100644
+--- a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
++++ b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
+@@ -38,8 +38,8 @@ in ((vscode-utils.override { stdenv = gccStdenv; }).buildVscodeMarketplaceExtens
+   mktplcRef = {
+     name = "vsliveshare";
+     publisher = "ms-vsliveshare";
+-    version = "1.0.4131";
+-    sha256 = "167fwb1nri9xs5bx14zdg2q3fsmlbihcvnk90fv9av8zirpwa3vs";
++    version = "1.0.4272";
++    sha256 = "kH8ZiNzpAfR1BnKjYc+hcNMEmhBNyHlnOlj8fCdNGjY=";
+   };
+ }).overrideAttrs({ nativeBuildInputs ? [], buildInputs ? [], ... }: {
+   nativeBuildInputs = nativeBuildInputs ++ [
