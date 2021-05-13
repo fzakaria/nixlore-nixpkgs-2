@@ -1,34 +1,35 @@
-From: "David Guibert" <david.guibert@gmail.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] davmail: gpl2 -> gpl2Plus
-Date: Thu, 13 May 2021 16:24:49 +0000
-Message-ID: <122856.patch.02d317a608f9@nixpkgs.nixlore.dev>
-In-Reply-To: <122856@nixpkgs.nixlore.dev>
-References: <122856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perf: define only if kernel version > 3.12
+Date: Thu, 13 May 2021 16:26:29 +0000
+Message-ID: <122857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122856/commits/02d317a608f94a494fa9a9da3d158bff372579d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122857
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply hint form nixpkgs-hammer: unclear-gpl
+In mobile-nixos, some vendor kernels might be old (eg [oneplus-bacon kernel](https://github.com/NixOS/mobile-nixos/pull/89))
+Without this patch, the evaluation of the system fails by
+the assert inside the perf derivation.
 
-gpl2 is a deprecated license, please check if project uses gpl2Plus or
-gpl2Only and change meta.license accordingly.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/davmail/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/davmail/default.nix b/pkgs/applications/networking/davmail/default.nix
-index b3477af1cdfe..4adc508392af 100644
---- a/pkgs/applications/networking/davmail/default.nix
-+++ b/pkgs/applications/networking/davmail/default.nix
-@@ -27,6 +27,6 @@ stdenv.mkDerivation rec {
-     description = "A Java application which presents a Microsoft Exchange server as local CALDAV, IMAP and SMTP servers";
-     maintainers = [ maintainers.hinton ];
-     platforms = platforms.all;
--    license = licenses.gpl2;
-+    license = licenses.gpl2Plus;
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/122857
+base-commit: cd0b34aff2df6a0ff382be9757dcd4045846fd45
