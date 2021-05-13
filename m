@@ -1,33 +1,38 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terminator: 2.1.0 -> 2.1.1
-Date: Thu, 13 May 2021 15:38:09 +0000
-Message-ID: <122846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terminator: 2.1.0 -> 2.1.1
+Date: Thu, 13 May 2021 15:38:10 +0000
+Message-ID: <122846.patch.1c89249476d3@nixpkgs.nixlore.dev>
+In-Reply-To: <122846@nixpkgs.nixlore.dev>
+References: <122846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122846/commits/1c89249476d38fc1e8875fb3bbd491274efa1e09
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update package
-
-###### Things done
-Update version, hashes, tested
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122846
-base-commit: 4d8d99710540d1123ed398745d7b7d8d95c8b9d2
+ pkgs/applications/terminal-emulators/terminator/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/terminator/default.nix b/pkgs/applications/terminal-emulators/terminator/default.nix
+index 82286289fbaf..6ddeffe68eb8 100644
+--- a/pkgs/applications/terminal-emulators/terminator/default.nix
++++ b/pkgs/applications/terminal-emulators/terminator/default.nix
+@@ -13,13 +13,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "terminator";
+-  version = "2.1.0";
++  version = "2.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "gnome-terminator";
+     repo = "terminator";
+     rev = "v${version}";
+-    sha256 = "sha256-Rd5XieB7K2BkSzrAr6Kmoa30xuwvsGKpPrsG2wrU1o8=";
++    sha256 = "1pfrzna30xv9yri6dsny1j5k35417m4hsg97c455vssywyl9w4jr";
+   };
+ 
+   nativeBuildInputs = [
