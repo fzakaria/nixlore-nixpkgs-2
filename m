@@ -1,46 +1,40 @@
-From: "Hubert Jasudowicz" <hubert.jasudowicz@cert.pl>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] pythonPackages.karton-autoit-ripper: 1.0.0 -> 1.0.1
-Date: Thu, 13 May 2021 20:14:26 +0000
-Message-ID: <122883.patch.5b1acc28de50@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_050/100]_metals:_0.10.2_=E2=86=92_0.10.3?=
+Date: Thu, 13 May 2021 20:14:27 +0000
+Message-ID: <122883.patch.4826ef3c7777@nixpkgs.nixlore.dev>
 In-Reply-To: <122883@nixpkgs.nixlore.dev>
 References: <122883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/5b1acc28de502e5dbe2d36976129f1c862ec87e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/4826ef3c7777f822dc0b3ef212df1f47ea6536e7
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/karton-autoit-ripper/default.nix          | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/tools/metals/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/karton-autoit-ripper/default.nix b/pkgs/development/python-modules/karton-autoit-ripper/default.nix
-index d1f79f42a2ab..e675c055d786 100644
---- a/pkgs/development/python-modules/karton-autoit-ripper/default.nix
-+++ b/pkgs/development/python-modules/karton-autoit-ripper/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/tools/metals/default.nix b/pkgs/development/tools/metals/default.nix
+index d686067e633c..88bbfda5c73f 100644
+--- a/pkgs/development/tools/metals/default.nix
++++ b/pkgs/development/tools/metals/default.nix
+@@ -2,7 +2,7 @@
  
- buildPythonPackage rec {
-   pname = "karton-autoit-ripper";
--  version = "1.0.0";
-+  version = "1.0.1";
+ stdenv.mkDerivation rec {
+   pname = "metals";
+-  version = "0.10.2";
++  version = "0.10.3";
  
-   src = fetchFromGitHub {
-     owner = "CERT-Polska";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0vdsxkbjcr0inpcfjh45gl72ipzklkhgs06fdpkyy9y0cfx3zq7z";
-+    sha256 = "1bsqpf9w6d9fjysmnafaglg2w41gsafs2xz4dzcgc7n92shpcs8w";
+   deps = stdenv.mkDerivation {
+     name = "${pname}-deps-${version}";
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     '';
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash     = "1yck935pcj9cg3qxzrmvgd16afsckz8wgmzf2rlmii2c1glrbq9c";
++    outputHash     = "1psmsiwd3xlbrvkdvr2zgs2b66kw8w2jvvqa399g7jhixh2fpbx4";
    };
  
-   propagatedBuildInputs = [
-@@ -28,7 +28,6 @@ buildPythonPackage rec {
-   postPatch = ''
-     substituteInPlace requirements.txt \
-       --replace "autoit-ripper==1.0.0" "autoit-ripper" \
--      --replace "karton.core==4.0.4" "karton-core" \
-       --replace "malduck==3.1.0" "malduck>=3.1.0" \
-       --replace "regex==2020.2.20" "regex>=2020.2.20"
-   '';
+   nativeBuildInputs = [ makeWrapper ];
