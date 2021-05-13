@@ -1,27 +1,42 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlsh: 4.5.0 -> 4.6.0
-Date: Thu, 13 May 2021 18:07:27 +0000
-Message-ID: <122745.rc632002787@nixpkgs.nixlore.dev>
-In-Reply-To: <122745.rc631404172@nixpkgs.nixlore.dev>
-References: <122745@nixpkgs.nixlore.dev> <122745.rc631404172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corectrl: 1.1.2 -> 1.1.3
+Date: Thu, 13 May 2021 18:08:00 +0000
+Message-ID: <122849.c840735243@nixpkgs.nixlore.dev>
+In-Reply-To: <122849@nixpkgs.nixlore.dev>
+References: <122849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122745#discussion_r632002787
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122849#issuecomment-840735243
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tlsh/default.nix b/pkgs/development/python-modules/tlsh/default.nix
-> @@ -6,13 +6,13 @@
-> [...]
-> +  version = "4.6.0";
->  
->    src = fetchFromGitHub {
->      owner = "trendmicro";
->      repo = "tlsh";
-> -    rev = "f2bb7a97cfb0f9418a750ba92c182d1091e6c159";
-> -    sha256 = "1kxfhdwqjd4pjdlr1gjh2am8mxpaqmfq7rrxkjfi0mbisl1krkwb";
-> +    rev = "b2ff80316a66bbb6f4560df12bdf5d00461f491f";
+Result of `nixpkgs-review pr 122849` at 8d7ee2c4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I didn't do this on purpose, because the tlsh authors sometimes forget to tag their versions.
+  1 package built successfully:
+
+- corectrl
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/misc/corectrl/default.nix:62:3:
+```
+   |
+62 |   meta = with lib; {
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+util-linux is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/misc/corectrl/default.nix:36:3:
+```
+   |
+36 |   buildInputs = [
+   |   ^
+```
