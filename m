@@ -1,19 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cyplo" <cyplo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Thu, 13 May 2021 19:19:21 +0000
-Message-ID: <122068.c840777168@nixpkgs.nixlore.dev>
-In-Reply-To: <122068@nixpkgs.nixlore.dev>
-References: <122068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mindforger: remove use of deprecated QtWebKit
+Date: Thu, 13 May 2021 19:34:37 +0000
+Message-ID: <122476.c840785030@nixpkgs.nixlore.dev>
+In-Reply-To: <122476@nixpkgs.nixlore.dev>
+References: <122476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068#issuecomment-840777168
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122476#issuecomment-840785030
+X-GitHub-Login: cyplo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The llvm situation wasn't ideal*, but now it seems those regressions might be gone.  I only see the luarocks regression as significant and darwin's [ffmpeg problem](https://github.com/NixOS/nixpkgs/pull/118990#issuecomment-840771267).   However, most of darwin builds still haven't finished &ndash; I hope tomorrow that will be clearer.
+@SuperSandro2000 - not sure if splitting the arrays into multiple lines makes it more readable, is this more idiomatic ? Also - not sure if having `-r` on a separate line is equivalent to having it in one string ? 
 
-So overall we might get lucky and manage to merge tomorrow or over the weekend.
-- - -
-\* A separate jobset would've been nice.  Maybe the riskiness could've been anticipated; I'm not sure.
+@veprbl - yeah defo, once this lands in nixos I will submit upstream - ideally with someone giving this a go on a MacOS box before, as I don't have access to any.
