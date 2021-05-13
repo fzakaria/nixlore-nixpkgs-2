@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "davegallant" <davegallant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] html-xml-utils: 7.9 -> 8.0
-Date: Thu, 13 May 2021 01:16:36 +0000
-Message-ID: <122788.patch.e8e999b295d9@nixpkgs.nixlore.dev>
-In-Reply-To: <122788@nixpkgs.nixlore.dev>
-References: <122788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] awscli2: 2.2.1 -> 2.2.4
+Date: Thu, 13 May 2021 01:18:55 +0000
+Message-ID: <122789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122788/commits/e8e999b295d96a8fb13c53c8a3363b6aa6b73a57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122789
+X-GitHub-Login: davegallant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/xml/html-xml-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/text/xml/html-xml-utils/default.nix b/pkgs/tools/text/xml/html-xml-utils/default.nix
-index 5dab3d642a3b..96aa01abe6dd 100644
---- a/pkgs/tools/text/xml/html-xml-utils/default.nix
-+++ b/pkgs/tools/text/xml/html-xml-utils/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "html-xml-utils";
--  version = "7.9";
-+  version = "8.0";
- 
-   src = fetchurl {
-     url = "https://www.w3.org/Tools/HTML-XML-utils/${pname}-${version}.tar.gz";
--    sha256 = "0gs3xvdbzhk5k12i95p5d4fgkkaldnlv45sch7pnncb0lrpcjsnq";
-+    sha256 = "sha256-dJBZkGwzHCx/us7uAkZiRaI3uRvUCN/485bQc0oGCuI=";
-   };
- 
-   buildInputs = [curl libiconv];
+- api changes
+- fix https://github.com/NixOS/nixpkgs/issues/122736
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122789
+base-commit: d950065319086da47f9b57a840696209ce486eea
