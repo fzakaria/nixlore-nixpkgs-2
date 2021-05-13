@@ -1,34 +1,31 @@
-From: "davegallant" <davegallant@users.noreply.github.com>
+From: "Dave Gallant" <davegallant@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] awscli2: 2.2.1 -> 2.2.4
-Date: Thu, 13 May 2021 01:18:55 +0000
-Message-ID: <122789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] awscrt: fix darwin build
+Date: Thu, 13 May 2021 01:18:56 +0000
+Message-ID: <122789.patch.45a7368e2445@nixpkgs.nixlore.dev>
+In-Reply-To: <122789@nixpkgs.nixlore.dev>
+References: <122789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122789/commits/45a7368e2445aab7b98551e87d99de727b71b217
 X-GitHub-Login: davegallant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- api changes
-- fix https://github.com/NixOS/nixpkgs/issues/122736
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122789
-base-commit: d950065319086da47f9b57a840696209ce486eea
+ pkgs/development/python-modules/awscrt/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
+index 2c0180eb4a29..73679eca1e4d 100644
+--- a/pkgs/development/python-modules/awscrt/default.nix
++++ b/pkgs/development/python-modules/awscrt/default.nix
+@@ -5,7 +5,7 @@ buildPythonPackage rec {
+   version = "0.11.13";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin
+-    (with darwin.apple_sdk.frameworks; [ Security ]);
++    (with darwin.apple_sdk.frameworks; [ CoreFoundation Security ]);
+ 
+   # Required to suppress -Werror
+   # https://github.com/NixOS/nixpkgs/issues/39687
