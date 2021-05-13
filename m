@@ -1,22 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests/dendrite: init
-Date: Thu, 13 May 2021 17:02:52 +0000
-Message-ID: <121777.rc631962311@nixpkgs.nixlore.dev>
-In-Reply-To: <121777.rc631958170@nixpkgs.nixlore.dev>
-References: <121777@nixpkgs.nixlore.dev> <121777.rc631958170@nixpkgs.nixlore.dev>
+Date: Thu, 13 May 2021 17:09:46 +0000
+Message-ID: <121777.c840700903@nixpkgs.nixlore.dev>
+In-Reply-To: <121777@nixpkgs.nixlore.dev>
+References: <121777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121777#discussion_r631962311
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121777#issuecomment-840700903
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
-> @@ -13,6 +13,8 @@ buildGoModule rec {
->  
->    vendorSha256 = "1l1wydvi0yalas79cvhrqg563cvs57hg9rv6qnkw879r6smb2x1n";
->  
-> +  passthru.tests = nixosTests.dendrite;
+> I'm strongly opposed to that. We either fix the module now or remove it from 21.05.
 
-It's what every other package does.
+You are strongly demotivating me to contribute to nixpkgs. You should adjust how you talk to contributors, because I am losing interest in working with you.
+
+1. I was planning on submitting the hardening PR this weekend. This PR is adding a test. The other PR will add hardening and an associated test. It's normal to scope PRs based on the features they add.
+2. There are modules which leak secrets into the nix store. TLS certs/registration secrets are an *optional* component of the module.
