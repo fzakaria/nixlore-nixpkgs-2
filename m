@@ -1,20 +1,37 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.karton-config-extractor: 1.1.1 -> 2.0.0
-Date: Thu, 13 May 2021 22:28:35 +0000
-Message-ID: <122899.c840871407@nixpkgs.nixlore.dev>
-In-Reply-To: <122899@nixpkgs.nixlore.dev>
-References: <122899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sentry-sdk: 1.0.0 -> 1.1.0
+Date: Thu, 13 May 2021 22:33:10 +0000
+Message-ID: <122911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122899#issuecomment-840871407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122911
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 1.1.0
 
-  2 packages built:
+Change log: https://github.com/getsentry/sentry-python/releases/tag/1.1.0
 
-- python38Packages.karton-config-extractor
-- python39Packages.karton-config-extractor
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/50349
+- Target Home Assistant release: current, only dependency update no changes
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122911
+base-commit: 98352e54399b576d783ccfca595919e5ad1ae2b8
