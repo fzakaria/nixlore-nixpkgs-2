@@ -1,31 +1,36 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] davmail: 5.4.0 -> 5.5.1
-Date: Thu, 13 May 2021 16:24:46 +0000
-Message-ID: <122856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] davmail: 5.4.0 -> 5.5.1
+Date: Thu, 13 May 2021 16:24:47 +0000
+Message-ID: <122856.patch.aae11f339e04@nixpkgs.nixlore.dev>
+In-Reply-To: <122856@nixpkgs.nixlore.dev>
+References: <122856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122856/commits/aae11f339e047f810a5a517c93f389d0defb9f08
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122856
-base-commit: cd0b34aff2df6a0ff382be9757dcd4045846fd45
+ pkgs/applications/networking/davmail/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/davmail/default.nix b/pkgs/applications/networking/davmail/default.nix
+index 008592778aa2..1889d34b1d42 100644
+--- a/pkgs/applications/networking/davmail/default.nix
++++ b/pkgs/applications/networking/davmail/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "davmail";
+-  version = "5.4.0";
++  version = "5.5.1";
+   src = fetchurl {
+-    url = "mirror://sourceforge/${pname}/${version}/${pname}-${version}-3135.zip";
+-    sha256 = "05n2j5canh046744arvni6yfdsandvjkld93w3p7rg116jrh19gq";
++    url = "mirror://sourceforge/${pname}/${version}/${pname}-${version}-3299.zip";
++    sha256 = "sha256-NN/TUOcUIifNzrJnZmtYhs6UVktjlfoOYJjYaMEQpI4=";
+   };
+ 
+   sourceRoot = ".";
