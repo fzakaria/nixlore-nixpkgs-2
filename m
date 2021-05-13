@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: mark linux-only packages
-Date: Thu, 13 May 2021 11:38:24 +0000
-Message-ID: <122806.c840500844@nixpkgs.nixlore.dev>
-In-Reply-To: <122806@nixpkgs.nixlore.dev>
-References: <122806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] auditwheel: init at 4.0.0
+Date: Thu, 13 May 2021 11:44:09 +0000
+Message-ID: <122607.merged.1620906249@nixpkgs.nixlore.dev>
+In-Reply-To: <122607@nixpkgs.nixlore.dev>
+References: <122607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122806#issuecomment-840500844
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122607
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want this as an intermediate solution at the very least because it allows us to clean up the `haskell-updates` jobset in a simple and maintainable way.
-
-In the future, I'd like to rework how platforms work in `hackage2nix` by allowing us to prescribe `meta.platforms` and `meta.badPlatforms` (which would be the successor to `unsupported-platforms`). The only conceptual trouble left to solve is how to distinguish between platforms as strings (like we have in `unsupported-platforms`) and named platform lists from `lib.platforms`.
+Merged into master as 0b14ea44a62b4724dc27ad70e4a6181a3d912c94.
