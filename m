@@ -1,42 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bat: 0.18.0 -> 0.18.1
-Date: Thu, 13 May 2021 14:19:53 +0000
-Message-ID: <122835.patch.b62d181e330a@nixpkgs.nixlore.dev>
-In-Reply-To: <122835@nixpkgs.nixlore.dev>
-References: <122835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libunique: fix darwin
+Date: Thu, 13 May 2021 14:20:00 +0000
+Message-ID: <122836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122835/commits/b62d181e330afa48dbfa5a250bfd61195ef5ac34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122836
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+https://nix-cache.s3.amazonaws.com/log/5i7bww013xf2n7nb8w746hchz1f44xmr-libunique-1.1.6.drv
+ZHF: #122042
 
-diff --git a/pkgs/tools/misc/bat/default.nix b/pkgs/tools/misc/bat/default.nix
-index d72b0fdef1fa..8bc82547eeb9 100644
---- a/pkgs/tools/misc/bat/default.nix
-+++ b/pkgs/tools/misc/bat/default.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "bat";
--  version = "0.18.0";
-+  version = "0.18.1";
- 
-   src = fetchFromGitHub {
-     owner = "sharkdp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "113i11sgna82i4c4zk66qmbypmnmzh0lzp4kkgqnxxcdvyj00rb8";
-+    sha256 = "sha256-kyl+clL/4uxVaDH/9zPDGQTir4/JVgtHo9kNQ31gXTo=";
-   };
- 
--  cargoSha256 = "12z7y303fmga91daf2w356qiqdqa7b8dz6nrrpnjdf0slyz0w3x4";
-+  cargoSha256 = "sha256-j9HbOXiwN4CWv9wMBrNxY3jehh+KRkXlwmDqChNy1Dk=";
- 
-   nativeBuildInputs = [ pkg-config installShellFiles makeWrapper ];
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122836
+base-commit: 5687a345be5806c3ba6fc3ca33b38525f28c905a
