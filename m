@@ -1,39 +1,35 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wallabag: 2.4.1 -> 2.4.2
-Date: Thu, 13 May 2021 16:11:51 +0000
-Message-ID: <122850.patch.b859a61f5cad@nixpkgs.nixlore.dev>
-In-Reply-To: <122850@nixpkgs.nixlore.dev>
-References: <122850@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_libxml2:_2.9.10_=E2=86=92_2.9.12?=
+Date: Thu, 13 May 2021 16:12:54 +0000
+Message-ID: <122851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122850/commits/b859a61f5cadaf8341d72bbc5726419d26a1b45c
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122851
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wallabag/wallabag/releases/tag/2.4.2
----
- pkgs/servers/web-apps/wallabag/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/wallabag/default.nix b/pkgs/servers/web-apps/wallabag/default.nix
-index 44f207e3b86a..c3c0eb507855 100644
---- a/pkgs/servers/web-apps/wallabag/default.nix
-+++ b/pkgs/servers/web-apps/wallabag/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wallabag";
--  version = "2.4.1";
-+  version = "2.4.2";
- 
-   # remember to rm -r var/cache/* after a rebuild or unexpected errors will occur
- 
-   src = fetchurl {
-     url = "https://static.wallabag.org/releases/wallabag-release-${version}.tar.gz";
--    sha256 = "1dqf5ia66kjsnfad2xkm8w6jgs976mf9x0dcd73jybqfgs4j09kj";
-+    sha256 = "1n39flqqqjih0lc86vxdzbp44x4rqj5292if2fsa8y1xxlvyqmns";
-   };
- 
-   outputs = [ "out" ];
+###### Motivation for this change
+https://mail.gnome.org/archives/xml/2021-May/msg00000.html
+
+CVE-2021-3541
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122851
+base-commit: 882b692c4f238df3a63140b891b54fd9a7d87a4f
