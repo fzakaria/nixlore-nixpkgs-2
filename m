@@ -1,31 +1,34 @@
-From: "Guido Witmond" <guido@witmond.nl>
+From: "gwitmond" <gwitmond@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] restore bind.nix to its original state
-Date: Thu, 13 May 2021 15:09:46 +0000
-Message-ID: <122843.patch.f1522f70c4cf@nixpkgs.nixlore.dev>
-In-Reply-To: <122843@nixpkgs.nixlore.dev>
-References: <122843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/sshd: add -D flag to prevent forking into a separate process
+Date: Thu, 13 May 2021 15:12:45 +0000
+Message-ID: <122844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122843/commits/f1522f70c4cf9324badf950657ffe23417349662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122844
 X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/bind.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+It makes it easier for init-processes to monitor correct startup and liveness.
 
-diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
-index c0954e5dc252..20eef2c3455b 100644
---- a/nixos/modules/services/networking/bind.nix
-+++ b/nixos/modules/services/networking/bind.nix
-@@ -209,7 +209,7 @@ in
- 
-   config = mkIf cfg.enable {
- 
--    networking.resolvconf.useLocalResolver = true;
-+    networking.resolvconf.useLocalResolver = mkDefault true;
- 
-     users.users.${bindUser} =
-       {
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] NixOps
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122844
+base-commit: 1a0d37a68320d606fee390eeb5d3989a55e97910
