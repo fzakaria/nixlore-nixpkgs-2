@@ -1,32 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NomisIV" <NomisIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Ansible 2.10
-Date: Thu, 13 May 2021 18:33:51 +0000
-Message-ID: <122670.rc632018799@nixpkgs.nixlore.dev>
-In-Reply-To: <122670.rc631987891@nixpkgs.nixlore.dev>
-References: <122670@nixpkgs.nixlore.dev> <122670.rc631987891@nixpkgs.nixlore.dev>
+Subject: Re: RX 6700 XT not supported by amdgpu driver
+Date: Thu, 13 May 2021 18:34:57 +0000
+Message-ID: <122776.c840750936@nixpkgs.nixlore.dev>
+In-Reply-To: <122776@nixpkgs.nixlore.dev>
+References: <122776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122670#discussion_r632018799
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122776#issuecomment-840750936
+X-GitHub-Login: NomisIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ansible/collections.nix b/pkgs/development/python-modules/ansible/collections.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +    paramiko
-> +    scp
-> +    xmltodict
-> +  ] ++ lib.optionals (withNetbox) [
-> +    pynetbox
-> +  ]);
-> +
-> +  dontStrip = true;
+I have researched this a bit now, and it comes down to the graphics card not yet being supported by the driver. [See this post](https://bbs.archlinux.org/viewtopic.php?id=265263)
 
-Copying from home-assistant :smile: 
-
-```
-  # don't try and fail to strip 6600+ python files, it takes minutes!
-  dontStrip = true;
-```
+I am unsure with what needs to be done to fix this in NixOS
