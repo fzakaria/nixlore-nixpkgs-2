@@ -1,22 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ell: 0.38 -> 0.40, iwd: 1.12 -> 1.14, ofono: 1.31 -> 1.32
-Date: Thu, 13 May 2021 21:17:19 +0000
-Message-ID: <122881.c840840300@nixpkgs.nixlore.dev>
-In-Reply-To: <122881@nixpkgs.nixlore.dev>
-References: <122881@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.9.10_=E2=86=92_2.9.12?=
+Date: Thu, 13 May 2021 21:18:52 +0000
+Message-ID: <122851.c840841085@nixpkgs.nixlore.dev>
+In-Reply-To: <122851@nixpkgs.nixlore.dev>
+References: <122851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122881#issuecomment-840840300
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122851#issuecomment-840841085
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122881` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+correct, the next staging-next cycle should be tomorrow. I would target staging, if we get it merged in ~12 hours, then it will be on master in a week.
 
-  4 packages built:
-
-- ell
-- iwd
-- modem-manager-gui
-- ofono
+The darwin builders are already pretty maxed out because of another darwin-rebuild in staging-next https://hydra.nixos.org/queue_summary
