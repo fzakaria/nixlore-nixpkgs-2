@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.brother: 1.0.0 -> 1.0.1
-Date: Thu, 13 May 2021 21:46:05 +0000
-Message-ID: <122890.rc632124464@nixpkgs.nixlore.dev>
-In-Reply-To: <122890.rc632117055@nixpkgs.nixlore.dev>
-References: <122890@nixpkgs.nixlore.dev> <122890.rc632117055@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.9.10_=E2=86=92_2.9.12?=
+Date: Thu, 13 May 2021 21:46:24 +0000
+Message-ID: <122851.c840853693@nixpkgs.nixlore.dev>
+In-Reply-To: <122851@nixpkgs.nixlore.dev>
+References: <122851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122890#discussion_r632124464
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122851#issuecomment-840853693
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/brother/default.nix b/pkgs/development/python-modules/brother/default.nix
-> @@ -5,26 +5,28 @@
-> [...]
-> +  ];
-> +
->    postPatch = ''
-> -    substituteInPlace pytest.ini \
-> +    substituteInPlace setup.cfg \
->        --replace "--cov --cov-report term-missing " ""
->      substituteInPlace requirements-test.txt \
->        --replace "pytest-cov" ""
-
-But since we don't call `python setup.py test`, how would that get evaluated?
+Targeting master would prevent anyone who does not have strong remote builders/local machine from using it until hydra catches up. Also CI would probably be dead until that.
