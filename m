@@ -1,31 +1,33 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fancy-motd: init at unstable-2021-05-15
-Date: Thu, 13 May 2021 21:02:23 +0000
-Message-ID: <122885.rc632102591@nixpkgs.nixlore.dev>
-In-Reply-To: <122885.patch.db8a884d4b79@nixpkgs.nixlore.dev>
-References: <122885@nixpkgs.nixlore.dev> <122885.patch.db8a884d4b79@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] firmware-linux-nonfree: 2020-05-19 -> 2021-05-11
+Date: Thu, 13 May 2021 21:02:48 +0000
+Message-ID: <122897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122885#discussion_r632102591
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122897
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/fancy-motd/default.nix b/pkgs/tools/system/fancy-motd/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Fancy, colorful MOTD written in bash. Server status at a glance.";
-> +    homepage = "https://github.com/bcyran/fancy-motd";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ rhoriguchi ];
-> +    platforms = platforms.linux;
+###### Motivation for this change
+backport #122583
 
-```suggestion
-    platforms = platforms.linux;
-    meta.mainProgram = "motd";
-```
-(only needed if you merge my other review, as nix currently has a bug that it puts the unstable part to the pname)
+(cherry picked from commit 9380cb337c73af4c630e7d6896eec0168aee281f)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122897
+base-commit: 35d5d0d0676bac12b587580fa1d15c88efc879dc
