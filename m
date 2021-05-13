@@ -1,38 +1,30 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] openjfx11: use ffmpeg instead of ffmpeg_3 (#123500)
-Date: Thu, 13 May 2021 20:15:02 +0000
-Message-ID: <122883.patch.d2f2e638a946@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] ffmpeg_3: mark as insecure (#123496)
+Date: Thu, 13 May 2021 20:15:03 +0000
+Message-ID: <122883.patch.a20dd346002e@nixpkgs.nixlore.dev>
 In-Reply-To: <122883@nixpkgs.nixlore.dev>
 References: <122883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/d2f2e638a9462c56360c890efea2dfceb958efee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/a20dd346002e3ae932762d5e7f6ccbf6cc080f08
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/openjfx/11.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/ffmpeg/3.4.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
-index 8688831cdaac..306130a0991c 100644
---- a/pkgs/development/compilers/openjdk/openjfx/11.nix
-+++ b/pkgs/development/compilers/openjdk/openjfx/11.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, writeText, gradleGen, pkg-config, perl, cmake
--, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsaLib, ffmpeg_3, python, ruby
-+, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsaLib, ffmpeg, python, ruby
- , openjdk11-bootstrap }:
- 
- let
-@@ -19,7 +19,7 @@ let
-       sha256 = "1h7qsylr7rnwnbimqjyn3whszp9kv4h3gpicsrb3mradxc9yv194";
-     };
- 
--    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsaLib ffmpeg_3 ];
-+    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsaLib ffmpeg ];
-     nativeBuildInputs = [ gradle_ perl pkg-config cmake gperf python ruby ];
- 
-     dontUseCmakeConfigure = true;
+diff --git a/pkgs/development/libraries/ffmpeg/3.4.nix b/pkgs/development/libraries/ffmpeg/3.4.nix
+index a5140fa01ca0..25c0a12f731a 100644
+--- a/pkgs/development/libraries/ffmpeg/3.4.nix
++++ b/pkgs/development/libraries/ffmpeg/3.4.nix
+@@ -9,4 +9,7 @@ callPackage ./generic.nix (rec {
+   branch = "3.4.8";
+   sha256 = "1d0r4yja2dkkyhdwx1migq46gsrcbajiv66263a5sq5bfr9dqkch";
+   darwinFrameworks = [ Cocoa CoreMedia ];
++  knownVulnerabilities = [
++    "CVE-2021-30123"
++  ];
+ } // args)
