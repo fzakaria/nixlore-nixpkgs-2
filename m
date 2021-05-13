@@ -1,32 +1,32 @@
 From: "zeorin" <zeorin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: logiops
-Date: Thu, 13 May 2021 09:40:59 +0000
-Message-ID: <122208.c840444771@nixpkgs.nixlore.dev>
+Date: Thu, 13 May 2021 10:02:48 +0000
+Message-ID: <122208.c840455701@nixpkgs.nixlore.dev>
 In-Reply-To: <122208@nixpkgs.nixlore.dev>
 References: <122208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122208#issuecomment-840444771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122208#issuecomment-840455701
 X-GitHub-Login: zeorin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm interested, too. I got a Logitec mouse last week and I've been trying to get this to build:
-```nix
-{ pkgs ? import <nixpkgs> {} }:
-
-with pkgs; stdenv.mkDerivation rec {
-  pname = "logiops";
-  version = "0.2.3";
-  src = fetchFromGitHub {
-    owner = "PixlOne";
-    repo = "logiops";
-    rev = "v${version}";
-    sha256 = "1wgv6m1kkxl0hppy8vmcj1237mr26ckfkaqznj1n6cy82vrgdznn";
-  };
-  nativeBuildInputs = [ cmake pkg-config ];
-  buildInputs = [ libevdev libudev libconfig ];
-}
+Actually, I've just figured out how to stop CMake from trying to install that file, need to apply this patch:
+```diff
+diff --git i/src/logid/CMakeLists.txt w/src/logid/CMakeLists.txt
+index 00ee796..c8300a5 100644
+--- i/src/logid/CMakeLists.txt
++++ w/src/logid/CMakeLists.txt
+@@ -96,10 +96,6 @@ if (SYSTEMD_FOUND AND "${SYSTEMD_SERVICES_INSTALL_DIR}" STREQUAL "")
+     string(REGEX REPLACE "[ \t\n]+" "" SYSTEMD_SERVICES_INSTALL_DIR
+            "${SYSTEMD_SERVICES_INSTALL_DIR}")
+     configure_file(logid.service.cmake ${CMAKE_BINARY_DIR}/logid.service)
+-    message(STATUS "systemd units will be installed at ${SYSTEMD_SERVICES_INSTALL_DIR}")
+-    install(FILES ${CMAKE_BINARY_DIR}/logid.service
+-            DESTINATION ${SYSTEMD_SERVICES_INSTALL_DIR}
+-            COMPONENT cp)
+ elseif(NOT SYSTEMD_FOUND AND SYSTEMD_SERVICES_INSTALL_DIR)
+     message(FATAL_ERROR "systemd is not found w/ pkg-config but SYSTEMD_SERVICES_INSTALL_DIR is defined.")
+ endif()
 ```
-is as far as I've gotten. When I try to build this it seems to compile just fine, but CMake tries to install the service file in a systemd directory, which isn't writeable. I don't know enough about how this ought to be handled to solve it myself.
