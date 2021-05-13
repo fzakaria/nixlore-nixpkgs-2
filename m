@@ -1,35 +1,26 @@
-From: "Julius de Bruijn" <julius+github@nauk.io>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-x11: 460.73.01 -> 460.80
-Date: Thu, 13 May 2021 09:42:46 +0000
-Message-ID: <122807.patch.ad37d78d576b@nixpkgs.nixlore.dev>
-In-Reply-To: <122807@nixpkgs.nixlore.dev>
-References: <122807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: mark linux-only packages
+Date: Thu, 13 May 2021 09:43:17 +0000
+Message-ID: <122806.rc631692098@nixpkgs.nixlore.dev>
+In-Reply-To: <122806.r658745098@nixpkgs.nixlore.dev>
+References: <122806@nixpkgs.nixlore.dev> <122806.r658745098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122807/commits/ad37d78d576b6025a77fd73cbeefa0e6227d5d90
-X-GitHub-Login: pimeys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122806#discussion_r631692098
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
+> @@ -126,6 +126,10 @@ rec {
+>     */
+>    dontDistribute = drv: overrideCabal drv (drv: { hydraPlatforms = []; });
+>  
+> +  /* overridePlatforms changes the supported platforms for a package.
+> +   */
+> +  overridePlatforms = drv: fn: overrideCabal drv (drv: { platforms = fn pkgs.lib.platforms; });
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 92f6bd906250..5773cdbbc9ef 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -19,8 +19,10 @@ rec {
-   # Policy: use the highest stable version as the default (on our master).
-   stable = if stdenv.hostPlatform.system == "x86_64-linux"
-     then generic {
--      version = "460.73.01";
--      sha256_64bit = "120ymf59l6nipczszf82lrm2p4ihhqyv2pfwwfg9wy96vqcckc8i";
-+      version = "460.80";
-+      persistencedVersion = "460.73.01";
-+      settingsVersion = "460.73.01";
-+      sha256_64bit = "1y093nwzz0qlgjbdgd6fwlkqnsciwj3z2gdn6lmngr9fslbb8v6a";
-       settingsSha256 = "08jh7g34p9yxv5fh1cw0r2pjx65ryiv3w2lk1qg0gxn2r7xypkx0";
-       persistencedSha256 = "040gx4wqp3hxcfb4aba4sl7b01ixr5slhzw0xldwcqlmhpwqphi5";
-     }
+Not sure if I'm too happy with using a function here — there is really no need to as there is only one `platforms` set (as opposed to other cases where we use this type of API like `ghcWithPackages` where there are different sets the function could take packages from).
+
+I guess the shortcut is nice, but I fear we introduce a unnecessary and potentially unintuitive API here. Interested to hear other opinions.
