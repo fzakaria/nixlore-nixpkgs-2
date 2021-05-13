@@ -1,34 +1,43 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] batman-adv: fix build on linux>=5.12
-Date: Thu, 13 May 2021 16:21:35 +0000
-Message-ID: <122852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] batman-adv: fix build on linux>=5.12
+Date: Thu, 13 May 2021 16:21:36 +0000
+Message-ID: <122852.patch.d5bda9ed61ae@nixpkgs.nixlore.dev>
+In-Reply-To: <122852@nixpkgs.nixlore.dev>
+References: <122852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122852/commits/d5bda9ed61ae916b4511a63ce6ff2eedb14de387
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://hydra.nixos.org/job/nixpkgs/trunk/linuxPackages_5_12.batman_adv.x86_64-linux
-ZHF #122042
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122852
-base-commit: cd0b34aff2df6a0ff382be9757dcd4045846fd45
+ pkgs/os-specific/linux/batman-adv/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/batman-adv/default.nix b/pkgs/os-specific/linux/batman-adv/default.nix
+index 354f4b1bff2c..7da145934101 100644
+--- a/pkgs/os-specific/linux/batman-adv/default.nix
++++ b/pkgs/os-specific/linux/batman-adv/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, kernel }:
++{ lib, stdenv, fetchurl, fetchpatch, kernel }:
+ 
+ let cfg = import ./version.nix; in
+ 
+@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
+     sha256 = cfg.sha256.${pname};
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # Fix build with Kernel>=5.12, remove for batman-adv>=2021.1
++      url = "https://git.open-mesh.org/batman-adv.git/patch/6d67ca7f530d4620e3d066b02aefbfd8893d6c05?hp=362da918384286a959ad7c3455d9d33d9ff99d7d";
++      sha256 = "039x67yfkwl0b8af8vwx5m58ji2qn8x44rr1rkzi5j43cvmnh2cg";
++    })
++  ];
++
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+ 
+   hardeningDisable = [ "pic" ];
