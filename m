@@ -1,39 +1,46 @@
 From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ell: 0.38 -> 0.40
-Date: Thu, 13 May 2021 19:56:36 +0000
-Message-ID: <122881.patch.e3760e234b41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] iwd: 1.12 -> 1.14
+Date: Thu, 13 May 2021 19:56:37 +0000
+Message-ID: <122881.patch.c018ef9f564e@nixpkgs.nixlore.dev>
 In-Reply-To: <122881@nixpkgs.nixlore.dev>
 References: <122881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122881/commits/e3760e234b41049f31041d90246310c0a0505310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122881/commits/c018ef9f564e4e7b826673875fc3d255686f318d
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/ell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/iwd/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/ell/default.nix b/pkgs/os-specific/linux/ell/default.nix
-index 280960591015..8a41cd126dfc 100644
---- a/pkgs/os-specific/linux/ell/default.nix
-+++ b/pkgs/os-specific/linux/ell/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
+index 6e703feb992a..63692149f3dc 100644
+--- a/pkgs/os-specific/linux/iwd/default.nix
++++ b/pkgs/os-specific/linux/iwd/default.nix
+@@ -12,12 +12,12 @@
  
  stdenv.mkDerivation rec {
-   pname = "ell";
--  version = "0.38";
-+  version = "0.40";
- 
-   outputs = [ "out" "dev" ];
+   pname = "iwd";
+-  version = "1.12";
++  version = "1.14";
  
    src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/libs/${pname}/${pname}.git";
+     url = "https://git.kernel.org/pub/scm/network/wireless/iwd.git";
      rev = version;
--    sha256 = "sha256-UR6NHIO/L/QbuVerXe32RNT33wwrDvIZpV6nlYaImI8=";
-+    sha256 = "sha256-Yr08Kb8YU7xqBnhhS8rn+GFXAV68Hgj4aY26eptb9/8=";
+-    sha256 = "sha256-o3Vc5p/AFZwbkEWJZzO6wWAJ/BmSh0eKxdnjm5B9BFU=";
++    sha256 = "sha256-uGe4TO1/bs8k2z3wOJqaZgT6u6yX/7wx4HMSS2hN4XE=";
    };
  
-   nativeBuildInputs = [
+   outputs = [ "out" "man" ]
+@@ -57,6 +57,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postUnpack = ''
++    mkdir -p iwd/ell
++    ln -s ${ell.src}/ell/useful.h iwd/ell/useful.h
+     patchShebangs .
+   '';
+ 
