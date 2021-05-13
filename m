@@ -1,33 +1,70 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "Ivar Scholten" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yafetch: init at unstable-2021-05-13
-Date: Thu, 13 May 2021 14:52:23 +0000
-Message-ID: <122839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yafetch: init at unstable-2021-05-13
+Date: Thu, 13 May 2021 14:52:24 +0000
+Message-ID: <122839.patch.9db029e405c1@nixpkgs.nixlore.dev>
+In-Reply-To: <122839@nixpkgs.nixlore.dev>
+References: <122839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122839/commits/9db029e405c1f2af503f9b916340f609c2459be3
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-A minimal, and fast fetch clone.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122839
-base-commit: cb8463cc69506e38fc0c43069835b353a5d52602
+ pkgs/tools/misc/yafetch/default.nix | 29 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  4 ++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/misc/yafetch/default.nix
+
+diff --git a/pkgs/tools/misc/yafetch/default.nix b/pkgs/tools/misc/yafetch/default.nix
+new file mode 100644
+index 000000000000..cfdc0219eef2
+--- /dev/null
++++ b/pkgs/tools/misc/yafetch/default.nix
+@@ -0,0 +1,29 @@
++{ lib, stdenv, fetchFromGitLab }:
++
++stdenv.mkDerivation rec {
++  pname = "yafetch";
++  version = "unstable-2021-05-13";
++
++  src = fetchFromGitLab {
++    owner = "cyberkitty";
++    repo = pname;
++    rev = "627465e6bf0192a9bc10f9c9385cde544766486f";
++    sha256 = "1r8jnzfyjs5ardq697crwysclfm3k8aiqvfbsyhsl251a08yls5c";
++  };
++
++  # Use the provided NixOS logo automatically
++  prePatch = ''
++    echo "#include \"ascii/nixos.h\"" > config.h
++  '';
++
++  # Fixes installation path
++  DESTDIR = placeholder "out";
++
++  meta = with lib; {
++    homepage = "https://gitlab.com/cyberkitty/yafetch";
++    description = "Yet another fetch clone written in C++";
++    license = licenses.gpl2Only;
++    maintainers = [ maintainers.ivar ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3fd58e1adac9..88dd60e45129 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -818,6 +818,10 @@ in
+     wine = wineWowPackages.staging;
+   };
+ 
++  yafetch = callPackage ../tools/misc/yafetch {
++    stdenv = clangStdenv;
++  };
++
+   ### APPLICATIONS/TERMINAL-EMULATORS
+ 
+   alacritty = callPackage ../applications/terminal-emulators/alacritty {
