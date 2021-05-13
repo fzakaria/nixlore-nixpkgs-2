@@ -1,74 +1,31 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] csvtool: refactoring
-Date: Thu, 13 May 2021 16:23:46 +0000
-Message-ID: <122855.patch.5bf438ebacfd@nixpkgs.nixlore.dev>
-In-Reply-To: <122855@nixpkgs.nixlore.dev>
-References: <122855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] davmail: 5.4.0 -> 5.5.1
+Date: Thu, 13 May 2021 16:24:46 +0000
+Message-ID: <122856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122855/commits/5bf438ebacfd5d6449ee06a135b1c0486e50952a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122856
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/csv/csvtool.nix | 16 +++++++++-------
- pkgs/top-level/all-packages.nix                |  2 +-
- pkgs/top-level/ocaml-packages.nix              |  2 --
- 3 files changed, 10 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/csv/csvtool.nix b/pkgs/development/ocaml-modules/csv/csvtool.nix
-index ef29b2917964..12c0dfa160e6 100644
---- a/pkgs/development/ocaml-modules/csv/csvtool.nix
-+++ b/pkgs/development/ocaml-modules/csv/csvtool.nix
-@@ -1,14 +1,16 @@
--{ lib, buildDunePackage, ocaml, csv, ocaml_lwt, uutf }:
-+{ lib, ocamlPackages }:
-+
-+let inherit (ocamlPackages) buildDunePackage csv uutf; in
- 
- buildDunePackage {
-   pname = "csvtool";
--  inherit (csv) src version meta;
--
--  minimumOCamlVersion = "4.02";
-+  inherit (csv) src version useDune2;
- 
--  buildInputs = [ csv ocaml_lwt uutf ];
-+  buildInputs = [ csv uutf ];
- 
--  useDune2 = true;
-+  doCheck = true;
- 
--  doCheck = lib.versionAtLeast ocaml.version "4.03";
-+  meta = csv.meta // {
-+    description = "Command line tool for handling CSV files";
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bff2716318ee..a15783e6892f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2296,7 +2296,7 @@ in
- 
-   csvkit = callPackage ../tools/text/csvkit { };
- 
--  inherit (ocamlPackages) csvtool;
-+  csvtool = callPackage ../development/ocaml-modules/csv/csvtool.nix { };
- 
-   csv2latex = callPackage ../tools/misc/csv2latex { };
- 
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 4a6b67beb7b0..b58fe1f4294e 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -229,8 +229,6 @@ let
- 
-     csv-lwt = callPackage ../development/ocaml-modules/csv/lwt.nix { };
- 
--    csvtool = callPackage ../development/ocaml-modules/csv/csvtool.nix { };
--
-     curly = callPackage ../development/ocaml-modules/curly {
-       inherit (pkgs) curl;
-     };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122856
+base-commit: cd0b34aff2df6a0ff382be9757dcd4045846fd45
