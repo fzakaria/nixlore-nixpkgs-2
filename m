@@ -1,143 +1,86 @@
 From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] pythonPackages.blspy: init at 1.0.2
-Date: Thu, 13 May 2021 20:14:52 +0000
-Message-ID: <122883.patch.ffdf830cdde8@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] pythonPackages.clvm-rs: init at 0.1.7
+Date: Thu, 13 May 2021 20:14:53 +0000
+Message-ID: <122883.patch.07841681efa5@nixpkgs.nixlore.dev>
 In-Reply-To: <122883@nixpkgs.nixlore.dev>
 References: <122883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/ffdf830cdde81cde4b4c2b72bd344dc2e57a7680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/07841681efa5196c61d720c4538f4567a7c6bbb1
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/blspy/default.nix          | 58 +++++++++++++++++++
- .../blspy/dont_fetch_dependencies.patch       | 38 ++++++++++++
+ .../python-modules/clvm-rs/default.nix        | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 98 insertions(+)
- create mode 100644 pkgs/development/python-modules/blspy/default.nix
- create mode 100644 pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/clvm-rs/default.nix
 
-diff --git a/pkgs/development/python-modules/blspy/default.nix b/pkgs/development/python-modules/blspy/default.nix
+diff --git a/pkgs/development/python-modules/clvm-rs/default.nix b/pkgs/development/python-modules/clvm-rs/default.nix
 new file mode 100644
-index 000000000000..e75e474bdab1
+index 000000000000..4e5f69f8cd50
 --- /dev/null
-+++ b/pkgs/development/python-modules/blspy/default.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/development/python-modules/clvm-rs/default.nix
+@@ -0,0 +1,47 @@
 +{ lib
-+, buildPythonPackage
-+, fetchPypi
 +, fetchFromGitHub
-+, setuptools-scm
-+, substituteAll
-+, cmake
-+, boost
-+, gmp
-+, pybind11
++, buildPythonPackage
++, rustPlatform
 +, pythonOlder
++, openssl
++, perl
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "blspy";
-+  version = "1.0.2";
++  pname = "clvm_rs";
++  version = "0.1.7";
 +  disabled = pythonOlder "3.7";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-N1mk83uZrzSty2DyXfKiVp85z/jmztiUSRXKfNBRJV4=";
++  src = fetchFromGitHub {
++    owner = "Chia-Network";
++    repo = "clvm_rs";
++    rev = version;
++    sha256 = "sha256-ves23q1uQ3lexwK9l1xGRss05jYObJDi/aY9Yvp4aPU=";
 +  };
 +
-+  patches = [
-+    # prevent CMake from trying to get libraries on the Internet
-+    (substituteAll {
-+      src = ./dont_fetch_dependencies.patch;
-+      pybind11_src = pybind11.src;
-+      relic_src = fetchFromGitHub {
-+        owner = "relic-toolkit";
-+        repo = "relic";
-+        rev = "1885ae3b681c423c72b65ce1fe70910142cf941c"; # pinned by blspy
-+        hash = "sha256-tsSZTcssl8t7Nqdex4BesgQ+ACPgTdtHnJFvS9josN0=";
-+      };
-+    })
-+  ];
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-3kPzM2EX61ZvU6VKXY1OG/ic+9FU3Et4RuKp+3QYzSo=";
++  };
 +
-+  nativeBuildInputs = [ cmake setuptools-scm ];
++  format = "pyproject";
 +
-+  buildInputs = [ boost gmp.static pybind11 ];
++  nativeBuildInputs = [
++    perl # used by openssl-sys to configure
++  ] ++ (with rustPlatform; [
++    cargoSetupHook
++    maturinBuildHook
++  ]);
 +
-+  pythonImportsCheck = [
-+    "blspy"
-+  ];
++  buildInputs = [ openssl ];
 +
-+  # Note: upstream testsuite is just a single test.py script outside of any framework
-+  doCheck = false;
-+
-+  # CMake needs to be run by setuptools rather than by its hook
-+  dontConfigure = true;
++  pythonImportsCheck = [ "clvm_rs" ];
 +
 +  meta = with lib; {
-+    description = "BLS signatures with aggregation";
-+    homepage = "https://github.com/Chia-Network/bls-signatures/";
++    homepage = "https://chialisp.com/";
++    description = "Rust implementation of clvm";
 +    license = licenses.asl20;
 +    maintainers = teams.chia.members;
 +  };
 +}
-diff --git a/pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch b/pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch
-new file mode 100644
-index 000000000000..f9c41d9420be
---- /dev/null
-+++ b/pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch
-@@ -0,0 +1,38 @@
-+diff --git a/python-bindings/CMakeLists.txt b/python-bindings/CMakeLists.txt
-+index 255e3bb..5f99c3a 100644
-+--- a/python-bindings/CMakeLists.txt
-++++ b/python-bindings/CMakeLists.txt
-+@@ -6,8 +6,7 @@ include(FetchContent)
-+ 
-+ FetchContent_Declare(
-+   pybind11
-+-  GIT_REPOSITORY https://github.com/pybind/pybind11.git
-+-  GIT_TAG        v2.6.2
-++  SOURCE_DIR @pybind11_src@
-+ )
-+ FetchContent_MakeAvailable(pybind11 relic)
-+ 
-+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-+index faecc61..3272116 100644
-+--- a/src/CMakeLists.txt
-++++ b/src/CMakeLists.txt
-+@@ -4,18 +4,9 @@ set (CMAKE_CXX_STANDARD 17)
-+ # CMake 3.14+
-+ include(FetchContent)
-+ 
-+-if (DEFINED ENV{RELIC_MAIN})
-+-  set(RELIC_GIT_TAG "origin/main")
-+-else ()
-+-  set(RELIC_GIT_TAG "1885ae3b681c423c72b65ce1fe70910142cf941c")
-+-endif ()
-+-
-+-message(STATUS "Relic will be built from: ${RELIC_GIT_TAG}")
-+-
-+ FetchContent_Declare(
-+   relic
-+-  GIT_REPOSITORY https://github.com/relic-toolkit/relic.git
-+-  GIT_TAG        ${RELIC_GIT_TAG}
-++  SOURCE_DIR @relic_src@
-+ )
-+ FetchContent_MakeAvailable(relic)
-+ 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 79779fa9f1df..9425a7871292 100644
+index 9425a7871292..ff938c474c7f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1091,6 +1091,8 @@ in {
+@@ -1447,6 +1447,8 @@ in {
  
-   block-io = callPackage ../development/python-modules/block-io { };
+   clustershell = callPackage ../development/python-modules/clustershell { };
  
-+  blspy = callPackage ../development/python-modules/blspy { };
++  clvm-rs = callPackage ../development/python-modules/clvm-rs { };
 +
-   bluepy = callPackage ../development/python-modules/bluepy { };
+   cma = callPackage ../development/python-modules/cma { };
  
-   bluepy-devices = callPackage ../development/python-modules/bluepy-devices { };
+   cmarkgfm = callPackage ../development/python-modules/cmarkgfm { };
