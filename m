@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add a few KDE applications
-Date: Thu, 13 May 2021 15:41:11 +0000
-Message-ID: <122040.c840647225@nixpkgs.nixlore.dev>
-In-Reply-To: <122040@nixpkgs.nixlore.dev>
-References: <122040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkwave: 3.3.108 -> 3.3.109
+Date: Thu, 13 May 2021 16:19:03 +0000
+Message-ID: <121931.c840670540@nixpkgs.nixlore.dev>
+In-Reply-To: <121931@nixpkgs.nixlore.dev>
+References: <121931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122040#issuecomment-840647225
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121931#issuecomment-840670540
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 121931` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/522
+  1 package built:
+
+- gtkwave
