@@ -1,31 +1,38 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fancy-motd: init at unstable-2021-05-15
-Date: Thu, 13 May 2021 20:59:17 +0000
-Message-ID: <122885.rc632100795@nixpkgs.nixlore.dev>
-In-Reply-To: <122885.patch.db8a884d4b79@nixpkgs.nixlore.dev>
-References: <122885@nixpkgs.nixlore.dev> <122885.patch.db8a884d4b79@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.xknx: 0.18.1 -> 0.18.2
+Date: Thu, 13 May 2021 21:00:03 +0000
+Message-ID: <122896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122885#discussion_r632100795
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122896
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/fancy-motd/default.nix b/pkgs/tools/system/fancy-motd/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +    # does not work on nixos
-> +    rm modules/41-updates
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp motd.sh $out/bin/motd
+###### Motivation for this change
+Update to latest upstream release 0.18.2
 
-```suggestion
-    install -D motd.sh $out/bin/motd
-```
+Change log: https://github.com/XKNX/xknx/releases/tag/0.18.2
 
-same for the later mkdir && cp pairs
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/50491
+- Target Home Assistant release: 2021.6.0
+- Target Home Assistant release: current, only dependency update no changes
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122896
+base-commit: 4ad801ba3a5f578438f59284fb333682354ef859
