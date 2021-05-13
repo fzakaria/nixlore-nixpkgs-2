@@ -1,42 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "gwitmond" <gwitmond@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraria-server: 1.4.1.2 -> 1.4.2.2
-Date: Thu, 13 May 2021 15:07:37 +0000
-Message-ID: <122837.c840625653@nixpkgs.nixlore.dev>
-In-Reply-To: <122837@nixpkgs.nixlore.dev>
-References: <122837@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_Set_resolveconf_to_localhost_only_when_the_user_doe?= =?utf-8?q?s_not_specify_any_=E2=80=A6?=
+Date: Thu, 13 May 2021 15:09:43 +0000
+Message-ID: <122843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122837#issuecomment-840625653
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122843
+X-GitHub-Login: gwitmond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122837` at 08039777 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+…nameservers.
 
-  1 package built successfully:
+The problem was that when the user defines `networking.nameservers` and then enables `services.bind`
+the user's name servers are ignored. This violates the principle of least surprise.
 
-- terraria-server
+This change sets the default only when the user does not specify any name servers.
 
-  2 suggestions:
+###### Motivation for this change
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+###### Things done
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] NixOps
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Near pkgs/games/terraria-server/default.nix:16:3:
-```
-   |
-16 |   installPhase = ''
-   |   ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/games/terraria-server/default.nix:23:3:
-```
-   |
-23 |   meta = with lib; {
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122843
+base-commit: 1a0d37a68320d606fee390eeb5d3989a55e97910
