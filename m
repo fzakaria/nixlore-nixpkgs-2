@@ -1,67 +1,34 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] bcal: cleanup package, enable aarch64-darwin build
-Date: Thu, 13 May 2021 20:13:49 +0000
-Message-ID: <122883.patch.6996896b4882@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] matrix-synapse: add openssl to buildInputs
+Date: Thu, 13 May 2021 20:13:50 +0000
+Message-ID: <122883.patch.f26200f3b850@nixpkgs.nixlore.dev>
 In-Reply-To: <122883@nixpkgs.nixlore.dev>
 References: <122883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/6996896b4882c0dde1b42d83182f7a2ac9a35edf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/f26200f3b850ba7c3946dffa7a460f4b4e75ed75
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It should be included regardless of whether tests are run or not, and
+overriding the package to disable tests would break this package up
+until this change.
 ---
- .../science/math/bcal/default.nix             | 26 ++++++++++---------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ pkgs/servers/matrix-synapse/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/science/math/bcal/default.nix b/pkgs/applications/science/math/bcal/default.nix
-index 8cbf90a7187c..1494b5324872 100644
---- a/pkgs/applications/science/math/bcal/default.nix
-+++ b/pkgs/applications/science/math/bcal/default.nix
-@@ -1,6 +1,10 @@
--{ lib, stdenv, fetchFromGitHub, python3Packages, readline, bc }:
--
--with lib;
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, readline
-+, bc
-+, python3Packages
-+}:
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index 21cd4a6b86c7..b503bb554fe9 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -24,6 +24,8 @@ buildPythonApplication rec {
+     ./homeserver-script.patch
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "bcal";
-@@ -13,23 +17,21 @@ stdenv.mkDerivation rec {
-     sha256 = "4vR5rcbNkoEdSRNoMH9qMHP3iWFxejkVfXNiYfwbo/A=";
-   };
- 
--  nativeBuildInputs = [ python3Packages.pytest ];
--
-   buildInputs = [ readline ];
- 
-+  installFlags = [ "PREFIX=$(out)" ];
++  buildInputs = [ openssl ];
 +
-   doCheck = true;
--  checkInputs = [ bc ];
--  checkPhase = ''
--    python3 -m pytest test.py
--  '';
- 
--  installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
-+  checkInputs = [ bc python3Packages.pytestCheckHook ];
-+
-+  pytestFlagsArray = [ "test.py" ];
- 
--  meta = {
-+  meta = with lib; {
-     description = "Storage conversion and expression calculator";
-     homepage = "https://github.com/jarun/bcal";
-     license = licenses.gpl3Only;
--    platforms = [ "aarch64-linux" "x86_64-darwin" "x86_64-linux" ];
-+    platforms = platforms.unix;
-     maintainers = with maintainers; [ jfrankenau ];
-   };
- }
+   propagatedBuildInputs = [
+     setuptools
+     bcrypt
