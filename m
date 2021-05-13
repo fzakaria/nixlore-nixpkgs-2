@@ -1,40 +1,46 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Hubert Jasudowicz" <hubert.jasudowicz@cert.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] pantheon.elementary-calculator: 1.6.0 -> 1.6.1
-Date: Thu, 13 May 2021 20:14:25 +0000
-Message-ID: <122883.patch.457e319a2a53@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] pythonPackages.karton-autoit-ripper: 1.0.0 -> 1.0.1
+Date: Thu, 13 May 2021 20:14:26 +0000
+Message-ID: <122883.patch.5b1acc28de50@nixpkgs.nixlore.dev>
 In-Reply-To: <122883@nixpkgs.nixlore.dev>
 References: <122883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/457e319a2a53f594dc8740cc1992704b42eb37df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/5b1acc28de502e5dbe2d36976129f1c862ec87e8
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/pantheon/apps/elementary-calculator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/karton-autoit-ripper/default.nix          | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix b/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
-index 15e0059ce875..791c2508e120 100644
---- a/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/karton-autoit-ripper/default.nix b/pkgs/development/python-modules/karton-autoit-ripper/default.nix
+index d1f79f42a2ab..e675c055d786 100644
+--- a/pkgs/development/python-modules/karton-autoit-ripper/default.nix
++++ b/pkgs/development/python-modules/karton-autoit-ripper/default.nix
+@@ -9,13 +9,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "elementary-calculator";
--  version = "1.6.0";
-+  version = "1.6.1";
+ buildPythonPackage rec {
+   pname = "karton-autoit-ripper";
+-  version = "1.0.0";
++  version = "1.0.1";
  
-   repoName = "calculator";
- 
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-     owner = "elementary";
-     repo = repoName;
-     rev = version;
--    sha256 = "sha256-kDqUwTi3XnFGUwAjnWcaKqDylUFqpus9WurLoqbV1xk=";
-+    sha256 = "sha256-LGY111wPldxuSfqhZ2E2TeJjexcGbfS25RjLw+Wi99c=";
+   src = fetchFromGitHub {
+     owner = "CERT-Polska";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0vdsxkbjcr0inpcfjh45gl72ipzklkhgs06fdpkyy9y0cfx3zq7z";
++    sha256 = "1bsqpf9w6d9fjysmnafaglg2w41gsafs2xz4dzcgc7n92shpcs8w";
    };
  
-   passthru = {
+   propagatedBuildInputs = [
+@@ -28,7 +28,6 @@ buildPythonPackage rec {
+   postPatch = ''
+     substituteInPlace requirements.txt \
+       --replace "autoit-ripper==1.0.0" "autoit-ripper" \
+-      --replace "karton.core==4.0.4" "karton-core" \
+       --replace "malduck==3.1.0" "malduck>=3.1.0" \
+       --replace "regex==2020.2.20" "regex>=2020.2.20"
+   '';
