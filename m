@@ -1,17 +1,24 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netlify-cli: fix build
-Date: Thu, 13 May 2021 17:48:01 +0000
-Message-ID: <122498.c840723172@nixpkgs.nixlore.dev>
-In-Reply-To: <122498@nixpkgs.nixlore.dev>
-References: <122498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-engineio: 3.x on python 3.9 Darwin broken
+Date: Thu, 13 May 2021 17:48:52 +0000
+Message-ID: <122500.rc631991117@nixpkgs.nixlore.dev>
+In-Reply-To: <122500.patch.207ffd8ce2ee@nixpkgs.nixlore.dev>
+References: <122500@nixpkgs.nixlore.dev> <122500.patch.207ffd8ce2ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122498#issuecomment-840723172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122500#discussion_r631991117
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there's probably a better way to do this, but I can't think of one
+> diff --git a/pkgs/development/python-modules/python-engineio/3.nix b/pkgs/development/python-modules/python-engineio/3.nix
+> @@ -13,6 +13,7 @@
+>  , websocket_client
+>  , websockets
+>  , pytestCheckHook
+> +, isPy39
 
-Ideally, upstream would just support the latest.
+```suggestion
+, pythonAtLeast
+```
