@@ -1,15 +1,64 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: New Package Request: ArchiveBox
-Date: Thu, 13 May 2021 14:38:16 +0000
-Message-ID: <122793.c840605852@nixpkgs.nixlore.dev>
-In-Reply-To: <122793@nixpkgs.nixlore.dev>
-References: <122793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bftpd: 5.6 -> 5.7
+Date: Thu, 13 May 2021 14:39:05 +0000
+Message-ID: <122834.c840606356@nixpkgs.nixlore.dev>
+In-Reply-To: <122834@nixpkgs.nixlore.dev>
+References: <122834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122793#issuecomment-840605852
-X-GitHub-Login: vojta001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122834#issuecomment-840606356
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pirate I am volunteering to do it. I have made a WIP version and one thing complicates the packaging process a bit – your django version requirement. Will things break if we supply django `3.2` (instead of django `<3.2,>=3.1.3`)?
+Result of `nixpkgs-review pr 122834` at ed599579 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- bftpd
+
+  1 suggestion:
+
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/servers/ftp/bftpd/default.nix:7:3:
+```
+  |
+7 |   name = "${pname}-${version}";
+  |   ^
+```
+Near pkgs/servers/ftp/bftpd/default.nix:8:3:
+```
+  |
+8 |   version = "5.7";
+  |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 122834` at ed599579 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- bftpd
+
+  1 suggestion:
+
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/servers/ftp/bftpd/default.nix:7:3:
+```
+  |
+7 |   name = "${pname}-${version}";
+  |   ^
+```
+Near pkgs/servers/ftp/bftpd/default.nix:8:3:
+```
+  |
+8 |   version = "5.7";
+  |   ^
+```
