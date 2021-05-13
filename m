@@ -1,36 +1,22 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_glib:_2.68.1_=E2=86=92_2.68.2?=
-Date: Thu, 13 May 2021 23:45:37 +0000
-Message-ID: <122920.patch.ca0080865fce@nixpkgs.nixlore.dev>
-In-Reply-To: <122920@nixpkgs.nixlore.dev>
-References: <122920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets: unstable-2021-04-17 -> unstable-2021-05-13
+Date: Thu, 13 May 2021 23:47:05 +0000
+Message-ID: <122904.c840898076@nixpkgs.nixlore.dev>
+In-Reply-To: <122904@nixpkgs.nixlore.dev>
+References: <122904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122920/commits/ca0080865fce00e37ed396d3e79231f5cd20a752
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122904#issuecomment-840898076
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 122904` at 0ccad642 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 170cddf3100c..8a9150ac6386 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -45,11 +45,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "glib";
--  version = "2.68.1";
-+  version = "2.68.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-JBZUuWvTa4iqoSgU78SEO1eOVdR0QBA3J5Waw0aUQzM=";
-+    sha256 = "sha256-7Md5ipzANOq9/X8kbm3UYc2/EXX8wumGfMfae3MJ4Ps=";
-   };
- 
-   patches = optionals stdenv.isDarwin [
+  4 packages built successfully:
+
+- beets
+- beetsExternalPlugins.alternatives
+- beetsExternalPlugins.copyartifacts
+- beetsExternalPlugins.extrafiles
