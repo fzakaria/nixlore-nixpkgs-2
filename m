@@ -1,37 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyhaversion: 21.3.0 -> 21.5.0
-Date: Thu, 13 May 2021 19:21:02 +0000
-Message-ID: <122878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyhaversion: 21.3.0 -> 21.5.0
+Date: Thu, 13 May 2021 19:21:03 +0000
+Message-ID: <122878.patch.823251ae5ccb@nixpkgs.nixlore.dev>
+In-Reply-To: <122878@nixpkgs.nixlore.dev>
+References: <122878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122878/commits/823251ae5ccbaa17d046224524f3db7a6225ddd1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 21.5.0
-
-Change log: https://github.com/ludeeus/pyhaversion/releases/tag/21.5.0
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/50540
-- Target Home Assistant release: current, only dependency update no changes
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122878
-base-commit: 8e879b4847ccc1cad62e260951a6f7d8754b981f
+ pkgs/development/python-modules/pyhaversion/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyhaversion/default.nix b/pkgs/development/python-modules/pyhaversion/default.nix
+index ade4c01833c3..efc06ad0c963 100644
+--- a/pkgs/development/python-modules/pyhaversion/default.nix
++++ b/pkgs/development/python-modules/pyhaversion/default.nix
+@@ -12,7 +12,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyhaversion";
+-  version = "21.3.0";
++  version = "21.5.0";
+ 
+   # Only 3.8.0 and beyond are supported
+   disabled = pythonOlder "3.8";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "ludeeus";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-2vW4BN5qwJZYQ8FU3bpSA2v1dX6TOhcHDbHRMDPoRAs=";
++    sha256 = "sha256-/F4UMFUs60o3QazfFYEWgTGHg4z5knzNWolUpk5SIeM=";
+   };
+ 
+   propagatedBuildInputs = [
