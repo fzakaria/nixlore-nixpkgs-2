@@ -1,37 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-telegram-bot: 13.4.1 -> 13.5
-Date: Thu, 13 May 2021 22:37:34 +0000
-Message-ID: <122912.patch.60fd3a841f40@nixpkgs.nixlore.dev>
-In-Reply-To: <122912@nixpkgs.nixlore.dev>
-References: <122912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Ansible 2.10
+Date: Thu, 13 May 2021 22:38:55 +0000
+Message-ID: <122670.r659354831@nixpkgs.nixlore.dev>
+In-Reply-To: <122670@nixpkgs.nixlore.dev>
+References: <122670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122912/commits/60fd3a841f405311bbbb44f832fe1a26e21d9b30
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122670#pullrequestreview-659354831
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-telegram-bot/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/python-telegram-bot/default.nix b/pkgs/development/python-modules/python-telegram-bot/default.nix
-index b5155fd4bb65..7fc92a2236b1 100644
---- a/pkgs/development/python-modules/python-telegram-bot/default.nix
-+++ b/pkgs/development/python-modules/python-telegram-bot/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonPackage rec {
-   pname = "python-telegram-bot";
--  version = "13.4.1";
-+  version = "13.5";
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "141w3701jjl460702xddqvi3hswp24jnkl6cakvz2aqrmcyxq7sc";
-+    sha256 = "sha256-g9v0zUYyf9gYu2ZV8lCAJKCt5o69s1RNo1xGmtwjvds=";
-   };
- 
-   propagatedBuildInputs = [
+LGTM
+
+Result of nixpkgs-review pr 122670 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  25 packages built:
+
+- ansible (ansible_2_10 ,python38Packages.ansible-base)
+- ansible-lint (python38Packages.ansible-lint)
+- ansible_2_9 (python38Packages.ansible)
+- kargo
+- python38Packages.ansible-collections
+- python38Packages.ansible-kernel
+- python38Packages.ansible-runner
+- python38Packages.jxmlease
+- python38Packages.pynetbox
+- python38Packages.pytest-ansible
+- python38Packages.pyxb
+- ttp (python38Packages.ttp)
+- python38Packages.yangson
+- python39Packages.ansible
+- python39Packages.ansible-base
+- python39Packages.ansible-collections
+- python39Packages.ansible-kernel
+- python39Packages.ansible-lint
+- python39Packages.ansible-runner
+- python39Packages.jxmlease
+- python39Packages.pynetbox
+- python39Packages.pytest-ansible
+- python39Packages.pyxb
+- python39Packages.ttp
+- python39Packages.yangson
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
