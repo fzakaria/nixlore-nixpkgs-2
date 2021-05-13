@@ -1,17 +1,33 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/all-hardware: add sdcard support
-Date: Thu, 13 May 2021 21:36:58 +0000
-Message-ID: <122902.c840849682@nixpkgs.nixlore.dev>
-In-Reply-To: <122902@nixpkgs.nixlore.dev>
-References: <122902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixUnstable: pre20210503_6d2553a -> pre20210513_340f831
+Date: Thu, 13 May 2021 21:38:11 +0000
+Message-ID: <122794.r659323376@nixpkgs.nixlore.dev>
+In-Reply-To: <122794@nixpkgs.nixlore.dev>
+References: <122794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122902#issuecomment-840849682
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122794#pullrequestreview-659323376
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/how-can-i-add-the-nvme-modules-to-my-install-disk-image/13052/10
+Diff LGTM.
+
+---
+
+Result of `nixpkgs-review pr 122794` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- hydra-unstable
+- nix-direnv
+- nix-review (nixpkgs-review)
+- nix-update
+- nixExperimental
+- nixFlakes
+- nixUnstable
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
