@@ -1,33 +1,44 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libunique: fix darwin
-Date: Thu, 13 May 2021 14:20:00 +0000
-Message-ID: <122836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libunique: fix darwin
+Date: Thu, 13 May 2021 14:20:01 +0000
+Message-ID: <122836.patch.e6997a090090@nixpkgs.nixlore.dev>
+In-Reply-To: <122836@nixpkgs.nixlore.dev>
+References: <122836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122836/commits/e6997a090090863d9d19cffba7a42038269402ff
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nix-cache.s3.amazonaws.com/log/5i7bww013xf2n7nb8w746hchz1f44xmr-libunique-1.1.6.drv
-ZHF: #122042
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122836
-base-commit: 5687a345be5806c3ba6fc3ca33b38525f28c905a
+ pkgs/development/libraries/libunique/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libunique/default.nix b/pkgs/development/libraries/libunique/default.nix
+index 27db05ee98ab..82f71f59070c 100644
+--- a/pkgs/development/libraries/libunique/default.nix
++++ b/pkgs/development/libraries/libunique/default.nix
+@@ -9,6 +9,11 @@ stdenv.mkDerivation rec {
+     sha256 = "1fsgvmncd9caw552lyfg8swmsd6bh4ijjsph69bwacwfxwf09j75";
+   };
+ 
++  # Don't make deprecated usages hard errors
++  prePatch = ''
++    substituteInPlace configure --replace "-Werror" "";
++  '';
++
+   # glib-2.62 deprecations
+   NIX_CFLAGS_COMPILE = "-DGLIB_DISABLE_DEPRECATION_WARNINGS";
+ 
+@@ -23,9 +28,6 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ glib gtk2 dbus-glib ];
+ 
+-  # Don't make deprecated usages hard errors
+-  preBuild = ''substituteInPlace unique/dbus/Makefile --replace -Werror ""'';
+-
+   doCheck = true;
+ 
+   meta = {
