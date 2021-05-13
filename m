@@ -1,77 +1,120 @@
 From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] pythonPackages.chiabip158: init at 1.0
-Date: Thu, 13 May 2021 20:14:50 +0000
-Message-ID: <122883.patch.19b3863ba70a@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] pythonPackages.keyrings-cryptfile: init at 1.3.4
+Date: Thu, 13 May 2021 20:14:51 +0000
+Message-ID: <122883.patch.d4fdd9a19cf1@nixpkgs.nixlore.dev>
 In-Reply-To: <122883@nixpkgs.nixlore.dev>
 References: <122883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/19b3863ba70a2b17d176b271b1342751835f880a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/d4fdd9a19cf149ea4009bb344f4100930ad39ff1
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/chiabip158/default.nix     | 38 +++++++++++++++++++
+ .../keyrings-cryptfile/default.nix            | 59 +++++++++++++++++++
+ .../keyrings-cryptfile/fix-testsuite.patch    | 14 +++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/chiabip158/default.nix
+ 3 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/python-modules/keyrings-cryptfile/default.nix
+ create mode 100644 pkgs/development/python-modules/keyrings-cryptfile/fix-testsuite.patch
 
-diff --git a/pkgs/development/python-modules/chiabip158/default.nix b/pkgs/development/python-modules/chiabip158/default.nix
+diff --git a/pkgs/development/python-modules/keyrings-cryptfile/default.nix b/pkgs/development/python-modules/keyrings-cryptfile/default.nix
 new file mode 100644
-index 000000000000..f2c309593610
+index 000000000000..7f2cacea6294
 --- /dev/null
-+++ b/pkgs/development/python-modules/chiabip158/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/keyrings-cryptfile/default.nix
+@@ -0,0 +1,59 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, cmake
-+, pybind11
-+, pythonOlder
++, fetchpatch
++, argon2_cffi
++, keyring
++, pycryptodome
 +, pytestCheckHook
-+, setuptools-scm
++, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "chiabip158";
-+  version = "1.0";
-+  disabled = pythonOlder "3.7";
++  pname = "keyrings.cryptfile";
++  # NOTE: newer releases are bugged/incompatible
++  # https://github.com/frispete/keyrings.cryptfile/issues/15
++  version = "1.3.4";
++  disabled = pythonOlder "3.5";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-dG6A4n30uPswQWY/Wmi75HK4ZMCDNr9Lt05FRWEPYV8=";
++    sha256 = "sha256-jW+cKMm+xef8C+fl0CGe+6SEkYBHDjFX2/kLCZ62j6c=";
 +  };
 +
-+  nativeBuildInputs = [ cmake setuptools-scm ];
++  patches = [
++    # upstream setup.cfg has an option that is not supported
++    ./fix-testsuite.patch
++    # change of API in keyrings.testing
++    (fetchpatch {
++      url = "https://github.com/frispete/keyrings.cryptfile/commit/6fb9e45f559b8b69f7a0a519c0bece6324471d79.patch";
++      sha256 = "sha256-1878pMO9Ed1zs1pl+7gMjwx77HbDHdE1CryN8TPfPdU=";
++    })
++  ];
 +
-+  buildInputs = [ pybind11 ];
++  propagatedBuildInputs = [
++    argon2_cffi
++    keyring
++    pycryptodome
++  ];
++
++  pythonImportsCheck = [
++    "keyrings.cryptfile"
++  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
 +  ];
 +
-+  # CMake needs to be run by setuptools rather than by its hook
-+  dontConfigure = true;
++  disabledTests = [
++    "test_set_properties"
++    "UncryptedFileKeyringTestCase"
++  ];
 +
 +  meta = with lib; {
-+    description = "Chia's implementation of BIP 158";
-+    homepage = "https://www.chia.net/";
-+    license = licenses.asl20;
++    description = "Encrypted file keyring backend";
++    homepage = "https://github.com/frispete/keyrings.cryptfile";
++    license = licenses.mit;
 +    maintainers = teams.chia.members;
 +  };
 +}
+diff --git a/pkgs/development/python-modules/keyrings-cryptfile/fix-testsuite.patch b/pkgs/development/python-modules/keyrings-cryptfile/fix-testsuite.patch
+new file mode 100644
+index 000000000000..8e32a64e5292
+--- /dev/null
++++ b/pkgs/development/python-modules/keyrings-cryptfile/fix-testsuite.patch
+@@ -0,0 +1,14 @@
++diff --git a/setup.cfg b/setup.cfg
++index ec7eb30..7ffd831 100644
++--- a/setup.cfg
+++++ b/setup.cfg
++@@ -5,9 +5,6 @@ dists = clean --all sdist bdist_wheel
++ [wheel]
++ universal = 1
++ 
++-[tool:pytest]
++-addopts = -s --cov=keyrings/cryptfile
++-
++ [egg_info]
++ tag_build = 
++ tag_date = 0
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 25bc1d8eeea5..a5dfeb101184 100644
+index a5dfeb101184..79779fa9f1df 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1345,6 +1345,8 @@ in {
+@@ -3661,6 +3661,8 @@ in {
  
-   chevron = callPackage ../development/python-modules/chevron { };
+   keyring = callPackage ../development/python-modules/keyring { };
  
-+  chiabip158 = callPackage ../development/python-modules/chiabip158 { };
++  keyrings-cryptfile = callPackage ../development/python-modules/keyrings-cryptfile { };
 +
-   chiapos = callPackage ../development/python-modules/chiapos { };
+   keyrings-alt = callPackage ../development/python-modules/keyrings-alt { };
  
-   chiavdf = callPackage ../development/python-modules/chiavdf { };
+   keystone-engine = callPackage ../development/python-modules/keystone-engine { };
