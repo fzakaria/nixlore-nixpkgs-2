@@ -1,32 +1,46 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ackee: init at 3.1.1
-Date: Thu, 13 May 2021 12:21:40 +0000
-Message-ID: <122822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ackee: init at 3.1.1
+Date: Thu, 13 May 2021 12:21:41 +0000
+Message-ID: <122822.patch.c86a9a31d34d@nixpkgs.nixlore.dev>
+In-Reply-To: <122822@nixpkgs.nixlore.dev>
+References: <122822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122822/commits/c86a9a31d34d20376eb25d8a340a0d12a88bf8bc
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Ackee is a self-hosted, Node.js based analytics tool for those who care about privacy: https://github.com/electerious/Ackee
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122822
-base-commit: e92eccaa2a02d367df8d3563e661bc3742b3dc8c
+ .../from_md/release-notes/rl-2111.section.xml |    8 +
+ .../manual/release-notes/rl-2111.section.md   |    2 +
+ nixos/modules/module-list.nix                 |    1 +
+ nixos/modules/services/web-apps/ackee.nix     |  133 +
+ nixos/tests/ackee.nix                         |   55 +
+ nixos/tests/all-tests.nix                     |    1 +
+ pkgs/servers/web-apps/ackee/default.nix       |   72 +
+ pkgs/servers/web-apps/ackee/package.json      |  114 +
+ pkgs/servers/web-apps/ackee/yarn.nix          | 8949 +++++++++++++++++
+ pkgs/top-level/all-packages.nix               |    2 +
+ 10 files changed, 9337 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/ackee.nix
+ create mode 100644 nixos/tests/ackee.nix
+ create mode 100644 pkgs/servers/web-apps/ackee/default.nix
+ create mode 100644 pkgs/servers/web-apps/ackee/package.json
+ create mode 100644 pkgs/servers/web-apps/ackee/yarn.nix
+
+[nixlore: this patch is 374609 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+diff --git a/nixos/modules/services/web-apps/ackee.nix b/nixos/modules/services/web-apps/ackee.nix
+diff --git a/nixos/tests/ackee.nix b/nixos/tests/ackee.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+diff --git a/pkgs/servers/web-apps/ackee/default.nix b/pkgs/servers/web-apps/ackee/default.nix
+diff --git a/pkgs/servers/web-apps/ackee/package.json b/pkgs/servers/web-apps/ackee/package.json
+diff --git a/pkgs/servers/web-apps/ackee/yarn.nix b/pkgs/servers/web-apps/ackee/yarn.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/c86a9a31d34d20376eb25d8a340a0d12a88bf8bc.patch
