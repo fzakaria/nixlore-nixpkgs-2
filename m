@@ -1,19 +1,27 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zsh-powerlevel10k does not provide the p10k executable
-Date: Thu, 13 May 2021 18:06:11 +0000
-Message-ID: <122783.c840734038@nixpkgs.nixlore.dev>
-In-Reply-To: <122783@nixpkgs.nixlore.dev>
-References: <122783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsh: 4.5.0 -> 4.6.0
+Date: Thu, 13 May 2021 18:07:27 +0000
+Message-ID: <122745.rc632002787@nixpkgs.nixlore.dev>
+In-Reply-To: <122745.rc631404172@nixpkgs.nixlore.dev>
+References: <122745@nixpkgs.nixlore.dev> <122745.rc631404172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122783#issuecomment-840734038
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122745#discussion_r632002787
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the p10k script to be available you need to source the theme like this:
-```shell
-nix-build -A zsh-powerlevel10k
-source result/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
-```
+> diff --git a/pkgs/development/python-modules/tlsh/default.nix b/pkgs/development/python-modules/tlsh/default.nix
+> @@ -6,13 +6,13 @@
+> [...]
+> +  version = "4.6.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "trendmicro";
+>      repo = "tlsh";
+> -    rev = "f2bb7a97cfb0f9418a750ba92c182d1091e6c159";
+> -    sha256 = "1kxfhdwqjd4pjdlr1gjh2am8mxpaqmfq7rrxkjfi0mbisl1krkwb";
+> +    rev = "b2ff80316a66bbb6f4560df12bdf5d00461f491f";
+
+I didn't do this on purpose, because the tlsh authors sometimes forget to tag their versions.
