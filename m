@@ -1,20 +1,15 @@
-From: "NULLx76" <NULLx76@users.noreply.github.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat: 0.18.0 -> 0.18.1
-Date: Thu, 13 May 2021 14:36:16 +0000
-Message-ID: <122835.r658970597@nixpkgs.nixlore.dev>
-In-Reply-To: <122835@nixpkgs.nixlore.dev>
-References: <122835@nixpkgs.nixlore.dev>
+Subject: Re: New Package Request: ArchiveBox
+Date: Thu, 13 May 2021 14:38:16 +0000
+Message-ID: <122793.c840605852@nixpkgs.nixlore.dev>
+In-Reply-To: <122793@nixpkgs.nixlore.dev>
+References: <122793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122835#pullrequestreview-658970597
-X-GitHub-Login: NULLx76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122793#issuecomment-840605852
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and runs sucessfully, diff seems trivial.
-![image](https://user-images.githubusercontent.com/1809198/118141088-4decc500-b409-11eb-84a7-1a9c9b746812.png)
-
-Reviewed-by: NULLx76 <NULLx76@users.noreply.github.com>
+@pirate I am volunteering to do it. I have made a WIP version and one thing complicates the packaging process a bit – your django version requirement. Will things break if we supply django `3.2` (instead of django `<3.2,>=3.1.3`)?
