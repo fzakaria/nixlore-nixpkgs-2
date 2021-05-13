@@ -1,39 +1,22 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdeconnect: fix empty buttons
-Date: Thu, 13 May 2021 16:35:37 +0000
-Message-ID: <122859.patch.223d3c0cf58c@nixpkgs.nixlore.dev>
-In-Reply-To: <122859@nixpkgs.nixlore.dev>
-References: <122859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [20.09] Kernels 2021-05-13
+Date: Thu, 13 May 2021 16:36:39 +0000
+Message-ID: <122860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122859/commits/223d3c0cf58cbf81879792cc60c7e70b36a6504f
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122860
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/kdeconnect-kde.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/kde/kdeconnect-kde.nix b/pkgs/applications/kde/kdeconnect-kde.nix
-index 8c7b2b635c09..c2b465303b56 100644
---- a/pkgs/applications/kde/kdeconnect-kde.nix
-+++ b/pkgs/applications/kde/kdeconnect-kde.nix
-@@ -22,6 +22,7 @@
- , qtgraphicaleffects
- , qtmultimedia
- , qtx11extras
-+, breeze-icons
- , sshfs
- }:
- 
-@@ -47,6 +48,8 @@ mkDerivation {
-     qtgraphicaleffects
-     qtmultimedia
-     qtx11extras
-+    # otherwise buttons are blank on non-kde
-+    breeze-icons
-   ];
- 
-   nativeBuildInputs = [ extra-cmake-modules kdoctools makeWrapper ];
+Backport #122785
+###### Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122860
+base-commit: c85e2a478c26cfd77d1445169e51475afe9cc7cd
