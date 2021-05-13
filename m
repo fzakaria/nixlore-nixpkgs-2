@@ -1,53 +1,38 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "Reed" <mrnitsuj1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] bacon: fix darwin build
-Date: Thu, 13 May 2021 20:14:32 +0000
-Message-ID: <122883.patch.b40b6620a01e@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] r2mod_cli: 1.0.7 -> 1.2.0
+Date: Thu, 13 May 2021 20:14:33 +0000
+Message-ID: <122883.patch.029d53dbf938@nixpkgs.nixlore.dev>
 In-Reply-To: <122883@nixpkgs.nixlore.dev>
 References: <122883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/b40b6620a01e4bd33983f62238d9a6f54b90f50c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/029d53dbf938192adadf4bfd75032775441ee1cb
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/bacon/default.nix | 4 +++-
- pkgs/top-level/all-packages.nix          | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ pkgs/games/r2mod_cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/bacon/default.nix b/pkgs/development/tools/bacon/default.nix
-index 3a7e7e7ef66d..1cf066e6b494 100644
---- a/pkgs/development/tools/bacon/default.nix
-+++ b/pkgs/development/tools/bacon/default.nix
-@@ -1,4 +1,4 @@
--{ lib, rustPlatform, fetchFromGitHub }:
-+{ lib, stdenv, rustPlatform, fetchFromGitHub, CoreServices }:
+diff --git a/pkgs/games/r2mod_cli/default.nix b/pkgs/games/r2mod_cli/default.nix
+index 6a7d12eadb16..169385576ac5 100644
+--- a/pkgs/games/r2mod_cli/default.nix
++++ b/pkgs/games/r2mod_cli/default.nix
+@@ -8,13 +8,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "bacon";
-@@ -13,6 +13,8 @@ rustPlatform.buildRustPackage rec {
+ stdenv.mkDerivation rec {
+   pname = "r2mod_cli";
+-  version = "1.0.7";
++  version = "1.2.0";
  
-   cargoSha256 = "1pii5ajl3xgylrm20pkwbd1lk7gv0pshl1cxjfna0l63q56v7f21";
- 
-+  buildInputs = lib.optional stdenv.isDarwin CoreServices;
-+
-   meta = with lib; {
-     description = "Background rust code checker";
-     homepage = "https://github.com/Canop/bacon";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b6dae0679f8b..39f0ca4478e4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3238,7 +3238,9 @@ in
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation IOKit;
+   src = fetchFromGitHub {
+     owner = "Foldex";
+     repo = "r2mod_cli";
+     rev = "v${version}";
+-    sha256 = "13n2y9gsgb8hnr64y083x9c90j3b4awcmdn81mqmwcydpby3q848";
++    sha256 = "sha256-VNqdVDBR6+eNOeUthPXLfz+0VoaNfSj4f04HLvjg6/0=";
    };
  
--  bacon = callPackage ../development/tools/bacon { };
-+  bacon = callPackage ../development/tools/bacon {
-+    inherit (darwin.apple_sdk.frameworks) CoreServices;
-+  };
- 
-   bareos = callPackage ../tools/backup/bareos { };
- 
+   buildInputs = [ bashInteractive ];
