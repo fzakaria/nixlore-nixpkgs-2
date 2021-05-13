@@ -1,136 +1,67 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.cirq-core: init at 0.11.0
-Date: Thu, 13 May 2021 20:15:12 +0000
-Message-ID: <122883.patch.3b56b0d384b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.cirq-google: init at 0.11.0
+Date: Thu, 13 May 2021 20:15:13 +0000
+Message-ID: <122883.patch.1018fa91f6fb@nixpkgs.nixlore.dev>
 In-Reply-To: <122883@nixpkgs.nixlore.dev>
 References: <122883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/3b56b0d384b5c7a07118326d1c8821c1454a5b7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/1018fa91f6fba6525b05b6c0d8e91cafb840de89
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cirq-core/default.nix      | 98 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 100 insertions(+)
- create mode 100644 pkgs/development/python-modules/cirq-core/default.nix
+ .../python-modules/cirq-google/default.nix    | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cirq-google/default.nix
 
-diff --git a/pkgs/development/python-modules/cirq-core/default.nix b/pkgs/development/python-modules/cirq-core/default.nix
+diff --git a/pkgs/development/python-modules/cirq-google/default.nix b/pkgs/development/python-modules/cirq-google/default.nix
 new file mode 100644
-index 000000000000..54e2fa1954df
+index 000000000000..8692aef4b678
 --- /dev/null
-+++ b/pkgs/development/python-modules/cirq-core/default.nix
-@@ -0,0 +1,98 @@
-+{ stdenv
-+, lib
++++ b/pkgs/development/python-modules/cirq-google/default.nix
+@@ -0,0 +1,29 @@
++{ lib
 +, buildPythonPackage
 +, pythonOlder
-+, fetchFromGitHub
-+, matplotlib
-+, networkx
-+, numpy
-+, pandas
-+, requests
-+, scipy
-+, sortedcontainers
-+, sympy
-+, tqdm
-+, typing-extensions
-+  # Contrib requirements
-+, withContribRequires ? false
-+, autoray ? null
-+, opt-einsum
-+, ply
-+, pylatex ? null
-+, pyquil ? null
-+, quimb ? null
-+  # test inputs
++, cirq-core
++, google-api-core
++, protobuf
++# test inputs
 +, pytestCheckHook
 +, freezegun
-+, pytest-asyncio
 +}:
++
 +buildPythonPackage rec {
-+  pname = "cirq-core";
-+  version = "0.11.0";
-+
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "quantumlib";
-+    repo = "cirq";
-+    rev = "v${version}";
-+    hash = "sha256-JaKTGnkYhzIFb35SGaho8DRupoT0JFYKA5+rJEq4oXw=";
-+  };
++  pname = "cirq-google";
++  inherit (cirq-core) version src meta;
 +
 +  sourceRoot = "source/${pname}";
 +
 +  postPatch = ''
-+    substituteInPlace requirements.txt \
-+      --replace "matplotlib~=3.0" "matplotlib" \
-+      --replace "networkx~=2.4" "networkx" \
-+      --replace "numpy~=1.16" "numpy" \
-+      --replace "requests~=2.18" "requests"
++    substituteInPlace requirements.txt --replace "protobuf~=3.13.0" "protobuf"
 +  '';
 +
 +  propagatedBuildInputs = [
-+    matplotlib
-+    networkx
-+    numpy
-+    pandas
-+    requests
-+    scipy
-+    sortedcontainers
-+    sympy
-+    tqdm
-+    typing-extensions
-+  ] ++ lib.optionals withContribRequires [
-+    autoray
-+    opt-einsum
-+    ply
-+    pylatex
-+    pyquil
-+    quimb
++    cirq-core
++    google-api-core
++    protobuf
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+    freezegun
-+  ];
-+
-+  pytestFlagsArray = lib.optionals (!withContribRequires) [
-+    # requires external (unpackaged) libraries, so untested.
-+    "--ignore=cirq/contrib/"
-+  ];
-+  disabledTests = [
-+    "test_metadata_search_path" # tries to import flynt, which isn't in Nixpkgs
-+    "test_benchmark_2q_xeb_fidelities" # fails due pandas MultiIndex. Maybe issue with pandas version in nix?
-+  ] ++ lib.optionals stdenv.hostPlatform.isAarch64 [
-+    # Seem to fail due to math issues on aarch64?
-+    "expectation_from_wavefunction"
-+    "test_single_qubit_op_to_framed_phase_form_output_on_example_case"
-+  ];
-+
-+  meta = with lib; {
-+    description = "A framework for creating, editing, and invoking Noisy Intermediate Scale Quantum (NISQ) circuits.";
-+    homepage = "https://github.com/quantumlib/cirq";
-+    changelog = "https://github.com/quantumlib/Cirq/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ drewrisinger ];
-+  };
++  checkInputs = [ pytestCheckHook freezegun ];
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6db0f528b1fe..368897ae7651 100644
+index 368897ae7651..58a6d6e49f9c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1361,6 +1361,8 @@ in {
+@@ -1363,6 +1363,8 @@ in {
  
-   cirq = callPackage ../development/python-modules/cirq { };
+   cirq-core = callPackage ../development/python-modules/cirq-core { };
  
-+  cirq-core = callPackage ../development/python-modules/cirq-core { };
++  cirq-google = callPackage ../development/python-modules/cirq-google { };
 +
    ciscomobilityexpress = callPackage ../development/python-modules/ciscomobilityexpress { };
  
