@@ -1,42 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "nivadis" <nivadis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xarchiver: 0.5.4.14 -> 0.5.4.17
-Date: Thu, 13 May 2021 17:59:35 +0000
-Message-ID: <122848.c840730048@nixpkgs.nixlore.dev>
-In-Reply-To: <122848@nixpkgs.nixlore.dev>
-References: <122848@nixpkgs.nixlore.dev>
+Subject: nextcloud: nginx: why use of expires 1m?
+Date: Thu, 13 May 2021 18:02:15 +0000
+Message-ID: <122872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122848#issuecomment-840730048
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122872
+X-GitHub-Login: nivadis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122848` at 681f2c26 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+nextcloud default nginx config did not include the ``expires`` config
+see: https://docs.nextcloud.com/server/latest/admin_manual/installation/nginx.html
+but expires is set in nextcloud.nix#L703
+https://github.com/NixOS/nixpkgs/blob/9abe4174c776625539ffa4c21477e7cf090bb587/nixos/modules/services/web-apps/nextcloud.nix#L703
 
-  1 package built successfully:
+**Expected behavior**
+no expires, the cache option causes problems with the usage of Deck
 
-- xarchiver
-
-  2 suggestions:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/archivers/xarchiver/default.nix:27:5:
-```
-   |
-27 |     license = lib.licenses.gpl2;
-   |     ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-intltool is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/tools/archivers/xarchiver/default.nix:16:3:
-```
-   |
-16 |   buildInputs = [ gtk3 intltool libxslt ];
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/122872
