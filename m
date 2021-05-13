@@ -1,23 +1,15 @@
-From: "nivadis" <nivadis@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nextcloud: nginx: why use of expires 1m?
-Date: Thu, 13 May 2021 18:02:15 +0000
-Message-ID: <122872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scikitlearn: disable flaky test
+Date: Thu, 13 May 2021 18:02:30 +0000
+Message-ID: <122687.c840731883@nixpkgs.nixlore.dev>
+In-Reply-To: <122687@nixpkgs.nixlore.dev>
+References: <122687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122872
-X-GitHub-Login: nivadis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122687#issuecomment-840731883
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-nextcloud default nginx config did not include the ``expires`` config
-see: https://docs.nextcloud.com/server/latest/admin_manual/installation/nginx.html
-but expires is set in nextcloud.nix#L703
-https://github.com/NixOS/nixpkgs/blob/9abe4174c776625539ffa4c21477e7cf090bb587/nixos/modules/services/web-apps/nextcloud.nix#L703
-
-**Expected behavior**
-no expires, the cache option causes problems with the usage of Deck
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/122872
+As long as the majority of the test suite is ran, I'm fine with opt-ing out of a few tests which may not play nicely with all hardware or sandbox'd environments.
