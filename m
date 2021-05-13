@@ -1,27 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Ansible 2.10
-Date: Thu, 13 May 2021 18:09:03 +0000
-Message-ID: <122670.rc632003703@nixpkgs.nixlore.dev>
-In-Reply-To: <122670.patch.8e67cf53e57e@nixpkgs.nixlore.dev>
-References: <122670@nixpkgs.nixlore.dev> <122670.patch.8e67cf53e57e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pwntools: Patch check for `gdb-multiarch`
+Date: Thu, 13 May 2021 18:09:11 +0000
+Message-ID: <122873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122670#discussion_r632003703
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122873
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ansible/collections.nix b/pkgs/development/python-modules/ansible/collections.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +    # ansible_collections/junipernetworks/junos/requirements.txt
-> +    jxmlease
-> +    ncclient
-> +    paramiko
-> +    scp
-> +    xmltodict
-> +  ] ++ lib.optionals (withNetbox) [
-> +    # ansible_collections/netbox/netbox/pyproject.toml
+###### Motivation for this change
 
-Added this missing comment, nothing else.
+Make `pwntools` and `gdb` work to debug non native binaries.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122873
+base-commit: f0442057410fd2df06170faf95fa5c6de250debc
