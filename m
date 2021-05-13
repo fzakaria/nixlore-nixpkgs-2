@@ -1,33 +1,38 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] volctl: 0.8.0 -> 0.8.2
-Date: Thu, 13 May 2021 16:29:29 +0000
-Message-ID: <122858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] volctl: 0.8.0 -> 0.8.2
+Date: Thu, 13 May 2021 16:29:30 +0000
+Message-ID: <122858.patch.82d153844693@nixpkgs.nixlore.dev>
+In-Reply-To: <122858@nixpkgs.nixlore.dev>
+References: <122858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122858/commits/82d15384469357d05f864cc5df3ee45fc7125346
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update package
-
-###### Things done
-Update version, hash, build and run locally
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122858
-base-commit: 7b056fe82d53a5ced0edc4ceebb181ae2bb3bdc5
+ pkgs/tools/audio/volctl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/audio/volctl/default.nix b/pkgs/tools/audio/volctl/default.nix
+index d05257f1d083..d764644bab1a 100644
+--- a/pkgs/tools/audio/volctl/default.nix
++++ b/pkgs/tools/audio/volctl/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "volctl";
+-  version = "0.8.0";
++  version = "0.8.2";
+ 
+   src = fetchFromGitHub {
+     owner = "buzz";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "02scfscf4mdrphzrd7cbwbhpig9bhvaws8qk4zc81z8vvf3mcfv2";
++    sha256 = "1cx27j83pz2qffnzb85fbl1x6pp3irv1kbw7g1hri7kaw6ky4xiz";
+   };
+ 
+   postPatch = ''
