@@ -1,19 +1,27 @@
-From: "hjones2199" <hjones2199@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siril: fix build with glib-2.68 dependency
-Date: Thu, 13 May 2021 18:27:58 +0000
-Message-ID: <122874.c840747062@nixpkgs.nixlore.dev>
-In-Reply-To: <122874@nixpkgs.nixlore.dev>
-References: <122874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Ansible 2.10
+Date: Thu, 13 May 2021 18:30:35 +0000
+Message-ID: <122670.rc632016886@nixpkgs.nixlore.dev>
+In-Reply-To: <122670.rc631987891@nixpkgs.nixlore.dev>
+References: <122670@nixpkgs.nixlore.dev> <122670.rc631987891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122874#issuecomment-840747062
-X-GitHub-Login: hjones2199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122670#discussion_r632016886
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/ansible/collections.nix b/pkgs/development/python-modules/ansible/collections.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +    paramiko
+> +    scp
+> +    xmltodict
+> +  ] ++ lib.optionals (withNetbox) [
+> +    pynetbox
+> +  ]);
+> +
+> +  dontStrip = true;
 
-  1 package built:
-
-- siril
+oh, do you mind adding that as a comment? otherwise someone might try removing it
