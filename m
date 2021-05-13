@@ -1,45 +1,31 @@
-From: "David Guibert" <david.guibert@gmail.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python: restore subliminal in python3 set
-Date: Thu, 13 May 2021 16:22:37 +0000
-Message-ID: <122853.patch.6ee84d8df04d@nixpkgs.nixlore.dev>
-In-Reply-To: <122853@nixpkgs.nixlore.dev>
-References: <122853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reposurgeon: 3.44 -> 4.26
+Date: Thu, 13 May 2021 16:23:10 +0000
+Message-ID: <122854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122853/commits/6ee84d8df04d36774ef79663e38dc4b48cd4a207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122854
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/subliminal/default.nix | 2 +-
- pkgs/top-level/python-packages.nix                     | 2 ++
- 2 files changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/subliminal/default.nix b/pkgs/development/python-modules/subliminal/default.nix
-index 77ddb125a94b..3eef12fbfcdf 100644
---- a/pkgs/development/python-modules/subliminal/default.nix
-+++ b/pkgs/development/python-modules/subliminal/default.nix
-@@ -16,7 +16,7 @@
- , appdirs
- , rarfile
- , pytz
--, futures
-+, futures ? null
- , sympy
- , vcrpy
- , pytest
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c7d9f32ab6fa..7bea6e504c9f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7890,6 +7890,8 @@ in {
- 
-   subdownloader = callPackage ../development/python-modules/subdownloader { };
- 
-+  subliminal = callPackage ../development/python-modules/subliminal { };
-+
-   subunit = callPackage ../development/python-modules/subunit {
-     inherit (pkgs) subunit cppunit check;
-   };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122854
+base-commit: d706be982af01d39a22fdea6a6d3cfe067909d77
