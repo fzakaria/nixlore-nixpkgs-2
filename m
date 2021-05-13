@@ -1,34 +1,39 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdeconnect: fix empty buttons
-Date: Thu, 13 May 2021 16:35:36 +0000
-Message-ID: <122859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdeconnect: fix empty buttons
+Date: Thu, 13 May 2021 16:35:37 +0000
+Message-ID: <122859.patch.223d3c0cf58c@nixpkgs.nixlore.dev>
+In-Reply-To: <122859@nixpkgs.nixlore.dev>
+References: <122859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122859/commits/223d3c0cf58cbf81879792cc60c7e70b36a6504f
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-on xfce at least, some buttons in kdeconnect are completely blank because of a missing icon theme.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122859
-base-commit: d21231534f4286217e7d1a0b7181b3aa064afb20
+ pkgs/applications/kde/kdeconnect-kde.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/kde/kdeconnect-kde.nix b/pkgs/applications/kde/kdeconnect-kde.nix
+index 8c7b2b635c09..c2b465303b56 100644
+--- a/pkgs/applications/kde/kdeconnect-kde.nix
++++ b/pkgs/applications/kde/kdeconnect-kde.nix
+@@ -22,6 +22,7 @@
+ , qtgraphicaleffects
+ , qtmultimedia
+ , qtx11extras
++, breeze-icons
+ , sshfs
+ }:
+ 
+@@ -47,6 +48,8 @@ mkDerivation {
+     qtgraphicaleffects
+     qtmultimedia
+     qtx11extras
++    # otherwise buttons are blank on non-kde
++    breeze-icons
+   ];
+ 
+   nativeBuildInputs = [ extra-cmake-modules kdoctools makeWrapper ];
