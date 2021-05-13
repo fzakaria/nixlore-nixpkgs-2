@@ -1,21 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "groodt" <groodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ErlangR24: init at 24.0
-Date: Thu, 13 May 2021 04:56:36 +0000
-Message-ID: <122723.c840297543@nixpkgs.nixlore.dev>
-In-Reply-To: <122723@nixpkgs.nixlore.dev>
-References: <122723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argo: 3.0.2 -> 3.0.3
+Date: Thu, 13 May 2021 05:05:14 +0000
+Message-ID: <122703.r658586156@nixpkgs.nixlore.dev>
+In-Reply-To: <122703@nixpkgs.nixlore.dev>
+References: <122703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122723#issuecomment-840297543
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122703#pullrequestreview-658586156
+X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks great, thanks for this!
+Approved.
 
-Running the nixpkgs-review on darwin.
+LGTM
 
-It looks good to me as far as I'm concerned!
-
-I definitely that in order to switch to the default version of erlang we should at least wait a couple of months.
+Reviewed-by: groodt <groodt@users.noreply.github.com>
