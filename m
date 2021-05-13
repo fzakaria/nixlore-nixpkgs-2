@@ -1,27 +1,33 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentrack: init at 2.3.13
-Date: Thu, 13 May 2021 13:25:07 +0000
-Message-ID: <122754.rc631807185@nixpkgs.nixlore.dev>
-In-Reply-To: <122754.rc631409512@nixpkgs.nixlore.dev>
-References: <122754@nixpkgs.nixlore.dev> <122754.rc631409512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaformatter: 1.3.4 -> 1.3.5
+Date: Thu, 13 May 2021 13:25:26 +0000
+Message-ID: <122829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122754#discussion_r631807185
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122829
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/opentrack/default.nix b/pkgs/applications/misc/opentrack/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +, qttools, opencv4, procps, eigen, libXdmcp, libevdev, wineFull, fetchzip
-> +, makeDesktopItem, fetchurl, copyDesktopItems }:
-> +
-> +let
-> +  version = "2.3.13";
-> +
-> +  aruco =
-> +    import ./aruco.nix { inherit lib stdenv cmake fetchFromGitHub opencv4; };
 
-Happy to apply the remaining suggestions, but I don't understand how this one can work. Could you please clarify?
+###### Motivation for this change
+Update luaformatter to latest version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122829
+base-commit: 5687a345be5806c3ba6fc3ca33b38525f28c905a
