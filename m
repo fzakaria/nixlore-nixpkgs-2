@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] corectrl: 1.1.2 -> 1.1.3
-Date: Thu, 13 May 2021 16:09:41 +0000
-Message-ID: <122849.patch.8d7ee2c40e9b@nixpkgs.nixlore.dev>
-In-Reply-To: <122849@nixpkgs.nixlore.dev>
-References: <122849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wallabag: 2.4.1 -> 2.4.2
+Date: Thu, 13 May 2021 16:11:50 +0000
+Message-ID: <122850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122849/commits/8d7ee2c40e9bc11bf59eb9c79aa43cac775c93f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122850
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/corectrl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/corectrl/default.nix b/pkgs/applications/misc/corectrl/default.nix
-index 5245d559d447..1e7455f3d309 100644
---- a/pkgs/applications/misc/corectrl/default.nix
-+++ b/pkgs/applications/misc/corectrl/default.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec{
-   pname = "corectrl";
--  version = "1.1.2";
-+  version = "1.1.3";
- 
-   src = fetchFromGitLab {
-     owner = "corectrl";
-     repo = "corectrl";
-     rev = "v${version}";
--    sha256 = "sha256-hKYZkKQOvNu2qDSOq1cjoiLwwOvEqdJfqGG5p3Vhkhs=";
-+    sha256 = "sha256-xRyc7FYzG8MnhQ8DjIUHYLeUZCZQdi4j1v1fG7F0+G8=";
-   };
- 
-   nativeBuildInputs = [
+###### Motivation for this change
+https://github.com/wallabag/wallabag/releases/tag/2.4.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122850
+base-commit: 4d8d99710540d1123ed398745d7b7d8d95c8b9d2
