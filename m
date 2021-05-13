@@ -1,42 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] davmail: 5.4.0 -> 5.5.1
-Date: Thu, 13 May 2021 18:11:55 +0000
-Message-ID: <122856.c840737437@nixpkgs.nixlore.dev>
-In-Reply-To: <122856@nixpkgs.nixlore.dev>
-References: <122856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-x11: 460.73.01 -> 460.80
+Date: Thu, 13 May 2021 18:13:18 +0000
+Message-ID: <122807.rc632006158@nixpkgs.nixlore.dev>
+In-Reply-To: <122807.patch.ad37d78d576b@nixpkgs.nixlore.dev>
+References: <122807@nixpkgs.nixlore.dev> <122807.patch.ad37d78d576b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122856#issuecomment-840737437
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122807#discussion_r632006158
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122856` at aae11f33 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+> @@ -19,8 +19,10 @@ rec {
+>    # Policy: use the highest stable version as the default (on our master).
+>    stable = if stdenv.hostPlatform.system == "x86_64-linux"
+>      then generic {
+> -      version = "460.73.01";
+> -      sha256_64bit = "120ymf59l6nipczszf82lrm2p4ihhqyv2pfwwfg9wy96vqcckc8i";
+> +      version = "460.80";
+> +      persistencedVersion = "460.73.01";
 
-  1 package built successfully:
-
-- davmail
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/networking/davmail/default.nix:15:3:
-```
-   |
-15 |   installPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/networking/davmail/default.nix:28:5:
-```
-   |
-28 |     license = licenses.gpl2;
-   |     ^
-```
+There were problems once building a different version of  passtrhough nvidia-settings https://github.com/NixOS/nixpkgs/pull/108795. We should test if this works.
