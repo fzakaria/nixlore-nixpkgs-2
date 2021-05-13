@@ -1,33 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cxxopts: fix darwin build
-Date: Thu, 13 May 2021 18:10:02 +0000
-Message-ID: <122800.rc632004268@nixpkgs.nixlore.dev>
-In-Reply-To: <122800.rc631796321@nixpkgs.nixlore.dev>
-References: <122800@nixpkgs.nixlore.dev> <122800.rc631796321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ebook2cw: fix darwin build
+Date: Thu, 13 May 2021 18:11:16 +0000
+Message-ID: <122801.rc632004982@nixpkgs.nixlore.dev>
+In-Reply-To: <122801.patch.ecd24eeb0c48@nixpkgs.nixlore.dev>
+References: <122801@nixpkgs.nixlore.dev> <122801.patch.ecd24eeb0c48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122800#discussion_r632004268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122801#discussion_r632004982
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cxxopts/default.nix b/pkgs/development/libraries/cxxopts/default.nix
-> @@ -17,11 +17,14 @@ stdenv.mkDerivation rec {
->  
->    doCheck = true;
->  
-> +  # Conflict on case-insensitive filesystems.
-> +  dontUseCmakeBuildDir = true;
+> diff --git a/pkgs/applications/radio/ebook2cw/Makefile.patch b/pkgs/applications/radio/ebook2cw/Makefile.patch
+> @@ -1,8 +1,29 @@
+> [...]
+>  +++ b/Makefile
+> -@@ -41,6 +41,7 @@ install:
+> +@@ -24,23 +24,24 @@ endif
+> + all: ebook2cw
+> + 
+> + ebook2cw: ebook2cw.c codetables.h
+> +-	gcc ebook2cw.c -pedantic -Wall -lm $(LDFLAGS) $(CFLAGS) -o ebook2cw
+> ++	$(CC) ebook2cw.c -pedantic -Wall -lm $(LDFLAGS) $(CFLAGS) -o ebook2cw
 
-```
-{
-  dontUseCmakeBuildDir = true;
-  preConfigure = ''
-    mkdir _build
-    cd _build
-    cmakeDir=..
-  '';
-}
-```
-That's essentially what the cmake hook does anyway. I think `dontUseCmakeBuildDir = true;` is fine. Shouldn't affect installation.... dependning on upstream's logic.
+do you mind upstreaming this if possible? doesn't seem to be a nix-specific patch
