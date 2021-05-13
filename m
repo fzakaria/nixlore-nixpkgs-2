@@ -1,17 +1,15 @@
-From: "earldouglas" <earldouglas@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtl_433: 20.11 -> 21.05
-Date: Thu, 13 May 2021 02:36:42 +0000
-Message-ID: <122780.r658537012@nixpkgs.nixlore.dev>
-In-Reply-To: <122780@nixpkgs.nixlore.dev>
-References: <122780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Kernels 2021-05-13
+Date: Thu, 13 May 2021 02:45:07 +0000
+Message-ID: <122785.c840248502@nixpkgs.nixlore.dev>
+In-Reply-To: <122785@nixpkgs.nixlore.dev>
+References: <122785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122780#pullrequestreview-658537012
-X-GitHub-Login: earldouglas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122785#issuecomment-840248502
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: earldouglas <earldouglas@users.noreply.github.com>
+I only use unstable, so I usually do not port updates to anything else.
