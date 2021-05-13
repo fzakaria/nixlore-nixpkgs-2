@@ -1,22 +1,29 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests/dendrite: init
-Date: Thu, 13 May 2021 17:00:29 +0000
-Message-ID: <121777.rc631960776@nixpkgs.nixlore.dev>
-In-Reply-To: <121777.rc631958170@nixpkgs.nixlore.dev>
-References: <121777@nixpkgs.nixlore.dev> <121777.rc631958170@nixpkgs.nixlore.dev>
+Date: Thu, 13 May 2021 17:00:44 +0000
+Message-ID: <121777.c840695430@nixpkgs.nixlore.dev>
+In-Reply-To: <121777@nixpkgs.nixlore.dev>
+References: <121777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121777#discussion_r631960776
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121777#issuecomment-840695430
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
-> @@ -13,6 +13,8 @@ buildGoModule rec {
->  
->    vendorSha256 = "1l1wydvi0yalas79cvhrqg563cvs57hg9rv6qnkw879r6smb2x1n";
->  
-> +  passthru.tests = nixosTests.dendrite;
+> How do I test the pastthru test?
 
-Is there a reason for this? The former pattern is very common in nixpkgs, and we aren't inheriting multiple tests.
+`nix-build -A dendrite.passthru.tests`
+
+
+
+> Will the passthru need to be special cased for darwin, as I'm not sure the test will work.
+
+No need to, ofborg only runs tests on Linux.
+
+
+
+> Re: hardening the module and adding a test, I'll do that in a separate PR.
+
+I'm strongly opposed to that. We either fix the module now or remove it from 21.05.
