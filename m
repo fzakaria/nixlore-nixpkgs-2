@@ -1,47 +1,42 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cxxopts: fix darwin build
-Date: Thu, 13 May 2021 07:35:37 +0000
-Message-ID: <122800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cxxopts: fix darwin build
+Date: Thu, 13 May 2021 07:35:38 +0000
+Message-ID: <122800.patch.21a0704abb0a@nixpkgs.nixlore.dev>
+In-Reply-To: <122800@nixpkgs.nixlore.dev>
+References: <122800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122800/commits/21a0704abb0a0694b46005710b2d97be3b8135cb
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Darwin Hydra failure: https://hydra.nixos.org/build/142025157/log
-
-I've been trying to fix the Darwin build, and the change here solves the immediate error from the log above, however it then fails with:
-
-```
-building
-build flags: -j8 -l8 SHELL=/nix/store/30njb8l701pwnm5ya749fh2cgyc2d70m-bash-4.4-p23/bin/bash
-[ 37%] Building CXX object src/CMakeFiles/example.dir/example.cpp.o
-error: unknown warning option '-Wsuggest-override'; did you mean '-Wshift-overflow'? [-Werror,-Wunknown-warning-option]
-```
-
-This appears to have been fixed upstream, but there is no new release. I'm hesitant to upgrade the unstable version used here, because it is linked to the version of ydotool, which is also Linux only. Cherry picking the change would also be a custom patch in this case. So we're stuck, hence I propose we flag it as Linux-only.
-
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Steven Pease <peasteven@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122800
-base-commit: 5548ff174ca661d6585f8838a9d1c72003daf603
+ pkgs/development/libraries/cxxopts/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/cxxopts/default.nix b/pkgs/development/libraries/cxxopts/default.nix
+index 1df570d7d290..855a9eef8ea0 100644
+--- a/pkgs/development/libraries/cxxopts/default.nix
++++ b/pkgs/development/libraries/cxxopts/default.nix
+@@ -12,11 +12,17 @@ stdenv.mkDerivation rec {
+   };
+ 
+   buildInputs = lib.optional enableUnicodeHelp [ icu.dev ];
+-  cmakeFlags = lib.optional enableUnicodeHelp [ "-DCXXOPTS_USE_UNICODE_HELP=TRUE" ];
++  cmakeFlags = [ "-DCXXOPTS_BUILD_EXAMPLES=OFF" ]
++    ++ lib.optional enableUnicodeHelp "-DCXXOPTS_USE_UNICODE_HELP=TRUE"
++    # Due to -Wsuggest-override, remove when cxxopts is updated
++    ++ lib.optional stdenv.isDarwin "-DCXXOPTS_ENABLE_WARNINGS=OFF";
+   nativeBuildInputs = [ cmake ] ++ lib.optional enableUnicodeHelp [ pkg-config ];
+ 
+   doCheck = true;
+ 
++  # Conflict on case-insensitive filesystems.
++  dontUseCmakeBuildDir = true;
++
+   meta = with lib; {
+     homepage = "https://github.com/jarro2783/cxxopts";
+     description = "Lightweight C++ GNU-style option parser library";
