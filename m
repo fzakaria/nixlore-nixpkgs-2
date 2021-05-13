@@ -1,35 +1,50 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] copper: 4.4 -> 4.5
-Date: Thu, 13 May 2021 15:00:40 +0000
-Message-ID: <122842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] copper: 4.4 -> 4.5
+Date: Thu, 13 May 2021 15:00:41 +0000
+Message-ID: <122842.patch.19c1af43b2d2@nixpkgs.nixlore.dev>
+In-Reply-To: <122842@nixpkgs.nixlore.dev>
+References: <122842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122842/commits/19c1af43b2d2da1097328fca665ca3e6b04983a4
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nix-cache.s3.amazonaws.com/log/qhk2m29qwx0pwwv4gydpkyq7ldciwjq0-copper-4.4.drv
-Once you fix the obvious error of looking for gcc in the makefile, it fails on darwin like this: https://gist.github.com/rmcgibbo/592646f3637232a57ae016d198e6006b
-So I marked it as broken on darwin
-ZHF: #122042
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122842
-base-commit: 1a0d37a68320d606fee390eeb5d3989a55e97910
+ pkgs/development/compilers/copper/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/copper/default.nix b/pkgs/development/compilers/copper/default.nix
+index dd6af73547af..83785586eaf5 100644
+--- a/pkgs/development/compilers/copper/default.nix
++++ b/pkgs/development/compilers/copper/default.nix
+@@ -4,15 +4,17 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "copper";
+-  version = "4.4";
++  version = "4.5";
++
+   src = fetchurl {
+     url = "https://tibleiz.net/download/copper-${version}-src.tar.gz";
+-    sha256 = "1nf0bw143rjhd019yms3k6k531rahl8anidwh6bif0gm7cngfwfw";
++    sha256 = "133xavmpi8si9pybx57knpx7wvx59bpr7gvr8gwilcn9gs5g7yhj";
+   };
+   buildInputs = [
+     libffi
+   ];
+   postPatch = ''
++    substituteInPlace Makefile --replace "CC=gcc" "CC?=gcc"
+     substituteInPlace Makefile --replace "-s scripts/" "scripts/"
+     patchShebangs .
+   '';
+@@ -27,6 +29,7 @@ stdenv.mkDerivation rec {
+     description = "Simple imperative language, statically typed with type inference and genericity";
+     homepage = "https://tibleiz.net/copper/";
+     license = licenses.bsd2;
++    broken = stdenv.isDarwin;
+     platforms = platforms.x86_64;
+   };
+ }
