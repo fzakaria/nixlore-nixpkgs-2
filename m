@@ -1,12 +1,12 @@
 From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/services/btrbk: Rename option for constistency
-Date: Thu, 13 May 2021 15:50:24 +0000
-Message-ID: <122847.patch.f8501b18916f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/modules: Custom type for nice level
+Date: Thu, 13 May 2021 15:50:25 +0000
+Message-ID: <122847.patch.d69c89ed4ebc@nixpkgs.nixlore.dev>
 In-Reply-To: <122847@nixpkgs.nixlore.dev>
 References: <122847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122847/commits/f8501b18916f2abc7818da781530ca663b7ce302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122847/commits/d69c89ed4ebcd86bff8deecf77a99cc2c64d86bd
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,72 +14,103 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Pamplemousse <xav.maso@gmail.com>
 ---
- .../doc/manual/from_md/release-notes/rl-2111.section.xml  | 7 +++++++
- nixos/doc/manual/release-notes/rl-2111.section.md         | 2 ++
- nixos/modules/services/backup/btrbk.nix                   | 8 ++++++--
- 3 files changed, 15 insertions(+), 2 deletions(-)
+ lib/types.nix                                             | 2 ++
+ nixos/modules/services/backup/btrbk.nix                   | 2 +-
+ nixos/modules/services/computing/foldingathome/client.nix | 2 +-
+ nixos/modules/services/misc/nix-daemon.nix                | 2 +-
+ nixos/modules/services/networking/bee.nix                 | 2 +-
+ nixos/modules/services/networking/freenet.nix             | 2 +-
+ nixos/modules/services/networking/icecream/daemon.nix     | 2 +-
+ 7 files changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index 0313f1d34519..295eb09817d8 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -756,6 +756,13 @@
-           this up.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The option <literal>services.btrbk.nice</literal> has been
-+          renamed to
-+          <link xlink:href="options.html#opt-services.btrbk.daemonNiceLevel">services.btrbk.daemonNiceLevel</link>.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           The option <literal>services.freenet.nice</literal> has been
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index 03b3c02d7943..b9f919344977 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -195,6 +195,8 @@ pt-services.clipcat.enable).
+diff --git a/lib/types.nix b/lib/types.nix
+index a0be2ff3a452..5767308313de 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -270,6 +270,8 @@ rec {
+         s32 = sign 32 4294967296;
+       };
  
- - The [services.syncoid.enable](options.html#opt-services.syncoid.enable) module now properly drops ZFS permissions after usage. Before it delegated permissions to whole pools instead of datasets and didn't clean up after execution. You can manually look this up for your pools by running `zfs allow your-pool-name` and use `zfs unallow syncoid your-pool-name` to clean this up.
- 
-+- The option `services.btrbk.nice` has been renamed to [services.btrbk.daemonNiceLevel](options.html#opt-services.btrbk.daemonNiceLevel).
++    niceness = types.ints.between (-20) 19;
 +
- - The option `services.freenet.nice` has been renamed to [services.freenet.daemonNiceLevel](options.html#opt-services.freenet.daemonNiceLevel).
+     # Alias of u16 for a port number
+     port = ints.u16;
  
- - The option `services.icecream.nice` has been renamed to [services.icecream.daemonNiceLevel](options.html#opt-services.icecream.daemonNiceLevel).
 diff --git a/nixos/modules/services/backup/btrbk.nix b/nixos/modules/services/backup/btrbk.nix
-index f262a5820063..13ddde9f9443 100644
+index 13ddde9f9443..e7c94942d6f5 100644
 --- a/nixos/modules/services/backup/btrbk.nix
 +++ b/nixos/modules/services/backup/btrbk.nix
-@@ -54,6 +54,10 @@ let
-     '';
- in
- {
-+  imports = [
-+    (mkRenamedOptionModule [ "services" "btrbk" "niceness" ] [ "services" "btrbk" "daemonNiceLevel" ])
-+  ];
-+
-   options = {
-     services.btrbk = {
-       extraPackages = mkOption {
-@@ -62,7 +66,7 @@ in
-         default = [ ];
-         example = literalExample "[ pkgs.xz ]";
+@@ -68,7 +68,7 @@ in
        };
--      niceness = mkOption {
-+      daemonNiceLevel = mkOption {
+       daemonNiceLevel = mkOption {
          description = "Niceness for local instances of btrbk. Also applies to remote ones connecting via ssh when positive.";
-         type = types.ints.between (-20) 19;
+-        type = types.ints.between (-20) 19;
++        type = types.niceness;
          default = 10;
-@@ -193,7 +197,7 @@ in
-               Group = "btrbk";
-               Type = "oneshot";
-               ExecStart = "${pkgs.btrbk}/bin/btrbk -c /etc/btrbk/${name}.conf run";
--              Nice = cfg.niceness;
-+              Nice = cfg.daemonNiceLevel;
-               IOSchedulingClass = cfg.ioSchedulingClass;
-               StateDirectory = "btrbk";
-             };
+       };
+       ioSchedulingClass = mkOption {
+diff --git a/nixos/modules/services/computing/foldingathome/client.nix b/nixos/modules/services/computing/foldingathome/client.nix
+index fbef6a04b16d..15c2848acf9a 100644
+--- a/nixos/modules/services/computing/foldingathome/client.nix
++++ b/nixos/modules/services/computing/foldingathome/client.nix
+@@ -50,7 +50,7 @@ in
+     };
+ 
+     daemonNiceLevel = mkOption {
+-      type = types.ints.between (-20) 19;
++      type = types.niceness;
+       default = 0;
+       description = ''
+         Daemon process priority for FAHClient.
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index 133e96da0ec8..da1898e311e9 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -176,7 +176,7 @@ in
+       };
+ 
+       daemonNiceLevel = mkOption {
+-        type = types.int;
++        type = types.niceness;
+         default = 0;
+         description = ''
+           Nix daemon process priority. This priority propagates to build processes.
+diff --git a/nixos/modules/services/networking/bee.nix b/nixos/modules/services/networking/bee.nix
+index 8a77ce23ab4d..473fced9f0a8 100644
+--- a/nixos/modules/services/networking/bee.nix
++++ b/nixos/modules/services/networking/bee.nix
+@@ -35,7 +35,7 @@ in {
+       };
+ 
+       daemonNiceLevel = mkOption {
+-        type = types.int;
++        type = types.niceness;
+         default = 0;
+         description = ''
+           Daemon process priority for bee.
+diff --git a/nixos/modules/services/networking/freenet.nix b/nixos/modules/services/networking/freenet.nix
+index cc845efacb11..5225ec0a4b3d 100644
+--- a/nixos/modules/services/networking/freenet.nix
++++ b/nixos/modules/services/networking/freenet.nix
+@@ -29,7 +29,7 @@ in
+       };
+ 
+       daemonNiceLevel = mkOption {
+-        type = types.int;
++        type = types.niceness;
+         default = 10;
+         description = "Set the nice level for the Freenet daemon";
+       };
+diff --git a/nixos/modules/services/networking/icecream/daemon.nix b/nixos/modules/services/networking/icecream/daemon.nix
+index f948d6b9ca2d..84961a902b5a 100644
+--- a/nixos/modules/services/networking/icecream/daemon.nix
++++ b/nixos/modules/services/networking/icecream/daemon.nix
+@@ -76,7 +76,7 @@ in {
+       };
+ 
+       daemonNiceLevel = mkOption {
+-        type = types.int;
++        type = types.niceness;
+         default = 5;
+         description = ''
+           The level of niceness to use.
