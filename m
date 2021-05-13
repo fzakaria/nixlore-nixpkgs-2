@@ -1,28 +1,31 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmtpd-filter-rspamd: init at 0.1.7
-Date: Thu, 13 May 2021 13:40:02 +0000
-Message-ID: <122403.rc631817398@nixpkgs.nixlore.dev>
-In-Reply-To: <122403.rc631406550@nixpkgs.nixlore.dev>
-References: <122403@nixpkgs.nixlore.dev> <122403.rc631406550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-embed: 0.8.0 -> 0.10.1
+Date: Thu, 13 May 2021 14:03:34 +0000
+Message-ID: <122513.rc631834420@nixpkgs.nixlore.dev>
+In-Reply-To: <122513.rc631223842@nixpkgs.nixlore.dev>
+References: <122513@nixpkgs.nixlore.dev> <122513.rc631223842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122403#discussion_r631817398
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122513#discussion_r631834420
+X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/opensmtpd/filter-rspamd.nix b/pkgs/servers/mail/opensmtpd/filter-rspamd.nix
-> @@ -0,0 +1,21 @@
+> diff --git a/pkgs/development/tools/rust/cargo-embed/default.nix b/pkgs/development/tools/rust/cargo-embed/default.nix
+> @@ -1,22 +1,22 @@
 > [...]
-> +  };
-> +
-> +  vendorSha256 = "0wp87lziry8x4gd94qbqk1sd2admrbyh790kl75cn55nxmrpdldh";
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/poolpOrg/filter-rspamd";
-> +    description = "OpenSMTPD filter integration for the Rspamd daemon";
-> +    license = licenses.isc;
+> -    owner = "probe-rs";
+> -    repo = pname;
+> -    rev = "v${version}";
+> -    sha256 = "0klkgl7c42vhqxj6svw26lcr7rccq89bl17jn3p751x6281zvr35";
+> +  src = fetchCrate {
+> +    inherit pname version;
+> +    sha256 = "1s6qwsqrr9y7hdpn23k2vcic19j4zbwisbxyp8bi7qc68329hf44";
+>    };
 
-Who should I add?
-I'd prefer not to commit myself to maintaining this package (although, since I'm using it, if I do find an issue that affects me then I would do my best to fix it).
+> Anything can be uploaded to crates.io pretending to be the release.
+
+Can you explain what you mean? Crates.io is the main way people install cargo extensions, and crates.io releases are immutable. So I'm not sure what the problem is. I'd like to understand the issue better.
+
+Anyways, I made an issue upstream: https://github.com/probe-rs/cargo-embed/issues/219
