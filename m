@@ -1,34 +1,31 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nomad_0_12: 0.12.10 -> 0.12.12, nomad_1_0: 1.0.4 -> 1.0.5
-Date: Thu, 13 May 2021 18:51:51 +0000
-Message-ID: <122876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nomad_1_0: 1.0.4 -> 1.0.5
+Date: Thu, 13 May 2021 18:51:52 +0000
+Message-ID: <122876.patch.afb0c71d7e25@nixpkgs.nixlore.dev>
+In-Reply-To: <122876@nixpkgs.nixlore.dev>
+References: <122876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122876/commits/afb0c71d7e25ff91e991011d1a446d6d949ddc10
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Security releases. Should be backported to 20.09.
-```
-drivers/docker+exec+java: Disable CAP_NET_RAW linux capability by default to prevent ARP spoofing. CVE-2021-32575
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122876
-base-commit: 60f2af59385bb58b57df3e0df621dbb216fcd39e
+ pkgs/applications/networking/cluster/nomad/1.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/nomad/1.0.nix b/pkgs/applications/networking/cluster/nomad/1.0.nix
+index 99c43aeeee46..f4551d1e823c 100644
+--- a/pkgs/applications/networking/cluster/nomad/1.0.nix
++++ b/pkgs/applications/networking/cluster/nomad/1.0.nix
+@@ -6,6 +6,6 @@
+ 
+ callPackage ./generic.nix {
+   inherit buildGoPackage nvidia_x11 nvidiaGpuSupport;
+-  version = "1.0.4";
+-  sha256 = "0znaxz9mzbqb59p6rwa5h89m344m2ci39jsx8dfh1v5fc17r0fcq";
++  version = "1.0.5";
++  sha256 = "06l56fi4fhplvl8v0i88q18yh1hwwd12fngnrflb91janbyk6p4l";
+ }
