@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.9.10_=E2=86=92_2.9.12?=
-Date: Thu, 13 May 2021 22:05:42 +0000
-Message-ID: <122851.c840862324@nixpkgs.nixlore.dev>
-In-Reply-To: <122851@nixpkgs.nixlore.dev>
-References: <122851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets: unstable-2021-04-17 -> unstable-2021-05-13
+Date: Thu, 13 May 2021 22:05:47 +0000
+Message-ID: <122904.c840862347@nixpkgs.nixlore.dev>
+In-Reply-To: <122904@nixpkgs.nixlore.dev>
+References: <122904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122851#issuecomment-840862324
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122904#issuecomment-840862347
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With so little information available who knows how severe the security issues are.  By [this](https://blog.hartwork.org/posts/cve-2021-3541-parameter-laughs-fixed-in-libxml2-2-9-11/) I suspect it's just DoS via resource exhaustion by a malicious XML, which doesn't sound _that_ urgent to me.
+Result of `nixpkgs-review pr 122904` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- beets
+- beetsExternalPlugins.alternatives
+- beetsExternalPlugins.copyartifacts
+- beetsExternalPlugins.extrafiles
