@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: 10.5.8 -> 10.5.9
-Date: Sun, 09 May 2021 12:38:43 +0000
-Message-ID: <113971.closed.1620563923@nixpkgs.nixlore.dev>
-In-Reply-To: <113971@nixpkgs.nixlore.dev>
-References: <113971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems/parse: adjust isCompatible description
+Date: Thu, 13 May 2021 11:56:05 +0000
+Message-ID: <113982.c840508310@nixpkgs.nixlore.dev>
+In-Reply-To: <113982@nixpkgs.nixlore.dev>
+References: <113982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113971
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113982#issuecomment-840508310
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+pinging @jonringer
