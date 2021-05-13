@@ -1,15 +1,17 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "troydm" <troydm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/docker: ensure ipv4 forwarding is enabled
-Date: Thu, 13 May 2021 15:18:01 +0000
-Message-ID: <122099.c840632372@nixpkgs.nixlore.dev>
-In-Reply-To: <122099@nixpkgs.nixlore.dev>
-References: <122099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl8192eu: 20200620 -> 20210403, mark as broken for aarch64
+Date: Thu, 13 May 2021 15:18:13 +0000
+Message-ID: <122303.r659014740@nixpkgs.nixlore.dev>
+In-Reply-To: <122303@nixpkgs.nixlore.dev>
+References: <122303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122099#issuecomment-840632372
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122303#pullrequestreview-659014740
+X-GitHub-Login: troydm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure. https://github.com/NixOS/nixpkgs/pull/122810 is also a proposed fix that doesn't seems to have been linked.
+Approved.
+
+Reviewed-by: troydm <troydm@users.noreply.github.com>
