@@ -1,35 +1,74 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_libxml2:_2.9.10_=E2=86=92_2.9.12?=
-Date: Thu, 13 May 2021 16:12:54 +0000
-Message-ID: <122851@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_libxml2:_2.9.10_=E2=86=92_2.9.12?=
+Date: Thu, 13 May 2021 16:12:55 +0000
+Message-ID: <122851.patch.295889357fcb@nixpkgs.nixlore.dev>
+In-Reply-To: <122851@nixpkgs.nixlore.dev>
+References: <122851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122851/commits/295889357fcb68a13b137ffccb8150647f28ee91
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://mail.gnome.org/archives/xml/2021-May/msg00000.html
 
 CVE-2021-3541
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122851
-base-commit: 882b692c4f238df3a63140b891b54fd9a7d87a4f
+ .../development/libraries/libxml2/default.nix | 28 ++-----------------
+ 1 file changed, 3 insertions(+), 25 deletions(-)
+
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index 30a65e3a0a36..f436528e13cb 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, fetchpatch
++{ stdenv, lib, fetchurl
+ , zlib, xz, libintl, python, gettext, ncurses, findXMLCatalogs
+ , pythonSupport ? enableShared && stdenv.buildPlatform == stdenv.hostPlatform
+ , icuSupport ? false, icu ? null
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libxml2";
+-  version = "2.9.10";
++  version = "2.9.12";
+ 
+   src = fetchurl {
+     url = "http://xmlsoft.org/sources/${pname}-${version}.tar.gz";
+-    sha256 = "07xynh8hcxb2yb1fs051xrgszjvj37wnxvxgsj10rzmqzy9y3zma";
++    sha256 = "14hxwzmf5xqppx77z7i0ni9lpzg1a84dqpf8j8l1fvy570g6imn8";
+   };
+   patches = [
+     # Upstream bugs:
+@@ -27,28 +27,6 @@ stdenv.mkDerivation rec {
+     #   https://github.com/NixOS/nixpkgs/pull/63174
+     #   https://github.com/NixOS/nixpkgs/pull/72342
+     ./utf8-xmlErrorFuncHandler.patch
+-    (fetchpatch {
+-      name = "CVE-2019-20388.patch";
+-      url = "https://gitlab.gnome.org/GNOME/libxml2/commit/6088a74bcf7d0c42e24cff4594d804e1d3c9fbca.patch";
+-      sha256 = "070s7al2r2k92320h9cdfc2097jy4kk04d0disc98ddc165r80jl";
+-    })
+-    (fetchpatch {
+-      name = "CVE-2020-7595.patch";
+-      url = "https://gitlab.gnome.org/GNOME/libxml2/commit/0e1a49c8907645d2e155f0d89d4d9895ac5112b5.patch";
+-      sha256 = "0klvaxkzakkpyq0m44l9xrpn5kwaii194sqsivfm6zhnb9hhl15l";
+-    })
+-    (fetchpatch {
+-      name = "CVE-2020-24977.patch";
+-      url = "https://gitlab.gnome.org/GNOME/libxml2/commit/50f06b3efb638efb0abd95dc62dca05ae67882c2.patch";
+-      sha256 = "093f1ic5qfiq8nk9mc6b8p1qcs8m9hir3ardr6r5il4zi2dnjrj4";
+-    })
+-    # Fix compatibility with Python 3.9.
+-    # https://gitlab.gnome.org/GNOME/libxml2/-/issues/149
+-    (fetchpatch {
+-      name = "python39.patch";
+-      url = "https://gitlab.gnome.org/nwellnhof/libxml2/-/commit/e4fb36841800038c289997432ca547c9bfef9db1.patch";
+-      sha256 = "0h3vpy9fg3339b14qa64640ypp65z3hrrrmpjl8qm72srkp24ci5";
+-    })
+   ];
+ 
+   outputs = [ "bin" "dev" "out" "man" "doc" ]
