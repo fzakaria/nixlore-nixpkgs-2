@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cmakeWithQt4Gui: drop
-Date: Thu, 13 May 2021 18:05:21 +0000
-Message-ID: <122696.c840733564@nixpkgs.nixlore.dev>
-In-Reply-To: <122696@nixpkgs.nixlore.dev>
-References: <122696@nixpkgs.nixlore.dev>
+Subject: Re: zsh-powerlevel10k does not provide the p10k executable
+Date: Thu, 13 May 2021 18:06:11 +0000
+Message-ID: <122783.c840734038@nixpkgs.nixlore.dev>
+In-Reply-To: <122783@nixpkgs.nixlore.dev>
+References: <122783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122696#issuecomment-840733564
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122783#issuecomment-840734038
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-an issue from 4 years ago... >.>
+For the p10k script to be available you need to source the theme like this:
+```shell
+nix-build -A zsh-powerlevel10k
+source result/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
+```
