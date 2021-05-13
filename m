@@ -1,47 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kinnison" <kinnison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Ansible 2.10
-Date: Thu, 13 May 2021 22:38:55 +0000
-Message-ID: <122670.r659354831@nixpkgs.nixlore.dev>
-In-Reply-To: <122670@nixpkgs.nixlore.dev>
-References: <122670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Vscode extension updates
+Date: Thu, 13 May 2021 22:39:36 +0000
+Message-ID: <122913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122670#pullrequestreview-659354831
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122913
+X-GitHub-Login: kinnison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+As we approach the final release of 21.05 it would be good to keep vscode extensions as up-to-date as we can.  Especially the live-share extension whose compatibility might depend on being up-to-date between systems.  This change updates the live-share extension and further updates the python extension relative to the last PR I submitted.
 
-Result of nixpkgs-review pr 122670 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  25 packages built:
+###### Things done
 
-- ansible (ansible_2_10 ,python38Packages.ansible-base)
-- ansible-lint (python38Packages.ansible-lint)
-- ansible_2_9 (python38Packages.ansible)
-- kargo
-- python38Packages.ansible-collections
-- python38Packages.ansible-kernel
-- python38Packages.ansible-runner
-- python38Packages.jxmlease
-- python38Packages.pynetbox
-- python38Packages.pytest-ansible
-- python38Packages.pyxb
-- ttp (python38Packages.ttp)
-- python38Packages.yangson
-- python39Packages.ansible
-- python39Packages.ansible-base
-- python39Packages.ansible-collections
-- python39Packages.ansible-kernel
-- python39Packages.ansible-lint
-- python39Packages.ansible-runner
-- python39Packages.jxmlease
-- python39Packages.pynetbox
-- python39Packages.pytest-ansible
-- python39Packages.pyxb
-- python39Packages.ttp
-- python39Packages.yangson
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+  - `ms-python.python`: 692M -> 681M
+  - `ms-vsliveshare-vsliveshare`: 752M -> 752M
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+cc @lukegb
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122913
+base-commit: 79b32cae23a6de13b013567758886f76ce924dd6
