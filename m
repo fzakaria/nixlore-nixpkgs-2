@@ -1,15 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "blankimpression" <blankimpression@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.9.10_=E2=86=92_2.9.12?=
-Date: Thu, 13 May 2021 16:37:29 +0000
-Message-ID: <122851.c840681655@nixpkgs.nixlore.dev>
-In-Reply-To: <122851@nixpkgs.nixlore.dev>
-References: <122851@nixpkgs.nixlore.dev>
+Subject: Package request: lispPackages.mcclim
+Date: Thu, 13 May 2021 16:37:57 +0000
+Message-ID: <122861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122851#issuecomment-840681655
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122861
+X-GitHub-Login: blankimpression
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh right, I should've read that failure more closely. Looks like a python2-ism.
+**Project description**
+A common lisp toolkit for writing GUIs.
+> McCLIM is a FOSS implementation of the Common Lisp Interface Manager specification, a powerful toolkit for writing GUIs in Common Lisp. It is licensed under the GNU Library General Public License.
+
+**Metadata**
+
+* homepage URL: https://common-lisp.net/project/mcclim/
+* source URL: https://github.com/McCLIM/McCLIM
+* license: gpl2
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/122861
