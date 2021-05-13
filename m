@@ -1,17 +1,35 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] auditwheel: init at 4.0.0
-Date: Thu, 13 May 2021 08:21:47 +0000
-Message-ID: <122607.r658690076@nixpkgs.nixlore.dev>
-In-Reply-To: <122607@nixpkgs.nixlore.dev>
-References: <122607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvm*: patch to fix a test on older CPUs
+Date: Thu, 13 May 2021 08:53:25 +0000
+Message-ID: <122803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122607#pullrequestreview-658690076
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122803
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+- 10, 11, 12: use the upstream patch
+- 9: use Luke's patch as the upstream patch won't apply
 
-https://github.com/pypa/auditwheel/blob/28964eff2814bc1f4f8167cdf583f242165a328a/auditwheel/tools.py#L82
+###### Motivation for this change
+I recalled this when the old machine got back in Hydra :-)  but it won't hurt to fix this in any case.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122803
+base-commit: 5121d67a3c0fbd75559ec7201f25a9fd5071c7ea
