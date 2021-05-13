@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.9.10_=E2=86=92_2.9.12?=
-Date: Thu, 13 May 2021 21:46:24 +0000
-Message-ID: <122851.c840853693@nixpkgs.nixlore.dev>
-In-Reply-To: <122851@nixpkgs.nixlore.dev>
-References: <122851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/all-hardware: add sdcard support
+Date: Thu, 13 May 2021 21:47:14 +0000
+Message-ID: <122902.c840854074@nixpkgs.nixlore.dev>
+In-Reply-To: <122902@nixpkgs.nixlore.dev>
+References: <122902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122851#issuecomment-840853693
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122902#issuecomment-840854074
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Targeting master would prevent anyone who does not have strong remote builders/local machine from using it until hydra catches up. Also CI would probably be dead until that.
+Note that adding sdhci modules won't necessarily make it possible to boot from the SD card. The initial boot firmware from the computer (e.g. your UEFI, the "BIOS") needs to be able to. If it was able to get to stage-1, but failed to mount, then that will fix it.
