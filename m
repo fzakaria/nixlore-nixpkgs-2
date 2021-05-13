@@ -1,15 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RX 6700 XT not supported by amdgpu driver
-Date: Thu, 13 May 2021 19:36:40 +0000
-Message-ID: <122776.c840786123@nixpkgs.nixlore.dev>
-In-Reply-To: <122776@nixpkgs.nixlore.dev>
-References: <122776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyhaversion: 21.3.0 -> 21.5.0
+Date: Thu, 13 May 2021 19:37:55 +0000
+Message-ID: <122878.c840786799@nixpkgs.nixlore.dev>
+In-Reply-To: <122878@nixpkgs.nixlore.dev>
+References: <122878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122776#issuecomment-840786123
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122878#issuecomment-840786799
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, there's been a `nixos-unstable` and a `nixpkgs-unstable` release since then. Updating your flake.lock should fix the issue.
+Result of `nixpkgs-review pr 122878` at a857c949 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.pyhaversion
+- python39Packages.pyhaversion
+
+--------
+
+Result of `nixpkgs-review pr 122878` at a857c949 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.pyhaversion
+- python39Packages.pyhaversion
