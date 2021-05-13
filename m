@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.9.10_=E2=86=92_2.9.12?=
-Date: Thu, 13 May 2021 22:00:46 +0000
-Message-ID: <122851.c840859970@nixpkgs.nixlore.dev>
-In-Reply-To: <122851@nixpkgs.nixlore.dev>
-References: <122851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.brother: 1.0.0 -> 1.0.1
+Date: Thu, 13 May 2021 22:01:16 +0000
+Message-ID: <122890.c840860184@nixpkgs.nixlore.dev>
+In-Reply-To: <122890@nixpkgs.nixlore.dev>
+References: <122890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122851#issuecomment-840859970
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122890#issuecomment-840860184
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would also disrupt ZHF.  What I can imagine is squashing it into current staging-next (and thus delaying its merge a bit).  And there's 20.09 as well; IMHO that has even a little higher priority for security than master/unstable.
+Result of `nixpkgs-review pr 122890` at 1619bfd9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- home-assistant
+- python38Packages.brother
+- python39Packages.brother
+
+--------
+
+Result of `nixpkgs-review pr 122890` at 1619bfd9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant
+
+  2 packages built successfully:
+
+- python38Packages.brother
+- python39Packages.brother
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
