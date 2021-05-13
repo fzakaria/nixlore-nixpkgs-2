@@ -1,35 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gremlin-console: 3.4.10 -> 3.4.11
-Date: Thu, 13 May 2021 13:34:43 +0000
-Message-ID: <122831.patch.a6dcf427fed8@nixpkgs.nixlore.dev>
-In-Reply-To: <122831@nixpkgs.nixlore.dev>
-References: <122831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.hnix: unbreak
+Date: Thu, 13 May 2021 13:45:29 +0000
+Message-ID: <122706.c840571603@nixpkgs.nixlore.dev>
+In-Reply-To: <122706@nixpkgs.nixlore.dev>
+References: <122706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122831/commits/a6dcf427fed83ace24e1d3f529d9fa7923d9d18b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122706#issuecomment-840571603
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gremlin-console/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Not users using the hnix binary.
 
-diff --git a/pkgs/applications/misc/gremlin-console/default.nix b/pkgs/applications/misc/gremlin-console/default.nix
-index e6350dfb7cbc..b8fb85c8a133 100644
---- a/pkgs/applications/misc/gremlin-console/default.nix
-+++ b/pkgs/applications/misc/gremlin-console/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gremlin-console";
--  version = "3.4.10";
-+  version = "3.4.11";
-   src = fetchzip {
-     url = "http://www-eu.apache.org/dist/tinkerpop/${version}/apache-tinkerpop-gremlin-console-${version}-bin.zip";
--    sha256 = "sha256-4/EcVjIc+8OMkll8OxE5oXiqk+w9k1Nv9ld8N7oFFp0=";
-+    sha256 = "sha256-I9ZPAmYrSxkOpb9soq3hycx0HEBkyPcVWmBeTTr3zn0=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+But users who try to build a project that relies on two different libraries, where both use different semialign versions with nix.
+
+In general overrides are not an issue for leaf packages but tend to be problematic for packages which get used as libraries.
+
+After thinking about this I realize that the issue is not as big as I thought. a) when you develop on a project with cabal and install hnix and e.g. relude (with the different version) via your nix-shell cabal will still succeed in finding a working buildplin and b) even better, I think if you build a package with nix that takes relude and hnix as direct dependencies it will, I think, just build the package with the relude passed in via hnix and ignore the different relude passed in directly. It will only be a problem if you really try to combine two packages which have already been compiled with different relude or semialign versions.
