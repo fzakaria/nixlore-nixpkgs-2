@@ -1,40 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.adb-shell: 0.3.1 -> 0.3.2
-Date: Thu, 13 May 2021 21:32:56 +0000
-Message-ID: <122901.patch.8ca46c110121@nixpkgs.nixlore.dev>
-In-Reply-To: <122901@nixpkgs.nixlore.dev>
-References: <122901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/all-hardware: add sdcard support
+Date: Thu, 13 May 2021 21:33:52 +0000
+Message-ID: <122902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122901/commits/8ca46c110121e5b8055cf6789835ace9e528d757
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122902
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/adb-shell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+To allow users to install nixos through sd cards
 
-diff --git a/pkgs/development/python-modules/adb-shell/default.nix b/pkgs/development/python-modules/adb-shell/default.nix
-index 5377785ff25a..6cbbe7c5d802 100644
---- a/pkgs/development/python-modules/adb-shell/default.nix
-+++ b/pkgs/development/python-modules/adb-shell/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "adb-shell";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   disabled = !isPy3k;
- 
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "JeffLIrion";
-     repo = "adb_shell";
-     rev = "v${version}";
--    sha256 = "sha256-b+9ySme44TdIlVnF8AHBBGd8pkoeYG99wmDK/nyAreo=";
-+    sha256 = "sha256-+K4fV8dlRpOZC5B7cvkfPRVK/2OBkH9qOmAnOwsm7kQ=";
-   };
- 
-   propagatedBuildInputs = [
+cc @samueldr , does this make sense? Not super familiar with sd kernel modules
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122902
+base-commit: 1bea25be7ef4a8d80e6b1f2dd5a316c5561595f6
