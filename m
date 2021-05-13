@@ -1,38 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] retroarchBare: use ffmpeg instead of ffmpeg_3 (#123514)
-Date: Thu, 13 May 2021 20:14:34 +0000
-Message-ID: <122883.patch.da5310f82e24@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] ipinfo: 1.1.2 -> 1.1.4
+Date: Thu, 13 May 2021 20:14:35 +0000
+Message-ID: <122883.patch.6fd000522680@nixpkgs.nixlore.dev>
 In-Reply-To: <122883@nixpkgs.nixlore.dev>
 References: <122883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/da5310f82e24623655641f39467ee2c560fb4a27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883/commits/6fd00052268062c16f7d986c5f0e9a9fc80c3337
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/retroarch/default.nix | 4 ++--
+ pkgs/tools/networking/ipinfo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/emulators/retroarch/default.nix b/pkgs/misc/emulators/retroarch/default.nix
-index a6ada570a500..e6f1b4f1a785 100644
---- a/pkgs/misc/emulators/retroarch/default.nix
-+++ b/pkgs/misc/emulators/retroarch/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchFromGitHub, which, pkg-config, makeWrapper
--, ffmpeg_3, libGLU, libGL, freetype, libxml2, python3
-+, ffmpeg, libGLU, libGL, freetype, libxml2, python3
- , libobjc, AppKit, Foundation
- , alsaLib ? null
- , libdrm ? null
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config wayland ]
-                       ++ optional withVulkan makeWrapper;
+diff --git a/pkgs/tools/networking/ipinfo/default.nix b/pkgs/tools/networking/ipinfo/default.nix
+index 84dc5707cfa6..03c54f1ac7d3 100644
+--- a/pkgs/tools/networking/ipinfo/default.nix
++++ b/pkgs/tools/networking/ipinfo/default.nix
+@@ -5,13 +5,13 @@
  
--  buildInputs = [ ffmpeg_3 freetype libxml2 libGLU libGL python3 SDL2 which ]
-+  buildInputs = [ ffmpeg freetype libxml2 libGLU libGL python3 SDL2 which ]
-                 ++ optional enableNvidiaCgToolkit nvidia_cg_toolkit
-                 ++ optional withVulkan vulkan-loader
-                 ++ optionals stdenv.isDarwin [ libobjc AppKit Foundation ]
+ buildGoModule rec {
+   pname = "ipinfo";
+-  version = "1.1.2";
++  version = "1.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = "cli";
+     rev = "${pname}-${version}";
+-    sha256 = "0hcv0fyrrybasxk2j1la4jmpi161apkg6d4nlsjw6548li6c6a9n";
++    sha256 = "1j50bbq7skbh1pffkmrbs1cyz2x22bniwcdw27rjzmvjixs4wj6h";
+   };
+ 
+   vendorSha256 = null;
