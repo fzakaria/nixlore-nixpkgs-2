@@ -1,42 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clair: 4.0.5 -> 4.1.0
-Date: Fri, 14 May 2021 02:31:39 +0000
-Message-ID: <122940.patch.41010da110be@nixpkgs.nixlore.dev>
-In-Reply-To: <122940@nixpkgs.nixlore.dev>
-References: <122940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python2: only pass -msse2 on x86_64-darwin, not any darwin
+Date: Fri, 14 May 2021 02:35:11 +0000
+Message-ID: <122941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122940/commits/41010da110befe1325cee4b613afba50c80de202
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122941
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/clair/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/admin/clair/default.nix b/pkgs/tools/admin/clair/default.nix
-index e9e039cfbd47..46989bc24fb0 100644
---- a/pkgs/tools/admin/clair/default.nix
-+++ b/pkgs/tools/admin/clair/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "clair";
--  version = "4.0.5";
-+  version = "4.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "quay";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-tpk5Avx2bRQlhOnHpmpDG14X9nk3x68TST+VtIW8rL8=";
-+    sha256 = "sha256-Ns02Yi0FJPOCpjr1P5c1KOkRZ8saxQzXg/Zn5vYLztU=";
-   };
- 
--  vendorSha256 = "sha256-O9SEVyBFnmyrQCmccXLyeOqlTwWHzICTLVKGO7rerjI=";
-+  vendorSha256 = "sha256-aFaeRhg+aLOmS7VFbgdxaEtZcBKn9zCVINad6ahpDCo=";
- 
-   doCheck = false;
- 
+Fixing python2 for #105026, this is a blocker for 212 packages.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS (aarch64-darwin)
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122941
+base-commit: cebc8e82c79526ed08a9aca5938426f78ef07a00
