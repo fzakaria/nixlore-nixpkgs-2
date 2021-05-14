@@ -1,31 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-direnv: 1.2.5 -> 1.2.6
-Date: Fri, 14 May 2021 06:51:47 +0000
-Message-ID: <122956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-direnv: 1.2.5 -> 1.2.6
+Date: Fri, 14 May 2021 06:51:48 +0000
+Message-ID: <122956.patch.d6f2109d7fe2@nixpkgs.nixlore.dev>
+In-Reply-To: <122956@nixpkgs.nixlore.dev>
+References: <122956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122956/commits/d6f2109d7fe221ea38cfeb04004dfea755ffef8c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122956
-base-commit: 580d6f695192038972087caa8a7368ffcc61d98e
+ pkgs/tools/misc/nix-direnv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/nix-direnv/default.nix b/pkgs/tools/misc/nix-direnv/default.nix
+index dd2ce37b4398..61078e7edfe9 100644
+--- a/pkgs/tools/misc/nix-direnv/default.nix
++++ b/pkgs/tools/misc/nix-direnv/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nix-direnv";
+-  version = "1.2.5";
++  version = "1.2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "nix-direnv";
+     rev = version;
+-    sha256 = "sha256-sqEodshg6nm3O4RK63ht8u6FU98bF/1i6frS50oyZY8=";
++    sha256 = "sha256-0dCIHgoyNgpxbrPDv26oLdU+npcIgpCQdpX4HzS0vN0=";
+   };
+ 
+   # Substitute instead of wrapping because the resulting file is
