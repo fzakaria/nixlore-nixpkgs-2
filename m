@@ -1,28 +1,23 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] treewide: Replace uses of `replace-literal` with `replace-secret` to avoid leaking secrets
-Date: Fri, 14 May 2021 05:29:58 +0000
-Message-ID: <121708.rc632295486@nixpkgs.nixlore.dev>
-In-Reply-To: <121708.patch.27f8f6956a1f@nixpkgs.nixlore.dev>
-References: <121708@nixpkgs.nixlore.dev> <121708.patch.27f8f6956a1f@nixpkgs.nixlore.dev>
+Date: Fri, 14 May 2021 05:32:10 +0000
+Message-ID: <121708.rc632296088@nixpkgs.nixlore.dev>
+In-Reply-To: <121708.patch.38398fade129@nixpkgs.nixlore.dev>
+References: <121708@nixpkgs.nixlore.dev> <121708.patch.38398fade129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121708#discussion_r632295486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121708#discussion_r632296088
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/replace-secret/replace-secret.nix b/pkgs/build-support/replace-secret/replace-secret.nix
-> @@ -0,0 +1,23 @@
-> +{ stdenv, lib, python3 }:
-> +
-> +stdenv.mkDerivation {
-> +  name = "replace-secret";
-> +  buildInputs = [ python3 ];
-> +  buildCommand = ''
-> +    mkdir -p $out/bin
-> +    cp ${./replace-secret.py} $out/bin/replace-secret
+> diff --git a/nixos/modules/services/web-apps/discourse.nix b/nixos/modules/services/web-apps/discourse.nix
+> @@ -713,11 +710,12 @@ in
+>                    cfg.siteSettings
+>                    "/run/discourse/config/nixos_site_settings.json"
+>                }
+> -              install -T -m 0400 -o discourse ${discourseConf} /run/discourse/config/discourse.conf
+> +              install -T -m 0600 -o discourse ${discourseConf} /run/discourse/config/discourse.conf
 
-```suggestion
-    install -D ${./replace-secret.py} $out/bin/replace-secret
-```
+Is this change related?
