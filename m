@@ -1,22 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytorch: unvendor pybind11
-Date: Fri, 14 May 2021 14:18:35 +0000
-Message-ID: <122967.rc632560511@nixpkgs.nixlore.dev>
-In-Reply-To: <122967@nixpkgs.nixlore.dev>
-References: <122967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_12.lld: make sure llvm libunwind is passed
+Date: Fri, 14 May 2021 14:23:12 +0000
+Message-ID: <122866.merged.1621002192@nixpkgs.nixlore.dev>
+In-Reply-To: <122866@nixpkgs.nixlore.dev>
+References: <122866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122967#discussion_r632560511
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122866
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -616,6 +616,7 @@ mapAliases ({
->    phonon-backend-gstreamer = throw "phonon-backend-gstreamer: Please use libsForQt5.phonon-backend-gstreamer, as Qt4 support in this package has been removed."; # added 2019-11-22
->    phonon-backend-vlc = throw "phonon-backend-vlc: Please use libsForQt5.phonon-backend-vlc, as Qt4 support in this package has been removed."; # added 2019-11-22
->    phonon = throw "phonon: Please use libsForQt5.phonon, as Qt4 support in this package has been removed."; # added 2019-11-22
-> +  pybind11 = throw "pybind11 was removed because pythonPackages.pybind11 for the appropriate version of Python should be used"; # added 2021-05-14
-
-cc @SuperSandro2000 @jonringer @FRidh
+Merged into staging as f7b49ea2af1342ea3ff0d32e9048c17ac122bceb.
