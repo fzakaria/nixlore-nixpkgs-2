@@ -1,21 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/sway: test GPG's pinentry pop-up
-Date: Fri, 14 May 2021 07:44:35 +0000
-Message-ID: <122877.r659599184@nixpkgs.nixlore.dev>
-In-Reply-To: <122877@nixpkgs.nixlore.dev>
-References: <122877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.adb-shell: 0.3.1 -> 0.3.2
+Date: Fri, 14 May 2021 08:00:20 +0000
+Message-ID: <122901.c841083326@nixpkgs.nixlore.dev>
+In-Reply-To: <122901@nixpkgs.nixlore.dev>
+References: <122901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122877#pullrequestreview-659599184
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122901#issuecomment-841083326
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nice! Works for me.
-
-(that screenshot reminds me, do we want a nice default NixOS wallpaper on Sway?)
-
-Reviewed-by: Synthetica9 <Synthetica9@users.noreply.github.com>
+@ofborg test home-assistant
