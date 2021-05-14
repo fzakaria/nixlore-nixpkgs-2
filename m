@@ -1,33 +1,33 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autogen: fix compilation on aarch64-darwin
-Date: Fri, 14 May 2021 02:11:38 +0000
-Message-ID: <122938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autogen: fix compilation on aarch64-darwin
+Date: Fri, 14 May 2021 02:11:39 +0000
+Message-ID: <122938.patch.07e4cbde16f0@nixpkgs.nixlore.dev>
+In-Reply-To: <122938@nixpkgs.nixlore.dev>
+References: <122938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122938/commits/07e4cbde16f00ca04c7e8f52f247d41462428db9
 X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Autogen is a broken dependency of 88 packages in #105026. I lifted this from Homebrew.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS (aarch64 only)
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122938
-base-commit: ac6a4f7cf5b14247f02736804f440c56a98ca1c6
+ pkgs/development/tools/misc/autogen/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/misc/autogen/default.nix b/pkgs/development/tools/misc/autogen/default.nix
+index c6eb6916d1ec..75c6471eb4c6 100644
+--- a/pkgs/development/tools/misc/autogen/default.nix
++++ b/pkgs/development/tools/misc/autogen/default.nix
+@@ -62,7 +62,9 @@ stdenv.mkDerivation rec {
+       # the configure check for regcomp wants to run a host program
+       "libopts_cv_with_libregex=yes"
+       #"MAKEINFO=${buildPackages.texinfo}/bin/makeinfo"
+-    ]);
++    ])
++    # See: https://sourceforge.net/p/autogen/bugs/187/
++    ++ lib.optionals stdenv.isDarwin [ "ac_cv_func_utimensat=no" ];
+ 
+   #doCheck = true; # not reliable
+ 
