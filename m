@@ -1,65 +1,31 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cairomm_1_16: fix darwin build
-Date: Fri, 14 May 2021 19:15:54 +0000
-Message-ID: <123020.patch.0d7008561171@nixpkgs.nixlore.dev>
-In-Reply-To: <123020@nixpkgs.nixlore.dev>
-References: <123020@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_mbtileserver:_0.6.1_=E2=86=92_0.7.0?=
+Date: Fri, 14 May 2021 19:17:49 +0000
+Message-ID: <123021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123020/commits/0d700856117164f5da2c09beb15aa7dbc459a9a5
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123021
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cairomm/1.16.nix | 6 +++++-
- pkgs/top-level/all-packages.nix             | 4 +++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+###### Motivation for this change
+[Changelog](https://github.com/consbio/mbtileserver/releases/tag/v0.7.0)
 
-diff --git a/pkgs/development/libraries/cairomm/1.16.nix b/pkgs/development/libraries/cairomm/1.16.nix
-index 2beeb71e5e35..2e936607e8e9 100644
---- a/pkgs/development/libraries/cairomm/1.16.nix
-+++ b/pkgs/development/libraries/cairomm/1.16.nix
-@@ -8,6 +8,7 @@
- , cairo
- , fontconfig
- , libsigcxx30
-+, ApplicationServices
- }:
- 
- stdenv.mkDerivation rec {
-@@ -30,6 +31,8 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     boost # for tests
-     fontconfig
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    ApplicationServices
-   ];
- 
-   propagatedBuildInputs = [
-@@ -47,7 +50,8 @@ stdenv.mkDerivation rec {
-   BOOST_INCLUDEDIR = "${lib.getDev boost}/include";
-   BOOST_LIBRARYDIR = "${lib.getLib boost}/lib";
- 
--  doCheck = true;
-+  # Tests fail on Darwin, possibly because of sandboxing.
-+  doCheck = !stdenv.isDarwin;
- 
-   meta = with lib; {
-     description = "A 2D graphics library with support for multiple output devices";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 177e25ea3c99..77aa79e17f93 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14967,7 +14967,9 @@ in
- 
-   cairomm = callPackage ../development/libraries/cairomm { };
- 
--  cairomm_1_16 = callPackage ../development/libraries/cairomm/1.16.nix { };
-+  cairomm_1_16 = callPackage ../development/libraries/cairomm/1.16.nix {
-+    inherit (darwin.apple_sdk.frameworks) ApplicationServices;
-+  };
- 
-   pango = callPackage ../development/libraries/pango {
-     harfbuzz = harfbuzz.override { withCoreText = stdenv.isDarwin; };
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123021
+base-commit: cc2fc35667b5871ad8a7fc7a73d32f4e81068c4c
