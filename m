@@ -1,23 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2: only pass -msse2 on x86_64-darwin, not any darwin
-Date: Fri, 14 May 2021 07:17:02 +0000
-Message-ID: <122941.rc632334205@nixpkgs.nixlore.dev>
-In-Reply-To: <122941.rc632333967@nixpkgs.nixlore.dev>
-References: <122941@nixpkgs.nixlore.dev> <122941.rc632333967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdupes: 1.19.2 -> 1.20.0
+Date: Fri, 14 May 2021 07:19:10 +0000
+Message-ID: <122821.c841064668@nixpkgs.nixlore.dev>
+In-Reply-To: <122821@nixpkgs.nixlore.dev>
+References: <122821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122941#discussion_r632334205
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122821#issuecomment-841064668
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-> @@ -258,7 +258,7 @@ in with passthru; stdenv.mkDerivation ({
->      LDFLAGS = lib.optionalString (!stdenv.isDarwin) "-lgcc_s";
->      inherit (mkPaths buildInputs) C_INCLUDE_PATH LIBRARY_PATH;
->  
-> -    NIX_CFLAGS_COMPILE = optionalString stdenv.isDarwin "-msse2"
-> +    NIX_CFLAGS_COMPILE = optionalString (stdenv.isDarwin && stdenv.isx86_64) "-msse2"
+Result of `nixpkgs-review pr 122821` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Longer expression but less conditionals and hence easier to read.
+  2 packages built:
+
+- jdupes
+- tela-icon-theme
