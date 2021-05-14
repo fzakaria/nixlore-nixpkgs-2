@@ -1,39 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chrony: 4.0 -> 4.1
-Date: Fri, 14 May 2021 10:03:58 +0000
-Message-ID: <122965.c841146495@nixpkgs.nixlore.dev>
-In-Reply-To: <122965@nixpkgs.nixlore.dev>
-References: <122965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.24.82 -> 1.24.85
+Date: Fri, 14 May 2021 10:04:08 +0000
+Message-ID: <122937.merged.1620986648@nixpkgs.nixlore.dev>
+In-Reply-To: <122937@nixpkgs.nixlore.dev>
+References: <122937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122965#issuecomment-841146495
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122937
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122965` at 0391ca2b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- chrony
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/networking/chrony/default.nix:32:5:
-```
-   |
-32 |     license = licenses.gpl2;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 122965` at 0391ca2b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- chrony
+Merged into master as 06d8a6f99dbef33e5ad1b9f2286a924746f3ebbd.
