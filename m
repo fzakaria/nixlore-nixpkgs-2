@@ -1,33 +1,32 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.scrypt: only supports x86
-Date: Fri, 14 May 2021 08:43:03 +0000
-Message-ID: <122961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.scrypt: only supports x86
+Date: Fri, 14 May 2021 08:43:04 +0000
+Message-ID: <122961.patch.e6544e5806a0@nixpkgs.nixlore.dev>
+In-Reply-To: <122961@nixpkgs.nixlore.dev>
+References: <122961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122961/commits/e6544e5806a0591e1810e2c0658638439ff6bbda
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/informatikr/scrypt/issues/8
-ZHF: #122042
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122961
-base-commit: d74484dadec33ea4aa528b7b20925bb7dd54f0a6
+ pkgs/development/haskell-modules/configuration-nix.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index c5d8b418b512..e32a5b360eee 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -772,4 +772,9 @@ self: super: builtins.intersectAttrs super {
+       export HOME=$TMPDIR/home
+     '';
+   });
++
++  # https://github.com/informatikr/scrypt/issues/8
++  scrypt = overrideCabal super.scrypt {
++    platforms = pkgs.lib.platforms.x86;
++  };
+ }
