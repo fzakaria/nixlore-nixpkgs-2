@@ -1,39 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pytorch: unvendor pybind11
-Date: Fri, 14 May 2021 09:37:26 +0000
-Message-ID: <122967.patch.41dbf5c32ede@nixpkgs.nixlore.dev>
-In-Reply-To: <122967@nixpkgs.nixlore.dev>
-References: <122967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxc: 5.1.3 -> 5.1.4
+Date: Fri, 14 May 2021 09:38:28 +0000
+Message-ID: <122968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122967/commits/41dbf5c32ede128ad0ebd109f44f2e2f5089ba40
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122968
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytorch/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bugfix release: https://tddft.org/programs/libxc/changes/
 
-diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-index 59a8c74f709c..8fae54c84660 100644
---- a/pkgs/development/python-modules/pytorch/default.nix
-+++ b/pkgs/development/python-modules/pytorch/default.nix
-@@ -6,7 +6,7 @@
-   cudaArchList ? null,
- 
-   # Native build inputs
--  cmake, util-linux, linkFarm, symlinkJoin, which,
-+  cmake, util-linux, linkFarm, symlinkJoin, which, pybind11,
- 
-   # Build inputs
-   numactl,
-@@ -216,6 +216,7 @@ in buildPythonPackage rec {
-     util-linux
-     which
-     ninja
-+    pybind11
-   ] ++ lib.optionals cudaSupport [ cudatoolkit_joined ];
- 
-   buildInputs = [ blas blas.provider ]
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122968
+base-commit: a5269ffeb8198083236baeb0227f8baa6a367c4b
