@@ -1,34 +1,64 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hamlib: fix darwin
-Date: Fri, 14 May 2021 14:43:05 +0000
-Message-ID: <122996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hamlib: fix darwin
+Date: Fri, 14 May 2021 14:43:06 +0000
+Message-ID: <122996.patch.15f854668d52@nixpkgs.nixlore.dev>
+In-Reply-To: <122996@nixpkgs.nixlore.dev>
+References: <122996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122996/commits/15f854668d52849f51a38ae201e2f4f2ee9ac6f7
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nix-cache.s3.amazonaws.com/log/w6i388ykg1b1mjdy5s5nax8wsbmga5sd-hamlib-3.3.drv
-ZHF: #122042
-Just added `gettext`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122996
-base-commit: 80a3e0dc0ef11ecd7c6171318d2e3f2f5390b6ac
+ pkgs/development/libraries/hamlib/default.nix | 29 +++++++++++++++----
+ 1 file changed, 24 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/hamlib/default.nix b/pkgs/development/libraries/hamlib/default.nix
+index 98b494610057..c89e811853a3 100644
+--- a/pkgs/development/libraries/hamlib/default.nix
++++ b/pkgs/development/libraries/hamlib/default.nix
+@@ -1,5 +1,5 @@
+ {lib, stdenv, fetchurl, perl, python2, swig, gd, libxml2, tcl, libusb-compat-0_1, pkg-config,
+- boost, libtool, perlPackages }:
++ gettext, boost, libtool, perlPackages }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "hamlib";
+@@ -10,11 +10,30 @@ stdenv.mkDerivation rec {
+     sha256 = "10788mgrhbc57zpzakcxv5aqnr2819pcshml6fbh8zvnkja562y9";
+   };
+ 
+-  buildInputs = [ perl perlPackages.ExtUtilsMakeMaker python2 swig gd libxml2
+-                  tcl libusb-compat-0_1 pkg-config boost libtool ];
++  nativeBuildInputs = [
++    pkg-config
++    swig
++  ];
+ 
+-  configureFlags = [ "--with-perl-binding" "--with-python-binding"
+-                     "--with-tcl-binding" "--with-rigmatrix" ];
++  buildInputs = [
++    perl
++    perlPackages.ExtUtilsMakeMaker
++    python2
++    gd
++    libxml2
++    tcl
++    libusb-compat-0_1
++    boost
++    libtool
++    gettext
++  ];
++
++  configureFlags = [
++    "--with-perl-binding"
++    "--with-python-binding"
++    "--with-tcl-binding"
++    "--with-rigmatrix"
++  ];
+ 
+   meta = {
+     description = "Runtime library to control radio transceivers and receivers";
