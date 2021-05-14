@@ -1,19 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: Allow the linker to be chosen independently
-Date: Fri, 14 May 2021 21:23:18 +0000
-Message-ID: <122778.r660143241@nixpkgs.nixlore.dev>
-In-Reply-To: <122778@nixpkgs.nixlore.dev>
-References: <122778@nixpkgs.nixlore.dev>
+Date: Fri, 14 May 2021 21:25:49 +0000
+Message-ID: <122778.rc632815971@nixpkgs.nixlore.dev>
+In-Reply-To: <122778.rc632770803@nixpkgs.nixlore.dev>
+References: <122778@nixpkgs.nixlore.dev> <122778.rc632770803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122778#pullrequestreview-660143241
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122778#discussion_r632815971
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -98,16 +98,22 @@ let
+> [...]
+>    # rustPackages_1_45 -> LLVM 10, rustPackages -> LLVM 11
+> -  llvmPackages = if stdenv.isDarwin
+> -                 then buildPackages.llvmPackages
+> -                 else if lib.versionAtLeast rustc.llvm.version "11"
+> -                      then buildPackages.llvmPackages_11
+> -                      else buildPackages.llvmPackages_10;
+> +  llvmPackages0 =
+> +    /**/ if stdenv.isDarwin
 
-LGTM. Not sure if `bootBintools` is the clearest terminology in this case, but OTOH I am also unable to express what I think “boot” is supposed to mean in that context.
-
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+Just lining things up :).
