@@ -1,31 +1,47 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mbtileserver:_0.6.1_=E2=86=92_0.7.0?=
-Date: Fri, 14 May 2021 19:17:49 +0000
-Message-ID: <123021@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mbtileserver:_0.6.1_=E2=86=92_0.7.0?=
+Date: Fri, 14 May 2021 19:17:50 +0000
+Message-ID: <123021.patch.3fd2cd5d6d93@nixpkgs.nixlore.dev>
+In-Reply-To: <123021@nixpkgs.nixlore.dev>
+References: <123021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123021/commits/3fd2cd5d6d933a2d227b93abafde9b7b89ee8203
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Changelog](https://github.com/consbio/mbtileserver/releases/tag/v0.7.0)
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123021
-base-commit: cc2fc35667b5871ad8a7fc7a73d32f4e81068c4c
+ pkgs/servers/mbtileserver/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/mbtileserver/default.nix b/pkgs/servers/mbtileserver/default.nix
+index 56309f6f1bb9..0168a98ca73e 100644
+--- a/pkgs/servers/mbtileserver/default.nix
++++ b/pkgs/servers/mbtileserver/default.nix
+@@ -2,20 +2,21 @@
+ 
+ buildGoModule rec {
+   pname = "mbtileserver";
+-  version = "0.6.1";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "consbio";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0b0982rn5jsv8zxfkrcmhys764nim6136hafc8ccj0mwdyvwafxd";
++    sha256 = "sha256-QdirExVv7p7Mnhp8EGdTVRlmEiYpzoXVQbtO8aS9Kas=";
+   };
+ 
+-  vendorSha256 = null;
++  vendorSha256 = "sha256-mUUxUZn8out6WNvKJKHoz+R44RDB0oWJb+57w72+E5w=";
+ 
+   meta = with lib; {
+     description = "A simple Go-based server for map tiles stored in mbtiles format";
+     homepage = "https://github.com/consbio/mbtileserver";
++    changelog = "https://github.com/consbio/mbtileserver/blob/v${version}/CHANGELOG.md";
+     license = licenses.isc;
+     maintainers = with maintainers; [ sikmir ];
+     platforms = platforms.unix;
