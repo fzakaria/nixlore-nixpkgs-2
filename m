@@ -1,15 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] xfce.thunar: 1.8.15 -> 1.8.17
-Date: Fri, 14 May 2021 01:09:26 +0000
-Message-ID: <122907.merged.1620954566@nixpkgs.nixlore.dev>
-In-Reply-To: <122907@nixpkgs.nixlore.dev>
-References: <122907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.56.1 -> 1.56.2
+Date: Fri, 14 May 2021 01:12:33 +0000
+Message-ID: <122927.c840929790@nixpkgs.nixlore.dev>
+In-Reply-To: <122927@nixpkgs.nixlore.dev>
+References: <122927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122907
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122927#issuecomment-840929790
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 7cdef6071a655c927675ab586979e6fe676a934d.
+Result of `nixpkgs-review pr 122927` at bddbe59a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- vscodium
+- vscodium-fhs
+
+--------
+
+Result of `nixpkgs-review pr 122927` at bddbe59a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- vscodium
