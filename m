@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gi-docgen:_2021.2_=E2=86=92_2021.5?=
-Date: Fri, 14 May 2021 10:30:13 +0000
-Message-ID: <122919.rc632437489@nixpkgs.nixlore.dev>
-In-Reply-To: <122919.rc632433237@nixpkgs.nixlore.dev>
-References: <122919@nixpkgs.nixlore.dev> <122919.rc632433237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypi2nix: mark as broken
+Date: Fri, 14 May 2021 10:31:16 +0000
+Message-ID: <122869.merged.1620988276@nixpkgs.nixlore.dev>
+In-Reply-To: <122869@nixpkgs.nixlore.dev>
+References: <122869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122919#discussion_r632437489
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122869
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/documentation/gi-docgen/default.nix b/pkgs/development/tools/documentation/gi-docgen/default.nix
-> @@ -1,75 +1,24 @@
-> [...]
-> +  version = "2021.5";
->  
->    format = "other";
->  
->    src = fetchFromGitLab {
->      domain = "gitlab.gnome.org";
-> -    owner = "ebassi";
-> +    owner = "GNOME";
-
-It is the other way around. It was moved from a private repo to GNOME namespace.
+Merged into master as 65a9923bbb94e4da656eb63f88f3a378be232e02.
