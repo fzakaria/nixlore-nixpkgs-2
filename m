@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blobfuse: 1.0.2 -> 1.3.7, separately build cpplite
-Date: Fri, 14 May 2021 11:38:57 +0000
-Message-ID: <122976.c841190570@nixpkgs.nixlore.dev>
-In-Reply-To: <122976@nixpkgs.nixlore.dev>
-References: <122976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytorch: unvendor pybind11
+Date: Fri, 14 May 2021 11:43:56 +0000
+Message-ID: <122967.c841192462@nixpkgs.nixlore.dev>
+In-Reply-To: <122967@nixpkgs.nixlore.dev>
+References: <122967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122976#issuecomment-841190570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122967#issuecomment-841192462
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
