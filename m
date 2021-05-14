@@ -1,92 +1,34 @@
-From: "polygon" <polygon@wh2.tu-dresden.de>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blobfuse: Bump version, separately build cpplite
-Date: Fri, 14 May 2021 10:52:35 +0000
-Message-ID: <122976.patch.6fffe72d9912@nixpkgs.nixlore.dev>
-In-Reply-To: <122976@nixpkgs.nixlore.dev>
-References: <122976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.hnix: unbreak
+Date: Fri, 14 May 2021 10:53:33 +0000
+Message-ID: <122706.c841170336@nixpkgs.nixlore.dev>
+In-Reply-To: <122706@nixpkgs.nixlore.dev>
+References: <122706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122976/commits/6fffe72d991210cf0c1b0f80b223a7715dc4f500
-X-GitHub-Login: polygon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122706#issuecomment-841170336
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Bump version to most recent 1.3.7 release
-* Build scripts have changed, cpplite (azure-storage-lite) is now
-  built separately
-* Upstream they use build.sh to copy resulting static libraries to
-  locations for blobfuse build, I put cpplite in a separate build
-* adls library from cpplite was not installed and hence, not found
-  by main blockfuse build, added a patch to install adls library, too
----
- pkgs/tools/filesystems/blobfuse/default.nix   | 29 ++++++++++++++-----
- .../filesystems/blobfuse/install-adls.patch   | 14 +++++++++
- 2 files changed, 35 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/tools/filesystems/blobfuse/install-adls.patch
+Yes, the question of what deps expose in the env is important. But as we see, indeed - only direct dependencies get exposed & Nix would hide all others.
+So far, I do not know about cases or can not imagine how packages (not even module level) compiled with different dependency versions & hard linked by Nix, how those can influence dependent packages that use other hard-linked library.
 
-diff --git a/pkgs/tools/filesystems/blobfuse/default.nix b/pkgs/tools/filesystems/blobfuse/default.nix
-index 651e93f42137..a620a07d4753 100644
---- a/pkgs/tools/filesystems/blobfuse/default.nix
-+++ b/pkgs/tools/filesystems/blobfuse/default.nix
-@@ -1,19 +1,32 @@
--{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, curl, gnutls, libgcrypt, libuuid, fuse }:
--
--stdenv.mkDerivation rec {
--  pname = "blobfuse";
--  version = "1.0.2";
-+{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, curl, gnutls, libgcrypt, libuuid, fuse, boost }:
- 
-+let
-+  version = "1.3.7";
-   src = fetchFromGitHub {
-     owner  = "Azure";
-     repo   = "azure-storage-fuse";
--    rev    = "v${version}";
--    sha256 = "1qh04z1fsj1l6l12sz9yl2sy9hwlrnzac54hwrr7wvsgv90n9gbp";
-+    rev    = "blobfuse-${version}-Linux";
-+    sha256 = "sha256-yihIuS4AG489U7eBi/p7H6S7Cg54kkQeNVCexxQZ60A=";
-   };
-+  cpplite = stdenv.mkDerivation rec {
-+    pname = "cpplite";
-+    inherit version src;
-+
-+    sourceRoot = "source/cpplite";
-+    patches = [ ./install-adls.patch ];
-+
-+    cmakeFlags = [ "-DBUILD_ADLS=ON" "-DUSE_OPENSSL=OFF" ];
-+
-+    buildInputs = [ curl libuuid gnutls ];
-+    nativeBuildInputs = [ cmake pkg-config ];
-+  };
-+in stdenv.mkDerivation rec {
-+  pname = "blobfuse";
-+  inherit version src;
- 
-   NIX_CFLAGS_COMPILE = "-Wno-error=catch-value";
- 
--  buildInputs = [ curl gnutls libgcrypt libuuid fuse ];
-+  buildInputs = [ curl gnutls libgcrypt libuuid fuse boost cpplite ];
-   nativeBuildInputs = [ cmake pkg-config ];
- 
-   meta = with lib; {
-diff --git a/pkgs/tools/filesystems/blobfuse/install-adls.patch b/pkgs/tools/filesystems/blobfuse/install-adls.patch
-new file mode 100644
-index 000000000000..e48f4d592f68
---- /dev/null
-+++ b/pkgs/tools/filesystems/blobfuse/install-adls.patch
-@@ -0,0 +1,14 @@
-+diff --git a/adls/CMakeLists.txt b/adls/CMakeLists.txt
-+index 1fb7146..22e663a 100644
-+--- a/adls/CMakeLists.txt
-++++ b/adls/CMakeLists.txt
-+@@ -50,3 +50,9 @@ if(BUILD_TESTS)
-+   string(REGEX REPLACE "([^;]+)" "${CMAKE_CURRENT_SOURCE_DIR}/\\1" AZURE_STORAGE_ADLS_TEST_SOURCES "${AZURE_STORAGE_ADLS_TEST_SOURCES}")
-+   set(AZURE_STORAGE_ADLS_TEST_SOURCES ${AZURE_STORAGE_ADLS_TEST_SOURCES} PARENT_SCOPE)
-+ endif()
-++
-++install(TARGETS azure-storage-adls
-++        ARCHIVE DESTINATION lib
-++        LIBRARY DESTINATION lib
-++        RUNTIME DESTINATION bin)
-++
+The main difference between library branches in Haskell is difference in API interface. But that is fully covered by the strong type system & the CPP preprocessor. So this case of compatibility fully is covered by Haskell.
+
+If there can be real problems of misalignment between versions during compilations - then that issue is not raised only for Haskell, as then it touches Nix design & Nixpkgs practise as a whole.
+
+---
+
+Overall, I can imagine there could be some optimization limitations, if GHC for example `V1Lib.func ... V2Lib.func`, and because they implemented differently - it can not optimize them. But as I understand GHC would use/recieve dependencies code already in precompiled form and library functions used generally would not propagate through transitive package.
+
+So for me it is hard to imagine the case when Haskell library dependency versions metter much. My knowledge of GHC is limited, and there can be some details & cases of such.
+
+---
+
+While when some out-of-band Nixpkgs package versions are removed - maintainer or itself checks what packages use/used it, or Nix language explicitly notifies maintainer to remove according overrides, which helps with in-time maintainence.
+
+But I would consider patching as maybe a better practice and would look at the practice of its application. But patches can be left beyound their cause and intruduce side-effects, & in time people can loose the track of causes of what patch does and why it is there. Especially since patches are technology & language dependent processes. As it happens with myself in a couple of packages I maintain in Nixpkgs. As I see patches are still not handled structurally, no RFC or structural functions to add them, to help with their maintenance.
+
+Thou, I still evaluating the approaches.
