@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ahldr" <ahldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/radicale: add settings option
-Date: Fri, 14 May 2021 13:37:27 +0000
-Message-ID: <120440.merged.1620999447@nixpkgs.nixlore.dev>
-In-Reply-To: <120440@nixpkgs.nixlore.dev>
-References: <120440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] awscli: 1.19.52 -> 1.19.55
+Date: Fri, 14 May 2021 15:34:39 +0000
+Message-ID: <120066.c841319044@nixpkgs.nixlore.dev>
+In-Reply-To: <120066@nixpkgs.nixlore.dev>
+References: <120066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120440
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120066#issuecomment-841319044
+X-GitHub-Login: ahldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e611d663f4cbfc2bc577e833ca9db2a0422756be.
+Sorry to be annoying, but this is no longer the most up-to-date version of awscli1, [1.19.72](https://github.com/aws/aws-cli/releases/tag/1.19.72) is, could that be the reason I'm getting this error trying to build it?:
+```
+ERROR: Could not find a version that satisfies the requirement colorama<0.4.4,>=0.2.5 (from awscli)
+ERROR: No matching distribution found for colorama<0.4.4,>=0.2.5
+```
