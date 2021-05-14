@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_12.lld: make sure llvm libunwind is passed
-Date: Fri, 14 May 2021 14:08:16 +0000
-Message-ID: <122866.r659874528@nixpkgs.nixlore.dev>
-In-Reply-To: <122866@nixpkgs.nixlore.dev>
-References: <122866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/merge-staging.yml: Include branch in comment
+Date: Fri, 14 May 2021 14:09:15 +0000
+Message-ID: <122814.merged.1621001355@nixpkgs.nixlore.dev>
+In-Reply-To: <122814@nixpkgs.nixlore.dev>
+References: <122814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122866#pullrequestreview-659874528
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122814
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Merged into master as a96c617beaf727725773df2a07dc7744d57be071.
