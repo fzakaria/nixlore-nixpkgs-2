@@ -1,93 +1,113 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] gtk-frdp: init at 3.37.1-unstable-2020-10-26
-Date: Fri, 14 May 2021 14:43:42 +0000
-Message-ID: <122997.patch.4d2d4d329df1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_05/12]_gnome-connections:_3.38.1_=E2=86=92_40.0.1?=
+Date: Fri, 14 May 2021 14:43:43 +0000
+Message-ID: <122997.patch.40c6ff72f97a@nixpkgs.nixlore.dev>
 In-Reply-To: <122997@nixpkgs.nixlore.dev>
 References: <122997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122997/commits/4d2d4d329df1f017e19832600eedcc4d0a2be27e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122997/commits/40c6ff72f97a99a57ab26508a33947dce01fc577
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Update
+- Move gtk-frdp into a separate package.
+- Sort native tools approximately in the order they are needed.
 ---
- .../libraries/gtk-frdp/default.nix            | 54 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/libraries/gtk-frdp/default.nix
+ .../gnome/apps/gnome-connections/default.nix  | 48 +++++++++----------
+ 1 file changed, 22 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk-frdp/default.nix b/pkgs/development/libraries/gtk-frdp/default.nix
-new file mode 100644
-index 000000000000..e6c6d9391933
---- /dev/null
-+++ b/pkgs/development/libraries/gtk-frdp/default.nix
-@@ -0,0 +1,54 @@
+diff --git a/pkgs/desktops/gnome/apps/gnome-connections/default.nix b/pkgs/desktops/gnome/apps/gnome-connections/default.nix
+index abdf751baeb1..a00b239641f8 100644
+--- a/pkgs/desktops/gnome/apps/gnome-connections/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-connections/default.nix
+@@ -1,46 +1,45 @@
+-{ lib, stdenv
 +{ lib
 +, stdenv
-+, fetchFromGitLab
-+, meson
-+, ninja
-+, pkg-config
+ , fetchurl
+-, gnome
+ , meson
+ , ninja
+-, vala
+ , pkg-config
 +, vala
-+, gobject-introspection
-+, glib
-+, gtk3
-+, freerdp
-+, nix-update-script
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gtk-frdp";
-+  version = "3.37.1-unstable-2020-10-26";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "GNOME";
-+    repo = pname;
-+    rev = "805721e82ca1df6a50da3b5bd3b75d6747016482";
-+    sha256 = "q/UFKYj3LUkAzll3KeKd6oec0GJnDtTuFMTTatKFlcs=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    vala
-+    gobject-introspection
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk3
-+    freerdp
-+  ];
-+
-+  passthru = {
-+    updateScript = nix-update-script {
-+      attrPath = pname;
-+    };
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://gitlab.gnome.org/GNOME/gtk-frdp";
-+    description = "RDP viewer widget for GTK";
-+    maintainers = teams.gnome.members;
-+    license = licenses.lgpl3Plus;
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bd951f15f514..6ebd1d6e5676 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5359,6 +5359,8 @@ in
++, gettext
++, itstool
++, python3
++, appstream-glib
++, desktop-file-utils
++, wrapGAppsHook
+ , glib
+ , gtk3
+-, python3
+ , libxml2
+ , gtk-vnc
+-, gettext
+-, desktop-file-utils
+-, appstream-glib
+-, gobject-introspection
+-, freerdp
+-, wrapGAppsHook
++, gtk-frdp
++, gnome
+ }:
  
-   gtkperf = callPackage ../development/tools/misc/gtkperf { };
+ stdenv.mkDerivation rec {
+   pname = "gnome-connections";
+-  version = "3.38.1";
++  version = "40.0.1";
  
-+  gtk-frdp = callPackage ../development/libraries/gtk-frdp {};
-+
-   gtk-vnc = callPackage ../tools/admin/gtk-vnc {};
+   src = fetchurl {
+-    url = "mirror://gnome/sources/connections/${lib.versions.majorMinor version}/connections-${version}.tar.xz";
+-    hash = "sha256-5c7uBFkh9Vsw6bWWUDjNTMDrrFqI5JEgYlsWpfyuTpA=";
++    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
++    hash = "sha256-vpvLoHzz+vWs4M5UzSL4YJtNx3ZuJe5f2cGAw5WbTRE=";
+   };
  
-   gtmess = callPackage ../applications/networking/instant-messengers/gtmess {
+   nativeBuildInputs = [
+-    desktop-file-utils
+-    gettext
+-    glib # glib-compile-resources
+     meson
+-    appstream-glib
+     ninja
+     pkg-config
+-    python3
+     vala
++    gettext
++    itstool
++    python3
++    appstream-glib
++    desktop-file-utils
++    glib # glib-compile-resources
+     wrapGAppsHook
+-
+-    # for gtk-frdp subproject
+-    gobject-introspection
+   ];
+ 
+   buildInputs = [
+@@ -48,9 +47,7 @@ stdenv.mkDerivation rec {
+     gtk-vnc
+     gtk3
+     libxml2
+-
+-    # for gtk-frdp subproject
+-    freerdp
++    gtk-frdp
+   ];
+ 
+   postPatch = ''
+@@ -60,8 +57,7 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
+-      packageName = "connections";
+-      attrPath = "gnome-connections";
++      packageName = pname;
+     };
+   };
+ 
