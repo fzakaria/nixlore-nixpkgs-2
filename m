@@ -1,53 +1,44 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_adminer:_4.8.0_=E2=86=92_4.8.1?=
-Date: Fri, 14 May 2021 09:12:53 +0000
-Message-ID: <122963.patch.73125cd7ce7b@nixpkgs.nixlore.dev>
-In-Reply-To: <122963@nixpkgs.nixlore.dev>
-References: <122963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gerbera: 1.8.0 -> 1.8.1
+Date: Fri, 14 May 2021 09:13:24 +0000
+Message-ID: <122964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122963/commits/73125cd7ce7b808a6384d22e1cb9103e43d58034
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122964
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://php.vrana.cz/adminer-4-8-1.php
----
- pkgs/servers/adminer/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/adminer/default.nix b/pkgs/servers/adminer/default.nix
-index 779f7312cacd..8138e6de96e8 100644
---- a/pkgs/servers/adminer/default.nix
-+++ b/pkgs/servers/adminer/default.nix
-@@ -1,13 +1,13 @@
--{ lib, stdenv, fetchurl, php }:
-+{ lib, stdenv, fetchurl, php, nix-update-script }:
- 
- stdenv.mkDerivation rec {
--  version = "4.8.0";
-+  version = "4.8.1";
-   pname = "adminer";
- 
-   # not using fetchFromGitHub as the git repo relies on submodules that are included in the tar file
-   src = fetchurl {
-     url = "https://github.com/vrana/adminer/releases/download/v${version}/adminer-${version}.tar.gz";
--    sha256 = "sha256-T2LEUoIbFrMta+wP7PNci0QkFYrJZmWP3RP/JzgqUoc=";
-+    sha256 = "sha256-2rkNq79sc5RBFxWuiaSlpWr0rwrnEFlnW1WcoxjoP2M=";
-   };
- 
-   nativeBuildInputs = [
-@@ -32,6 +32,12 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  passthru = {
-+    updateScript = nix-update-script {
-+      attrPath = pname;
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "Database management in a single PHP file";
-     homepage = "https://www.adminer.org";
+I had a locally packaged version from before it made it into nixpkgs.
+
+In addition to the version bump, there are few other things going on:
+
+1. add mysql support (which our nixos module doesn't support, but that's for another time)
+2. unify handling of buildInputs and cmakeFlags so we don't have to change things in multiple places
+3. don't pull in all of lib
+4. override libupnp to get a variant with the flags recommended by gerbera
+
+There are no changes to the defaults.
+
+Cc: @ardumont
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122964
+base-commit: 404d071c21e16d82673083dcc6d4e18aab277e6b
