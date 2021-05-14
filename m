@@ -1,19 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.hnix: unbreak
-Date: Fri, 14 May 2021 10:59:55 +0000
-Message-ID: <122706.c841173134@nixpkgs.nixlore.dev>
-In-Reply-To: <122706@nixpkgs.nixlore.dev>
-References: <122706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slurm: 20.11.6.1 -> 20.11.7.1
+Date: Fri, 14 May 2021 11:02:34 +0000
+Message-ID: <122969.merged.1620990154@nixpkgs.nixlore.dev>
+In-Reply-To: <122969@nixpkgs.nixlore.dev>
+References: <122969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122706#issuecomment-841173134
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122969
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The core problem is propagation which is required for haskellPackages. If we override a package which is not just a leaf package to use a different version of a package from what we use in our “blessed” package set then it is possible that propagation causes two different version of the same package appear in the dependency tree of a package.
-
-This is something cabal / GHC doesn't deal with well, so we try to avoid it. In fact the builder we use forbids it:
-
-<https://github.com/NixOS/nixpkgs/blob/65a9923bbb94e4da656eb63f88f3a378be232e02/pkgs/development/haskell-modules/generic-builder.nix#L427-L432>
+Merged into master as a5d78e7bc79c45960ddd42e5d6da983e8a7b69ae.
