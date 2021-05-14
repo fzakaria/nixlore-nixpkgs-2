@@ -1,25 +1,37 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytorch: unvendor pybind11
-Date: Fri, 14 May 2021 14:50:49 +0000
-Message-ID: <122967.rc632582737@nixpkgs.nixlore.dev>
-In-Reply-To: <122967.patch.68032151a48d@nixpkgs.nixlore.dev>
-References: <122967@nixpkgs.nixlore.dev> <122967.patch.68032151a48d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] neovide: init at ba42855
+Date: Fri, 14 May 2021 14:52:29 +0000
+Message-ID: <122998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122967#discussion_r632582737
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122998
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-> @@ -23,6 +23,14 @@ buildPythonPackage rec {
->      sha256 = "1lsacpawl2gb5qlh0cawj9swsyfbwhzhwiv6553a7lsigdbadqpy";
->    };
->  
-> +  patches = [
-> +    # fix pybind11Config.cmake
-> +    (fetchpatch {
-> +      url = "https://github.com/pybind/pybind11/commit/d9c4e1047a95f023633a7260af5a633307438941.patch";
+###### Motivation for this change
+Package neovide which fixes following issues
 
-Is this URL stable? I am not sure when commits are preserved by GitHub, but I can imagine that if e.g. the PR commit is amended because upstream asks for changes that this particular SHA disappears?
+- #111972
+- https://github.com/Kethku/neovide/issues/612
+
+Sorry, but I did not try to get latest release 0.7.0 running, since it took me hours to get this version building.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122998
+base-commit: 68468fc35f1187c54284a729872148d634839ed8
