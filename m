@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytorch: unvendor pybind11
-Date: Fri, 14 May 2021 12:44:55 +0000
-Message-ID: <122967.reopened.1620996295@nixpkgs.nixlore.dev>
-In-Reply-To: <122967@nixpkgs.nixlore.dev>
-References: <122967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/sway: test GPG's pinentry pop-up
+Date: Fri, 14 May 2021 12:45:56 +0000
+Message-ID: <122877.merged.1620996356@nixpkgs.nixlore.dev>
+In-Reply-To: <122877@nixpkgs.nixlore.dev>
+References: <122877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122967
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122877
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 89cc391728876b394c04cf53c984260c3034617e.
