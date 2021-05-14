@@ -1,33 +1,53 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] nix: 2.3.10 -> 2.3.11
-Date: Fri, 14 May 2021 12:40:08 +0000
-Message-ID: <122985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix: 2.3.10 -> 2.3.11
+Date: Fri, 14 May 2021 12:40:09 +0000
+Message-ID: <122985.patch.34827e069f5b@nixpkgs.nixlore.dev>
+In-Reply-To: <122985@nixpkgs.nixlore.dev>
+References: <122985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122985/commits/34827e069f5ba8acc218636a7a6fa8472c4f6c1b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #122980.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Alyssa Ross <hi@alyssa.is>
+(cherry picked from commit b08e223a048022dcbaaeb82943f7c4e8e870397d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122985
-base-commit: 339f21f3d46e46720623802028a9e0e7a785b2b7
+ nixos/modules/installer/tools/nix-fallback-paths.nix | 8 ++++----
+ pkgs/tools/package-management/nix/default.nix        | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/installer/tools/nix-fallback-paths.nix b/nixos/modules/installer/tools/nix-fallback-paths.nix
+index 6b1f54beee2e..801e28cec44a 100644
+--- a/nixos/modules/installer/tools/nix-fallback-paths.nix
++++ b/nixos/modules/installer/tools/nix-fallback-paths.nix
+@@ -1,6 +1,6 @@
+ {
+-  x86_64-linux = "/nix/store/iwfs2bfcy7lqwhri94p2i6jc87ih55zk-nix-2.3.10";
+-  i686-linux = "/nix/store/a3ccfvy9i5n418d5v0bir330kbcz3vj8-nix-2.3.10";
+-  aarch64-linux = "/nix/store/bh5g6cv7bv35iz853d3xv2sphn51ybmb-nix-2.3.10";
+-  x86_64-darwin = "/nix/store/8c98r6zlwn2d40qm7jnnrr2rdlqviszr-nix-2.3.10";
++  x86_64-linux = "/nix/store/d1ppfhjhdwcsb4npfzyifv5z8i00fzsk-nix-2.3.11";
++  i686-linux = "/nix/store/c6ikndcrzwpfn2sb5b9xb1f17p9b8iga-nix-2.3.11";
++  aarch64-linux = "/nix/store/fb0lfrn0m8s197d264jzd64vhz9c8zbx-nix-2.3.11";
++  x86_64-darwin = "/nix/store/qvb86ffv08q3r66qbd6nqifz425lyyhf-nix-2.3.11";
+ }
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index a93d43e8d7ea..4a63ebe146d2 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -195,10 +195,10 @@ in rec {
+   nix = nixStable;
+ 
+   nixStable = callPackage common (rec {
+-    name = "nix-2.3.10";
++    name = "nix-2.3.11";
+     src = fetchurl {
+       url = "https://nixos.org/releases/nix/${name}/${name}.tar.xz";
+-      sha256 = "a8a85e55de43d017abbf13036edfb58674ca136691582f17080c1cd12787b7ab";
++      sha256 = "89a8d7995305a78b1561e6670bbf1879c791fc4904eb094bc4f180775a61c128";
+     };
+ 
+     inherit storeDir stateDir confDir boehmgc;
