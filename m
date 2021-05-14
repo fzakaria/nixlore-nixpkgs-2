@@ -1,19 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.21.0 -> 1.21.1
-Date: Fri, 14 May 2021 07:23:42 +0000
-Message-ID: <122826.r659586594@nixpkgs.nixlore.dev>
-In-Reply-To: <122826@nixpkgs.nixlore.dev>
-References: <122826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdupes: 1.19.2 -> 1.20.0
+Date: Fri, 14 May 2021 07:24:33 +0000
+Message-ID: <122821.c841066900@nixpkgs.nixlore.dev>
+In-Reply-To: <122821@nixpkgs.nixlore.dev>
+References: <122821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122826#pullrequestreview-659586594
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122821#issuecomment-841066900
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+It works :+1:
