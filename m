@@ -1,64 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scikitlearn: rename to scikit-learn
-Date: Fri, 14 May 2021 19:31:04 +0000
-Message-ID: <123017.c841458002@nixpkgs.nixlore.dev>
-In-Reply-To: <123017@nixpkgs.nixlore.dev>
-References: <123017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: Allow the linker to be chosen independently
+Date: Fri, 14 May 2021 19:31:08 +0000
+Message-ID: <122778.rc632752133@nixpkgs.nixlore.dev>
+In-Reply-To: <122778.patch.18c38f8aee73@nixpkgs.nixlore.dev>
+References: <122778@nixpkgs.nixlore.dev> <122778.patch.18c38f8aee73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123017#issuecomment-841458002
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122778#discussion_r632752133
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123017` at 0351e84f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -48,7 +48,22 @@ in
+> [...]
+>  
+> -  stdenvNoLibs = mkStdenvNoLibs stdenv;
+> +  stdenvNoLibs =
+> +    if stdenv.hostPlatform != stdenv.buildPlatform && (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isDarwin.useLLVM or false)
+> +    then
+> +      # We cannot touch binutils or cc themselves, because that will cause
+> +      # infinite recursion. So instead, we just choose a libc based on the
+> +      # current platform. That meanse we won't respect whatever compiler was
 
-  2 packages built successfully:
+Typo:
 
-- python38Packages.scikit-learn
-- python39Packages.scikit-learn
-
-  2 suggestions:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/scikit-learn/default.nix:69:0:
-```
-   |
-69 |     description = "A set of python modules for machine learning and data mining";
-   | ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/scikit-learn/default.nix:78:5:
-```
-   |
-78 |     maintainers = with maintainers; [ ];
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 123017` at 0351e84f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.scikit-learn
-- python39Packages.scikit-learn
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/scikit-learn/default.nix:78:5:
-```
-   |
-78 |     maintainers = with maintainers; [ ];
-   |     ^
+```suggestion
+      # current platform. That means we won't respect whatever compiler was
 ```
