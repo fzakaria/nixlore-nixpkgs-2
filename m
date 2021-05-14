@@ -1,67 +1,68 @@
 From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.inotifyrecursive: init at 0.3.5
-Date: Fri, 14 May 2021 22:22:55 +0000
-Message-ID: <123046.patch.4c957da9bb93@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.tika: init at 1.24
+Date: Fri, 14 May 2021 22:22:56 +0000
+Message-ID: <123046.patch.21d05e664367@nixpkgs.nixlore.dev>
 In-Reply-To: <123046@nixpkgs.nixlore.dev>
 References: <123046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046/commits/4c957da9bb93bfb3d24da41e1786f861468cc112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046/commits/21d05e6643673ce2cfc4d58fcb43837c94415bf6
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../inotifyrecursive/default.nix              | 28 +++++++++++++++++++
+ .../python-modules/tika/default.nix           | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/inotifyrecursive/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tika/default.nix
 
-diff --git a/pkgs/development/python-modules/inotifyrecursive/default.nix b/pkgs/development/python-modules/inotifyrecursive/default.nix
+diff --git a/pkgs/development/python-modules/tika/default.nix b/pkgs/development/python-modules/tika/default.nix
 new file mode 100644
-index 000000000000..d0f81abaa47f
+index 000000000000..375560ad9817
 --- /dev/null
-+++ b/pkgs/development/python-modules/inotifyrecursive/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/tika/default.nix
+@@ -0,0 +1,29 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, inotify-simple
++, pyyaml
++, requests
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "inotifyrecursive";
-+  version = "0.3.5";
++  pname = "tika";
++  version = "1.24";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "osRQsxdpPkU4QW+Q6x14WFBtr+a4uIUDe9LdmuLa+h4=";
++    sha256 = "wsUPQFYi90UxhBEE+ehcF1Ea7eEd6OU4XqsaKaMfGRs=";
 +  };
 +
-+  propagatedBuildInputs = [ inotify-simple ];
++  propagatedBuildInputs = [ pyyaml requests ];
 +
-+  # No tests included
++  # Requires network
 +  doCheck = false;
 +  pythonImportsCheck = [ pname ];
 +
 +  meta = with lib; {
-+    description = "Simple recursive inotify watches for Python";
-+    homepage = "https://github.com/letorbi/inotifyrecursive";
-+    license = licenses.lgpl3Plus;
++    description = "A Python binding to the Apache Tika™ REST services";
++    homepage = "https://github.com/chrismattmann/tika-python";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ Flakebi ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e705d5093201..0428b6061aa7 100644
+index 0428b6061aa7..70be0047c9b4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3577,6 +3577,8 @@ in {
+@@ -8736,6 +8736,8 @@ in {
  
-   inotify-simple = callPackage ../development/python-modules/inotify-simple { };
+   tifffile = callPackage ../development/python-modules/tifffile { };
  
-+  inotifyrecursive = callPackage ../development/python-modules/inotifyrecursive { };
++  tika = callPackage ../development/python-modules/tika { };
 +
-   inquirer = callPackage ../development/python-modules/inquirer { };
- 
-   intake = callPackage ../development/python-modules/intake { };
+   tiledb = callPackage ../development/python-modules/tiledb {
+     inherit (pkgs) tiledb;
+   };
