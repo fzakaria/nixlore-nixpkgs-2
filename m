@@ -1,57 +1,35 @@
-From: "J. Neto" <jnetod@tuta.io>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pyfuse3: 3.1.1 -> 3.2.0
-Date: Fri, 14 May 2021 06:41:17 +0000
-Message-ID: <122954.patch.905f3041f56d@nixpkgs.nixlore.dev>
-In-Reply-To: <122954@nixpkgs.nixlore.dev>
-References: <122954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] taglib: 1.11.1 -> 1.12
+Date: Fri, 14 May 2021 06:42:43 +0000
+Message-ID: <122955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122954/commits/905f3041f56d9a16c05078ee4aa700c009c46f7b
-X-GitHub-Login: jnetod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122955
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyfuse3/default.nix           | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pyfuse3/default.nix b/pkgs/development/python-modules/pyfuse3/default.nix
-index 33479cc66e40..180f5902faca 100644
---- a/pkgs/development/python-modules/pyfuse3/default.nix
-+++ b/pkgs/development/python-modules/pyfuse3/default.nix
-@@ -1,22 +1,14 @@
--{ lib, buildPythonPackage, fetchPypi, fetchpatch, pkg-config, fuse3, trio, pytestCheckHook, pytest-trio, which }:
-+{ lib, buildPythonPackage, fetchPypi, pkg-config, fuse3, trio, pytestCheckHook, pytest-trio, which }:
- 
- buildPythonPackage rec {
-   pname = "pyfuse3";
--  version = "3.1.1";
-+  version = "3.2.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "9feb42a8639dc4815522ee6af6f7221552cfd2df1c7a7e9df96767be65e18667";
-+    sha256 = "45f0053ad601b03a36e2c283a5271403674245a66a0daf50e3deaab0ea4fa82f";
-   };
- 
--  patches = [
--    # Fixes tests with pytest 6, to be removed in next stable version
--    (fetchpatch {
--      url = "https://github.com/libfuse/pyfuse3/commit/0070eddfc33fc2fba8eb4fe9353a2d2fa1ae575b.patch";
--      sha256 = "0lb4x1j31ihs3qkn61x41k2vqwcjl2fp1c2qx2jg9br6yqhjmg3b";
--    })
--  ];
--
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ fuse3 ];
-@@ -36,7 +28,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python 3 bindings for libfuse 3 with async I/O support";
-     homepage = "https://github.com/libfuse/pyfuse3";
--    license = licenses.gpl2;
-+    license = licenses.lgpl2Plus;
-     maintainers = with maintainers; [ nyanloutre ];
-   };
- }
+Several packages consuming taglib complain and/or vendor a patched taglib due to a high-profile corruption issue in 1.11.1 (which we patch in nixpkgs) but finally we have an upstream release with the fix.
+
+This means we can drop our workarounds (strawberry is included here).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122955
+base-commit: 580d6f695192038972087caa8a7368ffcc61d98e
