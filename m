@@ -1,25 +1,19 @@
-From: "pimeys" <pimeys@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11: 460.73.01 -> 460.80
-Date: Fri, 14 May 2021 07:07:34 +0000
-Message-ID: <122807.rc632330055@nixpkgs.nixlore.dev>
-In-Reply-To: <122807.rc632006158@nixpkgs.nixlore.dev>
-References: <122807@nixpkgs.nixlore.dev> <122807.rc632006158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-direnv: 1.2.5 -> 1.2.6
+Date: Fri, 14 May 2021 07:07:46 +0000
+Message-ID: <122956.c841059130@nixpkgs.nixlore.dev>
+In-Reply-To: <122956@nixpkgs.nixlore.dev>
+References: <122956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122807#discussion_r632330055
-X-GitHub-Login: pimeys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122956#issuecomment-841059130
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-> @@ -19,8 +19,10 @@ rec {
->    # Policy: use the highest stable version as the default (on our master).
->    stable = if stdenv.hostPlatform.system == "x86_64-linux"
->      then generic {
-> -      version = "460.73.01";
-> -      sha256_64bit = "120ymf59l6nipczszf82lrm2p4ihhqyv2pfwwfg9wy96vqcckc8i";
-> +      version = "460.80";
-> +      persistencedVersion = "460.73.01";
+Result of `nixpkgs-review pr 122956` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yeah, maybe we should wait a bit...
+  1 package built:
+
+- nix-direnv
