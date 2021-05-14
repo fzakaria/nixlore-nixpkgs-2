@@ -1,16 +1,16 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluez: Disable kernel-dependent test test-mesh-crypto
-Date: Fri, 14 May 2021 17:09:58 +0000
-Message-ID: <123011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluez: Disable kernel dependent test-mesh-crypto
+Date: Fri, 14 May 2021 17:09:59 +0000
+Message-ID: <123011.patch.05c517698dcf@nixpkgs.nixlore.dev>
+In-Reply-To: <123011@nixpkgs.nixlore.dev>
+References: <123011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123011/commits/05c517698dcf6a989e364863cf5e7f6f548dd50a
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 I'm having trouble building bluez on a CentOS 7.9 builder.
 Turns out that the test-mesh-crypto test depends on the following Linux
@@ -33,21 +33,23 @@ which we don't want to do for build reproducibility.
 Instead we just want to skip the test unconditionally. As it's simpler
 to completely override the test instead of patching the build system, we
 opt for doing just that.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123011
-base-commit: 2e55b7301bdfa9a5a5e0dfa18bb99d9a2c13e12d
+ pkgs/os-specific/linux/bluez/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
+index 2e342fbc0392..96b9e5937b3f 100644
+--- a/pkgs/os-specific/linux/bluez/default.nix
++++ b/pkgs/os-specific/linux/bluez/default.nix
+@@ -48,6 +48,11 @@ in stdenv.mkDerivation rec {
+     substituteInPlace tools/hid2hci.rules \
+       --replace /sbin/udevadm ${systemd}/bin/udevadm \
+       --replace "hid2hci " "$out/lib/udev/hid2hci "
++    # Disable some tests:
++    # - test-mesh-crypto depends on the following kernel settings:
++    #   CONFIG_CRYPTO_[USER|USER_API|USER_API_AEAD|USER_API_HASH|AES|CCM|AEAD|CMAC]
++    if [[ ! -f unit/test-mesh-crypto.c ]]; then echo "unit/test-mesh-crypto.c no longer exists"; false; fi
++    echo 'int main() { return 77; }' > unit/test-mesh-crypto.c
+   '';
+ 
+   configureFlags = [
