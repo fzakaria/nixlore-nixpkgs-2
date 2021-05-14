@@ -1,15 +1,32 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telfhash: add support for new TLSH hash format, which has been the default since TLSH 4.0.0. Deprecate support for the old format.
-Date: Fri, 14 May 2021 16:47:39 +0000
-Message-ID: <122746.merged.1621010859@nixpkgs.nixlore.dev>
-In-Reply-To: <122746@nixpkgs.nixlore.dev>
-References: <122746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gwyddion: 2.57 -> 2.58
+Date: Fri, 14 May 2021 16:48:11 +0000
+Message-ID: <123003.c841367829@nixpkgs.nixlore.dev>
+In-Reply-To: <123003@nixpkgs.nixlore.dev>
+References: <123003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122746
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123003#issuecomment-841367829
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f13dbcd79cc59ab24239a167af39fb23f240e1fe.
+Result of `nixpkgs-review pr 123003` at 2ab273a4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- gwyddion
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/science/chemistry/gwyddion/default.nix:82:5:
+```
+   |
+82 |     license = lib.licenses.gpl2;
+   |     ^
+```
