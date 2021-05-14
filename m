@@ -1,40 +1,33 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rippled: fix hashes
-Date: Fri, 14 May 2021 00:00:23 +0000
-Message-ID: <122922.patch.ab3c48d6eecc@nixpkgs.nixlore.dev>
-In-Reply-To: <122922@nixpkgs.nixlore.dev>
-References: <122922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.caffeine: 37 -> 38
+Date: Fri, 14 May 2021 00:02:51 +0000
+Message-ID: <122923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122922/commits/ab3c48d6eecc2ffeb868906bd95fcd1438f2bd21
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122923
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/rippled/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/rippled/default.nix b/pkgs/servers/rippled/default.nix
-index 8c5f5c0e4024..4af309ffd8ba 100644
---- a/pkgs/servers/rippled/default.nix
-+++ b/pkgs/servers/rippled/default.nix
-@@ -32,7 +32,7 @@ let
-   nudb = fetchgit rec {
-     url = "https://github.com/CPPAlliance/NuDB.git";
-     rev = "2.0.5";
--    sha256 = "02zbd07qvdjjsm4ivvhxah5n466bncvm6m03vmq0qdbbrlnp6s37";
-+    sha256 = "sha256-3QmNdpnh9jROsznqoUrxvWUOkN5CjdE+tPh+D+nbvB0=";
-     leaveDotGit = true;
-     fetchSubmodules = true;
-     postFetch = "cd $out && git tag ${rev}";
-@@ -41,7 +41,7 @@ let
-   rocksdb = fetchgit rec {
-     url = "https://github.com/facebook/rocksdb.git";
-     rev = "v6.7.3";
--    sha256 = "16qb636qs2yxqmz30hmvq8mllf038s80p37b0vyc0bazwlr93d9z";
-+    sha256 = "sha256-FqZicXr/3c1w6vR87dRtC3+u0APRx6DzbrMcL1kkMDI=";
-     deepClone = true;
-     fetchSubmodules = false;
-     leaveDotGit = true;
+Add GNOME [40](https://github.com/eonpatapon/gnome-shell-extension-caffeine/blob/v38/caffeine%40patapon.info/metadata.json#L4) support. This update will break `3.36` and `3.38` support.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122923
+base-commit: 8ead5266d09f8a1d312e055a4bdfdcb54f8a0b3e
