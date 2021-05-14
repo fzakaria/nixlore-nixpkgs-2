@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresqlBackup: add types
-Date: Fri, 14 May 2021 15:14:10 +0000
-Message-ID: <111427.c841306410@nixpkgs.nixlore.dev>
-In-Reply-To: <111427@nixpkgs.nixlore.dev>
-References: <111427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] autoconf: 2.70 -> 2.71
+Date: Fri, 14 May 2021 16:36:48 +0000
+Message-ID: <111431.merged.1621010208@nixpkgs.nixlore.dev>
+In-Reply-To: <111431@nixpkgs.nixlore.dev>
+References: <111431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111427#issuecomment-841306410
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111431
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-systemd[1]: postgresqlBackup-miniflux.timer: Cannot add dependency job, ignoring: Unit postgresqlBackup-miniflux.timer has a bad unit file setting.
-```
-
-This is just not okay this way.
+Merged into staging as 0023f45705b87bcd7204a63aa42d473516a9f95f.
