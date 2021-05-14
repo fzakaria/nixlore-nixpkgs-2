@@ -1,36 +1,58 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cd-hit: fix darwin build
-Date: Fri, 14 May 2021 19:33:29 +0000
-Message-ID: <123026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cd-hit: fix darwin build
+Date: Fri, 14 May 2021 19:33:30 +0000
+Message-ID: <123026.patch.4055fa264066@nixpkgs.nixlore.dev>
+In-Reply-To: <123026@nixpkgs.nixlore.dev>
+References: <123026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123026/commits/4055fa264066fbdb286bb330d2b8deb258951061
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-
-Hydra failure: https://hydra.nixos.org/build/142598941/log
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123026
-base-commit: cc2fc35667b5871ad8a7fc7a73d32f4e81068c4c
+ pkgs/applications/science/biology/cd-hit/default.nix | 8 ++++++--
+ pkgs/top-level/all-packages.nix                      | 4 +++-
+ 2 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/cd-hit/default.nix b/pkgs/applications/science/biology/cd-hit/default.nix
+index bed562abe23c..061d9994721f 100644
+--- a/pkgs/applications/science/biology/cd-hit/default.nix
++++ b/pkgs/applications/science/biology/cd-hit/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, makeWrapper, zlib, perl, perlPackages }:
++{ lib, stdenv, fetchFromGitHub, makeWrapper, zlib, perl, perlPackages, openmp }:
+ 
+ stdenv.mkDerivation rec {
+   version = "4.8.1";
+@@ -14,8 +14,12 @@ stdenv.mkDerivation rec {
+   propagatedBuildInputs = [ perl perlPackages.TextNSP perlPackages.PerlMagick ];
+ 
+   nativeBuildInputs = [ zlib makeWrapper ];
++  buildInputs = lib.optional stdenv.cc.isClang openmp;
+ 
+-  makeFlags = [ "PREFIX=$(out)/bin" ];
++  makeFlags = [
++    "CC=${stdenv.cc.targetPrefix}c++"
++    "PREFIX=$(out)/bin"
++  ];
+ 
+   preInstall = "mkdir -p $out/bin";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9ae283aa6b39..096ac3e487ad 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28941,7 +28941,9 @@ in
+ 
+   bppsuite = callPackage ../applications/science/biology/bppsuite { };
+ 
+-  cd-hit = callPackage ../applications/science/biology/cd-hit { };
++  cd-hit = callPackage ../applications/science/biology/cd-hit {
++    inherit (llvmPackages) openmp;
++  };
+ 
+   cmtk = callPackage ../applications/science/biology/cmtk { };
+ 
