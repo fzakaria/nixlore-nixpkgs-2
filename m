@@ -1,17 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 21.05
-Date: Fri, 14 May 2021 00:06:51 +0000
-Message-ID: <122042.c840905115@nixpkgs.nixlore.dev>
-In-Reply-To: <122042@nixpkgs.nixlore.dev>
-References: <122042@nixpkgs.nixlore.dev>
+Subject: Re: 21.05 Feature Freeze
+Date: Fri, 14 May 2021 03:11:03 +0000
+Message-ID: <121972.c840976044@nixpkgs.nixlore.dev>
+In-Reply-To: <121972@nixpkgs.nixlore.dev>
+References: <121972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122042#issuecomment-840905115
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121972#issuecomment-840976044
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @mweinelt I think the reports are beneficial enough to have as part of the top-level post. You're free to edit it to include updated reports if you would like.
-
-Done!
+Not a language or framework, but I would like to get this in, as the current version is old:
+https://github.com/NixOS/nixpkgs/pull/122140
