@@ -1,15 +1,17 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cagebreak: 1.6.0 -> 1.7.0
-Date: Fri, 14 May 2021 06:56:18 +0000
-Message-ID: <119963.closed.1620975378@nixpkgs.nixlore.dev>
-In-Reply-To: <119963@nixpkgs.nixlore.dev>
-References: <119963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] init: lib/flake
+Date: Fri, 14 May 2021 13:59:45 +0000
+Message-ID: <119967.c841262327@nixpkgs.nixlore.dev>
+In-Reply-To: <119967@nixpkgs.nixlore.dev>
+References: <119967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119963
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119967#issuecomment-841262327
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cheaper-nixpkgs-lib-for-flake-users/12444/3
