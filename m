@@ -1,23 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [ZHF] perlPackages.TextBibTeX: use lib instead of lib64 on aarch64
-Date: Fri, 14 May 2021 22:40:45 +0000
-Message-ID: <122567.c841536336@nixpkgs.nixlore.dev>
-In-Reply-To: <122567@nixpkgs.nixlore.dev>
-References: <122567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_*.lldClang: pass -lunwind if exceptions are enabled
+Date: Fri, 14 May 2021 22:51:34 +0000
+Message-ID: <123047.merged.1621032694@nixpkgs.nixlore.dev>
+In-Reply-To: <123047@nixpkgs.nixlore.dev>
+References: <123047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122567#issuecomment-841536336
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123047
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this actually works!
-
-Although, I have just read `move-lib64.sh`, and it looks like this bug just shouldn't happen. I am quite puzzled now. Oh well, if it works...
-
-> > I will report this upstream if this is indeed the source of the problem.
-> 
-> That would be great!
-
-Will do!
+Merged into staging as 93e6a25f50026f52c9b9d0d768ccb3d816a2ff5b.
