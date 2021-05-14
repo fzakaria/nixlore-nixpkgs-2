@@ -1,17 +1,15 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CUPS cannot print to network printer due to mdns timeouts
-Date: Fri, 14 May 2021 10:28:14 +0000
-Message-ID: <118628.c841158874@nixpkgs.nixlore.dev>
-In-Reply-To: <118628@nixpkgs.nixlore.dev>
-References: <118628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: 4.3.2 -> 4.4
+Date: Fri, 14 May 2021 10:55:22 +0000
+Message-ID: <118990.c841171177@nixpkgs.nixlore.dev>
+In-Reply-To: <118990@nixpkgs.nixlore.dev>
+References: <118990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118628#issuecomment-841158874
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118990#issuecomment-841171177
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wanted to link this issue from the [wiki](https://nixos.wiki/wiki/Printing#Client_.28Linux.29) and found that @Juanibiapina added there a comment suggesting that he might have the same problem. @Juanibiapina, does the above workaround make your setup work without restarting cups after booting?
-
-If yes, I'd update your comment, because it's not accurate. The `nssmdns` is not needed, because it is pulled in by `services.avahi.nssmdns = true;` mentioned on the previous line.
+@vcunat I'm working with upstream on this, what SDK version are we building with?
