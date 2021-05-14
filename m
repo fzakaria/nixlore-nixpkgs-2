@@ -1,15 +1,15 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.hid-nintendo: init at 3.1
-Date: Mon, 10 May 2021 16:00:57 +0000
-Message-ID: <108348.c836884504@nixpkgs.nixlore.dev>
-In-Reply-To: <108348@nixpkgs.nixlore.dev>
-References: <108348@nixpkgs.nixlore.dev>
+Subject: Re: foliate: eBook viewer
+Date: Fri, 14 May 2021 05:12:50 +0000
+Message-ID: <108461.c841010366@nixpkgs.nixlore.dev>
+In-Reply-To: <108461@nixpkgs.nixlore.dev>
+References: <108461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108348#issuecomment-836884504
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108461#issuecomment-841010366
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that this evaluates and builds (on both `linuxPackages` and `linuxPackages_latest`), and that the module seems to work (I was able to `insmod` it). I haven't tried pairing a controller but I don't see why it shouldn't work.
+This is now available.
