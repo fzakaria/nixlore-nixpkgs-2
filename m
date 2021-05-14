@@ -1,25 +1,32 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytorch: unvendor pybind11
-Date: Fri, 14 May 2021 16:33:26 +0000
-Message-ID: <122967.rc632652971@nixpkgs.nixlore.dev>
-In-Reply-To: <122967.rc632582737@nixpkgs.nixlore.dev>
-References: <122967@nixpkgs.nixlore.dev> <122967.rc632582737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pybind11: drop
+Date: Fri, 14 May 2021 16:34:49 +0000
+Message-ID: <123008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122967#discussion_r632652971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123008
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-> @@ -23,6 +23,14 @@ buildPythonPackage rec {
->      sha256 = "1lsacpawl2gb5qlh0cawj9swsyfbwhzhwiv6553a7lsigdbadqpy";
->    };
->  
-> +  patches = [
-> +    # fix pybind11Config.cmake
-> +    (fetchpatch {
-> +      url = "https://github.com/pybind/pybind11/commit/d9c4e1047a95f023633a7260af5a633307438941.patch";
+###### Motivation for this change
+Instead, `pythonPackages.pybind11` for the appropriate version of Python should be used.
 
-I honestly don't know but I've done this quite often in the past. Since I created the PR, I'll make sure to test this if the commit is amended.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123008
+base-commit: 2f06be9f99f56275951d7b3a3f642608e2f90fe7
