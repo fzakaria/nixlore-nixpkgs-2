@@ -1,32 +1,40 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nss: 3.64 -> 3.66, cacert: 3.63 -> 3.66
-Date: Fri, 14 May 2021 23:06:30 +0000
-Message-ID: <123048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nss: 3.64 -> 3.66
+Date: Fri, 14 May 2021 23:06:31 +0000
+Message-ID: <123048.patch.db82e8c2e216@nixpkgs.nixlore.dev>
+In-Reply-To: <123048@nixpkgs.nixlore.dev>
+References: <123048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123048/commits/db82e8c2e21610222d00c507fb7a16d83dfd8738
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream release. Release notes not out yet, but will be linked here: https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/NSS_Releases
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123048
-base-commit: ffe6577d05a31ef7190151fcac9efc96b9162222
+ pkgs/development/libraries/nss/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index 962204268d7f..e23aff9fcd83 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -18,7 +18,7 @@ let
+   #       It will rebuild itself using the version of this package (NSS) and if
+   #       an update is required do the required changes to the expression.
+   #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+-  version = "3.64";
++  version = "3.66";
+   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
+ 
+ in stdenv.mkDerivation rec {
+@@ -27,7 +27,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
+-    sha256 = "09hivz4qf3dw7m21lshw34l0yncinwn4ax5w3rpkm71f2wkm85yk";
++    sha256 = "1jfdnh5l4k57r2vb07s06hqi7m2qzk0d9x25lsdsrw3cflx9x9w9";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
