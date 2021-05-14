@@ -1,44 +1,92 @@
-From: "polygon" <polygon@users.noreply.github.com>
+From: "polygon" <polygon@wh2.tu-dresden.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blobfuse: 1.0.2 -> 1.3.7, separately build cpplite
-Date: Fri, 14 May 2021 10:52:34 +0000
-Message-ID: <122976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blobfuse: Bump version, separately build cpplite
+Date: Fri, 14 May 2021 10:52:35 +0000
+Message-ID: <122976.patch.6fffe72d9912@nixpkgs.nixlore.dev>
+In-Reply-To: <122976@nixpkgs.nixlore.dev>
+References: <122976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122976/commits/6fffe72d991210cf0c1b0f80b223a7715dc4f500
 X-GitHub-Login: polygon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* Build was broken due to missing `<stdexcept>` include, fix available in newer upstream release
-* Bumped version from 1.0.2 -> 1.3.7
-* Build scripts have changed, `cpplite` (azure-storage-lite) is now built in a separate CMake run
-* Upstream uses `build.sh` to manually copy resulting static libraries from `cpplite` build for `blobfuse` build, I put `cpplite` in a separate derivation and have the main `blobfuse` derivation depend on it
-* Upstream build would not install `libazure-storage-adls.a` during `cpplite` build, instead relying on manual copying in `build.sh` script
-* Added a patch to install `libazure-storage-adls.a` during `cpplite` build, so it is properly picked up during `blobfuse` build
-
-The resulting binary works, but since I am not an Azure user, I could not test for actual functionality.
-
-ZHF: #122042
-
-@jonringer
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* Bump version to most recent 1.3.7 release
+* Build scripts have changed, cpplite (azure-storage-lite) is now
+  built separately
+* Upstream they use build.sh to copy resulting static libraries to
+  locations for blobfuse build, I put cpplite in a separate build
+* adls library from cpplite was not installed and hence, not found
+  by main blockfuse build, added a patch to install adls library, too
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122976
-base-commit: de8dbb21fbf740927ad2888bac59215a92a64ee0
+ pkgs/tools/filesystems/blobfuse/default.nix   | 29 ++++++++++++++-----
+ .../filesystems/blobfuse/install-adls.patch   | 14 +++++++++
+ 2 files changed, 35 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/tools/filesystems/blobfuse/install-adls.patch
+
+diff --git a/pkgs/tools/filesystems/blobfuse/default.nix b/pkgs/tools/filesystems/blobfuse/default.nix
+index 651e93f42137..a620a07d4753 100644
+--- a/pkgs/tools/filesystems/blobfuse/default.nix
++++ b/pkgs/tools/filesystems/blobfuse/default.nix
+@@ -1,19 +1,32 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, curl, gnutls, libgcrypt, libuuid, fuse }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "blobfuse";
+-  version = "1.0.2";
++{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, curl, gnutls, libgcrypt, libuuid, fuse, boost }:
+ 
++let
++  version = "1.3.7";
+   src = fetchFromGitHub {
+     owner  = "Azure";
+     repo   = "azure-storage-fuse";
+-    rev    = "v${version}";
+-    sha256 = "1qh04z1fsj1l6l12sz9yl2sy9hwlrnzac54hwrr7wvsgv90n9gbp";
++    rev    = "blobfuse-${version}-Linux";
++    sha256 = "sha256-yihIuS4AG489U7eBi/p7H6S7Cg54kkQeNVCexxQZ60A=";
+   };
++  cpplite = stdenv.mkDerivation rec {
++    pname = "cpplite";
++    inherit version src;
++
++    sourceRoot = "source/cpplite";
++    patches = [ ./install-adls.patch ];
++
++    cmakeFlags = [ "-DBUILD_ADLS=ON" "-DUSE_OPENSSL=OFF" ];
++
++    buildInputs = [ curl libuuid gnutls ];
++    nativeBuildInputs = [ cmake pkg-config ];
++  };
++in stdenv.mkDerivation rec {
++  pname = "blobfuse";
++  inherit version src;
+ 
+   NIX_CFLAGS_COMPILE = "-Wno-error=catch-value";
+ 
+-  buildInputs = [ curl gnutls libgcrypt libuuid fuse ];
++  buildInputs = [ curl gnutls libgcrypt libuuid fuse boost cpplite ];
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/tools/filesystems/blobfuse/install-adls.patch b/pkgs/tools/filesystems/blobfuse/install-adls.patch
+new file mode 100644
+index 000000000000..e48f4d592f68
+--- /dev/null
++++ b/pkgs/tools/filesystems/blobfuse/install-adls.patch
+@@ -0,0 +1,14 @@
++diff --git a/adls/CMakeLists.txt b/adls/CMakeLists.txt
++index 1fb7146..22e663a 100644
++--- a/adls/CMakeLists.txt
+++++ b/adls/CMakeLists.txt
++@@ -50,3 +50,9 @@ if(BUILD_TESTS)
++   string(REGEX REPLACE "([^;]+)" "${CMAKE_CURRENT_SOURCE_DIR}/\\1" AZURE_STORAGE_ADLS_TEST_SOURCES "${AZURE_STORAGE_ADLS_TEST_SOURCES}")
++   set(AZURE_STORAGE_ADLS_TEST_SOURCES ${AZURE_STORAGE_ADLS_TEST_SOURCES} PARENT_SCOPE)
++ endif()
+++
+++install(TARGETS azure-storage-adls
+++        ARCHIVE DESTINATION lib
+++        LIBRARY DESTINATION lib
+++        RUNTIME DESTINATION bin)
+++
