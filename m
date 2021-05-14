@@ -1,27 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: rewrite
-Date: Fri, 14 May 2021 17:08:01 +0000
-Message-ID: <122945.rc632673499@nixpkgs.nixlore.dev>
-In-Reply-To: <122945.patch.cfd20fa9e113@nixpkgs.nixlore.dev>
-References: <122945@nixpkgs.nixlore.dev> <122945.patch.cfd20fa9e113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] neovide: init at ba42855
+Date: Fri, 14 May 2021 17:08:07 +0000
+Message-ID: <122998.c841379718@nixpkgs.nixlore.dev>
+In-Reply-To: <122998@nixpkgs.nixlore.dev>
+References: <122998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122945#discussion_r632673499
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122998#issuecomment-841379718
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/default.nix b/pkgs/development/compilers/zig/default.nix
-> @@ -33,12 +43,12 @@ llvmPackages.stdenv.mkDerivation rec {
-> [...]
->        "General-purpose programming language and toolchain for maintaining robust, optimal, and reusable software";
-> -    homepage = "https://ziglang.org/";
->      license = licenses.mit;
-> +    maintainers = with maintainers; [ andrewrk AndersonTorres ];
->      platforms = platforms.unix;
-> -    maintainers = [ maintainers.andrewrk ];
->      # See https://github.com/NixOS/nixpkgs/issues/86299
->      broken = stdenv.isDarwin;
+I'm hitting [this bug](https://github.com/Kethku/neovide/issues/459) under sway 🤷🏻‍♂️ 
 
-Can it be done via llvmPackages.stdenv?
+```
+❯ neovide
+Ignored client type property: "methods"
+Ignored client type property: "attributes"
+thread 'main' panicked at 'Could not create surface', src/renderer/rendered_window.rs:40:6
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+```
