@@ -1,36 +1,55 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagemagick6: fix darwin build
-Date: Fri, 14 May 2021 19:24:31 +0000
-Message-ID: <123023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick6: fix darwin build
+Date: Fri, 14 May 2021 19:24:32 +0000
+Message-ID: <123023.patch.4fc0edb8b29f@nixpkgs.nixlore.dev>
+In-Reply-To: <123023@nixpkgs.nixlore.dev>
+References: <123023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123023/commits/4fc0edb8b29fcd9e32cfd6b52231ccf151b1c26e
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-
-Hydra failure: https://hydra.nixos.org/build/142626527/nixlog/1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123023
-base-commit: cc2fc35667b5871ad8a7fc7a73d32f4e81068c4c
+ pkgs/applications/graphics/ImageMagick/6.x.nix | 5 +++--
+ pkgs/top-level/all-packages.nix                | 2 +-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/6.x.nix b/pkgs/applications/graphics/ImageMagick/6.x.nix
+index c77e60950c96..d6e97c5d682f 100644
+--- a/pkgs/applications/graphics/ImageMagick/6.x.nix
++++ b/pkgs/applications/graphics/ImageMagick/6.x.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config, libtool
+ , bzip2, zlib, libX11, libXext, libXt, fontconfig, freetype, ghostscript, libjpeg, djvulibre
+ , lcms2, openexr, libpng, librsvg, libtiff, libxml2, openjpeg, libwebp, fftw, libheif, libde265
+-, ApplicationServices
++, ApplicationServices, Foundation
+ }:
+ 
+ let
+@@ -50,7 +50,8 @@ stdenv.mkDerivation rec {
+     ]
+     ++ lib.optionals (!stdenv.hostPlatform.isMinGW)
+       [ openexr librsvg openjpeg ]
+-    ++ lib.optional stdenv.isDarwin ApplicationServices;
++    ++ lib.optionals stdenv.isDarwin
++      [ ApplicationServices Foundation ];
+ 
+   propagatedBuildInputs =
+     [ bzip2 freetype libjpeg lcms2 fftw ]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9ae283aa6b39..25e0fea7748d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24110,7 +24110,7 @@ in
+   };
+ 
+   imagemagick6 = callPackage ../applications/graphics/ImageMagick/6.x.nix {
+-    inherit (darwin.apple_sdk.frameworks) ApplicationServices;
++    inherit (darwin.apple_sdk.frameworks) ApplicationServices Foundation;
+     ghostscript = null;
+   };
+ 
