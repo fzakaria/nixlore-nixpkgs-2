@@ -1,27 +1,19 @@
 From: "mofrim" <mofrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] manim: remove old manim(lib) package and init at 0.15.2
-Date: Fri, 14 May 2021 00:31:30 +0000
-Message-ID: <120479.rc632182043@nixpkgs.nixlore.dev>
-In-Reply-To: <120479.rc632078232@nixpkgs.nixlore.dev>
-References: <120479@nixpkgs.nixlore.dev> <120479.rc632078232@nixpkgs.nixlore.dev>
+Date: Fri, 14 May 2021 01:53:35 +0000
+Message-ID: <120479.rc632212738@nixpkgs.nixlore.dev>
+In-Reply-To: <120479.rc632079305@nixpkgs.nixlore.dev>
+References: <120479@nixpkgs.nixlore.dev> <120479.rc632079305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120479#discussion_r632182043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120479#discussion_r632212738
 X-GitHub-Login: mofrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/manim-community/default.nix b/pkgs/applications/video/manim-community/default.nix
-> @@ -0,0 +1,141 @@
-> [...]
-> +      3Blue1Brown on YouTube. This is the community maintained version of
-> +      manim.
-> +    '';
-> +    homepage = "https://github.com/ManimCommunity/manim";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ friedelino ];
-> +  };
-> +}
+> diff --git a/pkgs/development/python-modules/manimpango/pangocairo.patch b/pkgs/development/python-modules/manimpango/pangocairo.patch
+> @@ -0,0 +1,21 @@
+> +diff --git a/setup.py b/setup.py
 
-:+1:
+done!
