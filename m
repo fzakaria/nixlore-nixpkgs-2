@@ -1,19 +1,17 @@
-From: "ahldr" <ahldr@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] awscli: 1.19.52 -> 1.19.55
-Date: Fri, 14 May 2021 15:34:39 +0000
-Message-ID: <120066.c841319044@nixpkgs.nixlore.dev>
-In-Reply-To: <120066@nixpkgs.nixlore.dev>
-References: <120066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] manim: remove old manim(lib) package and init at 0.15.2
+Date: Fri, 14 May 2021 16:18:01 +0000
+Message-ID: <120479.r659995895@nixpkgs.nixlore.dev>
+In-Reply-To: <120479@nixpkgs.nixlore.dev>
+References: <120479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120066#issuecomment-841319044
-X-GitHub-Login: ahldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120479#pullrequestreview-659995895
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry to be annoying, but this is no longer the most up-to-date version of awscli1, [1.19.72](https://github.com/aws/aws-cli/releases/tag/1.19.72) is, could that be the reason I'm getting this error trying to build it?:
-```
-ERROR: Could not find a version that satisfies the requirement colorama<0.4.4,>=0.2.5 (from awscli)
-ERROR: No matching distribution found for colorama<0.4.4,>=0.2.5
-```
+Approved.
+
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
