@@ -1,31 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erlang: 23.3.2 -> 23.3.4
-Date: Fri, 14 May 2021 04:43:43 +0000
-Message-ID: <122949.patch.3519c1caf7f5@nixpkgs.nixlore.dev>
-In-Reply-To: <122949@nixpkgs.nixlore.dev>
-References: <122949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oil: 0.8.10 -> 0.8.11
+Date: Fri, 14 May 2021 04:44:27 +0000
+Message-ID: <122948.c841002196@nixpkgs.nixlore.dev>
+In-Reply-To: <122948@nixpkgs.nixlore.dev>
+References: <122948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122949/commits/3519c1caf7f5634cc0a3060e4a3ff515b3bc48bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122948#issuecomment-841002196
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/erlang/R23.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 122948` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/erlang/R23.nix b/pkgs/development/interpreters/erlang/R23.nix
-index 5334429fbbac..8fc7d8feac80 100644
---- a/pkgs/development/interpreters/erlang/R23.nix
-+++ b/pkgs/development/interpreters/erlang/R23.nix
-@@ -3,6 +3,6 @@
- # How to obtain `sha256`:
- # nix-prefetch-url --unpack https://github.com/erlang/otp/archive/OTP-${version}.tar.gz
- mkDerivation {
--  version = "23.3.2";
--  sha256 = "eU3BmBJqrcg3FmkuAIfB3UoSNfQQfvGNyC2jBffwm/w=";
-+  version = "23.3.4";
-+  sha256 = "EKewwcK1Gr84mmFVxVmOLaPiFtsG3r/1ubGOUwM/EYY=";
- }
+  1 package built:
+
+- oil
