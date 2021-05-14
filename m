@@ -1,32 +1,48 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-calendar: 40.0 -> 40.1
-Date: Fri, 14 May 2021 16:49:35 +0000
-Message-ID: <123004.c841368581@nixpkgs.nixlore.dev>
-In-Reply-To: <123004@nixpkgs.nixlore.dev>
-References: <123004@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi4: GPIO Access and Hardware Revision Missing
+Date: Fri, 14 May 2021 16:50:38 +0000
+Message-ID: <122993.c841369191@nixpkgs.nixlore.dev>
+In-Reply-To: <122993@nixpkgs.nixlore.dev>
+References: <122993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123004#issuecomment-841368581
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122993#issuecomment-841369191
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123004` at 5600ea29 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Yep, it is running this kernel version. Here is the relevant part of the `configuration.nix`:
+```nix
+boot = {
+    loader = {
+      # Use the extlinux bootloader instead of Grub.
+      grub.enable = false;
+      generic-extlinux-compatible.enable = true;
+      
+      raspberryPi = {
+        enable = true;
+        version = 4;
+        # Stuff that goes into /boot/config.txt
+        firmwareConfig = ''
+          iomem=relaxed
+          strict-devmem=0
+        '';
+      };
+    };
+    
+    # Must use a custom raspberry pi 4 kernel for drivers
+    kernelPackages = pkgs.linuxPackages_rpi4;
 
-  1 package built successfully:
-
-- gnome.gnome-calendar
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/desktops/gnome/apps/gnome-calendar/default.nix:81:5:
+    # Makes the TTYs working
+    kernelParams = [
+      "8250.nr_uarts=1"
+      "console=ttyAMA0,115200"
+      "console=tty1"
+      "iomem=relaxed"
+      "strict-devmem=0"
+    ];
+  };
 ```
-   |
-81 |     license = licenses.gpl3;
-   |     ^
-```
+
+The `iomem=relaxed` and `strict-devmem=0` lines are taken from the second bug report against pigpio, but I am not sure if they really make it to the configuration. The Debian wiki [also mentions this](https://wiki.debian.org/RaspberryPi4) (section GPIO support), as the default kernel configuration seems to be the cause of at least the mmap error.
