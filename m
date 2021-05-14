@@ -1,19 +1,31 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clair: 4.0.5 -> 4.1.0
-Date: Fri, 14 May 2021 07:40:16 +0000
-Message-ID: <122940.c841073859@nixpkgs.nixlore.dev>
+Date: Fri, 14 May 2021 07:42:43 +0000
+Message-ID: <122940.r659598038@nixpkgs.nixlore.dev>
 In-Reply-To: <122940@nixpkgs.nixlore.dev>
 References: <122940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122940#issuecomment-841073859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122940#pullrequestreview-659598038
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122940` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/122940#issuecomment-841073859)
+- [ ] all depending packages build
+- [x] tested on x86_64
 
-- clair
+```bash
+...ew/pr-122940]$ ./results/clair/bin/clair -h
+Usage of ./results/clair/bin/clair:
+  -conf value
+        The file system path to Clair's config file.
+[...]           
+```
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
