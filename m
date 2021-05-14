@@ -1,74 +1,93 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_03/12]_gnome.gnome-remote-desktop:_0.1.9_=E2=86=92_40.1?=
-Date: Fri, 14 May 2021 14:43:41 +0000
-Message-ID: <122997.patch.2257cc06ee8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] gtk-frdp: init at 3.37.1-unstable-2020-10-26
+Date: Fri, 14 May 2021 14:43:42 +0000
+Message-ID: <122997.patch.4d2d4d329df1@nixpkgs.nixlore.dev>
 In-Reply-To: <122997@nixpkgs.nixlore.dev>
 References: <122997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122997/commits/2257cc06ee8fd1ca1f37ba8c741310c188ee06ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122997/commits/4d2d4d329df1f017e19832600eedcc4d0a2be27e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../core/gnome-remote-desktop/default.nix      | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ .../libraries/gtk-frdp/default.nix            | 54 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/libraries/gtk-frdp/default.nix
 
-diff --git a/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix b/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
-index 8411b2edecb4..fda0f6e2ffd6 100644
---- a/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
-@@ -12,17 +12,20 @@
- , libvncserver
- , libsecret
- , libnotify
-+, libxkbcommon
- , gdk-pixbuf
- , freerdp
-+, fuse3
-+, gnome
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-remote-desktop";
--  version = "0.1.9";
-+  version = "40.1";
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-8iZtp4tBRT7NNRKuzwop3rcMvq16RG/I2sAlEIsJ0M8=";
-+    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
-+    hash = "sha256-mvpuUlVwo3IJP5cwM4JwkDiU87H5+KnfX1eDbqHSnek=";
-   };
- 
-   nativeBuildInputs = [
-@@ -36,11 +39,13 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     cairo
-     freerdp
-+    fuse3
-     gdk-pixbuf # For libnotify
-     glib
-     libnotify
-     libsecret
-     libvncserver
-+    libxkbcommon
-     pipewire
-     systemd
-   ];
-@@ -54,6 +59,13 @@ stdenv.mkDerivation rec {
-     "-Dsystemd_user_unit_dir=${placeholder "out"}/lib/systemd/user"
-   ];
- 
+diff --git a/pkgs/development/libraries/gtk-frdp/default.nix b/pkgs/development/libraries/gtk-frdp/default.nix
+new file mode 100644
+index 000000000000..e6c6d9391933
+--- /dev/null
++++ b/pkgs/development/libraries/gtk-frdp/default.nix
+@@ -0,0 +1,54 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, meson
++, ninja
++, pkg-config
++, vala
++, gobject-introspection
++, glib
++, gtk3
++, freerdp
++, nix-update-script
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gtk-frdp";
++  version = "3.37.1-unstable-2020-10-26";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "GNOME";
++    repo = pname;
++    rev = "805721e82ca1df6a50da3b5bd3b75d6747016482";
++    sha256 = "q/UFKYj3LUkAzll3KeKd6oec0GJnDtTuFMTTatKFlcs=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    vala
++    gobject-introspection
++  ];
++
++  buildInputs = [
++    glib
++    gtk3
++    freerdp
++  ];
++
 +  passthru = {
-+    updateScript = gnome.updateScript {
-+      packageName = pname;
-+      attrPath = "gnome.${pname}";
++    updateScript = nix-update-script {
++      attrPath = pname;
 +    };
 +  };
 +
-   meta = with lib; {
-     homepage = "https://wiki.gnome.org/Projects/Mutter/RemoteDesktop";
-     description = "GNOME Remote Desktop server";
++  meta = with lib; {
++    homepage = "https://gitlab.gnome.org/GNOME/gtk-frdp";
++    description = "RDP viewer widget for GTK";
++    maintainers = teams.gnome.members;
++    license = licenses.lgpl3Plus;
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bd951f15f514..6ebd1d6e5676 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5359,6 +5359,8 @@ in
+ 
+   gtkperf = callPackage ../development/tools/misc/gtkperf { };
+ 
++  gtk-frdp = callPackage ../development/libraries/gtk-frdp {};
++
+   gtk-vnc = callPackage ../tools/admin/gtk-vnc {};
+ 
+   gtmess = callPackage ../applications/networking/instant-messengers/gtmess {
