@@ -1,105 +1,259 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] highlight: 4.0 -> 4.1
-Date: Fri, 14 May 2021 23:20:59 +0000
-Message-ID: <123044.c841546723@nixpkgs.nixlore.dev>
-In-Reply-To: <123044@nixpkgs.nixlore.dev>
-References: <123044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
+Date: Fri, 14 May 2021 23:24:04 +0000
+Message-ID: <123046.c841547587@nixpkgs.nixlore.dev>
+In-Reply-To: <123046@nixpkgs.nixlore.dev>
+References: <123046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123044#issuecomment-841546723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#issuecomment-841547587
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123044` at c7c4ebd0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 123046` at 016a9013 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  12 packages built successfully:
 
-- spring
-- springLobby
+- paperless-ng
+- python38Packages.concurrent-log-handler
+- python38Packages.inotify-simple
+- python38Packages.inotifyrecursive
+- python38Packages.tika
+- python38Packages.watchgod
+- python39Packages.concurrent-log-handler
+- python39Packages.inotify-simple
+- python39Packages.inotifyrecursive
+- python39Packages.tika
+- python39Packages.watchgod
+- xkeysnail
 
-  1 package failed to build:
+  11 suggestions:
 
-- public-inbox <https://gist.github.com/947df2f99e571a3bb677c09d67925ce1>
+- warning: unused-argument
 
-  25 packages built successfully:
+Unused argument: `stdenv`.
+Near pkgs/development/python-modules/inotifyrecursive/default.nix:2:3:
+```
+  |
+2 | , stdenv
+  |   ^
+```
+- warning: unused-argument
 
-- adapta-gtk-theme
-- almanah
-- asciidoc-full
-- asciidoc-full-with-plugins
-- btrbk
-- ccache
-- ccacheStdenv
-- chrome-gnome-shell
-- disorderfs
-- evolution
-- evolution-ews
-- gnome.gnome-session (gnome.gnome_session)
-- gnome.gnome-shell (gnome.gnome_shell)
-- gnome.gnome-terminal (gnome.gnome_terminal)
-- gnome.gnome-tweaks (gnome.gnome-tweak-tool)
-- gnome.pomodoro
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- highlight
-- ikiwiki
-- rep (kakounePlugins.rep)
-- pantheon.elementary-session-settings
-- phosh
-- ranger
-- udiskie
+Unused argument: `stdenv`.
+Near pkgs/development/python-modules/watchgod/default.nix:2:3:
+```
+  |
+2 | , stdenv
+  |   ^
+```
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/watchgod/default.nix:17:0:
+```
+   |
+17 |     description = "Simple, modern file watching and code reload in python.";
+   | ^
+```
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
 
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/inotifyrecursive/default.nix:20:0:
+```
+   |
+20 |     description = "Simple recursive inotify watches for Python";
+   | ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/tika/default.nix:24:0:
+```
+   |
+24 |     description = "A Python binding to the Apache Tika™ REST services";
+   | ^
+```
+- warning: unused-argument
+
+Unused argument: `stdenv`.
+Near pkgs/applications/office/paperless-ng/default.nix:1:3:
+```
+  |
+1 | { stdenv
+  |   ^
+```
+- warning: unused-argument
+
+Unused argument: `stdenv`.
+Near pkgs/development/python-modules/tika/default.nix:2:3:
+```
+  |
+2 | , stdenv
+  |   ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/inotify-simple/default.nix:17:0:
+```
+   |
+17 |     description = "A simple Python wrapper around inotify";
+   | ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/inotifyrecursive/default.nix:22:5:
+```
+   |
+22 |     license = licenses.lgpl3;
+   |     ^
+```
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/concurrent-log-handler/default.nix:20:0:
+```
+   |
+20 |     description = "An additional log handler for Python's standard logging package";
+   | ^
+```
+- warning: unused-argument
+
+Unused argument: `stdenv`.
+Near pkgs/development/python-modules/concurrent-log-handler/default.nix:2:3:
+```
+  |
+2 | , stdenv
+  |   ^
+```
 --------
 
-Result of `nixpkgs-review pr 123044` at c7c4ebd0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 123046` at 016a9013 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  13 packages built successfully:
 
-- spring
-- springLobby
+- paperless
+- paperless-ng
+- python38Packages.concurrent-log-handler
+- python38Packages.inotify-simple
+- python38Packages.inotifyrecursive
+- python38Packages.tika
+- python38Packages.watchgod
+- python39Packages.concurrent-log-handler
+- python39Packages.inotify-simple
+- python39Packages.inotifyrecursive
+- python39Packages.tika
+- python39Packages.watchgod
+- xkeysnail
 
-  1 package failed to build:
+  11 suggestions:
 
-- public-inbox <https://gist.github.com/98fc19b3f5a6ced11f8a97c77485c627>
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
 
-  31 packages built successfully:
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
 
-- adapta-gtk-theme
-- almanah
-- asciidoc-full
-- asciidoc-full-with-plugins
-- btrbk
-- ccache
-- ccacheStdenv
-- ccacheWrapper
-- chrome-gnome-shell
-- clevis
-- disorderfs
-- evolution
-- evolution-ews
-- evolutionWithPlugins
-- gnome.gnome-session (gnome.gnome_session)
-- gnome.gnome-shell (gnome.gnome_shell)
-- gnome.gnome-terminal (gnome.gnome_terminal)
-- gnome.gnome-tweaks (gnome.gnome-tweak-tool)
-- gnome.pomodoro
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.night-theme-switcher
-- highlight
-- ikiwiki
-- rep (kakounePlugins.rep)
-- luksmeta
-- pantheon.elementary-session-settings
-- phosh
-- ranger
-- tang
-- udiskie
+Near pkgs/development/python-modules/tika/default.nix:24:0:
+```
+   |
+24 |     description = "A Python binding to the Apache Tika™ REST services";
+   | ^
+```
+- warning: unused-argument
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Unused argument: `stdenv`.
+Near pkgs/development/python-modules/concurrent-log-handler/default.nix:2:3:
+```
+  |
+2 | , stdenv
+  |   ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/inotify-simple/default.nix:17:0:
+```
+   |
+17 |     description = "A simple Python wrapper around inotify";
+   | ^
+```
+- warning: unused-argument
+
+Unused argument: `stdenv`.
+Near pkgs/development/python-modules/tika/default.nix:2:3:
+```
+  |
+2 | , stdenv
+  |   ^
+```
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/concurrent-log-handler/default.nix:20:0:
+```
+   |
+20 |     description = "An additional log handler for Python's standard logging package";
+   | ^
+```
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/watchgod/default.nix:17:0:
+```
+   |
+17 |     description = "Simple, modern file watching and code reload in python.";
+   | ^
+```
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/inotifyrecursive/default.nix:20:0:
+```
+   |
+20 |     description = "Simple recursive inotify watches for Python";
+   | ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/inotifyrecursive/default.nix:22:5:
+```
+   |
+22 |     license = licenses.lgpl3;
+   |     ^
+```
+- warning: unused-argument
+
+Unused argument: `stdenv`.
+Near pkgs/applications/office/paperless-ng/default.nix:1:3:
+```
+  |
+1 | { stdenv
+  |   ^
+```
+- warning: unused-argument
+
+Unused argument: `stdenv`.
+Near pkgs/development/python-modules/inotifyrecursive/default.nix:2:3:
+```
+  |
+2 | , stdenv
+  |   ^
+```
+- warning: unused-argument
+
+Unused argument: `stdenv`.
+Near pkgs/development/python-modules/watchgod/default.nix:2:3:
+```
+  |
+2 | , stdenv
+  |   ^
+```
