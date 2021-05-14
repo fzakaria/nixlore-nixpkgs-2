@@ -1,15 +1,17 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "ydlr" <ydlr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arc-theme: 20210127 -> 20210412
-Date: Fri, 14 May 2021 18:44:27 +0000
-Message-ID: <122103.r660107796@nixpkgs.nixlore.dev>
-In-Reply-To: <122103@nixpkgs.nixlore.dev>
-References: <122103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] restore buildMix and its bootstrapper
+Date: Fri, 14 May 2021 21:03:46 +0000
+Message-ID: <122374.c841502502@nixpkgs.nixlore.dev>
+In-Reply-To: <122374@nixpkgs.nixlore.dev>
+References: <122374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122103#pullrequestreview-660107796
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122374#issuecomment-841502502
+X-GitHub-Login: ydlr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@afontaine, the idea is that you would write a derivation for each of your dependencies, then include them in the `beamDeps` list.
+
+That said, you may be able to use fetchMixDeps by adding a preBuild hook that copies the result of fetchMixDeps into the $TEMPDIR/deps directory.
