@@ -1,64 +1,117 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_06/12]_libportal:_0.3_=E2=86=92_0.4?=
-Date: Fri, 14 May 2021 14:43:44 +0000
-Message-ID: <122997.patch.bb1355a22dba@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_07/12]_gnome.gnome-todo:_3.28.1_=E2=86=92_40.0?=
+Date: Fri, 14 May 2021 14:43:45 +0000
+Message-ID: <122997.patch.19536e9a6ab8@nixpkgs.nixlore.dev>
 In-Reply-To: <122997@nixpkgs.nixlore.dev>
 References: <122997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122997/commits/bb1355a22dbab890b01ed9c94f75b0c5572d3709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122997/commits/19536e9a6ab84f19c4fc947f29c670e17971a571
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libportal/default.nix           | 21 ++++---------------
- 1 file changed, 4 insertions(+), 17 deletions(-)
+ .../gnome/apps/gnome-todo/default.nix         | 54 +++++++++----------
+ 1 file changed, 25 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/development/libraries/libportal/default.nix b/pkgs/development/libraries/libportal/default.nix
-index 5eacdaa8f3c8..97c5303eabe7 100644
---- a/pkgs/development/libraries/libportal/default.nix
-+++ b/pkgs/development/libraries/libportal/default.nix
-@@ -1,6 +1,6 @@
+diff --git a/pkgs/desktops/gnome/apps/gnome-todo/default.nix b/pkgs/desktops/gnome/apps/gnome-todo/default.nix
+index 885f21cf3ec8..ae1334cd562b 100644
+--- a/pkgs/desktops/gnome/apps/gnome-todo/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-todo/default.nix
+@@ -1,4 +1,5 @@
 -{ lib, stdenv
-+{ stdenv
-+, lib
- , fetchFromGitHub
--, fetchpatch
++{ lib
++, stdenv
+ , fetchurl
+ , fetchpatch
  , meson
- , ninja
- , pkg-config
-@@ -12,7 +12,7 @@
+@@ -9,13 +10,14 @@
+ , gettext
+ , gnome
+ , glib
+-, gtk3
++, gtk4
++, wayland
++, libadwaita
+ , libpeas
+ , gnome-online-accounts
+ , gsettings-desktop-schemas
++, libportal
+ , evolution-data-server
+-, libxml2
+-, libsoup
+ , libical
+ , librest
+ , json-glib
+@@ -23,26 +25,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "libportal";
--  version = "0.3";
-+  version = "0.4";
+   pname = "gnome-todo";
+-  version = "3.28.1";
++  version = "40.0";
  
-   outputs = [ "out" "dev" "devdoc" ];
- 
-@@ -20,22 +20,9 @@ stdenv.mkDerivation rec {
-     owner = "flatpak";
-     repo = pname;
-     rev = version;
--    sha256 = "1s3g17zbbmq3m5jfs62fl94p4irln9hfhpybj7jb05z0p1939rk3";
-+    sha256 = "fuYZWGkdazq6H0rThqpF6KIcvwgc17o+CiISb1LjBso=";
+   src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "08ygqbib72jlf9y0a16k54zz51sncpq2wa18wp81v46q8301ymy7";
++    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
++    sha256 = "aAl8lvBnXHFCZn0QQ0ToNHLdf8xTj+wKzb9gJrucobE=";
    };
  
 -  patches = [
--    # Fix build and .pc file
--    # https://github.com/flatpak/libportal/pull/20
+-    # fix build with libecal 2.0
 -    (fetchpatch {
--      url = "https://github.com/flatpak/libportal/commit/7828be4ec8f05f8de7b129a1e35b5039d8baaee3.patch";
--      sha256 = "04nadcxx69mbnzljwjrzm88cgapn14x3mghpkhr8b9yrjn7yj86h";
--    })
--    (fetchpatch {
--      url = "https://github.com/flatpak/libportal/commit/bf5de2f6fefec65f701b4ec8712b48b29a33fb71.patch";
--      sha256 = "1v0b09diq49c01j5gg2bpvn5f5gfw1a5nm1l8grc4qg4z9jck1z8";
+-      name = "gnome-todo-eds-libecal-2.0.patch";
+-      url = "https://src.fedoraproject.org/rpms/gnome-todo/raw/bed44b8530f3c79589982e03b430b3a125e9bceb/f/gnome-todo-eds-libecal-2.0.patch";
+-      sha256 = "1ghrz973skal36j90wm2z13m3panw983r6y0k7z9gpj5lxgz92mq";
 -    })
 -  ];
+-  postPatch = ''
+-    chmod +x meson_post_install.py
+-    patchShebangs meson_post_install.py
+-  '';
 -
    nativeBuildInputs = [
      meson
      ninja
+@@ -54,23 +43,30 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     glib
+-    gtk3
++    gtk4
++    wayland # required by gtk header
++    libadwaita
+     libpeas
+     gnome-online-accounts
+     gsettings-desktop-schemas
+     gnome.adwaita-icon-theme
++
+     # Plug-ins
+-    evolution-data-server
+-    libxml2
+-    libsoup
++    libportal # background
++    evolution-data-server # eds
+     libical
+-    librest
+-    json-glib
++    librest # todoist
++    json-glib # todoist
+   ];
+ 
+-  # Fix parallel building: missing dependency from src/gtd-application.c
+-  # Probably remove for 3.30+ https://gitlab.gnome.org/GNOME/gnome-todo/issues/170
+-  preBuild = "ninja src/gtd-vcs-identifier.h";
++  postPatch = ''
++    chmod +x build-aux/meson/meson_post_install.py
++    patchShebangs build-aux/meson/meson_post_install.py
++
++    # https://gitlab.gnome.org/GNOME/gnome-todo/merge_requests/103
++    substituteInPlace src/meson.build \
++      --replace 'Gtk-3.0' 'Gtk-4.0'
++  '';
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
