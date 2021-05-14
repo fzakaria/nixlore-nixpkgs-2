@@ -1,18 +1,33 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi4: GPIO Access and Hardware Revision Missing
-Date: Fri, 14 May 2021 15:15:41 +0000
-Message-ID: <122993.c841307410@nixpkgs.nixlore.dev>
-In-Reply-To: <122993@nixpkgs.nixlore.dev>
-References: <122993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diffoscope: 172 -> 175
+Date: Fri, 14 May 2021 15:15:52 +0000
+Message-ID: <123002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122993#issuecomment-841307410
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123002
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also ran into that problem. I think the hardware revision problem is connected to the fact that NIxOS runs a vanilla kernel per default and not the (highly patched) kernel from the raspberry foundation. Did you try to run the raspberry pi kernel?
-I.e.: `boot.kernelPackages = pkgs.linuxPackages_rpi4;` in the `configuration.nix`.
+###### Motivation for this change
 
-CC @samueldr
+New upstream release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123002
+base-commit: e9bc45000f3339fb5747c00e125c5a89baea7009
