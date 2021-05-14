@@ -1,41 +1,35 @@
-From: "ajs124" <git@ajs124.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cacert: 3.63 -> 3.66
-Date: Fri, 14 May 2021 23:06:32 +0000
-Message-ID: <123048.patch.e579e93b6517@nixpkgs.nixlore.dev>
-In-Reply-To: <123048@nixpkgs.nixlore.dev>
-References: <123048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/minecraft-server: fix on i686
+Date: Fri, 14 May 2021 23:20:21 +0000
+Message-ID: <123049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123048/commits/e579e93b6517c29af8b84641d2ec16a064d34c8b
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123049
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mozilla says this is CA version 2.50, up from 2.48 in nss 3.63
----
- pkgs/data/misc/cacert/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
-index 17bb30a54b85..b4a8ebc4ef27 100644
---- a/pkgs/data/misc/cacert/default.nix
-+++ b/pkgs/data/misc/cacert/default.nix
-@@ -10,7 +10,7 @@
- with lib;
- 
- let
--  version = "3.63";
-+  version = "3.66";
- 
-   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
- in
-@@ -20,7 +20,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/nss-${version}.tar.gz";
--    sha256 = "0892xbjcaw6g4rd2rs4qa37nbda248cjrgxa4faaw0licbpjyb8q";
-+    sha256 = "1jfdnh5l4k57r2vb07s06hqi7m2qzk0d9x25lsdsrw3cflx9x9w9";
-   };
- 
-   certdata2pem = fetchurl {
+"at most 2047 MB RAM can be simulated"
+
+ZHF #122042
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123049
+base-commit: 72948af15bf52f9111a42b3e9866b9c2d426ece9
