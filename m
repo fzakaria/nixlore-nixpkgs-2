@@ -1,23 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sengaya" <sengaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresqlBackup: allow defining multiple times to start at
-Date: Fri, 14 May 2021 18:41:20 +0000
-Message-ID: <123006.rc632724180@nixpkgs.nixlore.dev>
-In-Reply-To: <123006.rc632680996@nixpkgs.nixlore.dev>
-References: <123006@nixpkgs.nixlore.dev> <123006.rc632680996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.ansible-lint: fix version detection
+Date: Fri, 14 May 2021 18:44:58 +0000
+Message-ID: <122932.r660108232@nixpkgs.nixlore.dev>
+In-Reply-To: <122932@nixpkgs.nixlore.dev>
+References: <122932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123006#discussion_r632724180
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122932#pullrequestreview-660108232
+X-GitHub-Login: sengaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/postgresql-backup.nix b/nixos/modules/services/backup/postgresql-backup.nix
-> @@ -48,7 +48,7 @@ in {
->  
->        startAt = mkOption {
->          default = "*-*-* 01:15:00";
-> -        type = types.str;
-> +        type = with types; (either (listOf str) str);
+Approved.
 
-Thanks!
+Looks good
+
+Reviewed-by: sengaya <sengaya@users.noreply.github.com>
