@@ -1,15 +1,25 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "olebedev" <olebedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] volctl: 0.8.0 -> 0.8.2
-Date: Fri, 14 May 2021 06:24:12 +0000
-Message-ID: <122858.c841038601@nixpkgs.nixlore.dev>
-In-Reply-To: <122858@nixpkgs.nixlore.dev>
-References: <122858@nixpkgs.nixlore.dev>
+Subject: Add bkyml CLI tool
+Date: Fri, 14 May 2021 06:35:47 +0000
+Message-ID: <122953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122858#issuecomment-841038601
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122953
+X-GitHub-Login: olebedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds and it runs, LGTM
+**Project description**
+
+A CLI tool to generate a pipeline.yaml file for Buildkite on the fly.
+
+**Metadata**
+
+* homepage URL: https://pypi.org/project/bkyml/
+* source URL: https://github.com/joscha/bkyml
+* license: mit
+* platforms: all (I am not sure abut this)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/122953
