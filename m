@@ -1,33 +1,40 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxc: 5.1.3 -> 5.1.4
-Date: Fri, 14 May 2021 09:38:28 +0000
-Message-ID: <122968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxc: 5.1.3 -> 5.1.4
+Date: Fri, 14 May 2021 09:38:29 +0000
+Message-ID: <122968.patch.e4642783bace@nixpkgs.nixlore.dev>
+In-Reply-To: <122968@nixpkgs.nixlore.dev>
+References: <122968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122968/commits/e4642783bace82a452115bdd2cdeae0410b70678
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bugfix release: https://tddft.org/programs/libxc/changes/
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122968
-base-commit: a5269ffeb8198083236baeb0227f8baa6a367c4b
+ pkgs/development/libraries/libxc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libxc/default.nix b/pkgs/development/libraries/libxc/default.nix
+index d4f6391fe6f4..48c5a4f9b475 100644
+--- a/pkgs/development/libraries/libxc/default.nix
++++ b/pkgs/development/libraries/libxc/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchFromGitLab, cmake, gfortran, perl }:
+ 
+ let
+-  version = "5.1.3";
++  version = "5.1.4";
+ 
+ in stdenv.mkDerivation {
+   pname = "libxc";
+@@ -11,7 +11,7 @@ in stdenv.mkDerivation {
+     owner = "libxc";
+     repo = "libxc";
+     rev = version;
+-    sha256 = "14czspifznsmvvix5hcm1rk18iy590qk8p5m00p0y032gmn9i2zj";
++    sha256 = "0rs6v72zz3jr22r29zxxdk8wdsfv6wid6cx2661974z09dbvbr1f";
+   };
+ 
+   buildInputs = [ gfortran ];
