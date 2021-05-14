@@ -1,17 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_adminer:_4.8.0_=E2=86=92_4.8.1?=
-Date: Fri, 14 May 2021 10:16:53 +0000
-Message-ID: <122963.c841153255@nixpkgs.nixlore.dev>
-In-Reply-To: <122963@nixpkgs.nixlore.dev>
-References: <122963@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gi-docgen:_2021.2_=E2=86=92_2021.5?=
+Date: Fri, 14 May 2021 10:21:46 +0000
+Message-ID: <122919.rc632433237@nixpkgs.nixlore.dev>
+In-Reply-To: <122919.patch.dc0f2efd2a8b@nixpkgs.nixlore.dev>
+References: <122919@nixpkgs.nixlore.dev> <122919.patch.dc0f2efd2a8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122963#issuecomment-841153255
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122919#discussion_r632433237
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, sorry. nix-update staged the changes and I was to lazy to add `--cached` after `git diff` 😸
+> diff --git a/pkgs/development/tools/documentation/gi-docgen/default.nix b/pkgs/development/tools/documentation/gi-docgen/default.nix
+> @@ -1,75 +1,24 @@
+> [...]
+> +  version = "2021.5";
+>  
+>    format = "other";
+>  
+>    src = fetchFromGitLab {
+>      domain = "gitlab.gnome.org";
+> -    owner = "ebassi";
+> +    owner = "GNOME";
 
-Should be fixed now.
+What is the reason for changing to ebassi's repo? Doesn't he make merge requests to the main GNOME repo?
