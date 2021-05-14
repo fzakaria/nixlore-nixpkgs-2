@@ -1,17 +1,29 @@
 From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bkyml: init at 1.4.3
-Date: Fri, 14 May 2021 08:37:57 +0000
-Message-ID: <122958.c841102651@nixpkgs.nixlore.dev>
-In-Reply-To: <122958@nixpkgs.nixlore.dev>
-References: <122958@nixpkgs.nixlore.dev>
+Date: Fri, 14 May 2021 08:40:17 +0000
+Message-ID: <122958.rc632377289@nixpkgs.nixlore.dev>
+In-Reply-To: <122958.patch.2be7ad54b45a@nixpkgs.nixlore.dev>
+References: <122958@nixpkgs.nixlore.dev> <122958.patch.2be7ad54b45a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122958#issuecomment-841102651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122958#discussion_r632377289
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All package related commits should be squashed into one, the first commit has the right message.
+> diff --git a/pkgs/tools/misc/bkyml/default.nix b/pkgs/tools/misc/bkyml/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    substituteInPlace setup.py --replace "['pyscaffold>=3.0a0,<3.1a0'] + " ""
+> +    substituteInPlace setup.py --replace "use_pyscaffold=True" ""
+> +    substituteInPlace src/bkyml/skeleton.py --replace \
+> +        "from bkyml import __version__" \
+> +        "__version__ = \"${version}\""
+> +  '';
+> +
+> +  # Don't run tests
 
-It's good that you made a separate commit for the maintainer, but it should be in the format `maintainers: add <name>`
+Maybe add a test as to why you disabled them
+no tests?
+They don't run?
