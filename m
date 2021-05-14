@@ -1,19 +1,33 @@
-From: "sengaya" <sengaya@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.ansible-lint: fix version detection
-Date: Fri, 14 May 2021 18:44:58 +0000
-Message-ID: <122932.r660108232@nixpkgs.nixlore.dev>
-In-Reply-To: <122932@nixpkgs.nixlore.dev>
-References: <122932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.scikitlearn: rename to scikit-learn
+Date: Fri, 14 May 2021 18:48:38 +0000
+Message-ID: <123017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122932#pullrequestreview-660108232
-X-GitHub-Login: sengaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123017
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+The  name on pypi for this package is `scikit-learn` but it is named `scikitlearn` in nixpkgs
 
-Looks good
+###### Things done
+Correct the name while staying downwards conpatible.
 
-Reviewed-by: sengaya <sengaya@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123017
+base-commit: 57430242e7928c86725f7dd106367a3bd522bef9
