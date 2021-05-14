@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LouisDK1" <LouisDK1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkDerivation: Introduce .inputDerivation for shell.nix build convenience
-Date: Tue, 04 May 2021 02:45:15 +0000
-Message-ID: <95536.c831652699@nixpkgs.nixlore.dev>
-In-Reply-To: <95536@nixpkgs.nixlore.dev>
-References: <95536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appmenu-gtk-module: init at 0.7.6
+Date: Fri, 14 May 2021 16:36:01 +0000
+Message-ID: <95412.c841358199@nixpkgs.nixlore.dev>
+In-Reply-To: <95412@nixpkgs.nixlore.dev>
+References: <95412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95536#issuecomment-831652699
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95412#issuecomment-841358199
+X-GitHub-Login: LouisDK1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I've changed the package to be focused on gtk3 at least for now,
+However when installed "mate-terminal" still can't load the module "appmenu-gtk-module" despite strace finding the shared libs.
 
-https://discourse.nixos.org/t/devshell-inputderivation-flake-example/12878/1
+Log from "strace mate-terminal > ~/mate-terminal.log 2>&1" attached. 
+[mate-terminal.log](https://github.com/NixOS/nixpkgs/files/6480041/mate-terminal.log)
