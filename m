@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytaglib: 1.4.5 -> 1.4.6
-Date: Fri, 14 May 2021 12:46:55 +0000
-Message-ID: <122986.c841221355@nixpkgs.nixlore.dev>
-In-Reply-To: <122986@nixpkgs.nixlore.dev>
-References: <122986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] epkowa: add epson perfection v600 and v37/v370
+Date: Fri, 14 May 2021 12:47:34 +0000
+Message-ID: <122944.merged.1620996454@nixpkgs.nixlore.dev>
+In-Reply-To: <122944@nixpkgs.nixlore.dev>
+References: <122944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122986#issuecomment-841221355
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122944
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122986` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.pytaglib
-- python39Packages.pytaglib
+Merged into release-20.09 as 79ff6274257e5030627320f368c793536082f090.
