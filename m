@@ -1,42 +1,21 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/postgresqlBackup: allow defining multiple times to start at
-Date: Fri, 14 May 2021 16:18:05 +0000
-Message-ID: <123006.patch.21746a7c8061@nixpkgs.nixlore.dev>
-In-Reply-To: <123006@nixpkgs.nixlore.dev>
-References: <123006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marwaita: 9.1 -> 9.2
+Date: Fri, 14 May 2021 16:18:30 +0000
+Message-ID: <122739.c841346402@nixpkgs.nixlore.dev>
+In-Reply-To: <122739@nixpkgs.nixlore.dev>
+References: <122739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123006/commits/21746a7c80619f72c8197486940fc60183602656
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122739#issuecomment-841346402
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or … none! Because forcing a string always results in an OnCalender=
-setting, but an empty string leads to an empty value.
+It looks like that upstream has tagged 9.2 using the wrong commit (the same for tag 9.1) and that what is currently in master is what is intended as the 9.2 release. See:
 
->  postgresqlBackup-hass.timer: Timer unit lacks value setting. Refusing.
+![image](https://user-images.githubusercontent.com/1217934/118298715-361f4a80-b4b6-11eb-91d9-d69be3db92c1.png)
 
-or
+![image](https://user-images.githubusercontent.com/1217934/118298823-5c44ea80-b4b6-11eb-98ae-1dde5107b46a.png)
 
-> postgresqlBackup-miniflux.timer: Cannot add dependency job, ignoring: Unit postgresqlBackup-miniflux.timer has a bad unit file setting.
-
-I require the postgresqlBackup in my borgbackup unit, so I don't
-strictly need the timer and could previously set it to an empty list.
----
- nixos/modules/services/backup/postgresql-backup.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/backup/postgresql-backup.nix b/nixos/modules/services/backup/postgresql-backup.nix
-index f4bd3aa447e5..9da2d522a68d 100644
---- a/nixos/modules/services/backup/postgresql-backup.nix
-+++ b/nixos/modules/services/backup/postgresql-backup.nix
-@@ -48,7 +48,7 @@ in {
- 
-       startAt = mkOption {
-         default = "*-*-* 01:15:00";
--        type = types.str;
-+        type = with types; either (listOf str) str;
-         description = ''
-           This option defines (see <literal>systemd.time</literal> for format) when the
-           databases should be dumped.
+Therefore I am going to change this PR to update to head master and add a comment in the [issue upstream](https://github.com/darkomarko42/Marwaita/issues/11).
