@@ -1,20 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-minimap: fix darwin build
-Date: Fri, 14 May 2021 20:42:29 +0000
-Message-ID: <123031.c841493475@nixpkgs.nixlore.dev>
-In-Reply-To: <123031@nixpkgs.nixlore.dev>
-References: <123031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copper: broken on darwin
+Date: Fri, 14 May 2021 20:42:30 +0000
+Message-ID: <123030.r660197652@nixpkgs.nixlore.dev>
+In-Reply-To: <123030@nixpkgs.nixlore.dev>
+References: <123030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123031#issuecomment-841493475
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123030#pullrequestreview-660197652
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123031` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- code-minimap
-- vimPlugins.minimap-vim
+Reviewed-by: rmcgibbo <rmcgibbo@users.noreply.github.com>
