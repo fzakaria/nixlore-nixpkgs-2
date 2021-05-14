@@ -1,49 +1,42 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xlog: fix darwin
-Date: Fri, 14 May 2021 14:43:07 +0000
-Message-ID: <122996.patch.3fcec9512bbf@nixpkgs.nixlore.dev>
-In-Reply-To: <122996@nixpkgs.nixlore.dev>
-References: <122996@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] GNOME 40: more updates
+Date: Fri, 14 May 2021 14:43:38 +0000
+Message-ID: <122997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122996/commits/3fcec9512bbfc769aeb820849a26516d4ad6c709
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122997
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/xlog/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+###### Motivation for this change
+- gnome.gnome-shell: 40.0-unstable-2021-05-01 → 40.1
+- gnome.mutter: 40.0 → 40.1
+- gnome.gnome-shell-extensions: 40.0 → 40.1
+- graphene: 1.10.2 → 1.10.6
+- gnome.gnome-todo: 3.28.1 → 40.0
+- libportal: 0.3 → 0.4
+- gnome-connections: 3.38.1 → 40.0.1
+- gtk-frdp: init at 3.37.1-unstable-2020-10-26
+- gnome.gnome-remote-desktop: 0.1.9 → 40.1
+- gnome.gnome-calendar: 40.0 → 40.1
+- dfeet: 0.3.15 → 0.3.16
 
-diff --git a/pkgs/applications/radio/xlog/default.nix b/pkgs/applications/radio/xlog/default.nix
-index a013fe41d830..d627eb620035 100644
---- a/pkgs/applications/radio/xlog/default.nix
-+++ b/pkgs/applications/radio/xlog/default.nix
-@@ -8,10 +8,16 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-pSGmKLHGc+Eb9OG27k1rYOMn/2BiRejrBajARjEgsUA=";
-   };
- 
-+  # fails to configure with clang because of some gcc-only -Werror flags
-+  preConfigure = ''
-+    substituteInPlace configure --replace "-Werror" "";
-+  '';
-+
-   # glib-2.62 deprecations
-   NIX_CFLAGS_COMPILE = "-DGLIB_DISABLE_DEPRECATION_WARNINGS";
- 
--  buildInputs = [ glib pkg-config gtk2 hamlib ];
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ glib gtk2 hamlib ];
- 
-   meta = with lib; {
-     description = "An amateur radio logging program";
-@@ -25,7 +31,7 @@ stdenv.mkDerivation rec {
-       '';
-     homepage = "https://www.nongnu.org/xlog";
-     maintainers = [ maintainers.mafo ];
--    license = licenses.gpl3;
-+    license = licenses.gpl3Plus;
-     platforms = platforms.unix;
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122997
+base-commit: 72948af15bf52f9111a42b3e9866b9c2d426ece9
