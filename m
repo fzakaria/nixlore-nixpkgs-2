@@ -1,15 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: Allow the linker to be chosen independently
-Date: Fri, 14 May 2021 22:53:14 +0000
-Message-ID: <122778.merged.1621032794@nixpkgs.nixlore.dev>
-In-Reply-To: <122778@nixpkgs.nixlore.dev>
-References: <122778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nss: 3.64 -> 3.66, cacert: 3.63 -> 3.66
+Date: Fri, 14 May 2021 23:06:30 +0000
+Message-ID: <123048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122778
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123048
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7dd53fe56e52c6b0193575aca4fd5c3732a01e83.
+###### Motivation for this change
+Upstream release. Release notes not out yet, but will be linked here: https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/NSS_Releases
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123048
+base-commit: ffe6577d05a31ef7190151fcac9efc96b9162222
