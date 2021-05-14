@@ -1,55 +1,44 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "lenzj" <lenzj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonnet: 2.4.0 -> 2.5.2
-Date: Fri, 14 May 2021 03:21:37 +0000
-Message-ID: <122943.c840978870@nixpkgs.nixlore.dev>
-In-Reply-To: <122943@nixpkgs.nixlore.dev>
-References: <122943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] epkowa: add epson perfection v600 and v37/v370
+Date: Fri, 14 May 2021 03:23:11 +0000
+Message-ID: <122944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122943#issuecomment-840978870
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122944
+X-GitHub-Login: lenzj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122943` at 415f0de3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Backport #116812 (cherry picked from commit 76b34118a911102a887401c059b10ecaa4af3326)
 
-  2 packages failed to build:
+###### Motivation for this change
 
-- python38Packages.pythonnet <https://gist.github.com/b1121e4ae3b19659479f1b3c79829160>
-- python39Packages.pythonnet <https://gist.github.com/e52bd0444f82bc29a630047e118c95ce>
+Add Epson Perfection V600 and V37/V370 scanner drivers to epkowa
 
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `python`.
-Near pkgs/development/python-modules/pythonnet/default.nix:5:3:
+###### Things done
+Testing of Epson V370 was done previously as part of #107584.
+Testing of Epson V600 was done on a 20.09 system using the following in /etc/nixos/configuration.nix:
 ```
-  |
-5 | , python
-  |   ^
+nix.useSandbox = true;
+nixpkgs.overlays = [
+    (self: super: {
+        epkowa = super.callPackage /path/to/my/nixpkgs/pkgs/misc/drivers/epkowa/default.nix {};
+    })
+];
 ```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
---------
-
-Result of `nixpkgs-review pr 122943` at 415f0de3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.pythonnet
-- python39Packages.pythonnet
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `python`.
-Near pkgs/development/python-modules/pythonnet/default.nix:5:3:
-```
-  |
-5 | , python
-  |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122944
+base-commit: 7cdef6071a655c927675ab586979e6fe676a934d
