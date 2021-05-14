@@ -1,15 +1,19 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscontrol: 3.8.1 -> 3.9.0
-Date: Fri, 14 May 2021 09:54:07 +0000
-Message-ID: <122946.merged.1620986047@nixpkgs.nixlore.dev>
-In-Reply-To: <122946@nixpkgs.nixlore.dev>
-References: <122946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-msrv: 0.4.0 -> 0.5.0
+Date: Fri, 14 May 2021 09:55:55 +0000
+Message-ID: <122939.c841142398@nixpkgs.nixlore.dev>
+In-Reply-To: <122939@nixpkgs.nixlore.dev>
+References: <122939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122939#issuecomment-841142398
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f5a054ad71b1788e6402019df897fa8c2b408ea.
+Result of `nixpkgs-review pr 122939` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cargo-msrv
