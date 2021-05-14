@@ -1,41 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.caffeine: 37 -> 38
-Date: Fri, 14 May 2021 00:50:20 +0000
-Message-ID: <122923.c840920940@nixpkgs.nixlore.dev>
-In-Reply-To: <122923@nixpkgs.nixlore.dev>
-References: <122923@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_zulip:_5.6.0_=E2=86=92_5.7.0?=
+Date: Fri, 14 May 2021 00:51:00 +0000
+Message-ID: <122931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122923#issuecomment-840920940
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122931
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122923` at f3e6d6ba run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+Upgrade Zulip desktop from 5.6.0 to 5.7.0.
 
-- gnomeExtensions.caffeine
+###### Things done
 
-  2 suggestions:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: unused-argument
-
-Unused argument: `gnome`.
-Near pkgs/desktops/gnome/extensions/caffeine/default.nix:1:54:
-```
-  |
-1 | { lib, stdenv, fetchFromGitHub, glib, gettext, bash, gnome }:
-  |                                                      ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/desktops/gnome/extensions/caffeine/default.nix:36:5:
-```
-   |
-36 |     license = licenses.gpl2;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/122931
+base-commit: 7cd876f22d58f2f977c1b8dfdb9d4316cdbd52ec
