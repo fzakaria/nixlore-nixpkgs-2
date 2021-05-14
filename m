@@ -1,39 +1,41 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] krita: add breeze-icons
-Date: Fri, 14 May 2021 01:08:13 +0000
-Message-ID: <122934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] krita: add breeze-icons
+Date: Fri, 14 May 2021 01:08:14 +0000
+Message-ID: <122934.patch.df2eb33f0671@nixpkgs.nixlore.dev>
+In-Reply-To: <122934@nixpkgs.nixlore.dev>
+References: <122934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122934/commits/df2eb33f06711f22741468038373aa07aadc5b06
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 otherwise there are no icons available
-
-###### Motivation for this change
-fixes and closes  #122601
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-  - `/nix/store/mvf8kqpn3izwbjslgy5vg117cs0pajfs-krita-4.4.3	 1448922416`
-  - `/nix/store/gm8pna1m3azn0pf0qidia4bnybs2h34m-krita-4.4.3	 1448923184`
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-
-ping maintainer @abbradar
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122934
-base-commit: 8d51ba4515a3ca023a9c302d3d5634037418f724
+ pkgs/applications/graphics/krita/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
+index 282db23f4756..050a58dddc0c 100644
+--- a/pkgs/applications/graphics/krita/default.nix
++++ b/pkgs/applications/graphics/krita/default.nix
+@@ -1,7 +1,7 @@
+ { mkDerivation, lib, stdenv, makeWrapper, fetchurl, cmake, extra-cmake-modules
+ , karchive, kconfig, kwidgetsaddons, kcompletion, kcoreaddons
+ , kguiaddons, ki18n, kitemmodels, kitemviews, kwindowsystem
+-, kio, kcrash
++, kio, kcrash, breeze-icons
+ , boost, libraw, fftw, eigen, exiv2, libheif, lcms2, gsl, openexr, giflib
+ , openjpeg, opencolorio, vc, poppler, curl, ilmbase
+ , qtmultimedia, qtx11extras, quazip
+@@ -21,7 +21,7 @@ mkDerivation rec {
+ 
+   buildInputs = [
+     karchive kconfig kwidgetsaddons kcompletion kcoreaddons kguiaddons
+-    ki18n kitemmodels kitemviews kwindowsystem kio kcrash
++    ki18n kitemmodels kitemviews kwindowsystem kio kcrash breeze-icons
+     boost libraw fftw eigen exiv2 lcms2 gsl openexr libheif giflib
+     openjpeg opencolorio poppler curl ilmbase
+     qtmultimedia qtx11extras quazip
