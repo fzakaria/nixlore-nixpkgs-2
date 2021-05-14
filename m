@@ -1,32 +1,35 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "Hedtke, Moritz" <Moritz.Hedtke@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discord-canary: 0.0.119 -> 0.0.121
-Date: Fri, 14 May 2021 12:13:57 +0000
-Message-ID: <122982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discord-canary: 0.0.119 -> 0.0.121
+Date: Fri, 14 May 2021 12:13:58 +0000
+Message-ID: <122982.patch.ca8e76267df9@nixpkgs.nixlore.dev>
+In-Reply-To: <122982@nixpkgs.nixlore.dev>
+References: <122982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122982/commits/ca8e76267df9c65080a6aa31bacc5c2fb66ec0a6
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-doesn't start any more because it wants the update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/122982
-base-commit: 83d907fd760d9ee4f49b4b7e4b1c6682f137b573
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index fe75418ebe33..f590bffc0eae 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -27,10 +27,10 @@ in {
+     pname = "discord-canary";
+     binaryName = "DiscordCanary";
+     desktopName = "Discord Canary";
+-    version = "0.0.119";
++    version = "0.0.121";
+     src = fetchurl {
+       url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+-      sha256 = "0bzrilag7mjfhr84l956xisbaz8mmkmqizg22f9gabgcv85vwzsi";
++      sha256 = "0s85nh31wv39adawfmllp128n0wgyisbi604n0cngzi28rdw7bph";
+     };
+   };
+ }.${branch}
