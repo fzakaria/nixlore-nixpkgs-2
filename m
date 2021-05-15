@@ -1,29 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcbuild: 0.1.2-pre -> archived, fix build (x86_64-linux)
-Date: Sat, 15 May 2021 17:16:02 +0000
-Message-ID: <123106.rc632984233@nixpkgs.nixlore.dev>
-In-Reply-To: <123106.patch.7e1cfcea2cbb@nixpkgs.nixlore.dev>
-References: <123106@nixpkgs.nixlore.dev> <123106.patch.7e1cfcea2cbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] remove libco-canonical
+Date: Sat, 15 May 2021 17:17:23 +0000
+Message-ID: <123139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123106#discussion_r632984233
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123139
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/xcbuild/default.nix b/pkgs/development/tools/xcbuild/default.nix
-> @@ -18,16 +18,14 @@ let
-> [...]
->    pname = "xcbuild";
->  
-> -  # Once a version is released that includes
-> -  # https://github.com/facebook/xcbuild/commit/183c087a6484ceaae860c6f7300caf50aea0d710,
-> -  # we can stop doing this -pre thing.
-> -  version = "0.1.2-pre";
-> +  # The project has been archived on github, we build the last available revision
-> +  version = "archived";
+###### Motivation for this change
 
-```suggestion
-  version = "unstable-2019-11-20";
-```
+This set of patches removes libco-canonical from the nixpkgs. It was used for dqlite, lxd and some other canonical stuff. However, it is not used anymore. Canonical also deleted it's repo - hence I would like to remove it from the nixpkgs.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123139
+base-commit: db2815a9da3aa820c3aaefd4e991233b37dc972e
