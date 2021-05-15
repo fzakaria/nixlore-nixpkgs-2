@@ -1,19 +1,32 @@
-From: "sayanarijit" <sayanarijit@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xplr: 0.8.4 -> 0.9.1
-Date: Sat, 15 May 2021 16:01:36 +0000
-Message-ID: <123128.c841684438@nixpkgs.nixlore.dev>
-In-Reply-To: <123128@nixpkgs.nixlore.dev>
-References: <123128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] drop thunderbird{,-bin} 68
+Date: Sat, 15 May 2021 16:02:41 +0000
+Message-ID: <123129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123128#issuecomment-841684438
-X-GitHub-Login: sayanarijit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123129
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123128` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+I personally don't use Thunderbird much, but I'd rather not have an EOL version in nixpkgs, if there aren't any really good reasons to keep it around.
 
-  1 package built:
+###### Things done
 
-- xplr
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123129
+base-commit: b23797e2c58e87ba79ccd433548397ec5ed82ed2
