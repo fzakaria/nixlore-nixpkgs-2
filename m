@@ -1,20 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-binance: 0.7.9 -> 1.0.10
-Date: Sat, 15 May 2021 09:41:16 +0000
-Message-ID: <123073.c841630916@nixpkgs.nixlore.dev>
-In-Reply-To: <123073@nixpkgs.nixlore.dev>
-References: <123073@nixpkgs.nixlore.dev>
+Subject: Re: MacOS: Python shebang issue
+Date: Sat, 15 May 2021 10:02:06 +0000
+Message-ID: <123067.c841633284@nixpkgs.nixlore.dev>
+In-Reply-To: <123067@nixpkgs.nixlore.dev>
+References: <123067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123073#issuecomment-841630916
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123067#issuecomment-841633284
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123073` at 2d2faf37 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.python-binance
-- python39Packages.python-binance
+Duplicate of https://github.com/NixOS/nixpkgs/issues/65351
