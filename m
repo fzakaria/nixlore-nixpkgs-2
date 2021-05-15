@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastmod: fix darwin build
-Date: Sat, 15 May 2021 18:07:17 +0000
-Message-ID: <123093.merged.1621102037@nixpkgs.nixlore.dev>
-In-Reply-To: <123093@nixpkgs.nixlore.dev>
-References: <123093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_{7-12}.compiler-rt: install resource files to DATADIR
+Date: Sat, 15 May 2021 18:09:17 +0000
+Message-ID: <123103.rc632989346@nixpkgs.nixlore.dev>
+In-Reply-To: <123103.rc632947690@nixpkgs.nixlore.dev>
+References: <123103@nixpkgs.nixlore.dev> <123103.rc632947690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123093
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123103#discussion_r632989346
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bcd32530987252157bbeb1ba9361ca1dc05a62e.
+> diff --git a/pkgs/development/compilers/llvm/10/compiler-rt/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/10/compiler-rt/gnu-install-dirs.patch
+> @@ -19,7 +19,7 @@ index 35a48c6af29c..e4300f256091 100644
+>     # Install in Clang resource directory.
+>     install(FILES ${file_name}
+>  -    DESTINATION ${COMPILER_RT_INSTALL_PATH}/share
+> -+    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_INCLUDEDIR}
+> ++    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_DATADIR}
+
+it's no longer super pressing, but we should probably do the right thing now.
