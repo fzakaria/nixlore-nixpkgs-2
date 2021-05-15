@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herbstluftwm: 0.9.2 -> 0.9.3
-Date: Sat, 15 May 2021 18:17:58 +0000
-Message-ID: <123127.merged.1621102678@nixpkgs.nixlore.dev>
-In-Reply-To: <123127@nixpkgs.nixlore.dev>
-References: <123127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Libwebsockets: add and use 4.2.0 as default
+Date: Sat, 15 May 2021 18:19:44 +0000
+Message-ID: <123137.rc632990337@nixpkgs.nixlore.dev>
+In-Reply-To: <123137.patch.0891da9bf52c@nixpkgs.nixlore.dev>
+References: <123137@nixpkgs.nixlore.dev> <123137.patch.0891da9bf52c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123127
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123137#discussion_r632990337
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca161d869d55f70b3a26220f55fb4581b5d9d49d.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6502,8 +6502,9 @@ in
+>      libwebsockets_3_1
+>      libwebsockets_3_2
+>      libwebsockets_4_0
+
+Is not used anywhere. Looks save to remove.
