@@ -1,33 +1,48 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_nix-linter:_fix_compatibility_with_hnix=E2=89=A50.1?= =?utf-8?q?3.0?=
-Date: Sat, 15 May 2021 12:37:37 +0000
-Message-ID: <123104@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_nix-linter:_fix_compatibility_with_hnix=E2=89=A50.1?= =?utf-8?q?3.0?=
+Date: Sat, 15 May 2021 12:37:38 +0000
+Message-ID: <123104.patch.96178f4afd69@nixpkgs.nixlore.dev>
+In-Reply-To: <123104@nixpkgs.nixlore.dev>
+References: <123104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123104/commits/96178f4afd69889075de9365524086a0c4d53dfd
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-part of https://github.com/NixOS/nixpkgs/pull/122719
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123104
-base-commit: 31404dd2a2225d7e606b9a76317737d4ad8671de
+ .../tools/analysis/nix-linter/default.nix            | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/nix-linter/default.nix b/pkgs/development/tools/analysis/nix-linter/default.nix
+index dea2fd895f15..279a69327fa6 100644
+--- a/pkgs/development/tools/analysis/nix-linter/default.nix
++++ b/pkgs/development/tools/analysis/nix-linter/default.nix
+@@ -17,6 +17,7 @@
+ , containers
+ , hnix
+ , bytestring
++, fetchpatch
+ }:
+ 
+ mkDerivation rec {
+@@ -36,10 +37,13 @@ mkDerivation rec {
+   executableHaskellDepends = [ streamly mtl path pretty-terminal text base aeson cmdargs containers hnix bytestring path-io ];
+   testHaskellDepends = [ tasty tasty-hunit tasty-th ];
+ 
+-  # Relax upper bound on hnix https://github.com/Synthetica9/nix-linter/pull/46
+-  postPatch = ''
+-    substituteInPlace nix-linter.cabal --replace "hnix >=0.8 && < 0.11" "hnix >=0.8"
+-  '';
++  patches = [
++    # Fix compatibility with hnix≥0.13.0 https://github.com/Synthetica9/nix-linter/pull/51
++    (fetchpatch {
++      url = "https://github.com/Synthetica9/nix-linter/commit/f73acacd8623dc25c9a35f8e04e4ff33cc596af8.patch";
++      sha256 = "139fm21hdg3vcw8hv35kxj4awd52bjqbb76mpzx191hzi9plj8qc";
++    })
++  ];
+ 
+   description = "Linter for Nix(pkgs), based on hnix";
+   homepage = "https://github.com/Synthetica9/nix-linter";
