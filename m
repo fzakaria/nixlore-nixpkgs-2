@@ -1,15 +1,15 @@
 From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xorg.xorgproto: 2021.3 -> 2021.4 & xorg.libXfixes: 5.0.3 -> 6.0.0
-Date: Sat, 15 May 2021 11:51:08 +0000
-Message-ID: <122792.c841645908@nixpkgs.nixlore.dev>
+Date: Sat, 15 May 2021 11:53:06 +0000
+Message-ID: <122792.c841646124@nixpkgs.nixlore.dev>
 In-Reply-To: <122792@nixpkgs.nixlore.dev>
 References: <122792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122792#issuecomment-841645908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122792#issuecomment-841646124
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test sway i3wm
+@ofborg build xorg.xorgproto xorg.libXfixes
