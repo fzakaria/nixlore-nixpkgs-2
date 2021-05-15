@@ -1,36 +1,39 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] frotz: fix darwin build
-Date: Sat, 15 May 2021 12:19:41 +0000
-Message-ID: <123102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] frotz: fix darwin build
+Date: Sat, 15 May 2021 12:19:42 +0000
+Message-ID: <123102.patch.5ed1f1f2a639@nixpkgs.nixlore.dev>
+In-Reply-To: <123102@nixpkgs.nixlore.dev>
+References: <123102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123102/commits/5ed1f1f2a639aec8748ef560f48b422dc301c6c6
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-
-Hydra failure: https://hydra.nixos.org/build/142013455/log
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123102
-base-commit: 5d176f3c20b386bc7619da165d8175a7ec3bcd85
+ pkgs/games/frotz/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/games/frotz/default.nix b/pkgs/games/frotz/default.nix
+index 2e90176be7e6..9b5256fc1c72 100644
+--- a/pkgs/games/frotz/default.nix
++++ b/pkgs/games/frotz/default.nix
+@@ -5,6 +5,8 @@
+ , libsndfile
+ , libvorbis
+ , ncurses
++, which
++, pkg-config
+ , lib, stdenv }:
+ 
+ stdenv.mkDerivation rec {
+@@ -19,6 +21,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-xVC/iE71W/Wdy5aPGH9DtcVAHWCcg3HkEA3iDV6OYUo=";
+   };
+ 
++  nativeBuildInputs = [ which pkg-config ];
+   buildInputs = [ libao libmodplug libsamplerate libsndfile libvorbis ncurses ];
+   preBuild = ''
+     makeFlagsArray+=(
