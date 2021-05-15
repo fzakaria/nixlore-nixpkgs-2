@@ -1,27 +1,19 @@
-From: "gwitmond" <gwitmond@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_Set_resolveconf_to_localhost_only_when_the_user?= =?utf-8?q?_does_not_specify_any_=E2=80=A6?=
-Date: Sat, 15 May 2021 14:42:13 +0000
-Message-ID: <122843.c841669191@nixpkgs.nixlore.dev>
-In-Reply-To: <122843@nixpkgs.nixlore.dev>
-References: <122843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dhall: Document language support in the Nixpkgs manual
+Date: Sat, 15 May 2021 14:43:31 +0000
+Message-ID: <123051.r660350047@nixpkgs.nixlore.dev>
+In-Reply-To: <123051@nixpkgs.nixlore.dev>
+References: <123051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122843#issuecomment-841669191
-X-GitHub-Login: gwitmond
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123051#pullrequestreview-660350047
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess, this could be added to options.services.{bind,unbound,dnsmasq}.enable.description:
+Approved.
 
-```
-   Notice: enabling this also sets the resolver in `/etc/resolv.conf`
-   to `127.0.0.1`. To specify `networking.nameservers` yourself, set
-   `networking.resolvconf.useLocalResolver = false`.
-```
+Nice!
 
-Please let me know if you think that would be helpful to the user.
-
-Personally, I think my patch does exactly that, let the default be 127.0.0.1 unless the user specifies nameservers themselves.
-
-Cheers.
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
