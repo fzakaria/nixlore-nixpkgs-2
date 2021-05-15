@@ -1,29 +1,34 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "spencerpogo" <spencerpogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssb-patchwork: 3.18.0 -> 3.18.1
-Date: Sat, 15 May 2021 18:51:48 +0000
-Message-ID: <123112.rc632993588@nixpkgs.nixlore.dev>
-In-Reply-To: <123112.rc632957000@nixpkgs.nixlore.dev>
-References: <123112@nixpkgs.nixlore.dev> <123112.rc632957000@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] stderred: init
+Date: Sat, 15 May 2021 18:51:51 +0000
+Message-ID: <123152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123112#discussion_r632993588
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152
+X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ssb-patchwork/default.nix b/pkgs/applications/networking/ssb-patchwork/default.nix
-> @@ -47,7 +47,7 @@ in
->        '';
->        homepage = "https://www.scuttlebutt.nz/";
->        license = licenses.agpl3;
-> -      maintainers = with maintainers; [ asymmetric ninjatrappeur ];
-> +      maintainers = with maintainers; [ asymmetric ninjatrappeur cyplo ];
+###### Motivation for this change
 
-> not sure tbh, it's latest as of now;
+Adds the stderred package to nix.
 
-Here's the info: https://github.com/ssbc/patchwork/releases/tag/v3.18.1
+###### Things done
 
-> are you okay with me being added to maintainers here ?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] macOS
+  - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  - ```LD_PRELOAD=`readlink result`/lib/libstderred.so python -c 'import sys;print("test",file=sys.stderr)'``` prints red text
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-sure :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123152
+base-commit: 97abfb3349234c16a0c120c666758e631315a70e
