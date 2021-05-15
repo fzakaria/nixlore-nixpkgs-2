@@ -1,27 +1,32 @@
-From: "robwhitaker" <robwhitaker@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] godot: 3.2.2 -> 3.3.2
-Date: Sat, 15 May 2021 17:45:16 +0000
-Message-ID: <123126.rc632987081@nixpkgs.nixlore.dev>
-In-Reply-To: <123126.rc632984525@nixpkgs.nixlore.dev>
-References: <123126@nixpkgs.nixlore.dev> <123126.rc632984525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zellij: 0.10.0 -> 0.11.0
+Date: Sat, 15 May 2021 17:46:54 +0000
+Message-ID: <123143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123126#discussion_r632987081
-X-GitHub-Login: robwhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123143
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
-> @@ -7,16 +7,17 @@ let
->    options = {
->      touch = libXi != null;
->      pulseaudio = false;
-> +    udev = false;
+###### Motivation for this change
+Upgrade to [0.11.0](https://github.com/zellij-org/zellij/releases/tag/v0.11.0).
 
-That's the more ideal way to do it, but it doesn't quite work. Even with the `libudev` library included in `buildInputs`, the build process throws:
-```
-platform/x11/libudev-so_wrap.c:96:10: fatal error: libudev.h: No such file or directory
-   96 | #include <libudev.h>
-```
-So just including `libudev` doesn't allow us to actually enable it for the build. I'd imagine the fix for this is an extra line of wiring somewhere, but I don't really know where. Maybe patching in another `env.ParseConfig` (something like `env.ParseConfig("pkg-config libudev --cflags --libs")`) would do it, but that's mostly an uninformed hunch.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123143
+base-commit: 226863905b90485005621f6e730035b867dfe895
