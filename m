@@ -1,15 +1,19 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Notifications and other popups are treated like "normal" windows on Plasma Wayland
-Date: Sat, 15 May 2021 21:47:59 +0000
-Message-ID: <118650.c841730169@nixpkgs.nixlore.dev>
-In-Reply-To: <118650@nixpkgs.nixlore.dev>
-References: <118650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: 4.3.2 -> 4.4
+Date: Sat, 15 May 2021 22:10:33 +0000
+Message-ID: <118990.c841732426@nixpkgs.nixlore.dev>
+In-Reply-To: <118990@nixpkgs.nixlore.dev>
+References: <118990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118650#issuecomment-841730169
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118990#issuecomment-841732426
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~My hunch is some special casing in kwin. I still haven't taken the time to look into that. That should be the first thing I do when I resume work on the PR monday, since that's a good clue.~~ Nothing I can see is special casing on `plasmashell`.
+@vcunat Submitted draft PR, waiting for ofborg to build it as I don't have any OSX machines. https://github.com/NixOS/nixpkgs/pull/123169
+Patch (v2): https://ffmpeg.org/pipermail/ffmpeg-devel/2021-May/280337.html
+Bug: https://trac.ffmpeg.org/ticket/9242
+
+EDIT: Could someone request a darwin build from ofborg on the above pr? I don't have permissions.
