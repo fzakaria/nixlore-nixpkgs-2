@@ -1,34 +1,32 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages_latest: 5.11 -> 5.12
-Date: Sat, 15 May 2021 23:39:28 +0000
-Message-ID: <123178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages_latest: 5.11 -> 5.12
+Date: Sat, 15 May 2021 23:39:29 +0000
+Message-ID: <123178.patch.f0105f00d8f0@nixpkgs.nixlore.dev>
+In-Reply-To: <123178@nixpkgs.nixlore.dev>
+References: <123178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123178/commits/f0105f00d8f05d7b88090509515f7c20b1d004c8
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 I think someone missed bumping this when they added the 5.12 kernel.
-
-cc. @NeQuissimus
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123178
-base-commit: f00d022ebff7eee9115c433d9fc8f9f2ef588fb0
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 040ec5fb4635..ee9e48be081d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20474,7 +20474,7 @@ in
+ 
+   # Update this when adding the newest kernel major version!
+   # And update linux_latest_for_hardened below if the patches are already available
+-  linuxPackages_latest = linuxPackages_5_11;
++  linuxPackages_latest = linuxPackages_5_12;
+   linux_latest = linuxPackages_latest.kernel;
+ 
+   # Realtime kernel packages.
