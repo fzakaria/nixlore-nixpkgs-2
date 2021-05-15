@@ -1,12 +1,12 @@
 From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.colored-traceback: init at 0.3.0
-Date: Sat, 15 May 2021 00:39:40 +0000
-Message-ID: <123055.patch.86b5e8c8d8aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pwntools: 4.3.1 -> 4.5.0
+Date: Sat, 15 May 2021 00:39:41 +0000
+Message-ID: <123055.patch.796fba9b3f52@nixpkgs.nixlore.dev>
 In-Reply-To: <123055@nixpkgs.nixlore.dev>
 References: <123055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123055/commits/86b5e8c8d8aad78128fe57c71577e82fc4dc3b4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123055/commits/796fba9b3f52ae4db038f2e3367053a3db0ee7b7
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,56 +14,57 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Pamplemousse <xav.maso@gmail.com>
 ---
- .../colored-traceback/default.nix             | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/colored-traceback/default.nix
+ pkgs/development/python-modules/pwntools/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/colored-traceback/default.nix b/pkgs/development/python-modules/colored-traceback/default.nix
-new file mode 100644
-index 000000000000..35d1d5a896c2
---- /dev/null
-+++ b/pkgs/development/python-modules/colored-traceback/default.nix
-@@ -0,0 +1,29 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pygments
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "colored-traceback";
-+  version = "0.3.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-bafOKx2oafa7VMkntBW5VyfEu22ahMRhXqd9mHKRGwU=";
-+  };
-+
-+  buildInputs = [ pygments ];
-+
-+  # No setuptools tests for the package.
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "colored_traceback" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/staticshock/colored-traceback.py";
-+    description = "Automatically color Python's uncaught exception tracebacks";
-+    license = licenses.isc;
-+    maintainers = with maintainers; [ pamplemousse ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c11dcd085961..bdf12ac3e531 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1464,6 +1464,8 @@ in {
+diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
+index a24e1d5db13e..51ea4f18e553 100644
+--- a/pkgs/development/python-modules/pwntools/default.nix
++++ b/pkgs/development/python-modules/pwntools/default.nix
+@@ -10,6 +10,7 @@
+ , pygments
+ , ROPGadget
+ , capstone
++, colored-traceback
+ , paramiko
+ , pip
+ , psutil
+@@ -17,6 +18,7 @@
+ , pyserial
+ , dateutil
+ , requests
++, rpyc
+ , tox
+ , unicorn
+ , intervaltree
+@@ -24,12 +26,12 @@
+ }:
  
-   colored = callPackage ../development/python-modules/colored { };
+ buildPythonPackage rec {
+-  version = "4.3.1";
++  version = "4.5.0";
+   pname = "pwntools";
  
-+  colored-traceback = callPackage ../development/python-modules/colored-traceback { };
-+
-   coloredlogs = callPackage ../development/python-modules/coloredlogs { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "12ja913kz8wl4afrmpzxh9fx6j7rcwc2vqzkvfr1fxn42gkqhqf4";
++    sha256 = "sha256-IWHMorSASG/po8ib1whS3xPuoUUlD0tbbWI35DI2SIY=";
+   };
  
-   colorful = callPackage ../development/python-modules/colorful { };
+   # Upstream has set an upper bound on unicorn because of https://github.com/Gallopsled/pwntools/issues/1538,
+@@ -46,6 +48,7 @@ buildPythonPackage rec {
+     pygments
+     ROPGadget
+     capstone
++    colored-traceback
+     paramiko
+     pip
+     psutil
+@@ -53,6 +56,7 @@ buildPythonPackage rec {
+     pyserial
+     dateutil
+     requests
++    rpyc
+     tox
+     unicorn
+     intervaltree
