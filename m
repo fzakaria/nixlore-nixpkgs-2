@@ -1,54 +1,39 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] nixos/minio: add release notes
-Date: Sat, 15 May 2021 18:52:46 +0000
-Message-ID: <123152.patch.1c54ce56abb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.yeelight: 0.6.3 -> 0.7.2
+Date: Sat, 15 May 2021 18:52:47 +0000
+Message-ID: <123152.patch.1eb62cee70d5@nixpkgs.nixlore.dev>
 In-Reply-To: <123152@nixpkgs.nixlore.dev>
 References: <123152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152/commits/1c54ce56abb405500984c260102d98eff0678b4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152/commits/1eb62cee70d5b316376311389aa1981efbfbd1ac
 X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../doc/manual/from_md/release-notes/rl-2111.section.xml | 9 +++++++++
- nixos/doc/manual/release-notes/rl-2111.section.md        | 4 ++++
- 2 files changed, 13 insertions(+)
+ pkgs/development/python-modules/yeelight/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index 5d2a7189a2d2..eacdb902da14 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -687,6 +687,15 @@
-           <literal>yambar-wayland</literal> if you are on wayland.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The <literal>services.minio</literal> module gained an
-+          additional option <literal>consoleAddress</literal>, that
-+          configures the address and port the web UI is listening, it
-+          defaults to <literal>:9001</literal>. To be able to access the
-+          web UI this port needs to be opened in the firewall.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-21.11-notable-changes">
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index 99bc47e4a12e..3a08df5b341d 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -173,6 +173,10 @@ pt-services.clipcat.enable).
+diff --git a/pkgs/development/python-modules/yeelight/default.nix b/pkgs/development/python-modules/yeelight/default.nix
+index 888708e799c7..dc10c3d58143 100644
+--- a/pkgs/development/python-modules/yeelight/default.nix
++++ b/pkgs/development/python-modules/yeelight/default.nix
+@@ -9,14 +9,14 @@
  
- - The `yambar` package has been split into `yambar` and `yambar-wayland`, corresponding to the xorg and wayland backend respectively. Please switch to `yambar-wayland` if you are on wayland.
+ buildPythonPackage rec {
+   pname = "yeelight";
+-  version = "0.6.3";
++  version = "0.7.2";
+   disabled = pythonOlder "3.4";
  
-+- The `services.minio` module gained an additional option `consoleAddress`, that
-+configures the address and port the web UI is listening, it defaults to `:9001`.
-+To be able to access the web UI this port needs to be opened in the firewall.
-+
- ## Other Notable Changes {#sec-release-21.11-notable-changes}
+   src = fetchFromGitLab {
+     owner = "stavros";
+     repo = "python-yeelight";
+     rev = "v${version}";
+-    sha256 = "sha256-71ncPGcqTRSldWVhJ2uZ2AEgkv1KO2i6UtAUTcJcru8=";
++    sha256 = "06pg5q50dw5a0h6jnln8419asi8nahzvlk0s65ymykqq0jxac31y";
+   };
  
- - The setting [`services.openssh.logLevel`](options.html#opt-services.openssh.logLevel) `"VERBOSE"` `"INFO"`. This brings NixOS in line with upstream and other Linux distributions, and reduces log spam on servers due to bruteforcing botnets.
+   propagatedBuildInputs = [
