@@ -1,17 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Swappy is broken
-Date: Sat, 15 May 2021 22:48:11 +0000
-Message-ID: <123153.c841735690@nixpkgs.nixlore.dev>
-In-Reply-To: <123153@nixpkgs.nixlore.dev>
-References: <123153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.clipboard-indicator: 37 -> 38
+Date: Sat, 15 May 2021 22:49:34 +0000
+Message-ID: <123096.r660393620@nixpkgs.nixlore.dev>
+In-Reply-To: <123096@nixpkgs.nixlore.dev>
+References: <123096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123153#issuecomment-841735690
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123096#pullrequestreview-660393620
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you need to give it a image with `-f file.png `or `grim -g "$(slurp)" - | swappy -f -`. so working as intended
+Approved.
 
-https://github.com/jtheoof/swappy#example-usage
+LGTM
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
