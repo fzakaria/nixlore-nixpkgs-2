@@ -1,20 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bitvavo-aio: init at 1.0.3
-Date: Sat, 15 May 2021 17:08:11 +0000
-Message-ID: <123138.c841694425@nixpkgs.nixlore.dev>
-In-Reply-To: <123138@nixpkgs.nixlore.dev>
-References: <123138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcbuild: 0.1.2-pre -> archived, fix build (x86_64-linux)
+Date: Sat, 15 May 2021 17:16:02 +0000
+Message-ID: <123106.rc632984233@nixpkgs.nixlore.dev>
+In-Reply-To: <123106.patch.7e1cfcea2cbb@nixpkgs.nixlore.dev>
+References: <123106@nixpkgs.nixlore.dev> <123106.patch.7e1cfcea2cbb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123138#issuecomment-841694425
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123106#discussion_r632984233
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123138` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/xcbuild/default.nix b/pkgs/development/tools/xcbuild/default.nix
+> @@ -18,16 +18,14 @@ let
+> [...]
+>    pname = "xcbuild";
+>  
+> -  # Once a version is released that includes
+> -  # https://github.com/facebook/xcbuild/commit/183c087a6484ceaae860c6f7300caf50aea0d710,
+> -  # we can stop doing this -pre thing.
+> -  version = "0.1.2-pre";
+> +  # The project has been archived on github, we build the last available revision
+> +  version = "archived";
 
-  2 packages built:
-
-- python38Packages.bitvavo-aio
-- python39Packages.bitvavo-aio
+```suggestion
+  version = "unstable-2019-11-20";
+```
