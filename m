@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellij: 0.8.0 -> 0.10.0
-Date: Sat, 15 May 2021 08:29:26 +0000
-Message-ID: <123050.c841622459@nixpkgs.nixlore.dev>
-In-Reply-To: <123050@nixpkgs.nixlore.dev>
-References: <123050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.scikitlearn: rename to scikit-learn
+Date: Sat, 15 May 2021 08:56:14 +0000
+Message-ID: <123017.c841625629@nixpkgs.nixlore.dev>
+In-Reply-To: <123017@nixpkgs.nixlore.dev>
+References: <123017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123050#issuecomment-841622459
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123017#issuecomment-841625629
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+squashed commits and removed `scikitlearn` alias.
