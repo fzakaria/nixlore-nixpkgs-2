@@ -1,98 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 6.1.18 -> 6.1.22
-Date: Sat, 15 May 2021 21:52:52 +0000
-Message-ID: <123156.c841730622@nixpkgs.nixlore.dev>
-In-Reply-To: <123156@nixpkgs.nixlore.dev>
-References: <123156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vdr: 2.4.6 -> 2.4.7
+Date: Sat, 15 May 2021 22:09:03 +0000
+Message-ID: <123168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123156#issuecomment-841730622
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123168
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123156` at 533265b3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest version.
 
-  8 packages marked as broken and skipped:
+###### Things done
 
-- linuxPackages-libre.virtualbox
-- linuxPackages-libre.virtualboxGuestAdditions
-- linuxPackages_hardkernel_4_14.virtualbox
-- linuxPackages_hardkernel_4_14.virtualboxGuestAdditions
-- linuxPackages_hardkernel_latest.virtualbox
-- linuxPackages_hardkernel_latest.virtualboxGuestAdditions
-- linuxPackages_latest-libre.virtualbox
-- linuxPackages_latest-libre.virtualboxGuestAdditions
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  3 packages skipped due to time constraints:
-
-- linuxPackages_testing_bcachefs.virtualbox
-- virtualboxHeadless
-- virtualboxWithExtpack
-
-  30 packages built successfully:
-
-- linuxPackages.virtualbox (linuxPackages_5_10.virtualbox)
-- linuxPackages.virtualboxGuestAdditions (linuxPackages_5_10.virtualboxGuestAdditions)
-- linuxPackages_4_14.virtualbox
-- linuxPackages_4_14.virtualboxGuestAdditions
-- linuxPackages_4_19.virtualbox
-- linuxPackages_4_19.virtualboxGuestAdditions
-- linuxPackages_4_4.virtualbox
-- linuxPackages_4_4.virtualboxGuestAdditions
-- linuxPackages_4_9.virtualbox
-- linuxPackages_4_9.virtualboxGuestAdditions
-- linuxPackages_5_11.virtualbox (linuxPackages_latest.virtualbox)
-- linuxPackages_5_11.virtualboxGuestAdditions (linuxPackages_latest.virtualboxGuestAdditions)
-- linuxPackages_5_12.virtualbox
-- linuxPackages_5_12.virtualboxGuestAdditions
-- linuxPackages_5_4.virtualbox
-- linuxPackages_5_4.virtualboxGuestAdditions
-- linuxPackages_hardened.virtualbox
-- linuxPackages_hardened.virtualboxGuestAdditions
-- linuxPackages_latest_hardened.virtualbox
-- linuxPackages_latest_hardened.virtualboxGuestAdditions
-- linuxPackages_lqx.virtualbox
-- linuxPackages_lqx.virtualboxGuestAdditions
-- linuxPackages_testing_bcachefs.virtualboxGuestAdditions
-- linuxPackages_xanmod.virtualbox
-- linuxPackages_xanmod.virtualboxGuestAdditions
-- linuxPackages_zen.virtualbox
-- linuxPackages_zen.virtualboxGuestAdditions
-- virtualbox
-- virtualboxExtpack
-- virtualboxHardened
-
-  3 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/applications/virtualization/virtualbox/guest-additions/default.nix:74:3:
-```
-   |
-74 |   buildPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/virtualization/virtualbox/guest-additions/default.nix:105:3:
-```
-    |
-105 |   installPhase = ''
-    |   ^
-```
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
-
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '<ttm/' doesn't match anything in file 'src/vboxguest-6.1.22/vboxvideo/vbox_ttm.c'
-Near pkgs/applications/virtualization/virtualbox/guest-additions/default.nix:156:0:
-```
-    |
-156 |     description = "Guest additions for VirtualBox";
-    | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123168
+base-commit: 97abfb3349234c16a0c120c666758e631315a70e
