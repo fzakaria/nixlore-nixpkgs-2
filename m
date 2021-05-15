@@ -1,18 +1,24 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error: ipfs repo needs migration
-Date: Thu, 13 May 2021 13:06:36 +0000
-Message-ID: <113343.c840542244@nixpkgs.nixlore.dev>
-In-Reply-To: <113343@nixpkgs.nixlore.dev>
-References: <113343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pytestCheckHook: improve disabledTestFiles whitespace handling
+Date: Sat, 15 May 2021 04:59:34 +0000
+Message-ID: <113220.r660306980@nixpkgs.nixlore.dev>
+In-Reply-To: <113220@nixpkgs.nixlore.dev>
+References: <113220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113343#issuecomment-840542244
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113220#pullrequestreview-660306980
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used
-```sh
-nix shell nixpkgs#ipfs-migrator --command sudo -u ipfs IPFS_PATH=/path/to/ipfs/repo fs-repo-migrations
+Approved.
+
 ```
+https://github.com/NixOS/nixpkgs/pull/113220
+
+1 package built:
+python3Packages.keyring
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
