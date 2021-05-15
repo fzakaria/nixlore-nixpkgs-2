@@ -1,33 +1,40 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.system-monitor: unstable-2021-04-08 -> unstable-2021-05-04
-Date: Sat, 15 May 2021 14:08:04 +0000
-Message-ID: <123114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.system-monitor: unstable-2021-04-08 -> unstable-2021-05-04
+Date: Sat, 15 May 2021 14:08:05 +0000
+Message-ID: <123114.patch.225b7514d871@nixpkgs.nixlore.dev>
+In-Reply-To: <123114@nixpkgs.nixlore.dev>
+References: <123114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123114/commits/225b7514d871eebf8a7b97c913111889d6a52c96
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Supports GNOME 40
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123114
-base-commit: f5f8f2415e5959933351cbcc8dce3afe20796cfc
+ pkgs/desktops/gnome/extensions/system-monitor/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/extensions/system-monitor/default.nix b/pkgs/desktops/gnome/extensions/system-monitor/default.nix
+index e7b5e8a1a9c1..a6cfad43b663 100644
+--- a/pkgs/desktops/gnome/extensions/system-monitor/default.nix
++++ b/pkgs/desktops/gnome/extensions/system-monitor/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-system-monitor";
+-  version = "unstable-2021-04-08";
++  version = "unstable-2021-05-04";
+ 
+   src = fetchFromGitHub {
+     owner = "paradoxxxzero";
+     repo = "gnome-shell-system-monitor-applet";
+-    rev = "942603da39de12f50b1f86efbde92d7526d1290e";
+-    sha256 = "0lzb7064bigw2xsqkzr8qfhp9wfmxyi3823j2782v99jpcz423aw";
++    rev = "bc38ccf49ac0ffae0fc0436f3c2579fc86949f10";
++    sha256 = "0yb5sb2xv4m18a24h4daahnxgnlmbfa0rfzic0zs082qv1kfi5h8";
+   };
+ 
+   buildInputs = [
