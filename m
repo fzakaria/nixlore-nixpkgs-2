@@ -1,92 +1,42 @@
-From: "wucke13" <wucke13@gmail.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] libco-canonical: etc
-Date: Sat, 15 May 2021 17:17:27 +0000
-Message-ID: <123139.patch.b0c4f223e5c4@nixpkgs.nixlore.dev>
-In-Reply-To: <123139@nixpkgs.nixlore.dev>
-References: <123139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zathura: disable checkPhase on Darwin
+Date: Sat, 15 May 2021 17:18:37 +0000
+Message-ID: <123140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123139/commits/b0c4f223e5c460a319d2dcebd06b6f5927592ae2
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123140
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-remove the package as, canonical deleted it. It's not used anymore.
----
- .../libraries/libco-canonical/default.nix     | 39 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 1 insertion(+), 41 deletions(-)
- delete mode 100644 pkgs/development/libraries/libco-canonical/default.nix
+###### Motivation for this change
+Zathura currently fails to build for Darwin on Hydra during the check phase. Interestingly, the build succeeds on my machine even with the sandbox enabled. Since the resulting binary worked without problems, I just disabled the check phase for Zathura.
 
-diff --git a/pkgs/development/libraries/libco-canonical/default.nix b/pkgs/development/libraries/libco-canonical/default.nix
-deleted file mode 100644
-index a01bbf7419cc..000000000000
---- a/pkgs/development/libraries/libco-canonical/default.nix
-+++ /dev/null
-@@ -1,39 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config }:
--
--with lib;
--
--stdenv.mkDerivation rec {
--  pname = "libco-canonical";
--  version = "20";
--
--  src = fetchFromGitHub {
--    owner = "canonical";
--    repo = "libco";
--    rev = "v${version}";
--    sha256 = "0r5b1r0sxngx349s5a3zkkvfw5by9y492kr34b25gjspzvjchlxq";
--  };
--
--  nativeBuildInputs = [ pkg-config ];
--
--  makeFlags = [ "PREFIX=${placeholder "out"}" ];
--
--  outputs = [ "dev" "out" ];
--
--  patchPhase = ''
--    # upstream project assumes all build products will go into single directory
--    # `$prefix` but we need `includedir` to point to "dev", not "out"
--    #
--    # pkgs/build-support/setup-hooks/multiple-outputs.sh would normally patch
--    # this automatically, but it fails here due to use of absolute paths
--
--    substituteInPlace Makefile \
--      --replace "@includedir@|\$(PREFIX)" "@includedir@|${placeholder "dev"}"
--  '';
--
--  meta = {
--    description = "A cooperative multithreading library written in C89";
--    homepage = "https://github.com/canonical/libco";
--    license = licenses.isc;
--    maintainers = with maintainers; [ wucke13 ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index b8a804f9aaa1..9c377525b836 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -374,6 +374,7 @@ mapAliases ({
-   libindicate-gtk3 = throw "libindacate-gtk2 has been removed from nixpkgs, as it's abandoned and uses deprecated libraries"; # added 2019-12-10
-   libindicate-gtk2 = throw "libindacate-gtk3 has been removed from nixpkgs, as it's abandoned and uses deprecated libraries"; # added 2019-12-10
-   libcap_progs = libcap.out; # added 2016-04-29
-+  libco-canonical = throw "libco-canonical: Canonical deleted the repo, libco-canonical is not used anymore."; # added 2021-05-16
-   libdbusmenu_qt5 = libsForQt5.libdbusmenu;  # added 2015-12-19
-   libdbusmenu-glib = libdbusmenu; # added 2018-05-01
-   liberation_ttf_v1_from_source = liberation_ttf_v1; # added 2018-12-12
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 177e25ea3c99..f488f66a298c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15588,8 +15588,6 @@ in
- 
-   libclxclient = callPackage ../development/libraries/libclxclient  { };
- 
--  libco-canonical = callPackage ../development/libraries/libco-canonical { };
--
-   libconfuse = callPackage ../development/libraries/libconfuse { };
- 
-   libcangjie = callPackage ../development/libraries/libcangjie { };
+Looking at the Hydra build logs, the failure seems to originate from the window system, so there might be some impurities involed.
+```
+2021-05-07 13:11:30.458 test_session[70674:7501250] *** Assertion failure in -[_NSCGSWindow setFrame:], /BuildRoot/Library/Caches/com.apple.xbs/Sources/AppKit/AppKit-1561.60.100/CGS.subproj/NSCGSWindow.m:1002
+2021-05-07 13:11:30.523 test_session[70674:7501250] *** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'Invalid parameter not satisfying: CGRectContainsRect(CGRectMake((CGFloat)INT_MIN, (CGFloat)INT_MIN, (CGFloat)INT_MAX - (CGFloat)INT_MIN, (CGFloat)INT_MAX - (CGFloat)INT_MIN), frame)'
+```
+ZHF: #122042
+Failing build: https://hydra.nixos.org/build/142613284
+
+ping @NixOS/nixos-release-managers
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123140
+base-commit: 73e0dd4b291d961dd741c53c95b6c497b1c533d4
