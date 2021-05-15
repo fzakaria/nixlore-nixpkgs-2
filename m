@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cairomm_1_16: fix darwin build
-Date: Sat, 15 May 2021 19:28:45 +0000
-Message-ID: <123020.merged.1621106925@nixpkgs.nixlore.dev>
-In-Reply-To: <123020@nixpkgs.nixlore.dev>
-References: <123020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argo: 3.0.2 -> 3.0.3
+Date: Sat, 15 May 2021 19:30:45 +0000
+Message-ID: <122703.merged.1621107045@nixpkgs.nixlore.dev>
+In-Reply-To: <122703@nixpkgs.nixlore.dev>
+References: <122703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123020
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122703
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8a8ac2331053fe553b53f0862ed80af570b137b.
+Merged into master as 3b2051e66d5eda6fbd7ea7d19cab16a75c1a210b.
