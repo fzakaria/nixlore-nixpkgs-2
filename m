@@ -1,46 +1,36 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] terraform.providers: use allowAliases for exposing deprecated providers
-Date: Sat, 15 May 2021 18:52:17 +0000
-Message-ID: <123152.patch.c946a8861adf@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python3Packages.eventlet: 0.31.0 -> 0.31.1
+Date: Sat, 15 May 2021 18:52:18 +0000
+Message-ID: <123152.patch.6b21060861f8@nixpkgs.nixlore.dev>
 In-Reply-To: <123152@nixpkgs.nixlore.dev>
 References: <123152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152/commits/c946a8861adfd6dee13f16b687e768d9091f23fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152/commits/6b21060861f82d4ac4cb2516aa67bcadc0789961
 X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/default.nix      | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/eventlet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index 3091c957490c..48923330afee 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -3,6 +3,7 @@
- , buildGoPackage
- , fetchFromGitHub
- , callPackage
-+, config
- }:
- let
-   list = lib.importJSON ./providers.json;
-@@ -50,12 +51,13 @@ let
-     cloudfoundry = callPackage ./cloudfoundry {};
-     gandi = callPackage ./gandi {};
-     hcloud = callPackage ./hcloud {};
--    kubernetes-alpha = throw "This has been merged as beta into the kubernetes provider. See https://www.hashicorp.com/blog/beta-support-for-crds-in-the-terraform-provider-for-kubernetes for details";
-     libvirt = callPackage ./libvirt {};
-     linuxbox = callPackage ./linuxbox {};
-     lxd = callPackage ./lxd {};
-     vpsadmin = callPackage ./vpsadmin {};
-     vercel = callPackage ./vercel {};
--  };
-+  } // (lib.optionalAttrs (config.allowAliases or false) {
-+    kubernetes-alpha = throw "This has been merged as beta into the kubernetes provider. See https://www.hashicorp.com/blog/beta-support-for-crds-in-the-terraform-provider-for-kubernetes for details";
-+  });
- in
-   automated-providers // special-providers
+diff --git a/pkgs/development/python-modules/eventlet/default.nix b/pkgs/development/python-modules/eventlet/default.nix
+index 28c7e9c6eea5..87446ed95f39 100644
+--- a/pkgs/development/python-modules/eventlet/default.nix
++++ b/pkgs/development/python-modules/eventlet/default.nix
+@@ -12,11 +12,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "eventlet";
+-  version = "0.31.0";
++  version = "0.31.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b36ec2ecc003de87fc87b93197d77fea528aa0f9204a34fdf3b2f8d0f01e017b";
++    sha256 = "0xldgwjf9jkp28rn0pg0i32bg6m7pdh7dwgi0grcvqzs0iii5sdr";
+   };
+ 
+   propagatedBuildInputs = [ dnspython greenlet monotonic six ]
