@@ -1,39 +1,56 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Libwebsockets: add and use 4.2.0 as default
-Date: Sat, 15 May 2021 16:59:23 +0000
-Message-ID: <123137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libwebsockets: add 4.2.0
+Date: Sat, 15 May 2021 16:59:24 +0000
+Message-ID: <123137.patch.aeec6cbdb18e@nixpkgs.nixlore.dev>
+In-Reply-To: <123137@nixpkgs.nixlore.dev>
+References: <123137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123137/commits/aeec6cbdb18ea8b5df94778483da1320c2a60c3c
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add a libwebsockets version 4.2.0 and make it default. I think it's most logical to track the latest version, and I got everything to build.
-
-Depends on https://github.com/NixOS/nixpkgs/pull/123135 for a successful ttyd build.
-
-Please also look at the commit messages, I'm not sure if they're fully conforming the standards.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-    - [ ] ardour: already broken on hydra
-    - [x] ttyd: bumping version makes it compile (https://github.com/NixOS/nixpkgs/pull/123135)
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123137
-base-commit: 73e0dd4b291d961dd741c53c95b6c497b1c533d4
+ pkgs/development/libraries/libwebsockets/default.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix                      | 3 ++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libwebsockets/default.nix b/pkgs/development/libraries/libwebsockets/default.nix
+index c62aa77c61a9..c4703aeb6325 100644
+--- a/pkgs/development/libraries/libwebsockets/default.nix
++++ b/pkgs/development/libraries/libwebsockets/default.nix
+@@ -20,6 +20,8 @@ let
+       "-DLWS_WITH_PLUGINS=ON"
+       "-DLWS_WITH_IPV6=ON"
+       "-DLWS_WITH_SOCKS5=ON"
++      # Required since v4.2.0
++      "-DLWS_BUILD_HASH=no_hash"
+     ] ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "-DLWS_WITHOUT_TESTAPPS=ON";
+ 
+     NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-Wno-error=unused-but-set-variable";
+@@ -61,4 +63,9 @@ rec {
+     version = "4.1.6";
+     sha256 = "0x56v4hsx92vm1zibfmnqb5g3v23kzciffn3fjlsc3sly2pknhsg";
+   };
++
++  libwebsockets_4_2 = generic {
++    version = "4.2.0";
++    sha256 = "glnLGXniero/5CW/1TBPZngdOM6gww8DnT5wiX66sW0=";
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 177e25ea3c99..2a8309fbe87b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6502,7 +6502,8 @@ in
+     libwebsockets_3_1
+     libwebsockets_3_2
+     libwebsockets_4_0
+-    libwebsockets_4_1;
++    libwebsockets_4_1
++    libwebsockets_4_2;
+   libwebsockets = libwebsockets_3_2;
+ 
+   licensee = callPackage ../tools/package-management/licensee { };
