@@ -1,39 +1,94 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.gios: init at 1.0.1
-Date: Sat, 15 May 2021 22:12:54 +0000
-Message-ID: <123171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.gios: init at 1.0.1
+Date: Sat, 15 May 2021 22:12:55 +0000
+Message-ID: <123171.patch.717d8c11ab13@nixpkgs.nixlore.dev>
+In-Reply-To: <123171@nixpkgs.nixlore.dev>
+References: <123171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123171/commits/717d8c11ab13ab6bf31208782c9417cae4a533a9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python client for getting air quality data from GIOS
-
-https://github.com/bieniu/gios
-
-This is a Home Assistant dependency.
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/50145
-- Target Home Assistant release: 2021.6.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123171
-base-commit: 490aeb3cfa932d9a7314f7c068ad034df89d5b05
+ .../python-modules/gios/default.nix           | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gios/default.nix
+
+diff --git a/pkgs/development/python-modules/gios/default.nix b/pkgs/development/python-modules/gios/default.nix
+new file mode 100644
+index 000000000000..71aae7b66ad9
+--- /dev/null
++++ b/pkgs/development/python-modules/gios/default.nix
+@@ -0,0 +1,55 @@
++{ lib
++, aiohttp
++, aioresponses
++, buildPythonPackage
++, fetchFromGitHub
++, pytest-asyncio
++, pytest-error-for-skips
++, pytestCheckHook
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "gios";
++  version = "1.0.1";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "bieniu";
++    repo = pname;
++    rev = version;
++    sha256 = "031z5j1j961pcw8s4ajj5z2xn2jxb2hyfn3x3bxbaagwl9a5qkvn";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  checkInputs = [
++    aioresponses
++    pytest-asyncio
++    pytest-error-for-skips
++    pytestCheckHook
++  ];
++
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "--cov --cov-report term-missing " ""
++    substituteInPlace setup.py \
++      --replace "pytest-runner" ""
++  '';
++
++  disabledTests = [
++    # Test requires network access
++    "test_invalid_station_id"
++  ];
++
++  pythonImportsCheck = [ "gios" ];
++
++  meta = with lib; {
++    description = "Python client for getting air quality data from GIOS";
++    homepage = "https://github.com/bieniu/gios";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 05c322bb9320..5235f1df292a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2752,6 +2752,8 @@ in {
+ 
+   gin-config = callPackage ../development/python-modules/gin-config { };
+ 
++  gios = callPackage ../development/python-modules/gios { };
++
+   gipc = callPackage ../development/python-modules/gipc { };
+ 
+   git-annex-adapter =
