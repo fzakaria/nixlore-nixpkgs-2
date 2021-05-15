@@ -1,12 +1,12 @@
 From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustup-toolchain-install-master: init at 1.7.3
-Date: Sat, 15 May 2021 09:21:41 +0000
-Message-ID: <122558.c841628686@nixpkgs.nixlore.dev>
-In-Reply-To: <122558@nixpkgs.nixlore.dev>
-References: <122558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-bisect-rustc: init at 0.6.0
+Date: Sat, 15 May 2021 09:21:46 +0000
+Message-ID: <122561.c841628697@nixpkgs.nixlore.dev>
+In-Reply-To: <122561@nixpkgs.nixlore.dev>
+References: <122561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122558#issuecomment-841628686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122561#issuecomment-841628697
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
