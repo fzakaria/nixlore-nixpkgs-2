@@ -1,36 +1,76 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.ovoenergy: init at 1.1.12
-Date: Sat, 15 May 2021 23:10:12 +0000
-Message-ID: <123176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.ovoenergy: init at 1.1.12
+Date: Sat, 15 May 2021 23:10:13 +0000
+Message-ID: <123176.patch.808caa6de48e@nixpkgs.nixlore.dev>
+In-Reply-To: <123176@nixpkgs.nixlore.dev>
+References: <123176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123176/commits/808caa6de48e35088f95e4bcc7b6559093bdeece
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python client for getting data from OVO's API
-
-https://github.com/timmo001/ovoenergy
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123176
-base-commit: 97abfb3349234c16a0c120c666758e631315a70e
+ .../python-modules/ovoenergy/default.nix      | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ovoenergy/default.nix
+
+diff --git a/pkgs/development/python-modules/ovoenergy/default.nix b/pkgs/development/python-modules/ovoenergy/default.nix
+new file mode 100644
+index 000000000000..42615fa664dd
+--- /dev/null
++++ b/pkgs/development/python-modules/ovoenergy/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, aiohttp
++, buildPythonPackage
++, click
++, fetchFromGitHub
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "ovoenergy";
++  version = "1.1.12";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "timmo001";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1430k699gblxwspsbgxnha8afk6npqharhz2jyjw5gir9pi6g9cz";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    click
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "ovoenergy" ];
++
++  meta = with lib; {
++    description = "Python client for getting data from OVO's API";
++    homepage = "https://github.com/timmo001/ovoenergy";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3ecf4494ff4f..6d5248c05728 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4755,6 +4755,8 @@ in {
+ 
+   ovh = callPackage ../development/python-modules/ovh { };
+ 
++  ovoenergy = callPackage ../development/python-modules/ovoenergy { };
++
+   owslib = callPackage ../development/python-modules/owslib { };
+ 
+   oyaml = callPackage ../development/python-modules/oyaml { };
