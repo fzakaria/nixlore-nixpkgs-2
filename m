@@ -1,35 +1,55 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] graphviz: 2.42.2 -> 2.47.2
-Date: Sat, 15 May 2021 13:20:19 +0000
-Message-ID: <123108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] graphviz: 2.42.2 -> 2.47.2
+Date: Sat, 15 May 2021 13:20:20 +0000
+Message-ID: <123108.patch.93e119866dab@nixpkgs.nixlore.dev>
+In-Reply-To: <123108@nixpkgs.nixlore.dev>
+References: <123108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123108/commits/93e119866dab76f749a6eeca31e275aea04a3fec
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump. I didn't know graphviz was depended on by so many packages, so this might be quite impactful.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-    - [x] `dot`: Tested making a simple diagram
-    - [ ] Others: not tested
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+also cleanup some parameters
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123108
-base-commit: 21c54305665b05ac15f11af4d70bdbe42b7e5a1c
+ pkgs/tools/graphics/graphviz/base.nix    | 4 ++--
+ pkgs/tools/graphics/graphviz/default.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/graphics/graphviz/base.nix b/pkgs/tools/graphics/graphviz/base.nix
+index 000e2b280891..a6472efaa52c 100644
+--- a/pkgs/tools/graphics/graphviz/base.nix
++++ b/pkgs/tools/graphics/graphviz/base.nix
+@@ -2,7 +2,7 @@
+ 
+ { lib, stdenv, fetchFromGitLab, autoreconfHook, pkg-config, cairo, expat, flex
+ , fontconfig, gd, gettext, gts, libdevil, libjpeg, libpng, libtool, pango
+-, bison, fetchpatch, xorg ? null, ApplicationServices }:
++, bison, fetchpatch, xorg, ApplicationServices, python3 }:
+ 
+ let
+   inherit (lib) optional optionals optionalString;
+@@ -34,7 +34,7 @@ stdenv.mkDerivation {
+     inherit sha256 rev;
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
++  nativeBuildInputs = [ autoreconfHook pkg-config python3 ];
+ 
+   buildInputs = [
+     libpng libjpeg expat bison libtool fontconfig gd gts libdevil flex pango
+diff --git a/pkgs/tools/graphics/graphviz/default.nix b/pkgs/tools/graphics/graphviz/default.nix
+index c79fe3aaf4d5..0662205d17e9 100644
+--- a/pkgs/tools/graphics/graphviz/default.nix
++++ b/pkgs/tools/graphics/graphviz/default.nix
+@@ -1,5 +1,5 @@
+ import ./base.nix rec {
+-  rev = "da4c2ec6f24ca1b6d1752c6b5bc4389e55682147"; # use rev as tags have disappeared before
+-  version = "2.42.2";
+-  sha256 = "0lacl11amyvj04j78m63qifljl4c0nkyy50z4bkg8mg9j4hjdy0x";
++  rev = "a11eb938514725493324d18db1686f9a99c8569f"; # use rev as tags have disappeared before
++  version = "2.47.2";
++  sha256 = "sha256-6JFjM/2xl7KVmGhSr6RWgO23UwLDyAif3ONsBG4t/Wc=";
+  }
