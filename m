@@ -1,56 +1,33 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trash-cli: 0.21.4.18 -> 0.21.5.11
-Date: Sat, 15 May 2021 17:24:38 +0000
-Message-ID: <123141.patch.31fbc43c93c3@nixpkgs.nixlore.dev>
-In-Reply-To: <123141@nixpkgs.nixlore.dev>
-References: <123141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] solanum: unstable-2020-12-14 -> unstable-2021-04-27
+Date: Sat, 15 May 2021 17:34:53 +0000
+Message-ID: <123142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123141/commits/31fbc43c93c3aa7f8d885df5be2a47d346096302
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123142
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also use `pytestCheckHook`.
----
- pkgs/tools/misc/trash-cli/default.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/trash-cli/default.nix b/pkgs/tools/misc/trash-cli/default.nix
-index dcb9e056e9b6..cc6d5f8c45bb 100644
---- a/pkgs/tools/misc/trash-cli/default.nix
-+++ b/pkgs/tools/misc/trash-cli/default.nix
-@@ -2,27 +2,24 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "trash-cli";
--  version = "0.21.4.18";
-+  version = "0.21.5.11";
- 
-   src = fetchFromGitHub {
-     owner = "andreafrancia";
-     repo = "trash-cli";
-     rev = version;
--    sha256 = "16xmg2d9rfmm5l1dxj3dydijpv3kwswrqsbj1sihyyka4s915g61";
-+    sha256 = "0ifv717ywq2y0s6m9rkry1fnsr3mg9n2b2zcwaf9r5cxpw90bmym";
-   };
- 
-   propagatedBuildInputs = [ python3Packages.psutil ];
- 
-   checkInputs = with python3Packages; [
-     mock
--    pytest
-+    pytestCheckHook
-   ];
- 
--  # Run tests, skipping `test_user_specified` since its result depends on the
--  # mount path.
--  checkPhase = ''
--    pytest -k 'not test_user_specified'
--  '';
-+  # Skip `test_user_specified` since its result depends on the mount path.
-+  disabledTests = [ "test_user_specified" ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/andreafrancia/trash-cli";
+Update to something more recent before branch-off.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123142
+base-commit: 73e0dd4b291d961dd741c53c95b6c497b1c533d4
