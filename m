@@ -1,35 +1,60 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openethereum: 3.2.5 -> 3.2.6
-Date: Sat, 15 May 2021 20:43:18 +0000
-Message-ID: <123159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openethereum: 3.2.5 -> 3.2.6
+Date: Sat, 15 May 2021 20:43:19 +0000
+Message-ID: <123159.patch.cf2c6ae013e0@nixpkgs.nixlore.dev>
+In-Reply-To: <123159@nixpkgs.nixlore.dev>
+References: <123159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123159/commits/cf2c6ae013e0f5b3370f8601b0069724cb528099
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/cc @centromere
-
+Override of LLVM is no longer requires as of rust 1.52
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123159
-base-commit: 9a4eaf1aae91e7560aabf42a2d0e8dbae885b297
+ pkgs/applications/blockchains/openethereum/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix                        | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/openethereum/default.nix b/pkgs/applications/blockchains/openethereum/default.nix
+index b4b5d13f1407..be2373941b32 100644
+--- a/pkgs/applications/blockchains/openethereum/default.nix
++++ b/pkgs/applications/blockchains/openethereum/default.nix
+@@ -10,18 +10,18 @@
+ , darwin
+ }:
+ 
+-rustPlatform.buildRustPackage.override { stdenv = stdenv; } rec {
++rustPlatform.buildRustPackage rec {
+   pname = "openethereum";
+-  version = "3.2.5";
++  version = "3.2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "openethereum";
+     repo = "openethereum";
+     rev = "v${version}";
+-    sha256 = "1g48fkznvr9fs3j9zy2d9pcwnahmyghxg2b9bsn2mxpyczmfqrki";
++    sha256 = "0lxps3cyg8dzb9qr1kg91s9jc3mnm6hxybwcbhva38pcq4yc40xc";
+   };
+ 
+-  cargoSha256 = "02nlm5ariv4dr6b3rckzs7hw1xrl83yvhimrzb0g5l0j0sxh1nhc";
++  cargoSha256 = "08yrpls3szmw6vy2c4d6b1k907ga0809ylvyx0zb6f8mp8z7ahl2";
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 45863ae5dffa..669b33271362 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27860,7 +27860,7 @@ in
+ 
+   zcash = callPackage ../applications/blockchains/zcash { stdenv = llvmPackages_11.stdenv; };
+ 
+-  openethereum = callPackage ../applications/blockchains/openethereum { stdenv = llvmPackages_12.stdenv; };
++  openethereum = callPackage ../applications/blockchains/openethereum { };
+ 
+   parity-ui = callPackage ../applications/blockchains/parity-ui { };
+ 
