@@ -1,15 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] nixos/modules: add "sdhci_pci" to availableKernelModules
-Date: Sat, 15 May 2021 15:30:42 +0000
-Message-ID: <122905.c841680291@nixpkgs.nixlore.dev>
-In-Reply-To: <122905@nixpkgs.nixlore.dev>
-References: <122905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytorch: unvendor pybind11
+Date: Sat, 15 May 2021 15:32:06 +0000
+Message-ID: <122967.rc632973534@nixpkgs.nixlore.dev>
+In-Reply-To: <122967.rc632582737@nixpkgs.nixlore.dev>
+References: <122967@nixpkgs.nixlore.dev> <122967.rc632582737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122905#issuecomment-841680291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122967#discussion_r632973534
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test installer
+> diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
+> @@ -23,6 +23,14 @@ buildPythonPackage rec {
+>      sha256 = "1lsacpawl2gb5qlh0cawj9swsyfbwhzhwiv6553a7lsigdbadqpy";
+>    };
+>  
+> +  patches = [
+> +    # fix pybind11Config.cmake
+> +    (fetchpatch {
+> +      url = "https://github.com/pybind/pybind11/commit/d9c4e1047a95f023633a7260af5a633307438941.patch";
+
+I think dangling commits are kept around.
+
+Once in master, the nixos cache should retain it as well.
