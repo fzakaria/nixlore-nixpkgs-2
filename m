@@ -1,38 +1,39 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lua_5_4: fix eval
-Date: Sat, 15 May 2021 10:40:37 +0000
-Message-ID: <123088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lua5_4: fix eval
+Date: Sat, 15 May 2021 10:40:38 +0000
+Message-ID: <123088.patch.15496ff441ba@nixpkgs.nixlore.dev>
+In-Reply-To: <123088@nixpkgs.nixlore.dev>
+References: <123088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123088/commits/15496ff441baaeb6f0d2f864f853cb115718720c
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This patch was removed in 34f8d7e15a3 ("lua: one dso patch to rule
-them all"), and the reference to it in lua_5_4 was removed at the
-time, but it seems to have found its way back somehow (probably
-through a merge?).
-
-###### Motivation for this change
-
-Fixes staging eval.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+them all"), and the reference to it in lua5_4 was removed at the time,
+but it seems to have found its way back somehow (probably through a
+merge?).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123088
-base-commit: d40306b32449e1b38b762831628a982c03b2c126
+ pkgs/development/interpreters/lua-5/default.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/pkgs/development/interpreters/lua-5/default.nix b/pkgs/development/interpreters/lua-5/default.nix
+index 3f525e6d6f0d..95b593fb5dbb 100644
+--- a/pkgs/development/interpreters/lua-5/default.nix
++++ b/pkgs/development/interpreters/lua-5/default.nix
+@@ -6,11 +6,7 @@ rec {
+     sourceVersion = { major = "5"; minor = "4"; patch = "2"; };
+     hash = "0ksj5zpj74n0jkamy3di1p6l10v4gjnd2zjnb453qc6px6bhsmqi";
+ 
+-    patches = if stdenv.isDarwin then [ ./5.4.darwin.patch ] else [
+-      # build lua as a shared library as well, MIT-licensed from
+-      # https://github.com/archlinux/svntogit-packages/tree/packages/lua/trunk
+-      ./liblua.so.patch
+-    ];
++    patches = lib.optional stdenv.isDarwin ./5.4.darwin.patch;
+   };
+ 
+   lua5_4_compat = lua5_4.override({
