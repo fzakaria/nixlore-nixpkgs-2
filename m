@@ -1,23 +1,33 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "timsofteng" <timsofteng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_{7-12}.compiler-rt: install resource files to DATADIR
-Date: Sat, 15 May 2021 19:15:40 +0000
-Message-ID: <123103.rc632995891@nixpkgs.nixlore.dev>
-In-Reply-To: <123103.rc632947690@nixpkgs.nixlore.dev>
-References: <123103@nixpkgs.nixlore.dev> <123103.rc632947690@nixpkgs.nixlore.dev>
+Subject: Swappy is broken
+Date: Sat, 15 May 2021 19:17:47 +0000
+Message-ID: <123153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123103#discussion_r632995891
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123153
+X-GitHub-Login: timsofteng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/10/compiler-rt/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/10/compiler-rt/gnu-install-dirs.patch
-> @@ -19,7 +19,7 @@ index 35a48c6af29c..e4300f256091 100644
->     # Install in Clang resource directory.
->     install(FILES ${file_name}
->  -    DESTINATION ${COMPILER_RT_INSTALL_PATH}/share
-> -+    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_INCLUDEDIR}
-> ++    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_DATADIR}
+**Describe the bug**
+I got this error on unstable when I invoke swappy from my terminal:
 
-I wonder what the state of the upstream review of the patch is, @Ericson2314. I guess LLVM merging the patch would be a good point in time to make another effort of backporting the patch to the different LLVM versions we have.
+** (swappy:5998): CRITICAL **: 22:14:39.564: original image not loaded
+
+(swappy:5998): GLib-GObject-CRITICAL **: 22:14:39.564: g_object_unref: assertion 'G_IS_OBJECT (object)' failed
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Invoke "swappy" from terminal.
+
+**Expected behavior**
+I guess it should start work:)
+
+**Screenshots**
+![image](https://user-images.githubusercontent.com/51912173/118375579-26ddf100-b5cb-11eb-9e1c-8f79c8c81390.png)
+
+**Notify maintainers**
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/123153
