@@ -1,19 +1,16 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] llvmPackages_{10,11,12}.compiler-rt: install resource txts to $out/share
-Date: Sat, 15 May 2021 15:46:25 +0000
-Message-ID: <123124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_{10,11,12}.compiler-rt: install resource txts to $out/share
+Date: Sat, 15 May 2021 15:46:26 +0000
+Message-ID: <123124.patch.91cba7b0a984@nixpkgs.nixlore.dev>
+In-Reply-To: <123124@nixpkgs.nixlore.dev>
+References: <123124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123124/commits/91cba7b0a9841b9e63aaff51cf00ea3d3e2229dd
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-This is a scaled back version of #123103 which doesn't cause a stdenv rebuild on darwin according to my testing,
-I'm hoping ofborg will confirm that.
-
----
 
 7869d1654517c028aa76fc1dedc9b5ac301a867a changed how resource files are
 installed. Likely by accident, now some of the resource files are
@@ -32,23 +29,48 @@ stdenv rebuild.
 
 The full fix can be found in #123103 and should probably be included in
 the next staging-next rotation.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123124
-base-commit: ec10b0958d019088a84470b4ebf3a8ce393b244f
+ .../compilers/llvm/10/compiler-rt/gnu-install-dirs.patch        | 2 +-
+ .../compilers/llvm/11/compiler-rt/gnu-install-dirs.patch        | 2 +-
+ .../compilers/llvm/12/compiler-rt/gnu-install-dirs.patch        | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/10/compiler-rt/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/10/compiler-rt/gnu-install-dirs.patch
+index 7bc835914a38..db0bd006eaf2 100644
+--- a/pkgs/development/compilers/llvm/10/compiler-rt/gnu-install-dirs.patch
++++ b/pkgs/development/compilers/llvm/10/compiler-rt/gnu-install-dirs.patch
+@@ -19,7 +19,7 @@ index 35a48c6af29c..e4300f256091 100644
+    # Install in Clang resource directory.
+    install(FILES ${file_name}
+ -    DESTINATION ${COMPILER_RT_INSTALL_PATH}/share
+-+    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_INCLUDEDIR}
+++    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_DATADIR}
+      COMPONENT ${component})
+    add_dependencies(${component} ${target_name})
+  
+diff --git a/pkgs/development/compilers/llvm/11/compiler-rt/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/11/compiler-rt/gnu-install-dirs.patch
+index 1d1ebb570cee..91e208829295 100644
+--- a/pkgs/development/compilers/llvm/11/compiler-rt/gnu-install-dirs.patch
++++ b/pkgs/development/compilers/llvm/11/compiler-rt/gnu-install-dirs.patch
+@@ -19,7 +19,7 @@ index 7c127a93dfa7..6a95a65b70a7 100644
+    # Install in Clang resource directory.
+    install(FILES ${file_name}
+ -    DESTINATION ${COMPILER_RT_INSTALL_PATH}/share
+-+    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_INCLUDEDIR}
+++    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_DATADIR}
+      COMPONENT ${component})
+    add_dependencies(${component} ${target_name})
+  
+diff --git a/pkgs/development/compilers/llvm/12/compiler-rt/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/12/compiler-rt/gnu-install-dirs.patch
+index c18d7924890c..5f025764de1c 100644
+--- a/pkgs/development/compilers/llvm/12/compiler-rt/gnu-install-dirs.patch
++++ b/pkgs/development/compilers/llvm/12/compiler-rt/gnu-install-dirs.patch
+@@ -19,7 +19,7 @@ index 361538a58e47..f0d8d9ab80f1 100644
+    # Install in Clang resource directory.
+    install(FILES ${file_name}
+ -    DESTINATION ${COMPILER_RT_INSTALL_PATH}/share
+-+    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_INCLUDEDIR}
+++    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_DATADIR}
+      COMPONENT ${component})
+    add_dependencies(${component} ${target_name})
+  
