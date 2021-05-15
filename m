@@ -1,31 +1,47 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] starship: 0.53.0 -> 0.54.0
-Date: Sat, 15 May 2021 14:50:42 +0000
-Message-ID: <123119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] starship: 0.53.0 -> 0.54.0
+Date: Sat, 15 May 2021 14:50:43 +0000
+Message-ID: <123119.patch.8eeb8e23084f@nixpkgs.nixlore.dev>
+In-Reply-To: <123119@nixpkgs.nixlore.dev>
+References: <123119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123119/commits/8eeb8e23084f4917c1e195ceb6596e34d77746bc
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123119
-base-commit: 80a3e0dc0ef11ecd7c6171318d2e3f2f5390b6ac
+ pkgs/tools/misc/starship/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
+index 40913193163e..432eab680c83 100644
+--- a/pkgs/tools/misc/starship/default.nix
++++ b/pkgs/tools/misc/starship/default.nix
+@@ -11,13 +11,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "starship";
+-  version = "0.53.0";
++  version = "0.54.0";
+ 
+   src = fetchFromGitHub {
+     owner = "starship";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-g4w14fktJB8TItgm3nSgG+lpdXdNTpX52J+FsIbU+YY=";
++    sha256 = "sha256-8vrLvP8NevVpmqxqJHsySGXRTDX45c8FrfB7W7fdQvg=";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles ] ++ lib.optionals stdenv.isLinux [ pkg-config ];
+@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage rec {
+     done
+   '';
+ 
+-  cargoSha256 = "sha256-9wpr1gs9EehmFzCW2kKDx+LKoDUC27fmhjpcH/fIcyY=";
++  cargoSha256 = "sha256-lIZsYhyef9LsGME01Kb5TGamGpLyZiPrdIb+jUqvbOg=";
+ 
+   preCheck = ''
+     HOME=$TMPDIR
