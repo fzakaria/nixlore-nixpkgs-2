@@ -1,88 +1,36 @@
-From: "Stel Abrego" <stel@stel.codes>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] init zprint at 1.1.2
-Date: Sat, 15 May 2021 18:48:59 +0000
-Message-ID: <123150.patch.eacbb570cd0e@nixpkgs.nixlore.dev>
-In-Reply-To: <123150@nixpkgs.nixlore.dev>
-References: <123150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.prayer-times-calculator: init at 0.0.4
+Date: Sat, 15 May 2021 18:49:12 +0000
+Message-ID: <123151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123150/commits/eacbb570cd0e6f6eb43437022b5bf4fa8dbc2b7b
-X-GitHub-Login: stelcodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123151
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/zprint/default.nix | 49 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/tools/zprint/default.nix
+###### Motivation for this change
+Python client for the Prayer Times API
 
-diff --git a/pkgs/development/tools/zprint/default.nix b/pkgs/development/tools/zprint/default.nix
-new file mode 100644
-index 000000000000..702012806209
---- /dev/null
-+++ b/pkgs/development/tools/zprint/default.nix
-@@ -0,0 +1,49 @@
-+{ stdenv, lib, fetchurl, graalvm11-ce, glibcLocales }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "zprint";
-+  version = "1.1.2";
-+
-+  src = fetchurl {
-+    url =
-+      "https://github.com/kkinnear/${pname}/releases/download/${version}/${pname}-filter-${version}";
-+    sha256 = "1wh8jyj7alfa6h0cycfwffki83wqb5d5x0p7kvgdkhl7jx7isrwj";
-+  };
-+
-+  dontUnpack = true;
-+
-+  LC_ALL = "en_US.UTF-8";
-+  nativeBuildInputs = [ graalvm11-ce glibcLocales ];
-+
-+  buildPhase = ''
-+    native-image \
-+    --no-server \
-+    -J-Xmx7G \
-+    -J-Xms4G \
-+    -jar ${src} \
-+    -H:Name=${pname} \
-+    -H:EnableURLProtocols=https,http \
-+    -H:+ReportExceptionStackTraces \
-+    --report-unsupported-elements-at-runtime \
-+    --initialize-at-build-time \
-+    --no-fallback
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    install ${pname} $out/bin
-+  '';
-+
-+  meta = with lib; {
-+    description = "Clojure/EDN source code formatter and pretty printer";
-+    longDescription = ''
-+      Library and command line tool providing a variety of pretty printing capabilities
-+      for both Clojure code and Clojure/EDN structures. It can meet almost anyone's needs.
-+      As such, it supports a number of major source code formatting approaches
-+    '';
-+    homepage = "https://github.com/kkinnear/zprint";
-+    license = licenses.mit;
-+    platforms = graalvm11-ce.meta.platforms;
-+    maintainers = with maintainers; [ stelcodes ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 177e25ea3c99..b99e54ffd6e7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9868,6 +9868,8 @@ in
- 
-   yj = callPackage ../development/tools/yj { };
- 
-+  zprint = callPackage ../development/tools/zprint { };
-+
-   yle-dl = callPackage ../tools/misc/yle-dl {};
- 
-   you-get = python3Packages.callPackage ../tools/misc/you-get { };
+https://github.com/uchagani/prayer-times-calculator
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123151
+base-commit: e906410c9a6a8bcbad3ef8beeea963bad24afc0b
