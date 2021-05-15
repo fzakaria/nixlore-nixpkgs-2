@@ -1,31 +1,33 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] Update pkgs/development/tools/godot/default.nix
-Date: Sat, 15 May 2021 15:52:54 +0000
-Message-ID: <123126.patch.d788ab3a1440@nixpkgs.nixlore.dev>
-In-Reply-To: <123126@nixpkgs.nixlore.dev>
-References: <123126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] herbstluftwm: 0.9.2 -> 0.9.3
+Date: Sat, 15 May 2021 15:55:19 +0000
+Message-ID: <123127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123126/commits/d788ab3a1440121a15b8c5be0e87a9075d3dae9a
-X-GitHub-Login: robwhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123127
+X-GitHub-Login: ThibautMarty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/godot/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
-index a2d89803fdd1..3a210ab174f9 100644
---- a/pkgs/development/tools/godot/default.nix
-+++ b/pkgs/development/tools/godot/default.nix
-@@ -24,7 +24,7 @@ in stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
--    scons libudev libX11 libXcursor libXinerama libXrandr libXrender
-+    scons udev libX11 libXcursor libXinerama libXrandr libXrender
-     libXi libXext libXfixes freetype openssl alsaLib libpulseaudio
-     libGLU zlib yasm
-   ];
+Package update.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123127
+base-commit: b23797e2c58e87ba79ccd433548397ec5ed82ed2
