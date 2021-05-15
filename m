@@ -1,33 +1,24 @@
-From: "timsofteng" <timsofteng@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Swappy is broken
-Date: Sat, 15 May 2021 19:17:47 +0000
-Message-ID: <123153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.prayer-times-calculator: init at 0.0.4
+Date: Sat, 15 May 2021 19:18:56 +0000
+Message-ID: <123151.c841711374@nixpkgs.nixlore.dev>
+In-Reply-To: <123151@nixpkgs.nixlore.dev>
+References: <123151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123153
-X-GitHub-Login: timsofteng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123151#issuecomment-841711374
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I got this error on unstable when I invoke swappy from my terminal:
+Result of `nixpkgs-review pr 123151` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-** (swappy:5998): CRITICAL **: 22:14:39.564: original image not loaded
+  1 package failed to build:
 
-(swappy:5998): GLib-GObject-CRITICAL **: 22:14:39.564: g_object_unref: assertion 'G_IS_OBJECT (object)' failed
+- home-assistant
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Invoke "swappy" from terminal.
+  2 packages built:
 
-**Expected behavior**
-I guess it should start work:)
-
-**Screenshots**
-![image](https://user-images.githubusercontent.com/51912173/118375579-26ddf100-b5cb-11eb-9e1c-8f79c8c81390.png)
-
-**Notify maintainers**
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/123153
+- python38Packages.prayer-times-calculator
+- python39Packages.prayer-times-calculator
