@@ -1,36 +1,80 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.py-canary: init 0.5.1
-Date: Sat, 15 May 2021 22:54:48 +0000
-Message-ID: <123175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.py-canary: init 0.5.1
+Date: Sat, 15 May 2021 22:54:49 +0000
+Message-ID: <123175.patch.11ac60daa8b7@nixpkgs.nixlore.dev>
+In-Reply-To: <123175@nixpkgs.nixlore.dev>
+References: <123175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123175/commits/11ac60daa8b7abf0b8d11273107ae1d419e5a032
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python package for Canary Security Camera
-
-https://github.com/snjoetw/py-canary
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123175
-base-commit: 97abfb3349234c16a0c120c666758e631315a70e
+ .../python-modules/py-canary/default.nix      | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py-canary/default.nix
+
+diff --git a/pkgs/development/python-modules/py-canary/default.nix b/pkgs/development/python-modules/py-canary/default.nix
+new file mode 100644
+index 000000000000..531624781b40
+--- /dev/null
++++ b/pkgs/development/python-modules/py-canary/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, mock
++, pytestCheckHook
++, pythonOlder
++, requests
++, requests-mock
++}:
++
++buildPythonPackage rec {
++  pname = "py-canary";
++  version = "0.5.1";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "snjoetw";
++    repo = pname;
++    rev = version;
++    sha256 = "0j743cc0wv7im3anx1vvdm79zyvw67swhc3zwwc1r8626dgnmxjr";
++  };
++
++  propagatedBuildInputs = [
++    requests
++  ];
++
++  checkInputs = [
++    mock
++    pytestCheckHook
++    requests-mock
++  ];
++
++  pythonImportsCheck = [ "canary" ];
++
++  meta = with lib; {
++    description = "Python package for Canary Security Camera";
++    homepage = "https://github.com/snjoetw/py-canary";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3ecf4494ff4f..0c04f193394c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5468,6 +5468,8 @@ in {
+ 
+   pycparser = callPackage ../development/python-modules/pycparser { };
+ 
++  py-canary = callPackage ../development/python-modules/py-canary { };
++
+   py-cid = callPackage ../development/python-modules/py-cid { };
+ 
+   py-cpuinfo = callPackage ../development/python-modules/py-cpuinfo { };
