@@ -1,35 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] neovide: init at ba42855
-Date: Sat, 15 May 2021 10:25:30 +0000
-Message-ID: <122998.c841636073@nixpkgs.nixlore.dev>
-In-Reply-To: <122998@nixpkgs.nixlore.dev>
-References: <122998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archivebox: init at 0.6.2
+Date: Sat, 15 May 2021 10:29:45 +0000
+Message-ID: <122841.rc632928000@nixpkgs.nixlore.dev>
+In-Reply-To: <122841.patch.1f0748370f4e@nixpkgs.nixlore.dev>
+References: <122841@nixpkgs.nixlore.dev> <122841.patch.1f0748370f4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122998#issuecomment-841636073
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122841#discussion_r632928000
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am happy to merge this even if neovide doesn't work on my machine (I know it's a fiddly software). I wonder if it wouldn't be more readable to have the skia part in its own file ?
-Fails on my system with integrated chipset
+> diff --git a/pkgs/applications/backup/archivebox/default.nix b/pkgs/applications/backup/archivebox/default.nix
+> @@ -0,0 +1,38 @@
+> +{ lib, stdenv, fetchFromGitHub, python3Packages, }:
+
+```suggestion
+{ lib, fetchFromGitHub, python3 }:
 ```
-➜ vulkaninfo | grep GPU                                                                                                                                                                       ~
-WARNING: lavapipe is not a conformant vulkan implementation, testing use only.
-		GPU id = 0 (llvmpipe (LLVM 11.1.0, 256 bits))
-		GPU id = 1 (Intel(R) UHD Graphics 630 (CFL GT2))
-		GPU id = 0 (llvmpipe (LLVM 11.1.0, 256 bits))
-		GPU id = 1 (Intel(R) UHD Graphics 630 (CFL GT2))
-		GPU id = 0 (llvmpipe (LLVM 11.1.0, 256 bits))
-		GPU id = 1 (Intel(R) UHD Graphics 630 (CFL GT2))
-		GPU id = 0 (llvmpipe (LLVM 11.1.0, 256 bits))
-		GPU id = 1 (Intel(R) UHD Graphics 630 (CFL GT2))
-GPU id : 0 (llvmpipe (LLVM 11.1.0, 256 bits)):
-GPU id : 1 (Intel(R) UHD Graphics 630 (CFL GT2)):
-WARNING: lavapipe is not a conformant vulkan implementation, testing use only.
-GPU0:
-GPU1:
-	deviceType     = PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU
-```
-I think next versions will work on opengl and may be more tolerant. I can test this with a discrete GPU next week.
+facilitates overriding
