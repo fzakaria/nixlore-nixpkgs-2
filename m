@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geoclue2: add geoclue2-with-demo-agent to be cached
-Date: Sat, 15 May 2021 19:31:42 +0000
-Message-ID: <122787.c841712920@nixpkgs.nixlore.dev>
-In-Reply-To: <122787@nixpkgs.nixlore.dev>
-References: <122787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] do-agent: 3.9.4 -> 3.10.0
+Date: Sat, 15 May 2021 19:32:14 +0000
+Message-ID: <122717.merged.1621107134@nixpkgs.nixlore.dev>
+In-Reply-To: <122717@nixpkgs.nixlore.dev>
+References: <122717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122787#issuecomment-841712920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122717
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we enable this option by default and remove it entirely?
+Merged into master as f12794316ea1175899ac5257896d9c12d3f3e8b8.
