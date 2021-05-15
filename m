@@ -1,25 +1,29 @@
-From: "gwitmond" <gwitmond@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_Set_resolveconf_to_localhost_only_when_the_user?= =?utf-8?q?_does_not_specify_any_=E2=80=A6?=
-Date: Sat, 15 May 2021 13:35:23 +0000
-Message-ID: <122843.c841660074@nixpkgs.nixlore.dev>
-In-Reply-To: <122843@nixpkgs.nixlore.dev>
-References: <122843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.scikitlearn: rename to scikit-learn
+Date: Sat, 15 May 2021 13:39:04 +0000
+Message-ID: <123017.rc632950766@nixpkgs.nixlore.dev>
+In-Reply-To: <123017.rc632915449@nixpkgs.nixlore.dev>
+References: <123017@nixpkgs.nixlore.dev> <123017.rc632915449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122843#issuecomment-841660074
-X-GitHub-Login: gwitmond
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123017#discussion_r632950766
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem I'm trying to solve is this one.
+> diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
+> @@ -524,10 +524,12 @@ with self; with super; {
+> [...]
+>    scandir = callPackage ../development/python-modules/scandir { };
+>  
+> -  scikitlearn = callPackage ../development/python-modules/scikitlearn/0.20.nix {
+> +  scikit-learn = callPackage ../development/python-modules/scikit-learn/0.20.nix {
+>      inherit (pkgs) gfortran glibcLocales;
+>    };
+>  
+> +  scikitlearn = self.scikit-learn;
 
-I have static configured networking, so I've set `networking.nameservers` to my upstream servers.
+@DavHau I didn't notice you removed it from `python-packages.nix` as well. I just meant the line in `python2-packages.nix` shouldn't be necessary.
 
-I also run a Bind named service as master for a few domains. As that thing manages the private keys for DNSSEC, I don't want it to do client resolving.
-
-However, without my proposed patch, enabling Bind will override my _explicit defined_ name server configuration and set 127.0.0.1. That's what I mean with principle of least surprise: an explicit configuration should not be ignored by a default setting.
-
-As there is no documentation in either `networking.nameservers`, nor at `bind`, `unbound` and `dnsmasq` that it sets the resolver config, it is hard for a Nixos user to discover this behaviour. Only by reading the module source of Bind, I learned about the existence of `useLocalResolver`.
-
-I hope this clears things up.
+@rmcgibbo Any alias in `python-packages.nix` will be available for both Python 2 and Python 3.
