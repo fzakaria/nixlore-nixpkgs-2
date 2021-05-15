@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: allowing building for ARMv5
-Date: Sat, 15 May 2021 15:49:09 +0000
-Message-ID: <123125.c841682691@nixpkgs.nixlore.dev>
-In-Reply-To: <123125@nixpkgs.nixlore.dev>
-References: <123125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] llvmPackages_{10,11,12}.compiler-rt: install resource txts to $out/share
+Date: Sat, 15 May 2021 15:49:58 +0000
+Message-ID: <123124.c841682802@nixpkgs.nixlore.dev>
+In-Reply-To: <123124@nixpkgs.nixlore.dev>
+References: <123124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123125#issuecomment-841682691
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123124#issuecomment-841682802
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsCross.sheevaplug.buildPackages.rustc
+... and chromium isn't stuck at the start.  So overall I expect this is what we need for current `staging-next`.
