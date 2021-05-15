@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.prayer-times-calculator: init at 0.0.4
-Date: Sat, 15 May 2021 20:25:05 +0000
-Message-ID: <123151.c841720208@nixpkgs.nixlore.dev>
-In-Reply-To: <123151@nixpkgs.nixlore.dev>
-References: <123151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcbuild: 0.1.2-pre -> archived, fix build (x86_64-linux)
+Date: Sat, 15 May 2021 20:25:30 +0000
+Message-ID: <123106.rc633002346@nixpkgs.nixlore.dev>
+In-Reply-To: <123106.rc632984233@nixpkgs.nixlore.dev>
+References: <123106@nixpkgs.nixlore.dev> <123106.rc632984233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123151#issuecomment-841720208
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123106#discussion_r633002346
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failures are only actionable with logs, so here we are again.
+> diff --git a/pkgs/development/tools/xcbuild/default.nix b/pkgs/development/tools/xcbuild/default.nix
+> @@ -18,16 +18,14 @@ let
+> [...]
+>    pname = "xcbuild";
+>  
+> -  # Once a version is released that includes
+> -  # https://github.com/facebook/xcbuild/commit/183c087a6484ceaae860c6f7300caf50aea0d710,
+> -  # we can stop doing this -pre thing.
+> -  version = "0.1.2-pre";
+> +  # The project has been archived on github, we build the last available revision
+> +  version = "archived";
+
+I don't see the need to emphasize the archival status.
