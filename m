@@ -1,19 +1,27 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] replay-sorcery: init at 0.5.0
-Date: Sat, 15 May 2021 16:31:57 +0000
-Message-ID: <123045.r660371940@nixpkgs.nixlore.dev>
-In-Reply-To: <123045@nixpkgs.nixlore.dev>
-References: <123045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
+Date: Sat, 15 May 2021 16:35:24 +0000
+Message-ID: <123046.rc632980176@nixpkgs.nixlore.dev>
+In-Reply-To: <123046.rc632977195@nixpkgs.nixlore.dev>
+References: <123046@nixpkgs.nixlore.dev> <123046.rc632977195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123045#pullrequestreview-660371940
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r632980176
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/paperless-ng.nix b/nixos/modules/services/misc/paperless-ng.nix
+> @@ -0,0 +1,197 @@
+> [...]
+> +      # Bind to `paperless-ng-consumer` so that the server never runs
+> +      # during migrations
+> +      bindsTo = [ "paperless-ng-consumer.service" ];
+> +      after = [ "paperless-ng-consumer.service" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +    };
+> +
+> +    users = optionalAttrs (cfg.user == defaultUser) {
 
-Thank you so much, for packaging this - You're awesome!
-
-Reviewed-by: legendofmiracles <legendofmiracles@users.noreply.github.com>
+I didn't know it's slower. I guess it doesn't matter too much.
