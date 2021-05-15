@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llvmPackages_{7-12}.compiler-rt: install resource files to DATADIR
-Date: Sat, 15 May 2021 12:36:49 +0000
-Message-ID: <123103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages_{7-12}.compiler-rt: install resource files to DATADIR
+Date: Sat, 15 May 2021 12:36:50 +0000
+Message-ID: <123103.patch.0046076950b0@nixpkgs.nixlore.dev>
+In-Reply-To: <123103@nixpkgs.nixlore.dev>
+References: <123103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123103/commits/0046076950b029f5c07186fbf08c419ad39cdf72
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,31 +31,90 @@ consistently within the patch.
 
 llvmPackages_{5,6} install the resource files to a completely different
 location and need separate investigation.
-```
-lr $(nix-build -A llvmPackages_12.stdenv.cc)/resource-root/share/
-/nix/store/5i59ga5gfw08mg1cxyya5dspw2m63gai-clang-wrapper-12.0.0/resource-root/share/
-/nix/store/5i59ga5gfw08mg1cxyya5dspw2m63gai-clang-wrapper-12.0.0/resource-root/share/asan_blacklist.txt
-/nix/store/5i59ga5gfw08mg1cxyya5dspw2m63gai-clang-wrapper-12.0.0/resource-root/share/cfi_blacklist.txt
-/nix/store/5i59ga5gfw08mg1cxyya5dspw2m63gai-clang-wrapper-12.0.0/resource-root/share/dfsan_abilist.txt
-/nix/store/5i59ga5gfw08mg1cxyya5dspw2m63gai-clang-wrapper-12.0.0/resource-root/share/hwasan_blacklist.txt
-/nix/store/5i59ga5gfw08mg1cxyya5dspw2m63gai-clang-wrapper-12.0.0/resource-root/share/msan_blacklist.txt
-```
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123103
-base-commit: d151b2fb41340951e56d205e084e5ec0014a95e3
+ .../compilers/llvm/10/compiler-rt/gnu-install-dirs.patch        | 2 +-
+ .../compilers/llvm/11/compiler-rt/gnu-install-dirs.patch        | 2 +-
+ .../compilers/llvm/12/compiler-rt/gnu-install-dirs.patch        | 2 +-
+ .../compilers/llvm/7/compiler-rt/gnu-install-dirs.patch         | 2 +-
+ .../compilers/llvm/8/compiler-rt/gnu-install-dirs.patch         | 2 +-
+ .../compilers/llvm/9/compiler-rt/gnu-install-dirs.patch         | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/10/compiler-rt/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/10/compiler-rt/gnu-install-dirs.patch
+index 7bc835914a38..db0bd006eaf2 100644
+--- a/pkgs/development/compilers/llvm/10/compiler-rt/gnu-install-dirs.patch
++++ b/pkgs/development/compilers/llvm/10/compiler-rt/gnu-install-dirs.patch
+@@ -19,7 +19,7 @@ index 35a48c6af29c..e4300f256091 100644
+    # Install in Clang resource directory.
+    install(FILES ${file_name}
+ -    DESTINATION ${COMPILER_RT_INSTALL_PATH}/share
+-+    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_INCLUDEDIR}
+++    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_DATADIR}
+      COMPONENT ${component})
+    add_dependencies(${component} ${target_name})
+  
+diff --git a/pkgs/development/compilers/llvm/11/compiler-rt/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/11/compiler-rt/gnu-install-dirs.patch
+index 1d1ebb570cee..91e208829295 100644
+--- a/pkgs/development/compilers/llvm/11/compiler-rt/gnu-install-dirs.patch
++++ b/pkgs/development/compilers/llvm/11/compiler-rt/gnu-install-dirs.patch
+@@ -19,7 +19,7 @@ index 7c127a93dfa7..6a95a65b70a7 100644
+    # Install in Clang resource directory.
+    install(FILES ${file_name}
+ -    DESTINATION ${COMPILER_RT_INSTALL_PATH}/share
+-+    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_INCLUDEDIR}
+++    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_DATADIR}
+      COMPONENT ${component})
+    add_dependencies(${component} ${target_name})
+  
+diff --git a/pkgs/development/compilers/llvm/12/compiler-rt/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/12/compiler-rt/gnu-install-dirs.patch
+index c18d7924890c..5f025764de1c 100644
+--- a/pkgs/development/compilers/llvm/12/compiler-rt/gnu-install-dirs.patch
++++ b/pkgs/development/compilers/llvm/12/compiler-rt/gnu-install-dirs.patch
+@@ -19,7 +19,7 @@ index 361538a58e47..f0d8d9ab80f1 100644
+    # Install in Clang resource directory.
+    install(FILES ${file_name}
+ -    DESTINATION ${COMPILER_RT_INSTALL_PATH}/share
+-+    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_INCLUDEDIR}
+++    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_DATADIR}
+      COMPONENT ${component})
+    add_dependencies(${component} ${target_name})
+  
+diff --git a/pkgs/development/compilers/llvm/7/compiler-rt/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/7/compiler-rt/gnu-install-dirs.patch
+index fd7c6a690fad..41b501ec6497 100644
+--- a/pkgs/development/compilers/llvm/7/compiler-rt/gnu-install-dirs.patch
++++ b/pkgs/development/compilers/llvm/7/compiler-rt/gnu-install-dirs.patch
+@@ -19,7 +19,7 @@ index cd4c704fc824..5abcd1260381 100644
+    # Install in Clang resource directory.
+    install(FILES ${file_name}
+ -    DESTINATION ${COMPILER_RT_INSTALL_PATH}/share
+-+    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_INCLUDEDIR}
+++    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_DATADIR}
+      COMPONENT ${component})
+    add_dependencies(${component} ${target_name})
+  
+diff --git a/pkgs/development/compilers/llvm/8/compiler-rt/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/8/compiler-rt/gnu-install-dirs.patch
+index 1c2e7f0b3116..a25fa90f9800 100644
+--- a/pkgs/development/compilers/llvm/8/compiler-rt/gnu-install-dirs.patch
++++ b/pkgs/development/compilers/llvm/8/compiler-rt/gnu-install-dirs.patch
+@@ -19,7 +19,7 @@ index 81b110203c27..df7598a11caf 100644
+    # Install in Clang resource directory.
+    install(FILES ${file_name}
+ -    DESTINATION ${COMPILER_RT_INSTALL_PATH}/share
+-+    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_INCLUDEDIR}
+++    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_DATADIR}
+      COMPONENT ${component})
+    add_dependencies(${component} ${target_name})
+  
+diff --git a/pkgs/development/compilers/llvm/9/compiler-rt/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/9/compiler-rt/gnu-install-dirs.patch
+index 7967bbc48550..9f63bef2f861 100644
+--- a/pkgs/development/compilers/llvm/9/compiler-rt/gnu-install-dirs.patch
++++ b/pkgs/development/compilers/llvm/9/compiler-rt/gnu-install-dirs.patch
+@@ -19,7 +19,7 @@ index f7ee932f214f..ef94a97c4be9 100644
+    # Install in Clang resource directory.
+    install(FILES ${file_name}
+ -    DESTINATION ${COMPILER_RT_INSTALL_PATH}/share
+-+    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_INCLUDEDIR}
+++    DESTINATION ${COMPILER_RT_INSTALL_PATH}/${CMAKE_INSTALL_FULL_DATADIR}
+      COMPONENT ${component})
+    add_dependencies(${component} ${target_name})
+  
