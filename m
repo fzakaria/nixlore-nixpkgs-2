@@ -1,22 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Elixir configuration settings format
-Date: Sat, 15 May 2021 02:53:05 +0000
-Message-ID: <119049.c841588543@nixpkgs.nixlore.dev>
-In-Reply-To: <119049@nixpkgs.nixlore.dev>
-References: <119049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: 4.3.2 -> 4.4
+Date: Sat, 15 May 2021 05:53:44 +0000
+Message-ID: <118990.c841606191@nixpkgs.nixlore.dev>
+In-Reply-To: <118990@nixpkgs.nixlore.dev>
+References: <118990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119049#issuecomment-841588543
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118990#issuecomment-841606191
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil sorry for the late answer I thought I responded.
-Here is a PR that uses those types https://github.com/NixOS/nixpkgs/pull/119132/files
-Here is how defining a module with those types look like
-https://github.com/NixOS/nixpkgs/pull/119132/files#diff-4dbdbfee94cc4ffca39c0c895da29dad5404b63dafe308f915ef15a1adbda24eR73
-and here is a use of the defined module
-https://github.com/NixOS/nixpkgs/pull/119132/files#diff-4dbdbfee94cc4ffca39c0c895da29dad5404b63dafe308f915ef15a1adbda24eR196
+Overall, perhaps it would be better to keep NixOS 21.05 default on ffmpeg 4.3.x?  I see also mplayer regressing: https://hydra.nixos.org/build/142702864
 
-Let us know if you need anything.
+/cc @NixOS/nixos-release-managers #122068  (ffmpeg doesn't cause _that_ huge rebuild)
