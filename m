@@ -1,27 +1,19 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
-Date: Sat, 15 May 2021 16:20:01 +0000
-Message-ID: <123046.rc632978628@nixpkgs.nixlore.dev>
-In-Reply-To: <123046.rc632977195@nixpkgs.nixlore.dev>
-References: <123046@nixpkgs.nixlore.dev> <123046.rc632977195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reproxy: init at 0.5.1
+Date: Sat, 15 May 2021 16:29:17 +0000
+Message-ID: <123037.c841688523@nixpkgs.nixlore.dev>
+In-Reply-To: <123037@nixpkgs.nixlore.dev>
+References: <123037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r632978628
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123037#issuecomment-841688523
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless-ng.nix b/nixos/modules/services/misc/paperless-ng.nix
-> @@ -0,0 +1,197 @@
-> [...]
-> +      # Bind to `paperless-ng-consumer` so that the server never runs
-> +      # during migrations
-> +      bindsTo = [ "paperless-ng-consumer.service" ];
-> +      after = [ "paperless-ng-consumer.service" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +    };
-> +
-> +    users = optionalAttrs (cfg.user == defaultUser) {
+Result of `nixpkgs-review pr 123037` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-What's the rationale? `mkIf` is slower and its payload doesn't conflict with evaluating the condition, so it's not needed to avoid infinite recursion.
+  1 package built:
+
+- reproxy
