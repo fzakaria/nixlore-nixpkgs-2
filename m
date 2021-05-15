@@ -1,29 +1,49 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: 2021.5.3 -> 2021.5.4
-Date: Sat, 15 May 2021 08:25:55 +0000
-Message-ID: <123056.c841622059@nixpkgs.nixlore.dev>
-In-Reply-To: <123056@nixpkgs.nixlore.dev>
-References: <123056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mplayer: fix build failure with ffmpeg 4.4
+Date: Sat, 15 May 2021 08:29:31 +0000
+Message-ID: <123068.c841622467@nixpkgs.nixlore.dev>
+In-Reply-To: <123068@nixpkgs.nixlore.dev>
+References: <123068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123056#issuecomment-841622059
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123068#issuecomment-841622467
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There seems to have been a failure on aarch64
-```
- >
-       > tests/components/hyperion/test_config_flow.py::test_auth_create_token_approval_declined_task_canceled[pyloop]
-       >   /nix/store/l8hhssp3l42h05nxh7f8avd05jxs8lwm-python3.8-aiohttp-3.7.4.post0/lib/python3.8/site-packages/aiohttp/test_utils.py:536: RuntimeWarning: coroutine 'ServiceRegistry.async_call' was never awaited
-       >     gc.collect()
-       >
-       > -- Docs: https://docs.pytest.org/en/stable/warnings.html
-       > =========================== short test summary info ============================
-       > FAILED tests/components/prometheus/test_init.py::test_view[pyloop] - assert '...
-       > ===== 1 failed, 8959 passed, 5 skipped, 7005 warnings in 798.98s (0:13:18) =====
-       For full logs, run 'nix log /nix/store/ip9law6xvsbb34vrmm4326a86ddffvpq-homeassistant-2021.5.4.drv'.
-```
+Result of `nixpkgs-review pr 123068` at 960cd687 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Can somebody confirm it's a transient failure?
+  9 packages built successfully:
+
+- devede
+- frostwire
+- gmtk
+- gnome_mplayer
+- gopro
+- haskellPackages.mplayer-spot
+- kmplayer
+- mplayer
+- vcs
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/video/mplayer/default.nix:109:15:
+```
+    |
+109 |   patches = [ ./svn-r38199-ffmpeg44fix.patch ];
+    |               ^
+```
+- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
+
+`configureFlags` cannot contain spaces, please use `configureFlagsArray` in Bash.
+
+Near pkgs/applications/video/mplayer/default.nix:144:3:
+```
+    |
+144 |   configureFlags = with lib; [
+    |   ^
+```
