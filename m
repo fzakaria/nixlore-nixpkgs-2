@@ -1,10 +1,12 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gonic: Fix build error
-Date: Sat, 15 May 2021 21:40:33 +0000
-Message-ID: <123167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gonic: Fix build error
+Date: Sat, 15 May 2021 21:40:34 +0000
+Message-ID: <123167.patch.c4c147cd15ae@nixpkgs.nixlore.dev>
+In-Reply-To: <123167@nixpkgs.nixlore.dev>
+References: <123167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123167/commits/c4c147cd15ae61313a134cf9de311bece0555c26
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,23 +15,27 @@ Content-Transfer-Encoding: 8bit
 Add missing zlib
 
 ZHF: #122042
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123167
-base-commit: 97abfb3349234c16a0c120c666758e631315a70e
+ pkgs/servers/gonic/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/gonic/default.nix b/pkgs/servers/gonic/default.nix
+index b807a1ff757d..4be2bdfb5b86 100644
+--- a/pkgs/servers/gonic/default.nix
++++ b/pkgs/servers/gonic/default.nix
+@@ -1,5 +1,6 @@
+ { lib, buildGoModule, fetchFromGitHub
+ , pkg-config, taglib, alsaLib
++, zlib
+ 
+ # Disable on-the-fly transcoding,
+ # removing the dependency on ffmpeg.
+@@ -20,7 +21,7 @@ buildGoModule rec {
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ taglib alsaLib ];
++  buildInputs = [ taglib alsaLib zlib ];
+   vendorSha256 = "0inxlqxnkglz4j14jav8080718a80nqdcl866lkql8r6zcxb4fm9";
+ 
+   # TODO(Profpatsch): write a test for transcoding support,
