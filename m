@@ -1,68 +1,53 @@
-From: "Johannes Arnold" <johannes.arnold@stud.uni-hannover.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] bklk: init at unstable-2020-12-29
-Date: Sat, 15 May 2021 18:52:33 +0000
-Message-ID: <123152.patch.848798787ef4@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python3Packages.env-canada: 0.4.1 -> 0.5.0
+Date: Sat, 15 May 2021 18:52:34 +0000
+Message-ID: <123152.patch.99784356acc5@nixpkgs.nixlore.dev>
 In-Reply-To: <123152@nixpkgs.nixlore.dev>
 References: <123152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152/commits/848798787ef464e6081398f595b22fe95ee7b516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152/commits/99784356acc5be1fd1de5e176093bfbc9148c96f
 X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/bklk/default.nix | 29 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/applications/misc/bklk/default.nix
+ pkgs/development/python-modules/env-canada/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/bklk/default.nix b/pkgs/applications/misc/bklk/default.nix
-new file mode 100644
-index 000000000000..86b596d395ec
---- /dev/null
-+++ b/pkgs/applications/misc/bklk/default.nix
-@@ -0,0 +1,29 @@
-+{ lib, stdenv, fetchFromGitHub, ncurses }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "bklk";
-+  version = "unstable-2020-12-29";
-+
-+  src = fetchFromGitHub {
-+    owner = "Ruunyox";
-+    repo = pname;
-+    rev = "26f3420aa5726e152a745278ddb98dc99c0a935e";
-+    sha256 = "sha256-R3H6tv6fzQG41Y2rui0K8fdQ/+Ywnc5hqTPFjktrhF8=";
-+  };
-+
-+  buildInputs = [ ncurses ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp bklk $out/bin
-+  '';
-+
-+  meta = with lib; {
-+    description = "Ncurses Binary Clock";
-+    longDescription = "bklk is a simple binary clock for your terminal.";
-+    homepage = "https://github.com/Ruunyox/bklk";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ j0hax ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f828f7992b27..a1431bce8baf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1341,6 +1341,8 @@ with pkgs;
+diff --git a/pkgs/development/python-modules/env-canada/default.nix b/pkgs/development/python-modules/env-canada/default.nix
+index 22894ab9f2a6..5ea89392826b 100644
+--- a/pkgs/development/python-modules/env-canada/default.nix
++++ b/pkgs/development/python-modules/env-canada/default.nix
+@@ -4,6 +4,7 @@
+ , fetchFromGitHub
+ , geopy
+ , imageio
++, lxml
+ , pillow
+ , pytestCheckHook
+ , python-dateutil
+@@ -11,19 +12,20 @@
  
-   inherit (nodePackages) hyperspace-cli;
+ buildPythonPackage rec {
+   pname = "env-canada";
+-  version = "0.4.1";
++  version = "0.5.0";
  
-+  bklk = callPackage ../applications/misc/bklk { };
-+
-   bkyml = callPackage ../tools/misc/bkyml { };
+   src = fetchFromGitHub {
+     owner = "michaeldavie";
+     repo = "env_canada";
+     rev = "v${version}";
+-    sha256 = "0v1wmjvi05i6mjh6yxqigbf2spf7842198yp98f7h0nyfjmz96hn";
++    sha256 = "0dgw2mf760r1y0mq8bcvx6y3bcqpaf8p97rzf7pd0pbwvwrcsj3n";
+   };
  
-   blockbench-electron = callPackage ../applications/graphics/blockbench-electron { };
+   propagatedBuildInputs = [
+     aiohttp
+     geopy
+     imageio
++    lxml
+     pillow
+     python-dateutil
+   ];
