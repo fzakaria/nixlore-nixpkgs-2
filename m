@@ -1,31 +1,38 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloudflared: 2021.3.3 -> 2021.5.6
-Date: Sat, 15 May 2021 14:23:47 +0000
-Message-ID: <123115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloudflared: 2021.3.3 -> 2021.5.6
+Date: Sat, 15 May 2021 14:23:48 +0000
+Message-ID: <123115.patch.2bc359233960@nixpkgs.nixlore.dev>
+In-Reply-To: <123115@nixpkgs.nixlore.dev>
+References: <123115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123115/commits/2bc3592339609d15942ee818fcd2318cf4710c01
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123115
-base-commit: f5f8f2415e5959933351cbcc8dce3afe20796cfc
+ pkgs/applications/networking/cloudflared/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cloudflared/default.nix b/pkgs/applications/networking/cloudflared/default.nix
+index 8310d0584925..054195435079 100644
+--- a/pkgs/applications/networking/cloudflared/default.nix
++++ b/pkgs/applications/networking/cloudflared/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "cloudflared";
+-  version = "2021.3.3";
++  version = "2021.5.6";
+ 
+   src = fetchFromGitHub {
+     owner  = "cloudflare";
+     repo   = "cloudflared";
+     rev    = version;
+-    sha256 = "sha256-St2WBdy76OVFlYoY1RGwQj1WsUpPtsL7yX1MFwztKgs=";
++    sha256 = "sha256-CwwdU5phnJGcSVXCoea3jZoSa9uoABJKL/Z1BsYUY1g=";
+   };
+ 
+   vendorSha256 = null;
