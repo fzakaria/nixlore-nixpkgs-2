@@ -1,26 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/factorio: update admin setting
-Date: Sat, 15 May 2021 16:04:21 +0000
-Message-ID: <117044.rc632976984@nixpkgs.nixlore.dev>
-In-Reply-To: <117044.rc598146760@nixpkgs.nixlore.dev>
-References: <117044@nixpkgs.nixlore.dev> <117044.rc598146760@nixpkgs.nixlore.dev>
+Date: Sat, 15 May 2021 16:04:32 +0000
+Message-ID: <117044.c841684951@nixpkgs.nixlore.dev>
+In-Reply-To: <117044@nixpkgs.nixlore.dev>
+References: <117044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117044#discussion_r632976984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117044#issuecomment-841684951
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/factorio.nix b/nixos/modules/services/games/factorio.nix
-> @@ -35,10 +35,10 @@ let
->      auto_pause = true;
->      only_admins_can_pause_the_game = true;
->      autosave_only_on_server = true;
-> -    admins = [];
->      non_blocking_saving = cfg.nonBlockingSaving;
->    } // cfg.extraSettings;
->    serverSettingsFile = pkgs.writeText "server-settings.json" (builtins.toJSON (filterAttrsRecursive (n: v: v != null) serverSettings));
-> +  serverAdminsFile = pkgs.writeText "server-admins.json" (builtins.toJSON cfg.admins);
-
-done
+server still works fine
