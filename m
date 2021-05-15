@@ -1,15 +1,23 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: alacritty: startup fails with `Could not create EGL display object`
-Date: Sat, 15 May 2021 06:09:48 +0000
-Message-ID: <122671.c841607656@nixpkgs.nixlore.dev>
-In-Reply-To: <122671@nixpkgs.nixlore.dev>
-References: <122671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] replay-sorcery: init at 0.5.0
+Date: Sat, 15 May 2021 06:15:46 +0000
+Message-ID: <123045.c841608177@nixpkgs.nixlore.dev>
+In-Reply-To: <123045@nixpkgs.nixlore.dev>
+References: <123045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122671#issuecomment-841607656
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123045#issuecomment-841608177
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For whatever it is worth I found that I didn’t need the NixGL wrapper on Ubuntu if I also were running GNOME managed by Nix instead of the one used by Ubuntu by default.
+Result of `nixpkgs-review pr 123045` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- replay-sorcery
