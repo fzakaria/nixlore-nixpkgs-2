@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
-Date: Sat, 15 May 2021 16:35:24 +0000
-Message-ID: <123046.rc632980176@nixpkgs.nixlore.dev>
-In-Reply-To: <123046.rc632977195@nixpkgs.nixlore.dev>
-References: <123046@nixpkgs.nixlore.dev> <123046.rc632977195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: Simplify screen sharing
+Date: Sat, 15 May 2021 16:38:52 +0000
+Message-ID: <123034.merged.1621096732@nixpkgs.nixlore.dev>
+In-Reply-To: <123034@nixpkgs.nixlore.dev>
+References: <123034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r632980176
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123034
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless-ng.nix b/nixos/modules/services/misc/paperless-ng.nix
-> @@ -0,0 +1,197 @@
-> [...]
-> +      # Bind to `paperless-ng-consumer` so that the server never runs
-> +      # during migrations
-> +      bindsTo = [ "paperless-ng-consumer.service" ];
-> +      after = [ "paperless-ng-consumer.service" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +    };
-> +
-> +    users = optionalAttrs (cfg.user == defaultUser) {
-
-I didn't know it's slower. I guess it doesn't matter too much.
+Merged into master as 73e0dd4b291d961dd741c53c95b6c497b1c533d4.
