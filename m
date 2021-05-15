@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] crispyDoom: 5.10.1 -> 5.10.2
-Date: Sat, 15 May 2021 18:52:29 +0000
-Message-ID: <123152.patch.41d065ef6034@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.transmission-rpc: 3.2.5 -> 3.2.6
+Date: Sat, 15 May 2021 18:52:30 +0000
+Message-ID: <123152.patch.77d6e9e66c80@nixpkgs.nixlore.dev>
 In-Reply-To: <123152@nixpkgs.nixlore.dev>
 References: <123152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152/commits/41d065ef60347e246402e17c87835048d3bae18d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152/commits/77d6e9e66c80d292ae87b034b536d08ff11ff23a
 X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/crispy-doom/default.nix | 4 ++--
+ pkgs/development/python-modules/transmission-rpc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/crispy-doom/default.nix b/pkgs/games/crispy-doom/default.nix
-index 04c0868510fe..987d0005d24e 100644
---- a/pkgs/games/crispy-doom/default.nix
-+++ b/pkgs/games/crispy-doom/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/transmission-rpc/default.nix b/pkgs/development/python-modules/transmission-rpc/default.nix
+index 50e112583f1e..4918e69922ea 100644
+--- a/pkgs/development/python-modules/transmission-rpc/default.nix
++++ b/pkgs/development/python-modules/transmission-rpc/default.nix
+@@ -9,11 +9,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "crispy-doom";
--  version = "5.10.1";
-+  version = "5.10.2";
+ buildPythonPackage rec {
+   pname = "transmission-rpc";
+-  version = "3.2.5";
++  version = "3.2.6";
  
-   src = fetchFromGitHub {
-     owner = "fabiangreffrath";
-     repo = pname;
-     rev = "${pname}-${version}";
--    sha256 = "sha256-5doytVxemqaXWXiqDSQUEAe71xmY0pOLASj/NJNyM5g=";
-+    sha256 = "sha256-NUBodIojvlw46yLZ9Bn2pCpBwyVW8noOHQMM4uGmO3U=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "59598c9aa338703951686420fea292d9ba2d83d2a81361f16b64c2603c4ebb45";
++    sha256 = "1k4yyrbdqxp43zsmcg37a99x4s2kwsm7yyajf810y2wx61nq49d1";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [
