@@ -1,19 +1,19 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
-Date: Sat, 15 May 2021 12:32:15 +0000
-Message-ID: <123046.c841652260@nixpkgs.nixlore.dev>
-In-Reply-To: <123046@nixpkgs.nixlore.dev>
-References: <123046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jupyter: set isSystemUser
+Date: Sat, 15 May 2021 12:38:49 +0000
+Message-ID: <122812.c841653083@nixpkgs.nixlore.dev>
+In-Reply-To: <122812@nixpkgs.nixlore.dev>
+References: <122812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#issuecomment-841652260
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122812#issuecomment-841653083
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  I added an assertion if they both point to the same data directory
+Thanks for fixing this. I'll merge now if you want... but since you're in there already, how about switching from `users.users.<name>.createHome` to `systemd.services.<name>.serviceConfig.StateDirectory`? You get bonus points if you do!
 
-Both services still use the same port. We should change the default `paperless-ng` port from `28981` to `28982` or extend the assertion.
+See [my reasoning](https://github.com/NixOS/nixpkgs/pull/115332#issuecomment-792287827) on why that would be a good change.
 
-@Flakebi, could you address the `stdenv` warnings in https://github.com/NixOS/nixpkgs/pull/123046#issuecomment-841547587?
+No obligation, though. So let me know if you just want the merge now and I'm happy to oblige.
