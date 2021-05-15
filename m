@@ -1,10 +1,12 @@
-From: "blargg" <blargg@users.noreply.github.com>
+From: "blargg" <tomjankauski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] (nixos/systemd): Add Persistent for services.
-Date: Sat, 15 May 2021 20:29:19 +0000
-Message-ID: <123158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] (nixos/systemd): Add Persistent for services.
+Date: Sat, 15 May 2021 20:29:20 +0000
+Message-ID: <123158.patch.2bbdb2d50fe5@nixpkgs.nixlore.dev>
+In-Reply-To: <123158@nixpkgs.nixlore.dev>
+References: <123158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123158/commits/2bbdb2d50fe515cc9fde2b33b3b332f2cb7fbbd6
 X-GitHub-Login: blargg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +16,54 @@ Persistent will check on startup if a timer trigger was missed while the
 timer was inactive and trigger the timer once if it was.  This is useful
 for computers to catch up on missed automated tasks from while they were
 shut down.
-
-###### Motivation for this change
-This will enable us to provide the persistent option for system.autoUpgrade or services.borgbackup.jobs. That way, if you have a daily update or backup that is sometimes missed because your personal computer is off, it will catch up the next time you turn the computer on.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS (n/a, nixos change)
-   - [ ] other Linux distributions (n/a)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`). (I manually checked that the timer would work correctly for a service)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date (I added docs for the new options, not sure if that is everything).
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123158
-base-commit: 5548ff174ca661d6585f8838a9d1c72003daf603
+ .../modules/system/boot/systemd-unit-options.nix  | 15 +++++++++++++++
+ nixos/modules/system/boot/systemd.nix             |  2 ++
+ 2 files changed, 17 insertions(+)
+
+diff --git a/nixos/modules/system/boot/systemd-unit-options.nix b/nixos/modules/system/boot/systemd-unit-options.nix
+index 4154389b2ce5..78f0d0f9e01f 100644
+--- a/nixos/modules/system/boot/systemd-unit-options.nix
++++ b/nixos/modules/system/boot/systemd-unit-options.nix
+@@ -371,6 +371,21 @@ in rec {
+       apply = v: if isList v then v else [ v ];
+     };
+ 
++    persistent = mkOption {
++      type = types.bool;
++      default = false;
++      example = "true";
++      description = ''
++        When the timer is activated, trigger immediately if the timer would have
++        triggered at least once while the timer was inactive. Can be useful to
++        trigger missed runs of a service while the system was powered down. See
++        <citerefentry><refentrytitle>systemd.timer</refentrytitle>
++        <manvolnum>5</manvolnum></citerefentry>. This is equivalent to adding a
++        corresponding timer unit with <option>Persistent</option> set to the
++        value given here.
++      '';
++    };
++
+   };
+ 
+ 
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index d4ae4c93468f..6b914bb5bd28 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -1134,6 +1134,7 @@ in
+       mapAttrs (name: service:
+         { wantedBy = [ "timers.target" ];
+           timerConfig.OnCalendar = service.startAt;
++          timerConfig.Persistent = service.persistent;
+         })
+         (filterAttrs (name: service: service.enable && service.startAt != []) cfg.services);
+ 
+@@ -1142,6 +1143,7 @@ in
+       mapAttrs (name: service:
+         { wantedBy = [ "timers.target" ];
+           timerConfig.OnCalendar = service.startAt;
++          timerConfig.Persistent = service.persistent;
+         })
+         (filterAttrs (name: service: service.startAt != []) cfg.user.services);
+ 
