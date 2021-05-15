@@ -1,49 +1,39 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] est-sfs: fix darwin build
-Date: Sat, 15 May 2021 10:34:12 +0000
-Message-ID: <123083.c841637083@nixpkgs.nixlore.dev>
-In-Reply-To: <123083@nixpkgs.nixlore.dev>
-References: <123083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hylafaxplus & nixos/hylafax: small improvements
+Date: Sat, 15 May 2021 10:36:09 +0000
+Message-ID: <123084.c841637299@nixpkgs.nixlore.dev>
+In-Reply-To: <123084@nixpkgs.nixlore.dev>
+References: <123084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123083#issuecomment-841637083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123084#issuecomment-841637299
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123083` at d707979a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 123084` at c2af1ff2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- est-sfs
+- hylafaxplus
 
-  2 suggestions:
+  1 suggestion:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
 
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+util-linux is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
 
-Near pkgs/applications/science/biology/est-sfs/default.nix:28:5:
+Near pkgs/servers/hylafaxplus/default.nix:82:3:
 ```
    |
-28 |     license = licenses.gpl3;
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/science/biology/est-sfs/default.nix:18:3:
-```
-   |
-18 |   installPhase = ''
+82 |   buildInputs = [
    |   ^
 ```
 --------
 
-Result of `nixpkgs-review pr 123083` at d707979a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 123084` at c2af1ff2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- est-sfs
+- hylafaxplus
