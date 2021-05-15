@@ -1,37 +1,33 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gptman: fix darwin build
-Date: Sat, 15 May 2021 21:07:29 +0000
-Message-ID: <123162.patch.307bab818228@nixpkgs.nixlore.dev>
-In-Reply-To: <123162@nixpkgs.nixlore.dev>
-References: <123162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] theme-jade1: 1.12 -> 1.13
+Date: Sat, 15 May 2021 21:08:24 +0000
+Message-ID: <123163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123162/commits/307bab8182283f939fdb8703a587b3659c597b63
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123163
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/gptman/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/gptman/default.nix b/pkgs/tools/system/gptman/default.nix
-index 5209856edeb0..648b68bcbc4c 100644
---- a/pkgs/tools/system/gptman/default.nix
-+++ b/pkgs/tools/system/gptman/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, rustPlatform }:
-+{ lib, stdenv, fetchFromGitHub, rustPlatform, libiconv }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gptman";
-@@ -13,6 +13,8 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "1cp8cyrd7ab8r2j28b69c2p3ysix5b9hpsqk07cmzgqwwml0qj12";
- 
-+  buildInputs = lib.optional stdenv.isDarwin libiconv;
-+
-   meta = with lib; {
-     description = "A CLI tool for Linux to copy a partition from one disk to another and more.";
-     homepage = "https://github.com/cecton/gptman";
+Update to version [1.13](https://github.com/madmaxms/theme-jade-1/releases/tag/v1.13)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123163
+base-commit: 5548ff174ca661d6585f8838a9d1c72003daf603
