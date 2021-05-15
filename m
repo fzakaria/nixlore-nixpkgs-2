@@ -1,45 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vdr: 2.4.6 -> 2.4.7
-Date: Sat, 15 May 2021 23:07:54 +0000
-Message-ID: <123168.c841737436@nixpkgs.nixlore.dev>
-In-Reply-To: <123168@nixpkgs.nixlore.dev>
-References: <123168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.ovoenergy: init at 1.1.12
+Date: Sat, 15 May 2021 23:10:12 +0000
+Message-ID: <123176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123168#issuecomment-841737436
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123176
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123168` at d5d750fa run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Python client for getting data from OVO's API
 
-  2 packages marked as broken and skipped:
+https://github.com/timmo001/ovoenergy
 
-- vdrPlugins.markad
-- vdrPlugins.xineliboutput
+This is a Home Assistant dependency.
 
-  9 packages built successfully:
+###### Things done
 
-- vdr
-- vdrPlugins.epgsearch
-- vdrPlugins.femon
-- vdrPlugins.fritzbox
-- vdrPlugins.skincurses
-- vdrPlugins.text2skin
-- vdrPlugins.vaapidevice
-- vdrPlugins.vnsiserver
-- wrapVdr
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/video/vdr/default.nix:54:5:
-```
-   |
-54 |     license = licenses.gpl2;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123176
+base-commit: 97abfb3349234c16a0c120c666758e631315a70e
