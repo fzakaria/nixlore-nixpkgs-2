@@ -1,15 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proton-caller: init at 2.2.3
-Date: Sat, 15 May 2021 06:28:08 +0000
-Message-ID: <121471.c841609204@nixpkgs.nixlore.dev>
-In-Reply-To: <121471@nixpkgs.nixlore.dev>
-References: <121471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firebird: 2.5.7 -> 2.5.9, init 3.0.7, init 4.0.0-rc1
+Date: Sat, 15 May 2021 07:36:02 +0000
+Message-ID: <121546.c841616179@nixpkgs.nixlore.dev>
+In-Reply-To: <121546@nixpkgs.nixlore.dev>
+References: <121546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121471#issuecomment-841609204
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121546#issuecomment-841616179
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can `git reset --hard 46c3d03e0de4c11a658772b81b49a30edfd92490`, that will move HEAD to the last commit of this PR, and drop all the newer ones
+About ICU -> The old versions required the builtin version to be used otherwise there were binary compatibility issues with windows database files or so. Too much time has passed. I actually never used Firebird in production. We just ran some tests.That's why I added the package long long time ago if I recall correctly.
