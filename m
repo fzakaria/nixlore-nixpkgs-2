@@ -1,38 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python3Packages.archinfo: 9.0.9355 -> 9.0.9438
-Date: Sat, 15 May 2021 18:52:35 +0000
-Message-ID: <123152.patch.8f69556be30a@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python3Packages.ailment: 9.0.9355 -> 9.0.9438
+Date: Sat, 15 May 2021 18:52:36 +0000
+Message-ID: <123152.patch.ab7ce2befea3@nixpkgs.nixlore.dev>
 In-Reply-To: <123152@nixpkgs.nixlore.dev>
 References: <123152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152/commits/8f69556be30a5f761b7dc46d485c9cabc51117a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152/commits/ab7ce2befea31ed773a5e00c81e322ca98c65edf
 X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/archinfo/default.nix | 4 ++--
+ pkgs/development/python-modules/ailment/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
-index d5d25b2c02ed..571e4e291ce7 100644
---- a/pkgs/development/python-modules/archinfo/default.nix
-+++ b/pkgs/development/python-modules/archinfo/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
+index 6c1ab2e8b2d4..a9ff8c6d1819 100644
+--- a/pkgs/development/python-modules/ailment/default.nix
++++ b/pkgs/development/python-modules/ailment/default.nix
+@@ -7,14 +7,14 @@
  
  buildPythonPackage rec {
-   pname = "archinfo";
+   pname = "ailment";
 -  version = "9.0.9355";
 +  version = "9.0.9438";
+   disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
      owner = "angr";
      repo = pname;
      rev = "v${version}";
--    sha256 = "1mjs3aba204dqr6k0kgs6h3qyqjq80vinc7awql14rmyad2xndmb";
-+    sha256 = "sha256-C3ZBqCNzXcpeLmAPpXci2AA4D5A3cQC6rHPuf/BmT38=";
+-    sha256 = "102pixc5yy48ydmr3khvpfwm9bl33w07y8mpgjfrhp75qr5q4lrl";
++    sha256 = "sha256-V/0plNgApk8S/xdd0I8zeE7dqb0xBhqCVSDW7jGHpzo=";
    };
  
-   checkInputs = [
+   propagatedBuildInputs = [ pyvex ];
