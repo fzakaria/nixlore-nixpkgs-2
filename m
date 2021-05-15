@@ -1,36 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyobihai: init at 1.3.1
-Date: Sat, 15 May 2021 21:37:01 +0000
-Message-ID: <123166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyobihai: init at 1.3.1
+Date: Sat, 15 May 2021 21:37:02 +0000
+Message-ID: <123166.patch.d5998fd272ab@nixpkgs.nixlore.dev>
+In-Reply-To: <123166@nixpkgs.nixlore.dev>
+References: <123166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123166/commits/d5998fd272ab93fb84bb4280397b270b67d0230f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python package to interact with Obihai devices
-
-https://github.com/dshokouhi/pyobihai
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123166
-base-commit: 5548ff174ca661d6585f8838a9d1c72003daf603
+ .../python-modules/pyobihai/default.nix       | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyobihai/default.nix
+
+diff --git a/pkgs/development/python-modules/pyobihai/default.nix b/pkgs/development/python-modules/pyobihai/default.nix
+new file mode 100644
+index 000000000000..79d8363372be
+--- /dev/null
++++ b/pkgs/development/python-modules/pyobihai/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "pyobihai";
++  version = "1.3.1";
++  disabled = pythonOlder "3.6";
++
++  # GitHub release, https://github.com/dshokouhi/pyobihai/issues/10
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1vvf5if57dfd091a7fb5rvx63hvf0isrx28j72nj2aav1as460qp";
++  };
++
++  propagatedBuildInputs = [
++    requests
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "pyobihai" ];
++
++  meta = with lib; {
++    description = "Python package to interact with Obihai devices";
++    homepage = "https://github.com/dshokouhi/pyobihai";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3ecf4494ff4f..7542cc9ccdb1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5911,6 +5911,8 @@ in {
+ 
+   pynzb = callPackage ../development/python-modules/pynzb { };
+ 
++  pyobihai = callPackage ../development/python-modules/pyobihai { };
++
+   pyocr = callPackage ../development/python-modules/pyocr {
+     tesseract = pkgs.tesseract4;
+   };
