@@ -1,23 +1,36 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flip-link: fix darwin build
-Date: Sat, 15 May 2021 15:28:51 +0000
-Message-ID: <123098.r660367279@nixpkgs.nixlore.dev>
-In-Reply-To: <123098@nixpkgs.nixlore.dev>
-References: <123098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] getxbook: fix clang build
+Date: Sat, 15 May 2021 15:30:12 +0000
+Message-ID: <123122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123098#pullrequestreview-660367279
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123122
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 123098` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+ZHF: #122042
+cc @NixOS/nixos-release-managers
 
-  1 package built:
+Hydra failure: https://hydra.nixos.org/build/142030496/nixlog/2
 
-- flip-link
+###### Things done
 
-Reviewed-by: rmcgibbo <rmcgibbo@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123122
+base-commit: 0aa8f09e6f074a9537e191788f2ba38ed1a93e6a
