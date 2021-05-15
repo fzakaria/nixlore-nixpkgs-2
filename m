@@ -1,15 +1,35 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python38Packages.pika: add missing test input gevent
-Date: Sat, 15 May 2021 10:02:27 +0000
-Message-ID: <122170.merged.1621072947@nixpkgs.nixlore.dev>
-In-Reply-To: <122170@nixpkgs.nixlore.dev>
-References: <122170@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pnpm
+Date: Sat, 15 May 2021 10:36:43 +0000
+Message-ID: <122135.c841637370@nixpkgs.nixlore.dev>
+In-Reply-To: <122135@nixpkgs.nixlore.dev>
+References: <122135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122170
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122135#issuecomment-841637370
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 282576e2ef42b4574b1ddbebdd11a67dd41c310f.
+`nodePackages.pnpm` does put it in `PATH`
+```
+λ pnpm -v
+zsh: command not found: pnpm
+λ cat ./shell.nix
+{ pkgs ? import <nixpkgs> {} }:
+
+pkgs.mkShell {
+  buildInputs = with pkgs; [ nodejs-slim-16_x nodePackages.pnpm ];
+}
+λ nix-shell --pure
+
+[nix-shell:~/sample]$ node -v
+v16.0.0
+
+[nix-shell:~/sample]$ npm -v
+npm: command not found
+
+[nix-shell:~/sample]$ pnpm -v
+6.2.1
+```
