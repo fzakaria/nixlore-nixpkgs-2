@@ -1,31 +1,15 @@
-From: "midchildan" <git@midchildan.org>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zathura: disable checkPhase on Darwin
-Date: Sat, 15 May 2021 17:18:38 +0000
-Message-ID: <123140.patch.d38f9c8dee8c@nixpkgs.nixlore.dev>
-In-Reply-To: <123140@nixpkgs.nixlore.dev>
-References: <123140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] remove libco-canonical
+Date: Sat, 15 May 2021 17:18:45 +0000
+Message-ID: <123139.c841696047@nixpkgs.nixlore.dev>
+In-Reply-To: <123139@nixpkgs.nixlore.dev>
+References: <123139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123140/commits/d38f9c8dee8c372313866bf05f2bd682a664d9ec
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123139#issuecomment-841696047
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/zathura/core/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
-index 5690dc0db104..0b6a57492c5c 100644
---- a/pkgs/applications/misc/zathura/core/default.nix
-+++ b/pkgs/applications/misc/zathura/core/default.nix
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
-   ] ++ optional stdenv.isLinux libseccomp
-     ++ optional stdenv.isDarwin gtk-mac-integration;
- 
--  doCheck = true;
-+  doCheck = !stdenv.isDarwin;
- 
-   meta = {
-     homepage = "https://git.pwmt.org/pwmt/zathura";
+@GrahamcOfBorg build libraft dqlite lxd
