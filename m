@@ -1,38 +1,60 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflared: 2021.3.3 -> 2021.5.6
-Date: Sat, 15 May 2021 14:23:48 +0000
-Message-ID: <123115.patch.2bc359233960@nixpkgs.nixlore.dev>
-In-Reply-To: <123115@nixpkgs.nixlore.dev>
-References: <123115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: 1.9.6p1 -> 1.9.7
+Date: Sat, 15 May 2021 14:24:41 +0000
+Message-ID: <123110.c841666752@nixpkgs.nixlore.dev>
+In-Reply-To: <123110@nixpkgs.nixlore.dev>
+References: <123110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123115/commits/2bc3592339609d15942ee818fcd2318cf4710c01
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123110#issuecomment-841666752
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cloudflared/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 123110` at c88cbfed run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cloudflared/default.nix b/pkgs/applications/networking/cloudflared/default.nix
-index 8310d0584925..054195435079 100644
---- a/pkgs/applications/networking/cloudflared/default.nix
-+++ b/pkgs/applications/networking/cloudflared/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "cloudflared";
--  version = "2021.3.3";
-+  version = "2021.5.6";
- 
-   src = fetchFromGitHub {
-     owner  = "cloudflare";
-     repo   = "cloudflared";
-     rev    = version;
--    sha256 = "sha256-St2WBdy76OVFlYoY1RGwQj1WsUpPtsL7yX1MFwztKgs=";
-+    sha256 = "sha256-CwwdU5phnJGcSVXCoea3jZoSa9uoABJKL/Z1BsYUY1g=";
-   };
- 
-   vendorSha256 = null;
+  1 package skipped due to time constraints:
+
+- mysql-workbench
+
+  7 packages built successfully:
+
+- charliecloud
+- interlock
+- lxqt.lxqt-sudo
+- passExtensions.pass-tomb
+- qsudo
+- sudo
+- tomb
+
+--------
+
+Result of `nixpkgs-review pr 123110` at c88cbfed run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package skipped due to time constraints:
+
+- mysql-workbench
+
+  7 packages built successfully:
+
+- charliecloud
+- interlock
+- lxqt.lxqt-sudo
+- passExtensions.pass-tomb
+- qsudo
+- sudo
+- tomb
+
+  1 suggestion:
+
+- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
+
+`configureFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
+
+Near pkgs/tools/security/sudo/default.nix:45:3:
+```
+   |
+45 |   configureFlagsArray = [
+   |   ^
+```
