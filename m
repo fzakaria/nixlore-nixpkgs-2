@@ -1,31 +1,65 @@
-From: "bhankas" <bhankas@users.noreply.github.com>
+From: "Payas Relekar" <relekarpayas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syncthing_exporter: init at 0.3.0
-Date: Sat, 15 May 2021 07:15:51 +0000
-Message-ID: <123070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syncthing_exporter: init at 0.3.0
+Date: Sat, 15 May 2021 07:15:52 +0000
+Message-ID: <123070.patch.c9502643c94b@nixpkgs.nixlore.dev>
+In-Reply-To: <123070@nixpkgs.nixlore.dev>
+References: <123070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123070/commits/c9502643c94badb305d5f154570bbd4ddb2bb60f
 X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123070
-base-commit: a2c3ea5bf825348322c901358b155f651d8ed699
+ .../misc/syncthing_exporter/default.nix       | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/misc/syncthing_exporter/default.nix
+
+diff --git a/pkgs/applications/misc/syncthing_exporter/default.nix b/pkgs/applications/misc/syncthing_exporter/default.nix
+new file mode 100644
+index 000000000000..d7517cd9de5e
+--- /dev/null
++++ b/pkgs/applications/misc/syncthing_exporter/default.nix
+@@ -0,0 +1,26 @@
++{ lib, fetchFromGitHub, buildGoModule }:
++
++buildGoModule rec {
++  pname = "syncthing_exporter";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "f100024";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-C3YnGs7A19No7tY7tIilwKi55n4S8x5whfyiAqMxMj0=";
++  };
++
++  vendorSha256 = "sha256-JbrCgt5Tu65IZNqtz3OvIESwYO1p6cH1ohzkVc1pwTE=";
++
++  postInstallCheck = ''
++    $out/bin/syncthing_exporter --version > /dev/null
++  '';
++
++  meta = with lib; {
++    description = "Syncthing metrics exporter for prometheus";
++    homepage = "https://github.com/f100024/syncthing_exporter";
++    license = licenses.mit;
++    maintainers = with maintainers; [ payas ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index da6c96bb2a13..f374afac7cf2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26273,6 +26273,8 @@ in
+     systemdSupport = true;
+   };
+ 
++  syncthing_exporter = callPackage ../applications/misc/syncthing_exporter { };
++
+   synergy = libsForQt5.callPackage ../applications/misc/synergy {
+     stdenv = if stdenv.cc.isClang then llvmPackages_5.stdenv else stdenv;
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices Carbon Cocoa CoreServices ScreenSaver;
