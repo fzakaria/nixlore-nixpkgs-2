@@ -1,65 +1,67 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] hylafaxplus: use gentoo patch for libtiff 4.2
-Date: Sat, 15 May 2021 10:20:18 +0000
-Message-ID: <123084.patch.9e9da7c4cb7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] hylafaxplus: switch to pname+version
+Date: Sat, 15 May 2021 10:20:19 +0000
+Message-ID: <123084.patch.87f08e8899be@nixpkgs.nixlore.dev>
 In-Reply-To: <123084@nixpkgs.nixlore.dev>
 References: <123084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123084/commits/9e9da7c4cb7d59a6d3d0309b6f004f31dd12027b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123084/commits/87f08e8899becad629369a43a4b216fb6e1df69f
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+To support efforts like
+https://github.com/NixOS/nixpkgs/issues/103997
+this splits `name` into `pname` and `version`.
 ---
- pkgs/servers/hylafaxplus/default.nix       |  8 +++++++-
- pkgs/servers/hylafaxplus/libtiff-4.2.patch | 13 -------------
- 2 files changed, 7 insertions(+), 14 deletions(-)
- delete mode 100644 pkgs/servers/hylafaxplus/libtiff-4.2.patch
+ pkgs/servers/hylafaxplus/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/servers/hylafaxplus/default.nix b/pkgs/servers/hylafaxplus/default.nix
-index e8bf832a15cf..bb56e63c40e4 100644
+index bb56e63c40e4..4ce0d63f6bed 100644
 --- a/pkgs/servers/hylafaxplus/default.nix
 +++ b/pkgs/servers/hylafaxplus/default.nix
-@@ -2,6 +2,7 @@
- , lib
- , fakeroot
- , fetchurl
-+, fetchpatch
- , libfaketime
- , substituteAll
- ## runtime dependencies
-@@ -68,7 +69,12 @@ stdenv.mkDerivation {
-     inherit sha256;
+@@ -30,12 +30,12 @@
+ 
+ let
+ 
+-  name = "hylafaxplus-${version}";
++  pname = "hylafaxplus";
+   version = "7.0.3";
+   sha256 = "139iwcwrn9i5lragxi33ilzah72w59wg4midfjjgx5cly3ah0iy4";
+ 
+   configSite = substituteAll {
+-    name = "hylafaxplus-config.site";
++    name = "${pname}-config.site";
+     src = ./config.site;
+     config_maxgid = lib.optionalString (maxgid!=null) ''CONFIG_MAXGID=${builtins.toString maxgid}'';
+     ghostscript_version = ghostscript.version;
+@@ -44,7 +44,7 @@ let
    };
-   patches = [
--    ./libtiff-4.2.patch  # adjust configure check to work with libtiff > 4.1
-+    # adjust configure check to work with libtiff > 4.1
-+    (fetchpatch {
-+      name = "libtiff-4.2.patch";
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/net-misc/hylafaxplus/files/hylafaxplus-7.0.2-tiff-4.2.patch?id=82e3eefd5447f36e5bb00068a54b91d8c891ccf6";
-+      sha256 = "0hhf4wpgj842gz4nxq8s55vnzmciqkyjjaaxdpqawns2746vx0sw";
-+    })
-   ];
-   # Note that `configure` (and maybe `faxsetup`) are looking
-   # for a couple of standard binaries in the `PATH` and
-diff --git a/pkgs/servers/hylafaxplus/libtiff-4.2.patch b/pkgs/servers/hylafaxplus/libtiff-4.2.patch
-deleted file mode 100644
-index 5da106565f06..000000000000
---- a/pkgs/servers/hylafaxplus/libtiff-4.2.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/configure b/configure
--index 7456dcb..90f0e8d 100755
----- a/configure
--+++ b/configure
--@@ -2583,7 +2583,7 @@ EOF
-- 				echo '#define TIFFSTRIPBYTECOUNTS uint32'
-- 				echo '#define TIFFVERSION TIFF_VERSION'
-- 				echo '#define TIFFHEADER TIFFHeader';;
---		4.[01])		tiff_runlen_t="uint32"
--+		4.[012])	tiff_runlen_t="uint32"
-- 				tiff_offset_t="uint64"
-- 				echo '#define TIFFSTRIPBYTECOUNTS uint64'
-- 				echo '#define TIFFVERSION TIFF_VERSION_CLASSIC'
+ 
+   postPatch = substituteAll {
+-    name = "hylafaxplus-post-patch.sh";
++    name = "${pname}-post-patch.sh";
+     src = ./post-patch.sh;
+     inherit configSite;
+     maxuid = lib.optionalString (maxuid!=null) (builtins.toString maxuid);
+@@ -55,7 +55,7 @@ let
+   };
+ 
+   postInstall = substituteAll {
+-    name = "hylafaxplus-post-install.sh";
++    name = "${pname}-post-install.sh";
+     src = ./post-install.sh;
+     inherit fakeroot libfaketime;
+   };
+@@ -63,7 +63,7 @@ let
+ in
+ 
+ stdenv.mkDerivation {
+-  inherit name version;
++  inherit pname version;
+   src = fetchurl {
+     url = "mirror://sourceforge/hylafax/hylafax-${version}.tar.gz";
+     inherit sha256;
