@@ -1,17 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] llvmPackages_{10,11,12}.compiler-rt: install resource txts to $out/share
-Date: Sat, 15 May 2021 15:50:41 +0000
-Message-ID: <123124.r660368942@nixpkgs.nixlore.dev>
-In-Reply-To: <123124@nixpkgs.nixlore.dev>
-References: <123124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] getxbook: fix clang build
+Date: Sat, 15 May 2021 15:52:14 +0000
+Message-ID: <123122.r660369063@nixpkgs.nixlore.dev>
+In-Reply-To: <123122@nixpkgs.nixlore.dev>
+References: <123122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123124#pullrequestreview-660368942
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123122#pullrequestreview-660369063
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Result of `nixpkgs-review pr 123122` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- getxbook
+
+Reviewed-by: rmcgibbo <rmcgibbo@users.noreply.github.com>
