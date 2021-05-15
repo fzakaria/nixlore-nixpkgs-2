@@ -1,21 +1,31 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] TEST: reformat all nix files with nixpkgs-fmt
-Date: Sat, 15 May 2021 16:53:54 +0000
-Message-ID: <121490.c841692178@nixpkgs.nixlore.dev>
-In-Reply-To: <121490@nixpkgs.nixlore.dev>
-References: <121490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firebird: 2.5.7 -> 2.5.9, init 3.0.7, init 4.0.0-rc1
+Date: Sat, 15 May 2021 18:14:47 +0000
+Message-ID: <121546.rc632989870@nixpkgs.nixlore.dev>
+In-Reply-To: <121546.patch.e33dfd47afd8@nixpkgs.nixlore.dev>
+References: <121546@nixpkgs.nixlore.dev> <121546.patch.e33dfd47afd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121490#issuecomment-841692178
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121546#discussion_r632989870
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This still doesn't look quite right:
+> diff --git a/pkgs/servers/firebird/default.nix b/pkgs/servers/firebird/default.nix
+> @@ -1,91 +1,97 @@
+> [...]
+> +  '';
+> +
+> +}; in {
+> +
+> +  firebird_2_5 = stdenv.mkDerivation (base // rec {
+> +    version = "2.5.9";
+> +
+> +    src = fetchFromGitHub (base.src // {
 
-https://github.com/NixOS/nixpkgs/pull/121490/files#diff-9a742acd363e7062932805c87186c92a025bef9d215fda52b8d46631691bbe9bR54-R62
-
-But maybe that's intended, I'm not sure. It's not something I'd do by hand though.
-
-But overall this looks a lot better to me!
+```suggestion
+    src = fetchFromGitHub {
+      owner = "FirebirdSQL";
+      repo = "firebird";
+```
