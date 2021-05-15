@@ -1,20 +1,31 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] hylafaxplus & nixos/hylafax: small improvements
-Date: Sat, 15 May 2021 10:41:18 +0000
-Message-ID: <123084.c841637867@nixpkgs.nixlore.dev>
-In-Reply-To: <123084@nixpkgs.nixlore.dev>
-References: <123084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hplipWithPlugin: correct arch name for the plugin file on aarch64
+Date: Sat, 15 May 2021 10:42:08 +0000
+Message-ID: <123086.c841637960@nixpkgs.nixlore.dev>
+In-Reply-To: <123086@nixpkgs.nixlore.dev>
+References: <123086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123084#issuecomment-841637867
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123086#issuecomment-841637960
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @r-rmcgibbo for this nice tool!
+Result of `nixpkgs-review pr 123086` at 5153e0e4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
->       util-linux is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
->       Near pkgs/servers/hylafaxplus/default.nix:82:3:
+  1 package built successfully:
 
-Not here, as the build process collects the `agetty` path from `util-linux` and stores in in the package, to be used later at runtime.
+- hplipWithPlugin
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `coreutils`.
+Near pkgs/misc/drivers/hplip/default.nix:6:9:
+```
+  |
+6 | , bash, coreutils, util-linux
+  |         ^
+```
