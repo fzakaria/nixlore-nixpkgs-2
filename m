@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cxxopts: fix darwin build
-Date: Sat, 15 May 2021 19:48:28 +0000
-Message-ID: <122800.rc632998925@nixpkgs.nixlore.dev>
-In-Reply-To: <122800.patch.21a0704abb0a@nixpkgs.nixlore.dev>
-References: <122800@nixpkgs.nixlore.dev> <122800.patch.21a0704abb0a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmtpd-filter-rspamd: init at 0.1.7
+Date: Sat, 15 May 2021 19:49:19 +0000
+Message-ID: <122823.rc632999038@nixpkgs.nixlore.dev>
+In-Reply-To: <122823.patch.419daaab2750@nixpkgs.nixlore.dev>
+References: <122823@nixpkgs.nixlore.dev> <122823.patch.419daaab2750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122800#discussion_r632998925
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122823#discussion_r632999038
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cxxopts/default.nix b/pkgs/development/libraries/cxxopts/default.nix
-> @@ -12,16 +12,21 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/servers/mail/opensmtpd/filter-rspamd.nix b/pkgs/servers/mail/opensmtpd/filter-rspamd.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +  dontUseCmakeBuildDir = true;
 > +
->    meta = with lib; {
->      homepage = "https://github.com/jarro2783/cxxopts";
->      description = "Lightweight C++ GNU-style option parser library";
->      license = licenses.mit;
->      maintainers = [ maintainers.spease ];
-> -    platforms = platforms.all;
+> +  vendorSha256 = "sNF2c+22FMvKoROkA/3KtSnRdJh4YZLaIx35HD896HI=";
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/poolpOrg/filter-rspamd";
+> +    description = "OpenSMTPD filter integration for the Rspamd daemon";
+> +    license = licenses.isc;
+> +    platforms = platforms.linux;
 
-Why did you remove this?
+Is this actually a meaningful restriction? I'd guess it would probably work on non-linux platforms (thinking of openbsd first and foremost)
