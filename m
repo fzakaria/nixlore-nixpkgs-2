@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dendropy: 4.4.0 -> 4.5.1
-Date: Sat, 15 May 2021 06:25:56 +0000
-Message-ID: <123042.merged.1621059956@nixpkgs.nixlore.dev>
-In-Reply-To: <123042@nixpkgs.nixlore.dev>
-References: <123042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: 5.12.3 -> 5.12.4
+Date: Sat, 15 May 2021 06:29:08 +0000
+Message-ID: <122990.closed.1621060148@nixpkgs.nixlore.dev>
+In-Reply-To: <122990@nixpkgs.nixlore.dev>
+References: <122990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123042
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122990
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2c3ea5bf825348322c901358b155f651d8ed699.
+Closed without merging.
