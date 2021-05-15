@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eukleides: Fix build, expose tex package
-Date: Sat, 15 May 2021 09:47:16 +0000
-Message-ID: <122322.c841631539@nixpkgs.nixlore.dev>
-In-Reply-To: <122322@nixpkgs.nixlore.dev>
-References: <122322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python38Packages.pika: add missing test input gevent
+Date: Sat, 15 May 2021 10:02:27 +0000
+Message-ID: <122170.merged.1621072947@nixpkgs.nixlore.dev>
+In-Reply-To: <122170@nixpkgs.nixlore.dev>
+References: <122170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122322#issuecomment-841631539
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122170
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also out of scope for just getting ZHF over with, but since the whole package is a bit tricky now, maybe there should be a test to 'build' one of the examples?
+Merged into master as 282576e2ef42b4574b1ddbebdd11a67dd41c310f.
