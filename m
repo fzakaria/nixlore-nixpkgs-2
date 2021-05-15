@@ -1,19 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nix-linter:_fix_compatibility_with_hnix?= =?utf-8?q?=E2=89=A50.13.0?=
-Date: Sat, 15 May 2021 12:44:08 +0000
-Message-ID: <123104.r660341287@nixpkgs.nixlore.dev>
-In-Reply-To: <123104@nixpkgs.nixlore.dev>
-References: <123104@nixpkgs.nixlore.dev>
+Subject: Proposal to split coq into coqide, coq
+Date: Sat, 15 May 2021 12:48:21 +0000
+Message-ID: <123105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123104#pullrequestreview-660341287
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123105
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`coq` should be split into separate packages `coqide` and `coq`. At the moment, passing `buildIde = false` to `pkgs/applications/science/logic/coq/default.nix` causes a rebuild, which is unnecessary. As a contrast, the situation on OPAM is that `coqide` and `coq` can be built independently.
 
-Thanks!
+This would also help reduce unnecessary building of GUI components in Coq libraries.
 
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+Pinging @CohenCyril @vbgl @jwiegley
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/123105
