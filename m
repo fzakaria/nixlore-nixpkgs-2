@@ -1,13 +1,13 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
-Date: Sat, 15 May 2021 16:14:04 +0000
-Message-ID: <123046.rc632978052@nixpkgs.nixlore.dev>
+Date: Sat, 15 May 2021 16:14:55 +0000
+Message-ID: <123046.rc632978144@nixpkgs.nixlore.dev>
 In-Reply-To: <123046.rc632977103@nixpkgs.nixlore.dev>
 References: <123046@nixpkgs.nixlore.dev> <123046.rc632977103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r632978052
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r632978144
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        ${setupEnv}
 
-`${setupEnv}` can indeed be removed.
+Please also remove `setupEnv = ...`.
