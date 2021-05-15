@@ -1,10 +1,12 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchurl: add testpypi mirror
-Date: Sat, 15 May 2021 18:26:38 +0000
-Message-ID: <123146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchurl: add testpypi mirror
+Date: Sat, 15 May 2021 18:26:39 +0000
+Message-ID: <123146.patch.c02f66fc9e68@nixpkgs.nixlore.dev>
+In-Reply-To: <123146@nixpkgs.nixlore.dev>
+References: <123146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123146/commits/c02f66fc9e68a71093fa606c7d18693ce9db5b3c
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,21 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 This should make it easier to run nixpkgs-based tests from versions that
 are still only on test-pypi, and should not cost anything significant.
-
-### nixpkgs-check report
-
-**version:** `nixpkgs-check v0.1.0` on NixOS 21.05, sandbox = "true"
-**packages declared changed:** {"fetchurl"}
-**manual tests declared performed:**
- * ✔ built on NixOS
- * 😢 not built on MacOS
- * 😢 not built on Other Linux distributions
- * building rss2email v3.13.1 from test-pypi
- * running nixosTests.rss2email from that version
-
-**complies with contributing.md:** ✔ yes
-**package fetchurl:** 😢 still does not build
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123146
-base-commit: 0416cb2787d6250b689475982a83c7ccf2370003
+ pkgs/build-support/fetchurl/mirrors.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
+index b61cd9a0d902..292baed20dfe 100644
+--- a/pkgs/build-support/fetchurl/mirrors.nix
++++ b/pkgs/build-support/fetchurl/mirrors.nix
+@@ -417,6 +417,11 @@
+     "https://pypi.io/packages/source/"
+   ];
+ 
++  # Python Test-PyPI mirror
++  testpypi = [
++    "https://test.pypi.io/packages/source/"
++  ];
++
+   # Mozilla projects.
+   mozilla = [
+     "http://download.cdn.mozilla.net/pub/mozilla.org/"
