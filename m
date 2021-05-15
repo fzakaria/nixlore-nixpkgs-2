@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xorg.xorgproto: 2021.3 -> 2021.4 & xorg.libXfixes: 5.0.3 -> 6.0.0
-Date: Sat, 15 May 2021 05:36:40 +0000
-Message-ID: <122792.c841604636@nixpkgs.nixlore.dev>
-In-Reply-To: <122792@nixpkgs.nixlore.dev>
-References: <122792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Kernels 2021-05-14
+Date: Sat, 15 May 2021 06:01:20 +0000
+Message-ID: <123043.r660310211@nixpkgs.nixlore.dev>
+In-Reply-To: <123043@nixpkgs.nixlore.dev>
+References: <123043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122792#issuecomment-841604636
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123043#pullrequestreview-660310211
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a major version bump, but the release notes don't mention any breaking changes
+Approved.
+
+Reviewed-by: ymatsiuk <ymatsiuk@users.noreply.github.com>
