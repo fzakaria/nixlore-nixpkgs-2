@@ -1,68 +1,37 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "blargg" <blargg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tup: 0.7.10 -> 0.7.11
-Date: Sat, 15 May 2021 20:26:37 +0000
-Message-ID: <123157.patch.588e04562905@nixpkgs.nixlore.dev>
-In-Reply-To: <123157@nixpkgs.nixlore.dev>
-References: <123157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] (nixos/systemd): Add Persistent for services.
+Date: Sat, 15 May 2021 20:29:19 +0000
+Message-ID: <123158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123157/commits/588e04562905cea0226dd79be3b1139c7aff12a4
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123158
+X-GitHub-Login: blargg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/build-managers/tup/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Persistent will check on startup if a timer trigger was missed while the
+timer was inactive and trigger the timer once if it was.  This is useful
+for computers to catch up on missed automated tasks from while they were
+shut down.
 
-diff --git a/pkgs/development/tools/build-managers/tup/default.nix b/pkgs/development/tools/build-managers/tup/default.nix
-index 85bf919f778f..403adaff89ed 100644
---- a/pkgs/development/tools/build-managers/tup/default.nix
-+++ b/pkgs/development/tools/build-managers/tup/default.nix
-@@ -4,37 +4,41 @@ let
-   fuse = if stdenv.isDarwin then macfuse-stubs else fuse3;
- in stdenv.mkDerivation rec {
-   pname = "tup";
--  version = "0.7.10";
-+  version = "0.7.11";
-   outputs = [ "bin" "man" "out" ];
- 
-   src = fetchFromGitHub {
-     owner = "gittup";
-     repo = "tup";
-     rev = "v${version}";
--    sha256 = "1qd07h4wi0743l7z2vybfvhwp61g2p2pc5qhl40672ryl24nvd1d";
-+    hash = "sha256-Q2Y5ErcfhLChi9Wezn8+7eNXYX2UXW1fBOqEclmgzOo=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ fuse pcre ];
- 
-   configurePhase = ''
--    sed -i 's/`git describe`/v${version}/g' src/tup/link.sh
--    sed -i 's/pcre-confg/pkg-config pcre/g' Tupfile Tuprules.tup
-+    substituteInPlace  src/tup/link.sh --replace '`git describe' '`echo ${version}'
-+    substituteInPlace Tuprules.tup --replace 'pcre-config' 'pkg-config libpcre'
-   '';
- 
-   # Regular tup builds require fusermount to have suid, which nix cannot
-   # currently provide in a build environment, so we bootstrap and use 'tup
-   # generate' instead
-   buildPhase = ''
-+    runHook preBuild
-     ./build.sh
-     ./build/tup init
-     ./build/tup generate script.sh
-     ./script.sh
-+    runHook postBuild
-   '';
- 
-   installPhase = ''
-+    runHook preInstall
-     install -D tup -t $bin/bin/
-     install -D tup.1 -t $man/share/man/man1/
-+    runHook postInstall
-   '';
- 
-   setupHook = ./setup-hook.sh;
+###### Motivation for this change
+This will enable us to provide the persistent option for system.autoUpgrade or services.borgbackup.jobs. That way, if you have a daily update or backup that is sometimes missed because your personal computer is off, it will catch up the next time you turn the computer on.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS (n/a, nixos change)
+   - [ ] other Linux distributions (n/a)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`). (I manually checked that the timer would work correctly for a service)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date (I added docs for the new options, not sure if that is everything).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123158
+base-commit: 5548ff174ca661d6585f8838a9d1c72003daf603
