@@ -1,26 +1,15 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clpm: fix darwin build
-Date: Sat, 15 May 2021 07:59:27 +0000
-Message-ID: <123029.rc632912955@nixpkgs.nixlore.dev>
-In-Reply-To: <123029.rc632778474@nixpkgs.nixlore.dev>
-References: <123029@nixpkgs.nixlore.dev> <123029.rc632778474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [ZHF] perlPackages.TextBibTeX: use lib instead of lib64 on aarch64
+Date: Sat, 15 May 2021 08:04:36 +0000
+Message-ID: <122567.merged.1621065876@nixpkgs.nixlore.dev>
+In-Reply-To: <122567@nixpkgs.nixlore.dev>
+References: <122567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123029#discussion_r632912955
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122567
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/clpm/default.nix b/pkgs/development/tools/clpm/default.nix
-> @@ -25,8 +25,8 @@ stdenv.mkDerivation rec {
->    buildPhase = ''
->      runHook preBuild
->  
-> -    ln -s ${openssl.out}/lib/libcrypto.so.* .
-> -    ln -s ${openssl.out}/lib/libssl.so.* .
-> +    ln -s ${openssl.out}/lib/libcrypto.* .
-
-Ah, gotcha. Looks like it has to be `*${ext}*`, though, because it includes the dot (`.so`, `.dylib`). 😕
-
-Would be nice to have a Linux review on this to verify.
+Merged into master as 3d385c78942d59bd8a3ec3288b0c9b140aa77f64.
