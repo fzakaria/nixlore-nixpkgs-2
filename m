@@ -1,125 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] trouble.nvim: lsp-trouble.nvim -> trouble.nvim
-Date: Sat, 15 May 2021 02:34:51 +0000
-Message-ID: <123058.c841586900@nixpkgs.nixlore.dev>
+Date: Sat, 15 May 2021 02:59:49 +0000
+Message-ID: <123058.c841589111@nixpkgs.nixlore.dev>
 In-Reply-To: <123058@nixpkgs.nixlore.dev>
 References: <123058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123058#issuecomment-841586900
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123058#issuecomment-841589111
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123058` at b3f8a6d0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- vimPlugins.vim-clap <https://gist.github.com/c580e8f3ba580f023b71782b1c8ea350>
-
-  40 packages built successfully:
-
-- spacevim
-- vimPlugins.auto-session
-- vimPlugins.barbar-nvim
-- vimPlugins.chadtree
-- vimPlugins.coc-nvim
-- vimPlugins.context_filetype-vim
-- vimPlugins.denite-nvim
-- vimPlugins.deoplete-fish
-- vimPlugins.deoplete-khard
-- vimPlugins.deoplete-nvim
-- vimPlugins.friendly-snippets
-- vimPlugins.git-messenger-vim
-- vimPlugins.git-worktree-nvim
-- vimPlugins.gitsigns-nvim
-- vimPlugins.lualine-nvim
-- vimPlugins.nvim-base16
-- vimPlugins.nvim-bqf
-- vimPlugins.nvim-bufferline-lua
-- vimPlugins.nvim-hlslens
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-toggleterm-lua
-- vimPlugins.nvim-treesitter-context
-- vimPlugins.nvim-ts-rainbow
-- vimPlugins.packer-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.trouble-nvim
-- vimPlugins.vim-dadbod
-- vimPlugins.vim-devicons
-- vimPlugins.vim-fireplace
-- vimPlugins.vim-fugitive
-- vimPlugins.vim-go
-- vimPlugins.vim-oscyank
-- vimPlugins.vim-visual-multi
-- vimPlugins.vimtex
-- vimPlugins.which-key-nvim
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 123058` at b3f8a6d0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- vimPlugins.vim-clap <https://gist.github.com/b7cc54de7b6748f86efea2ac3dfdffee>
-
-  2 packages built successfully:
-
-- spacevim
-- vimPlugins.telescope-fzy-native-nvim
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+@ofborg build vimPlugins.vim-clap
