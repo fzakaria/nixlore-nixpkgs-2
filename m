@@ -1,53 +1,36 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libwebsockets: remove older 4.x packages
-Date: Sat, 15 May 2021 16:59:26 +0000
-Message-ID: <123137.patch.0891da9bf52c@nixpkgs.nixlore.dev>
-In-Reply-To: <123137@nixpkgs.nixlore.dev>
-References: <123137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.bitvavo-aio: init at 1.0.3
+Date: Sat, 15 May 2021 17:05:18 +0000
+Message-ID: <123138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123137/commits/0891da9bf52c7da1c56b63be036e822ec2135cbc
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123138
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libwebsockets/default.nix | 10 ----------
- pkgs/top-level/all-packages.nix                      |  2 --
- 2 files changed, 12 deletions(-)
+###### Motivation for this change
+This Python library provides access to Bitvavo crypto exchange API.
 
-diff --git a/pkgs/development/libraries/libwebsockets/default.nix b/pkgs/development/libraries/libwebsockets/default.nix
-index c4703aeb6325..7d8355112db6 100644
---- a/pkgs/development/libraries/libwebsockets/default.nix
-+++ b/pkgs/development/libraries/libwebsockets/default.nix
-@@ -54,16 +54,6 @@ rec {
-     sha256 = "0m1kn4p167jv63zvwhsvmdn8azx3q7fkk8qc0fclwyps2scz6dna";
-   };
- 
--  libwebsockets_4_0 = generic {
--    version = "4.0.21";
--    sha256 = "01k05x4711ngin598jr9dag4ml3m7hi6pkgr4dsb02ryh1kc6146";
--  };
--
--  libwebsockets_4_1 = generic {
--    version = "4.1.6";
--    sha256 = "0x56v4hsx92vm1zibfmnqb5g3v23kzciffn3fjlsc3sly2pknhsg";
--  };
--
-   libwebsockets_4_2 = generic {
-     version = "4.2.0";
-     sha256 = "glnLGXniero/5CW/1TBPZngdOM6gww8DnT5wiX66sW0=";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 66481c5e0379..ca15eef8dfbb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6501,8 +6501,6 @@ in
-   inherit (callPackages ../development/libraries/libwebsockets { })
-     libwebsockets_3_1
-     libwebsockets_3_2
--    libwebsockets_4_0
--    libwebsockets_4_1
-     libwebsockets_4_2;
-   libwebsockets = libwebsockets_4_2;
- 
+https://github.com/cyberjunky/bitvavo-aio
+
+This is a potential home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123138
+base-commit: 73e0dd4b291d961dd741c53c95b6c497b1c533d4
