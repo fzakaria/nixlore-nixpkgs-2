@@ -1,33 +1,38 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webdis: 0.1.12 -> 0.1.15
-Date: Sat, 15 May 2021 16:34:05 +0000
-Message-ID: <123132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webdis: 0.1.12 -> 0.1.15
+Date: Sat, 15 May 2021 16:34:06 +0000
+Message-ID: <123132.patch.fe69434d4c18@nixpkgs.nixlore.dev>
+In-Reply-To: <123132@nixpkgs.nixlore.dev>
+References: <123132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123132/commits/fe69434d4c18e62cb751b753ab3da3e86a628e86
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123132
-base-commit: 08327d80b8c0960504f020f3a418d84d25ff0b10
+ pkgs/development/tools/database/webdis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/database/webdis/default.nix b/pkgs/development/tools/database/webdis/default.nix
+index 042f5a1aa6d6..226fc049e081 100644
+--- a/pkgs/development/tools/database/webdis/default.nix
++++ b/pkgs/development/tools/database/webdis/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "webdis";
+-  version = "0.1.12";
++  version = "0.1.15";
+ 
+   src = fetchFromGitHub {
+     owner = "nicolasff";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-pppA/Uyz1ge7UOG1PrqpTQC5sSGMWPw0J+CtaoZpOCM=";
++    sha256 = "sha256-ViU/CKkmBY8WwQq/oJ2/qETqr2k8JNFtNPhozw5BmEc=";
+   };
+ 
+   buildInputs = [ hiredis http-parser jansson libevent ];
