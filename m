@@ -1,17 +1,29 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: 7.0.0 -> 7.3.0
-Date: Sat, 15 May 2021 04:52:17 +0000
-Message-ID: <121965.c841600270@nixpkgs.nixlore.dev>
-In-Reply-To: <121965@nixpkgs.nixlore.dev>
-References: <121965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kinect-audio-setup: init at 0.5
+Date: Sat, 15 May 2021 10:14:11 +0000
+Message-ID: <121881.rc632926374@nixpkgs.nixlore.dev>
+In-Reply-To: <121881.patch.100a01c27277@nixpkgs.nixlore.dev>
+References: <121881@nixpkgs.nixlore.dev> <121881.patch.100a01c27277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121965#issuecomment-841600270
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121881#discussion_r632926374
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nixops fails to build.. https://gist.githubusercontent.com/r-rmcgibbo/1a550a13ea95903950c238b271e14261/raw/07f9015437f2b323d6baabd68b8de4c35ea33c64/nixopsUnstable
+> diff --git a/pkgs/os-specific/linux/kinect-audio-setup/default.nix b/pkgs/os-specific/linux/kinect-audio-setup/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +, requireFile
+> +, pkg-config
+> +, libusb1
+> +, p7zip
+> +}:
+> +
+> +let
+> +  firmwareUrl = "https://download.microsoft.com/download/F/9/9/F99791F2-D5BE-478A-B77A-830AD14950C3/KinectSDK-v1.0-beta2-x86.msi";
 
-Note that it also [failed to build](https://gist.github.com/r-rmcgibbo/31560d36debb770700e63e4e8a33599f) on earlier versions (eg. 7.2.0).
+How does the firmware version relate to the version of the package? Where could someone find the latest version? Does the link need to be updated when the package is updated?
+
+Please add a comment that  explains the update procedure, preferably close to the `version` attribute where it is hard to miss.
