@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "halturin" <halturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mosquitto: fix escaping, types, allow multiple listeners
-Date: Sat, 15 May 2021 15:06:19 +0000
-Message-ID: <121888.c841677067@nixpkgs.nixlore.dev>
-In-Reply-To: <121888@nixpkgs.nixlore.dev>
-References: <121888@nixpkgs.nixlore.dev>
+Subject: Re: Pipewire 0.3.25 on kernel 5.11.11. No input on external usb interface Presonus 1810c.
+Date: Sat, 15 May 2021 16:11:18 +0000
+Message-ID: <122008.c841685947@nixpkgs.nixlore.dev>
+In-Reply-To: <122008@nixpkgs.nixlore.dev>
+References: <122008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121888#issuecomment-841677067
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122008#issuecomment-841685947
+X-GitHub-Login: halturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe the module would benefit from being rewritten completely? there's a lot it currently cannot do (like enabling client cert authentication on only one listener), and the password file generation is pretty wonky one way or other. we don't really validate the config either, even though we could.
+just updated to Gnome 40.1 and pipewire 0.3.27 and the problem is still there.
