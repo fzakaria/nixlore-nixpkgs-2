@@ -1,33 +1,37 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sudo: 1.9.6p1 -> 1.9.7
-Date: Sat, 15 May 2021 13:25:14 +0000
-Message-ID: <123110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sudo: 1.9.6p1 -> 1.9.7
+Date: Sat, 15 May 2021 13:25:15 +0000
+Message-ID: <123110.patch.c88cbfedeb43@nixpkgs.nixlore.dev>
+In-Reply-To: <123110@nixpkgs.nixlore.dev>
+References: <123110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123110/commits/c88cbfedeb43725f1691c375f54dfa2d03b0f091
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Simple version bump, see changelog at https://www.sudo.ws/stable.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Pierre Bourdon <delroth@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123110
-base-commit: e83b3f3394834c41c0d25017f6808d65c3d6f880
+ pkgs/tools/security/sudo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
+index d8b99c51de2c..5e308fd25ca5 100644
+--- a/pkgs/tools/security/sudo/default.nix
++++ b/pkgs/tools/security/sudo/default.nix
+@@ -13,11 +13,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sudo";
+-  version = "1.9.6p1";
++  version = "1.9.7";
+ 
+   src = fetchurl {
+     url = "https://www.sudo.ws/dist/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-qenNwFj6/rnNPr+4ZMgXVeUk2YqgIhUnY/JbzoyjypA=";
++    sha256 = "sha256-K758LWaZuE2VDvmkPwnU2We4vCRLc7wJXEICBo3b5Uk=";
+   };
+ 
+   prePatch = ''
