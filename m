@@ -1,15 +1,31 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update linux_latest, add release notes
-Date: Sat, 15 May 2021 09:10:05 +0000
-Message-ID: <122598.c841627329@nixpkgs.nixlore.dev>
-In-Reply-To: <122598@nixpkgs.nixlore.dev>
-References: <122598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/58] haskell: update package set
+Date: Sat, 15 May 2021 09:14:44 +0000
+Message-ID: <122719.c841627840@nixpkgs.nixlore.dev>
+In-Reply-To: <122719@nixpkgs.nixlore.dev>
+References: <122719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122598#issuecomment-841627329
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122719#issuecomment-841627840
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use zfs and newer linux versions extensively and agree with the current approach: I want to use the latest kernel I can, and if that means not using the actual latest kernel in nixpkgs, I want to know that (getting an error is a good way to achieve this) and specify it explicitly using a numbered attr as @Atemu suggests.
+@sternenseemann @maralorn I have two things I wanted to ask you guys.
+
+-   It looks like `test-writers` (which is in `mergeable`) is failing on Darwin:
+    
+    - https://hydra.nixos.org/build/142924779
+    - https://hydra.nixos.org/build/142598199
+    - https://hydra.nixos.org/build/142598199/nixlog/17
+  
+    I think we should definitely avoid having things in `mergeable` that don't actually belong in mergeable.  Before merging this PR to `master`, if `test-writers` isn't fixed on Darwin, I'd like to mark `test-writers` as broken on Darwin, or just completely (temporarily?) remove it from our `mergeable` job.
+
+-   We still have about 400 failed jobs on the `haskell-updates` jobset on Hydra, but most of them are on aarch64 or darwin: https://hydra.nixos.org/eval/1670116.
+
+    I'd like to merge this PR in to `master` by 2021-05-20 (which should give us a day of padding before the branch-off).  Before merging this PR in, I'm guessing we should mark these packages as not supported on the platforms they are failing on?  Do you guys have any good ideas of how to do this other than basically manually?
+
+    I merged in https://github.com/NixOS/nixpkgs/pull/122806, but that was only a few packages.
+
+    _edit_: I imagine we do have enough information in the `hydra-report.hs` script to generate at least something for `unsupported-platforms`.
