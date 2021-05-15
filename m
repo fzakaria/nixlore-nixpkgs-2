@@ -1,46 +1,27 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] electron_10: 10.4.5 -> 10.4.7
-Date: Sat, 15 May 2021 13:22:13 +0000
-Message-ID: <123109.patch.7593105e6a1c@nixpkgs.nixlore.dev>
-In-Reply-To: <123109@nixpkgs.nixlore.dev>
-References: <123109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydra-report.hs: small formatting changes
+Date: Sat, 15 May 2021 13:22:16 +0000
+Message-ID: <123069.rc632949099@nixpkgs.nixlore.dev>
+In-Reply-To: <123069.rc632908215@nixpkgs.nixlore.dev>
+References: <123069@nixpkgs.nixlore.dev> <123069.rc632908215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123109/commits/7593105e6a1cf843c48957ab4c881b0e52b031e4
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123069#discussion_r632949099
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/electron/electron/releases/tag/v10.4.6
-https://github.com/electron/electron/releases/tag/v10.4.7
-(cherry picked from commit f8fbfa538bcb8a8c187f4d60946cf8f0dc9dc6a7)
----
- pkgs/development/tools/electron/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+> diff --git a/maintainers/scripts/haskell/hydra-report.hs b/maintainers/scripts/haskell/hydra-report.hs
+> @@ -132,30 +130,104 @@ getBuildReports = runReq defaultHttpConfig do
+> [...]
+> -   pure $ hydraJobs & Map.mapMaybe (nonEmpty . mapMaybe (`Map.lookup` handlesMap) . Text.splitOn ", " . fromMaybe "" . maintainers)
+> -  where
+> -   get c p i e = readProcess c p i <&> \x -> either (error . (<> " Raw:'" <> take 1000 x <> "'") . (e <>)) Prelude.id . eitherDecodeStrict' . encodeUtf8 . Text.pack $ x
+> +   hydraJobs :: HydraJobs <-
+> +      readJSONProcess hydraEvalCommand hydraEvalParams "" "Failed to decode hydra-eval-jobs output: "
+> +   handlesMap :: EmailToGitHubHandles <-
+> +      readJSONProcess handlesCommand handlesParams handlesExpression "Failed to decode nix output for lookup of github handles: "
+> +   pure $ Map.mapMaybe (nonEmpty . mapMaybe (`Map.lookup` handlesMap) . Text.splitOn ", " . maintainers) hydraJobs
 
-diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
-index 0924c51fb308..a0cc56938397 100644
---- a/pkgs/development/tools/electron/default.nix
-+++ b/pkgs/development/tools/electron/default.nix
-@@ -81,13 +81,13 @@ rec {
-     headers = "0yx8mkrm15ha977hzh7g2sc5fab9sdvlk1bk3yxignhxrqqbw885";
-   };
- 
--  electron_10 = mkElectron "10.4.5" {
--    x86_64-linux = "d7f6203d09b4419262e985001d4c4f6c1fdfa3150eddb0708df9e124bebd0503";
--    x86_64-darwin = "e3ae7228010055b1d198d8dbaf0f34882d369d8caf76206a59f198301a3f3913";
--    i686-linux = "dd6abc0dc00d8f9d0e31c8f2bb70f7bbbaec58af4c446f8b493bbae9a9428e2f";
--    armv7l-linux = "86bc5f9d3dc94d19e847bf10ab22d98926b616d9febcbdceafd30e35b8f2b2db";
--    aarch64-linux = "655b36d68332131250f7496de0bb03a1e93f74bb5fc4b4286148855874673dcd";
--    headers = "1kfgww8wha86yw75k5yfq4mxvjlxgf1jmmzxy0p3hyr000kw26pk";
-+  electron_10 = mkElectron "10.4.7" {
-+    x86_64-linux = "e3ea75fcedce588c6b59cfa3a6e46ba67b789e14dc2e5b9dfe1ddf3f82b0f995";
-+    x86_64-darwin = "8f01e020563b7fce68dc2e3d4bbf419320d13b088e89eb64f9645e9d73ad88fb";
-+    i686-linux = "dd7fde9b3993538333ec701101554050b27d0b680196d0883ab563e8e696fc79";
-+    armv7l-linux = "56f11ed14f8a620650d31c21ebd095ce59ef4286c98276802b18f9cc85560ddd";
-+    aarch64-linux = "0550584518c8e98fe1113706c10fd7456ec519f7aa6867fbff17c8913327d758";
-+    headers = "01x6a0r2jawjpl09ixgzap3g0z6znj34hsnnhzanavkbds0ri4k6";
-   };
- 
-   electron_11 = mkElectron "11.4.7" {
+I see your point. But this had been a `Text` before and I specifically changed this because there were cases where this invariant did not hold. (I am not sure why and when exactly, but there was a case where a job had not maintainer field.) So I think being a bit lenient at this point is probably the more stable solution.
