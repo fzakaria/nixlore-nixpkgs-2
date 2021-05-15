@@ -1,40 +1,36 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gping: fix darwin build
-Date: Sat, 15 May 2021 21:03:26 +0000
-Message-ID: <123161.patch.a731c22f3f10@nixpkgs.nixlore.dev>
-In-Reply-To: <123161@nixpkgs.nixlore.dev>
-References: <123161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gptman: fix darwin build
+Date: Sat, 15 May 2021 21:07:28 +0000
+Message-ID: <123162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123161/commits/a731c22f3f10fdfbd753407de80a0750233809b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123162
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/gping/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/gping/default.nix b/pkgs/tools/networking/gping/default.nix
-index 33ea36da38a4..6b7e0e0b4e21 100644
---- a/pkgs/tools/networking/gping/default.nix
-+++ b/pkgs/tools/networking/gping/default.nix
-@@ -1,6 +1,8 @@
- { lib
-+, stdenv
- , rustPlatform
- , fetchFromGitHub
-+, libiconv
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -16,6 +18,8 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "sha256-2PxhtAqROgufVGGH7VtEJJU6Sa2OrGbbMVRUWYbAD0Q=";
- 
-+  buildInputs = lib.optional stdenv.isDarwin libiconv;
-+
-   meta = with lib; {
-     description = "Ping, but with a graph";
-     homepage = "https://github.com/orf/gping";
+ZHF: #122042
+cc @NixOS/nixos-release-managers
+
+Hydra failure: https://hydra.nixos.org/build/142156566/nixlog/1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123162
+base-commit: 5548ff174ca661d6585f8838a9d1c72003daf603
