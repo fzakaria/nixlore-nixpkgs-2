@@ -1,34 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "spencerpogo" <spencerpogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] nixos/tests: unbreak the tested job
-Date: Sat, 15 May 2021 18:51:59 +0000
-Message-ID: <123152.patch.c0097aa84adb@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] Merge pull request #129318 from fabaff/bump-usbredir
+Date: Sat, 15 May 2021 18:52:00 +0000
+Message-ID: <123152.patch.dc000ffa2163@nixpkgs.nixlore.dev>
 In-Reply-To: <123152@nixpkgs.nixlore.dev>
 References: <123152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152/commits/c0097aa84adb19a9e5d947487c118505faf98bc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152/commits/dc000ffa21636bb2d47ff275657f407c08d33987
 X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I expect it suffices that the channel only blocks on one firefox ESR
-test - the one for the default ESR.  I didn't want to have the
-information about the default in two places, so either of the tests will
-be evaluated twice (but to the same *.drv I hope).
----
- nixos/tests/all-tests.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index e94259d07cad..30c1c77c6c94 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -127,6 +127,7 @@ in
-   fcitx = handleTest ./fcitx {};
-   ferm = handleTest ./ferm.nix {};
-   firefox = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox; };
-+  firefox-esr    = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-esr; }; # used in `tested` job
-   firefox-esr-78 = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-esr-78; };
-   firefox-esr-91 = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-esr-91; };
-   firejail = handleTest ./firejail.nix {};
+[nixlore: commit dc000ffa21636bb2d47ff275657f407c08d33987 is a merge and has no patch of its own.]
