@@ -1,34 +1,49 @@
-From: "spencerpogo" <spencerpogo@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] stderred: init
-Date: Sat, 15 May 2021 18:51:51 +0000
-Message-ID: <123152@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.dbutils: 2.0.1 -> 2.0.2
+Date: Sat, 15 May 2021 18:51:52 +0000
+Message-ID: <123152.patch.a3df0491aadb@nixpkgs.nixlore.dev>
+In-Reply-To: <123152@nixpkgs.nixlore.dev>
+References: <123152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152/commits/a3df0491aadb30e64bd0cd727b6f8396beb9025f
 X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds the stderred package to nix.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-  - [ ] NixOS
-  - [ ] macOS
-  - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-  - ```LD_PRELOAD=`readlink result`/lib/libstderred.so python -c 'import sys;print("test",file=sys.stderr)'``` prints red text
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123152
-base-commit: 97abfb3349234c16a0c120c666758e631315a70e
+ pkgs/development/python-modules/dbutils/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dbutils/default.nix b/pkgs/development/python-modules/dbutils/default.nix
+index 294456cc85bd..fef630e86831 100644
+--- a/pkgs/development/python-modules/dbutils/default.nix
++++ b/pkgs/development/python-modules/dbutils/default.nix
+@@ -1,17 +1,23 @@
+-{ lib, buildPythonPackage, fetchPypi, pytestCheckHook }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++}:
+ 
+ buildPythonPackage rec {
+-  version = "2.0.1";
++  version = "2.0.2";
+   pname = "dbutils";
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "DBUtils";
+-    sha256 = "sha256-Vw590TbBMRb+74vKGGCeP2a4ZoqcPV8hCdh0TERE2GE=";
++    sha256 = "1cc8zyd4lapzf9ny6c2jf1vysphlhr19m8miyvw5spbyq4pxpnsf";
+   };
+ 
+   checkInputs = [ pytestCheckHook ];
+ 
++  pythonImportsCheck = [ "dbutils" ];
++
+   meta = with lib; {
+     description = "Database connections for multi-threaded environments";
+     homepage = "https://webwareforpython.github.io/DBUtils/";
