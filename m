@@ -1,35 +1,69 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pwntools: 4.3.1 -> 4.5.0
-Date: Sat, 15 May 2021 00:39:39 +0000
-Message-ID: <123055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.colored-traceback: init at 0.3.0
+Date: Sat, 15 May 2021 00:39:40 +0000
+Message-ID: <123055.patch.86b5e8c8d8aa@nixpkgs.nixlore.dev>
+In-Reply-To: <123055@nixpkgs.nixlore.dev>
+References: <123055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123055/commits/86b5e8c8d8aad78128fe57c71577e82fc4dc3b4b
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Pamplemousse <xav.maso@gmail.com>
-
-###### Motivation for this change
-
-Be up-to-date!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123055
-base-commit: 72948af15bf52f9111a42b3e9866b9c2d426ece9
+ .../colored-traceback/default.nix             | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/colored-traceback/default.nix
+
+diff --git a/pkgs/development/python-modules/colored-traceback/default.nix b/pkgs/development/python-modules/colored-traceback/default.nix
+new file mode 100644
+index 000000000000..35d1d5a896c2
+--- /dev/null
++++ b/pkgs/development/python-modules/colored-traceback/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pygments
++}:
++
++buildPythonPackage rec {
++  pname = "colored-traceback";
++  version = "0.3.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-bafOKx2oafa7VMkntBW5VyfEu22ahMRhXqd9mHKRGwU=";
++  };
++
++  buildInputs = [ pygments ];
++
++  # No setuptools tests for the package.
++  doCheck = false;
++
++  pythonImportsCheck = [ "colored_traceback" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/staticshock/colored-traceback.py";
++    description = "Automatically color Python's uncaught exception tracebacks";
++    license = licenses.isc;
++    maintainers = with maintainers; [ pamplemousse ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c11dcd085961..bdf12ac3e531 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1464,6 +1464,8 @@ in {
+ 
+   colored = callPackage ../development/python-modules/colored { };
+ 
++  colored-traceback = callPackage ../development/python-modules/colored-traceback { };
++
+   coloredlogs = callPackage ../development/python-modules/coloredlogs { };
+ 
+   colorful = callPackage ../development/python-modules/colorful { };
