@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dhall: Document language support in the Nixpkgs manual
-Date: Sat, 15 May 2021 12:23:46 +0000
-Message-ID: <123051.r660339790@nixpkgs.nixlore.dev>
-In-Reply-To: <123051@nixpkgs.nixlore.dev>
-References: <123051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtl_433: 20.11 -> 21.05
+Date: Sat, 15 May 2021 12:23:49 +0000
+Message-ID: <122780.r660339798@nixpkgs.nixlore.dev>
+In-Reply-To: <122780@nixpkgs.nixlore.dev>
+References: <122780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123051#pullrequestreview-660339790
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122780#pullrequestreview-660339798
+X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Reviewed-by: earldouglas <earldouglas@users.noreply.github.com>
