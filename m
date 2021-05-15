@@ -1,26 +1,15 @@
-From: "90-008" <90-008@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] godot: 3.2.2 -> 3.3.2
-Date: Sat, 15 May 2021 17:19:19 +0000
-Message-ID: <123126.rc632984525@nixpkgs.nixlore.dev>
-In-Reply-To: <123126.patch.d788ab3a1440@nixpkgs.nixlore.dev>
-References: <123126@nixpkgs.nixlore.dev> <123126.patch.d788ab3a1440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trash-cli: 0.21.4.18 -> 0.21.5.11
+Date: Sat, 15 May 2021 17:24:37 +0000
+Message-ID: <123141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123126#discussion_r632984525
-X-GitHub-Login: 90-008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123141
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
-> @@ -7,16 +7,17 @@ let
->    options = {
->      touch = libXi != null;
->      pulseaudio = false;
-> +    udev = false;
-
-Perhaps we could do
-```suggestion
-    udev = libudev != null;
-```
-like the `touch` option?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123141
+base-commit: 73e0dd4b291d961dd741c53c95b6c497b1c533d4
