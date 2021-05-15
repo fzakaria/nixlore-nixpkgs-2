@@ -1,37 +1,95 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] hylafaxplus: drop patch for POSIXLY_CORRECT
-Date: Sat, 15 May 2021 10:20:20 +0000
-Message-ID: <123084.patch.b5464b008f32@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/hylafax: use `lib.types.ints.positive`
+Date: Sat, 15 May 2021 10:20:21 +0000
+Message-ID: <123084.patch.449647daf50c@nixpkgs.nixlore.dev>
 In-Reply-To: <123084@nixpkgs.nixlore.dev>
 References: <123084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123084/commits/b5464b008f32699b0307a58ff7ce80de91bcfb5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123084/commits/449647daf50c0707e3e5fa6ae9e4c9523fb3dbb3
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure why this patch was needed,
-but it builds and works find without it now.
-Maybe this is connected with
-https://github.com/NixOS/nixpkgs/pull/30483
+I haven't realized earlier that there is
+already an option type for postive integers.
 ---
- pkgs/servers/hylafaxplus/post-patch.sh | 7 -------
- 1 file changed, 7 deletions(-)
+ .../services/networking/hylafax/options.nix       | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/servers/hylafaxplus/post-patch.sh b/pkgs/servers/hylafaxplus/post-patch.sh
-index 6ec5937147e2..43ee91d2f62c 100644
---- a/pkgs/servers/hylafaxplus/post-patch.sh
-+++ b/pkgs/servers/hylafaxplus/post-patch.sh
-@@ -1,10 +1,3 @@
--# `configure` (maybe others) set `POSIXLY_CORRECT`, which
--# breaks the gcc wrapper script of nixpkgs (maybe others).
--# We simply un-export `POSIXLY_CORRECT` after each export so
--# its effects don't apply within nixpkgs wrapper scripts.
--grep -rlF POSIXLY_CORRECT | xargs \
--  sed '/export *POSIXLY_CORRECT/a export -n POSIXLY_CORRECT' -i
--
- # Replace strange default value for the nobody account.
- if test -n "@maxuid@"
- then
+diff --git a/nixos/modules/services/networking/hylafax/options.nix b/nixos/modules/services/networking/hylafax/options.nix
+index 7f18c0d39ab4..74960e69b9ac 100644
+--- a/nixos/modules/services/networking/hylafax/options.nix
++++ b/nixos/modules/services/networking/hylafax/options.nix
+@@ -3,7 +3,7 @@
+ let
+ 
+   inherit (lib.options) literalExample mkEnableOption mkOption;
+-  inherit (lib.types) bool enum int lines attrsOf nullOr path str submodule;
++  inherit (lib.types) bool enum ints lines attrsOf nullOr path str submodule;
+   inherit (lib.modules) mkDefault mkIf mkMerge;
+ 
+   commonDescr = ''
+@@ -18,7 +18,6 @@ let
+   '';
+ 
+   str1 = lib.types.addCheck str (s: s!="");  # non-empty string
+-  int1 = lib.types.addCheck int (i: i>0);  # positive integer
+ 
+   configAttrType =
+     # Options in HylaFAX configuration files can be
+@@ -27,7 +26,7 @@ let
+     # This type definition resolves all
+     # those types into a list of strings.
+     let
+-      inherit (lib.types) attrsOf coercedTo listOf;
++      inherit (lib.types) attrsOf coercedTo int listOf;
+       innerType = coercedTo bool (x: if x then "Yes" else "No")
+         (coercedTo int (toString) str);
+     in
+@@ -290,7 +289,7 @@ in
+       '';
+     };
+     faxcron.infoDays = mkOption {
+-      type = int1;
++      type = ints.positive;
+       default = 30;
+       description = ''
+         Set the expiration time for data in the
+@@ -298,7 +297,7 @@ in
+       '';
+     };
+     faxcron.logDays = mkOption {
+-      type = int1;
++      type = ints.positive;
+       default = 30;
+       description = ''
+         Set the expiration time for
+@@ -306,7 +305,7 @@ in
+       '';
+     };
+     faxcron.rcvDays = mkOption {
+-      type = int1;
++      type = ints.positive;
+       default = 7;
+       description = ''
+         Set the expiration time for files in
+@@ -343,7 +342,7 @@ in
+       '';
+     };
+     faxqclean.doneqMinutes = mkOption {
+-      type = int1;
++      type = ints.positive;
+       default = 15;
+       example = literalExample "24*60";
+       description = ''
+@@ -353,7 +352,7 @@ in
+       '';
+     };
+     faxqclean.docqMinutes = mkOption {
+-      type = int1;
++      type = ints.positive;
+       default = 60;
+       example = literalExample "24*60";
+       description = ''
