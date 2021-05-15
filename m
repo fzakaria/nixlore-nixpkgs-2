@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.arrow: 1.0.3 -> 1.1.0
-Date: Sat, 15 May 2021 08:09:52 +0000
-Message-ID: <121481.c841620206@nixpkgs.nixlore.dev>
-In-Reply-To: <121481@nixpkgs.nixlore.dev>
-References: <121481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firebird: 2.5.7 -> 2.5.9, init 3.0.7, init 4.0.0-rc1
+Date: Sat, 15 May 2021 09:32:38 +0000
+Message-ID: <121546.rc632922271@nixpkgs.nixlore.dev>
+In-Reply-To: <121546.rc632889916@nixpkgs.nixlore.dev>
+References: <121546@nixpkgs.nixlore.dev> <121546.rc632889916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121481#issuecomment-841620206
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121546#discussion_r632922271
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxzi We have to wait with this until the next staging cycle begins (should have happened yesterday but will probably happen today). See https://discourse.nixos.org/t/21-05-release-schedule/12528.
+> diff --git a/pkgs/servers/firebird/default.nix b/pkgs/servers/firebird/default.nix
+> @@ -1,91 +1,87 @@
+> [...]
+> +    "--with-system-editline"
+> +    "--with-fblog=/var/log/firebird"
+> +    "--with-fbconf=/etc/firebird"
+> +    "--with-fbsecure-db=/var/db/firebird/system"
+> +    "--prefix=$out"
+> +  ] ++ (lib.optional superServer "--enable-superserver");
+>  
+> +  configurePhase = ''
+
+Thanks
