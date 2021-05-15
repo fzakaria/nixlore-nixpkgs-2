@@ -1,42 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] findomain: 4.3.0 -> 5.0.0
-Date: Sat, 15 May 2021 18:51:58 +0000
-Message-ID: <123152.patch.4abb57f19bcf@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] nixos/tests: unbreak the tested job
+Date: Sat, 15 May 2021 18:51:59 +0000
+Message-ID: <123152.patch.c0097aa84adb@nixpkgs.nixlore.dev>
 In-Reply-To: <123152@nixpkgs.nixlore.dev>
 References: <123152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152/commits/4abb57f19bcf2e58a9852c54501a4c6424e1f8da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152/commits/c0097aa84adb19a9e5d947487c118505faf98bc0
 X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I expect it suffices that the channel only blocks on one firefox ESR
+test - the one for the default ESR.  I didn't want to have the
+information about the default in two places, so either of the tests will
+be evaluated twice (but to the same *.drv I hope).
 ---
- pkgs/tools/networking/findomain/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/all-tests.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/networking/findomain/default.nix b/pkgs/tools/networking/findomain/default.nix
-index 018a210e4aa2..37499757e757 100644
---- a/pkgs/tools/networking/findomain/default.nix
-+++ b/pkgs/tools/networking/findomain/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "findomain";
--  version = "4.3.0";
-+  version = "5.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "Edu4rdSHL";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-UC70XmhAVf2a2QO9bkIRE5vEsWyIA0DudZfKraNffGY=";
-+    sha256 = "sha256-xuabmlpejQVN8pYCNa97aL2IJUAgV7zLXpkEIp9SZRI=";
-   };
- 
--  cargoSha256 = "sha256-Cdfh3smX6UjiG29L9hG22bOQQIjaNrv+okl153mIiso=";
-+  cargoSha256 = "sha256-hrgTWB5D0eKmfuR+lrMN4mx6yGomHe/jUJxw2uyrjHg=";
- 
-   nativeBuildInputs = [ installShellFiles perl ];
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv Security ];
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index e94259d07cad..30c1c77c6c94 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -127,6 +127,7 @@ in
+   fcitx = handleTest ./fcitx {};
+   ferm = handleTest ./ferm.nix {};
+   firefox = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox; };
++  firefox-esr    = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-esr; }; # used in `tested` job
+   firefox-esr-78 = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-esr-78; };
+   firefox-esr-91 = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-esr-91; };
+   firejail = handleTest ./firejail.nix {};
