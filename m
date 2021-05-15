@@ -1,15 +1,23 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccacheStdenv: prefer default extraConfig from ccacheWrapper
-Date: Mon, 10 May 2021 21:27:47 +0000
-Message-ID: <108594.c837373522@nixpkgs.nixlore.dev>
-In-Reply-To: <108594@nixpkgs.nixlore.dev>
-References: <108594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/gitea: add cache option
+Date: Sat, 15 May 2021 23:02:01 +0000
+Message-ID: <108848.c841736876@nixpkgs.nixlore.dev>
+In-Reply-To: <108848@nixpkgs.nixlore.dev>
+References: <108848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108594#issuecomment-837373522
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108848#issuecomment-841736876
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I keep accidentally pushing to this PR on each ccache update, so I will include this fix in the next update.
+Is it possible to declare a type in a way that it can be a submodule with contents either like `cache.redis`, `cache.memcached` or `cache.memory`? Something similar to
+
+```plain
+cache = mkOption {
+  type = myUnionType [ redisCache memcachedCache memory ];
+};
+```
+
+where the list elements are the possible submodules.
