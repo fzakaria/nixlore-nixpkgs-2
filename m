@@ -1,32 +1,47 @@
-From: "vulpes2" <vulpes2@users.noreply.github.com>
+From: "vulpes2" <software@sagacioussuricata.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hwdata: 0.344 -> 0.347
-Date: Sat, 15 May 2021 09:12:08 +0000
-Message-ID: <123079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hwdata: 0.344 -> 0.347
+Date: Sat, 15 May 2021 09:12:09 +0000
+Message-ID: <123079.patch.a33fcd3f21e4@nixpkgs.nixlore.dev>
+In-Reply-To: <123079@nixpkgs.nixlore.dev>
+References: <123079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123079/commits/a33fcd3f21e44a2ba3455a74bc96cf069469bf57
 X-GitHub-Login: vulpes2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-hwdata: 0.344 -> 0.347
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123079
-base-commit: 3d385c78942d59bd8a3ec3288b0c9b140aa77f64
+ pkgs/os-specific/linux/hwdata/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/hwdata/default.nix b/pkgs/os-specific/linux/hwdata/default.nix
+index bd52f37e62f8..f700bf035de8 100644
+--- a/pkgs/os-specific/linux/hwdata/default.nix
++++ b/pkgs/os-specific/linux/hwdata/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "hwdata";
+-  version = "0.344";
++  version = "0.347";
+ 
+   src = fetchFromGitHub {
+     owner = "vcrhonek";
+     repo = "hwdata";
+     rev = "v${version}";
+-    sha256 = "0rsnm94r814shr86jk6f2323i1n4p58inkgkx7362yz9k4a8ir7a";
++    sha256 = "19kmz25zq6qqs67ppqhws4mh3qf6zrp55cpyxyw36q95yjdcqp21";
+   };
+ 
+   preConfigure = "patchShebangs ./configure";
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+ 
+   outputHashMode = "recursive";
+   outputHashAlgo = "sha256";
+-  outputHash = "011lyldzskfb4sfn4i7qyyq3i4gaf1v9yfbc82889cabka0n4nfz";
++  outputHash = "0haaczd6pi9q2vdlvbwn7100sb87zsy64z94xhpbmlari4vzjmz0";
+ 
+   meta = {
+     homepage = "https://github.com/vcrhonek/hwdata";
