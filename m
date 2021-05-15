@@ -1,41 +1,29 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gonic: Fix build error
-Date: Sat, 15 May 2021 21:40:34 +0000
-Message-ID: <123167.patch.c4c147cd15ae@nixpkgs.nixlore.dev>
-In-Reply-To: <123167@nixpkgs.nixlore.dev>
-References: <123167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyobihai: init at 1.3.1
+Date: Sat, 15 May 2021 21:51:22 +0000
+Message-ID: <123166.c841730497@nixpkgs.nixlore.dev>
+In-Reply-To: <123166@nixpkgs.nixlore.dev>
+References: <123166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123167/commits/c4c147cd15ae61313a134cf9de311bece0555c26
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123166#issuecomment-841730497
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add missing zlib
+Result of `nixpkgs-review pr 123166` at 03809fde run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-ZHF: #122042
----
- pkgs/servers/gonic/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+  2 packages built successfully:
 
-diff --git a/pkgs/servers/gonic/default.nix b/pkgs/servers/gonic/default.nix
-index b807a1ff757d..4be2bdfb5b86 100644
---- a/pkgs/servers/gonic/default.nix
-+++ b/pkgs/servers/gonic/default.nix
-@@ -1,5 +1,6 @@
- { lib, buildGoModule, fetchFromGitHub
- , pkg-config, taglib, alsaLib
-+, zlib
- 
- # Disable on-the-fly transcoding,
- # removing the dependency on ffmpeg.
-@@ -20,7 +21,7 @@ buildGoModule rec {
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ taglib alsaLib ];
-+  buildInputs = [ taglib alsaLib zlib ];
-   vendorSha256 = "0inxlqxnkglz4j14jav8080718a80nqdcl866lkql8r6zcxb4fm9";
- 
-   # TODO(Profpatsch): write a test for transcoding support,
+- python38Packages.pyobihai
+- python39Packages.pyobihai
+
+--------
+
+Result of `nixpkgs-review pr 123166` at 03809fde run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.pyobihai
+- python39Packages.pyobihai
