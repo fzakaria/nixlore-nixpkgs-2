@@ -1,40 +1,32 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnucap: broken on darwin
-Date: Sat, 15 May 2021 20:43:42 +0000
-Message-ID: <123160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnucap: broken on darwin
+Date: Sat, 15 May 2021 20:43:43 +0000
+Message-ID: <123160.patch.5b22bb5db565@nixpkgs.nixlore.dev>
+In-Reply-To: <123160@nixpkgs.nixlore.dev>
+References: <123160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123160/commits/5b22bb5db565fb0fb787545c61dce4e0c4ed7650
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-
-Hydra failure: https://hydra.nixos.org/build/142043222/log
-
-I was trying to fix this, and this contains a partial fix of the build. However, the build relies on `LD_LIBRARY_PATH`, and I noticed the code does too. So my guess is this is not supported on Darwin.
-
-I'm not sure how to indicate `platforms.unix - platforms.darwin`, because that'd be ideal, I think.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Gnucap relies on LD_LIBRARY_PATH both in its build process and in code,
+which Darwin does not understand.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123160
-base-commit: e906410c9a6a8bcbad3ef8beeea963bad24afc0b
+ pkgs/applications/science/electronics/gnucap/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/science/electronics/gnucap/default.nix b/pkgs/applications/science/electronics/gnucap/default.nix
+index c51e5de93d64..0ec10f2444fd 100644
+--- a/pkgs/applications/science/electronics/gnucap/default.nix
++++ b/pkgs/applications/science/electronics/gnucap/default.nix
+@@ -21,6 +21,7 @@ It performs nonlinear dc and transient analyses, fourier analysis, and ac analys
+     changelog = "https://git.savannah.gnu.org/cgit/gnucap.git/plain/NEWS?h=v${version}";
+     license = licenses.gpl3Plus;
+     platforms = platforms.all;
++    broken = stdenv.isDarwin; # Relies on LD_LIBRARY_PATH
+     maintainers = [ maintainers.raboof ];
+   };
+ }
