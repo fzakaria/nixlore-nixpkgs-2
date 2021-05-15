@@ -1,15 +1,18 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marwaita: 9.1 -> 9.2
-Date: Sat, 15 May 2021 22:22:26 +0000
-Message-ID: <122739.closed.1621117346@nixpkgs.nixlore.dev>
-In-Reply-To: <122739@nixpkgs.nixlore.dev>
-References: <122739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
+Date: Sat, 15 May 2021 23:27:39 +0000
+Message-ID: <123046.r660394981@nixpkgs.nixlore.dev>
+In-Reply-To: <123046@nixpkgs.nixlore.dev>
+References: <123046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122739
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#pullrequestreview-660394981
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+@Flakebi, thanks for packaging paperless-ng!
+Here are [some more fixups](https://github.com/erikarvstedt/nixpkgs/commits/paperless-ea-2).
