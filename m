@@ -1,31 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing_exporter: init at 0.3.0
-Date: Sat, 15 May 2021 08:58:51 +0000
-Message-ID: <123070.rc632918821@nixpkgs.nixlore.dev>
-In-Reply-To: <123070.patch.c9502643c94b@nixpkgs.nixlore.dev>
-References: <123070@nixpkgs.nixlore.dev> <123070.patch.c9502643c94b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pharo-cog32: add missing dependency libnsl
+Date: Sat, 15 May 2021 09:05:52 +0000
+Message-ID: <123077.c841626799@nixpkgs.nixlore.dev>
+In-Reply-To: <123077@nixpkgs.nixlore.dev>
+References: <123077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123070#discussion_r632918821
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123077#issuecomment-841626799
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/syncthing_exporter/default.nix b/pkgs/applications/misc/syncthing_exporter/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  vendorSha256 = "sha256-JbrCgt5Tu65IZNqtz3OvIESwYO1p6cH1ohzkVc1pwTE=";
-> +
-> +  postInstallCheck = ''
-> +    $out/bin/syncthing_exporter --version > /dev/null
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Syncthing metrics exporter for prometheus";
+Result of `nixpkgs-review pr 123077` at e76b0c73 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[Prometheus](https://prometheus.io/) is using `Prometheus` not `prometheus`. We should respect their way of using the name.
+  3 packages built successfully:
 
-```suggestion
-    description = "Syncthing metrics exporter for Prometheus";
-```
+- pharo
+- pharo-cog32
+- pharo-launcher
