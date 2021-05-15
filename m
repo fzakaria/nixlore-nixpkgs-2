@@ -1,17 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
-Date: Sat, 15 May 2021 11:12:14 +0000
-Message-ID: <123046.c841641600@nixpkgs.nixlore.dev>
-In-Reply-To: <123046@nixpkgs.nixlore.dev>
-References: <123046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] neovide: init at ba42855
+Date: Sat, 15 May 2021 11:29:12 +0000
+Message-ID: <122998.c841643428@nixpkgs.nixlore.dev>
+In-Reply-To: <122998@nixpkgs.nixlore.dev>
+References: <122998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#issuecomment-841641600
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122998#issuecomment-841643428
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should add an assertion that paperless is not enabled when paperless-ng is.
-
-Good idea, I added an assertion if they both point to the same data directory.
+Thanks for the hint. I separated the skia dependencies.
