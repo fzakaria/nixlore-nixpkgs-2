@@ -1,15 +1,40 @@
-From: "spencerpogo" <spencerpogo@users.noreply.github.com>
+From: "veleth" <llathasa@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] Merge pull request #133276 from fabaff/bump-testfixtures
-Date: Sat, 15 May 2021 18:51:56 +0000
-Message-ID: <123152.patch.15e819930028@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] disfetch: change owner username (#133377)
+Date: Sat, 15 May 2021 18:51:57 +0000
+Message-ID: <123152.patch.fd5c6aada3c3@nixpkgs.nixlore.dev>
 In-Reply-To: <123152@nixpkgs.nixlore.dev>
 References: <123152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152/commits/15e819930028f42e05a67ca2df48543b423bcd05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123152/commits/fd5c6aada3c38e7410f130ebf8fb01ef00257cd7
 X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 15e819930028f42e05a67ca2df48543b423bcd05 is a merge and has no patch of its own.]
+---
+ pkgs/tools/misc/disfetch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/disfetch/default.nix b/pkgs/tools/misc/disfetch/default.nix
+index 8ad6ba00c8c4..1e6c466d8f39 100644
+--- a/pkgs/tools/misc/disfetch/default.nix
++++ b/pkgs/tools/misc/disfetch/default.nix
+@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
+   version = "2.9";
+ 
+   src = fetchFromGitHub {
+-    owner = "llathasa-veleth";
++    owner = "q60";
+     repo = "disfetch";
+     rev = version;
+     sha256 = "sha256-dmDDO1DcDMGWtQtIQncOjSc114tL5QH1Jaq1n4vAe5M=";
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Yet another *nix distro fetching program, but less complex";
+-    homepage = "https://github.com/llathasa-veleth/disfetch";
++    homepage = "https://github.com/q60/disfetch";
+     license = licenses.mit;
+     platforms = platforms.all;
+     maintainers = [ maintainers.vel ];
