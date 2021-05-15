@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sway: Update the module documentation
-Date: Sat, 15 May 2021 19:29:12 +0000
-Message-ID: <123149.merged.1621106952@nixpkgs.nixlore.dev>
-In-Reply-To: <123149@nixpkgs.nixlore.dev>
-References: <123149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio: 2021-04-22T15-44-28Z -> 2021-05-11T23-27-41Z
+Date: Sat, 15 May 2021 19:29:53 +0000
+Message-ID: <123130.merged.1621106993@nixpkgs.nixlore.dev>
+In-Reply-To: <123130@nixpkgs.nixlore.dev>
+References: <123130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123149
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123130
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc7fe8ff0c293883e22fecda692aaec9d1cddbb3.
+Merged into master as a7956baad86e928acb3c7bef45300dc81f04945f.
