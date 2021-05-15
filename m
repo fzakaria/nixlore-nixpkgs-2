@@ -1,16 +1,17 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Notifications and other popups are treated like "normal" windows on Plasma Wayland
-Date: Sat, 15 May 2021 10:15:50 +0000
-Message-ID: <118650.c841634937@nixpkgs.nixlore.dev>
-In-Reply-To: <118650@nixpkgs.nixlore.dev>
-References: <118650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: 4.3.2 -> 4.4
+Date: Sat, 15 May 2021 15:55:26 +0000
+Message-ID: <118990.c841683595@nixpkgs.nixlore.dev>
+In-Reply-To: <118990@nixpkgs.nixlore.dev>
+References: <118990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118650#issuecomment-841634937
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118990#issuecomment-841683595
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of note:Entire window class is `plasmashell-wrapped.org.kde.plasmashell` on Wayland, `plasmashell.plasmashell` on X
-SImilarly windows type is Normal window on Wayland, and apparently empty on X
+> I'm working with upstream on this, what SDK version are we building with?
+
+@vs49688: any outlooks for that? (the darwin build)
