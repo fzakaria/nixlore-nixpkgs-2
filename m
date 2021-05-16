@@ -1,24 +1,15 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "jnetod" <jnetod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-sdk: init at 5.21.4
-Date: Sun, 16 May 2021 20:58:07 +0000
-Message-ID: <123290.c841876639@nixpkgs.nixlore.dev>
-In-Reply-To: <123290@nixpkgs.nixlore.dev>
-References: <123290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s3ql: 3.3.2 -> 3.7.2
+Date: Sun, 16 May 2021 20:58:44 +0000
+Message-ID: <123183.c841876701@nixpkgs.nixlore.dev>
+In-Reply-To: <123183@nixpkgs.nixlore.dev>
+References: <123183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123290#issuecomment-841876639
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123183#issuecomment-841876701
+X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123290` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- libsForQt512.plasma-sdk
-- libsForQt514.plasma-sdk
-
-  1 package built:
-
-- plasma-sdk (libsForQt5.plasma-sdk)
+It failed on aarch64. Which filesystem `grahamc-aarch64-community-8` uses on `/tmp`?
