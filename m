@@ -1,15 +1,18 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-appservice-slack: 1.7.0 -> 1.8.0
-Date: Sun, 16 May 2021 08:08:02 +0000
-Message-ID: <121943.c841784206@nixpkgs.nixlore.dev>
-In-Reply-To: <121943@nixpkgs.nixlore.dev>
-References: <121943@nixpkgs.nixlore.dev>
+Subject: Re: 21.05 Feature Freeze
+Date: Sun, 16 May 2021 09:10:10 +0000
+Message-ID: <121972.c841790056@nixpkgs.nixlore.dev>
+In-Reply-To: <121972@nixpkgs.nixlore.dev>
+References: <121972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121943#issuecomment-841784206
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121972#issuecomment-841790056
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has been running flawlessly since this PR.
+I would like to get these ones in before the freeze:
+- #121708 - securely replace secrets in various modules
+- #121778 - various `keycloak` module fixes (security related and not) that would be good to have in its first stable release
+- #121145 - replace the broken `geoip-updater` module
