@@ -1,15 +1,68 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.0.11-9 -> 7.0.11-12
-Date: Sun, 16 May 2021 21:02:38 +0000
-Message-ID: <123225.c841877188@nixpkgs.nixlore.dev>
-In-Reply-To: <123225@nixpkgs.nixlore.dev>
-References: <123225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] superTuxKart: Build on Darwin
+Date: Sun, 16 May 2021 21:06:32 +0000
+Message-ID: <123289.c841877675@nixpkgs.nixlore.dev>
+In-Reply-To: <123289@nixpkgs.nixlore.dev>
+References: <123289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123225#issuecomment-841877188
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123289#issuecomment-841877675
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of this update was already done in 922271cc19bed6218015c9416a0a3d6062e86c07, so there's a merge conflict.
+Result of `nixpkgs-review pr 123289` at f2a29c1e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- angelscript
+- superTuxKart
+- wiiuse
+
+  1 suggestion:
+
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/interpreters/angelscript/default.nix:14:14:
+```
+   |
+14 |   inherit (s) name version;
+   |              ^
+```
+Near pkgs/development/interpreters/angelscript/default.nix:14:14:
+```
+   |
+14 |   inherit (s) name version;
+   |              ^
+```
+--------
+
+Result of `nixpkgs-review pr 123289` at f2a29c1e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- angelscript
+- superTuxKart
+- wiiuse
+
+  1 suggestion:
+
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/interpreters/angelscript/default.nix:14:14:
+```
+   |
+14 |   inherit (s) name version;
+   |              ^
+```
+Near pkgs/development/interpreters/angelscript/default.nix:14:14:
+```
+   |
+14 |   inherit (s) name version;
+   |              ^
+```
