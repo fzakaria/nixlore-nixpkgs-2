@@ -1,109 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.spacy_models: 2.3.0 -> 3.0.0
-Date: Sun, 16 May 2021 09:17:57 +0000
-Message-ID: <123208.c841790792@nixpkgs.nixlore.dev>
-In-Reply-To: <123208@nixpkgs.nixlore.dev>
-References: <123208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pika-backup: 0.2.3 -> 0.3.0
+Date: Sun, 16 May 2021 09:18:07 +0000
+Message-ID: <123214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123208#issuecomment-841790792
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123214
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123208` at 409533f7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  11 packages built successfully:
+###### Motivation for this change
+https://gitlab.gnome.org/World/pika-backup/-/tags/v0.3.0
 
-- python38Packages.dawg-python
-- python38Packages.pymorphy2
-- python38Packages.pymorphy2-dicts-ru
-- python38Packages.spacy-alignments
-- python38Packages.spacy-transformers
-- python38Packages.spacy_pkuseg
-- python39Packages.dawg-python
-- python39Packages.pymorphy2
-- python39Packages.pymorphy2-dicts-ru
-- python39Packages.spacy-alignments
-- python39Packages.spacy_pkuseg
+###### Things done
 
-  3 suggestions:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/pymorphy2/dicts-ru.nix:18:0:
-```
-   |
-18 |     description = "Russian dictionaries for pymorphy2";
-   | ^
-```
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/dawg-python/default.nix:19:0:
-```
-   |
-19 |     description = "Pure Python reader for DAWGs created by dawgdic C++ library or DAWG Python extension";
-   | ^
-```
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/pymorphy2/default.nix:30:0:
-```
-   |
-30 |     description = "Morphological analyzer/inflection engine for Russian and Ukrainian";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 123208` at 409533f7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- python38Packages.spacy-transformers
-
-  10 packages built successfully:
-
-- python38Packages.dawg-python
-- python38Packages.pymorphy2
-- python38Packages.pymorphy2-dicts-ru
-- python38Packages.spacy-alignments
-- python38Packages.spacy_pkuseg
-- python39Packages.dawg-python
-- python39Packages.pymorphy2
-- python39Packages.pymorphy2-dicts-ru
-- python39Packages.spacy-alignments
-- python39Packages.spacy_pkuseg
-
-  3 suggestions:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/pymorphy2/dicts-ru.nix:18:0:
-```
-   |
-18 |     description = "Russian dictionaries for pymorphy2";
-   | ^
-```
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/pymorphy2/default.nix:30:0:
-```
-   |
-30 |     description = "Morphological analyzer/inflection engine for Russian and Ukrainian";
-   | ^
-```
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/dawg-python/default.nix:19:0:
-```
-   |
-19 |     description = "Pure Python reader for DAWGs created by dawgdic C++ library or DAWG Python extension";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123214
+base-commit: 89f90fda19e1da898703c72e76aa6127d3a4a3d5
