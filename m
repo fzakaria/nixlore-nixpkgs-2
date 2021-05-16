@@ -1,17 +1,15 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: support user and group options
-Date: Sun, 16 May 2021 20:35:34 +0000
-Message-ID: <122647.c841873934@nixpkgs.nixlore.dev>
-In-Reply-To: <122647@nixpkgs.nixlore.dev>
-References: <122647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nixos/dokuwiki: caddy support
+Date: Sun, 16 May 2021 20:36:24 +0000
+Message-ID: <122883.c841874043@nixpkgs.nixlore.dev>
+In-Reply-To: <122883@nixpkgs.nixlore.dev>
+References: <122883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122647#issuecomment-841873934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883#issuecomment-841874043
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @onny looks good to merge. Can you please squash?
-
-done :)
+Oh I have to add, this pull request depends on https://github.com/NixOS/nixpkgs/pull/122647 , but hope it will be merged soon :)
