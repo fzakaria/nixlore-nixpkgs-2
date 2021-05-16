@@ -1,106 +1,18 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] poezio: fix build
-Date: Sun, 16 May 2021 14:59:53 +0000
-Message-ID: <123251.patch.acc178b2df44@nixpkgs.nixlore.dev>
-In-Reply-To: <123251@nixpkgs.nixlore.dev>
-References: <123251@nixpkgs.nixlore.dev>
+Subject: Re: river isn't reproducible, and possibly everything that uses zig
+Date: Sun, 16 May 2021 15:03:03 +0000
+Message-ID: <123187.c841829471@nixpkgs.nixlore.dev>
+In-Reply-To: <123187@nixpkgs.nixlore.dev>
+References: <123187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123251/commits/acc178b2df441d5cf92c7cf023efeaf7d7c3e1f4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123187#issuecomment-841829471
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/poezio/default.nix     | 77 +++++++++++++------
- 1 file changed, 53 insertions(+), 24 deletions(-)
+> Zig takes everything from host e.g libc, ABI, cpu architecture so building it on user's hardware will use those attributes according to their hardware, ABI and libc.
 
-diff --git a/pkgs/applications/networking/instant-messengers/poezio/default.nix b/pkgs/applications/networking/instant-messengers/poezio/default.nix
-index df6e675fecb6..bd8c492ff28f 100644
---- a/pkgs/applications/networking/instant-messengers/poezio/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/poezio/default.nix
-@@ -1,30 +1,59 @@
--{ lib, buildPythonApplication, fetchFromGitHub, pythonOlder
--, pytest, aiodns, slixmpp, pyinotify, potr, mpd2, cffi, pkg-config, setuptools }:
-+{ lib
-+, aiodns
-+, buildPythonApplication
-+, cffi
-+, fetchFromGitHub
-+, mpd2
-+, pkg-config
-+, potr
-+, pyasn1
-+, pyasn1-modules
-+, pyinotify
-+, pytestCheckHook
-+, pythonOlder
-+, setuptools
-+, slixmpp
-+, typing-extensions
-+}:
-+
- buildPythonApplication rec {
--    pname = "poezio";
--    version = "0.13.1";
-+  pname = "poezio";
-+  version = "0.13.1";
-+  disabled = pythonOlder "3.4";
- 
--    disabled = pythonOlder "3.4";
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "041y61pcbdb86s04qwp8s1g6bp84yskc7vdizwpi2hz18y01x5fy";
-+  };
- 
--    checkInputs = [ pytest ];
--    propagatedBuildInputs = [ aiodns slixmpp pyinotify potr mpd2 cffi setuptools ];
--    nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
- 
--    src = fetchFromGitHub {
--      owner = pname;
--      repo = pname;
--      rev = "v${version}";
--      sha256 = "041y61pcbdb86s04qwp8s1g6bp84yskc7vdizwpi2hz18y01x5fy";
--    };
-+  propagatedBuildInputs = [
-+    aiodns
-+    cffi
-+    mpd2
-+    potr
-+    pyasn1
-+    pyasn1-modules
-+    pyinotify
-+    setuptools
-+    slixmpp
-+  ] ++ lib.optionals (pythonOlder "3.7") [
-+    typing-extensions
-+  ];
- 
--    checkPhase = ''
--      pytest
--    '';
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
--    meta = with lib; {
--      description = "Free console XMPP client";
--      homepage = "https://poez.io";
--      license = licenses.mit;
--      maintainers = [ maintainers.lsix ];
--    };
--  }
-+  meta = with lib; {
-+    description = "Free console XMPP client";
-+    homepage = "https://poez.io";
-+    license = licenses.zlib;
-+    maintainers = [ maintainers.lsix ];
-+  };
-+}
+This is exactly what the creator of the issue is pointing at as a problem, and the only good solution (at least in the Nix way) is to make all programs compiled with Zig target baseline x86_64 (or ultimately whichever features the Nixpkgs pipeline allows in C/C++ derivations)
+The idea of packaging with Nix is not just "being able to compile and done" but rather being able to compile deterministically.
