@@ -1,27 +1,15 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hydra-report.hs: small formatting changes
-Date: Sun, 16 May 2021 01:45:31 +0000
-Message-ID: <123069.rc633027660@nixpkgs.nixlore.dev>
-In-Reply-To: <123069.rc632908215@nixpkgs.nixlore.dev>
-References: <123069@nixpkgs.nixlore.dev> <123069.rc632908215@nixpkgs.nixlore.dev>
+Date: Sun, 16 May 2021 01:45:40 +0000
+Message-ID: <123069.merged.1621129540@nixpkgs.nixlore.dev>
+In-Reply-To: <123069@nixpkgs.nixlore.dev>
+References: <123069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123069#discussion_r633027660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123069
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/hydra-report.hs b/maintainers/scripts/haskell/hydra-report.hs
-> @@ -132,30 +130,104 @@ getBuildReports = runReq defaultHttpConfig do
-> [...]
-> -   pure $ hydraJobs & Map.mapMaybe (nonEmpty . mapMaybe (`Map.lookup` handlesMap) . Text.splitOn ", " . fromMaybe "" . maintainers)
-> -  where
-> -   get c p i e = readProcess c p i <&> \x -> either (error . (<> " Raw:'" <> take 1000 x <> "'") . (e <>)) Prelude.id . eitherDecodeStrict' . encodeUtf8 . Text.pack $ x
-> +   hydraJobs :: HydraJobs <-
-> +      readJSONProcess hydraEvalCommand hydraEvalParams "" "Failed to decode hydra-eval-jobs output: "
-> +   handlesMap :: EmailToGitHubHandles <-
-> +      readJSONProcess handlesCommand handlesParams handlesExpression "Failed to decode nix output for lookup of github handles: "
-> +   pure $ Map.mapMaybe (nonEmpty . mapMaybe (`Map.lookup` handlesMap) . Text.splitOn ", " . maintainers) hydraJobs
-
-I made this change in 4ac4ced and confirmed the script still runs, so I'll go ahead and merge this in.
+Merged into haskell-updates as e6c742aeb9ed9bb23857cce1c1ca259bee2231a3.
