@@ -1,50 +1,40 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer: 2021.502.0 -> 2021.515.0
-Date: Sun, 16 May 2021 20:02:54 +0000
-Message-ID: <123275.c841869857@nixpkgs.nixlore.dev>
-In-Reply-To: <123275@nixpkgs.nixlore.dev>
-References: <123275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] python3Packages.websockets: 8.1 -> 9.1
+Date: Sun, 16 May 2021 20:05:47 +0000
+Message-ID: <123283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123275#issuecomment-841869857
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123283
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123275` at cf1db581 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 9.1
 
-  1 package built successfully:
+Version 9.1 fixes a security issue introduced in version 8.0.
 
-- osu-lazer
+Change log:
+- https://websockets.readthedocs.io/en/stable/changelog.html#id2
+- https://websockets.readthedocs.io/en/stable/changelog.html#id3
+- https://websockets.readthedocs.io/en/stable/changelog.html#id4
+- https://websockets.readthedocs.io/en/stable/changelog.html#id5
 
-  3 suggestions:
+###### Things done
 
-- warning: unused-argument
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Unused argument: `alsaPlugins`.
-Near pkgs/games/osu-lazer/default.nix:3:48:
-```
-  |
-3 | , ffmpeg_4, alsaLib, SDL2, lttng-ust, numactl, alsaPlugins
-  |                                                ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/games/osu-lazer/default.nix:28:15:
-```
-   |
-28 |   patches = [ ./bypass-tamper-detection.patch ];
-   |               ^
-```
-- warning: fixup-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/fixup-phase.md>
-
-`fixupPhase` should not be overridden, use `postFixup` instead.
-
-Near pkgs/games/osu-lazer/default.nix:103:3:
-```
-    |
-103 |   fixupPhase = ''
-    |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123283
+base-commit: d7d0a67765b7aac64806200fdd1a647649e6990a
