@@ -1,25 +1,26 @@
-From: "bergkvist" <bergkvist@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MacOS: Python shebang issue
-Date: Sun, 16 May 2021 07:11:03 +0000
-Message-ID: <123067.c841779307@nixpkgs.nixlore.dev>
-In-Reply-To: <123067@nixpkgs.nixlore.dev>
-References: <123067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dduper: init at v0.04
+Date: Sun, 16 May 2021 07:29:39 +0000
+Message-ID: <123089.rc633055514@nixpkgs.nixlore.dev>
+In-Reply-To: <123089.patch.ec2c8dfc2bd0@nixpkgs.nixlore.dev>
+References: <123089@nixpkgs.nixlore.dev> <123089.patch.ec2c8dfc2bd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123067#issuecomment-841779307
-X-GitHub-Login: bergkvist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123089#discussion_r633055514
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So turns out (from looking at pip source code) that we can put double quotes at the start/end of NIX_PYTHONEXECUTABLE, to make it slightly more explicit:
-```sh
-[nix-shell]$ cat $(which pip)
+> diff --git a/pkgs/tools/filesystems/dduper/default.nix b/pkgs/tools/filesystems/dduper/default.nix
+> @@ -0,0 +1,47 @@
+> +{ lib, stdenv, fetchFromGitHub, btrfs-progs, python3 }:
+> +
+> +let
+> +  btrfsProgsPatched = btrfs-progs.overrideAttrs (oldAttrs: {
+> +    version = "5.9";
+> +    patches =
+> +      [ ./0001-Print-csum-for-a-given-file-on-stdout.patch
 
-#! /nix/store/jdi2v7ir1sr6vp7pc5x0nhb6lpcmg6xg-bash-4.4-p23/bin/bash -e
-export NIX_PYTHONPREFIX='/nix/store/qpqw3macz4iv66a0rxvlajpnifhxxw4c-python3-3.9.2-env'
-export NIX_PYTHONEXECUTABLE='"/nix/store/jdi2v7ir1sr6vp7pc5x0nhb6lpcmg6xg-bash-4.4-p23/bin/bash" "/nix/store/qpqw3macz4iv66a0rxvlajpnifhxxw4c-python3-3.9.2-env/bin/python3.9"'
-export NIX_PYTHONPATH='/nix/store/qpqw3macz4iv66a0rxvlajpnifhxxw4c-python3-3.9.2-env/lib/python3.9/site-packages'
-export PYTHONNOUSERSITE='true'
-exec "/nix/store/vr4yqqmx0s999xspgprnw7r3d1609hac-python3.9-pip-21.0.1/bin/pip"  "$@"
-```
+can you fetch this patch with fetchpatch?
+Or alternatively, explain in a comment how you obtained it?
