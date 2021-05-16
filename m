@@ -1,32 +1,38 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagemagick6: 6.9.12.8 -> 6.9.12-12
-Date: Sun, 16 May 2021 11:23:20 +0000
-Message-ID: <123227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick6: 6.9.12.8 -> 6.9.12-12
+Date: Sun, 16 May 2021 11:23:21 +0000
+Message-ID: <123227.patch.f1d61e1b4bc3@nixpkgs.nixlore.dev>
+In-Reply-To: <123227@nixpkgs.nixlore.dev>
+References: <123227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123227/commits/f1d61e1b4bc38ff1b2434fc94884b28476c62436
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123227
-base-commit: 7a1fbc38a4b538450ac0d42aec8a3e513b4d723e
+ pkgs/applications/graphics/ImageMagick/6.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/6.x.nix b/pkgs/applications/graphics/ImageMagick/6.x.nix
+index d6e97c5d682f..cafad76c273c 100644
+--- a/pkgs/applications/graphics/ImageMagick/6.x.nix
++++ b/pkgs/applications/graphics/ImageMagick/6.x.nix
+@@ -16,13 +16,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "imagemagick";
+-  version = "6.9.12-8";
++  version = "6.9.12-12";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick6";
+     rev = version;
+-    sha256 = "sha256-ZFCmoZOdZ3jbM5S90zBNiMGJKFylMLO0r3DB25wu3MM=";
++    sha256 = "sha256-yqMYuayQjPlTqi3+CtwP5CdsAGud/fHR0I2LwUPIq00=";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
