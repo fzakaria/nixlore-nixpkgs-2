@@ -1,27 +1,15 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/acme: harden systemd units
-Date: Sun, 16 May 2021 16:55:33 +0000
-Message-ID: <123258.rc633112957@nixpkgs.nixlore.dev>
-In-Reply-To: <123258.rc633111144@nixpkgs.nixlore.dev>
-References: <123258@nixpkgs.nixlore.dev> <123258.rc633111144@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos-rebuild:_Don=E2=80=99t_reset_the_experime?= =?utf-8?q?ntal_features?=
+Date: Sun, 16 May 2021 16:56:00 +0000
+Message-ID: <123246.c841844209@nixpkgs.nixlore.dev>
+In-Reply-To: <123246@nixpkgs.nixlore.dev>
+References: <123246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123258#discussion_r633112957
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123246#issuecomment-841844209
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -21,15 +21,41 @@ let
-> [...]
-> -      ProtectSystem = "full";
-> -      PrivateTmp = true;
-> -
-> -      WorkingDirectory = "/tmp";
-> +    Type = "oneshot";
-> +    User = "acme";
-> +    Group = mkDefault "acme";
-> +    UMask = 0022;
-
-Ah also #106603 which I almost forgot about!
+does `--extra-X` append to `--X` ? if yes LGTM
