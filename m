@@ -1,31 +1,37 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pyqt4: 4.12 -> 4.12.3
-Date: Sun, 16 May 2021 17:51:04 +0000
-Message-ID: <123263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyqt4: 4.12 -> 4.12.3
+Date: Sun, 16 May 2021 17:51:05 +0000
+Message-ID: <123263.patch.fe93438d3aee@nixpkgs.nixlore.dev>
+In-Reply-To: <123263@nixpkgs.nixlore.dev>
+References: <123263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123263/commits/fe93438d3aee77e20ef4560abadcd5e2cdd9ff82
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123263
-base-commit: 02ca98ea1408f85a4e1c91384508dcc159d19916
+ pkgs/development/python-modules/pyqt/4.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyqt/4.x.nix b/pkgs/development/python-modules/pyqt/4.x.nix
+index 27616d69d3ee..2652b5eb00b3 100644
+--- a/pkgs/development/python-modules/pyqt/4.x.nix
++++ b/pkgs/development/python-modules/pyqt/4.x.nix
+@@ -2,12 +2,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "PyQt-x11-gpl";
+-  version = "4.12";
++  version = "4.12.3";
+   format = "other";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/pyqt/PyQt4_gpl_x11-${version}.tar.gz";
+-    sha256 = "1nw8r88a5g2d550yvklawlvns8gd5slw53yy688kxnsa65aln79w";
++    sha256 = "0wnlasg62rm5d39nq1yw4namcx2ivxgzl93r5f2vb9s0yaz5l3x0";
+   };
+ 
+   postPatch = ''
