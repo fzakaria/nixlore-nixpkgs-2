@@ -1,28 +1,28 @@
 From: =?utf-8?q?Albin_Otterh=C3=A4ll?= <dev@a12l.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] durden: init at 0.6.1+unstable=2021-06-25
-Date: Sun, 16 May 2021 20:29:47 +0000
-Message-ID: <123287.patch.090000c06422@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pipeworld: init at 0.0.0+unstable=2021-05-27
+Date: Sun, 16 May 2021 20:29:48 +0000
+Message-ID: <123287.patch.97f534609018@nixpkgs.nixlore.dev>
 In-Reply-To: <123287@nixpkgs.nixlore.dev>
 References: <123287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123287/commits/090000c0642293b2e5ea3783a548080eb0b3f530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123287/commits/97f534609018b022ceaf11eb9939f9950194ceb2
 X-GitHub-Login: a12l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/durden/default.nix | 74 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 +
+ .../window-managers/pipeworld/default.nix     | 74 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
  2 files changed, 76 insertions(+)
- create mode 100644 pkgs/desktops/durden/default.nix
+ create mode 100644 pkgs/applications/window-managers/pipeworld/default.nix
 
-diff --git a/pkgs/desktops/durden/default.nix b/pkgs/desktops/durden/default.nix
+diff --git a/pkgs/applications/window-managers/pipeworld/default.nix b/pkgs/applications/window-managers/pipeworld/default.nix
 new file mode 100644
-index 000000000000..a17cebb5b015
+index 000000000000..8aa9324cdad0
 --- /dev/null
-+++ b/pkgs/desktops/durden/default.nix
++++ b/pkgs/applications/window-managers/pipeworld/default.nix
 @@ -0,0 +1,74 @@
 +{ stdenv
 +, lib
@@ -38,14 +38,14 @@ index 000000000000..a17cebb5b015
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "durden";
-+  version = "0.6.1+unstable=2021-06-25";
++  pname = "pipeworld";
++  version = "0.0.0+unstable=2021-05-27";
 +
 +  src = fetchFromGitHub {
 +    owner = "letoram";
 +    repo = pname;
-+    rev = "fb618fccc57a68b6ce933b4df5822acd1965d591";
-+    sha256 = "sha256-PovI837Xca4wV0g0s4tYUMFGVUDf+f8HcdvM1+0aDxk=";
++    rev = "c26df9ca0225ce2fd4f89e7ec59d4ab1f94a4c2e";
++    sha256 = "sha256-RkDAbM1q4o61RGPLPLXHLvbvClp+bfjodlWgUGoODzA=";
 +  };
 +
 +  buildInputs = [
@@ -61,9 +61,9 @@ index 000000000000..a17cebb5b015
 +
 +  desktopItem = makeDesktopItem {
 +    name = pname;
-+    desktopName = "Durden";
++    desktopName = "Pipeworld";
 +    exec = pname;
-+    comment = "Desktop environment for Arcan";
++    comment = "Zooming-Tiling window manager for Arcan";
 +    type = "Application";
 +    terminal = "false";
 +  };
@@ -74,7 +74,7 @@ index 000000000000..a17cebb5b015
 +    mkdir --parents $out/bin $out/share/${pname}
 +
 +    # Copy appl's source
-+    cp --recursive ./durden/* $out/share/${pname}/
++    cp --recursive ./pipeworld/* $out/share/${pname}/
 +
 +    # Add command
 +    echo "#!${runtimeShell}
@@ -90,24 +90,24 @@ index 000000000000..a17cebb5b015
 +  '';
 +
 +  meta = with lib; {
-+    description = "A desktop environment for the Arcan Display Server";
-+    homepage = "https://github.com/letoram/durden";
-+    changelog = "https://github.com/letoram/durden/releases/tag/${version}";
++    description = "A dataflow programming and desktop environment";
++    homepage = "https://github.com/letoram/pipeworld";
++    changelog = "https://github.com/letoram/pipeworld/releases/tag/${version}";
 +    license = licenses.bsd3;
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ a12l ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a21ceee56477..fb498423785d 100644
+index fb498423785d..e58e52baaaff 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -28671,6 +28671,8 @@ in
+@@ -7935,6 +7935,8 @@ in
  
-   duckmarines = callPackage ../games/duckmarines { love = love_0_10; };
+   pirate-get = callPackage ../tools/networking/pirate-get { };
  
-+  durden = callPackage ../desktops/durden { };
++  pipeworld = callPackage ../applications/window-managers/pipeworld { };
 +
-   dwarf-fortress-packages = recurseIntoAttrs (callPackage ../games/dwarf-fortress { });
+   pipr = callPackage ../applications/misc/pipr { };
  
-   dwarf-fortress = dwarf-fortress-packages.dwarf-fortress;
+   pipreqs = callPackage ../tools/misc/pipreqs { };
