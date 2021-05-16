@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glib: 2.68.1 -> 2.68.2
-Date: Sun, 16 May 2021 14:26:57 +0000
-Message-ID: <123247.patch.acb2ce9e7331@nixpkgs.nixlore.dev>
-In-Reply-To: <123247@nixpkgs.nixlore.dev>
-References: <123247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.Nikola: fix build
+Date: Sun, 16 May 2021 14:27:37 +0000
+Message-ID: <123245.c841824872@nixpkgs.nixlore.dev>
+In-Reply-To: <123245@nixpkgs.nixlore.dev>
+References: <123245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123247/commits/acb2ce9e73313064e06d8d470ade8fe7ac2974a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123245#issuecomment-841824872
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 123245` at abfd043b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 170cddf3100c..8a9150ac6386 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -45,11 +45,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "glib";
--  version = "2.68.1";
-+  version = "2.68.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-JBZUuWvTa4iqoSgU78SEO1eOVdR0QBA3J5Waw0aUQzM=";
-+    sha256 = "sha256-7Md5ipzANOq9/X8kbm3UYc2/EXX8wumGfMfae3MJ4Ps=";
-   };
- 
-   patches = optionals stdenv.isDarwin [
+  4 packages built successfully:
+
+- python38Packages.Nikola
+- python38Packages.hsluv
+- python39Packages.Nikola
+- python39Packages.hsluv
+
+--------
+
+Result of `nixpkgs-review pr 123245` at abfd043b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- python38Packages.Nikola
+- python38Packages.hsluv
+- python39Packages.Nikola
+- python39Packages.hsluv
