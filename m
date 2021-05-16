@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashcat: 6.1.1 -> 6.2.1
-Date: Sun, 16 May 2021 20:50:14 +0000
-Message-ID: <123256.merged.1621198214@nixpkgs.nixlore.dev>
-In-Reply-To: <123256@nixpkgs.nixlore.dev>
-References: <123256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: 2021.04.26 -> 2021.05.16
+Date: Sun, 16 May 2021 20:50:57 +0000
+Message-ID: <123284.merged.1621198257@nixpkgs.nixlore.dev>
+In-Reply-To: <123284@nixpkgs.nixlore.dev>
+References: <123284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123256
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123284
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06741b34d8d7a2805e07d23b6f201b8f1a6e63a7.
+Merged into master as 1e85864c6f7afe8ba44ee0cde0ad29f9ab80c137.
