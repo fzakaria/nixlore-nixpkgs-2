@@ -1,33 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.Nikola: fix build
-Date: Sun, 16 May 2021 14:27:37 +0000
-Message-ID: <123245.c841824872@nixpkgs.nixlore.dev>
-In-Reply-To: <123245@nixpkgs.nixlore.dev>
-References: <123245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.119 -> 0.0.121
+Date: Sun, 16 May 2021 14:30:08 +0000
+Message-ID: <123237.c841825227@nixpkgs.nixlore.dev>
+In-Reply-To: <123237@nixpkgs.nixlore.dev>
+References: <123237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123245#issuecomment-841824872
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123237#issuecomment-841825227
+X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123245` at abfd043b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built successfully:
-
-- python38Packages.Nikola
-- python38Packages.hsluv
-- python39Packages.Nikola
-- python39Packages.hsluv
-
---------
-
-Result of `nixpkgs-review pr 123245` at abfd043b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built successfully:
-
-- python38Packages.Nikola
-- python38Packages.hsluv
-- python39Packages.Nikola
-- python39Packages.hsluv
+Going to close this as the commit message is wrong and it's a duplicate, reviewing the PR that's already open
