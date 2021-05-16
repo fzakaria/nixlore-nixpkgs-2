@@ -1,15 +1,23 @@
-From: "heavyrain266" <heavyrain266@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: river isn't reproducible, and possibly everything that uses zig
-Date: Sun, 16 May 2021 11:13:25 +0000
-Message-ID: <123187.c841802730@nixpkgs.nixlore.dev>
-In-Reply-To: <123187@nixpkgs.nixlore.dev>
-References: <123187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heimdall-gui: fix darwin build
+Date: Sun, 16 May 2021 11:15:49 +0000
+Message-ID: <123215.rc633078479@nixpkgs.nixlore.dev>
+In-Reply-To: <123215.patch.9a3a359e1b38@nixpkgs.nixlore.dev>
+References: <123215@nixpkgs.nixlore.dev> <123215.patch.9a3a359e1b38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123187#issuecomment-841802730
-X-GitHub-Login: heavyrain266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123215#discussion_r633078479
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So one person on NixOS discord server suggested one simple solution. To eleminate problems like this, user will build river on own hardware, this will prevent problems like this to happen as pointed above Zig takes everything from host e.g libc, ABI, cpu architecture so building it on user's hardware will use those attrinutes according to their hardware, ABI amd libc. Building river doesn't take more then 20s at least on my old 2 core CPU and I don't think bulding it locally is big problem
+> diff --git a/pkgs/tools/misc/heimdall/default.nix b/pkgs/tools/misc/heimdall/default.nix
+> @@ -1,5 +1,5 @@
+>  { lib, stdenv, mkDerivation, fetchFromGitHub, cmake, zlib, libusb1
+> -, enableGUI ? false, qtbase ? null
+> +, enableGUI ? false, qtbase ? null, wrapQtAppsHook ? null
+
+```suggestion
+, enableGUI ? false, qtbase, wrapQtAppsHook
+```
