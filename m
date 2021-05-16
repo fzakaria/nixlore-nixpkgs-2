@@ -1,55 +1,36 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] kinfocenter: clean up 80-column violations
-Date: Sun, 16 May 2021 19:37:08 +0000
-Message-ID: <123279.patch.08c61d45c522@nixpkgs.nixlore.dev>
-In-Reply-To: <123279@nixpkgs.nixlore.dev>
-References: <123279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] krapslog: fix darwin build
+Date: Sun, 16 May 2021 19:37:12 +0000
+Message-ID: <123280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/08c61d45c52247db1dda8c5f2cf231086127efb2
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123280
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/plasma-5/kinfocenter.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/plasma-5/kinfocenter.nix b/pkgs/desktops/plasma-5/kinfocenter.nix
-index 14bd3ffc34fe..e9b9f5148164 100644
---- a/pkgs/desktops/plasma-5/kinfocenter.nix
-+++ b/pkgs/desktops/plasma-5/kinfocenter.nix
-@@ -3,9 +3,9 @@
-   extra-cmake-modules, kdoctools,
-   qtbase,
-   kcmutils, kcompletion, kconfig, kconfigwidgets, kcoreaddons, kdbusaddons,
--  kdeclarative, ki18n, kiconthemes, kio, kirigami2, kpackage,
--  kservice, kwayland, kwidgetsaddons, kxmlgui, libraw1394, libGLU, pciutils,
--  solid, systemsettings
-+  kdeclarative, ki18n, kiconthemes, kio, kirigami2, kpackage, kservice,
-+  kwayland, kwidgetsaddons, kxmlgui, solid, systemsettings,
-+  libraw1394, libGLU, pciutils,
- }:
- 
- mkDerivation {
-@@ -13,12 +13,15 @@ mkDerivation {
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
-     kcmutils kcompletion kconfig kconfigwidgets kcoreaddons kdbusaddons
--    kdeclarative ki18n kiconthemes kio kirigami2 kpackage
--    kservice kwayland kwidgetsaddons kxmlgui libraw1394 libGLU pciutils solid systemsettings
-+    kdeclarative ki18n kiconthemes kio kirigami2 kpackage kservice kwayland
-+    kwidgetsaddons kxmlgui solid systemsettings
-+
-+    libraw1394 libGLU pciutils
-   ];
-   preFixup = ''
--    # fix wrong symlink of infocenter pointing to a 'systemsettings5' binary in the same directory,
--    # while it is actually located in a completely different store path
-+    # fix wrong symlink of infocenter pointing to a 'systemsettings5' binary in
-+    # the same directory, while it is actually located in a completely different
-+    # store path
-     ln -sf ${lib.getBin systemsettings}/bin/systemsettings5 $out/bin/kinfocenter
-   '';
- }
+ZHF: #122042
+cc @NixOS/nixos-release-managers
+
+Hydra failure: https://hydra.nixos.org/build/142612043/nixlog/1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123280
+base-commit: 74b74b05550f258e9055b824eff49b15637dd917
