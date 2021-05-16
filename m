@@ -1,16 +1,19 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 21.05 Feature Freeze
-Date: Sun, 16 May 2021 11:46:47 +0000
-Message-ID: <121972.c841806138@nixpkgs.nixlore.dev>
-In-Reply-To: <121972@nixpkgs.nixlore.dev>
-References: <121972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ferdi: 5.5.0 -> 5.6.0-beta.5
+Date: Sun, 16 May 2021 12:49:05 +0000
+Message-ID: <122025.c841812545@nixpkgs.nixlore.dev>
+In-Reply-To: <122025@nixpkgs.nixlore.dev>
+References: <122025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121972#issuecomment-841806138
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122025#issuecomment-841812545
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we get https://github.com/NixOS/nixpkgs/pull/121588 before freeze?
-It renames `sip` to `sip_4` and `sip_5` to `sip`. `sip_5` never made it into stable, so if we rename it now we can avoid adding an alias.
+@bryanasdev000 
+
+According to upstream, license is Apache 2.0 (`asl20`).
+
+https://github.com/getferdi/ferdi/blob/develop/LICENSE
