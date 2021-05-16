@@ -1,100 +1,80 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.spacy-alignments: init at 0.8.3
-Date: Sun, 16 May 2021 08:21:37 +0000
-Message-ID: <123208.patch.64e231087dbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.spacy-transformers: init at 1.0.2
+Date: Sun, 16 May 2021 08:21:38 +0000
+Message-ID: <123208.patch.f7d1c6593b6e@nixpkgs.nixlore.dev>
 In-Reply-To: <123208@nixpkgs.nixlore.dev>
 References: <123208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123208/commits/64e231087dbfdf7cef3ed1a47d142624e89ec81e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123208/commits/f7d1c6593b6e24dfd341c1d1cc249d9c2deee49f
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package to align tokenizations for spaCy + transformers.
+This package provides spaCy model pipelines that wrap Hugging Face's
+transformers package, so that they can be used in spaCy.
 ---
- .../spacy-alignments/default.nix              | 60 +++++++++++++++++++
+ .../spacy-transformers/default.nix            | 39 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/spacy-alignments/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/spacy-transformers/default.nix
 
-diff --git a/pkgs/development/python-modules/spacy-alignments/default.nix b/pkgs/development/python-modules/spacy-alignments/default.nix
+diff --git a/pkgs/development/python-modules/spacy-transformers/default.nix b/pkgs/development/python-modules/spacy-transformers/default.nix
 new file mode 100644
-index 000000000000..0ac1edfd5034
+index 000000000000..0e8669d98fff
 --- /dev/null
-+++ b/pkgs/development/python-modules/spacy-alignments/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/development/python-modules/spacy-transformers/default.nix
+@@ -0,0 +1,39 @@
 +{ lib
-+, stdenv
 +, fetchPypi
-+, fetchpatch
 +, buildPythonPackage
-+, isPy3k
-+, rustPlatform
-+, setuptools-rust
-+, libiconv
++, pytorch
++, spacy
++, spacy-alignments
++, srsly
++, transformers
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "spacy-alignments";
-+  version = "0.8.3";
-+
-+  disabled = !isPy3k;
++  pname = "spacy-transformers";
++  version = "1.0.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-zrqBjaIjtF6bJMbmw7Zo+BeApN6sxxfLkrzsDjdvC78=";
++    hash = "sha256-AYshH2trMTgeSkAPRb6wRWpm4gA5FaKV2NJd+PhzAy4=";
 +  };
 +
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit patches src;
-+    name = "${pname}-${version}";
-+    hash = "sha256-YRyG2yflEXKklNqXiDD9oK3J1lq4o704+Eeu2hyY3xI=";
-+  };
-+
-+  patches = [
-+    # Add Cargo.lock, from upstream PR:
-+    # https://github.com/explosion/spacy-alignments/pull/3
-+    (fetchpatch {
-+      url = "https://github.com/explosion/spacy-alignments/commit/7b0ba13ff0d245bfbbe344a36fb7bbd311dd4906.diff";
-+      sha256 = "sha256-jx97SSC+3z+ByInNs8Uq58H50eCo4fDCwEi6VKxRs2k=";
-+      excludes = [ ".gitignore" ];
-+    })
++  propagatedBuildInputs = [
++    pytorch
++    spacy
++    spacy-alignments
++    srsly
++    transformers
 +  ];
 +
-+  nativeBuildInputs = [
-+    setuptools-rust
-+  ] ++ (with rustPlatform; [
-+    cargoSetupHook
-+    rust.cargo
-+    rust.rustc
-+  ]);
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
-+
-+  # Fails because spacy_alignments module cannot be loaded correctly.
++  # Test fails due to missing arguments for trfs2arrays().
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "spacy_alignments" ];
++  pythonImportsCheck = [ "spacy_transformers" ];
 +
 +  meta = with lib; {
-+    description = "Align tokenizations for spaCy and transformers";
-+    homepage = "https://github.com/explosion/spacy-alignments";
++    description = "spaCy pipelines for pretrained BERT, XLNet and GPT-2";
++    homepage = "https://github.com/explosion/spacy-transformers";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ danieldk ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 591cf49da3e6..1c35df365db2 100644
+index 1c35df365db2..8a693c317526 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7692,6 +7692,8 @@ in {
+@@ -7700,6 +7700,8 @@ in {
  
-   spacy = callPackage ../development/python-modules/spacy { };
+   spacy-pkuseg = callPackage ../development/python-modules/spacy-pkuseg { };
  
-+  spacy-alignments = callPackage ../development/python-modules/spacy-alignments { };
++  spacy-transformers = callPackage ../development/python-modules/spacy-transformers { };
 +
-   spacy-legacy = callPackage ../development/python-modules/spacy/legacy.nix { };
+   spake2 = callPackage ../development/python-modules/spake2 { };
  
-   spacy_models = callPackage ../development/python-modules/spacy/models.nix { };
+   spark_parser = callPackage ../development/python-modules/spark_parser { };
