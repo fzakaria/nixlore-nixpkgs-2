@@ -1,40 +1,40 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] kalarm: remove kdelibs4support dependency
-Date: Sun, 16 May 2021 19:36:06 +0000
-Message-ID: <123279.patch.149df7830b84@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] kalarmcal: remove kdelibs4support dependency
+Date: Sun, 16 May 2021 19:36:07 +0000
+Message-ID: <123279.patch.cb463da39fea@nixpkgs.nixlore.dev>
 In-Reply-To: <123279@nixpkgs.nixlore.dev>
 References: <123279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/149df7830b84abab2687079f66528b395917f992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/cb463da39fea250c904d4261a1abbb6ab2a07768
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/kalarm.nix | 4 ++--
+ pkgs/applications/kde/kalarmcal.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/kalarm.nix b/pkgs/applications/kde/kalarm.nix
-index 8709f26bd121..8239cdf08643 100644
---- a/pkgs/applications/kde/kalarm.nix
-+++ b/pkgs/applications/kde/kalarm.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/applications/kde/kalarmcal.nix b/pkgs/applications/kde/kalarmcal.nix
+index 5671174e9b1f..9296fe024e95 100644
+--- a/pkgs/applications/kde/kalarmcal.nix
++++ b/pkgs/applications/kde/kalarmcal.nix
+@@ -1,7 +1,7 @@
+ {
+   mkDerivation, lib, kdepimTeam,
+   extra-cmake-modules, kdoctools,
+-  akonadi, kcalendarcore, kdelibs4support, kholidays, kidentitymanagement,
++  akonadi, kcalendarcore, kholidays, kidentitymanagement,
+   kpimtextedit, kcalutils
+ }:
  
-   kauth, kcodecs, kcompletion, kconfig, kconfigwidgets, kdbusaddons, kdoctools,
-   kguiaddons, ki18n, kiconthemes, kidletime, kjobwidgets, kcmutils,
--  kdelibs4support, kio, knotifications, knotifyconfig, kservice, kwidgetsaddons,
-+  kio, knotifications, knotifyconfig, kservice, kwidgetsaddons,
-   kwindowsystem, kxmlgui, phonon,
- 
-   kimap, akonadi, akonadi-contacts, akonadi-mime, kalarmcal, kcalendarcore, kcalutils,
-@@ -25,7 +25,7 @@ mkDerivation {
+@@ -13,7 +13,7 @@ mkDerivation {
+   };
    nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
-     kauth kcodecs kcompletion kconfig kconfigwidgets kdbusaddons kdoctools
--    kguiaddons ki18n kiconthemes kidletime kjobwidgets kcmutils kdelibs4support
-+    kguiaddons ki18n kiconthemes kidletime kjobwidgets kcmutils
-     kio knotifications knotifyconfig kservice kwidgetsaddons kwindowsystem
-     kxmlgui phonon
- 
+   propagatedBuildInputs = [
+-    akonadi kcalendarcore kdelibs4support kholidays kidentitymanagement kpimtextedit kcalutils
++    akonadi kcalendarcore kholidays kidentitymanagement kpimtextedit kcalutils
+   ];
+   outputs = [ "out" "dev" ];
+ }
