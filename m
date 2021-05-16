@@ -1,27 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openconnect-head: init at 2021-05-05
-Date: Sun, 16 May 2021 17:17:46 +0000
-Message-ID: <122617.rc633115261@nixpkgs.nixlore.dev>
-In-Reply-To: <122617.rc631170145@nixpkgs.nixlore.dev>
-References: <122617@nixpkgs.nixlore.dev> <122617.rc631170145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
+Date: Sun, 16 May 2021 17:26:08 +0000
+Message-ID: <123046.rc633116132@nixpkgs.nixlore.dev>
+In-Reply-To: <123046.patch.6e1421013a29@nixpkgs.nixlore.dev>
+References: <123046@nixpkgs.nixlore.dev> <123046.patch.6e1421013a29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122617#discussion_r633115261
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r633116132
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openconnect/default.nix b/pkgs/tools/networking/openconnect/default.nix
-> @@ -1,4 +1,19 @@
+> diff --git a/nixos/modules/services/misc/paperless-ng.nix b/nixos/modules/services/misc/paperless-ng.nix
+> @@ -0,0 +1,251 @@
 > [...]
-> +, libxml2
-> +, stoken
-> +, zlib
-> +, fetchgit
-> +, darwin
-> +, head ? false
-> +  , fetchFromGitLab
-> +  , autoreconfHook
+> +    RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
+> +    RestrictNamespaces = true;
+> +    RestrictRealtime = true;
+> +    RestrictSUIDSGID = true;
+> +    SystemCallArchitectures = "native";
+> +    SystemCallFilter = [ "@system-service" "~@privileged @resources @setuid @keyring" ];
+> +    TemporaryFileSystem = "/:ro";
+> +    UMask = "026";
 
-Again, I use an indent as a cue that these dependencies as conditioned on `head == true`.
+Why not
+```suggestion
+    UMask = "027";
+```
+?
