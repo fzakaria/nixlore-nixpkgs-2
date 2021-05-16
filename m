@@ -1,15 +1,25 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] river: add fortuneteller2k as maintainer
-Date: Sun, 16 May 2021 19:29:15 +0000
-Message-ID: <123271.merged.1621193355@nixpkgs.nixlore.dev>
-In-Reply-To: <123271@nixpkgs.nixlore.dev>
-References: <123271@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Staging next
+Date: Sun, 16 May 2021 19:35:28 +0000
+Message-ID: <123279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123271
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74b74b05550f258e9055b824eff49b15637dd917.
+https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents  (soon)
+
+- - -
+
+Should be the final staging-next for ZHF
+
+Major areas of focus: llvm packages, aarch64-darwin support.
+
+Previous Staging-next: #122068
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123279
+base-commit: 6543c61311c0397775253dd3d7f1f41154fc6189
