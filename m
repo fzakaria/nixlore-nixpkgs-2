@@ -1,39 +1,36 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fira-code: don't use variable font
-Date: Sun, 16 May 2021 10:36:59 +0000
-Message-ID: <123220.patch.856969f14507@nixpkgs.nixlore.dev>
-In-Reply-To: <123220@nixpkgs.nixlore.dev>
-References: <123220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eukleides: use $CC instead of hardcoded gcc, build on more platforms
+Date: Sun, 16 May 2021 10:49:55 +0000
+Message-ID: <123221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123220/commits/856969f14507e7bf5bb361ae8942993a3cc401c8
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123221
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't work well with LaTeX because the filename is wrong.
----
- pkgs/data/fonts/fira-code/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
+The package hardcodes `gcc`, but it builds just as well with `clang`. With the PR, the package builds with whatever `$CC` is available. It should work on all Unix platforms.
 
-diff --git a/pkgs/data/fonts/fira-code/default.nix b/pkgs/data/fonts/fira-code/default.nix
-index d5c5d0e000a5..8dd0410b51e7 100644
---- a/pkgs/data/fonts/fira-code/default.nix
-+++ b/pkgs/data/fonts/fira-code/default.nix
-@@ -7,13 +7,12 @@ in fetchzip {
- 
-   url = "https://github.com/tonsky/FiraCode/releases/download/${version}/Fira_Code_v${version}.zip";
- 
--  # only extract the variable font because everything else is a duplicate
-   postFetch = ''
-     mkdir -p $out/share/fonts
--    unzip -j $downloadedFile '*-VF.ttf' -d $out/share/fonts/truetype
-+    unzip -j $downloadedFile 'ttf/*.ttf' -d $out/share/fonts/truetype
-   '';
- 
--  sha256 = "1wbfjgvr9m5azl5w49y0hpqzgcraw6spd1wnxgxlzfx57x6gcw0k";
-+  sha256 = "1mghf53yf6i7xn0gr2ixrd6mr7wcjy1y538i1k92c82qs7y2lb8j";
- 
-   meta = with lib; {
-     homepage = "https://github.com/tonsky/FiraCode";
+Question: should I use `lib.platforms.all`?
+
+Cc @SFrijters
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123221
+base-commit: 7a1fbc38a4b538450ac0d42aec8a3e513b4d723e
