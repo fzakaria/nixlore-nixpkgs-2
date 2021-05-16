@@ -1,54 +1,27 @@
-From: "figsoda" <figsoda@pm.me>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.indent-blankline-nvim-lua: init at 2021-04-28
-Date: Sun, 16 May 2021 18:53:26 +0000
-Message-ID: <123274.patch.a5d26f7c86e3@nixpkgs.nixlore.dev>
-In-Reply-To: <123274@nixpkgs.nixlore.dev>
-References: <123274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia: init julia_10-bin and julia_16-bin
+Date: Sun, 16 May 2021 18:59:04 +0000
+Message-ID: <123188.rc633126051@nixpkgs.nixlore.dev>
+In-Reply-To: <123188.patch.8949ae188a04@nixpkgs.nixlore.dev>
+References: <123188@nixpkgs.nixlore.dev> <123188.patch.8949ae188a04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123274/commits/a5d26f7c86e34abfa3b6d145d4a14689366f5136
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123188#discussion_r633126051
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+> diff --git a/pkgs/development/compilers/julia/1.0-bin.nix b/pkgs/development/compilers/julia/1.0-bin.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +      url = "https://julialang-s3.julialang.org/bin/linux/x64/${lib.versions.majorMinor version}/julia-${version}-linux-x86_64.tar.gz";
+> +      sha256 = "00vbszpjmz47nqy19v83xa463ajhzwanjyg5mvcfp9kvfw9xdvcx";
+> +    };
+> +  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+> +
+> +  # Julia’s source files are in different locations for source and binary
+> +  # releases. Thus we temporarily create symlinks to allow us to share patches
+> +  # with source releases.
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 4ab0700e8a53..4e8264518022 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2013,6 +2013,18 @@ let
-     meta.homepage = "https://github.com/haya14busa/incsearch.vim/";
-   };
- 
-+  indent-blankline-nvim-lua = buildVimPluginFrom2Nix {
-+    pname = "indent-blankline-nvim-lua";
-+    version = "2021-04-28";
-+    src = fetchFromGitHub {
-+      owner = "lukas-reineke";
-+      repo = "indent-blankline.nvim";
-+      rev = "ec5816267caa5fdde7a5e5a8359b9b19bc8ecf49";
-+      sha256 = "008q3rg6fz36k334ci30f1vci9hws4y04z8gr4wnq9q8qx57y7nh";
-+    };
-+    meta.homepage = "https://github.com/lukas-reineke/indent-blankline.nvim/";
-+  };
-+
-   indent-blankline-nvim = buildVimPluginFrom2Nix {
-     pname = "indent-blankline-nvim";
-     version = "2021-03-06";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index ff4b066be248..e36de8a26ab9 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -328,6 +328,7 @@ LucHermitte/lh-vim-lib
- ludovicchabant/vim-gutentags
- ludovicchabant/vim-lawrencium
- lukas-reineke/indent-blankline.nvim
-+lukas-reineke/indent-blankline.nvim@lua as indent-blankline-nvim-lua
- lukaszkorecki/workflowish
- lumiliet/vim-twig
- luochen1990/rainbow
+I don't really understand this comment. AFAICT there's no overlap between the patches used for the source and binary derivations. All of the patches seem to be split up: `patches/1.0`, `patches/1.0-bin`, etc.
