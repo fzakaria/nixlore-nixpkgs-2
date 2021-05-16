@@ -1,112 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtasn1: 4.16.0 -> 4.17.0
-Date: Sun, 16 May 2021 23:43:38 +0000
-Message-ID: <123296.c841896424@nixpkgs.nixlore.dev>
-In-Reply-To: <123296@nixpkgs.nixlore.dev>
-References: <123296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcbuild: 0.1.2-pre -> archived, fix build (x86_64-linux)
+Date: Sun, 16 May 2021 23:49:58 +0000
+Message-ID: <123106.rc633157002@nixpkgs.nixlore.dev>
+In-Reply-To: <123106.rc632984233@nixpkgs.nixlore.dev>
+References: <123106@nixpkgs.nixlore.dev> <123106.rc632984233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123296#issuecomment-841896424
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123106#discussion_r633157002
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123296` at bccb97fe run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/xcbuild/default.nix b/pkgs/development/tools/xcbuild/default.nix
+> @@ -18,16 +18,14 @@ let
+> [...]
+>    pname = "xcbuild";
+>  
+> -  # Once a version is released that includes
+> -  # https://github.com/facebook/xcbuild/commit/183c087a6484ceaae860c6f7300caf50aea0d710,
+> -  # we can stop doing this -pre thing.
+> -  version = "0.1.2-pre";
+> +  # The project has been archived on github, we build the last available revision
+> +  version = "archived";
 
-  906 packages marked as broken and skipped:
+> Is that how it's usually done when a git(hub)-repo is archived?
 
-- OVMF-CSM
-- adoptopenjdk-hotspot-bin-13
-- adoptopenjdk-hotspot-bin-14
-- adoptopenjdk-jre-hotspot-bin-13
-- adoptopenjdk-jre-hotspot-bin-14
-- agdaPackages.iowa-stdlib
-- aldor
-- ams-lv2
-- amuleDaemon
-- aqemu
-- ...
-
-  6888 packages skipped due to time constraints:
-
-- AusweisApp2
-- CHOWTapeModel
-- DisnixWebService
-- EBTKS
-- EmptyEpsilon
-- MIDIVisualizer
-- MMA
-- OVMF
-- OVMF-secureBoot
-- R
-- ...
-
-  2 packages built successfully:
-
-- libtasn1
-- p11-kit
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/libraries/libtasn1/default.nix:22:3:
-```
-   |
-22 |   meta = with lib; {
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 123296` at bccb97fe run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  845 packages marked as broken and skipped:
-
-- adobe-reader
-- adoptopenjdk-hotspot-bin-13
-- adoptopenjdk-hotspot-bin-14
-- adoptopenjdk-jre-hotspot-bin-13
-- adoptopenjdk-jre-hotspot-bin-14
-- adoptopenjdk-jre-openj9-bin-13
-- adoptopenjdk-jre-openj9-bin-14
-- adoptopenjdk-openj9-bin-13
-- adoptopenjdk-openj9-bin-14
-- agdaPackages.iowa-stdlib
-- ...
-
-  8533 packages skipped due to time constraints:
-
-- AusweisApp2
-- CHOWTapeModel
-- DisnixWebService
-- EBTKS
-- EmptyEpsilon
-- MIDIVisualizer
-- MMA
-- OSCAR
-- OVMF
-- OVMF-CSM
-- ...
-
-  4 packages built successfully:
-
-- gnutls
-- libmicrohttpd (libmicrohttpd_0_9_71)
-- libtasn1
-- p11-kit
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/libraries/libtasn1/default.nix:22:3:
-```
-   |
-22 |   meta = with lib; {
-   |   ^
-```
+Nothing special.
