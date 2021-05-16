@@ -1,36 +1,33 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_092/100]_glib:_2.68.1_=E2=86=92_2.68.2?=
-Date: Sun, 16 May 2021 19:37:00 +0000
-Message-ID: <123279.patch.ca0080865fce@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] autogen: fix compilation on aarch64-darwin
+Date: Sun, 16 May 2021 19:37:01 +0000
+Message-ID: <123279.patch.07e4cbde16f0@nixpkgs.nixlore.dev>
 In-Reply-To: <123279@nixpkgs.nixlore.dev>
 References: <123279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/ca0080865fce00e37ed396d3e79231f5cd20a752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/07e4cbde16f00ca04c7e8f52f247d41462428db9
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/misc/autogen/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 170cddf3100c..8a9150ac6386 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -45,11 +45,11 @@ in
+diff --git a/pkgs/development/tools/misc/autogen/default.nix b/pkgs/development/tools/misc/autogen/default.nix
+index c6eb6916d1ec..75c6471eb4c6 100644
+--- a/pkgs/development/tools/misc/autogen/default.nix
++++ b/pkgs/development/tools/misc/autogen/default.nix
+@@ -62,7 +62,9 @@ stdenv.mkDerivation rec {
+       # the configure check for regcomp wants to run a host program
+       "libopts_cv_with_libregex=yes"
+       #"MAKEINFO=${buildPackages.texinfo}/bin/makeinfo"
+-    ]);
++    ])
++    # See: https://sourceforge.net/p/autogen/bugs/187/
++    ++ lib.optionals stdenv.isDarwin [ "ac_cv_func_utimensat=no" ];
  
- stdenv.mkDerivation rec {
-   pname = "glib";
--  version = "2.68.1";
-+  version = "2.68.2";
+   #doCheck = true; # not reliable
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-JBZUuWvTa4iqoSgU78SEO1eOVdR0QBA3J5Waw0aUQzM=";
-+    sha256 = "sha256-7Md5ipzANOq9/X8kbm3UYc2/EXX8wumGfMfae3MJ4Ps=";
-   };
- 
-   patches = optionals stdenv.isDarwin [
