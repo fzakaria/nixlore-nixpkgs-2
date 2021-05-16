@@ -1,74 +1,130 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] wiiuse: Make Darwin-compatible
-Date: Sun, 16 May 2021 20:39:21 +0000
-Message-ID: <123289.patch.7f56f3805193@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] superTuxKart: Make Darwin-compatible
+Date: Sun, 16 May 2021 20:39:22 +0000
+Message-ID: <123289.patch.f2a29c1ee93b@nixpkgs.nixlore.dev>
 In-Reply-To: <123289@nixpkgs.nixlore.dev>
 References: <123289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123289/commits/7f56f38051938bbfe9f16546ae830df15cc61ac6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123289/commits/f2a29c1ee93b9f0ab9077704f5e1699b964b1978
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/wiiuse/default.nix | 15 ++++++++++-----
- pkgs/top-level/all-packages.nix               |  5 ++++-
- 2 files changed, 14 insertions(+), 6 deletions(-)
+ pkgs/games/super-tux-kart/default.nix | 33 +++++++++++++++++++--------
+ pkgs/top-level/all-packages.nix       |  4 +++-
+ 2 files changed, 26 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/wiiuse/default.nix b/pkgs/development/libraries/wiiuse/default.nix
-index 738c6a430084..d5d34fb618d6 100644
---- a/pkgs/development/libraries/wiiuse/default.nix
-+++ b/pkgs/development/libraries/wiiuse/default.nix
-@@ -2,8 +2,10 @@
- , stdenv
- , fetchFromGitHub
- , cmake
--, pkg-config
- , bluez
-+, libobjc
-+, Foundation
-+, IOBluetooth
+diff --git a/pkgs/games/super-tux-kart/default.nix b/pkgs/games/super-tux-kart/default.nix
+index 7998e13817d8..3589e10e7a53 100644
+--- a/pkgs/games/super-tux-kart/default.nix
++++ b/pkgs/games/super-tux-kart/default.nix
+@@ -9,18 +9,19 @@
+ , SDL2
+ , glew
+ , openal
++, OpenAL
+ , libvorbis
+ , libogg
+ , curl
+ , freetype
+-, bluez
+ , libjpeg
+ , libpng
+-, enet
+ , harfbuzz
+ , mcpp
+ , wiiuse
+ , angelscript
++, Cocoa
++, IOKit
  }:
- stdenv.mkDerivation rec {
+ let
+   dir = "stk-code";
+@@ -82,10 +83,14 @@ stdenv.mkDerivation rec {
+     })
+   ];
  
-@@ -19,15 +21,18 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
--  buildInputs = [ (lib.getDev bluez) ];
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ bluez ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [ libobjc Foundation IOBluetooth ];
- 
--  cmakeFlags = [ "-DBUILD_EXAMPLE_SDL=NO" ];
-+  propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ bluez ];
+-  # Deletes all bundled libs in stk-code/lib except those
+-  # That couldn't be replaced with system packages
+   postPatch = ''
++    # Deletes all bundled libs in stk-code/lib except those
++    # That couldn't be replaced with system packages
+     find lib -maxdepth 1 -type d | egrep -v "^lib$|${(lib.concatStringsSep "|" bundledLibraries)}" | xargs -n1 -L1 -r -I{} rm -rf {}
 +
-+  cmakeFlags = [ "-DBUILD_EXAMPLE_SDL=OFF" ];
++    # Allow building with system-installed wiiuse on Darwin
++    substituteInPlace CMakeLists.txt \
++      --replace 'NOT (APPLE OR HAIKU)) AND USE_SYSTEM_WIIUSE' 'NOT (HAIKU)) AND USE_SYSTEM_WIIUSE'
+   '';
+ 
+   nativeBuildInputs = [ cmake pkg-config makeWrapper ];
+@@ -93,20 +98,19 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     SDL2
+     glew
+-    openal
+     libvorbis
+     libogg
+     freetype
+     curl
+-    bluez
+     libjpeg
+     libpng
+-    enet
+     harfbuzz
+     mcpp
+     wiiuse
+   ]
+-  ++ lib.optional (!stdenv.hostPlatform.isAarch64) angelscript;
++  ++ lib.optional (!stdenv.hostPlatform.isAarch64) angelscript
++  ++ lib.optional stdenv.hostPlatform.isLinux openal
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ OpenAL IOKit Cocoa ];
+ 
+   cmakeFlags = [
+     "-DBUILD_RECORDER=OFF" # libopenglrecorder is not in nixpkgs
+@@ -117,9 +121,18 @@ stdenv.mkDerivation rec {
+     "-DOpenGL_GL_PREFERENCE=GLVND"
+   ];
+ 
++  # Extract binary from built app bundle
++  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir $out/bin
++    mv $out/{supertuxkart.app/Contents/MacOS,bin}/supertuxkart
++    rm -rf $out/supertuxkart.app
++  '';
++
+   # Obtain the assets directly from the fetched store path, to avoid duplicating assets across multiple engine builds
+   preFixup = ''
+-    wrapProgram $out/bin/supertuxkart --set-default SUPERTUXKART_ASSETS_DIR "${assets}"
++    wrapProgram $out/bin/supertuxkart \
++      --set-default SUPERTUXKART_ASSETS_DIR "${assets}" \
++      --set-default SUPERTUXKART_DATADIR "$out/share/supertuxkart" \
+   '';
  
    meta = with lib; {
-     description = "Feature complete cross-platform Wii Remote access library";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Plus;
-     homepage = "https://github.com/wiiuse/wiiuse";
-     maintainers = with maintainers; [ shamilton ];
+@@ -132,7 +145,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://supertuxkart.net/";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ pyrolagus peterhoeg ];
 -    platforms = with platforms; linux;
 +    platforms = with platforms; unix;
+     changelog = "https://github.com/supertuxkart/stk-code/blob/${version}/CHANGELOG.md";
    };
  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0c1240f02854..9d435023fe17 100644
+index 9d435023fe17..08ab140da495 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9680,7 +9680,10 @@ in
+@@ -28502,7 +28502,9 @@ in
  
-   whsniff = callPackage ../applications/networking/sniffers/whsniff { };
+   superTux = callPackage ../games/supertux { };
  
--  wiiuse = callPackage ../development/libraries/wiiuse { };
-+  wiiuse = callPackage ../development/libraries/wiiuse {
-+    inherit (darwin) libobjc;
-+    inherit (darwin.apple_sdk.frameworks) Foundation IOBluetooth;
+-  superTuxKart = callPackage ../games/super-tux-kart { };
++  superTuxKart = callPackage ../games/super-tux-kart {
++    inherit (darwin.apple_sdk.frameworks) Cocoa IOKit OpenAL;
 +  };
  
-   woeusb = callPackage ../tools/misc/woeusb { };
+   synthv1 = libsForQt5.callPackage ../applications/audio/synthv1 { };
  
