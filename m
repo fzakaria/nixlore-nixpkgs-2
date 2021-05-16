@@ -1,19 +1,19 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: 4.3.2 -> 4.4
-Date: Sat, 15 May 2021 22:10:33 +0000
-Message-ID: <118990.c841732426@nixpkgs.nixlore.dev>
-In-Reply-To: <118990@nixpkgs.nixlore.dev>
-References: <118990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unvanquished: init at 0.52.0
+Date: Sun, 16 May 2021 00:39:42 +0000
+Message-ID: <118921.c841745638@nixpkgs.nixlore.dev>
+In-Reply-To: <118921@nixpkgs.nixlore.dev>
+References: <118921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118990#issuecomment-841732426
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118921#issuecomment-841745638
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Submitted draft PR, waiting for ofborg to build it as I don't have any OSX machines. https://github.com/NixOS/nixpkgs/pull/123169
-Patch (v2): https://ffmpeg.org/pipermail/ffmpeg-devel/2021-May/280337.html
-Bug: https://trac.ffmpeg.org/ticket/9242
+@necessarily-equal Yay!
 
-EDIT: Could someone request a darwin build from ofborg on the above pr? I don't have permissions.
+It is still at 0.51.2 here. Can you push again?
+
+Don't forget to change the commit message and PR title too.
