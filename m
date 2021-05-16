@@ -1,41 +1,40 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] gwenview: remove kdelibs4support dependency
-Date: Sun, 16 May 2021 19:36:05 +0000
-Message-ID: <123279.patch.2354b4efdae5@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] kalarm: remove kdelibs4support dependency
+Date: Sun, 16 May 2021 19:36:06 +0000
+Message-ID: <123279.patch.149df7830b84@nixpkgs.nixlore.dev>
 In-Reply-To: <123279@nixpkgs.nixlore.dev>
 References: <123279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/2354b4efdae5f96d95030a36cc19396c018500d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/149df7830b84abab2687079f66528b395917f992
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/gwenview.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/kde/kalarm.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/gwenview.nix b/pkgs/applications/kde/gwenview.nix
-index 0cd884d5401d..5fe126c04e63 100644
---- a/pkgs/applications/kde/gwenview.nix
-+++ b/pkgs/applications/kde/gwenview.nix
-@@ -2,7 +2,7 @@
-   mkDerivation, lib,
-   extra-cmake-modules, kdoctools,
-   exiv2, lcms2,
--  baloo, kactivities, kdelibs4support, kio, kipi-plugins, libkdcraw, libkipi,
-+  baloo, kactivities, kio, kipi-plugins, kitemmodels, kparts, libkdcraw, libkipi,
-   phonon, qtimageformats, qtsvg, qtx11extras, kinit
- }:
+diff --git a/pkgs/applications/kde/kalarm.nix b/pkgs/applications/kde/kalarm.nix
+index 8709f26bd121..8239cdf08643 100644
+--- a/pkgs/applications/kde/kalarm.nix
++++ b/pkgs/applications/kde/kalarm.nix
+@@ -4,7 +4,7 @@
  
-@@ -14,7 +14,8 @@ mkDerivation {
-   };
+   kauth, kcodecs, kcompletion, kconfig, kconfigwidgets, kdbusaddons, kdoctools,
+   kguiaddons, ki18n, kiconthemes, kidletime, kjobwidgets, kcmutils,
+-  kdelibs4support, kio, knotifications, knotifyconfig, kservice, kwidgetsaddons,
++  kio, knotifications, knotifyconfig, kservice, kwidgetsaddons,
+   kwindowsystem, kxmlgui, phonon,
+ 
+   kimap, akonadi, akonadi-contacts, akonadi-mime, kalarmcal, kcalendarcore, kcalutils,
+@@ -25,7 +25,7 @@ mkDerivation {
    nativeBuildInputs = [ extra-cmake-modules kdoctools ];
    buildInputs = [
--    baloo exiv2 kactivities kdelibs4support kio libkdcraw lcms2 libkipi phonon
-+    baloo kactivities kio kitemmodels kparts libkdcraw libkipi phonon
-+    exiv2 lcms2
-     qtimageformats qtsvg qtx11extras
-   ];
-   propagatedUserEnvPkgs = [ kipi-plugins libkipi (lib.getBin kinit) ];
+     kauth kcodecs kcompletion kconfig kconfigwidgets kdbusaddons kdoctools
+-    kguiaddons ki18n kiconthemes kidletime kjobwidgets kcmutils kdelibs4support
++    kguiaddons ki18n kiconthemes kidletime kjobwidgets kcmutils
+     kio knotifications knotifyconfig kservice kwidgetsaddons kwindowsystem
+     kxmlgui phonon
+ 
