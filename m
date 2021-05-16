@@ -1,17 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Sun, 16 May 2021 08:01:16 +0000
-Message-ID: <122068.c841783525@nixpkgs.nixlore.dev>
-In-Reply-To: <122068@nixpkgs.nixlore.dev>
-References: <122068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-appbuilder: unbreak
+Date: Sun, 16 May 2021 08:33:27 +0000
+Message-ID: <122330.c841786542@nixpkgs.nixlore.dev>
+In-Reply-To: <122330@nixpkgs.nixlore.dev>
+References: <122330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122068#issuecomment-841783525
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122330#issuecomment-841786542
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Biggest issue, I think: almost a third of darwin jobs still hasn't finished.  I expect that merging now would probably complicate ZHF on darwin, though perhaps later today the ratio will fall sufficiently low.
+Result of `nixpkgs-review pr 122330` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The next staging-next cycle is planned to merge in less than a week and it also contains rebuild of darwin stdenv, so we might very well encounter this again.
+  1 package failed to build:
+
+- apache-airflow
+
+  4 packages built:
+
+- python38Packages.flask-appbuilder
+- python38Packages.prison
+- python39Packages.flask-appbuilder
+- python39Packages.prison
