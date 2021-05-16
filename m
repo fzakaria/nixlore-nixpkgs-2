@@ -1,33 +1,35 @@
-From: "sophrosyne97" <sophrosyne97@users.noreply.github.com>
+From: "sophrosyne97" <joshuaortiz@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cataclysm-dda-git: 2019-11-22 -> 2020-12-09
-Date: Sun, 16 May 2021 12:35:18 +0000
-Message-ID: <123241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cataclysm-dda-git: 2019-11-22 -> 2020-12-09
+Date: Sun, 16 May 2021 12:35:19 +0000
+Message-ID: <123241.patch.702481447608@nixpkgs.nixlore.dev>
+In-Reply-To: <123241@nixpkgs.nixlore.dev>
+References: <123241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123241/commits/7024814476083f27619ccf14a59c05fa26801d8a
 X-GitHub-Login: sophrosyne97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123241
-base-commit: 9b92a817238eae3e2f3dfbc8d205a5a1c0d1461c
+ pkgs/games/cataclysm-dda/git.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/cataclysm-dda/git.nix b/pkgs/games/cataclysm-dda/git.nix
+index 9af90481acda..b07689c09307 100644
+--- a/pkgs/games/cataclysm-dda/git.nix
++++ b/pkgs/games/cataclysm-dda/git.nix
+@@ -2,9 +2,9 @@
+ , tiles ? true, Cocoa
+ , debug ? false
+ , useXdgDir ? false
+-, version ? "2019-11-22"
+-, rev ? "a6c8ece992bffeae3788425dd4b3b5871e66a9cd"
+-, sha256 ? "0ww2q5gykxm802z1kffmnrfahjlx123j1gfszklpsv0b1fccm1ab"
++, version ? "2020-12-09"
++, rev ? "cb02195d9fb5ba71f35a105be4104c3d8883065c"
++, sha256 ? "108cs6vp99qmqqfnmczad0xjgcl82bypm5xszwnlfcswdsrfs4da"
+ }:
+ 
+ let
