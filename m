@@ -1,32 +1,27 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] organicmaps: init at 2021-05-15
-Date: Sun, 16 May 2021 16:55:20 +0000
-Message-ID: <123259.rc633112933@nixpkgs.nixlore.dev>
-In-Reply-To: <123259.patch.a85f8336bbf7@nixpkgs.nixlore.dev>
-References: <123259@nixpkgs.nixlore.dev> <123259.patch.a85f8336bbf7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/acme: harden systemd units
+Date: Sun, 16 May 2021 16:55:33 +0000
+Message-ID: <123258.rc633112957@nixpkgs.nixlore.dev>
+In-Reply-To: <123258.rc633111144@nixpkgs.nixlore.dev>
+References: <123258@nixpkgs.nixlore.dev> <123258.rc633111144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123259#discussion_r633112933
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123258#discussion_r633112957
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/organicmaps/default.nix b/pkgs/applications/misc/organicmaps/default.nix
-> @@ -0,0 +1,89 @@
+> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+> @@ -21,15 +21,41 @@ let
 > [...]
-> +, qtsvg
-> +, libGLU
-> +, zlib
-> +}:
-> +
-> +mkDerivation rec {
-> +  pname = "organicmaps";
-> +  version = "2021-05-15";
+> -      ProtectSystem = "full";
+> -      PrivateTmp = true;
+> -
+> -      WorkingDirectory = "/tmp";
+> +    Type = "oneshot";
+> +    User = "acme";
+> +    Group = mkDefault "acme";
+> +    UMask = 0022;
 
-```suggestion
-  version = "unstable-2021-05-15";
-```
-Github says this is still a pre-release
-
-And if you set take in this change, consider also setting the `meta.mainProgram` to the main executable of this derivation, because of a bug making the unstable part of the `pname`.
+Ah also #106603 which I almost forgot about!
