@@ -1,37 +1,54 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.indent-blankline-nvim-lua: init at 2021-04-28
-Date: Sun, 16 May 2021 18:53:25 +0000
-Message-ID: <123274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.indent-blankline-nvim-lua: init at 2021-04-28
+Date: Sun, 16 May 2021 18:53:26 +0000
+Message-ID: <123274.patch.a5d26f7c86e3@nixpkgs.nixlore.dev>
+In-Reply-To: <123274@nixpkgs.nixlore.dev>
+References: <123274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123274/commits/a5d26f7c86e34abfa3b6d145d4a14689366f5136
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-indent-blankline.nvim adds indentation guides to empty lines.
-
-Master branch is already in nixpkgs, this pull request adds the lua branch which is much faster and has real-time update support.
-
-https://github.com/lukas-reineke/indent-blankline.nvim/tree/lua
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123274
-base-commit: de9e2ce42d7834cdc361cc8139ffb9b76643768d
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 4ab0700e8a53..4e8264518022 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -2013,6 +2013,18 @@ let
+     meta.homepage = "https://github.com/haya14busa/incsearch.vim/";
+   };
+ 
++  indent-blankline-nvim-lua = buildVimPluginFrom2Nix {
++    pname = "indent-blankline-nvim-lua";
++    version = "2021-04-28";
++    src = fetchFromGitHub {
++      owner = "lukas-reineke";
++      repo = "indent-blankline.nvim";
++      rev = "ec5816267caa5fdde7a5e5a8359b9b19bc8ecf49";
++      sha256 = "008q3rg6fz36k334ci30f1vci9hws4y04z8gr4wnq9q8qx57y7nh";
++    };
++    meta.homepage = "https://github.com/lukas-reineke/indent-blankline.nvim/";
++  };
++
+   indent-blankline-nvim = buildVimPluginFrom2Nix {
+     pname = "indent-blankline-nvim";
+     version = "2021-03-06";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index ff4b066be248..e36de8a26ab9 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -328,6 +328,7 @@ LucHermitte/lh-vim-lib
+ ludovicchabant/vim-gutentags
+ ludovicchabant/vim-lawrencium
+ lukas-reineke/indent-blankline.nvim
++lukas-reineke/indent-blankline.nvim@lua as indent-blankline-nvim-lua
+ lukaszkorecki/workflowish
+ lumiliet/vim-twig
+ luochen1990/rainbow
