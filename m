@@ -1,74 +1,76 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pycares: 3.1.1 -> 4.0.0
-Date: Sun, 16 May 2021 14:59:51 +0000
-Message-ID: <123251.patch.9f73d45e2ed0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.aiodns: 2.0.0 -> 3.0.0
+Date: Sun, 16 May 2021 14:59:52 +0000
+Message-ID: <123251.patch.f8beeb6f5965@nixpkgs.nixlore.dev>
 In-Reply-To: <123251@nixpkgs.nixlore.dev>
 References: <123251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123251/commits/9f73d45e2ed02f32058f46de2cebc5b57c2617b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123251/commits/f8beeb6f596593ce9d64a4d41e4edda794b5ed6f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycares/default.nix        | 29 ++++++++++---------
- 1 file changed, 16 insertions(+), 13 deletions(-)
+ .../python-modules/aiodns/default.nix         | 38 +++++++++++--------
+ 1 file changed, 23 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycares/default.nix b/pkgs/development/python-modules/pycares/default.nix
-index 9b3ec94babcf..b01b82eb9673 100644
---- a/pkgs/development/python-modules/pycares/default.nix
-+++ b/pkgs/development/python-modules/pycares/default.nix
-@@ -1,35 +1,38 @@
- { lib
- , buildPythonPackage
--, fetchPypi
--, python
- , c-ares
- , cffi
-+, fetchPypi
-+, idna
+diff --git a/pkgs/development/python-modules/aiodns/default.nix b/pkgs/development/python-modules/aiodns/default.nix
+index b2d725e8378c..9c626618ff0a 100644
+--- a/pkgs/development/python-modules/aiodns/default.nix
++++ b/pkgs/development/python-modules/aiodns/default.nix
+@@ -1,30 +1,38 @@
+-{ lib, buildPythonPackage, fetchPypi, pythonOlder
+-, python, pycares, typing ? null
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pycares
++, pythonOlder
++, typing
  }:
  
  buildPythonPackage rec {
-   pname = "pycares";
--  version = "3.1.1";
-+  version = "4.0.0";
+   pname = "aiodns";
+-  version = "2.0.0";
+-  disabled = pythonOlder "3.5";
++  version = "3.0.0";
++  disabled = pythonOlder "3.6";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "18dfd4fd300f570d6c4536c1d987b7b7673b2a9d14346592c5d6ed716df0d104";
-+    sha256 = "sha256-0BVPxXU7CIdY++ybwTfhsku4T8DGoJclyLrCWjQjEc0=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "815fdef4607474295d68da46978a54481dd1e7be153c7d60f9e72773cd38d77d";
++  src = fetchFromGitHub {
++    owner = "saghul";
++    repo = pname;
++    rev = "aiodns-${version}";
++    sha256 = "1i91a43gsq222r8212jn4m6bxc3fl04z1mf2h7s39nqywxkggvlp";
    };
  
--  buildInputs = [ c-ares ];
--
--  propagatedBuildInputs = [ cffi ];
-+  buildInputs = [
-+    c-ares
+-  propagatedBuildInputs = [ pycares ]
+-    ++ lib.optional (pythonOlder "3.7") typing;
++  propagatedBuildInputs = [
++    pycares
++  ] ++ lib.optional (pythonOlder "3.7") [
++    typing
 +  ];
  
 -  checkPhase = ''
--    ${python.interpreter} tests/tests.py
+-    ${python.interpreter} tests.py
 -  '';
-+  propagatedBuildInputs = [
-+    cffi
-+    idna
-+  ];
- 
--  # requires network access
-+  # Requires network access
+-
+-  # 'Could not contact DNS servers'
++  # Could not contact DNS servers
    doCheck = false;
  
-+  pythonImportsCheck = [ "pycares" ];
++  pythonImportsCheck = [ "aiodns" ];
 +
    meta = with lib; {
-+    description = "Python interface for c-ares";
-     homepage = "https://github.com/saghul/pycares";
--    description = "Interface for c-ares";
++    description = "Simple DNS resolver for asyncio";
+     homepage = "https://github.com/saghul/aiodns";
      license = licenses.mit;
+-    description = "Simple DNS resolver for asyncio";
 +    maintainers = with maintainers; [ fab ];
    };
--
  }
