@@ -1,51 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: 2021.5.3 -> 2021.5.4
-Date: Sun, 16 May 2021 04:23:39 +0000
-Message-ID: <123056.c841764161@nixpkgs.nixlore.dev>
-In-Reply-To: <123056@nixpkgs.nixlore.dev>
-References: <123056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.awkward: 1.2.2 -> 1.2.3
+Date: Sun, 16 May 2021 04:25:42 +0000
+Message-ID: <123195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123056#issuecomment-841764161
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123195
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could scroll back more, if you didn't use nixpkgs-review to build, but instead just used `nix-build -A home-assistant`. You can even check out pull requests using a simple git alias:
-```
-[alias]
-	cpr="!f() { git fetch origin refs/pull/$1/head && git checkout FETCH_HEAD; }; f"
-```
-```
-❯ git cpr 123056
-From https://github.com/NixOS/nixpkgs
- * branch                    refs/pull/123056/head -> FETCH_HEAD
-Auto packing the repository in background for optimum performance.
-See "git help gc" for manual housekeeping.
-warning: The last gc run reported the following. Please correct the root cause
-and remove /home/hexa/git/nixos/master/.git/worktrees/release-20.09/gc.log.
-Automatic cleanup will not be performed until the file is removed.
+###### Motivation for this change
 
-warning: There are too many unreachable loose objects; run 'git prune' to remove them.
+###### Things done
 
-Updating files: 100% (21113/21113), done.
-Note: switching to 'FETCH_HEAD'.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-You are in 'detached HEAD' state. You can look around, make experimental
-changes and commit them, and you can discard any commits you make in this
-state without impacting any branches by switching back to a branch.
-
-If you want to create a new branch to retain commits you create, you may
-do so (now or later) by using -c with the switch command. Example:
-
-  git switch -c <new-branch-name>
-
-Or undo this operation with:
-
-  git switch -
-
-Turn off this advice by setting config variable advice.detachedHead to false
-
-HEAD is now at bdabf32fdd0 home-assistant: print full variables on test error
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123195
+base-commit: 3280de8b8c4f1f1f93a6fde62ad16b92be1c03f4
