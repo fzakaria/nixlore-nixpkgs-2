@@ -1,25 +1,23 @@
-From: "Thesola10" <Thesola10@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dduper: init at v0.04
-Date: Sun, 16 May 2021 07:52:57 +0000
-Message-ID: <123089.rc633057873@nixpkgs.nixlore.dev>
-In-Reply-To: <123089.rc633055514@nixpkgs.nixlore.dev>
-References: <123089@nixpkgs.nixlore.dev> <123089.rc633055514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.awkward: 1.2.2 -> 1.2.3
+Date: Sun, 16 May 2021 07:53:12 +0000
+Message-ID: <123195.r660415351@nixpkgs.nixlore.dev>
+In-Reply-To: <123195@nixpkgs.nixlore.dev>
+References: <123195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123089#discussion_r633057873
-X-GitHub-Login: Thesola10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123195#pullrequestreview-660415351
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/dduper/default.nix b/pkgs/tools/filesystems/dduper/default.nix
-> @@ -0,0 +1,47 @@
-> +{ lib, stdenv, fetchFromGitHub, btrfs-progs, python3 }:
-> +
-> +let
-> +  btrfsProgsPatched = btrfs-progs.overrideAttrs (oldAttrs: {
-> +    version = "5.9";
-> +    patches =
-> +      [ ./0001-Print-csum-for-a-given-file-on-stdout.patch
+Approved.
 
-It's from the master branch of the `dduper` GitHub repository. Should I add a comment stating this, or convert to `fetchPatch`?
+LGTM
+
+Result of nixpkgs-review pr 123195 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- python38Packages.awkward
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
