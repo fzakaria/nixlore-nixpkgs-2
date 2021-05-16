@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inform6: fix darwin build
-Date: Sun, 16 May 2021 21:31:42 +0000
-Message-ID: <123231.r660468162@nixpkgs.nixlore.dev>
-In-Reply-To: <123231@nixpkgs.nixlore.dev>
-References: <123231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krapslog: fix darwin build
+Date: Sun, 16 May 2021 21:34:50 +0000
+Message-ID: <123280.r660468347@nixpkgs.nixlore.dev>
+In-Reply-To: <123280@nixpkgs.nixlore.dev>
+References: <123280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123231#pullrequestreview-660468162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123280#pullrequestreview-660468347
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,6 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 123231 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- inform6
+Result of nixpkgs-review pr 123280 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
