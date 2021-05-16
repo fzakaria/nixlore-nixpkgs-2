@@ -1,19 +1,27 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "pschyska" <pschyska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.17.3 -> 1.17.4
-Date: Sun, 16 May 2021 15:54:51 +0000
-Message-ID: <122882.r660445485@nixpkgs.nixlore.dev>
-In-Reply-To: <122882@nixpkgs.nixlore.dev>
-References: <122882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] atop, netatop, nixos/atop: improve packaging and options
+Date: Sun, 16 May 2021 16:23:44 +0000
+Message-ID: <123053.rc633109668@nixpkgs.nixlore.dev>
+In-Reply-To: <123053.rc633063194@nixpkgs.nixlore.dev>
+References: <123053@nixpkgs.nixlore.dev> <123053.rc633063194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122882#pullrequestreview-660445485
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123053#discussion_r633109668
+X-GitHub-Login: pschyska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/atop.nix b/nixos/tests/atop.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +      a_atopsvc(m, atopsvc)
+> +      a_atoprotate(m, atoprotate)
+> +      a_atopacct(m, atopacct)
+> +      a_netatop(m, netatop)
+> +      a_atopgpu(m, atopgpu)
+> +      a_atoprc(m, atoprc)
+> +
+> +    assert_all(defaults, False, True, True, True, False, False, False)
 
-It still works well.
-
-Reviewed-by: sbruder <sbruder@users.noreply.github.com>
+I didn't really know about it. I was unhappy with the tests anyways, and I've rewritten them just now. Is this any better?
