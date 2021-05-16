@@ -1,17 +1,24 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] nixos/dokuwiki: caddy support
-Date: Sun, 16 May 2021 21:31:42 +0000
-Message-ID: <122883.c841880506@nixpkgs.nixlore.dev>
-In-Reply-To: <122883@nixpkgs.nixlore.dev>
-References: <122883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchvision-bin: init at 0.9.1
+Date: Sun, 16 May 2021 21:50:38 +0000
+Message-ID: <123007.r660469408@nixpkgs.nixlore.dev>
+In-Reply-To: <123007@nixpkgs.nixlore.dev>
+References: <123007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122883#issuecomment-841880506
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123007#pullrequestreview-660469408
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh I have to add, this pull request depends on #122647 , but hope it will be merged soon :)
+Approved.
 
-Group and user support merged into Caddy now :)
+LGTM
+
+Result of nixpkgs-review pr 123007 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python38Packages.torchvision-bin
+- python39Packages.torchvision-bin
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
