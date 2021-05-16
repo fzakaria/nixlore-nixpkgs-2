@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tts: 0.0.12 -> 0.0.13
-Date: Sun, 16 May 2021 03:41:55 +0000
-Message-ID: <123016.rc633036424@nixpkgs.nixlore.dev>
+Date: Sun, 16 May 2021 03:58:39 +0000
+Message-ID: <123016.rc633037633@nixpkgs.nixlore.dev>
 In-Reply-To: <123016.rc633023733@nixpkgs.nixlore.dev>
 References: <123016@nixpkgs.nixlore.dev> <123016.rc633023733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123016#discussion_r633036424
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123016#discussion_r633037633
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    sed -i -e '/cardboardlint/d' requirements.txt setup.py
 > +    sed -i -e 's!librosa==[^"]*!librosa!' requirements.txt
 
-The thing is we don't really want this to be pinned in any way as it will just cause problems in future.
+They could set lower bounds, but I don't think they will be receptive to our needs tbh, because it will cause them issues when new versions break tts.
