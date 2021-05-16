@@ -1,17 +1,16 @@
-From: "90-008" <90-008@users.noreply.github.com>
+From: "alissa-tung" <alissa-tung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] godot: 3.2.2 -> 3.3.2
-Date: Sun, 16 May 2021 14:39:05 +0000
-Message-ID: <123126.r660440474@nixpkgs.nixlore.dev>
-In-Reply-To: <123126@nixpkgs.nixlore.dev>
-References: <123126@nixpkgs.nixlore.dev>
+Subject: Please add bootstrap for Idris2 via Racket (not `cs`).
+Date: Sun, 16 May 2021 14:42:03 +0000
+Message-ID: <123249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123126#pullrequestreview-660440474
-X-GitHub-Login: 90-008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123249
+X-GitHub-Login: alissa-tung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+A modified version of https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/idris2/default.nix, but use Racket instead of Chez Scheme. And the variant of Racket can not set to `--cs` yet for we do not have that on `aarch64-linux` yet.
 
-Reviewed-by: 90-008 <90-008@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/123249
