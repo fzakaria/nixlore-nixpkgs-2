@@ -1,15 +1,21 @@
-From: "halturin" <halturin@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pipewire 0.3.25 on kernel 5.11.11. No input on external usb interface Presonus 1810c.
-Date: Sat, 15 May 2021 16:11:18 +0000
-Message-ID: <122008.c841685947@nixpkgs.nixlore.dev>
-In-Reply-To: <122008@nixpkgs.nixlore.dev>
-References: <122008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fx_cast_bridge: 0.0.7 -> 0.1.2
+Date: Sun, 16 May 2021 04:26:44 +0000
+Message-ID: <121963.c841764354@nixpkgs.nixlore.dev>
+In-Reply-To: <121963@nixpkgs.nixlore.dev>
+References: <121963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122008#issuecomment-841685947
-X-GitHub-Login: halturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121963#issuecomment-841764354
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just updated to Gnome 40.1 and pipewire 0.3.27 and the problem is still there.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
