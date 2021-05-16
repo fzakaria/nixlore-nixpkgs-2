@@ -1,39 +1,78 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.slack-sdk: 3.5.0 -> 3.6.0
-Date: Sun, 16 May 2021 20:05:52 +0000
-Message-ID: <123283.patch.35b79dcf3689@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.websockets: 8.1 -> 9.1
+Date: Sun, 16 May 2021 20:05:53 +0000
+Message-ID: <123283.patch.4558f8b5476c@nixpkgs.nixlore.dev>
 In-Reply-To: <123283@nixpkgs.nixlore.dev>
 References: <123283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123283/commits/35b79dcf3689e192a452d1c3ff3e5c00e0cf9f31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123283/commits/4558f8b5476c61b11cfce659ba69cb06c5602b06
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/slack-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/websockets/default.nix     | 28 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/slack-sdk/default.nix b/pkgs/development/python-modules/slack-sdk/default.nix
-index 9044ce19b5d8..d04fd24f2e97 100644
---- a/pkgs/development/python-modules/slack-sdk/default.nix
-+++ b/pkgs/development/python-modules/slack-sdk/default.nix
-@@ -21,14 +21,14 @@
+diff --git a/pkgs/development/python-modules/websockets/default.nix b/pkgs/development/python-modules/websockets/default.nix
+index eeb12bd5b75b..51df6c70235d 100644
+--- a/pkgs/development/python-modules/websockets/default.nix
++++ b/pkgs/development/python-modules/websockets/default.nix
+@@ -1,37 +1,45 @@
+ { lib
+-, fetchFromGitHub
+ , buildPythonPackage
++, fetchFromGitHub
++, python
+ , pythonOlder
+-, pytest
+ , stdenv
+ }:
  
  buildPythonPackage rec {
-   pname = "slack-sdk";
--  version = "3.5.0";
-+  version = "3.6.0";
-   disabled = !isPy3k;
+   pname = "websockets";
+-  version = "8.1";
++  version = "9.1";
++  disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
-     owner = "slackapi";
-     repo = "python-slack-sdk";
-     rev = "v${version}";
--    sha256 = "sha256-5ZBaF/6p/eOWjAmo+IlF9zCb9xBr2bP6suPZblRogUg=";
-+    sha256 = "sha256-OSRz8yH1yrWhN2a6ir4nxsPahwg8oHfVlJ020Swlb+Q=";
+     owner = "aaugustin";
+     repo = pname;
+     rev = version;
+-    sha256 = "05jbqcbjg50ydwl0fijhdlqcq7fl6v99kjva66kmmzzza7vwa872";
++    sha256 = "sha256-7Y12IUG+ulD4+CTRlY+NE6qYZyI9gCPDydwpt+uyYZk=";
    };
  
-   propagatedBuildInputs = [
+-  disabled = pythonOlder "3.3";
+-
+   # Tests fail on Darwin with `OSError: AF_UNIX path too long`
+   doCheck = !stdenv.isDarwin;
+ 
+   # Disable all tests that need to terminate within a predetermined amount of
+-  # time.  This is nondeterministic.
++  # time. This is nondeterministic.
+   patchPhase = ''
+     sed -i 's/with self.assertCompletesWithin.*:/if True:/' \
+-      tests/test_protocol.py
++      tests/legacy/test_protocol.py
+   '';
+ 
++  checkPhase = ''
++    runHook preCheck
++    ${python.interpreter} -m unittest discover
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [ "websockets" ];
++
+   meta = with lib; {
+-    description = "WebSocket implementation in Python 3";
+-    homepage = "https://github.com/aaugustin/websockets";
++    description = "WebSocket implementation in Python";
++    homepage = "https://websockets.readthedocs.io/";
+     license = licenses.bsd3;
++    maintainers = with maintainers; [ fab ];
+   };
+ }
