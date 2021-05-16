@@ -1,41 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.Nikola: fix build
-Date: Sun, 16 May 2021 14:11:33 +0000
-Message-ID: <123245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.hsluv: init at 5.0.2
+Date: Sun, 16 May 2021 14:11:34 +0000
+Message-ID: <123245.patch.43a43b74015b@nixpkgs.nixlore.dev>
+In-Reply-To: <123245@nixpkgs.nixlore.dev>
+References: <123245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123245/commits/43a43b74015b43ca34e2015cce0a02cccc694106
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build
-
-- Cleanup the inputs
-- Switch to `pytestCheckHook`
-- Add missing dependency
-
-ZHF: #122042
-Ref: https://hydra.nixos.org/build/142879981
-
-CC @NixOS/nixos-release-managers
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123245
-base-commit: c58b97674b12d238d9d21e8ab9ee9d7a6b81ae8f
+ .../python-modules/hsluv/default.nix          | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hsluv/default.nix
+
+diff --git a/pkgs/development/python-modules/hsluv/default.nix b/pkgs/development/python-modules/hsluv/default.nix
+new file mode 100644
+index 000000000000..b6573db53268
+--- /dev/null
++++ b/pkgs/development/python-modules/hsluv/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "hsluv";
++  version = "5.0.2";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "hsluv";
++    repo = "hsluv-python";
++    rev = "v${version}";
++    sha256 = "0r0w8ycjwfg3pmzjghzrs0lkam93fzvgiqvrwh3nl9jnqlpw7v7j";
++  };
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "hsluv" ];
++
++  meta = with lib; {
++    description = "Python implementation of HSLuv";
++    homepage = "https://github.com/hsluv/hsluv-python";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index bc88020a7f34..5505c88c369d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3111,6 +3111,8 @@ in {
+ 
+   hsaudiotag3k = callPackage ../development/python-modules/hsaudiotag3k { };
+ 
++  hsluv = callPackage ../development/python-modules/hsluv { };
++
+   hstspreload = callPackage ../development/python-modules/hstspreload { };
+ 
+   html2text = callPackage ../development/python-modules/html2text { };
