@@ -1,38 +1,69 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "Uri Baghin" <uri@canva.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opentelemetry-collector: init at 0.26.0
-Date: Sun, 16 May 2021 11:38:52 +0000
-Message-ID: <123232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opentelemetry-collector: init at 0.26.0
+Date: Sun, 16 May 2021 11:38:53 +0000
+Message-ID: <123232.patch.6140a39a99df@nixpkgs.nixlore.dev>
+In-Reply-To: <123232@nixpkgs.nixlore.dev>
+References: <123232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123232/commits/6140a39a99df2bada2bcc746de61ed8ad6304f10
 X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add https://github.com/open-telemetry/opentelemetry-collector/.
-
-Note this is built using the source at https://github.com/open-telemetry/opentelemetry-collector-contrib/ rather than the main project, as it has more receivers and exporters. It has the same license and is a strict superset as noted in the description:
-> Please note that this repository and its releases are a superset of the core repository.
-
-However I have left the binary name as `otelcontribcol`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123232
-base-commit: 7d2430f8884f896513e05b0c9d669724b63f0946
+ .../misc/opentelemetry-collector/default.nix  | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/tools/misc/opentelemetry-collector/default.nix
+
+diff --git a/pkgs/tools/misc/opentelemetry-collector/default.nix b/pkgs/tools/misc/opentelemetry-collector/default.nix
+new file mode 100644
+index 000000000000..133d17784b00
+--- /dev/null
++++ b/pkgs/tools/misc/opentelemetry-collector/default.nix
+@@ -0,0 +1,30 @@
++{ buildGoModule
++, fetchFromGitHub
++, stdenv
++, lib
++}:
++
++buildGoModule rec {
++  pname = "opentelemetry-collector";
++  version = "0.26.0";
++
++  src = fetchFromGitHub {
++    owner = "open-telemetry";
++    repo = "${pname}-contrib";
++    rev = "v${version}";
++    sha256 = "03713b4bkhcz61maz0r5mkd36kv3rq8rji3qcpi9zf5bkkjs1yzb";
++  };
++
++  vendorSha256 = if stdenv.isDarwin
++    then "0anw3l6pq8yys2g2607ndhklb9m1i9krgjrw4wb99igavjzp3wpj"
++    else "04h463d2d7g6wqp5mzkqlszwzdbq0pix6j7n2s9s80lwg7nh8k3h";
++
++  subPackages = [ "cmd/otelcontribcol" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/open-telemetry/opentelemetry-collector";
++    description = "OpenTelemetry Collector";
++    license = licenses.asl20;
++    maintainers = [ maintainers.uri-canva ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7b141f19069e..c632a2f83382 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7360,6 +7360,8 @@ in
+ 
+   opae = callPackage ../development/libraries/opae { };
+ 
++  opentelemetry-collector = callPackage ../tools/misc/opentelemetry-collector { };
++
+   opentracing-cpp = callPackage ../development/libraries/opentracing-cpp { };
+ 
+   openvswitch = callPackage ../os-specific/linux/openvswitch { };
