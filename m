@@ -1,37 +1,41 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cntk: fix build
-Date: Sun, 16 May 2021 04:53:54 +0000
-Message-ID: <123197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cntk: fix build
+Date: Sun, 16 May 2021 04:53:55 +0000
+Message-ID: <123197.patch.4c9600e1885b@nixpkgs.nixlore.dev>
+In-Reply-To: <123197@nixpkgs.nixlore.dev>
+References: <123197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123197/commits/4c9600e1885bce340c82c9d63bbb4fb669807988
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-
-@NixOS/nixos-release-managers 
-
-I'm pretty weak with C++ and I haven't used this library, so this is my best guess at fixing this. It does build and run in general, but I haven't tested it aside from just running the binary.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123197
-base-commit: 8605692f100cb588ddd91dab0425ebb49235c30e
+ pkgs/applications/science/math/cntk/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/math/cntk/default.nix b/pkgs/applications/science/math/cntk/default.nix
+index e15e2a43d774..c007490c94d0 100644
+--- a/pkgs/applications/science/math/cntk/default.nix
++++ b/pkgs/applications/science/math/cntk/default.nix
+@@ -33,6 +33,9 @@ in stdenv.mkDerivation rec {
+   # Force OpenMPI to use g++ in PATH.
+   OMPI_CXX = "g++";
+ 
++  # Uses some deprecated tensorflow functions
++  NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
++
+   buildInputs = [ openblas opencv3 libzip boost protobuf mpi ]
+              ++ lib.optional cudaSupport cudatoolkit
+              ++ lib.optional cudnnSupport cudnn;
+@@ -40,7 +43,7 @@ in stdenv.mkDerivation rec {
+   configureFlags = [
+     "--with-opencv=${opencv3}"
+     "--with-libzip=${libzip.dev}"
+-    "--with-openblas=${openblas}"
++    "--with-openblas=${openblas.dev}"
+     "--with-boost=${boost.dev}"
+     "--with-protobuf=${protobuf}"
+     "--with-mpi=${mpi}"
