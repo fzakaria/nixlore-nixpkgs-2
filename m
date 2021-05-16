@@ -1,32 +1,30 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] river: add fortuneteller2k as maintainer
-Date: Sun, 16 May 2021 18:22:07 +0000
-Message-ID: <123271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] river: add fortuneteller2k as maintainer
+Date: Sun, 16 May 2021 18:22:08 +0000
+Message-ID: <123271.patch.84bde1cc55e9@nixpkgs.nixlore.dev>
+In-Reply-To: <123271@nixpkgs.nixlore.dev>
+References: <123271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123271/commits/84bde1cc55e991efbaeb22d3debe17f9dc58e384
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-add myself as maintainer
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123271
-base-commit: 805825cc524058526e3a5b9d1583ba317319fe2a
+ pkgs/applications/window-managers/river/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
+index a7331aa39af0..b8b530272198 100644
+--- a/pkgs/applications/window-managers/river/default.nix
++++ b/pkgs/applications/window-managers/river/default.nix
+@@ -43,6 +43,6 @@ stdenv.mkDerivation rec {
+     description = "A dynamic tiling wayland compositor";
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ fortuneteller2k ];
+   };
+ }
