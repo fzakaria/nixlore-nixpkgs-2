@@ -1,21 +1,29 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "jnetod" <jnetod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/58] haskell: update package set
-Date: Sun, 16 May 2021 05:46:26 +0000
-Message-ID: <122719.c841772286@nixpkgs.nixlore.dev>
-In-Reply-To: <122719@nixpkgs.nixlore.dev>
-References: <122719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terra: 1.0.0pre1175_ef6a75f -> 1.0.0-beta3
+Date: Sun, 16 May 2021 06:05:44 +0000
+Message-ID: <122665.rc633047788@nixpkgs.nixlore.dev>
+In-Reply-To: <122665.rc631226293@nixpkgs.nixlore.dev>
+References: <122665@nixpkgs.nixlore.dev> <122665.rc631226293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122719#issuecomment-841772286
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122665#discussion_r633047788
+X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maralorn I looked into HLS on GHC-9.0 a little.
+> diff --git a/pkgs/development/compilers/terra/default.nix b/pkgs/development/compilers/terra/default.nix
+> @@ -1,61 +1,65 @@
+> [...]
+> +, llvmPackages, ncurses, cmake, libxml2
+>  }:
+>  
+>  let
+> -  luajitArchive = "LuaJIT-2.0.5.tar.gz";
+> +  luajitRev = "9143e86498436892cb4316550be4d45b68a61224";
+> +  luajitArchive = "LuaJIT-${luajitRev}.tar.gz";
+>    luajitSrc = fetchurl {
 
-From https://github.com/haskell/haskell-language-server/issues/297, it appears HLS currently doesn't work on GHC-9.0.  I disabled the tests on Hydra in 0c7f757.
+The tarball is part of luring cmake out of download in configure-time.
 
-Although if this wasn't the right thing to do, let me know and we can revert this.
-
-Alternatively, I was wondering if marking HLS as `markBroken` in `configuration-ghc-9.0.x.nix` would be a better solution.
+https://github.com/terralang/terra/blob/release-1.0.0-beta3/cmake/Modules/GetLuaJIT.cmake#L66
