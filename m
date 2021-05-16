@@ -1,40 +1,39 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] akonadi-import-wizard: add qtkeychain buildInput
-Date: Sun, 16 May 2021 19:35:38 +0000
-Message-ID: <123279.patch.8e71c21dbb43@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] pim-sieve-editor: add qtkeychain to buildInputs
+Date: Sun, 16 May 2021 19:35:39 +0000
+Message-ID: <123279.patch.47cb1121c868@nixpkgs.nixlore.dev>
 In-Reply-To: <123279@nixpkgs.nixlore.dev>
 References: <123279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/8e71c21dbb43f76fc1b5427d48c2c98e153a8f8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/47cb1121c86850a78d3622b2586ec6c424953576
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/akonadi-import-wizard.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/applications/kde/pim-sieve-editor.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/akonadi-import-wizard.nix b/pkgs/applications/kde/akonadi-import-wizard.nix
-index 26b373fb3301..948f9e5d2a23 100644
---- a/pkgs/applications/kde/akonadi-import-wizard.nix
-+++ b/pkgs/applications/kde/akonadi-import-wizard.nix
-@@ -2,7 +2,8 @@
+diff --git a/pkgs/applications/kde/pim-sieve-editor.nix b/pkgs/applications/kde/pim-sieve-editor.nix
+index 1f3f1542cdba..9998418ff8a3 100644
+--- a/pkgs/applications/kde/pim-sieve-editor.nix
++++ b/pkgs/applications/kde/pim-sieve-editor.nix
+@@ -2,7 +2,7 @@
    mkDerivation, lib, kdepimTeam,
    extra-cmake-modules, kdoctools,
-   akonadi, karchive, kcontacts, kcrash, kidentitymanagement, kio,
--  kmailtransport, kwallet, mailcommon, mailimporter, messagelib
-+  kmailtransport, kwallet, mailcommon, mailimporter, messagelib,
-+  qtkeychain, libsecret
+   kdbusaddons, kcrash, kbookmarks, kiconthemes, kio, kpimtextedit,
+-  kmailtransport, pimcommon, libksieve
++  kmailtransport, libksieve, pimcommon, qtkeychain, libsecret
  }:
  
  mkDerivation {
-@@ -15,6 +16,7 @@ mkDerivation {
+@@ -14,6 +14,6 @@ mkDerivation {
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
    buildInputs = [
-     akonadi karchive kcontacts kcrash kidentitymanagement kio
-     kmailtransport kwallet mailcommon mailimporter messagelib
-+    qtkeychain libsecret
+     kdbusaddons kcrash kbookmarks kiconthemes kio kpimtextedit kmailtransport
+-    pimcommon libksieve
++    libksieve pimcommon qtkeychain libsecret
    ];
-   outputs = [ "out" "dev" ];
  }
