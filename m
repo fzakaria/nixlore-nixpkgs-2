@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove nand0p as maintainer
-Date: Sun, 16 May 2021 17:32:56 +0000
-Message-ID: <122994.r660452028@nixpkgs.nixlore.dev>
-In-Reply-To: <122994@nixpkgs.nixlore.dev>
-References: <122994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaformatter: 1.3.4 -> 1.3.5
+Date: Sun, 16 May 2021 17:48:13 +0000
+Message-ID: <122829.c841851226@nixpkgs.nixlore.dev>
+In-Reply-To: <122829@nixpkgs.nixlore.dev>
+References: <122829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122994#pullrequestreview-660452028
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122829#issuecomment-841851226
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+@GrahamcOfBorg build luaformatter
