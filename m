@@ -1,25 +1,38 @@
-From: "sophrosyne97" <sophrosyne97@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cataclysm-dda-git: 2019-11-22 -> 2020-12-09
-Date: Sun, 16 May 2021 20:28:53 +0000
-Message-ID: <123241.rc633135229@nixpkgs.nixlore.dev>
-In-Reply-To: <123241.rc633134074@nixpkgs.nixlore.dev>
-References: <123241@nixpkgs.nixlore.dev> <123241.rc633134074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libical: fix darwin build
+Date: Sun, 16 May 2021 20:29:12 +0000
+Message-ID: <123286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123241#discussion_r633135229
-X-GitHub-Login: sophrosyne97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123286
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/cataclysm-dda/git.nix b/pkgs/games/cataclysm-dda/git.nix
-> @@ -2,9 +2,9 @@
->  , tiles ? true, Cocoa
->  , debug ? false
->  , useXdgDir ? false
-> -, version ? "2019-11-22"
-> -, rev ? "a6c8ece992bffeae3788425dd4b3b5871e66a9cd"
-> -, sha256 ? "0ww2q5gykxm802z1kffmnrfahjlx123j1gfszklpsv0b1fccm1ab"
-> +, version ? "2020-12-09"
+###### Motivation for this change
 
-I didn't check, I decided to use this build because this seems to be the latest stable build they have available. The more recent builds that I saw seemed to be experimental and are changed frequently.
+ZHF: #122042
+cc @NixOS/nixos-release-managers
+
+Hydra failure: https://hydra.nixos.org/build/141626832/nixlog/2
+
+The test executable fixup stuff feels a bit hacky, I wonder if there is a better way? Works, though.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123286
+base-commit: e906410c9a6a8bcbad3ef8beeea963bad24afc0b
