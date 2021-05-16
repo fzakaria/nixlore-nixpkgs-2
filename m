@@ -1,32 +1,48 @@
-From: "heavyrain266" <heavyrain266@users.noreply.github.com>
+From: "branwright1" <ignacy423@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] river: remove branwright1 as maintainer
-Date: Sun, 16 May 2021 17:55:04 +0000
-Message-ID: <123266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] river: remove branwright1 as maintainer
+Date: Sun, 16 May 2021 17:55:05 +0000
+Message-ID: <123266.patch.cbe68afe1f88@nixpkgs.nixlore.dev>
+In-Reply-To: <123266@nixpkgs.nixlore.dev>
+References: <123266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123266/commits/cbe68afe1f884c0e789f23c20ff5767a14410557
 X-GitHub-Login: heavyrain266
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Removed myself from maintainers in river and nixpkgs itself, I can't maintain this package anymore because there is no Wayland on macOS.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123266
-base-commit: 02ca98ea1408f85a4e1c91384508dcc159d19916
+ maintainers/maintainer-list.nix                     | 6 ------
+ pkgs/applications/window-managers/river/default.nix | 2 +-
+ 2 files changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e9d5e811149f..a38e81236667 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1382,12 +1382,6 @@
+     githubId = 302429;
+     name = "Marton Boros";
+   };
+-  branwright1 = {
+-    email = "branwright@protonmail.com";
+-    github = "branwright1";
+-    githubId = 71175207;
+-    name = "Brandon Wright";
+-  };
+   bramd = {
+     email = "bram@bramd.nl";
+     github = "bramd";
+diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
+index e82f290169c7..a7331aa39af0 100644
+--- a/pkgs/applications/window-managers/river/default.nix
++++ b/pkgs/applications/window-managers/river/default.nix
+@@ -43,6 +43,6 @@ stdenv.mkDerivation rec {
+     description = "A dynamic tiling wayland compositor";
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ branwright1 ];
++    maintainers = with maintainers; [ ];
+   };
+ }
