@@ -1,37 +1,25 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydra-report.hs: small formatting changes
-Date: Sun, 16 May 2021 07:44:43 +0000
-Message-ID: <123069.rc633057025@nixpkgs.nixlore.dev>
-In-Reply-To: <123069.rc632908215@nixpkgs.nixlore.dev>
-References: <123069@nixpkgs.nixlore.dev> <123069.rc632908215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dduper: init at v0.04
+Date: Sun, 16 May 2021 07:52:57 +0000
+Message-ID: <123089.rc633057873@nixpkgs.nixlore.dev>
+In-Reply-To: <123089.rc633055514@nixpkgs.nixlore.dev>
+References: <123089@nixpkgs.nixlore.dev> <123089.rc633055514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123069#discussion_r633057025
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123089#discussion_r633057873
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/hydra-report.hs b/maintainers/scripts/haskell/hydra-report.hs
-> @@ -132,30 +130,104 @@ getBuildReports = runReq defaultHttpConfig do
-> [...]
-> -   pure $ hydraJobs & Map.mapMaybe (nonEmpty . mapMaybe (`Map.lookup` handlesMap) . Text.splitOn ", " . fromMaybe "" . maintainers)
-> -  where
-> -   get c p i e = readProcess c p i <&> \x -> either (error . (<> " Raw:'" <> take 1000 x <> "'") . (e <>)) Prelude.id . eitherDecodeStrict' . encodeUtf8 . Text.pack $ x
-> +   hydraJobs :: HydraJobs <-
-> +      readJSONProcess hydraEvalCommand hydraEvalParams "" "Failed to decode hydra-eval-jobs output: "
-> +   handlesMap :: EmailToGitHubHandles <-
-> +      readJSONProcess handlesCommand handlesParams handlesExpression "Failed to decode nix output for lookup of github handles: "
-> +   pure $ Map.mapMaybe (nonEmpty . mapMaybe (`Map.lookup` handlesMap) . Text.splitOn ", " . maintainers) hydraJobs
+> diff --git a/pkgs/tools/filesystems/dduper/default.nix b/pkgs/tools/filesystems/dduper/default.nix
+> @@ -0,0 +1,47 @@
+> +{ lib, stdenv, fetchFromGitHub, btrfs-progs, python3 }:
+> +
+> +let
+> +  btrfsProgsPatched = btrfs-progs.overrideAttrs (oldAttrs: {
+> +    version = "5.9";
+> +    patches =
+> +      [ ./0001-Print-csum-for-a-given-file-on-stdout.patch
 
-Oh, I might have figured this out.
-
-When a package is marked as `broken`, you get an entry from `hydra-eval-jobs` that looks like this:
-
-```json
-{
-  "haskell.compiler.native-bignum.ghcHEAD.aarch64-linux": {
-    "error": "error: Failed to evaluate ghc-9.3.20210504: «broken»: is marked as broken"
-  }
-}
-```
+It's from the master branch of the `dduper` GitHub repository. Should I add a comment stating this, or convert to `fetchPatch`?
