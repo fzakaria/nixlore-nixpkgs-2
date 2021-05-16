@@ -1,42 +1,51 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glab: 1.16.0 -> 1.17.0
-Date: Sun, 16 May 2021 04:15:04 +0000
-Message-ID: <123194.patch.93e6a4d07138@nixpkgs.nixlore.dev>
-In-Reply-To: <123194@nixpkgs.nixlore.dev>
-References: <123194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: 2021.5.3 -> 2021.5.4
+Date: Sun, 16 May 2021 04:23:39 +0000
+Message-ID: <123056.c841764161@nixpkgs.nixlore.dev>
+In-Reply-To: <123056@nixpkgs.nixlore.dev>
+References: <123056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123194/commits/93e6a4d071384694f7ac92b366dae438ddd03381
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123056#issuecomment-841764161
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/glab/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+You could scroll back more, if you didn't use nixpkgs-review to build, but instead just used `nix-build -A home-assistant`. You can even check out pull requests using a simple git alias:
+```
+[alias]
+	cpr="!f() { git fetch origin refs/pull/$1/head && git checkout FETCH_HEAD; }; f"
+```
+```
+❯ git cpr 123056
+From https://github.com/NixOS/nixpkgs
+ * branch                    refs/pull/123056/head -> FETCH_HEAD
+Auto packing the repository in background for optimum performance.
+See "git help gc" for manual housekeeping.
+warning: The last gc run reported the following. Please correct the root cause
+and remove /home/hexa/git/nixos/master/.git/worktrees/release-20.09/gc.log.
+Automatic cleanup will not be performed until the file is removed.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/glab/default.nix b/pkgs/applications/version-management/git-and-tools/glab/default.nix
-index 8e7e739e6100..c810598d7cfe 100644
---- a/pkgs/applications/version-management/git-and-tools/glab/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/glab/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "glab";
--  version = "1.16.0";
-+  version = "1.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "profclems";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-KkkP/qkIrwJUxmZTY8zxJKMbOiaGl8XqJhHAU7oejGs=";
-+    sha256 = "sha256-UW6KYqqeDnswPSHrjprbClnIwpX5zA+ePq7kwlsWEfA=";
-   };
- 
--  vendorSha256 = "sha256-DO8eH0DAitxX0NOYQBs4/ME9TFQYfXedwbld1DnBWXk=";
-+  vendorSha256 = "sha256-5hVIwEG70r9EDyapQ/OBlHfA1Zw5y4KxEysX415t3xk=";
-   runVend = true;
- 
-   # Tests are trying to access /homeless-shelter
+warning: There are too many unreachable loose objects; run 'git prune' to remove them.
+
+Updating files: 100% (21113/21113), done.
+Note: switching to 'FETCH_HEAD'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at bdabf32fdd0 home-assistant: print full variables on test error
+```
