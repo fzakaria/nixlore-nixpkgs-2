@@ -1,33 +1,33 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fira-code: don't use variable font
-Date: Sun, 16 May 2021 12:16:31 +0000
-Message-ID: <123220.c841809411@nixpkgs.nixlore.dev>
-In-Reply-To: <123220@nixpkgs.nixlore.dev>
-References: <123220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentelemetry-collector: init at 0.26.0
+Date: Sun, 16 May 2021 12:17:28 +0000
+Message-ID: <123232.c841809493@nixpkgs.nixlore.dev>
+In-Reply-To: <123232@nixpkgs.nixlore.dev>
+References: <123232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123220#issuecomment-841809411
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123232#issuecomment-841809493
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks to me the real issue lies in luaotfload. luaotfload isn't properly matching the font family name, so it is falling back to finding the font by filename instead.
+Result of `nixpkgs-review pr 123232` at 43975052 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```console
-❯ luaotfload-tool --find 'Fira Code' --fuzzy
-luaotfload | db : Reload initiated (formats: otf,ttf,ttc); reason: Font "Fira Code" not found.
-luaotfload | resolve : sequence of 3 lookups yielded nothing appropriate.
-luaotfload | resolve : Cannot find "Fira Code" in index.
-luaotfload | resolve : Looking for close matches, this may take a while ...
-luaotfload | query : Distance from "firacode": 5
-    Fira Code Light
-    file-icons
-```
+  1 package failed to build:
 
-luaotfload is mistakenly thinking that "Fira Code Light" is the family name, so the following works:
+- opentelemetry-collector <https://gist.github.com/17470b2a2e3625af954de70fffb27a64>
 
-```tex
-\usepackage{fontspec}
-\setmainfont{Fira Code Light}
-```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 123232` at 43975052 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- opentelemetry-collector <https://gist.github.com/2d9569560503cda765acd54f0ad5dd37>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
