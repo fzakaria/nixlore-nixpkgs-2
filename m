@@ -1,25 +1,22 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseview: fix build error
-Date: Sun, 16 May 2021 11:27:52 +0000
-Message-ID: <123170.c841804189@nixpkgs.nixlore.dev>
-In-Reply-To: <123170@nixpkgs.nixlore.dev>
-References: <123170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] top-level: refactor of all-packages to comply w/ editorconfig-checker
+Date: Sun, 16 May 2021 11:28:34 +0000
+Message-ID: <123229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123170#issuecomment-841804189
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123229
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note the hash mismatch was reported in ofborg:
+Refactor of all-packages to comply with editorconfig-checker:
 
-https://github.com/NixOS/nixpkgs/runs/2592650314
+`editorconfig-checker pkgs/top-level/all-packages.nix`
+No longer outputs any message.
 
-https://logs.nix.ci/?key=nixos/nixpkgs.123170&attempt_id=fbb98a43-85ac-4d7e-9213-0661c83ec32b
+This refactor was necessary because PR #121546 touches `all-packages.nix` and was erroring on editorconfig-checker. I expect it to fix it.
 
-```
-hash mismatch in fixed-output derivation '/nix/store/7ld542sh9jmpw5iqsgdcvryhwx4x80ck-fb89dd11f2a4a08b73c498869789e38677181a8d.patch':
-  wanted: sha256:153lrvbj0qf8qxx3l01v3ln8g5qjmlapwp8h1k1iir3xx3lyy37k
-  got:    sha256:07ifsis9jlc0jjp2d11f7hvw9kaxcbk0a57h2m4xsv1d7vzl9yfh
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123229
+base-commit: 7a1fbc38a4b538450ac0d42aec8a3e513b4d723e
