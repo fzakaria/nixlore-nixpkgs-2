@@ -1,13 +1,13 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Init Mobilizon
-Date: Sat, 15 May 2021 18:41:31 +0000
-Message-ID: <119132.rc632992567@nixpkgs.nixlore.dev>
+Date: Sun, 16 May 2021 01:20:40 +0000
+Message-ID: <119132.rc633025904@nixpkgs.nixlore.dev>
 In-Reply-To: <119132.rc624503862@nixpkgs.nixlore.dev>
 References: <119132@nixpkgs.nixlore.dev> <119132.rc624503862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r632992567
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r633025904
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,20 +24,17 @@ Content-Transfer-Encoding: 8bit
 > +      group = group;
 > +      isSystemUser = true;
 
-If you are concerned about backups, you can also use the `services.postgresqlBackup` in Mobilizon's case. You could also use the `-i` option of `ssh` / `scp`, and every backup solution that can use SSH that I know of allows you to specify the path to a SSH key one way or another (for example, with rsync you can do `rsync -e "ssh -i /path/to/key" ...`).
+Thanks a lot for the reply!
 
-> My initial feeling is that, it might be better to make a user per service that you can login as.
+The problem I have with SSH, is that even though this allows a -i option to specify your private key, is that there is no way to specify the public key. It always assumes that your public key is living under `private_key.pub`. I haven't found a way to make ssh work for a user that doesn't have a `.ssh` directory under their home. Maybe that is just me though.
 
-I would strongly advise against that, I distinctly remember one of my teacher getting hacked precisely because someone could log as a user that should not have had a login shell / password.
+I didn't consider FTP, that might be the way.
 
-> That way database permissions are neatly separated
+| That way database permissions are neatly separated
+Basically what I was saying is that if you don't do the backup with the service user that you have created, you have a need for a superuser (postgres or any other name you choose). It's the same thing with uploading a dump, you can do it from a superuser. It's not bad per se, but it forces you to manage a password on the superuser.
 
-I'm afraid I don't follow. Whether a user has a login shell and a password shouldn't change anything permission-wise with Postgresql, or am I missing something? I definitely agree that one generally should configure a user for each service, though.
+Just to try to summerize. The way you see it is
+- Have a superuser (postgres or other) that will do the initial dump.
+- For the backup script, this would be executed by a superuser that has a .ssh directory and that can upload the backup externally.
 
-> This has the assumption that uploading the backup to an external location will use ssh, maybe there is another way to do it and I'm just not seeing it.
-
-I don't think SSH is the only way of uploading backups, I could see FTP being the standard way of doing backup in a company with a secure network environment and a somewhat old infrastructure. The way I see it though, if there is an "archiver" user with read access to every file to backup, it shouldn't have a login shell nor password, and if there is a need for a HOME, it could be `/var/lib/<my-archiver>` (I think this is quite common, even in some nixos services).
-
-> One last consideration is that if they move in to a new instance, if they want to upload a dump, being able to login as that user would make it easier.
-
-I've never used them myself, but I think Postgresql dumps take care of this. If you restore a database dumped with `pg_dump`, it should restore the proper permissions, so you can do it from the root / posgres user.
+Let me check further on FTP!
