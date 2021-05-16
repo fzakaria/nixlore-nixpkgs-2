@@ -1,19 +1,27 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mastodon: 3.3.0 -> 3.4.0
-Date: Sun, 16 May 2021 23:52:16 +0000
-Message-ID: <122287.c841897697@nixpkgs.nixlore.dev>
-In-Reply-To: <122287@nixpkgs.nixlore.dev>
-References: <122287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi: 19.0 -> 19.1
+Date: Sun, 16 May 2021 23:52:53 +0000
+Message-ID: <122255.rc633157358@nixpkgs.nixlore.dev>
+In-Reply-To: <122255.rc633125422@nixpkgs.nixlore.dev>
+References: <122255@nixpkgs.nixlore.dev> <122255.rc633125422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122287#issuecomment-841897697
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122255#discussion_r633157358
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just pushed commits for bumping the version to the 3.4.0 release. Also we use now Ruby 3.0 and NodeJS 14.
+> diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+> @@ -38,15 +38,15 @@ assert usbSupport -> !udevSupport; # libusb-compat-0_1 won't be used if udev is
+> [...]
+>    rel = "Matrix";
+>  
+>    kodi_src = fetchFromGitHub {
+>      owner  = "xbmc";
+>      repo   = "xbmc";
+> -    rev    = "${kodiVersion}-${rel}";
+> -    sha256 = "097dg6a7v4ia85jx1pmlpwzdpqcqxlrmniqd005q73zvgj67zc2p";
+> +    rev    = "v${kodiVersion}";
 
-@Izorkin Regarding the automatic cache clearing: I'd love to have it but I don't understand the large PostgreSQL query in the if condition enough yet. I'd like to make sure that cache clearing only happens during upgrades.
-
-I will try to test and finalize this PR during the following week.
+#123301
