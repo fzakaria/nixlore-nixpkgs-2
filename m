@@ -1,32 +1,19 @@
-From: "Uri Baghin" <uri@canva.com>
+From: "futile" <futile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/tools/misc/opentelemetry-collector/default.nix
-Date: Sun, 16 May 2021 11:38:54 +0000
-Message-ID: <123232.patch.7bb30a2bc4e6@nixpkgs.nixlore.dev>
-In-Reply-To: <123232@nixpkgs.nixlore.dev>
-References: <123232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcbuild: 0.1.2-pre -> archived, fix build (x86_64-linux)
+Date: Sun, 16 May 2021 11:42:04 +0000
+Message-ID: <123106.c841805653@nixpkgs.nixlore.dev>
+In-Reply-To: <123106@nixpkgs.nixlore.dev>
+References: <123106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123232/commits/7bb30a2bc4e6c5789457b9ae5038d145d46b7a8b
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123106#issuecomment-841805653
+X-GitHub-Login: futile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/tools/misc/opentelemetry-collector/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Actually there is probably still one mentioned in the OP https://hydra.nixos.org/build/142008015, but that is on x86_64-linux (likely because of the gcc10). If the version bump fixes it, we should do it. Otherwise, it's fine to mark xcbuild as broken on Linux.
 
-diff --git a/pkgs/tools/misc/opentelemetry-collector/default.nix b/pkgs/tools/misc/opentelemetry-collector/default.nix
-index 133d17784b00..7c730c8c4a57 100644
---- a/pkgs/tools/misc/opentelemetry-collector/default.nix
-+++ b/pkgs/tools/misc/opentelemetry-collector/default.nix
-@@ -10,7 +10,7 @@ buildGoModule rec {
- 
-   src = fetchFromGitHub {
-     owner = "open-telemetry";
--    repo = "${pname}-contrib";
-+    repo = "opentelemetry-collector-contrib";
-     rev = "v${version}";
-     sha256 = "03713b4bkhcz61maz0r5mkd36kv3rq8rji3qcpi9zf5bkkjs1yzb";
-   };
+Yes, the build I wanted to fix is the x86_64-linux build. The version bump _alone_ does not fix the build, the small patch is also required. If we mark it as broken on linux and don't want to include a patch, we could instead also remove the x86_64-linux version, because the upstream repo is archived, so the build is not expected to be fixed upstream. Otherwise we fix the build for linux with the small patch, and keep the linux version around as well, then we just have to deal with the world-rebuild on darwin.
+
+What's the preferred solution?
