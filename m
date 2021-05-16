@@ -1,33 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hello: Break hash
-Date: Sun, 16 May 2021 13:17:58 +0000
-Message-ID: <123243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hello: break hash
+Date: Sun, 16 May 2021 13:17:59 +0000
+Message-ID: <123243.patch.fb4dd073a704@nixpkgs.nixlore.dev>
+In-Reply-To: <123243@nixpkgs.nixlore.dev>
+References: <123243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123243/commits/fb4dd073a704b65e382b3390823b82da3fe90564
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Testing red X's on hash mismatch
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123243
-base-commit: c58b97674b12d238d9d21e8ab9ee9d7a6b81ae8f
+ pkgs/applications/misc/hello/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/hello/default.nix b/pkgs/applications/misc/hello/default.nix
+index a885b1643fe2..80ada1a40464 100644
+--- a/pkgs/applications/misc/hello/default.nix
++++ b/pkgs/applications/misc/hello/default.nix
+@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://gnu/hello/${pname}-${version}.tar.gz";
+-    sha256 = "0ssi1wpaf7plaswqqjwigppsg5fyh99vdlb9kzl7c9lng89ndq1i";
++    sha256 = "0ssi1wpaf7plaswqqjwigppsg5fyh99vdlb9kzl7c8lng89ndq1i";
+   };
+ 
+   doCheck = true;
