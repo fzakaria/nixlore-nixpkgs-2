@@ -1,16 +1,17 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssb-patchwork: 3.18.0 -> 3.18.1
-Date: Sun, 16 May 2021 15:34:52 +0000
-Message-ID: <123112.c841833543@nixpkgs.nixlore.dev>
-In-Reply-To: <123112@nixpkgs.nixlore.dev>
-References: <123112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnucap: broken on darwin
+Date: Sun, 16 May 2021 15:47:15 +0000
+Message-ID: <123160.c841835103@nixpkgs.nixlore.dev>
+In-Reply-To: <123160@nixpkgs.nixlore.dev>
+References: <123160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123112#issuecomment-841833543
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123160#issuecomment-841835103
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
-@ofborg build ssb-patchwork
+> I'm not sure how to indicate `platforms.unix - platforms.darwin`, because that'd be ideal, I think.
+
+I don't see a way to achieve that, either. Using `isBroken` seems fine.
