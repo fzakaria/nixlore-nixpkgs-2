@@ -1,72 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.aioymaps: init at 1.1.0
-Date: Sun, 16 May 2021 18:52:41 +0000
-Message-ID: <123273.patch.6c91f3e4dc56@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] home-assistant: update component-packages
+Date: Sun, 16 May 2021 18:52:42 +0000
+Message-ID: <123273.patch.8355d5cba432@nixpkgs.nixlore.dev>
 In-Reply-To: <123273@nixpkgs.nixlore.dev>
 References: <123273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123273/commits/6c91f3e4dc569f058cb67d49c0b59b0846781c98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123273/commits/8355d5cba4325120ff075673cd70b2564bbcf62a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aioymaps/default.nix       | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/aioymaps/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/aioymaps/default.nix b/pkgs/development/python-modules/aioymaps/default.nix
-new file mode 100644
-index 000000000000..4a6d806dee1d
---- /dev/null
-+++ b/pkgs/development/python-modules/aioymaps/default.nix
-@@ -0,0 +1,33 @@
-+{ lib
-+, aiohttp
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "aioymaps";
-+  version = "1.1.0";
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1rvgf4flvnpjj0sm14xlnfmmnlmkz6xq5h5mfb14amkfy76za3jm";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+  ];
-+
-+  # Project has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "aioymaps" ];
-+
-+  meta = with lib; {
-+    description = "Python package fetch data from Yandex maps";
-+    homepage = "https://github.com/devbis/aioymaps";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 916b7b9ece53..2542a1e07d54 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -351,6 +351,8 @@ in {
- 
-   aiowinreg = callPackage ../development/python-modules/aiowinreg { };
- 
-+  aioymaps = callPackage ../development/python-modules/aioymaps { };
-+
-   aiozeroconf = callPackage ../development/python-modules/aiozeroconf { };
- 
-   airly = callPackage ../development/python-modules/airly { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index e97bbae7f74a..2d17a0305ce3 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -972,7 +972,7 @@
+     "yale_smart_alarm" = ps: with ps; [ yalesmartalarmclient ];
+     "yamaha" = ps: with ps; [ rxv ];
+     "yamaha_musiccast" = ps: with ps; [ ]; # missing inputs: pymusiccast
+-    "yandex_transport" = ps: with ps; [ ]; # missing inputs: aioymaps
++    "yandex_transport" = ps: with ps; [ aioymaps ];
+     "yandextts" = ps: with ps; [ ];
+     "yeelight" = ps: with ps; [ yeelight ];
+     "yeelightsunflower" = ps: with ps; [ ]; # missing inputs: yeelightsunflower
