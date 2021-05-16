@@ -1,32 +1,43 @@
-From: "n0emis" <n0emis@users.noreply.github.com>
+From: "Simeon 'n0emis' Keske" <git@n0emis.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus: add password_file option to scrapeConfig's basic_auth
-Date: Sun, 16 May 2021 15:09:29 +0000
-Message-ID: <123252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus: add password_file option to scrapeConfig's basic_auth
+Date: Sun, 16 May 2021 15:09:30 +0000
+Message-ID: <123252.patch.82012a21bfeb@nixpkgs.nixlore.dev>
+In-Reply-To: <123252@nixpkgs.nixlore.dev>
+References: <123252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123252/commits/82012a21bfebfa744706fbf320a653b8e3f4e890
 X-GitHub-Login: n0emis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Allows to not have basic_auth-credentials stored in the nix store
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123252
-base-commit: 5bf5cb1b1b8c923c50e60a418d3bcdbf48389bf5
+ .../services/monitoring/prometheus/default.nix       | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+index 1d483627e9e2..a905bdcbede8 100644
+--- a/nixos/modules/services/monitoring/prometheus/default.nix
++++ b/nixos/modules/services/monitoring/prometheus/default.nix
+@@ -323,15 +323,13 @@ let
+               HTTP username
+             '';
+           };
+-          password = mkOption {
+-            type = types.str;
+-            description = ''
+-              HTTP password
+-            '';
+-          };
++          password = mkOpt types.str "HTTP password";
++          password_file = mkOpt types.str "HTTP password file";
+         };
+       }) ''
+-        Optional http login credentials for metrics scraping.
++        Sets the `Authorization` header on every scrape request with the
++        configured username and password.
++        password and password_file are mutually exclusive.
+       '';
+ 
+       bearer_token = mkOpt types.str ''
