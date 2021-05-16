@@ -1,39 +1,84 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cookiecutter: 1.7.2 -> 1.7.3
-Date: Sun, 16 May 2021 02:01:54 +0000
-Message-ID: <123189.patch.3f4caf7b03c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cookiecutter: 1.7.2 -> 1.7.3
+Date: Sun, 16 May 2021 02:18:41 +0000
+Message-ID: <123189.c841755122@nixpkgs.nixlore.dev>
 In-Reply-To: <123189@nixpkgs.nixlore.dev>
 References: <123189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123189/commits/3f4caf7b03c3bc1850a5c9822b928064c8380122
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123189#issuecomment-841755122
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cookiecutter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 123189` at 3f4caf7b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/cookiecutter/default.nix b/pkgs/development/python-modules/cookiecutter/default.nix
-index c5ee4d8617d0..b2a13cdbb654 100644
---- a/pkgs/development/python-modules/cookiecutter/default.nix
-+++ b/pkgs/development/python-modules/cookiecutter/default.nix
-@@ -5,14 +5,14 @@
- 
- buildPythonPackage rec {
-   pname = "cookiecutter";
--  version = "1.7.2";
-+  version = "1.7.3";
- 
-   # not sure why this is broken
-   disabled = isPyPy;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "efb6b2d4780feda8908a873e38f0e61778c23f6a2ea58215723bcceb5b515dac";
-+    sha256 = "sha256-a5pNcoguJDvgd6c5fQ8fdv5mzz35HzEV27UzDiFPpFc=";
-   };
- 
-   checkInputs = [ pytest pytestcov pytest-mock freezegun ];
+  7 packages built successfully:
+
+- aws-sam-cli
+- cookiecutter (python38Packages.cookiecutter)
+- python38Packages.mesa
+- python38Packages.transformers
+- python39Packages.cookiecutter
+- python39Packages.mesa
+- python39Packages.transformers
+
+  2 suggestions:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/cookiecutter/default.nix:31:0:
+```
+   |
+31 |     description = "A command-line utility that creates projects from project templates";
+   | ^
+```
+- warning: python-explicit-check-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-explicit-check-phase.md>
+
+Consider using `pytestCheckHook` in `checkInputs` rather than `checkPhase = "pytest";`.
+
+Near pkgs/development/python-modules/cookiecutter/default.nix:25:3:
+```
+   |
+25 |   checkPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 123189` at 3f4caf7b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built successfully:
+
+- aws-sam-cli
+- cookiecutter (python38Packages.cookiecutter)
+- python38Packages.mesa
+- python38Packages.transformers
+- python39Packages.cookiecutter
+- python39Packages.mesa
+- python39Packages.transformers
+
+  2 suggestions:
+
+- warning: python-explicit-check-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-explicit-check-phase.md>
+
+Consider using `pytestCheckHook` in `checkInputs` rather than `checkPhase = "pytest";`.
+
+Near pkgs/development/python-modules/cookiecutter/default.nix:25:3:
+```
+   |
+25 |   checkPhase = ''
+   |   ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/cookiecutter/default.nix:31:0:
+```
+   |
+31 |     description = "A command-line utility that creates projects from project templates";
+   | ^
+```
