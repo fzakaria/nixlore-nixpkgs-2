@@ -1,73 +1,43 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ldgallery: fix darwin build
-Date: Sun, 16 May 2021 11:19:48 +0000
-Message-ID: <123226.patch.eb01e5193860@nixpkgs.nixlore.dev>
-In-Reply-To: <123226@nixpkgs.nixlore.dev>
-References: <123226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-appbuilder: 3.2.3 -> 3.3.0
+Date: Sun, 16 May 2021 11:23:03 +0000
+Message-ID: <123223.c841803720@nixpkgs.nixlore.dev>
+In-Reply-To: <123223@nixpkgs.nixlore.dev>
+References: <123223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123226/commits/eb01e5193860a51e5d581345a993a4214e842690
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123223#issuecomment-841803720
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a missing build dependency for building on Darwin.
+Result of `nixpkgs-review pr 123223` at f6e587a9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-GitHub: fixes #122681
----
- pkgs/tools/graphics/ldgallery/default.nix        | 4 ++--
- pkgs/tools/graphics/ldgallery/viewer/default.nix | 3 ++-
- pkgs/top-level/all-packages.nix                  | 4 +++-
- 3 files changed, 7 insertions(+), 4 deletions(-)
+  1 package failed to build:
 
-diff --git a/pkgs/tools/graphics/ldgallery/default.nix b/pkgs/tools/graphics/ldgallery/default.nix
-index 6291dc9d6423..84d179374ae8 100644
---- a/pkgs/tools/graphics/ldgallery/default.nix
-+++ b/pkgs/tools/graphics/ldgallery/default.nix
-@@ -1,10 +1,10 @@
--{ lib, pkgs, makeWrapper, haskellPackages, haskell, pandoc, imagemagick }:
-+{ lib, pkgs, makeWrapper, haskellPackages, haskell, pandoc, imagemagick, CoreServices }:
- 
- with lib;
- with haskell.lib;
- 
- let
--  ldgallery-viewer = pkgs.callPackage ./viewer { };
-+  ldgallery-viewer = pkgs.callPackage ./viewer { inherit CoreServices; };
-   inherit (haskellPackages) ldgallery-compiler;
- 
- in
-diff --git a/pkgs/tools/graphics/ldgallery/viewer/default.nix b/pkgs/tools/graphics/ldgallery/viewer/default.nix
-index 9559120069f7..f4cebde86070 100644
---- a/pkgs/tools/graphics/ldgallery/viewer/default.nix
-+++ b/pkgs/tools/graphics/ldgallery/viewer/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, pkgs, nodejs-12_x, pandoc }:
-+{ lib, stdenv, fetchFromGitHub, pkgs, nodejs-12_x, pandoc, CoreServices }:
- 
- with lib;
- 
-@@ -24,6 +24,7 @@ let
-   nodePkg = nodePackages.package.override {
-     src = "${sourcePkg}/viewer";
-     postInstall = "npm run build";
-+    buildInputs = optionals stdenv.isDarwin [ CoreServices ];
-   };
- 
- in
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ada07a743041..41993bd73ffc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6032,7 +6032,9 @@ in
- 
-   ldc = callPackage ../development/compilers/ldc { };
- 
--  ldgallery = callPackage ../tools/graphics/ldgallery { };
-+  ldgallery = callPackage ../tools/graphics/ldgallery {
-+    inherit (darwin.apple_sdk.frameworks) CoreServices;
-+  };
- 
-   lbreakout2 = callPackage ../games/lbreakout2 { };
- 
+- apache-airflow <https://gist.github.com/26f985bc3c6cd33b2ca6a1b226b17e05>
+
+  2 packages built successfully:
+
+- python38Packages.flask-appbuilder
+- python39Packages.flask-appbuilder
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 123223` at f6e587a9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- apache-airflow <https://gist.github.com/d5f30fa81f4f1c8536b8e2e4d756e7b5>
+
+  2 packages built successfully:
+
+- python38Packages.flask-appbuilder
+- python39Packages.flask-appbuilder
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
