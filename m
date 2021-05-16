@@ -1,32 +1,22 @@
-From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/applications/window-managers/qtile/default.nix
-Date: Sun, 16 May 2021 16:22:12 +0000
-Message-ID: <123257.patch.46d7bb063b86@nixpkgs.nixlore.dev>
-In-Reply-To: <123257@nixpkgs.nixlore.dev>
-References: <123257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] libreswan: 3.2 -> 4.4
+Date: Sun, 16 May 2021 16:24:39 +0000
+Message-ID: <123254.c841840107@nixpkgs.nixlore.dev>
+In-Reply-To: <123254@nixpkgs.nixlore.dev>
+References: <123254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123257/commits/46d7bb063b863c9ccd633023ab9bd1257b2cb0e8
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123254#issuecomment-841840107
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/applications/window-managers/qtile/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 123254` at 0087da9f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/window-managers/qtile/default.nix b/pkgs/applications/window-managers/qtile/default.nix
-index e1378db6c12f..954e02420b5c 100644
---- a/pkgs/applications/window-managers/qtile/default.nix
-+++ b/pkgs/applications/window-managers/qtile/default.nix
-@@ -77,7 +77,7 @@ buildPythonApplication rec {
-     pygobject3
-     pyxdg
-     setuptools
--    setuptools_scm
-+    setuptools-scm
-     xcffib
-   ];
- 
+  1 package failed to build:
+
+- libreswan <https://gist.github.com/a275dcbe26a7ed3e1a1cefcbab2d495f>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
