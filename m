@@ -1,37 +1,25 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradm: 3.1-202012071814 -> 3.1-202102241600
-Date: Sun, 16 May 2021 23:32:03 +0000
-Message-ID: <123302.patch.c1bf17b88d7a@nixpkgs.nixlore.dev>
-In-Reply-To: <123302@nixpkgs.nixlore.dev>
-References: <123302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hetzner-kube: fix darwin build
+Date: Sun, 16 May 2021 23:32:10 +0000
+Message-ID: <123212.rc633154698@nixpkgs.nixlore.dev>
+In-Reply-To: <123212.patch.154c7114989d@nixpkgs.nixlore.dev>
+References: <123212@nixpkgs.nixlore.dev> <123212.patch.154c7114989d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123302/commits/c1bf17b88d7a7d39605ad6509c74126b348d7973
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123212#discussion_r633154698
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/gradm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/hetzner-kube/default.nix b/pkgs/applications/networking/cluster/hetzner-kube/default.nix
+> @@ -25,6 +32,8 @@ buildGoModule rec {
+>    ];
+>  
+>    postInstall = ''
+> +    # Need a writable home, because it fails if unable to write config.
+> +    export HOME=$PWD
 
-diff --git a/pkgs/os-specific/linux/gradm/default.nix b/pkgs/os-specific/linux/gradm/default.nix
-index 7d2660ad26e9..de83d40ddd21 100644
---- a/pkgs/os-specific/linux/gradm/default.nix
-+++ b/pkgs/os-specific/linux/gradm/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gradm";
--  version = "3.1-202012071814";
-+  version = "3.1-202102241600";
- 
-   src  = fetchurl {
--    url    = "http://grsecurity.net/stable/${pname}-${version}.tar.gz";
--    sha256 = "sha256-ghl9P2IYsSHcJsVxJbFwfFS1CTZ2xLxdvyhdk/1OZG4=";
-+    url    = "https://grsecurity.net/stable/${pname}-${version}.tar.gz";
-+    sha256 = "02ni34hpggv00140p9gvh0lqi173zdddd2qhfi96hyr1axd5pl50";
-   };
- 
-   nativeBuildInputs = [ bison flex ];
+```suggestion
+    export HOME=$TMP
+```
