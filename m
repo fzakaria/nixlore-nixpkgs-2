@@ -1,51 +1,32 @@
-From: "mschuwalow" <mschuwalow@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: extraGSettingsOverridePackages does not work for gnome extensions
-Date: Sun, 16 May 2021 11:45:22 +0000
-Message-ID: <123235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyupgrade: 2.12.0 -> 2.16.0
+Date: Sun, 16 May 2021 11:45:43 +0000
+Message-ID: <123236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123235
-X-GitHub-Login: mschuwalow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123236
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-services.xserver.desktopManager.gnome.extraGSettingsOverrides cannot be used to override settings for extensions. When you try to add them to extraGSettingsOverridePackages rebuilding will fail as the schemas are in a different location than assumed here https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/x11/desktop-managers/gnome.nix#L33
+###### Motivation for this change
+Update to latest upstream release 2.16.0
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Add gnome extensions to services.xserver.desktopManager.gnome.extraGSettingsOverridePackages
-2. Attempt to rebuild the system configuration
+###### Things done
 
-**Expected behavior**
-The gsettings schemas of the extension are picked up and I can use extraGSettingsOverrides to configure the defaults.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.11.20, NixOS, 21.05.20210513.78632af (Okapi)`
- - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.4pre20210503_6d2553a`
- - channels(root): `"nixos-20.03.3191.504f993df9a"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-- services.xserver.desktopManager.gnome
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/123235
+GitHub: https://github.com/NixOS/nixpkgs/pull/123236
+base-commit: 7a1fbc38a4b538450ac0d42aec8a3e513b4d723e
