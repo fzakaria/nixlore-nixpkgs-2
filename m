@@ -1,45 +1,50 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] kolourpaint: remove kdelibs4support dependency
-Date: Sun, 16 May 2021 19:36:14 +0000
-Message-ID: <123279.patch.262fe2e2055e@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] konquest: remove kdelibs4support dependency
+Date: Sun, 16 May 2021 19:36:15 +0000
+Message-ID: <123279.patch.b8f583e509c6@nixpkgs.nixlore.dev>
 In-Reply-To: <123279@nixpkgs.nixlore.dev>
 References: <123279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/262fe2e2055e19382329eb710316585618fa6671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/b8f583e509c6a307f7e594d39215f1dd1bec3326
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/kolourpaint.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/applications/kde/konquest.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/kolourpaint.nix b/pkgs/applications/kde/kolourpaint.nix
-index 66746cf466dc..cd703c49eeec 100644
---- a/pkgs/applications/kde/kolourpaint.nix
-+++ b/pkgs/applications/kde/kolourpaint.nix
-@@ -2,14 +2,20 @@
+diff --git a/pkgs/applications/kde/konquest.nix b/pkgs/applications/kde/konquest.nix
+index 7802b9c66c39..5957df47956f 100644
+--- a/pkgs/applications/kde/konquest.nix
++++ b/pkgs/applications/kde/konquest.nix
+@@ -2,7 +2,13 @@
  , mkDerivation
  , extra-cmake-modules
  , kdoctools
 -, kdelibs4support
++, kconfig
++, kcoreaddons
++, kcrash
++, kdbusaddons
 +, kguiaddons
-+, kio
-+, ktextwidgets
-+, kwidgetsaddons
 +, kxmlgui
- , libkexiv2
++, kwidgetsaddons
+ , libkdegames
+ , qtquickcontrols
  }:
- 
+@@ -10,7 +16,11 @@
  mkDerivation {
-   pname = "kolourpaint";
+   pname = "konquest";
    nativeBuildInputs = [ extra-cmake-modules kdoctools ];
--  buildInputs = [ kdelibs4support libkexiv2 ];
+-  buildInputs = [ kdelibs4support libkdegames qtquickcontrols ];
 +  buildInputs = [
-+    kguiaddons kio ktextwidgets kwidgetsaddons kxmlgui libkexiv2
++    kconfig kcoreaddons kcrash kdbusaddons kguiaddons kxmlgui kwidgetsaddons
++    libkdegames
++    qtquickcontrols
 +  ];
    meta = {
-     maintainers = [ lib.maintainers.fridh ];
      license = with lib.licenses; [ gpl2 ];
+     maintainers = with lib.maintainers; [ lheckemann ];
