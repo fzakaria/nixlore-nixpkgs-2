@@ -1,40 +1,40 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] kdepim-runtime: remove kdelibs4support dependency
-Date: Sun, 16 May 2021 19:36:21 +0000
-Message-ID: <123279.patch.52837a216c7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] kdeplasma-addons: remove kdelibs4support dependency
+Date: Sun, 16 May 2021 19:36:22 +0000
+Message-ID: <123279.patch.615e436a880e@nixpkgs.nixlore.dev>
 In-Reply-To: <123279@nixpkgs.nixlore.dev>
 References: <123279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/52837a216c7e3f7228c450b778f2021ce792a50a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/615e436a880e3a07daeeb528c8dc4c6e93b0202f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/kdepim-runtime/default.nix | 4 ++--
+ pkgs/desktops/plasma-5/kdeplasma-addons.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/kdepim-runtime/default.nix b/pkgs/applications/kde/kdepim-runtime/default.nix
-index 335284aa6c4d..4ac0702d469d 100644
---- a/pkgs/applications/kde/kdepim-runtime/default.nix
-+++ b/pkgs/applications/kde/kdepim-runtime/default.nix
-@@ -3,7 +3,7 @@
+diff --git a/pkgs/desktops/plasma-5/kdeplasma-addons.nix b/pkgs/desktops/plasma-5/kdeplasma-addons.nix
+index f214d4070eec..94cf73084bfa 100644
+--- a/pkgs/desktops/plasma-5/kdeplasma-addons.nix
++++ b/pkgs/desktops/plasma-5/kdeplasma-addons.nix
+@@ -1,7 +1,7 @@
+ {
+   mkDerivation,
    extra-cmake-modules, kdoctools,
-   shared-mime-info,
-   akonadi, akonadi-calendar, akonadi-contacts, akonadi-mime, akonadi-notes,
--  kalarmcal, kcalutils, kcontacts, kdav, kdelibs4support, kidentitymanagement,
-+  kalarmcal, kcalutils, kcontacts, kdav, kidentitymanagement,
-   kimap, kldap, kmailtransport, kmbox, kmime, knotifications, knotifyconfig,
-   pimcommon, qtwebengine, libkgapi, qca-qt5, qtnetworkauth, qtspeech, qtxmlpatterns,
- }:
-@@ -17,7 +17,7 @@ mkDerivation {
-   nativeBuildInputs = [ extra-cmake-modules kdoctools shared-mime-info ];
+-  kconfig, kconfigwidgets, kcoreaddons, kcmutils, kdelibs4support, kholidays,
++  kconfig, kconfigwidgets, kcoreaddons, kcmutils, kholidays,
+   kio, knewstuff, kpurpose, kross, krunner, kservice, ksysguard,
+   kunitconversion, ibus, plasma-framework, plasma-workspace, qtdeclarative,
+   qtwebengine, qtx11extras
+@@ -11,7 +11,7 @@ mkDerivation {
+   name = "kdeplasma-addons";
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
    buildInputs = [
-     akonadi akonadi-calendar akonadi-contacts akonadi-mime akonadi-notes
--    kalarmcal kcalutils kcontacts kdav kdelibs4support kidentitymanagement kimap
-+    kalarmcal kcalutils kcontacts kdav kidentitymanagement kimap
-     kldap kmailtransport kmbox kmime knotifications knotifyconfig qtwebengine
-     pimcommon libkgapi qca-qt5 qtnetworkauth qtspeech qtxmlpatterns
+-    kconfig kconfigwidgets kcoreaddons kcmutils kdelibs4support kholidays kio
++    kconfig kconfigwidgets kcoreaddons kcmutils kholidays kio
+     knewstuff kpurpose kross krunner kservice ksysguard kunitconversion ibus
+     plasma-framework plasma-workspace qtdeclarative qtwebengine qtx11extras
    ];
