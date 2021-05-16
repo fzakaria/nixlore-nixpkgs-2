@@ -1,36 +1,72 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.aioymaps: init at 1.1.0
-Date: Sun, 16 May 2021 18:52:40 +0000
-Message-ID: <123273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.aioymaps: init at 1.1.0
+Date: Sun, 16 May 2021 18:52:41 +0000
+Message-ID: <123273.patch.6c91f3e4dc56@nixpkgs.nixlore.dev>
+In-Reply-To: <123273@nixpkgs.nixlore.dev>
+References: <123273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123273/commits/6c91f3e4dc569f058cb67d49c0b59b0846781c98
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python package fetch data from Yandex maps
-
-https://github.com/devbis/aioymaps
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123273
-base-commit: 311d9188408b45f526302bff739da6dc3f7297e5
+ .../python-modules/aioymaps/default.nix       | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aioymaps/default.nix
+
+diff --git a/pkgs/development/python-modules/aioymaps/default.nix b/pkgs/development/python-modules/aioymaps/default.nix
+new file mode 100644
+index 000000000000..4a6d806dee1d
+--- /dev/null
++++ b/pkgs/development/python-modules/aioymaps/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, aiohttp
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "aioymaps";
++  version = "1.1.0";
++  disabled = pythonOlder "3.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1rvgf4flvnpjj0sm14xlnfmmnlmkz6xq5h5mfb14amkfy76za3jm";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "aioymaps" ];
++
++  meta = with lib; {
++    description = "Python package fetch data from Yandex maps";
++    homepage = "https://github.com/devbis/aioymaps";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 916b7b9ece53..2542a1e07d54 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -351,6 +351,8 @@ in {
+ 
+   aiowinreg = callPackage ../development/python-modules/aiowinreg { };
+ 
++  aioymaps = callPackage ../development/python-modules/aioymaps { };
++
+   aiozeroconf = callPackage ../development/python-modules/aiozeroconf { };
+ 
+   airly = callPackage ../development/python-modules/airly { };
