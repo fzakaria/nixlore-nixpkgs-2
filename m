@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jul1u5" <jul1u5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pmbootstrap: init at 1.30.0
-Date: Wed, 12 May 2021 16:54:33 +0000
-Message-ID: <118444.rc631225936@nixpkgs.nixlore.dev>
-In-Reply-To: <118444.patch.ea3137a66b37@nixpkgs.nixlore.dev>
-References: <118444@nixpkgs.nixlore.dev> <118444.patch.ea3137a66b37@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: add possibility to add command Line arguments
+Date: Sun, 16 May 2021 12:52:46 +0000
+Message-ID: <118360.c841812957@nixpkgs.nixlore.dev>
+In-Reply-To: <118360@nixpkgs.nixlore.dev>
+References: <118360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118444#discussion_r631225936
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118360#issuecomment-841812957
+X-GitHub-Login: jul1u5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pmbootstrap/default.nix b/pkgs/tools/misc/pmbootstrap/default.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +    and not test_helpers_repo \
-> +    and not test_kconfig_check \
-> +    and not test_keys \
-> +    and not test_pkgrel_bump \
-> +    and not test_qemu_running_processes \
-> +    and not test_run_core \
-> +    and not test_shell_escape \
-> +    and not test_version"
-
-Please use disabledTests instead.
+VS Code 1.56 is now shipped with Electron 12 and running `code --enable-features=UseOzonePlatform --ozone-platform=wayland` uses Wayland. It would be great to have this merged.
