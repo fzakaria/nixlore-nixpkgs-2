@@ -1,27 +1,29 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firebird: 2.5.7 -> 2.5.9, init 3.0.7, init 4.0.0-rc1
-Date: Sun, 16 May 2021 03:01:31 +0000
-Message-ID: <121546.rc633033447@nixpkgs.nixlore.dev>
-In-Reply-To: <121546.rc633009379@nixpkgs.nixlore.dev>
-References: <121546@nixpkgs.nixlore.dev> <121546.rc633009379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia_15: run test suite and mark as broken
+Date: Sun, 16 May 2021 07:12:30 +0000
+Message-ID: <121114.c841779416@nixpkgs.nixlore.dev>
+In-Reply-To: <121114@nixpkgs.nixlore.dev>
+References: <121114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121546#discussion_r633033447
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121114#issuecomment-841779416
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/firebird/default.nix b/pkgs/servers/firebird/default.nix
-> @@ -1,91 +1,84 @@
-> [...]
->  
-> -  # TODO: Probably this hase to be tidied up..
-> -  # make install requires beeing. disabling the root checks
-> -  # dosen't work. Copying the files manually which can be found
-> -  # in ubuntu -dev -classic, -example packages:
-> -  # maybe some of those files can be removed again
-> -  installPhase = "cp -r gen/firebird $out";
-> +    configureFlags = base.configureFlags ++ [ "--with-system-icu" ];
+On Thu 29 Apr 2021, ninjin wrote:
+> 
+> On Thu 29 Apr 2021, Samuel Ainsworth wrote:
+> > 
+> > Not quite yet, iiuc @ninjin will be making that happen in a forthcoming PR. 
+> 
+> Yes, needs some mild polishing: regular expressions into patches and removal of cusses.
 
-Then don't remove the `(lib.optional  (icu != null) "--with-system-icu")`.
+All right, binary packages for v1.0.5 and v1.6.1 are now in a PR [1].
+
+[1]: https://github.com/NixOS/nixpkgs/pull/123188
+
+The 21.05 feature freeze is now five days away [2], so I guess we need a decision here. Personally, barring a working v1.6.x expression that builds from source (which I deem highly unlikely any time soon) I do think it makes sense to keep `julia_15` around. But, with tests disabled as it otherwise will not build and marked as broken so that the user can explicitly enable it if desired. Thoughts?
+
+[2]: https://github.com/NixOS/nixpkgs/issues/121972
