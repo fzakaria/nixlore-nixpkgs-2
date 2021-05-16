@@ -1,21 +1,27 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fx_cast_bridge: 0.0.7 -> 0.1.2
-Date: Sun, 16 May 2021 04:26:44 +0000
-Message-ID: <121963.c841764354@nixpkgs.nixlore.dev>
-In-Reply-To: <121963@nixpkgs.nixlore.dev>
-References: <121963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xjobs: init at 20200726
+Date: Sun, 16 May 2021 07:28:46 +0000
+Message-ID: <121999.rc633055414@nixpkgs.nixlore.dev>
+In-Reply-To: <121999.patch.f088ce558f74@nixpkgs.nixlore.dev>
+References: <121999@nixpkgs.nixlore.dev> <121999.patch.f088ce558f74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121963#issuecomment-841764354
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121999#discussion_r633055414
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/pkgs/tools/misc/xjobs/default.nix b/pkgs/tools/misc/xjobs/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    runHook postCheck
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out/{bin,man/man1,etc}
+> +    install -m755 ${pname} $out/bin/${pname}
+> +    install -m644 ${pname}.1 $out/man/man1/${pname}.1
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+use installManPage instead
