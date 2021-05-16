@@ -1,17 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: 2021.5.3 -> 2021.5.4
-Date: Sun, 16 May 2021 15:30:09 +0000
-Message-ID: <123056.c841832950@nixpkgs.nixlore.dev>
-In-Reply-To: <123056@nixpkgs.nixlore.dev>
-References: <123056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] libreswan: 3.2 -> 4.4
+Date: Sun, 16 May 2021 15:32:17 +0000
+Message-ID: <123254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123056#issuecomment-841832950
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123254
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was playing around with the terminals in VScodium. Their implementation is somehow limited in the amount of lines you can scroll back by default (unlike gnome-terminal which is set to 10 k lines in NixOS).
+###### Motivation for this change
 
-After a reboot I can't reproduce the failure (around `mobile_app/test_webhook.py`) on a Raspberry Pi 4.
+Updating libreswan and fixing various issues in the NixOS module
+This closes #48029 and completes #111320.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via `nixosTests.libreswan`
+- [x] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123254
+base-commit: 0f26006423d52b42994bde1c9db8ea51ff643bf7
