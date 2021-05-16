@@ -1,31 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] home-assistant: update component-packages
-Date: Sun, 16 May 2021 18:52:42 +0000
-Message-ID: <123273.patch.8355d5cba432@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: enable yandex_transport tests
+Date: Sun, 16 May 2021 18:52:43 +0000
+Message-ID: <123273.patch.f9f076aab079@nixpkgs.nixlore.dev>
 In-Reply-To: <123273@nixpkgs.nixlore.dev>
 References: <123273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123273/commits/8355d5cba4325120ff075673cd70b2564bbcf62a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123273/commits/f9f076aab0793cf3b7b8ca6769d7ee165177c984
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index e97bbae7f74a..2d17a0305ce3 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -972,7 +972,7 @@
-     "yale_smart_alarm" = ps: with ps; [ yalesmartalarmclient ];
-     "yamaha" = ps: with ps; [ rxv ];
-     "yamaha_musiccast" = ps: with ps; [ ]; # missing inputs: pymusiccast
--    "yandex_transport" = ps: with ps; [ ]; # missing inputs: aioymaps
-+    "yandex_transport" = ps: with ps; [ aioymaps ];
-     "yandextts" = ps: with ps; [ ];
-     "yeelight" = ps: with ps; [ yeelight ];
-     "yeelightsunflower" = ps: with ps; [ ]; # missing inputs: yeelightsunflower
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 3a8948f8982a..7024f09717ae 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -407,6 +407,7 @@ in with py.pkgs; buildPythonApplication rec {
+     "workday"
+     "worldclock"
+     "xiaomi_miio"
++    "yandex_transport"
+     "yeelight"
+     "zeroconf"
+     "zha"
