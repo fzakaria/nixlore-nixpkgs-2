@@ -1,37 +1,43 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-cli: fix build
-Date: Sun, 16 May 2021 20:22:35 +0000
-Message-ID: <123285.patch.6ab3e7b6da60@nixpkgs.nixlore.dev>
-In-Reply-To: <123285@nixpkgs.nixlore.dev>
-References: <123285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aioymaps: init at 1.1.0
+Date: Sun, 16 May 2021 20:24:58 +0000
+Message-ID: <123273.c841872668@nixpkgs.nixlore.dev>
+In-Reply-To: <123273@nixpkgs.nixlore.dev>
+References: <123273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123285/commits/6ab3e7b6da60835afed958f9505bf22a58b06cfa
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123273#issuecomment-841872668
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Older version of pyjwt has a test which doesn't fully agree
-with the new cryptography's output. However, azure-cli-core
-tests this, so we are relatively safe to disable tests for
-the pinned pyjwt package.
----
- pkgs/tools/admin/azure-cli/python-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Result of `nixpkgs-review pr 123273` at bf62e781 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
-index 87580a6e3b9f..421aa3da4a4b 100644
---- a/pkgs/tools/admin/azure-cli/python-packages.nix
-+++ b/pkgs/tools/admin/azure-cli/python-packages.nix
-@@ -457,6 +457,10 @@ let
-           inherit version;
-           sha256 = "15hflax5qkw1v6nssk1r0wkj83jgghskcmn875m3wgvpzdvajncd";
-         };
-+
-+        # new cryptography returns slightly different values than what's expected
-+        # this gets tested in azure-cli-core, so not absolutely necessary to run tests here
-+        doCheck = false;
-       });
- 
-       knack = super.knack.overridePythonAttrs(oldAttrs: rec {
+  1 package failed to build:
+
+- home-assistant
+
+  2 packages built successfully:
+
+- python38Packages.aioymaps
+- python39Packages.aioymaps
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 123273` at bf62e781 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant
+
+  2 packages built successfully:
+
+- python38Packages.aioymaps
+- python39Packages.aioymaps
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
