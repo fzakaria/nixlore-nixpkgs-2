@@ -1,20 +1,15 @@
-From: "ldesgoui" <ldesgoui@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-canary: 0.0.119 -> 0.0.121
-Date: Sun, 16 May 2021 14:32:57 +0000
-Message-ID: <122982.r660440067@nixpkgs.nixlore.dev>
-In-Reply-To: <122982@nixpkgs.nixlore.dev>
-References: <122982@nixpkgs.nixlore.dev>
+Subject: Re: yubikey-manager-qt: NameError: name 'yubikey' is not defined
+Date: Sun, 16 May 2021 14:38:11 +0000
+Message-ID: <122575.c841826385@nixpkgs.nixlore.dev>
+In-Reply-To: <122575@nixpkgs.nixlore.dev>
+References: <122575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122982#pullrequestreview-660440067
-X-GitHub-Login: ldesgoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122575#issuecomment-841826385
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested locally, works fine
-Thank you
-
-Reviewed-by: ldesgoui <ldesgoui@users.noreply.github.com>
+FTR, this is apparently caused by 1072da3e3ee2c7ec863aab18c79f5e29aa241065 which upgraded yubikey-manager from 3.1.2 to 4.x whereas yubikey-manager-qt actually depends on 3.1 since 4.x changed the API in a non backward compatible way. (FYI, @veehaitch )
