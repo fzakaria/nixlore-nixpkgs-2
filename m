@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/acme: harden systemd units
-Date: Sun, 16 May 2021 16:44:35 +0000
-Message-ID: <123258.rc633111807@nixpkgs.nixlore.dev>
-In-Reply-To: <123258.rc633111144@nixpkgs.nixlore.dev>
-References: <123258@nixpkgs.nixlore.dev> <123258.rc633111144@nixpkgs.nixlore.dev>
+Date: Sun, 16 May 2021 16:48:47 +0000
+Message-ID: <123258.rc633112181@nixpkgs.nixlore.dev>
+In-Reply-To: <123258.rc633110941@nixpkgs.nixlore.dev>
+References: <123258@nixpkgs.nixlore.dev> <123258.rc633110941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123258#discussion_r633111807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123258#discussion_r633112181
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,22 +15,97 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
 > @@ -21,15 +21,41 @@ let
 > [...]
-> -      ProtectSystem = "full";
-> -      PrivateTmp = true;
-> -
-> -      WorkingDirectory = "/tmp";
-> +    Type = "oneshot";
-> +    User = "acme";
-> +    Group = mkDefault "acme";
-> +    UMask = 0022;
+> +      "AF_INET"
+> +      "AF_INET6"
+> +    ];
+> +    RestrictNamespaces = true;
+> +    RestrictRealtime = true;
+> +    RestrictSUIDSGID = true;
+> +    SystemCallArchitectures = "native";
+> +    SystemCallFilter = "@system-service ~@resources ~@ipc ~@keyring ~@resources ~@setuid";
 
-Sadly, this interferes with access to http-01 challenges.
+> Is it intentional to have ~@resources there twice?
 
+Indeed unintentional, thanks for spotting this.
+
+> Also how does this affect a call to systemctl (for example to restart another service as configured in security.acme.certs.<cert>.postRun)?
+
+This is what is in `@resources`, so I think not at all.
 ```
-[Sun May 16 16:42:35.722162 2021] [core:error] [pid 3269:tid 140107940099648] (13)Permission denied: [client 192.168.1.1:51694] AH00035: access to /.well-known/acme-challenge/YjIqXHTp3AifLwWilpIr2bOwrNaMqBtlkfMXeaGGXhA denied (filesystem path '/var/lib/acme/acme-challenge/.well-known') because search permissions are missing on a component of the path
-[Sun May 16 16:42:37.718537 2021] [core:error] [pid 3269:tid 140107906528832] (13)Permission denied: [client 192.168.1.1:51698] AH00035: access to /.well-known/acme-challenge/YjIqXHTp3AifLwWilpIr2bOwrNaMqBtlkfMXeaGGXhA denied (filesystem path '/var/lib/acme/acme-challenge/.well-known') because search permissions are missing on a component of the path
-[Sun May 16 16:42:37.719453 2021] [core:error] [pid 3269:tid 140107898136128] (13)Permission denied: [client 192.168.1.1:51700] AH00035: access to /.well-known/acme-challenge/YjIqXHTp3AifLwWilpIr2bOwrNaMqBtlkfMXeaGGXhA denied (filesystem path '/var/lib/acme/acme-challenge/.well-known') because search permissions are missing on a component of the path
-[Sun May 16 16:42:40.271658 2021] [core:error] [pid 3269:tid 140107789030976] (13)Permission denied: [client 192.168.1.1:51706] AH00035: access to /.well-known/acme-challenge/5MYKzt-kQKMOzuxQ1y_tF_Fzz29w1v-S8VCYKZ4nL_E denied (filesystem path '/var/lib/acme/acme-challenge/.well-known') because search permissions are missing on a component of the path
-[Sun May 16 16:42:42.274052 2021] [core:error] [pid 3271:tid 140107940099648] (13)Permission denied: [client 192.168.1.1:51710] AH00035: access to /.well-known/acme-challenge/5MYKzt-kQKMOzuxQ1y_tF_Fzz29w1v-S8VCYKZ4nL_E denied (filesystem path '/var/lib/acme/acme-challenge/.well-known') because search permissions are missing on a component of the path
-[Sun May 16 16:42:43.275959 2021] [core:error] [pid 3270:tid 140107889743424] (13)Permission denied: [client 192.168.1.1:51714] AH00035: access to /.well-known/acme-challenge/5MYKzt-kQKMOzuxQ1y_tF_Fzz29w1v-S8VCYKZ4nL_E denied (filesystem path '/var/lib/acme/acme-challenge/.well-known') because search permissions are missing on a component of the path
+❯ systemd-analyze syscall-filter @resources
+@resources
+    # Alter resource settings
+    ioprio_set
+    mbind
+    migrate_pages
+    move_pages
+    nice
+    sched_setaffinity
+    sched_setattr
+    sched_setparam
+    sched_setscheduler
+    set_mempolicy
+    setpriority
+    setrlimit
+```
+Unless you meant the syscall filter in general. I think `@default`, which is part of `@system-service` takes care of that:
+```
+❯ systemd-analyze syscall-filter @default
+@default
+    # System calls that are always permitted
+    brk
+    cacheflush
+    clock_getres
+    clock_getres_time64
+    clock_gettime
+    clock_gettime64
+    clock_nanosleep
+    clock_nanosleep_time64
+    execve
+    exit
+    exit_group
+    futex
+    futex_time64
+    get_robust_list
+    get_thread_area
+    getegid
+    getegid32
+    geteuid
+    geteuid32
+    getgid
+    getgid32
+    getgroups
+    getgroups32
+    getpgid
+    getpgrp
+    getpid
+    getppid
+    getresgid
+    getresgid32
+    getresuid
+    getresuid32
+    getrlimit
+    getsid
+    gettid
+    gettimeofday
+    getuid
+    getuid32
+    membarrier
+    mmap
+    mmap2
+    munmap
+    nanosleep
+    pause
+    prlimit64
+    restart_syscall
+    rseq
+    rt_sigreturn
+    sched_yield
+    set_robust_list
+    set_thread_area
+    set_tid_address
+    set_tls
+    sigreturn
+    time
+    ugetrlimit
 ```
