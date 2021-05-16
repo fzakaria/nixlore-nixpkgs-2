@@ -1,13 +1,13 @@
-From: "pschyska" <pschyska@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] atop, netatop, nixos/atop: improve packaging and options
-Date: Sun, 16 May 2021 23:18:00 +0000
-Message-ID: <123053.rc633153024@nixpkgs.nixlore.dev>
+Date: Sun, 16 May 2021 23:19:59 +0000
+Message-ID: <123053.rc633153198@nixpkgs.nixlore.dev>
 In-Reply-To: <123053.rc633151414@nixpkgs.nixlore.dev>
 References: <123053@nixpkgs.nixlore.dev> <123053.rc633151414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123053#discussion_r633153024
-X-GitHub-Login: pschyska
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123053#discussion_r633153198
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,5 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +-PIDFile=/var/run/netatop.pid
 > ++PIDFile=/run/netatop.pid
 
-Yes, they are, at least on my system. However systemd warns about using /var/run and I wanted to suppress that warning.
-I could live with the warning and remove that patch though, if you insist :-)
+Bonus points if you submit a patch upstream instead. Many distros warn about this by now. Fix it upstream: fix it everywhere.
