@@ -1,28 +1,33 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyqt4: 4.12 -> 4.12.3
-Date: Sun, 16 May 2021 17:52:47 +0000
-Message-ID: <123263.c841851852@nixpkgs.nixlore.dev>
-In-Reply-To: <123263@nixpkgs.nixlore.dev>
-References: <123263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-c,rav1e: Remove myself as maintainer
+Date: Sun, 16 May 2021 17:52:57 +0000
+Message-ID: <123264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123263#issuecomment-841851852
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123264
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123263` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I'm not using rav1e anymore and we're now using svt-av1 for ffmpeg-full.
 
-  2 packages failed to build:
+###### Motivation for this change
 
-- appleseed
-- seexpr
+###### Things done
 
-  3 packages built:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- flatcam
-- python38Packages.pyqt4
-- python39Packages.pyqt4
-
-Failing packages are broken on master.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123264
+base-commit: 02ca98ea1408f85a4e1c91384508dcc159d19916
