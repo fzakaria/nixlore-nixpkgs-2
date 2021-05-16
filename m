@@ -1,29 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/acme: harden systemd units
-Date: Sun, 16 May 2021 19:39:32 +0000
-Message-ID: <123258.c841866751@nixpkgs.nixlore.dev>
-In-Reply-To: <123258@nixpkgs.nixlore.dev>
-References: <123258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick6: 6.9.12.8 -> 6.9.12-12
+Date: Sun, 16 May 2021 19:45:01 +0000
+Message-ID: <123227.r660460970@nixpkgs.nixlore.dev>
+In-Reply-To: <123227@nixpkgs.nixlore.dev>
+References: <123227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123258#issuecomment-841866751
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123227#pullrequestreview-660460970
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@m1cr0man I've updated the `SystemCallFilter` and added some comments.
+Approved.
 
-I also added `ProtectSystem = "strict";`, so now paths you want to access need to be added to `ReadOnlyPaths` or `ReadWritePaths`. Does that sound reasonable to you? The tests are not failing, but we would also need to add `security.acme.certs.<name>.directory`, wherever that gets used.
-```
-✗ PrivateNetwork=                                             Service has access to the host's network                                                             0.5
-✗ RestrictAddressFamilies=~AF_(INET|INET6)                    Service may allocate Internet sockets                                                                0.3
-✗ DeviceAllow=                                                Service has a device ACL with some special devices                                                   0.1
-✗ IPAddressDeny=                                              Service does not define an IP address allow list                                                     0.2
-✗ PrivateUsers=                                               Service has access to other users                                                                    0.2
-✗ SystemCallFilter=~@privileged                               System call allow list defined for service, and @privileged is included (e.g. chown is allowed)      0.2
-✗ RootDirectory=/RootImage=                                   Service runs within the host's root directory                                                        0.1
-✗ UMask=                                                      Files created by service are world-readable by default                                               0.1
-
-→ Overall exposure level for acme-a.example.test.service: 1.4 OK :-)
-```
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
