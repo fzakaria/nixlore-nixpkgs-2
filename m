@@ -1,39 +1,40 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] libkdegames: remove kdelibs4support dependency
-Date: Sun, 16 May 2021 19:36:20 +0000
-Message-ID: <123279.patch.b9ac4172eb1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] kdepim-runtime: remove kdelibs4support dependency
+Date: Sun, 16 May 2021 19:36:21 +0000
+Message-ID: <123279.patch.52837a216c7e@nixpkgs.nixlore.dev>
 In-Reply-To: <123279@nixpkgs.nixlore.dev>
 References: <123279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/b9ac4172eb1a6d1a2ff2c61b2d64f4238d662c51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/52837a216c7e3f7228c450b778f2021ce792a50a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/libkdegames.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/applications/kde/kdepim-runtime/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/libkdegames.nix b/pkgs/applications/kde/libkdegames.nix
-index 830837756b8b..8e96bc1ad56c 100644
---- a/pkgs/applications/kde/libkdegames.nix
-+++ b/pkgs/applications/kde/libkdegames.nix
-@@ -2,7 +2,6 @@
- , mkDerivation
- , extra-cmake-modules
- , kdoctools
--, kdelibs4support
- , qtdeclarative
- , kdeclarative
- , kdnssd
-@@ -16,7 +15,7 @@ mkDerivation {
-   pname = "libkdegames";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+diff --git a/pkgs/applications/kde/kdepim-runtime/default.nix b/pkgs/applications/kde/kdepim-runtime/default.nix
+index 335284aa6c4d..4ac0702d469d 100644
+--- a/pkgs/applications/kde/kdepim-runtime/default.nix
++++ b/pkgs/applications/kde/kdepim-runtime/default.nix
+@@ -3,7 +3,7 @@
+   extra-cmake-modules, kdoctools,
+   shared-mime-info,
+   akonadi, akonadi-calendar, akonadi-contacts, akonadi-mime, akonadi-notes,
+-  kalarmcal, kcalutils, kcontacts, kdav, kdelibs4support, kidentitymanagement,
++  kalarmcal, kcalutils, kcontacts, kdav, kidentitymanagement,
+   kimap, kldap, kmailtransport, kmbox, kmime, knotifications, knotifyconfig,
+   pimcommon, qtwebengine, libkgapi, qca-qt5, qtnetworkauth, qtspeech, qtxmlpatterns,
+ }:
+@@ -17,7 +17,7 @@ mkDerivation {
+   nativeBuildInputs = [ extra-cmake-modules kdoctools shared-mime-info ];
    buildInputs = [
--    kdelibs4support qtdeclarative kdeclarative kdnssd knewstuff openal libsndfile
-+    qtdeclarative kdeclarative kdnssd knewstuff openal libsndfile
-     qtquickcontrols
+     akonadi akonadi-calendar akonadi-contacts akonadi-mime akonadi-notes
+-    kalarmcal kcalutils kcontacts kdav kdelibs4support kidentitymanagement kimap
++    kalarmcal kcalutils kcontacts kdav kidentitymanagement kimap
+     kldap kmailtransport kmbox kmime knotifications knotifyconfig qtwebengine
+     pimcommon libkgapi qca-qt5 qtnetworkauth qtspeech qtxmlpatterns
    ];
-   meta = {
