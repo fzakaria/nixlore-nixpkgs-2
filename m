@@ -1,25 +1,36 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dduper: init at v0.04
-Date: Sun, 16 May 2021 08:06:44 +0000
-Message-ID: <123089.rc633059218@nixpkgs.nixlore.dev>
-In-Reply-To: <123089.rc633055514@nixpkgs.nixlore.dev>
-References: <123089@nixpkgs.nixlore.dev> <123089.rc633055514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] handlr: fix darwin build
+Date: Sun, 16 May 2021 08:09:18 +0000
+Message-ID: <123207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123089#discussion_r633059218
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123207
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/dduper/default.nix b/pkgs/tools/filesystems/dduper/default.nix
-> @@ -0,0 +1,47 @@
-> +{ lib, stdenv, fetchFromGitHub, btrfs-progs, python3 }:
-> +
-> +let
-> +  btrfsProgsPatched = btrfs-progs.overrideAttrs (oldAttrs: {
-> +    version = "5.9";
-> +    patches =
-> +      [ ./0001-Print-csum-for-a-given-file-on-stdout.patch
+###### Motivation for this change
 
-nixpkgs prefers fetchpatch if possible.
+ZHF: #122042
+cc @NixOS/nixos-release-managers
+
+Hydra failure: https://hydra.nixos.org/build/142549631/nixlog/1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123207
+base-commit: f2c015d33d1b36070c64b726662db42c6c87b7be
