@@ -1,15 +1,36 @@
-From: "jnetod" <jnetod@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3ql: 3.3.2 -> 3.7.2
-Date: Sun, 16 May 2021 20:58:44 +0000
-Message-ID: <123183.c841876701@nixpkgs.nixlore.dev>
-In-Reply-To: <123183@nixpkgs.nixlore.dev>
-References: <123183@nixpkgs.nixlore.dev>
+Subject: vice: 3.1 -> 3.5
+Date: Sun, 16 May 2021 21:01:47 +0000
+Message-ID: <123292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123183#issuecomment-841876701
-X-GitHub-Login: jnetod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123292
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It failed on aarch64. Which filesystem `grahamc-aarch64-community-8` uses on `/tmp`?
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: vice
+
+current version: 3.1
+desired version: 3.5
+
+###### Notify maintainers
+
+maintainers: @svanderburg
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+Also, the homepage should be https://vice-emu.sourceforge.io/, http://www.viceteam.org/ seems completely unrelated to the project.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/123292
