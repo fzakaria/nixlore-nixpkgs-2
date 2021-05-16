@@ -1,22 +1,15 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/acme: harden systemd units
-Date: Sun, 16 May 2021 17:33:32 +0000
-Message-ID: <123258.c841849274@nixpkgs.nixlore.dev>
-In-Reply-To: <123258@nixpkgs.nixlore.dev>
-References: <123258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gonic: Fix build error
+Date: Sun, 16 May 2021 17:39:27 +0000
+Message-ID: <123167.merged.1621186767@nixpkgs.nixlore.dev>
+In-Reply-To: <123167@nixpkgs.nixlore.dev>
+References: <123167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123258#issuecomment-841849274
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123167
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting a warning on my system after applying these changes:
-```
-May 16 18:27:37 myserv systemd[1]: acme-example.com.service:48: Failed to parse system call, ignoring: ~@ipc
-May 16 18:27:37 myserv systemd[1]: acme-example.com.service:48: Failed to parse system call, ignoring: ~@keyring
-May 16 18:27:37 myserv systemd[1]: acme-example.com.service:48: Failed to parse system call, ignoring: ~@resources
-May 16 18:27:37 myserv systemd[1]: acme-example.com.service:48: Failed to parse system call, ignoring: ~@setuid
-```
-Is the syntax correct? I don't know what it should be personally.
+Merged into master as 3bfc1b2cf4003da6a223e1bdd277960eda54745e.
