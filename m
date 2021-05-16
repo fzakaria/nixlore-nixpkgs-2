@@ -1,19 +1,27 @@
-From: "bergkvist" <bergkvist@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MacOS: Python shebang issue
-Date: Sun, 16 May 2021 05:25:21 +0000
-Message-ID: <123067.c841770004@nixpkgs.nixlore.dev>
-In-Reply-To: <123067@nixpkgs.nixlore.dev>
-References: <123067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.dhall-nix{,pkgs}: unbreak by allowing hnix 0.13
+Date: Sun, 16 May 2021 05:26:07 +0000
+Message-ID: <123094.rc633044437@nixpkgs.nixlore.dev>
+In-Reply-To: <123094.patch.08d32364b1ae@nixpkgs.nixlore.dev>
+References: <123094@nixpkgs.nixlore.dev> <123094.patch.08d32364b1ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123067#issuecomment-841770004
-X-GitHub-Login: bergkvist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123094#discussion_r633044437
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this also works around all the shebang-limitations (like maximum length, number of arguments, pointing to a script etc), I imagine this should be fairly polymorphic with respect to different unix-platforms.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -943,7 +943,16 @@ self: super: {
+> [...]
+>    dhall-json = generateOptparseApplicativeCompletions ["dhall-to-json" "dhall-to-yaml"] (dontCheck super.dhall-json);
+> -  dhall-nix = generateOptparseApplicativeCompletion "dhall-to-nix" super.dhall-nix;
+> +  # dhall-nix, dhall-nixpkgs: pull updated cabal files with updated bounds.
+> +  # Remove at next hackage update.
+> +  dhall-nix = generateOptparseApplicativeCompletion "dhall-to-nix" (overrideCabal super.dhall-nix {
+> +    revision = "2";
+> +    editedCabalFile = "1w90jrkzmbv5nasafkkv0kyfmnqkngldx2lr891113h2mqbbr3wx";
+> +  });
 
-One would need to check whether the python interpreter is a binary file or a text file before determining what to use for `NIX_PYTHONEXECUTABLE` though.
-
-The reference to `/bin/sh` could be a problem for reproducibility since it is outside of /nix/store/... (if the user has linked a non-POSIX compliant shell or something else here).
+Nice, I didn't realize it was this easy to get a new revision from Hackage.
