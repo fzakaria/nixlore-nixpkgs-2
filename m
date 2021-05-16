@@ -1,24 +1,15 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cntk: fix build
-Date: Sun, 16 May 2021 06:14:38 +0000
-Message-ID: <123197.c841775054@nixpkgs.nixlore.dev>
-In-Reply-To: <123197@nixpkgs.nixlore.dev>
-References: <123197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_4: fix build error on darwin
+Date: Sun, 16 May 2021 06:28:39 +0000
+Message-ID: <123169.c841776085@nixpkgs.nixlore.dev>
+In-Reply-To: <123169@nixpkgs.nixlore.dev>
+References: <123169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123197#issuecomment-841775054
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123169#issuecomment-841776085
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123197` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- python38Packages.cntk
-- python39Packages.cntk
-
-  1 package built:
-
-- cntk
+@OfBorg build ffmpeg
