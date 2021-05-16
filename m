@@ -1,40 +1,41 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] dragon: remove kdelibs4support dependency
-Date: Sun, 16 May 2021 19:36:04 +0000
-Message-ID: <123279.patch.14199e5e04d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] gwenview: remove kdelibs4support dependency
+Date: Sun, 16 May 2021 19:36:05 +0000
+Message-ID: <123279.patch.2354b4efdae5@nixpkgs.nixlore.dev>
 In-Reply-To: <123279@nixpkgs.nixlore.dev>
 References: <123279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/14199e5e04d2b352f82d2682d6983fa71538344b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/2354b4efdae5f96d95030a36cc19396c018500d0
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/dragon.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/kde/gwenview.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/dragon.nix b/pkgs/applications/kde/dragon.nix
-index 0ce6459e3f65..0483d535c9a6 100644
---- a/pkgs/applications/kde/dragon.nix
-+++ b/pkgs/applications/kde/dragon.nix
+diff --git a/pkgs/applications/kde/gwenview.nix b/pkgs/applications/kde/gwenview.nix
+index 0cd884d5401d..5fe126c04e63 100644
+--- a/pkgs/applications/kde/gwenview.nix
++++ b/pkgs/applications/kde/gwenview.nix
 @@ -2,7 +2,7 @@
    mkDerivation, lib,
    extra-cmake-modules, kdoctools,
-   baloo, baloo-widgets, kactivities, kbookmarks, kcmutils,
--  kcompletion, kconfig, kcoreaddons, kdelibs4support, kdbusaddons,
-+  kcompletion, kconfig, kcoreaddons, kdbusaddons,
-   kfilemetadata, ki18n, kiconthemes, kinit, kio, knewstuff, knotifications,
-   kparts, ktexteditor, kwindowsystem, phonon, solid, phonon-backend-gstreamer
+   exiv2, lcms2,
+-  baloo, kactivities, kdelibs4support, kio, kipi-plugins, libkdcraw, libkipi,
++  baloo, kactivities, kio, kipi-plugins, kitemmodels, kparts, libkdcraw, libkipi,
+   phonon, qtimageformats, qtsvg, qtx11extras, kinit
  }:
-@@ -17,7 +17,7 @@ mkDerivation {
+ 
+@@ -14,7 +14,8 @@ mkDerivation {
+   };
    nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   propagatedBuildInputs = [
-     baloo baloo-widgets kactivities kbookmarks kcmutils kcompletion kconfig
--    kcoreaddons kdelibs4support kdbusaddons kfilemetadata ki18n kiconthemes
-+    kcoreaddons kdbusaddons kfilemetadata ki18n kiconthemes
-     kinit kio knewstuff knotifications kparts ktexteditor kwindowsystem
-     phonon solid phonon-backend-gstreamer
+   buildInputs = [
+-    baloo exiv2 kactivities kdelibs4support kio libkdcraw lcms2 libkipi phonon
++    baloo kactivities kio kitemmodels kparts libkdcraw libkipi phonon
++    exiv2 lcms2
+     qtimageformats qtsvg qtx11extras
    ];
+   propagatedUserEnvPkgs = [ kipi-plugins libkipi (lib.getBin kinit) ];
