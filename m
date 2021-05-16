@@ -1,65 +1,46 @@
-From: "kanashimia" <kanashimia@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: river isn't reproducible, and possibly everything that uses zig
-Date: Sun, 16 May 2021 01:35:08 +0000
-Message-ID: <123187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alembic: 1.8.0 -> 1.8.1
+Date: Sun, 16 May 2021 01:37:49 +0000
+Message-ID: <123182.c841751437@nixpkgs.nixlore.dev>
+In-Reply-To: <123182@nixpkgs.nixlore.dev>
+References: <123182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123187
-X-GitHub-Login: kanashimia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123182#issuecomment-841751437
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Running river on nixos unstable [(link to a derivation)](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/window-managers/river/default.nix) results in this error:
+Result of `nixpkgs-review pr 123182` at 1dde95b7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package skipped due to time constraints:
+
+- blender
+
+  1 package built successfully:
+
+- alembic
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/development/libraries/alembic/default.nix:20:3:
 ```
-›river
-Illegal instruction at address 0xIllegal instruction (core dumped)
+   |
+20 |   buildPhase = ''
+   |   ^
 ```
-which is caused by this instruction: `vpbroadcastb ymm0,BYTE PTR [rbx+0x21]`
-It is an [AVX2 instruction](https://www.felixcloutier.com/x86/vpbroadcast), and i'm using AMD FX 6350, which only supports regular AVX
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-It seems that zig basically uses something like `-march=native` by default, which is questionable to say at least.
-I couldn't find an easy way to fix it, so i will leave this as an issue.
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-All other zig packages are possibly affected too, needs verification.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. ```
-   > nix shell n#river -c sh -c 'nix run n#elfx86exts $(which river)'
-   MODE64 (pop)
-   AVX (vmovups)
-   NOVLX (vmovups)
-   CMOV (cmovb)
-   BMI2 (mulx)
-   AVX2 (vpbroadcastq)
-   BMI (andn)
-   SSE2 (pause)
-   CPU Generation: Unknown
-   ```
-2. ```
-   > nix build n#river --no-substitute --rebuild
-   error: derivation '/nix/store/xbbhnvr9apag5y979qsihj9d613bac75-river-unstable-2021-05-07.drv' may not be deterministic: 
-   output '/nix/store/l9n6na4xly0pbjic4a7sbvvhn78z02cs-river-unstable-2021-05-07' differs
-    ```
-###### note: Ideally there needs to be a VM test.
-
-**Expected behavior**
-Doesn't use AVX2, build is reproducible.
-
-**Notify maintainers**
-@branwright1
-
-**Metadata**
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - river
-# a list of nixos modules affected by the problem
-module:
+Near pkgs/development/libraries/alembic/default.nix:29:3:
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/123187
+   |
+29 |   installPhase = ''
+   |   ^
+```
