@@ -1,41 +1,51 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] ksysguard: remove kdelibs4support dependency
-Date: Sun, 16 May 2021 19:36:26 +0000
-Message-ID: <123279.patch.60632718c063@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] powerdevil: remove kdelibs4support dependency
+Date: Sun, 16 May 2021 19:36:27 +0000
+Message-ID: <123279.patch.ce1c92a4d9bd@nixpkgs.nixlore.dev>
 In-Reply-To: <123279@nixpkgs.nixlore.dev>
 References: <123279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/60632718c063ad4d1bd1e2b82ba2f490fa64bbd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/ce1c92a4d9bd6c9026c928b3e2eae94e6e7f6995
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/ksysguard.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/plasma-5/powerdevil.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/ksysguard.nix b/pkgs/desktops/plasma-5/ksysguard.nix
-index fe904bb97a48..2c376b537503 100644
---- a/pkgs/desktops/plasma-5/ksysguard.nix
-+++ b/pkgs/desktops/plasma-5/ksysguard.nix
-@@ -2,7 +2,7 @@
-   mkDerivation, lib,
+diff --git a/pkgs/desktops/plasma-5/powerdevil.nix b/pkgs/desktops/plasma-5/powerdevil.nix
+index 28e6db853a16..9d2dc183cf16 100644
+--- a/pkgs/desktops/plasma-5/powerdevil.nix
++++ b/pkgs/desktops/plasma-5/powerdevil.nix
+@@ -1,7 +1,7 @@
+ {
+   mkDerivation, fetchpatch,
    extra-cmake-modules, kdoctools,
-   libcap, libpcap, lm_sensors,
--  kconfig, kcoreaddons, kdelibs4support, ki18n, kiconthemes, kitemviews,
-+  kconfig, kcoreaddons, ki18n, kiconthemes, kinit, kitemviews,
-   knewstuff, libksysguard, qtbase,
-   networkmanager-qt, libnl
+-  bluez-qt, kactivities, kauth, kconfig, kdbusaddons, kdelibs4support,
++  bluez-qt, kactivities, kauth, kconfig, kdbusaddons,
+   kglobalaccel, ki18n, kidletime, kio, knotifyconfig, kwayland, libkscreen,
+   ddcutil, networkmanager-qt, plasma-workspace, qtx11extras, solid, udev
  }:
-@@ -11,7 +11,7 @@ mkDerivation {
-   name = "ksysguard";
+@@ -11,18 +11,11 @@ mkDerivation {
    nativeBuildInputs = [ extra-cmake-modules kdoctools ];
    buildInputs = [
--    kconfig kcoreaddons kitemviews knewstuff kiconthemes libksysguard
--    kdelibs4support ki18n libcap libpcap lm_sensors networkmanager-qt libnl
-+    kconfig kcoreaddons kitemviews kinit kiconthemes knewstuff libksysguard
-+    ki18n libcap libpcap lm_sensors networkmanager-qt libnl
+     kconfig kdbusaddons knotifyconfig solid udev bluez-qt kactivities kauth
+-    kdelibs4support kglobalaccel ki18n kio kidletime kwayland libkscreen
++    kglobalaccel ki18n kio kidletime kwayland libkscreen
+     networkmanager-qt plasma-workspace qtx11extras
+     ddcutil
    ];
+   cmakeFlags = [
+     "-DHAVE_DDCUTIL=On"
+   ];
+-  patches = [
+-    # Reduce log message spam by setting the default log level to Warning.
+-    #(fetchpatch {
+-    #  url = "https://invent.kde.org/plasma/powerdevil/-/commit/c7590f9065ec9547b7fabad77a548bbc0c693113.patch";
+-    #  sha256 = "077whhi0jrb3bajx357k7n66hv7nchis8jix0nfc1zjvi9fm6pi2";
+-    #})
+-  ];
  }
