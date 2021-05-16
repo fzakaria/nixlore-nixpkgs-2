@@ -1,34 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlangR21: 21.3.8.22 -> 21.3.8.23
-Date: Sun, 16 May 2021 13:41:05 +0000
-Message-ID: <123240.c841818806@nixpkgs.nixlore.dev>
-In-Reply-To: <123240@nixpkgs.nixlore.dev>
-References: <123240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins: add todo-comments-nvim
+Date: Sun, 16 May 2021 13:47:50 +0000
+Message-ID: <123244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123240#issuecomment-841818806
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123244
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123240` at 74785a76 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package marked as broken and skipped:
+###### Things done
 
-- wings
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 packages built successfully:
-
-- erlangR21
-- lfe (lfe_1_3)
-
---------
-
-Result of `nixpkgs-review pr 123240` at 74785a76 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- erlangR21
-- lfe (lfe_1_3)
-- wings
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123244
+base-commit: c58b97674b12d238d9d21e8ab9ee9d7a6b81ae8f
