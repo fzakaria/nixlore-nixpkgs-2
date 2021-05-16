@@ -1,39 +1,50 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jmol: 14.31.38 -> 14.31.39
-Date: Sun, 16 May 2021 19:52:42 +0000
-Message-ID: <123281.patch.9682a2a49676@nixpkgs.nixlore.dev>
-In-Reply-To: <123281@nixpkgs.nixlore.dev>
-References: <123281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.indent-blankline-nvim-lua: init at 2021-04-28
+Date: Sun, 16 May 2021 19:54:56 +0000
+Message-ID: <123274.c841868825@nixpkgs.nixlore.dev>
+In-Reply-To: <123274@nixpkgs.nixlore.dev>
+References: <123274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123281/commits/9682a2a496769dec8a051d6a5d7b35fec359c4c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123274#issuecomment-841868825
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/jmol/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 123274` at a5d26f7c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/chemistry/jmol/default.nix b/pkgs/applications/science/chemistry/jmol/default.nix
-index d8f7bd5eb552..93ec987e2c69 100644
---- a/pkgs/applications/science/chemistry/jmol/default.nix
-+++ b/pkgs/applications/science/chemistry/jmol/default.nix
-@@ -17,14 +17,14 @@ let
-   };
- in
- stdenv.mkDerivation rec {
--  version = "14.31.38";
-+  version = "14.31.39";
-   pname = "jmol";
- 
-   src = let
-     baseVersion = "${lib.versions.major version}.${lib.versions.minor version}";
-   in fetchurl {
-     url = "mirror://sourceforge/jmol/Jmol/Version%20${baseVersion}/Jmol%20${version}/Jmol-${version}-binary.tar.gz";
--    sha256 = "sha256-yXJ1KtTH3bi24GFiVXu8zzQkreDkqbCxgm7fVoSJepg=";
-+    sha256 = "sha256-ss+QvBsmivqNdjXW45Sv9h/JXuZpryCGmRTsUgcDlRE=";
-   };
- 
-   patchPhase = ''
+  2 packages built successfully:
+
+- spacevim
+- vimPlugins.indent-blankline-nvim-lua
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
+--------
+
+Result of `nixpkgs-review pr 123274` at a5d26f7c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- spacevim
