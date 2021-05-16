@@ -1,76 +1,106 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.aiodns: 2.0.0 -> 3.0.0
-Date: Sun, 16 May 2021 14:59:52 +0000
-Message-ID: <123251.patch.f8beeb6f5965@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] poezio: fix build
+Date: Sun, 16 May 2021 14:59:53 +0000
+Message-ID: <123251.patch.acc178b2df44@nixpkgs.nixlore.dev>
 In-Reply-To: <123251@nixpkgs.nixlore.dev>
 References: <123251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123251/commits/f8beeb6f596593ce9d64a4d41e4edda794b5ed6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123251/commits/acc178b2df441d5cf92c7cf023efeaf7d7c3e1f4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiodns/default.nix         | 38 +++++++++++--------
- 1 file changed, 23 insertions(+), 15 deletions(-)
+ .../instant-messengers/poezio/default.nix     | 77 +++++++++++++------
+ 1 file changed, 53 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiodns/default.nix b/pkgs/development/python-modules/aiodns/default.nix
-index b2d725e8378c..9c626618ff0a 100644
---- a/pkgs/development/python-modules/aiodns/default.nix
-+++ b/pkgs/development/python-modules/aiodns/default.nix
-@@ -1,30 +1,38 @@
--{ lib, buildPythonPackage, fetchPypi, pythonOlder
--, python, pycares, typing ? null
+diff --git a/pkgs/applications/networking/instant-messengers/poezio/default.nix b/pkgs/applications/networking/instant-messengers/poezio/default.nix
+index df6e675fecb6..bd8c492ff28f 100644
+--- a/pkgs/applications/networking/instant-messengers/poezio/default.nix
++++ b/pkgs/applications/networking/instant-messengers/poezio/default.nix
+@@ -1,30 +1,59 @@
+-{ lib, buildPythonApplication, fetchFromGitHub, pythonOlder
+-, pytest, aiodns, slixmpp, pyinotify, potr, mpd2, cffi, pkg-config, setuptools }:
 +{ lib
-+, buildPythonPackage
++, aiodns
++, buildPythonApplication
++, cffi
 +, fetchFromGitHub
-+, pycares
++, mpd2
++, pkg-config
++, potr
++, pyasn1
++, pyasn1-modules
++, pyinotify
++, pytestCheckHook
 +, pythonOlder
-+, typing
- }:
++, setuptools
++, slixmpp
++, typing-extensions
++}:
++
+ buildPythonApplication rec {
+-    pname = "poezio";
+-    version = "0.13.1";
++  pname = "poezio";
++  version = "0.13.1";
++  disabled = pythonOlder "3.4";
  
- buildPythonPackage rec {
-   pname = "aiodns";
--  version = "2.0.0";
--  disabled = pythonOlder "3.5";
-+  version = "3.0.0";
-+  disabled = pythonOlder "3.6";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "815fdef4607474295d68da46978a54481dd1e7be153c7d60f9e72773cd38d77d";
+-    disabled = pythonOlder "3.4";
 +  src = fetchFromGitHub {
-+    owner = "saghul";
++    owner = pname;
 +    repo = pname;
-+    rev = "aiodns-${version}";
-+    sha256 = "1i91a43gsq222r8212jn4m6bxc3fl04z1mf2h7s39nqywxkggvlp";
-   };
++    rev = "v${version}";
++    sha256 = "041y61pcbdb86s04qwp8s1g6bp84yskc7vdizwpi2hz18y01x5fy";
++  };
  
--  propagatedBuildInputs = [ pycares ]
--    ++ lib.optional (pythonOlder "3.7") typing;
-+  propagatedBuildInputs = [
-+    pycares
-+  ] ++ lib.optional (pythonOlder "3.7") [
-+    typing
+-    checkInputs = [ pytest ];
+-    propagatedBuildInputs = [ aiodns slixmpp pyinotify potr mpd2 cffi setuptools ];
+-    nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
 +  ];
  
--  checkPhase = ''
--    ${python.interpreter} tests.py
--  '';
--
--  # 'Could not contact DNS servers'
-+  # Could not contact DNS servers
-   doCheck = false;
+-    src = fetchFromGitHub {
+-      owner = pname;
+-      repo = pname;
+-      rev = "v${version}";
+-      sha256 = "041y61pcbdb86s04qwp8s1g6bp84yskc7vdizwpi2hz18y01x5fy";
+-    };
++  propagatedBuildInputs = [
++    aiodns
++    cffi
++    mpd2
++    potr
++    pyasn1
++    pyasn1-modules
++    pyinotify
++    setuptools
++    slixmpp
++  ] ++ lib.optionals (pythonOlder "3.7") [
++    typing-extensions
++  ];
  
-+  pythonImportsCheck = [ "aiodns" ];
-+
-   meta = with lib; {
-+    description = "Simple DNS resolver for asyncio";
-     homepage = "https://github.com/saghul/aiodns";
-     license = licenses.mit;
--    description = "Simple DNS resolver for asyncio";
-+    maintainers = with maintainers; [ fab ];
-   };
- }
+-    checkPhase = ''
+-      pytest
+-    '';
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-    meta = with lib; {
+-      description = "Free console XMPP client";
+-      homepage = "https://poez.io";
+-      license = licenses.mit;
+-      maintainers = [ maintainers.lsix ];
+-    };
+-  }
++  meta = with lib; {
++    description = "Free console XMPP client";
++    homepage = "https://poez.io";
++    license = licenses.zlib;
++    maintainers = [ maintainers.lsix ];
++  };
++}
