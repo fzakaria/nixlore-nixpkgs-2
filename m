@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] snes9x-gtk: don't manually enableParallelBuilding
-Date: Sun, 16 May 2021 19:36:42 +0000
-Message-ID: <123279.patch.917b4fc6d9f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] dpdk: don't manually enableParallelBuilding
+Date: Sun, 16 May 2021 19:36:43 +0000
+Message-ID: <123279.patch.6978666e158a@nixpkgs.nixlore.dev>
 In-Reply-To: <123279@nixpkgs.nixlore.dev>
 References: <123279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/917b4fc6d9f99daee823287fd45d36f559cc937d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/6978666e158a9db981e826c341bf7aaab9d99d23
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 This is automatic for Meson builds.
 ---
- pkgs/misc/emulators/snes9x-gtk/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/os-specific/linux/dpdk/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/misc/emulators/snes9x-gtk/default.nix b/pkgs/misc/emulators/snes9x-gtk/default.nix
-index 3b5cb487f77a..8cebc664bca2 100644
---- a/pkgs/misc/emulators/snes9x-gtk/default.nix
-+++ b/pkgs/misc/emulators/snes9x-gtk/default.nix
-@@ -12,7 +12,6 @@ stdenv.mkDerivation rec {
-     sha256 = "12hpn7zcdvp30ldpw2zf115yjqv55n1ldjbids7vx0lvbpr06dm1";
-   };
+diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+index e71da643bb42..38dac78b3fec 100644
+--- a/pkgs/os-specific/linux/dpdk/default.nix
++++ b/pkgs/os-specific/linux/dpdk/default.nix
+@@ -63,8 +63,6 @@ in stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" ] ++ lib.optional mod "kmod";
  
 -  enableParallelBuilding = true;
-   nativeBuildInputs = [ meson ninja pkg-config wrapGAppsHook ];
-   buildInputs = [ SDL2 zlib gtk3 libxml2 libXv epoxy minizip pulseaudio portaudio ];
- 
+-
+   meta = with lib; {
+     description = "Set of libraries and drivers for fast packet processing";
+     homepage = "http://dpdk.org/";
