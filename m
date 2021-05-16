@@ -1,38 +1,21 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esbuild: 0.11.19 -> 0.11.23
-Date: Sun, 16 May 2021 19:01:58 +0000
-Message-ID: <123276.patch.bf7b94061d73@nixpkgs.nixlore.dev>
-In-Reply-To: <123276@nixpkgs.nixlore.dev>
-References: <123276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia: init julia_10-bin and julia_16-bin
+Date: Sun, 16 May 2021 19:02:11 +0000
+Message-ID: <123188.rc633126425@nixpkgs.nixlore.dev>
+In-Reply-To: <123188.patch.8949ae188a04@nixpkgs.nixlore.dev>
+References: <123188@nixpkgs.nixlore.dev> <123188.patch.8949ae188a04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123276/commits/bf7b94061d734791254215c30d557400a55b879a
-X-GitHub-Login: schnusch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123188#discussion_r633126425
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/esbuild/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11113,6 +11113,13 @@ in
+>    julia-stable = julia_15;
 
-diff --git a/pkgs/development/tools/esbuild/default.nix b/pkgs/development/tools/esbuild/default.nix
-index cc1c250d94db..6c4dcb0492d4 100644
---- a/pkgs/development/tools/esbuild/default.nix
-+++ b/pkgs/development/tools/esbuild/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "esbuild";
--  version = "0.11.19";
-+  version = "0.11.23";
- 
-   src = fetchFromGitHub {
-     owner = "evanw";
-     repo = "esbuild";
-     rev = "v${version}";
--    sha256 = "1cg1qjjsbqr9xbgh8m48vkcb52vf64ycd5x86px60apr068y9df9";
-+    sha256 = "0m9dhmvysdla9scam367hxjgbzgg8mbf9mn385qqvbmyx3svxakn";
-   };
- 
-   vendorSha256 = "1n5538yik72x94vzfq31qaqrkpxds5xys1wlibw2gn2am0z5c06q";
+I think we should reshuffle some of these as well. In particular, I don't think it makes sense for any of the "flagship" attributes to point to `julia_15` since that one's broken.
+
+Also I think an alias `julia_16 = julia_16-bin` would make sense.
