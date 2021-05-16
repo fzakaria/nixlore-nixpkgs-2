@@ -1,16 +1,33 @@
-From: "alissa-tung" <alissa-tung@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Please add bootstrap for Idris2 via Racket (not `cs`).
-Date: Sun, 16 May 2021 14:42:03 +0000
-Message-ID: <123249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stilo-themes: 3.36-3 -> 3.38-1
+Date: Sun, 16 May 2021 14:43:10 +0000
+Message-ID: <123250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123249
-X-GitHub-Login: alissa-tung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123250
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A modified version of https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/idris2/default.nix, but use Racket instead of Chez Scheme. And the variant of Racket can not set to `--cs` yet for we do not have that on `aarch64-linux` yet.
+###### Motivation for this change
+
+Update to version [3.38-1](https://github.com/lassekongo83/stilo-themes/releases/tag/v3.38-1)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/123249
+GitHub: https://github.com/NixOS/nixpkgs/pull/123250
+base-commit: 5bf5cb1b1b8c923c50e60a418d3bcdbf48389bf5
