@@ -1,17 +1,25 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcbuild: 0.1.2-pre -> archived, fix build (x86_64-linux)
-Date: Sun, 16 May 2021 07:56:40 +0000
-Message-ID: <123106.c841783121@nixpkgs.nixlore.dev>
-In-Reply-To: <123106@nixpkgs.nixlore.dev>
-References: <123106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dduper: init at v0.04
+Date: Sun, 16 May 2021 08:06:44 +0000
+Message-ID: <123089.rc633059218@nixpkgs.nixlore.dev>
+In-Reply-To: <123089.rc633055514@nixpkgs.nixlore.dev>
+References: <123089@nixpkgs.nixlore.dev> <123089.rc633055514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123106#issuecomment-841783121
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123089#discussion_r633059218
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> apparently these PRs are bleeding together.... there's no error
+> diff --git a/pkgs/tools/filesystems/dduper/default.nix b/pkgs/tools/filesystems/dduper/default.nix
+> @@ -0,0 +1,47 @@
+> +{ lib, stdenv, fetchFromGitHub, btrfs-progs, python3 }:
+> +
+> +let
+> +  btrfsProgsPatched = btrfs-progs.overrideAttrs (oldAttrs: {
+> +    version = "5.9";
+> +    patches =
+> +      [ ./0001-Print-csum-for-a-given-file-on-stdout.patch
 
-Actually there is probably still one mentioned in the OP https://hydra.nixos.org/build/142008015, but that is on x86_64-linux (likely because of the gcc10). If the version bump fixes it, we should do it. Otherwise, it's fine to mark xcbuild as broken on Linux.
+nixpkgs prefers fetchpatch if possible.
