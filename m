@@ -1,62 +1,48 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "a12l" <a12l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libical: fix darwin build
-Date: Sun, 16 May 2021 20:29:13 +0000
-Message-ID: <123286.patch.eb401e85209d@nixpkgs.nixlore.dev>
-In-Reply-To: <123286@nixpkgs.nixlore.dev>
-References: <123286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Introduce Arcan
+Date: Sun, 16 May 2021 20:29:43 +0000
+Message-ID: <123287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123286/commits/eb401e85209d55d2a3b30bec5a5f29f89eabfc9b
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123287
+X-GitHub-Login: a12l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libical/default.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libical/default.nix b/pkgs/development/libraries/libical/default.nix
-index fa396e966506..d7eb085df7f2 100644
---- a/pkgs/development/libraries/libical/default.nix
-+++ b/pkgs/development/libraries/libical/default.nix
-@@ -12,13 +12,12 @@
- , libical
- , python3
- , tzdata
-+, fixDarwinDylibNames
- , introspectionSupport ? stdenv.buildPlatform == stdenv.hostPlatform
--, gobject-introspection ? null
--, vala ? null
-+, gobject-introspection
-+, vala
- }:
- 
--assert introspectionSupport -> gobject-introspection != null && vala != null;
--
- stdenv.mkDerivation rec {
-   pname = "libical";
-   version = "3.0.9";
-@@ -47,6 +46,8 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optionals introspectionSupport [
-     gobject-introspection
-     vala
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    fixDarwinDylibNames
-   ];
-   installCheckInputs = [
-     # running libical-glib tests
-@@ -80,6 +81,13 @@ stdenv.mkDerivation rec {
-   # LD_LIBRARY_PATH and GI_TYPELIB_PATH variables
-   doInstallCheck = true;
-   enableParallelChecking = false;
-+  preInstallCheck = if stdenv.isDarwin then ''
-+    for testexe in $(find ./src/test -maxdepth 1 -type f -executable); do
-+      for lib in $(cd lib && ls *.3.dylib); do
-+        install_name_tool -change $lib $out/lib/$lib $testexe
-+      done
-+    done
-+  '' else null;
-   installCheckPhase = ''
-     runHook preInstallCheck
- 
+From arcan(1):
+
+> Arcan is a portable and fast self-sufficient multimedia engine for advanced visualization and analysis work in a wide range of applications e.g. game development, real-time streaming video, monitoring and surveillance, up to and including desktop compositors and window managers.
+
+This is a work in progress, expect force pushes to my repository.
+
+###### Things written
+
+- [x] Built with all relevant dependencies
+  - [x] Arcan
+  - [x] Xarcan
+- [x] Written expressions for selected appls
+  - [x] Durden
+  - [x] Pipeworld
+- [ ] Create security wrapper for Arcan
+- [ ] Write documentation describing Arcan's optional dependencies.
+
+###### How Things is built
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123287
+base-commit: 4d586a8cec77fd2f990a84ea1de6ee304c9d4c1d
