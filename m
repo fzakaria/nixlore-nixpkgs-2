@@ -1,65 +1,63 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] dawg-python: init at 0.7.2
-Date: Sun, 16 May 2021 08:21:33 +0000
-Message-ID: <123208.patch.8d4fb39e3459@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python3Packages.pymorphy2-dicts-ru: init at 2.4.417127.4579844
+Date: Sun, 16 May 2021 08:21:34 +0000
+Message-ID: <123208.patch.480c7c395bb6@nixpkgs.nixlore.dev>
 In-Reply-To: <123208@nixpkgs.nixlore.dev>
 References: <123208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123208/commits/8d4fb39e3459db81ced433b649719553582bde8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123208/commits/480c7c395bb6876d21ed35614c444def78c21f3e
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a pure Python reader for DAWGs created by dawgdic C++ library
-or DAWG Python extension.
+This package provides Russian dictionaries for pymorphy2.
 ---
- .../python-modules/dawg-python/default.nix    | 24 +++++++++++++++++++
+ .../python-modules/pymorphy2/dicts-ru.nix     | 23 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/dawg-python/default.nix
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymorphy2/dicts-ru.nix
 
-diff --git a/pkgs/development/python-modules/dawg-python/default.nix b/pkgs/development/python-modules/dawg-python/default.nix
+diff --git a/pkgs/development/python-modules/pymorphy2/dicts-ru.nix b/pkgs/development/python-modules/pymorphy2/dicts-ru.nix
 new file mode 100644
-index 000000000000..ba9c298a2e82
+index 000000000000..bee9dd492479
 --- /dev/null
-+++ b/pkgs/development/python-modules/dawg-python/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/pymorphy2/dicts-ru.nix
+@@ -0,0 +1,23 @@
 +{ lib
 +, fetchPypi
 +, buildPythonPackage
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dawg-python";
-+  version = "0.7.2";
++  pname = "pymorphy2-dicts-ru";
++  version = "2.4.417127.4579844";
 +
 +  src = fetchPypi {
-+    inherit version;
-+    pname = "DAWG-Python";
-+    hash = "sha256-Sl4yhuYmHMoC8gXP1VFqerEBkPowxRwo00WAj1leNCE=";
++    inherit pname version;
++    hash = "sha256-eMrQOtymBQIavTh6Oy61FchRuG6UaCoe8jVKLHT8wZY=";
 +  };
 +
-+  pythonImportsCheck = [ "dawg_python" ];
++  pythonImportsCheck = [ "pymorphy2_dicts_ru" ];
 +
 +  meta = with lib; {
-+    description = "Pure Python reader for DAWGs created by dawgdic C++ library or DAWG Python extension";
-+    homepage = "https://github.com/pytries/DAWG-Python";
++    description = "Russian dictionaries for pymorphy2";
++    homepage = "https://github.com/kmike/pymorphy2-dicts/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ danieldk ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bc88020a7f34..c6c9d154f65c 100644
+index c6c9d154f65c..cbf0dd202c55 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1727,6 +1727,8 @@ in {
+@@ -5851,6 +5851,8 @@ in {
  
-   datrie = callPackage ../development/python-modules/datrie { };
+   pymongo = callPackage ../development/python-modules/pymongo { };
  
-+  dawg-python = callPackage ../development/python-modules/dawg-python { };
++  pymorphy2-dicts-ru = callPackage ../development/python-modules/pymorphy2/dicts-ru.nix { };
 +
-   dbf = callPackage ../development/python-modules/dbf { };
+   pympler = callPackage ../development/python-modules/pympler { };
  
-   dbfread = callPackage ../development/python-modules/dbfread { };
+   pymsgbox = callPackage ../development/python-modules/pymsgbox { };
