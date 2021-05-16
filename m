@@ -1,43 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.py-canary: init 0.5.1
-Date: Sun, 16 May 2021 01:12:18 +0000
-Message-ID: <123175.c841748502@nixpkgs.nixlore.dev>
-In-Reply-To: <123175@nixpkgs.nixlore.dev>
-References: <123175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.dynamic-panel-transparency: 35 -> unstable-2021-03-04
+Date: Sun, 16 May 2021 01:18:32 +0000
+Message-ID: <123185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123175#issuecomment-841748502
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123185
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123175` at 8ddf1211 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build:
+This update adds GNOME [40](https://github.com/ewlsh/dynamic-panel-transparency/blob/f9e720e98e40c7a2d87928d09a7313c9ef2e832c/dynamic-panel-transparency%40rockon999.github.io/metadata.json#L5) support.
 
-- home-assistant
+Please inform me if the chosen version (35-unstable-2021-03-04) is correct.
 
-  2 packages built successfully:
+###### Things done
 
-- python38Packages.py-canary
-- python39Packages.py-canary
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 123175` at 8ddf1211 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- home-assistant
-
-  2 packages built successfully:
-
-- python38Packages.py-canary
-- python39Packages.py-canary
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123185
+base-commit: 66201e2c1de3b385f79286c956a15f5b6d227126
