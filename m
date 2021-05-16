@@ -1,20 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlangR21: 21.3.8.22 -> 21.3.8.23
-Date: Sun, 16 May 2021 22:31:22 +0000
-Message-ID: <123240.c841886798@nixpkgs.nixlore.dev>
-In-Reply-To: <123240@nixpkgs.nixlore.dev>
-References: <123240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] eukleides: specify texlive dependencies instead of buildInputs
+Date: Sun, 16 May 2021 22:34:04 +0000
+Message-ID: <123242.c841887074@nixpkgs.nixlore.dev>
+In-Reply-To: <123242@nixpkgs.nixlore.dev>
+References: <123242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123240#issuecomment-841886798
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123242#issuecomment-841887074
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123240` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> so I don't have an actual use case
 
-  2 packages built:
+Heh, me neither, although it is an interesting package.
 
-- erlangR21
-- lfe (lfe_1_3)
+Anyway, I'll get back to this next week and finish the PR at some point, so @SFrijters don't feel pressured into doing more work on this – you already solved the biggest problem!
