@@ -1,19 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/testing: add interactive serial stdout logs switch and dim them
-Date: Sun, 16 May 2021 09:19:02 +0000
-Message-ID: <123052.r660420710@nixpkgs.nixlore.dev>
-In-Reply-To: <123052@nixpkgs.nixlore.dev>
-References: <123052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
+Date: Sun, 16 May 2021 09:47:44 +0000
+Message-ID: <123046.c841793542@nixpkgs.nixlore.dev>
+In-Reply-To: <123046@nixpkgs.nixlore.dev>
+References: <123046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123052#pullrequestreview-660420710
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#issuecomment-841793542
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the fixups @erikarvstedt!
 
-LGTM
-
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+I kept the `TemporaryFileSystem`. I found that somewhere in nixpkgs (although I can’t remember where) and I like it quite a bit because it also hides `/etc` and the likes.
