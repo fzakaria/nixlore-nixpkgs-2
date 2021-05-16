@@ -1,33 +1,113 @@
-From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] docker: bump runc to 1.0-rc95, fixing CVE-2021-30465
-Date: Sun, 16 May 2021 20:46:54 +0000
-Message-ID: <123291.patch.53600565fdb8@nixpkgs.nixlore.dev>
-In-Reply-To: <123291@nixpkgs.nixlore.dev>
-References: <123291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.websockets: 8.1 -> 9.1
+Date: Sun, 16 May 2021 20:47:14 +0000
+Message-ID: <123283.c841875356@nixpkgs.nixlore.dev>
+In-Reply-To: <123283@nixpkgs.nixlore.dev>
+References: <123283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123291/commits/53600565fdb811bc7ac59d73eb59065d575658f2
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123283#issuecomment-841875356
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/docker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 123283` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index d2b300d12cd2..229bac78fb58 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -228,8 +228,8 @@ rec {
-       rev = "v${version}";
-       sha256 = "1l4ra9bsvydaxd2fy7dgxp7ynpp0mrlwvcdhxiafw596559ab6qk";
-     };
--    runcRev = "2c7861bc5e1b3e756392236553ec14a78a09f8bf"; # v1.0.0-rc94
--    runcSha256 = "0f11zr2d3bnycd6rmb1cynhy9zh169yj6kcn5s22wz2j6grghwz7";
-+    runcRev = "b9ee9c6314599f1b4a7f497e1f1f856fe433d3b7"; # v1.0.0-rc95
-+    runcSha256 = "18sbvmlvb6kird4w3rqsfrjdj7n25firabvdxsl0rxjfy9r1g2xb";
-     containerdRev = "12dca9790f4cb6b18a6a7a027ce420145cb98ee7"; # v1.5.1
-     containerdSha256 = "16q34yiv5q98b9d5vgy1lmmppg8agrmnfd1kzpakkf4czkws0p4d";
-     tiniRev = "de40ad007797e0dcd8b7126f27bb87401d224240"; # v0.19.0
+  2 packages marked as broken and skipped:
+
+- python38Packages.pytest-sanic
+- python39Packages.pytest-sanic
+
+  31 packages failed to build:
+
+- dyndnsc
+- home-assistant
+- python38Packages.aioambient
+- python38Packages.amqtt
+- python38Packages.entrance
+- python38Packages.entrance-with-router-features
+- python38Packages.hbmqtt
+- python38Packages.json-logging
+- python38Packages.pyppeteer
+- python38Packages.qiskit
+- python38Packages.qiskit-ibmq-provider
+- python38Packages.roombapy
+- python38Packages.sanic
+- python38Packages.sanic-auth
+- python38Packages.sanic-testing
+- python38Packages.simplisafe-python
+- python39Packages.aioambient
+- python39Packages.amqtt
+- python39Packages.entrance
+- python39Packages.entrance-with-router-features
+- python39Packages.json-logging
+- python39Packages.pyppeteer
+- python39Packages.qiskit
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.roombapy
+- python39Packages.sanic
+- python39Packages.sanic-auth
+- python39Packages.sanic-testing
+- python39Packages.simplisafe-python
+- theharvester
+- urlwatch
+
+  56 packages built:
+
+- appdaemon
+- datasette (python38Packages.datasette)
+- grab-site
+- onionshare
+- onionshare-gui
+- python38Packages.PyRMVtransport
+- python38Packages.aiopylgtv
+- python38Packages.authcaptureproxy
+- python38Packages.axis
+- python38Packages.denonavr
+- python38Packages.dependency-injector
+- python38Packages.elmax
+- python38Packages.fastapi
+- python38Packages.flask-socketio
+- python38Packages.homematicip
+- python38Packages.httpcore
+- python38Packages.httpx
+- python38Packages.ipfshttpclient
+- python38Packages.pylitterbot
+- python38Packages.pytest-httpx
+- python38Packages.python-binance
+- python38Packages.python-engineio
+- python38Packages.python-engineio_3
+- python38Packages.python-socketio
+- python38Packages.python-socketio_4
+- python38Packages.respx
+- python38Packages.slack-sdk
+- python38Packages.teslajsonpy
+- python38Packages.uvicorn
+- python38Packages.websockets
+- python39Packages.PyRMVtransport
+- python39Packages.aiopylgtv
+- python39Packages.authcaptureproxy
+- python39Packages.axis
+- python39Packages.datasette
+- python39Packages.denonavr
+- python39Packages.dependency-injector
+- python39Packages.elmax
+- python39Packages.fastapi
+- python39Packages.flask-socketio
+- python39Packages.homematicip
+- python39Packages.httpcore
+- python39Packages.httpx
+- python39Packages.ipfshttpclient
+- python39Packages.pylitterbot
+- python39Packages.pytest-httpx
+- python39Packages.python-binance
+- python39Packages.python-engineio
+- python39Packages.python-engineio_3
+- python39Packages.python-socketio
+- python39Packages.python-socketio_4
+- python39Packages.respx
+- python39Packages.slack-sdk
+- python39Packages.teslajsonpy
+- python39Packages.uvicorn
+- python39Packages.websockets
