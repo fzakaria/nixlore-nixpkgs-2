@@ -1,50 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.indent-blankline-nvim-lua: init at 2021-04-28
-Date: Sun, 16 May 2021 19:54:56 +0000
-Message-ID: <123274.c841868825@nixpkgs.nixlore.dev>
-In-Reply-To: <123274@nixpkgs.nixlore.dev>
-References: <123274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libacr38u: fix darwin build
+Date: Sun, 16 May 2021 19:55:26 +0000
+Message-ID: <123282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123274#issuecomment-841868825
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123282
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123274` at a5d26f7c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built successfully:
+ZHF: #122042
+cc @NixOS/nixos-release-managers
 
-- spacevim
-- vimPlugins.indent-blankline-nvim-lua
+Hydra failure: https://hydra.nixos.org/build/142048900/log
 
-  2 suggestions:
+###### Things done
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
---------
-
-Result of `nixpkgs-review pr 123274` at a5d26f7c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- spacevim
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123282
+base-commit: 74b74b05550f258e9055b824eff49b15637dd917
