@@ -1,70 +1,57 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.locationsharinglib: init at 4.1.6
-Date: Sun, 16 May 2021 18:46:45 +0000
-Message-ID: <123269.c841859547@nixpkgs.nixlore.dev>
-In-Reply-To: <123269@nixpkgs.nixlore.dev>
-References: <123269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/security.pki: handle PEMs w/o a final newline
+Date: Sun, 16 May 2021 18:49:29 +0000
+Message-ID: <123272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123269#issuecomment-841859547
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123272
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123269` at 9f6d6570 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Note: I'm not sure how to thoroughly test this, or which tests in `nixos/tests` are relevant.
 
-  2 packages built successfully:
-
-- python38Packages.locationsharinglib
-- python39Packages.locationsharinglib
-
-  2 suggestions:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.379s’
-Near pkgs/development/python-modules/locationsharinglib/default.nix:60:0:
+I did verify that on my system, with `config.security.pki.certificateFiles` containing some PEMs without final newlines, the resulting `/etc/ssl/certs/ca-certificates.crt` has all the erroneous occurrences of
 ```
-   |
-60 |     description = "Python package to retrieve coordinates from a Google account";
-   | ^
+-----END CERTIFICATE----------BEGIN CERTIFICATE-----
 ```
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.230s’
-Near pkgs/development/python-modules/locationsharinglib/default.nix:60:0:
+replaced with the corrected
 ```
-   |
-60 |     description = "Python package to retrieve coordinates from a Google account";
-   | ^
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
 ```
---------
+, with everything else remaining the same as before, which shows that this PR at least fixes the issue it aims to fix.
 
-Result of `nixpkgs-review pr 123269` at 9f6d6570 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built successfully:
+According to the ABNF grammar for PEM files described in [RFC
+7468][1], an eol character (i.e. a newline) is not mandatory after the
+posteb line (i.e. "-----END CERTIFICATE-----" in the case of
+certificates).
 
-- python38Packages.locationsharinglib
-- python39Packages.locationsharinglib
+This commit makes our CA certificate bundler expression account for
+the possibility that files in config.security.pki.certificateFiles
+might not have final newlines, by using `awk` instead of `cat` to
+concatenate them. (`awk` prints a final newline from each input file
+even if the file doesn't end with a newline.)
 
-  2 suggestions:
+[1]: https://datatracker.ietf.org/doc/html/rfc7468#section-3
 
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+###### Things done
 
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.275s’
-Near pkgs/development/python-modules/locationsharinglib/default.nix:60:0:
-```
-   |
-60 |     description = "Python package to retrieve coordinates from a Google account";
-   | ^
-```
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.276s’
-Near pkgs/development/python-modules/locationsharinglib/default.nix:60:0:
-```
-   |
-60 |     description = "Python package to retrieve coordinates from a Google account";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123272
+base-commit: 72df572fa3224a64189164446101721145c677da
