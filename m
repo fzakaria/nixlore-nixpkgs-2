@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/acme: harden systemd units
-Date: Sun, 16 May 2021 16:58:03 +0000
-Message-ID: <123258.rc633113222@nixpkgs.nixlore.dev>
-In-Reply-To: <123258.rc633110941@nixpkgs.nixlore.dev>
-References: <123258@nixpkgs.nixlore.dev> <123258.rc633110941@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos-rebuild:_Don=E2=80=99t_reset_the_experime?= =?utf-8?q?ntal_features?=
+Date: Sun, 16 May 2021 17:00:33 +0000
+Message-ID: <123246.c841844795@nixpkgs.nixlore.dev>
+In-Reply-To: <123246@nixpkgs.nixlore.dev>
+References: <123246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123258#discussion_r633113222
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123246#issuecomment-841844795
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -21,15 +21,41 @@ let
-> [...]
-> +      "AF_INET"
-> +      "AF_INET6"
-> +    ];
-> +    RestrictNamespaces = true;
-> +    RestrictRealtime = true;
-> +    RestrictSUIDSGID = true;
-> +    SystemCallArchitectures = "native";
-> +    SystemCallFilter = "@system-service ~@resources ~@ipc ~@keyring ~@resources ~@setuid";
+> does `--extra-X` append to `--X` ? if yes LGTM
 
-Remove the duplicate `@resources` deny entry.
+Yep’, see https://nixos.org/manual/nix/unstable/command-ref/conf-file.html?highlight=extra-#description
