@@ -1,59 +1,42 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] minio: set version variables with ldflags
-Date: Sun, 16 May 2021 10:00:20 +0000
-Message-ID: <123218.patch.acec233fcdca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] minio: 2021-05-11T23-27-41Z -> 2021-05-16T05-32-34Z
+Date: Sun, 16 May 2021 10:00:21 +0000
+Message-ID: <123218.patch.3fbdcefe1d13@nixpkgs.nixlore.dev>
 In-Reply-To: <123218@nixpkgs.nixlore.dev>
 References: <123218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123218/commits/acec233fcdca924e87e669ef548f7d0c24bd3ede
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123218/commits/3fbdcefe1d133f9a1d8a870bbd79eacb6ca6dc05
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set version variables with ldflags rather than sed in a postPatch phase
-Also means that CGO_ENABLED and -tags=kqueue can be set in the same
-place
-
-Add changelog
 ---
- pkgs/servers/minio/default.nix | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+ pkgs/servers/minio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index 47a790bd1976..2534322befd4 100644
+index 2534322befd4..d244abf2e68c 100644
 --- a/pkgs/servers/minio/default.nix
 +++ b/pkgs/servers/minio/default.nix
-@@ -30,25 +30,18 @@ buildGoModule rec {
+@@ -15,16 +15,16 @@ let
+ in
+ buildGoModule rec {
+   pname = "minio";
+-  version = "2021-05-11T23-27-41Z";
++  version = "2021-05-16T05-32-34Z";
  
-   subPackages = [ "." ];
+   src = fetchFromGitHub {
+     owner = "minio";
+     repo = "minio";
+     rev = "RELEASE.${version}";
+-    sha256 = "0yljq4lm9maz73ha9m38ljv977999p57rfkzybgzbjjrijgszm2b";
++    sha256 = "sha256-+zanqJMYNg/1c20cMm+bqVsW8VquucxEK5NiFAqOmS0=";
+   };
  
--  postPatch = ''
--    sed -i "s/Version.*/Version = \"${versionToTimestamp version}\"/g" cmd/build-constants.go
--    sed -i "s/ReleaseTag.*/ReleaseTag = \"RELEASE.${version}\"/g" cmd/build-constants.go
--    sed -i "s/CommitID.*/CommitID = \"${src.rev}\"/g" cmd/build-constants.go
--  '';
--
--  postConfigure = ''
--    export CGO_ENABLED=0
--  '';
--
--  buildFlagsArray = [
--    "-tags=kqueue"
--  ];
-+  preBuild = let t = "github.com/minio/minio/cmd"; in
-+    ''
-+      export CGO_ENABLED=0
-+      buildFlagsArray+=("-tags" "kqueue" "-ldflags" "-s -w -X ${t}.Version=${versionToTimestamp version} -X ${t}.ReleaseTag=RELEASE.${version} -X ${t}.CommitID=${src.rev}")
-+    '';
+-  vendorSha256 = "1dm8nbg86zvxakc7h4dafqb035sc5x6viz8p409l22l695qrp6bi";
++  vendorSha256 = "sha256-5aDD68nugFyWsySLEj7LXAdtFXFKWnqfz+5zF5wC2qw=";
  
-   passthru.tests.minio = nixosTests.minio;
+   doCheck = false;
  
-   meta = with lib; {
-     homepage = "https://www.minio.io/";
-     description = "An S3-compatible object storage server";
-+    changelog = "https://github.com/minio/minio/releases/tag/RELEASE.${version}";
-     maintainers = with maintainers; [ eelco bachp ];
-     platforms = platforms.unix;
-     license = licenses.agpl3Plus;
