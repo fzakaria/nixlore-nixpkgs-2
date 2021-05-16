@@ -1,38 +1,17 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dconf: fix d-bus activation
-Date: Sun, 16 May 2021 23:37:44 +0000
-Message-ID: <123303.patch.563ede1ae88a@nixpkgs.nixlore.dev>
-In-Reply-To: <123303@nixpkgs.nixlore.dev>
-References: <123303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Sun, 16 May 2021 23:40:32 +0000
+Message-ID: <123279.c841896022@nixpkgs.nixlore.dev>
+In-Reply-To: <123279@nixpkgs.nixlore.dev>
+References: <123279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123303/commits/563ede1ae88a07ca06fa821fd74a1d960fb44b3e
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279#issuecomment-841896022
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dconf now supports autostarting the d-bus service using systemd's d-bus activation.
+This seems to be the same error was the one I fixed previously: https://hydra.nixos.org/build/143059644
 
-https://gitlab.gnome.org/GNOME/dconf/-/commit/2781a8684855e4120c9948d8b40880bafafe1b12
-
-On NixOS, that requires making systemd aware of the package.
-
-Fixes: https://github.com/NixOS/nixpkgs/issues/123265
----
- nixos/modules/programs/dconf.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
-index ec85cb9d18c9..298abac8afa9 100644
---- a/nixos/modules/programs/dconf.nix
-+++ b/nixos/modules/programs/dconf.nix
-@@ -54,6 +54,8 @@ in
- 
-     services.dbus.packages = [ pkgs.dconf ];
- 
-+    systemd.packages = [ pkgs.dconf ];
-+
-     # For dconf executable
-     environment.systemPackages = [ pkgs.dconf ];
- 
+Maybe we are up for more of these? We might want to consider reverting / rewriting 77e97ac4cac8af9578fa328c5cac5eaa4597da56 instead?
