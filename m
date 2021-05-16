@@ -1,40 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doctl: 1.60.0 -> 1.61.0
-Date: Sun, 16 May 2021 02:44:24 +0000
-Message-ID: <123190.patch.09e8270cc041@nixpkgs.nixlore.dev>
-In-Reply-To: <123190@nixpkgs.nixlore.dev>
-References: <123190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcbuild: 0.1.2-pre -> archived, fix build (x86_64-linux)
+Date: Sun, 16 May 2021 02:49:00 +0000
+Message-ID: <123106.c841757391@nixpkgs.nixlore.dev>
+In-Reply-To: <123106@nixpkgs.nixlore.dev>
+References: <123106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123190/commits/09e8270cc04105a7dc53b1a6b223e540ef0717d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123106#issuecomment-841757391
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/doctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/doctl/default.nix b/pkgs/development/tools/doctl/default.nix
-index fee73f7e98ce..9ebc04ca63a0 100644
---- a/pkgs/development/tools/doctl/default.nix
-+++ b/pkgs/development/tools/doctl/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "doctl";
--  version = "1.60.0";
-+  version = "1.61.0";
- 
-   vendorSha256 = null;
- 
-@@ -32,7 +32,7 @@ buildGoModule rec {
-     owner = "digitalocean";
-     repo = "doctl";
-     rev = "v${version}";
--    sha256 = "sha256-HhJOjTuPuQT8CYRf4yaR+d/MyTWlM1y+FiEU7S5rEs0=";
-+    sha256 = "sha256-Z6G80Xg2DSoUj8vhxkDr3W/wh3fecRwxm0oly2GYDdg=";
-   };
- 
-   meta = with lib; {
+@jonringer The original question was whether we should remove `xcbuild` because it may become abandonware, and IMO the general answer should be "it depends". And, in this case we can't remove `xcbuild` unless we find something to replace, as many things depend on this to build.
