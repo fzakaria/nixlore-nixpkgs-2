@@ -1,41 +1,40 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] kdepim-runtime: add qtkeychain to buildInputs
-Date: Sun, 16 May 2021 19:35:37 +0000
-Message-ID: <123279.patch.deb62b74353c@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] akonadi-import-wizard: add qtkeychain buildInput
+Date: Sun, 16 May 2021 19:35:38 +0000
+Message-ID: <123279.patch.8e71c21dbb43@nixpkgs.nixlore.dev>
 In-Reply-To: <123279@nixpkgs.nixlore.dev>
 References: <123279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/deb62b74353c85620c03206e293a83cc7d8631bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279/commits/8e71c21dbb43f76fc1b5427d48c2c98e153a8f8f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/kdepim-runtime/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/kde/akonadi-import-wizard.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/kde/kdepim-runtime/default.nix b/pkgs/applications/kde/kdepim-runtime/default.nix
-index 335284aa6c4d..32f710e47569 100644
---- a/pkgs/applications/kde/kdepim-runtime/default.nix
-+++ b/pkgs/applications/kde/kdepim-runtime/default.nix
-@@ -5,7 +5,8 @@
-   akonadi, akonadi-calendar, akonadi-contacts, akonadi-mime, akonadi-notes,
-   kalarmcal, kcalutils, kcontacts, kdav, kdelibs4support, kidentitymanagement,
-   kimap, kldap, kmailtransport, kmbox, kmime, knotifications, knotifyconfig,
--  pimcommon, qtwebengine, libkgapi, qca-qt5, qtnetworkauth, qtspeech, qtxmlpatterns,
-+  pimcommon, libkgapi, libsecret,
-+  qca-qt5, qtkeychain, qtnetworkauth, qtspeech, qtwebengine, qtxmlpatterns,
+diff --git a/pkgs/applications/kde/akonadi-import-wizard.nix b/pkgs/applications/kde/akonadi-import-wizard.nix
+index 26b373fb3301..948f9e5d2a23 100644
+--- a/pkgs/applications/kde/akonadi-import-wizard.nix
++++ b/pkgs/applications/kde/akonadi-import-wizard.nix
+@@ -2,7 +2,8 @@
+   mkDerivation, lib, kdepimTeam,
+   extra-cmake-modules, kdoctools,
+   akonadi, karchive, kcontacts, kcrash, kidentitymanagement, kio,
+-  kmailtransport, kwallet, mailcommon, mailimporter, messagelib
++  kmailtransport, kwallet, mailcommon, mailimporter, messagelib,
++  qtkeychain, libsecret
  }:
  
  mkDerivation {
-@@ -19,6 +20,7 @@ mkDerivation {
-     akonadi akonadi-calendar akonadi-contacts akonadi-mime akonadi-notes
-     kalarmcal kcalutils kcontacts kdav kdelibs4support kidentitymanagement kimap
-     kldap kmailtransport kmbox kmime knotifications knotifyconfig qtwebengine
--    pimcommon libkgapi qca-qt5 qtnetworkauth qtspeech qtxmlpatterns
-+    pimcommon libkgapi libsecret
-+    qca-qt5 qtkeychain qtnetworkauth qtspeech qtxmlpatterns
+@@ -15,6 +16,7 @@ mkDerivation {
+   buildInputs = [
+     akonadi karchive kcontacts kcrash kidentitymanagement kio
+     kmailtransport kwallet mailcommon mailimporter messagelib
++    qtkeychain libsecret
    ];
+   outputs = [ "out" "dev" ];
  }
