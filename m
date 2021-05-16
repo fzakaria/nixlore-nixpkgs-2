@@ -1,36 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vice: 3.1 -> 3.5
-Date: Sun, 16 May 2021 21:01:47 +0000
-Message-ID: <123292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.0.11-9 -> 7.0.11-12
+Date: Sun, 16 May 2021 21:02:38 +0000
+Message-ID: <123225.c841877188@nixpkgs.nixlore.dev>
+In-Reply-To: <123225@nixpkgs.nixlore.dev>
+References: <123225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123292
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123225#issuecomment-841877188
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: vice
-
-current version: 3.1
-desired version: 3.5
-
-###### Notify maintainers
-
-maintainers: @svanderburg
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
-Also, the homepage should be https://vice-emu.sourceforge.io/, http://www.viceteam.org/ seems completely unrelated to the project.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/123292
+Part of this update was already done in 922271cc19bed6218015c9416a0a3d6062e86c07, so there's a merge conflict.
