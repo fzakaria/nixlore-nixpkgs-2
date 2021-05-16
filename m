@@ -1,113 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.websockets: 8.1 -> 9.1
-Date: Sun, 16 May 2021 20:47:14 +0000
-Message-ID: <123283.c841875356@nixpkgs.nixlore.dev>
-In-Reply-To: <123283@nixpkgs.nixlore.dev>
-References: <123283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inform6: fix darwin build
+Date: Sun, 16 May 2021 20:48:24 +0000
+Message-ID: <123231.r660465127@nixpkgs.nixlore.dev>
+In-Reply-To: <123231@nixpkgs.nixlore.dev>
+References: <123231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123283#issuecomment-841875356
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123231#pullrequestreview-660465127
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123283` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages marked as broken and skipped:
+Result of `nixpkgs-review pr 123231` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- python38Packages.pytest-sanic
-- python39Packages.pytest-sanic
+  1 package built:
 
-  31 packages failed to build:
+- inform6
 
-- dyndnsc
-- home-assistant
-- python38Packages.aioambient
-- python38Packages.amqtt
-- python38Packages.entrance
-- python38Packages.entrance-with-router-features
-- python38Packages.hbmqtt
-- python38Packages.json-logging
-- python38Packages.pyppeteer
-- python38Packages.qiskit
-- python38Packages.qiskit-ibmq-provider
-- python38Packages.roombapy
-- python38Packages.sanic
-- python38Packages.sanic-auth
-- python38Packages.sanic-testing
-- python38Packages.simplisafe-python
-- python39Packages.aioambient
-- python39Packages.amqtt
-- python39Packages.entrance
-- python39Packages.entrance-with-router-features
-- python39Packages.json-logging
-- python39Packages.pyppeteer
-- python39Packages.qiskit
-- python39Packages.qiskit-ibmq-provider
-- python39Packages.roombapy
-- python39Packages.sanic
-- python39Packages.sanic-auth
-- python39Packages.sanic-testing
-- python39Packages.simplisafe-python
-- theharvester
-- urlwatch
+Result of `nixpkgs-review pr 123231` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  56 packages built:
+  1 package built:
 
-- appdaemon
-- datasette (python38Packages.datasette)
-- grab-site
-- onionshare
-- onionshare-gui
-- python38Packages.PyRMVtransport
-- python38Packages.aiopylgtv
-- python38Packages.authcaptureproxy
-- python38Packages.axis
-- python38Packages.denonavr
-- python38Packages.dependency-injector
-- python38Packages.elmax
-- python38Packages.fastapi
-- python38Packages.flask-socketio
-- python38Packages.homematicip
-- python38Packages.httpcore
-- python38Packages.httpx
-- python38Packages.ipfshttpclient
-- python38Packages.pylitterbot
-- python38Packages.pytest-httpx
-- python38Packages.python-binance
-- python38Packages.python-engineio
-- python38Packages.python-engineio_3
-- python38Packages.python-socketio
-- python38Packages.python-socketio_4
-- python38Packages.respx
-- python38Packages.slack-sdk
-- python38Packages.teslajsonpy
-- python38Packages.uvicorn
-- python38Packages.websockets
-- python39Packages.PyRMVtransport
-- python39Packages.aiopylgtv
-- python39Packages.authcaptureproxy
-- python39Packages.axis
-- python39Packages.datasette
-- python39Packages.denonavr
-- python39Packages.dependency-injector
-- python39Packages.elmax
-- python39Packages.fastapi
-- python39Packages.flask-socketio
-- python39Packages.homematicip
-- python39Packages.httpcore
-- python39Packages.httpx
-- python39Packages.ipfshttpclient
-- python39Packages.pylitterbot
-- python39Packages.pytest-httpx
-- python39Packages.python-binance
-- python39Packages.python-engineio
-- python39Packages.python-engineio_3
-- python39Packages.python-socketio
-- python39Packages.python-socketio_4
-- python39Packages.respx
-- python39Packages.slack-sdk
-- python39Packages.teslajsonpy
-- python39Packages.uvicorn
-- python39Packages.websockets
+- inform6
+
+LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
