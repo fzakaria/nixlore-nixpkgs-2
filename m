@@ -1,18 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "n0emis" <n0emis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: river isn't reproducible, and possibly everything that uses zig
-Date: Sun, 16 May 2021 15:03:03 +0000
-Message-ID: <123187.c841829471@nixpkgs.nixlore.dev>
-In-Reply-To: <123187@nixpkgs.nixlore.dev>
-References: <123187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/prometheus: add password_file option to scrapeConfig's basic_auth
+Date: Sun, 16 May 2021 15:09:29 +0000
+Message-ID: <123252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123187#issuecomment-841829471
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123252
+X-GitHub-Login: n0emis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Zig takes everything from host e.g libc, ABI, cpu architecture so building it on user's hardware will use those attributes according to their hardware, ABI and libc.
+###### Motivation for this change
+Allows to not have basic_auth-credentials stored in the nix store
 
-This is exactly what the creator of the issue is pointing at as a problem, and the only good solution (at least in the Nix way) is to make all programs compiled with Zig target baseline x86_64 (or ultimately whichever features the Nixpkgs pipeline allows in C/C++ derivations)
-The idea of packaging with Nix is not just "being able to compile and done" but rather being able to compile deterministically.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123252
+base-commit: 5bf5cb1b1b8c923c50e60a418d3bcdbf48389bf5
