@@ -1,19 +1,69 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LLVM output reorganization makes bfd unable to find LLVMGold.so
-Date: Mon, 17 May 2021 14:27:48 +0000
-Message-ID: <123361.c842371329@nixpkgs.nixlore.dev>
-In-Reply-To: <123361@nixpkgs.nixlore.dev>
-References: <123361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linphone: use ffmpeg instead of ffmpeg_3
+Date: Mon, 17 May 2021 14:31:20 +0000
+Message-ID: <123366.c842373937@nixpkgs.nixlore.dev>
+In-Reply-To: <123366@nixpkgs.nixlore.dev>
+References: <123366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123361#issuecomment-842371329
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123366#issuecomment-842373937
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> just remember that most llvm changes will be a stdenv-rebuild for darwin.
+Result of `nixpkgs-review pr 123366` at 614ba2b5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Indeed, what would you prefer: Fixing this in this staging-next cycle (early, as in merge a PR today), or after branch-off at some point via staging-21.05?
+  2 packages built successfully:
 
-LTO-support in clang doesn't seem too important for nixpkgs itself, but it degrades the quality of `clangStdenv` of course.
+- liblinphone
+- linphone
+
+  5 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/instant-messengers/linphone/default.nix:68:5:
+```
+   |
+68 |     ./remove-bc_compute_full_version-usage.patch
+   |     ^
+```
+- warning: unused-argument
+
+Unused argument: `python`.
+Near pkgs/applications/networking/instant-messengers/linphone/default.nix:40:3:
+```
+   |
+40 | , python
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/networking/instant-messengers/linphone/default.nix:165:3:
+```
+    |
+165 |   installPhase = ''
+    |   ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchurl`.
+Near pkgs/applications/networking/instant-messengers/linphone/default.nix:12:3:
+```
+   |
+12 | , fetchurl
+   |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/instant-messengers/linphone/default.nix:67:5:
+```
+   |
+67 |     ./do-not-build-linphone-sdk.patch
+   |     ^
+```
