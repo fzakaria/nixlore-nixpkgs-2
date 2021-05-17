@@ -1,13 +1,13 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
-Date: Mon, 17 May 2021 21:42:43 +0000
-Message-ID: <123046.rc633887724@nixpkgs.nixlore.dev>
+Date: Mon, 17 May 2021 21:46:31 +0000
+Message-ID: <123046.rc633889342@nixpkgs.nixlore.dev>
 In-Reply-To: <123046.rc633875884@nixpkgs.nixlore.dev>
 References: <123046@nixpkgs.nixlore.dev> <123046.rc633875884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r633887724
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r633889342
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Needs to connect to redis
 > +    # PrivateNetwork = true;
 
-`false` is the default, there's no need to set it. The purpose of the comment is to explain why `true` is not used.
+Yeah, there is just no need to comment it. Just make it explicit.
