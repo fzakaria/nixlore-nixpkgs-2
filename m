@@ -1,23 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-udev-rules: 20210425 -> 20210501
-Date: Mon, 17 May 2021 21:02:35 +0000
-Message-ID: <121547.r661423317@nixpkgs.nixlore.dev>
-In-Reply-To: <121547@nixpkgs.nixlore.dev>
-References: <121547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mix2nix: init at 0.1.2
+Date: Mon, 17 May 2021 21:14:44 +0000
+Message-ID: <121555.c842644154@nixpkgs.nixlore.dev>
+In-Reply-To: <121555@nixpkgs.nixlore.dev>
+References: <121555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121547#pullrequestreview-661423317
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121555#issuecomment-842644154
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 121547 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- android-udev-rules
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I've tested, moving elixir to nativeBuildInputs.
+I think this just needs the update of mix2nix and this should be good to go.
+When you have a moment of course, no rush.
+Thanks again for the PR!
