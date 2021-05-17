@@ -1,31 +1,17 @@
-From: "ajs124" <git@ajs124.de>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tasks/filesystems: utillinux -> util-linux
-Date: Mon, 17 May 2021 12:48:20 +0000
-Message-ID: <123360.patch.8e7879302908@nixpkgs.nixlore.dev>
-In-Reply-To: <123360@nixpkgs.nixlore.dev>
-References: <123360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-c: Fix cargoSha256
+Date: Mon, 17 May 2021 12:48:31 +0000
+Message-ID: <123348.r660924779@nixpkgs.nixlore.dev>
+In-Reply-To: <123348@nixpkgs.nixlore.dev>
+References: <123348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123360/commits/8e7879302908efc80d437bdf5a9d0fd806fdb05a
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123348#pullrequestreview-660924779
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/filesystems.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-index 2aeb8598ada8..24f71d29427f 100644
---- a/nixos/modules/tasks/filesystems.nix
-+++ b/nixos/modules/tasks/filesystems.nix
-@@ -309,7 +309,7 @@ in
-         "mount-pstore" = {
-           serviceConfig = {
-             Type = "oneshot";
--            ExecStart = "${pkgs.utillinux}/bin/mount -t pstore -o nosuid,noexec,nodev pstore /sys/fs/pstore";
-+            ExecStart = "${pkgs.util-linux}/bin/mount -t pstore -o nosuid,noexec,nodev pstore /sys/fs/pstore";
-             ExecStartPost = pkgs.writeShellScript "wait-for-pstore.sh" ''
-               set -eu
-               TRIES=0
+It looks like this really cause a lot of rebuilds now (via `rav1e -> libheif -> ...`) so this actually needs to target staging. In that case: Would you mind updating the version as well?: https://github.com/lu-zero/cargo-c/releases/tag/v0.8.1 (I can also take care of it if necessary)
