@@ -1,15 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OfBorg does not run nix-build -A tests
-Date: Mon, 17 May 2021 21:08:16 +0000
-Message-ID: <123369.c842640417@nixpkgs.nixlore.dev>
-In-Reply-To: <123369@nixpkgs.nixlore.dev>
-References: <123369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logtop: fix darwin build
+Date: Mon, 17 May 2021 21:13:18 +0000
+Message-ID: <123399.r661430979@nixpkgs.nixlore.dev>
+In-Reply-To: <123399@nixpkgs.nixlore.dev>
+References: <123399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123369#issuecomment-842640417
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123399#pullrequestreview-661430979
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl why is that? Doesn't OfBorg only build changed hashes?
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 123399 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- logtop
+- tests.trivial
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
