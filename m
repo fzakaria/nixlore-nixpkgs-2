@@ -1,21 +1,27 @@
 From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
-Date: Mon, 17 May 2021 19:08:07 +0000
-Message-ID: <123046.c842562436@nixpkgs.nixlore.dev>
-In-Reply-To: <123046@nixpkgs.nixlore.dev>
-References: <123046@nixpkgs.nixlore.dev>
+Date: Mon, 17 May 2021 19:08:35 +0000
+Message-ID: <123046.rc633794487@nixpkgs.nixlore.dev>
+In-Reply-To: <123046.rc633116132@nixpkgs.nixlore.dev>
+References: <123046@nixpkgs.nixlore.dev> <123046.rc633116132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#issuecomment-842562436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r633794487
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are people expected to use the old paperless?
+> diff --git a/nixos/modules/services/misc/paperless-ng.nix b/nixos/modules/services/misc/paperless-ng.nix
+> @@ -0,0 +1,251 @@
+> [...]
+> +    RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
+> +    RestrictNamespaces = true;
+> +    RestrictRealtime = true;
+> +    RestrictSUIDSGID = true;
+> +    SystemCallArchitectures = "native";
+> +    SystemCallFilter = [ "@system-service" "~@privileged @resources @setuid @keyring" ];
+> +    TemporaryFileSystem = "/:ro";
+> +    UMask = "026";
 
-I’ll use the paperless-ng one, but I can’t answer that for everyone.
-
-> Are the modules interfaces similar?
-
-They are similar, but not the same. E.g. `paperless-ng` has a `mediaDir` that `paperless` has not. The options that go in `extraConfig` are also a little different: E.g. `paperless` has `PAPERLESS_DISABLE_LOGIN` while `paperless-ng` has `PAPERLESS_AUTO_LOGIN_USERNAME`.
+No particular reason, I changed it. Thanks!
