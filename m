@@ -1,31 +1,52 @@
-From: "Joachim Breitner" <mail@joachim-breitner.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-c: Fix cargoSha256
-Date: Mon, 17 May 2021 10:19:57 +0000
-Message-ID: <123348.patch.6f6d5c79a523@nixpkgs.nixlore.dev>
-In-Reply-To: <123348@nixpkgs.nixlore.dev>
-References: <123348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-cache: 0.6.1 -> 0.6.2
+Date: Mon, 17 May 2021 10:22:39 +0000
+Message-ID: <123346.c842207329@nixpkgs.nixlore.dev>
+In-Reply-To: <123346@nixpkgs.nixlore.dev>
+References: <123346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123348/commits/6f6d5c79a5239731f26cf7edb7b4fcb651137d2b
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123346#issuecomment-842207329
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-c/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 123346` at 13300901 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/rust/cargo-c/default.nix b/pkgs/development/tools/rust/cargo-c/default.nix
-index 7db1ea7f374a..9458cb030a7c 100644
---- a/pkgs/development/tools/rust/cargo-c/default.nix
-+++ b/pkgs/development/tools/rust/cargo-c/default.nix
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage rec {
-     '';
-   };
- 
--  cargoSha256 = "1rmhg9xhljgd5yq3xs0fzw1b0bgz7jfpf5mr2gviwqahl5vxvfiq";
-+  cargoSha256 = "0pxakfiidxfczh3harnjhb1zv340r812jxzwam8z2kyw3mkyhh8z";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ]
+  1 package built successfully:
+
+- cargo-cache
+
+  1 suggestion:
+
+- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
+
+`checkFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
+
+Near pkgs/development/tools/rust/cargo-cache/default.nix:18:3:
+```
+   |
+18 |   checkFlagsArray = [ "offline_tests" ];
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 123346` at 13300901 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- cargo-cache
+
+  1 suggestion:
+
+- error: no-flags-array <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-array.md>
+
+`checkFlagsArray` is only intended to be used in Bash, not as a Nix attribute.
+
+Near pkgs/development/tools/rust/cargo-cache/default.nix:18:3:
+```
+   |
+18 |   checkFlagsArray = [ "offline_tests" ];
+   |   ^
+```
