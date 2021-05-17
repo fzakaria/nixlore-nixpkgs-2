@@ -1,23 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libvncserver: fix darwin build
-Date: Mon, 17 May 2021 21:13:50 +0000
-Message-ID: <123397.r661431349@nixpkgs.nixlore.dev>
+Date: Mon, 17 May 2021 21:15:19 +0000
+Message-ID: <123397.r661432375@nixpkgs.nixlore.dev>
 In-Reply-To: <123397@nixpkgs.nixlore.dev>
 References: <123397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123397#pullrequestreview-661431349
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123397#pullrequestreview-661432375
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+LGTM, builds happily, macos 10.15.
 
-Result of nixpkgs-review pr 123397 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+`nixpkgs-review` happy too, nixos x86_64
 
-- tests.trivial
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: risicle <risicle@users.noreply.github.com>
