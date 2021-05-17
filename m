@@ -1,27 +1,29 @@
-From: "dlesl" <dlesl@users.noreply.github.com>
+From: "vtuan10" <vtuan10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add `beamDeps` argument to `rebar3Relx`
-Date: Mon, 17 May 2021 16:29:24 +0000
-Message-ID: <123384.rc633682212@nixpkgs.nixlore.dev>
-In-Reply-To: <123384.patch.9f7717ead032@nixpkgs.nixlore.dev>
-References: <123384@nixpkgs.nixlore.dev> <123384.patch.9f7717ead032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: add missing [DHCPServer] options
+Date: Mon, 17 May 2021 16:30:01 +0000
+Message-ID: <123385.rc633682652@nixpkgs.nixlore.dev>
+In-Reply-To: <123385.patch.faeb9e3233e1@nixpkgs.nixlore.dev>
+References: <123385@nixpkgs.nixlore.dev> <123385.patch.faeb9e3233e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123384#discussion_r633682212
-X-GitHub-Login: dlesl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123385#discussion_r633682652
+X-GitHub-Login: vtuan10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/rebar3-release.nix b/pkgs/development/beam-modules/rebar3-release.nix
-> @@ -27,28 +29,38 @@ let
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -716,10 +716,17 @@ let
 > [...]
->      propagatedBuildInputs = [checkouts];
->  
->      dontStrip = true;
->  
->      inherit src;
->  
-> -    setupHook = writeText "setupHook.sh" ''
-> -       addToSearchPath ERL_LIBS "$1/lib/erlang/lib/"
+>            "EmitSIP"
+>            "SIP"
+> +          "EmitPOP3"
+> +          "POP3"
+> +          "EmitSMTP"
+> +          "SMTP"
+> +          "EmitLPR"
+> +          "LPR="
 
-I removed this since there is nothing in `/lib` anyway
+```suggestion
+          "LPR"
+```
