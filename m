@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.0.212 -> 0.0.217
-Date: Mon, 17 May 2021 20:36:41 +0000
-Message-ID: <122525.r661404209@nixpkgs.nixlore.dev>
-In-Reply-To: <122525@nixpkgs.nixlore.dev>
-References: <122525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 0.13.3 -> 0.13.4
+Date: Mon, 17 May 2021 20:38:32 +0000
+Message-ID: <122524.r661405607@nixpkgs.nixlore.dev>
+In-Reply-To: <122524@nixpkgs.nixlore.dev>
+References: <122524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122525#pullrequestreview-661404209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122524#pullrequestreview-661405607
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 122525 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 122524 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- flyctl
+- fluxcd
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
