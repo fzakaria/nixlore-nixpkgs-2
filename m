@@ -1,58 +1,40 @@
-From: "roblabla" <unfiltered@roblab.la>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] audit: Fix python bindings
-Date: Mon, 17 May 2021 09:49:50 +0000
-Message-ID: <123342.patch.f67b8ea73120@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] audit: use python3
+Date: Mon, 17 May 2021 09:49:51 +0000
+Message-ID: <123342.patch.d08be77171b3@nixpkgs.nixlore.dev>
 In-Reply-To: <123342@nixpkgs.nixlore.dev>
 References: <123342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123342/commits/f67b8ea731208e14953d068ed6f506f83a049e3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123342/commits/d08be77171b356a9cdf57af9bba2d96290dbfc8c
 X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/audit/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/audit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/audit/default.nix b/pkgs/os-specific/linux/audit/default.nix
-index 9fd24eea6d9b..b685de0d14d0 100644
+index b685de0d14d0..de71b7d8c3e0 100644
 --- a/pkgs/os-specific/linux/audit/default.nix
 +++ b/pkgs/os-specific/linux/audit/default.nix
-@@ -3,11 +3,10 @@
+@@ -3,7 +3,7 @@
    runCommand,
    autoreconfHook,
    autoconf, automake, libtool,
--  enablePython ? false, python ? null,
-+  enablePython ? true, python, swig,
-+  linuxHeaders ? stdenv.cc.libc.linuxHeaders
+-  enablePython ? true, python, swig,
++  enablePython ? true, python3, swig,
+   linuxHeaders ? stdenv.cc.libc.linuxHeaders
  }:
  
--assert enablePython -> python != null;
--
- stdenv.mkDerivation rec {
-   pname = "audit";
-   version = "2.8.5"; # at the next release, remove the patches below!
-@@ -21,7 +20,7 @@ stdenv.mkDerivation rec {
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
  
    depsBuildBuild = [ buildPackages.stdenv.cc ];
    nativeBuildInputs = [ autoreconfHook ];
--  buildInputs = lib.optional enablePython python;
-+  buildInputs = lib.optionals enablePython [ python swig ];
+-  buildInputs = lib.optionals enablePython [ python swig ];
++  buildInputs = lib.optionals enablePython [ python3 swig ];
  
    configureFlags = [
      # z/OS plugin is not useful on Linux,
-@@ -69,8 +68,11 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  prePatch = ''
-+  postPatch = ''
-     sed -i 's,#include <sys/poll.h>,#include <poll.h>\n#include <limits.h>,' audisp/audispd.c
-+    substituteInPlace bindings/swig/src/auditswig.i \
-+      --replace "/usr/include/linux/audit.h" \
-+                "${linuxHeaders}/include/linux/audit.h"
-   ''
-   # According to https://stackoverflow.com/questions/13089166
-   # --whole-archive linker flag is required to be sure that linker
