@@ -1,19 +1,48 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fira-code: don't use variable font
-Date: Mon, 17 May 2021 13:25:21 +0000
-Message-ID: <123220.c842322476@nixpkgs.nixlore.dev>
-In-Reply-To: <123220@nixpkgs.nixlore.dev>
-References: <123220@nixpkgs.nixlore.dev>
+Subject: OfBorg does not run nix-build -A tests
+Date: Mon, 17 May 2021 13:30:02 +0000
+Message-ID: <123369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123220#issuecomment-842322476
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123369
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For a complete fix, I believe this would have to be reported upstream at [latex3/luaotfload](https://github.com/latex3/luaotfload). We could rename the file for Fira Code, but fixing it upstream would solve the problem for other fonts that may suffer from the same issue.
+**Describe the bug**
 
-I'm not familiar with Lua but from a cursory look, it seems that luaotfload [rolls its own parser for font files][1] so any fixes would probably have to be made there.
+Problems like #123368 and #123228 go unchecked.
 
-[1]: https://github.com/latex3/luaotfload/blob/d3b03695412a7a8ff0c58fd630527370a47ae5c6/src/fontloader/misc/fontloader-font-otr.lua
+**NB**: this is _not_ `passthru.tests`, but `pkgs.tests` aka `pkgs/tests`
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Break a test in pkgs/tests
+2. Create a PR
+3. Observe that OfBorg does not fail
+
+**Expected behavior**
+OfBorg evaluates the `tests` attribute as well.
+
+This *may* be achievable with `recurseIntoAttrs`. I'm not intimately familiar with OfBorg.
+
+**Screenshots**
+
+**Additional context**
+
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: tests
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/123369
