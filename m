@@ -1,15 +1,18 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mentalblock" <mentalblock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc*: force building a cross compiler if host and target platform differ
-Date: Mon, 17 May 2021 23:05:04 +0000
-Message-ID: <123419.merged.1621292704@nixpkgs.nixlore.dev>
-In-Reply-To: <123419@nixpkgs.nixlore.dev>
-References: <123419@nixpkgs.nixlore.dev>
+Subject: Re: Minikube's kube-proxy fails
+Date: Mon, 17 May 2021 23:05:39 +0000
+Message-ID: <123315.c842698412@nixpkgs.nixlore.dev>
+In-Reply-To: <123315@nixpkgs.nixlore.dev>
+References: <123315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123419
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123315#issuecomment-842698412
+X-GitHub-Login: mentalblock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ad0e5cab24bee3ad4faa5122207448072119a0a.
+I have also tried using the podman driver with minikube:
+`minikube start --driver=podman --container-runtime=cri-o`
+
+With this driver, the problem with kube-proxy still persists.
