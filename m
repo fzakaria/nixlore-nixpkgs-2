@@ -1,17 +1,24 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blobfuse: 1.0.2 -> 1.3.7, separately build cpplite
-Date: Mon, 17 May 2021 06:43:56 +0000
-Message-ID: <122976.c842048229@nixpkgs.nixlore.dev>
-In-Reply-To: <122976@nixpkgs.nixlore.dev>
-References: <122976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slade-git: 3.1.2 -> 3.2.0
+Date: Mon, 17 May 2021 06:46:42 +0000
+Message-ID: <122947.r660603543@nixpkgs.nixlore.dev>
+In-Reply-To: <122947@nixpkgs.nixlore.dev>
+References: <122947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122976#issuecomment-842048229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122947#pullrequestreview-660603543
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
+Approved.
 
- `git rebase -i` is a powerful command which achieves this, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
+```
+https://github.com/NixOS/nixpkgs/pull/122947
+
+1 package built:
+sladeUnstable
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
