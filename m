@@ -1,33 +1,37 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Apply suggestions from code review
-Date: Mon, 17 May 2021 18:32:47 +0000
-Message-ID: <123393.patch.d78143a21496@nixpkgs.nixlore.dev>
-In-Reply-To: <123393@nixpkgs.nixlore.dev>
-References: <123393@nixpkgs.nixlore.dev>
+Subject: julia_10-bin, julia_16-bin: add x86_64-darwin support
+Date: Mon, 17 May 2021 18:36:12 +0000
+Message-ID: <123394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123393/commits/d78143a2149683f834f5314990abd531f7cb19bb
-X-GitHub-Login: futile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123394
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/archivers/arc_unpacker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+Now that https://github.com/NixOS/nixpkgs/pull/123188 has landed, we have derivations for binary releases of julia versions 1.0.x and 1.6.x on x86_64-linux. It would be nice to expand platform support for these derivations, esp. for x86_64-darwin since that's what I have access to and use frequently.
 
-diff --git a/pkgs/tools/archivers/arc_unpacker/default.nix b/pkgs/tools/archivers/arc_unpacker/default.nix
-index 77d1fcdd265d..edf67f2f963b 100644
---- a/pkgs/tools/archivers/arc_unpacker/default.nix
-+++ b/pkgs/tools/archivers/arc_unpacker/default.nix
-@@ -2,8 +2,8 @@
- , libjpeg, zlib, openssl, libwebp, catch }:
- 
- stdenv.mkDerivation rec {
--  pname = "arc_unpacker-unstable";
--  version = "2021-05-17";
-+  pname = "arc_unpacker";
-+  version = "unstable-2021-05-17";
- 
-   src = fetchFromGitHub {
-     owner = "vn-tools";
+I've taken a hacky first stab at this already: https://gist.github.com/samuela/257b66127bceffcc11453a6992a92d3d. Unfortunately, it gets hung up on test failures bc of nix's strict build environment:
+```
+        From worker startup:    ERROR: IOError: bind: operation not permitted (EPERM)
+```
+I'm honestly not sure what the fix for this is. Removing the patch here (https://gist.github.com/samuela/257b66127bceffcc11453a6992a92d3d#file-1-6-bin-nix-L29) doesn't make any difference.
+
+If anyone has any ideas, please do let me know!
+
+**Notify maintainers**
+
+cc @ninjin @raskin
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: julia_10-bin julia_16-bin
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/123394
