@@ -1,19 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdhomerun-config-gui: 20200907 -> 20210224
-Date: Fri, 14 May 2021 14:01:10 +0000
-Message-ID: <117321.c841263195@nixpkgs.nixlore.dev>
-In-Reply-To: <117321@nixpkgs.nixlore.dev>
-References: <117321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: 0.40.0 -> 0.41.0
+Date: Mon, 17 May 2021 02:54:16 +0000
+Message-ID: <117490.c841944872@nixpkgs.nixlore.dev>
+In-Reply-To: <117490@nixpkgs.nixlore.dev>
+References: <117490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117321#issuecomment-841263195
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117490#issuecomment-841944872
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not maintaining this package, or am involved in this PR.
-
-If you can't edit the PR directly, please open an alternative PR implementing the suggestions, and link to this one, so it can be closed once the more complete version is merged.
-
-If you PR needs reviewers, please post it at https://discourse.nixos.org/t/prs-ready-for-review/3032 instead of pinging me ;-)
+Closing, superseded by https://github.com/NixOS/nixpkgs/pull/122139
