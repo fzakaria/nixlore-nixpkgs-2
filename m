@@ -1,29 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.spacy_models: 2.3.0 -> 3.0.0
-Date: Mon, 17 May 2021 07:53:47 +0000
-Message-ID: <123208.rc633301840@nixpkgs.nixlore.dev>
-In-Reply-To: <123208.rc633140608@nixpkgs.nixlore.dev>
-References: <123208@nixpkgs.nixlore.dev> <123208.rc633140608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security.pki: handle PEMs w/o a final newline
+Date: Mon, 17 May 2021 07:54:43 +0000
+Message-ID: <123272.c842101066@nixpkgs.nixlore.dev>
+In-Reply-To: <123272@nixpkgs.nixlore.dev>
+References: <123272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123208#discussion_r633301840
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123272#issuecomment-842101066
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -7686,10 +7692,16 @@ in {
-> [...]
->  
-> +  spacy-alignments = callPackage ../development/python-modules/spacy-alignments { };
-> +
->    spacy-legacy = callPackage ../development/python-modules/spacy/legacy.nix { };
->  
->    spacy_models = callPackage ../development/python-modules/spacy/models.nix { };
->  
-> +  spacy_pkuseg = callPackage ../development/python-modules/spacy_pkuseg { };
-
-Thanks! Fixed. I also changed the license to `mit`. In contrast to upstream `pkuseg`, `spacy-pkuseg` has redistributable data:
-
-https://github.com/explosion/spaCy/issues/6214#issuecomment-704739719
+@edolstra Not sure who "owns" this code, but the particular command I'm changing was written by you in d2bfb5ceb08bed179a996969119a4c72b8eb147a, so I've added you as a reviewer, hope you don't mind.
