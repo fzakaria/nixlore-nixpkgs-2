@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: add update-config script
-Date: Mon, 17 May 2021 07:48:39 +0000
-Message-ID: <123325.c842096509@nixpkgs.nixlore.dev>
-In-Reply-To: <123325@nixpkgs.nixlore.dev>
-References: <123325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.spacy_models: 2.3.0 -> 3.0.0
+Date: Mon, 17 May 2021 07:51:23 +0000
+Message-ID: <123208.rc633299366@nixpkgs.nixlore.dev>
+In-Reply-To: <123208.rc633140493@nixpkgs.nixlore.dev>
+References: <123208@nixpkgs.nixlore.dev> <123208.rc633140493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123325#issuecomment-842096509
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123208#discussion_r633299366
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not make this part of the update script? https://github.com/NixOS/nixpkgs/blob/354e005d6c7a910fd009b90360545fed8ddba4a2/pkgs/development/libraries/pipewire/update.sh
+> diff --git a/pkgs/development/python-modules/spacy-alignments/default.nix b/pkgs/development/python-modules/spacy-alignments/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    setuptools-rust
+> +  ] ++ (with rustPlatform; [
+> +    rustPlatform.cargoSetupHook
+> +    rustPlatform.rust.cargo
+> +    rustPlatform.rust.rustc
+
+Whoops. Forgot to strip the prefixes. Fixed now!
