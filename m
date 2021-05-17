@@ -1,17 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPythonPackage: add support for conda binary packages
-Date: Mon, 17 May 2021 06:44:04 +0000
-Message-ID: <123323.c842048317@nixpkgs.nixlore.dev>
-In-Reply-To: <123323@nixpkgs.nixlore.dev>
-References: <123323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.prayer-times-calculator: init at 0.0.4
+Date: Mon, 17 May 2021 06:47:17 +0000
+Message-ID: <123151.c842050940@nixpkgs.nixlore.dev>
+In-Reply-To: <123151@nixpkgs.nixlore.dev>
+References: <123151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123323#issuecomment-842048317
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123151#issuecomment-842050940
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is my intention to get rid of the `format = ...` in time. Instead, users should select the hooks they need based on the build system of the package. Therefore, I think here the changes to `buildPythonPackage` should be undone. Instead, if you want to work with conda, add those hooks to `nativeBuildInputs`.
+Result of `nixpkgs-review pr 123151` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We also need to agree on who will maintain additions like these in Nixpkgs.
+  3 packages built:
+
+- home-assistant
+- python38Packages.prayer-times-calculator
+- python39Packages.prayer-times-calculator
