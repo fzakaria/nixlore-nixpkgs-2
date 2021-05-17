@@ -1,34 +1,34 @@
-From: "LouisDK1" <LouisDK1@users.noreply.github.com>
+From: "Louis Tim Larsen" <louis@louis.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hdhomerun-config-gui: install path correction and warning about libhdhomerun version added
-Date: Mon, 17 May 2021 17:53:55 +0000
-Message-ID: <123390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hdhomerun-config-gui: fix install bin path
+Date: Mon, 17 May 2021 17:53:56 +0000
+Message-ID: <123390.patch.5016b92a89b3@nixpkgs.nixlore.dev>
+In-Reply-To: <123390@nixpkgs.nixlore.dev>
+References: <123390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123390/commits/5016b92a89b35cbfeef7f7191b7ff83f67acfedc
 X-GitHub-Login: LouisDK1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package failed to build correctly due to wrong install path.
-Also same version of libhdhomerun is needed hence warning added.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also make sure to run pre and post install hooks.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123390
-base-commit: b9c8e5b757f8d080c774762ac3d0f3c70b021a5d
+ pkgs/applications/video/hdhomerun-config-gui/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/video/hdhomerun-config-gui/default.nix b/pkgs/applications/video/hdhomerun-config-gui/default.nix
+index 62726dff4112..32f4267d9fcc 100644
+--- a/pkgs/applications/video/hdhomerun-config-gui/default.nix
++++ b/pkgs/applications/video/hdhomerun-config-gui/default.nix
+@@ -16,7 +16,9 @@ stdenv.mkDerivation rec {
+   makeFlags = [ "SUBDIRS=src" ];
+ 
+   installPhase = ''
+-    install -vDm 755 src/hdhomerun_config_gui $out/usr/bin/hdhomerun_config_gui
++    runHook preInstall
++    install -vDm 755 src/hdhomerun_config_gui $out/bin/hdhomerun_config_gui
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
