@@ -1,29 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonnet: 2.4.0 -> 2.5.2
-Date: Mon, 17 May 2021 04:56:39 +0000
-Message-ID: <122943.rc633221130@nixpkgs.nixlore.dev>
-In-Reply-To: <122943.patch.9311ac55bdf5@nixpkgs.nixlore.dev>
-References: <122943@nixpkgs.nixlore.dev> <122943.patch.9311ac55bdf5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scite: 4.0.5 -> 5.0.2
+Date: Mon, 17 May 2021 05:01:16 +0000
+Message-ID: <122952.r660552600@nixpkgs.nixlore.dev>
+In-Reply-To: <122952@nixpkgs.nixlore.dev>
+References: <122952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122943#discussion_r633221130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122952#pullrequestreview-660552600
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pythonnet/default.nix b/pkgs/development/python-modules/pythonnet/default.nix
-> @@ -59,36 +64,44 @@ buildPythonPackage rec {
-> [...]
->  
->    buildInputs = [
->      glib
->      mono
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytest
+Approved.
 
-```suggestion
-    pytestCheckHook
-```
+LGTM
+
+Result of nixpkgs-review pr 122952 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- scite
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
