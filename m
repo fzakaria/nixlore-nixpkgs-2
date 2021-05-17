@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] influxdb2: 2.0.2 -> 2.0.6 [ZHF]
-Date: Mon, 17 May 2021 06:52:57 +0000
-Message-ID: <122973.r660608144@nixpkgs.nixlore.dev>
-In-Reply-To: <122973@nixpkgs.nixlore.dev>
-References: <122973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apispec: 4.3.1 -> 4.4.1
+Date: Mon, 17 May 2021 07:02:24 +0000
+Message-ID: <123027.r660614958@nixpkgs.nixlore.dev>
+In-Reply-To: <123027@nixpkgs.nixlore.dev>
+References: <123027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122973#pullrequestreview-660608144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123027#pullrequestreview-660614958
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,15 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 122973 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/123027
 
-- influxdb2
+1 package failed to build:
+apache-airflow
+
+4 packages built:
+python38Packages.apispec python38Packages.flask-appbuilder python39Packages.apispec python39Packages.flask-appbuilder
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
