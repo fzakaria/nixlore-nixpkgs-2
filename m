@@ -1,30 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dduper: init at v0.04
-Date: Mon, 17 May 2021 00:10:59 +0000
-Message-ID: <123089.rc633159792@nixpkgs.nixlore.dev>
-In-Reply-To: <123089.patch.ec2c8dfc2bd0@nixpkgs.nixlore.dev>
-References: <123089@nixpkgs.nixlore.dev> <123089.patch.ec2c8dfc2bd0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ace: 7.0.1 -> 7.0.2
+Date: Mon, 17 May 2021 00:15:18 +0000
+Message-ID: <123204.c841902206@nixpkgs.nixlore.dev>
+In-Reply-To: <123204@nixpkgs.nixlore.dev>
+References: <123204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123089#discussion_r633159792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123204#issuecomment-841902206
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/dduper/default.nix b/pkgs/tools/filesystems/dduper/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +      repo = "${pname}";
-> +      rev = "${version}";
-> +      sha256 = "09ncdawxkffldadqhfblqlkdl05q2qmywxyg6p61fv3dr2f2v5wm";
-> +    };
-> +
-> +  buildInputs = [
-> +      btrfsProgsPatched
-> +      py3
+> I'm not using nixos anymore, would you mind removing me from maintainers? Thanks!
 
-```suggestion
-    btrfsProgsPatched
-    py3
-```
+Please create a PR with that.
