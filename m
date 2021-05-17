@@ -1,91 +1,40 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkg-config-wrapper: mangle PKG_CONFIG_PATH{,_FOR_BUILD} correctly
-Date: Mon, 17 May 2021 22:15:28 +0000
-Message-ID: <123415.patch.b11d65c85085@nixpkgs.nixlore.dev>
-In-Reply-To: <123415@nixpkgs.nixlore.dev>
-References: <123415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ultrastardx: 2020.4.0 -> 2021-04-03
+Date: Mon, 17 May 2021 22:20:24 +0000
+Message-ID: <123416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123415/commits/b11d65c8508542efbd161c5922d51b55b431fe90
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123416
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, mangleVarList would be used which would concatenate the
-variables using a space as a separator. Paths are however separated by
-`:` in PKG_CONFIG_PATH leading to entries being broken.
+Not a lot has changed since last update, a few fixes were pushed to
+the master tree.
+We take the liberty to update to master for now.
 
-This is fixed by introducing mangleVarListGeneric which allows us to
-specify the desired separator.
+This updates the ffmpeg version from 2.x to 4.x, which seems to be
+supported upstream when we bend the minor version restriction a
+little.
+A simple karaoke song played just fine in my test.
 
-Reproducer for the issue prior to this change:
+###### Motivation for this change
 
-    $ nix-shell -A pkgsLLVM.wayland
-    [nix-shell] $ pkg-config --libs expat
-    Package expat was not found in the pkg-config search path.
-    Perhaps you should add the directory containing `expat.pc'
-    to the PKG_CONFIG_PATH environment variable
-    No package 'expat' found
-    $ printf 'Host: %s\nBuild: %s' $PKG_CONFIG_PATH $PKG_CONFIG_PATH_FOR_BUILD
-    Host: /nix/store/5h308a4ab8w7prcp8iflh5pnl78mayi2-expat-2.2.10-x86_64-unknown-linux-gnu-dev/lib/pkgconfig:/nix/store/z3y9ska2h4l1map25m195iq577g7g3gz-libxml2-x86_64-unknown-linux-gnu-2.9.12-dev/lib/pkgconfig:/nix/store/lbz5m1s0r7zn0cxvl21czfspli6ribzb-zlib-1.2.11-x86_64-unknown-linux-gnu-dev/lib/pkgconfig:/nix/store/rfhvp8r8n3ygpzh8j0l34lk8hwwi3z0h-libffi-3.3-x86_64-unknown-linux-gnu-dev/lib/pkgconfig
-    Build: /nix/store/dw11ywy7qwfz53qisz0dggbgix88jah2-wayland-1.19.0-bin/lib/pkgconfig
+###### Things done
 
-strace reveals the issue:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-    stat("/nix/store/dw11ywy7qwfz53qisz0dggbgix88jah2-wayland-1.19.0-bin/lib/pkgconfig /nix/store/5h308a4ab8w7prcp8iflh5pnl78mayi2-expat-2.2.10-x86_64-unknown-linux-gnu-dev/lib/pkgconfig/expat-uninstalled.pc", 0x7fff49829fa0) = -1 ENOENT (No such file or directory)
-
-In the pkg-config wrapper $PKG_CONFIG_PATH_FOR_BUILD and
-$PKG_CONFIG_PATH are concatenated with a space which leads to two paths
-being messed up. This issue likely only affects native cross
-compilation.
 ---
- pkgs/build-support/pkg-config-wrapper/add-flags.sh |  2 +-
- pkgs/build-support/wrapper-common/utils.bash       | 10 ++++++++--
- 2 files changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/build-support/pkg-config-wrapper/add-flags.sh b/pkgs/build-support/pkg-config-wrapper/add-flags.sh
-index 35ecf62ca230..90aee712be63 100644
---- a/pkgs/build-support/pkg-config-wrapper/add-flags.sh
-+++ b/pkgs/build-support/pkg-config-wrapper/add-flags.sh
-@@ -6,7 +6,7 @@ var_templates_list=(
- accumulateRoles
- 
- for var in "${var_templates_list[@]}"; do
--    mangleVarList "$var" ${role_suffixes[@]+"${role_suffixes[@]}"}
-+    mangleVarListGeneric ":" "$var" ${role_suffixes[@]+"${role_suffixes[@]}"}
- done
- 
- export NIX_PKG_CONFIG_WRAPPER_FLAGS_SET_@suffixSalt@=1
-diff --git a/pkgs/build-support/wrapper-common/utils.bash b/pkgs/build-support/wrapper-common/utils.bash
-index 66b7c3f3e83c..f773270f7de9 100644
---- a/pkgs/build-support/wrapper-common/utils.bash
-+++ b/pkgs/build-support/wrapper-common/utils.bash
-@@ -13,7 +13,9 @@ accumulateRoles() {
-     fi
- }
- 
--mangleVarList() {
-+mangleVarListGeneric() {
-+    local sep="$1"
-+    shift
-     local var="$1"
-     shift
-     local -a role_suffixes=("$@")
-@@ -25,11 +27,15 @@ mangleVarList() {
-     for suffix in "${role_suffixes[@]}"; do
-         local inputVar="${var}${suffix}"
-         if [ -v "$inputVar" ]; then
--            export ${outputVar}+="${!outputVar:+ }${!inputVar}"
-+            export ${outputVar}+="${!outputVar:+$sep}${!inputVar}"
-         fi
-     done
- }
- 
-+mangleVarList() {
-+    mangleVarListGeneric " " "$@"
-+}
-+
- mangleVarBool() {
-     local var="$1"
-     shift
+GitHub: https://github.com/NixOS/nixpkgs/pull/123416
+base-commit: 2ee5afcf2a527b7a7af89072466f006728d95af1
