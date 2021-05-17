@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openconnect-head: init at 2021-05-05
-Date: Mon, 17 May 2021 00:12:04 +0000
-Message-ID: <122617.rc633159954@nixpkgs.nixlore.dev>
-In-Reply-To: <122617.rc631170145@nixpkgs.nixlore.dev>
-References: <122617@nixpkgs.nixlore.dev> <122617.rc631170145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove nand0p as maintainer
+Date: Mon, 17 May 2021 00:18:03 +0000
+Message-ID: <122994.merged.1621210683@nixpkgs.nixlore.dev>
+In-Reply-To: <122994@nixpkgs.nixlore.dev>
+References: <122994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122617#discussion_r633159954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122994
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openconnect/default.nix b/pkgs/tools/networking/openconnect/default.nix
-> @@ -1,4 +1,19 @@
-> [...]
-> +, libxml2
-> +, stoken
-> +, zlib
-> +, fetchgit
-> +, darwin
-> +, head ? false
-> +  , fetchFromGitLab
-> +  , autoreconfHook
-
-That will be removed when formatting with either nixpkgs-fmt or nixfmt.
+Merged into master as 622c2c23827cb2492b83c5a988892195cccb6cce.
