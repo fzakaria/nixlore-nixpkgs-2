@@ -1,42 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] findomain: 4.2.1 -> 4.3.0
-Date: Mon, 17 May 2021 05:20:10 +0000
-Message-ID: <123321.patch.20467ad058ad@nixpkgs.nixlore.dev>
-In-Reply-To: <123321@nixpkgs.nixlore.dev>
-References: <123321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldgallery: fix darwin build
+Date: Mon, 17 May 2021 05:34:45 +0000
+Message-ID: <123226.rc633232262@nixpkgs.nixlore.dev>
+In-Reply-To: <123226.rc633161031@nixpkgs.nixlore.dev>
+References: <123226@nixpkgs.nixlore.dev> <123226.rc633161031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123321/commits/20467ad058ade328d95aac43307dc1eceedfa56b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123226#discussion_r633232262
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/findomain/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/graphics/ldgallery/viewer/default.nix b/pkgs/tools/graphics/ldgallery/viewer/default.nix
+> @@ -1,4 +1,4 @@
+> -{ lib, stdenv, fetchFromGitHub, pkgs, nodejs-12_x, pandoc }:
+> +{ lib, stdenv, fetchFromGitHub, pkgs, nodejs-12_x, pandoc, darwin }:
+>  
+>  with lib;
 
-diff --git a/pkgs/tools/networking/findomain/default.nix b/pkgs/tools/networking/findomain/default.nix
-index cdea68e56986..018a210e4aa2 100644
---- a/pkgs/tools/networking/findomain/default.nix
-+++ b/pkgs/tools/networking/findomain/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "findomain";
--  version = "4.2.1";
-+  version = "4.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "Edu4rdSHL";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-yVjxwgReZhdArTXr1rUsU+pKIlxCVVf3NfR0znqzfxA=";
-+    sha256 = "sha256-UC70XmhAVf2a2QO9bkIRE5vEsWyIA0DudZfKraNffGY=";
-   };
- 
--  cargoSha256 = "sha256-t1/BQD8ostyMJh/HoZ7n3bKw5LfDZQeq03AO7JY0G8E=";
-+  cargoSha256 = "sha256-Cdfh3smX6UjiG29L9hG22bOQQIjaNrv+okl153mIiso=";
- 
-   nativeBuildInputs = [ installShellFiles perl ];
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv Security ];
+It's also used at [line 33], not only [27], so that justifies the `with` a bit more :)
+
+[line 33]: https://github.com/NixOS/nixpkgs/blob/a7d50d085a192921fef4d542affe53b088d339a6/pkgs/tools/graphics/ldgallery/viewer/default.nix#L33 
+[27]: https://github.com/NixOS/nixpkgs/pull/123226/files#diff-40eb1f240d6bc8cee5c65cb249f6eb9289080c770de27cbecbc1e7f224ac40f7R27
