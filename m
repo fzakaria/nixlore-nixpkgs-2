@@ -1,32 +1,46 @@
-From: "sophrosyne97" <sophrosyne97@users.noreply.github.com>
+From: "sophrosyne97" <joshuaortiz@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pmdk: 1.7 -> 1.9.2
-Date: Mon, 17 May 2021 23:16:21 +0000
-Message-ID: <123422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pmdk: 1.7 -> 1.9.2
+Date: Mon, 17 May 2021 23:16:22 +0000
+Message-ID: <123422.patch.15edd69556ad@nixpkgs.nixlore.dev>
+In-Reply-To: <123422@nixpkgs.nixlore.dev>
+References: <123422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123422/commits/15edd69556adc8022d3a4c9c3d90d225087abdd7
 X-GitHub-Login: sophrosyne97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123422
-base-commit: 6ad0e5cab24bee3ad4faa5122207448072119a0a
+ pkgs/development/libraries/pmdk/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/pmdk/default.nix b/pkgs/development/libraries/pmdk/default.nix
+index 01392f232d9c..6e0b6ab6722b 100644
+--- a/pkgs/development/libraries/pmdk/default.nix
++++ b/pkgs/development/libraries/pmdk/default.nix
+@@ -1,19 +1,19 @@
+ { lib, stdenv, fetchFromGitHub
+-, autoconf, libndctl, pkg-config
++, autoconf, libndctl, pkg-config, gnum4, pandoc
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pmdk";
+-  version = "1.7";
++  version = "1.9.2";
+ 
+   src = fetchFromGitHub {
+     owner  = "pmem";
+     repo   = "pmdk";
+     rev    = "refs/tags/${version}";
+-    sha256 = "1833sq0f1msaqwn31dn1fp37a6d5zp995i9gkazanydmppi2qy0i";
++    sha256 = "0awmkj6j9y2pbqqmp9ql00s7qa3mnpppa82dfy5324lindq0z8a1";
+   };
+ 
+-  nativeBuildInputs = [ autoconf pkg-config ];
++  nativeBuildInputs = [ autoconf pkg-config gnum4 pandoc ];
+   buildInputs = [ libndctl ];
+   enableParallelBuilding = true;
+ 
