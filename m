@@ -1,27 +1,22 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "futile" <futile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] synergy: 1.11.1 -> 1.13.1.41
-Date: Mon, 17 May 2021 19:16:04 +0000
-Message-ID: <123359.rc633798959@nixpkgs.nixlore.dev>
-In-Reply-To: <123359.rc633681606@nixpkgs.nixlore.dev>
-References: <123359@nixpkgs.nixlore.dev> <123359.rc633681606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arc_unpacker: 2019-01-28 -> 2021-05-17, add darwin build
+Date: Mon, 17 May 2021 19:18:55 +0000
+Message-ID: <123393.rc633800683@nixpkgs.nixlore.dev>
+In-Reply-To: <123393.rc633784157@nixpkgs.nixlore.dev>
+References: <123393@nixpkgs.nixlore.dev> <123393.rc633784157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123359#discussion_r633798959
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123393#discussion_r633800683
+X-GitHub-Login: futile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/synergy/default.nix b/pkgs/applications/misc/synergy/default.nix
-> @@ -5,41 +5,21 @@
-> [...]
-> +  version = "1.13.1.41";
->  
->    src = fetchFromGitHub {
->      owner = "symless";
->      repo = "synergy-core";
->      rev = "${version}-stable";
-> -    sha256 = "1jk60xw4h6s5crha89wk4y8rrf1f3bixgh5mzh3cq3xyrkba41gh";
-> +    fetchSubmodules = true;
+> diff --git a/pkgs/tools/archivers/arc_unpacker/default.nix b/pkgs/tools/archivers/arc_unpacker/default.nix
+> @@ -58,5 +52,6 @@ stdenv.mkDerivation rec {
+>      homepage = "https://github.com/vn-tools/arc_unpacker";
+>      license = licenses.gpl3Plus;
+>      maintainers = with maintainers; [ midchildan ];
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-No, that won't work, since the build script checks for the submodule and fails if it doesn't exist. Also, it builds everything in the same target - the check just runs one of the binaries built along with everything else.
+Added that.
