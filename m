@@ -1,17 +1,32 @@
-From: "drishal" <drishal@users.noreply.github.com>
+From: "wearemnr" <wearemnr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installation Iso dropping into grub prompt on boot
-Date: Mon, 17 May 2021 15:52:04 +0000
-Message-ID: <123376.c842436562@nixpkgs.nixlore.dev>
-In-Reply-To: <123376@nixpkgs.nixlore.dev>
-References: <123376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vscodium: 1.56.1 -> 1.56.2
+Date: Mon, 17 May 2021 15:53:09 +0000
+Message-ID: <123382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123376#issuecomment-842436562
-X-GitHub-Login: drishal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123382
+X-GitHub-Login: wearemnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you just care about booting, I recently successfully installed my AMD P14s using a custom 20.09 ISO with `boot.kernelPackages = pkgs.linuxPackages_5_10;`.
+###### Motivation for this change
+Update VSCodium: 1.56.1 -> 1.56.2
 
-but the thing is, I don't want the issue to get into stable, like say some time from now I want to change the SSD or something and need the 21.05 iso to do the reinstall
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123382
+base-commit: f3deee088a415cd592e38b8a1577a78070784ee5
