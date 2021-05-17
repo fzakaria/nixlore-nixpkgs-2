@@ -1,42 +1,16 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nextcloud: add option to set datadir and extensions
-Date: Sat, 15 May 2021 21:29:22 +0000
-Message-ID: <119638.c841728209@nixpkgs.nixlore.dev>
-In-Reply-To: <119638@nixpkgs.nixlore.dev>
-References: <119638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/seafile: init service
+Date: Mon, 17 May 2021 01:07:02 +0000
+Message-ID: <119719.c841912931@nixpkgs.nixlore.dev>
+In-Reply-To: <119719@nixpkgs.nixlore.dev>
+References: <119719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119638#issuecomment-841728209
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#issuecomment-841912931
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been trying to find out the cause for this issue, @Ma27.
-
-After a lot of looking, it turns out that it is a bug in the maps app ( https://github.com/nextcloud/maps/issues/541 ) if you are working with SQLLite (my tests I've been using Postgres.)
-
-This vm.nix works for me: (only change is the bumped version of maps). 
-```nix
-{
-  nextcloud = { lib, pkgs, config, ... }: {
-    networking.firewall.allowedTCPPorts = [ 80 ];
-    services.nextcloud = {
-      enable = true;
-      hostName = "nextcloud";
-      config.adminpass = "foobar";
-      datadir = "/var/lib/nextcloud";
-      extraApps.maps = pkgs.fetchNextcloudApp rec {
-        name = "maps";
-        version = "0.1.9-8-nightly";
-        url = "https://github.com/nextcloud/maps/releases/download/v${version}/maps-${version}.tar.gz";
-        sha256 = "sha256-3uLg1rvSDcgQgUvqhNsu1v08+72jIzvyo20ckyBWJ6w=";
-      };
-    };
-  };
-}
-```
-You should still enable the app through the UI.
-
-
-Thank you for the code review, I'll try to address the concerns you raised.
+@greizgh While I'd really to like to review this in-time to make it into 21.05, I am currently struggling to set up a test container.
+Can you provide me the commands you use? Are you using declarative or imperative containers? For declarative containers I am failing to make the container use a different nixpkgs checkout than my main stable system /0\
