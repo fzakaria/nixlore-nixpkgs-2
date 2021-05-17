@@ -1,41 +1,27 @@
-From: "Simon Bruder" <simon@sbruder.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-flash: fix build
-Date: Mon, 17 May 2021 09:38:11 +0000
-Message-ID: <123339.patch.865b175437ab@nixpkgs.nixlore.dev>
-In-Reply-To: <123339@nixpkgs.nixlore.dev>
-References: <123339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia: init julia_10-bin and julia_16-bin
+Date: Mon, 17 May 2021 09:41:25 +0000
+Message-ID: <123188.rc633383745@nixpkgs.nixlore.dev>
+In-Reply-To: <123188.rc633126051@nixpkgs.nixlore.dev>
+References: <123188@nixpkgs.nixlore.dev> <123188.rc633126051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123339/commits/865b175437ab8e967eb81e63762d864e73ebfeb0
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123188#discussion_r633383745
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since v0.10.0 cargo-flash uses sentry for logging, which requires
-openssl.
----
- pkgs/development/tools/rust/cargo-flash/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/compilers/julia/1.0-bin.nix b/pkgs/development/compilers/julia/1.0-bin.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +      url = "https://julialang-s3.julialang.org/bin/linux/x64/${lib.versions.majorMinor version}/julia-${version}-linux-x86_64.tar.gz";
+> +      sha256 = "00vbszpjmz47nqy19v83xa463ajhzwanjyg5mvcfp9kvfw9xdvcx";
+> +    };
+> +  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+> +
+> +  # Julia’s source files are in different locations for source and binary
+> +  # releases. Thus we temporarily create symlinks to allow us to share patches
+> +  # with source releases.
 
-diff --git a/pkgs/development/tools/rust/cargo-flash/default.nix b/pkgs/development/tools/rust/cargo-flash/default.nix
-index b615ebeaf39c..a2679b53c4b0 100644
---- a/pkgs/development/tools/rust/cargo-flash/default.nix
-+++ b/pkgs/development/tools/rust/cargo-flash/default.nix
-@@ -3,6 +3,7 @@
- , rustPlatform
- , fetchFromGitHub
- , libusb1
-+, openssl
- , pkg-config
- , rustfmt
- , Security
-@@ -22,7 +23,7 @@ rustPlatform.buildRustPackage rec {
-   cargoSha256 = "sha256-P7xyg9I1MhmiKlyAI9cvABcYKNxB6TSvTgMsMk5KxAQ=";
- 
-   nativeBuildInputs = [ pkg-config rustfmt ];
--  buildInputs = [ libusb1 ] ++ lib.optionals stdenv.isDarwin [ Security ];
-+  buildInputs = [ libusb1 openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
- 
-   meta = with lib; {
-     description = "A cargo extension for working with microcontrollers";
+It is not referring to the location in the Nixpkgs source tree, but rather the paths in the patches. If we do not do this trick we would have to alter the patches themselves as the paths are different between the Julia release tarballs.
