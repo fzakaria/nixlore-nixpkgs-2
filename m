@@ -1,50 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tests.kernel-config fails
-Date: Mon, 17 May 2021 13:25:20 +0000
-Message-ID: <123368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fira-code: don't use variable font
+Date: Mon, 17 May 2021 13:25:21 +0000
+Message-ID: <123220.c842322476@nixpkgs.nixlore.dev>
+In-Reply-To: <123220@nixpkgs.nixlore.dev>
+References: <123220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123368
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123220#issuecomment-842322476
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-```
-nixpkgs]$ nix-build -A tests.kernel-config
-warning: unknown setting 'experimental-features'
-error: The option `settings.NIXOS_TEST_BOOLEAN.tristate' has conflicting definition values:
-- In `structuredExtraConfig': "n"
-- In `structuredExtraConfig': "y"
-(use '--show-trace' to show detailed location information)
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-build -A tests.kernel-config`
-2. ...
-3. ...
+For a complete fix, I believe this would have to be reported upstream at [latex3/luaotfload](https://github.com/latex3/luaotfload). We could rename the file for Fira Code, but fixing it upstream would solve the problem for other fonts that may suffer from the same issue.
 
-**Expected behavior**
-Successful build (test)
+I'm not familiar with Lua but from a cursory look, it seems that luaotfload [rolls its own parser for font files][1] so any fixes would probably have to be made there.
 
-**Additional context**
-
-Can't evaluate a meta attribute either.
-
-May have been broken by #84032
-
-**Notify maintainers**
-
-@teto @thoughtpolice
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: tests.kernel-config
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/123368
+[1]: https://github.com/latex3/luaotfload/blob/d3b03695412a7a8ff0c58fd630527370a47ae5c6/src/fontloader/misc/fontloader-font-otr.lua
