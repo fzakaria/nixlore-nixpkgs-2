@@ -1,40 +1,34 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] audit: use python3
-Date: Mon, 17 May 2021 09:49:51 +0000
-Message-ID: <123342.patch.d08be77171b3@nixpkgs.nixlore.dev>
-In-Reply-To: <123342@nixpkgs.nixlore.dev>
-References: <123342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zoneminder: use ffmpeg instead of ffmpeg_3
+Date: Mon, 17 May 2021 09:50:14 +0000
+Message-ID: <123343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123342/commits/d08be77171b356a9cdf57af9bba2d96290dbfc8c
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123343
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/audit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/120705
 
-diff --git a/pkgs/os-specific/linux/audit/default.nix b/pkgs/os-specific/linux/audit/default.nix
-index b685de0d14d0..de71b7d8c3e0 100644
---- a/pkgs/os-specific/linux/audit/default.nix
-+++ b/pkgs/os-specific/linux/audit/default.nix
-@@ -3,7 +3,7 @@
-   runCommand,
-   autoreconfHook,
-   autoconf, automake, libtool,
--  enablePython ? true, python, swig,
-+  enablePython ? true, python3, swig,
-   linuxHeaders ? stdenv.cc.libc.linuxHeaders
- }:
- 
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-   nativeBuildInputs = [ autoreconfHook ];
--  buildInputs = lib.optionals enablePython [ python swig ];
-+  buildInputs = lib.optionals enablePython [ python3 swig ];
- 
-   configureFlags = [
-     # z/OS plugin is not useful on Linux,
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I only made sure that it builds, not that it works.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123343
+base-commit: c3b27282d72dcf79fafc369ed2ffbb1a59f6a819
