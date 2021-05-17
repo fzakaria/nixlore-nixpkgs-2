@@ -1,35 +1,37 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aplpy: fix with latest matplotlib
-Date: Mon, 17 May 2021 15:36:02 +0000
-Message-ID: <123379@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/19] qgis: fix PyQt5 SIP path
+Date: Mon, 17 May 2021 15:36:03 +0000
+Message-ID: <123378.patch.3626f2663bec@nixpkgs.nixlore.dev>
+In-Reply-To: <123378@nixpkgs.nixlore.dev>
+References: <123378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123379
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123378/commits/3626f2663bec349edeb7b273735b3fc9d37b0cc0
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This was broken in the latest staging update that bumped matplotlib from 3.3.4 to 3.4.1.
-Upstream patch: https://github.com/aplpy/aplpy/pull/466
-Noticed here: https://rmcgibbo.github.io/mydra/post/nixpkgs-0b95e8cb/
-ZHF: #122042
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123379
-base-commit: 3528c4151ee7c124f5a5cb1d01cb8d6a2dd8d62d
+ pkgs/applications/gis/qgis/unwrapped.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+index 5b972ae5017f..2ebe0ac253fe 100644
+--- a/pkgs/applications/gis/qgis/unwrapped.nix
++++ b/pkgs/applications/gis/qgis/unwrapped.nix
+@@ -77,12 +77,12 @@ in mkDerivation rec {
+   # build to use PYQT5_SIP_DIR consistently.
+   postPatch = ''
+     substituteInPlace cmake/FindPyQt5.py \
+-      --replace 'sip_dir = cfg.default_sip_dir' 'sip_dir = "${python3Packages.pyqt5}/share/sip/PyQt5"'
++      --replace 'sip_dir = cfg.default_sip_dir' 'sip_dir = "${python3Packages.pyqt5}/${python3Packages.python.sitePackages}/PyQt5/bindings"'
+   '';
+ 
+   cmakeFlags = [
+     "-DCMAKE_SKIP_BUILD_RPATH=OFF"
+-    "-DPYQT5_SIP_DIR=${python3Packages.pyqt5}/share/sip/PyQt5"
++    "-DPYQT5_SIP_DIR=${python3Packages.pyqt5}/${python3Packages.python.sitePackages}/PyQt5/bindings"
+     "-DQSCI_SIP_DIR=${python3Packages.qscintilla-qt5}/share/sip/PyQt5"
+   ] ++ lib.optional (!withWebKit) "-DWITH_QTWEBKIT=OFF"
+     ++ lib.optional withGrass "-DGRASS_PREFIX7=${grass}/${grass.name}";
