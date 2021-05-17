@@ -1,26 +1,35 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam-packages: drop erlang R18 R19 R20
-Date: Mon, 17 May 2021 11:45:36 +0000
-Message-ID: <123333.rc633459913@nixpkgs.nixlore.dev>
-In-Reply-To: <123333.patch.ee011abd8c49@nixpkgs.nixlore.dev>
-References: <123333@nixpkgs.nixlore.dev> <123333.patch.ee011abd8c49@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] matrix-synapse: 1.33.2 -> 1.34.0
+Date: Mon, 17 May 2021 11:48:55 +0000
+Message-ID: <123355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123333#discussion_r633459913
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123355
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
-> @@ -8,9 +8,9 @@ In this document and related Nix expressions, we use the term, _BEAM_, to descri
->  
->  All BEAM-related expressions are available via the top-level `beam` attribute, which includes:
->  
-> -- `interpreters`: a set of compilers running on the BEAM, including multiple Erlang/OTP versions (`beam.interpreters.erlangR19`, etc), Elixir (`beam.interpreters.elixir`) and LFE (Lisp Flavoured Erlang) (`beam.interpreters.lfe`).
-> +- `interpreters`: a set of compilers running on the BEAM, including multiple Erlang/OTP versions (`beam.interpreters.erlangR22`, etc), Elixir (`beam.interpreters.elixir`) and LFE (Lisp Flavoured Erlang) (`beam.interpreters.lfe`).
->  
-> -- `packages`: a set of package builders (Mix and rebar3), each compiled with a specific Erlang/OTP version, e.g. `beam.packages.erlangR19`.
-> +- `packages`: a set of package builders (Mix and rebar3), each compiled with a specific Erlang/OTP version, e.g. `beam.packages22`.
+###### Motivation for this change
 
-packages22 -> packages.erlangR22
+ChangeLog: https://github.com/matrix-org/synapse/releases/tag/v1.34.0
+
+The removal of `room_invite_state_types` shouldn't be backported btw. I confirmed that matrix-synapse 1.34 works both with and without this change.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123355
+base-commit: c7e671b15c684240082779a9a892bf5b2b819081
