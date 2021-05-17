@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: 2021.5.3 -> 2021.5.4
-Date: Mon, 17 May 2021 01:44:38 +0000
-Message-ID: <123056.merged.1621215878@nixpkgs.nixlore.dev>
-In-Reply-To: <123056@nixpkgs.nixlore.dev>
-References: <123056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security.pki: handle PEMs w/o a final newline
+Date: Mon, 17 May 2021 01:49:36 +0000
+Message-ID: <123272.rc633177363@nixpkgs.nixlore.dev>
+In-Reply-To: <123272.rc633157968@nixpkgs.nixlore.dev>
+References: <123272@nixpkgs.nixlore.dev> <123272.rc633157968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123056
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123272#discussion_r633177363
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a5c85e92620368a1503abec60dcabb684a3dbe9.
+> diff --git a/nixos/modules/security/ca.nix b/nixos/modules/security/ca.nix
+> @@ -10,15 +10,11 @@ let
+> [...]
+> -      preferLocalBuild = true;
+> -     }
+> -    ''
+> -      cat $files > $out
+> -    '';
+> +  caCertificates = pkgs.runCommand "ca-certificates.crt" {
+> +    files = cfg.certificateFiles ++
+> +            [ (builtins.toFile "extra.crt" (concatStringsSep "\n" cfg.certificates)) ];
+
+Thanks, I used the first suggestion.
