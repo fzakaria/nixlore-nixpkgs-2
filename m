@@ -1,28 +1,27 @@
-From: "futile" <futile@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arc_unpacker: 2019-01-28 -> 2021-05-17, add darwin build
-Date: Mon, 17 May 2021 19:21:11 +0000
-Message-ID: <123393.c842571410@nixpkgs.nixlore.dev>
-In-Reply-To: <123393@nixpkgs.nixlore.dev>
-References: <123393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: fix on darwin
+Date: Mon, 17 May 2021 19:22:24 +0000
+Message-ID: <123298.rc633803513@nixpkgs.nixlore.dev>
+In-Reply-To: <123298.rc633610860@nixpkgs.nixlore.dev>
+References: <123298@nixpkgs.nixlore.dev> <123298.rc633610860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123393#issuecomment-842571410
-X-GitHub-Login: futile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123298#discussion_r633803513
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The aarch64 failure may be due to a problem with the test. Maybe add a `doCheck = !stdenv.isAarch64` for now?
+> diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+> @@ -78,6 +81,32 @@ stdenv.mkDerivation rec {
+> [...]
+> +    (fetchpatch {
+> +      url = "https://bug-225856-attachments.webkit.org/attachment.cgi?id=428797";
+> +      sha256 = "sha256-ffo5p2EyyjXe3DxdrvAcDKqxwnoqHtYBtWod+1fOjMU=";
+> +      excludes = [ "Source/WebCore/ChangeLog" ];
+> +    })
+> +
+> +    # https://bugs.webkit.org/show_bug.cgi?id=225850
+> +    ./428774.patch # https://bug-225850-attachments.webkit.org/attachment.cgi?id=428774
 
-Done.
-
-> The Darwin (x86_64) build worked like a charm.
-
-Awesome! Did you test it locally or is that somehow visible from the checks on github? Only
-
-```
-arc_unpacker, arc_unpacker.passthru.tests on aarch64-linux
-arc_unpacker, arc_unpacker.passthru.tests on x86_64-linux
-```
-
-looked like builds on those platforms to me, so I thought no build on darwin happened.
+In this case it would be nice to include a note in the file's header about where the patch came from and what modifications you made.
