@@ -1,34 +1,47 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zoneminder: use ffmpeg instead of ffmpeg_3
-Date: Mon, 17 May 2021 09:50:14 +0000
-Message-ID: <123343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zoneminder: use ffmpeg instead of ffmpeg_3
+Date: Mon, 17 May 2021 09:50:15 +0000
+Message-ID: <123343.patch.3d92fac40e57@nixpkgs.nixlore.dev>
+In-Reply-To: <123343@nixpkgs.nixlore.dev>
+References: <123343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123343/commits/3d92fac40e57c675dbed5256e62929824703b14d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/120705
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I only made sure that it builds, not that it works.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123343
-base-commit: c3b27282d72dcf79fafc369ed2ffbb1a59f6a819
+ pkgs/servers/zoneminder/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/zoneminder/default.nix b/pkgs/servers/zoneminder/default.nix
+index c4e9e915381b..2ea162b0d60e 100644
+--- a/pkgs/servers/zoneminder/default.nix
++++ b/pkgs/servers/zoneminder/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchFromGitHub, fetchurl, fetchpatch, substituteAll, cmake, makeWrapper, pkg-config
+-, curl, ffmpeg_3, glib, libjpeg, libselinux, libsepol, mp4v2, libmysqlclient, mariadb, pcre, perl, perlPackages
++, curl, ffmpeg, glib, libjpeg, libselinux, libsepol, mp4v2, libmysqlclient, mariadb, pcre, perl, perlPackages
+ , polkit, util-linuxMinimal, x264, zlib
+ , coreutils, procps, psmisc, nixosTests }:
+ 
+@@ -138,7 +138,7 @@ in stdenv.mkDerivation rec {
+ 
+     for f in includes/Event.php views/image.php ; do
+       substituteInPlace web/$f \
+-        --replace "'ffmpeg " "'${ffmpeg_3}/bin/ffmpeg "
++        --replace "'ffmpeg " "'${ffmpeg}/bin/ffmpeg "
+     done
+ 
+     substituteInPlace web/includes/functions.php \
+@@ -147,7 +147,7 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   buildInputs = [
+-    curl ffmpeg_3 glib libjpeg libselinux libsepol mp4v2 libmysqlclient mariadb.client pcre perl polkit x264 zlib
++    curl ffmpeg glib libjpeg libselinux libsepol mp4v2 libmysqlclient mariadb.client pcre perl polkit x264 zlib
+     util-linuxMinimal # for libmount
+   ] ++ (with perlPackages; [
+     # build-time dependencies
