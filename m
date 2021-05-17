@@ -1,33 +1,31 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/security/apparmor: utillinux -> util-linux
-Date: Mon, 17 May 2021 15:16:54 +0000
-Message-ID: <123375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/security/apparmor: utillinux -> util-linux
+Date: Mon, 17 May 2021 15:16:55 +0000
+Message-ID: <123375.patch.e2cf342ba9b7@nixpkgs.nixlore.dev>
+In-Reply-To: <123375@nixpkgs.nixlore.dev>
+References: <123375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123375/commits/e2cf342ba9b72d93d497d562cf6219fdcc79cb54
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#104776
-https://github.com/NixOS/nixpkgs/pull/123360#issuecomment-842312395
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123375
-base-commit: 311d9188408b45f526302bff739da6dc3f7297e5
+ nixos/modules/security/apparmor.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/apparmor.nix b/nixos/modules/security/apparmor.nix
+index 9bd909aa50bc..be1b0362fc13 100644
+--- a/nixos/modules/security/apparmor.nix
++++ b/nixos/modules/security/apparmor.nix
+@@ -133,7 +133,7 @@ in
+ 
+           parser = ${pkgs.apparmor-parser}/bin/apparmor_parser
+           ldd = ${pkgs.glibc.bin}/bin/ldd
+-          logger = ${pkgs.utillinux}/bin/logger
++          logger = ${pkgs.util-linux}/bin/logger
+ 
+           # customize how file ownership permissions are presented
+           # 0 - off
