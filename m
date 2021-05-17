@@ -1,26 +1,31 @@
-From: "robwhitaker" <robwhitaker@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] godot: 3.2.2 -> 3.3.2
-Date: Mon, 17 May 2021 03:47:59 +0000
-Message-ID: <123126.rc633204782@nixpkgs.nixlore.dev>
-In-Reply-To: <123126.rc633158431@nixpkgs.nixlore.dev>
-References: <123126@nixpkgs.nixlore.dev> <123126.rc633158431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discocss: 0.1.0 -> 0.1.1
+Date: Mon, 17 May 2021 04:01:19 +0000
+Message-ID: <123317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123126#discussion_r633204782
-X-GitHub-Login: robwhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123317
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
-> @@ -1,27 +1,28 @@
-> -{ stdenv, lib, fetchFromGitHub, scons, pkg-config, libX11, libXcursor
-> -, libXinerama, libXrandr, libXrender, libpulseaudio ? null
-> +{ stdenv, lib, fetchFromGitHub, scons, pkg-config, libudev ? null, libX11
-> +, libXcursor , libXinerama, libXrandr, libXrender, libpulseaudio ? null
->  , libXi ? null, libXext, libXfixes, freetype, openssl
->  , alsaLib, libGLU, zlib, yasm ? null }:
+###### Motivation for this change
 
-Why is that? Am I right in assuming it is because the top level call to `callPackage` should always fill those dependencies in, so they should never be `null`?
+###### Things done
 
-In the case of `libudev` and `yasm`, these packages should be optional to the build. Is there a common convention for handling this sort of thing?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123317
+base-commit: 66201e2c1de3b385f79286c956a15f5b6d227126
