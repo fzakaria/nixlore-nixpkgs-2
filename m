@@ -1,24 +1,15 @@
-From: "glottologist" <glottologist@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Lens - The Kubernetes IDE
-Date: Mon, 17 May 2021 12:14:53 +0000
-Message-ID: <123356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cut-the-crap: use ffmpeg instead of ffmpeg_3
+Date: Mon, 17 May 2021 12:16:35 +0000
+Message-ID: <123350.c842277213@nixpkgs.nixlore.dev>
+In-Reply-To: <123350@nixpkgs.nixlore.dev>
+References: <123350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123356
-X-GitHub-Login: glottologist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123350#issuecomment-842277213
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A Kubernetes IDE for development and debugging.
-
-**Metadata**
-
-* homepage URL: https://k8slens.dev/
-* source URL: https://github.com/lensapp/lens
-* license: mit
-* platforms:  linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/123356
+/rebase haskell-updates
