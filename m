@@ -1,27 +1,15 @@
-From: "svavs" <svavs@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mfcj430w-cupswrapper: init at 3.0.0-1
-Date: Mon, 17 May 2021 14:43:15 +0000
-Message-ID: <123305.rc633594526@nixpkgs.nixlore.dev>
-In-Reply-To: <123305.rc633491429@nixpkgs.nixlore.dev>
-References: <123305@nixpkgs.nixlore.dev> <123305.rc633491429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2Packages.pymysql: reinit at 0.10.1
+Date: Mon, 17 May 2021 14:44:52 +0000
+Message-ID: <123300.c842384408@nixpkgs.nixlore.dev>
+In-Reply-To: <123300@nixpkgs.nixlore.dev>
+References: <123300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123305#discussion_r633594526
-X-GitHub-Login: svavs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123300#issuecomment-842384408
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -9617,6 +9617,12 @@
-> [...]
->      name = "Suvash Thapaliya";
->    };
-> +  svavs = {
-> +    name = "Silvano Sallese";
-> +    email = "silvano.sallese+nixpkgs@gmail.com";
-> +    github = "svavs";
-> +    githubId = 1369198;
-> +  };
-
-Done. Thank you.
+No, we probably shouldn't, but we are also not ripping it out right now, so the alternative to reintroducing this package would be to drop trac. Both are fine with me.
