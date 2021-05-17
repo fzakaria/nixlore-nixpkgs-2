@@ -1,36 +1,30 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libspnav: fix darwin build
-Date: Mon, 17 May 2021 18:49:47 +0000
-Message-ID: <123396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libspnav: fix darwin build
+Date: Mon, 17 May 2021 18:49:48 +0000
+Message-ID: <123396.patch.246f098202d3@nixpkgs.nixlore.dev>
+In-Reply-To: <123396@nixpkgs.nixlore.dev>
+References: <123396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123396/commits/246f098202d30a169f61d8e06eeb070dd65b0856
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-
-Hydra failure: https://hydra.nixos.org/build/143159996/nixlog/1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123396
-base-commit: 977a70d25ba10cfdaf736ee956388d04ea2c9f54
+ pkgs/development/libraries/libspnav/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/libraries/libspnav/default.nix b/pkgs/development/libraries/libspnav/default.nix
+index fb2a2744d6ad..b7136144768b 100644
+--- a/pkgs/development/libraries/libspnav/default.nix
++++ b/pkgs/development/libraries/libspnav/default.nix
+@@ -14,6 +14,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libX11 ];
+ 
+   configureFlags = [ "--disable-debug"];
++  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
+ 
+   preInstall = ''
+     mkdir -p $out/{lib,include}
