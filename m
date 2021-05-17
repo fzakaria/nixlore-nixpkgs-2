@@ -1,33 +1,53 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networkd: add missing [DHCPServer] options
-Date: Mon, 17 May 2021 16:25:44 +0000
-Message-ID: <123385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networkd: add missing [DHCPServer] options
+Date: Mon, 17 May 2021 16:25:45 +0000
+Message-ID: <123385.patch.faeb9e3233e1@nixpkgs.nixlore.dev>
+In-Reply-To: <123385@nixpkgs.nixlore.dev>
+References: <123385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123385/commits/faeb9e3233e102ae86acb2c85a7c3f7f94d473a3
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`systemd.network.networks.*.dhcpServerConfig` did not accept all of the options which are valid for networkd's [DHCPServer] section. See systemd.network(5) of systemd 247 for details.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+`systemd.network.networks.*.dhcpServerConfig` did not accept all of
+the options which are valid for networkd's [DHCPServer] section. See
+systemd.network(5) of systemd 247 for details.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123385
-base-commit: d1dbc93916b8727c57a275f59f1720e8ea840e55
+ nixos/modules/system/boot/networkd.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index bbdd5a407060..1de58b3d2c4a 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -716,10 +716,17 @@ let
+           "NTP"
+           "EmitSIP"
+           "SIP"
++          "EmitPOP3"
++          "POP3"
++          "EmitSMTP"
++          "SMTP"
++          "EmitLPR"
++          "LPR"
+           "EmitRouter"
+           "EmitTimezone"
+           "Timezone"
+           "SendOption"
++          "SendVendorOption"
+         ])
+         (assertInt "PoolOffset")
+         (assertMinimum "PoolOffset" 0)
+@@ -728,6 +735,9 @@ let
+         (assertValueOneOf "EmitDNS" boolValues)
+         (assertValueOneOf "EmitNTP" boolValues)
+         (assertValueOneOf "EmitSIP" boolValues)
++        (assertValueOneOf "EmitPOP3" boolValues)
++        (assertValueOneOf "EmitSMTP" boolValues)
++        (assertValueOneOf "EmitLPR" boolValues)
+         (assertValueOneOf "EmitRouter" boolValues)
+         (assertValueOneOf "EmitTimezone" boolValues)
+       ];
