@@ -1,27 +1,23 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "balodja" <balodja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
-Date: Mon, 17 May 2021 19:08:35 +0000
-Message-ID: <123046.rc633794487@nixpkgs.nixlore.dev>
-In-Reply-To: <123046.rc633116132@nixpkgs.nixlore.dev>
-References: <123046@nixpkgs.nixlore.dev> <123046.rc633116132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OpenModelica 1.17.0 package
+Date: Mon, 17 May 2021 19:28:33 +0000
+Message-ID: <122828.rc633807284@nixpkgs.nixlore.dev>
+In-Reply-To: <122828.rc633672464@nixpkgs.nixlore.dev>
+References: <122828@nixpkgs.nixlore.dev> <122828.rc633672464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r633794487
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122828#discussion_r633807284
+X-GitHub-Login: balodja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless-ng.nix b/nixos/modules/services/misc/paperless-ng.nix
-> @@ -0,0 +1,251 @@
-> [...]
-> +    RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
-> +    RestrictNamespaces = true;
-> +    RestrictRealtime = true;
-> +    RestrictSUIDSGID = true;
-> +    SystemCallArchitectures = "native";
-> +    SystemCallFilter = [ "@system-service" "~@privileged @resources @setuid @keyring" ];
-> +    TemporaryFileSystem = "/:ro";
-> +    UMask = "026";
+> diff --git a/pkgs/applications/science/misc/openmodelica/mkderivation/src-main.nix b/pkgs/applications/science/misc/openmodelica/mkderivation/src-main.nix
+> @@ -0,0 +1,7 @@
+> +{
+> +    url = "https://github.com/OpenModelica/OpenModelica/";
+> +    rev = "08fd3f9144235f209a4ed7602bfadb32b1823628";
+> +    sha256 = "0clgqk9ilnr43iyl5sdzwfzqpnw9amfy1npdgkpgm1wfnsvz6xrw";
+> +    fetchSubmodules = true;
 
-No particular reason, I changed it. Thanks!
+fetchFromGitHub downloads zip's without submodules.
