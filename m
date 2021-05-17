@@ -1,54 +1,66 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "yipengsun" <yipengsun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] muso: fix darwin build
-Date: Mon, 17 May 2021 20:31:38 +0000
-Message-ID: <123407.patch.ef14c56d0a51@nixpkgs.nixlore.dev>
-In-Reply-To: <123407@nixpkgs.nixlore.dev>
-References: <123407@nixpkgs.nixlore.dev>
+Subject: Runtime conflict for libpng in ROOT 6.22.08
+Date: Mon, 17 May 2021 20:32:55 +0000
+Message-ID: <123408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123407/commits/ef14c56d0a51612b7b277c2e21d3c69f7236965c
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123408
+X-GitHub-Login: yipengsun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/muso/default.nix | 5 +++--
- pkgs/top-level/all-packages.nix          | 4 +++-
- 2 files changed, 6 insertions(+), 3 deletions(-)
+**Describe the bug**
+I'm trying to use latest unstable branch in a flake that contains ROOT 6.22.08. The `root` package contains a program `rootbrowse`. When I try to launch that, I got the following segmentation fault, hinting on build time and runtime conflict for `libpng`:
+```libpng warning: Application built with libpng-1.2.23 but running with 1.6.37
+TASImage::GetMask:0: RuntimeWarning: No image
+libpng warning: Application built with libpng-1.2.23 but running with 1.6.37
+TASImage::GetMask:0: RuntimeWarning: No image
+Error in <TGVScrollBar::TGVScrollBar>: arrow_*.xpm not found
+ *** Break *** segmentation violation
+ Generating stack trace...
+<omitted here, see attached log>
+```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Use `flake.nix` from [this repo](https://github.com/umd-lhcb/root-curated)
+2. `nix develop --no-update-lock-file`
+3. `rootbrowse`
 
-diff --git a/pkgs/applications/audio/muso/default.nix b/pkgs/applications/audio/muso/default.nix
-index 436afac7df29..67569ccfb996 100644
---- a/pkgs/applications/audio/muso/default.nix
-+++ b/pkgs/applications/audio/muso/default.nix
-@@ -1,5 +1,5 @@
--{ lib, fetchFromGitHub, rustPlatform
--, pkg-config, wrapGAppsHook
-+{ lib, stdenv, fetchFromGitHub, rustPlatform
-+, pkg-config, wrapGAppsHook, CoreServices
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -14,6 +14,7 @@ rustPlatform.buildRustPackage rec {
-   };
- 
-   nativeBuildInputs = [ pkg-config wrapGAppsHook ];
-+  buildInputs = lib.optional stdenv.isDarwin CoreServices;
- 
-   preConfigure = ''
-     substituteInPlace lib/utils.rs \
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7916e7d32119..9ef39a1c7b24 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25271,7 +25271,9 @@ in
-   mupdf = callPackage ../applications/misc/mupdf { };
-   mupdf_1_17 = callPackage ../applications/misc/mupdf/1.17.nix { };
- 
--  muso = callPackage ../applications/audio/muso { };
-+  muso = callPackage ../applications/audio/muso {
-+    inherit (darwin.apple_sdk.frameworks) CoreServices;
-+  };
- 
-   mystem = callPackage ../applications/misc/mystem { };
- 
+**Expected behavior**
+The program should run w/o problem
+
+**Additional context**
+[root_6_22_08_segfault_libpng.txt](https://github.com/NixOS/nixpkgs/files/6496738/root_6_22_08_segfault_libpng.txt)
+
+The command line `root` runs OK, provided that no graphical interface is invoked. Same segmentation fault would occur if in a `ROOT` shell, I do the following:
+```
+TBrowser a
+```
+**Notify maintainers**
+
+@veprbl
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Not sure if this is useful, as I tried to install `nix-info` as part of my flake yet I still get this:
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.9.12, NixOS, 20.09.2205.65c9cc79f1d (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20201201_5a6ddb3`
+ - channels(root): `"nixos-20.09.3925.63adedf6319"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/123408
