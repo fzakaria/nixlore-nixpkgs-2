@@ -1,23 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "futile" <futile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: fix on darwin
-Date: Mon, 17 May 2021 18:54:10 +0000
-Message-ID: <123298.rc633784791@nixpkgs.nixlore.dev>
-In-Reply-To: <123298.patch.61e49ba58b48@nixpkgs.nixlore.dev>
-References: <123298@nixpkgs.nixlore.dev> <123298.patch.61e49ba58b48@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arc_unpacker: 2019-01-28 -> 2021-05-17, add darwin build
+Date: Mon, 17 May 2021 18:55:56 +0000
+Message-ID: <123393.c842554829@nixpkgs.nixlore.dev>
+In-Reply-To: <123393@nixpkgs.nixlore.dev>
+References: <123393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123298#discussion_r633784791
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123393#issuecomment-842554829
+X-GitHub-Login: futile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-> @@ -143,6 +173,10 @@ stdenv.mkDerivation rec {
->    ]) ++ lib.optionals stdenv.isDarwin [
->      libedit
->      readline
-> +    # pull a header that contains a definition of proc_pid_rusage
-> +    (runCommandNoCC "${pname}_headers" {} ''
-
-Why not add the whole `sdk`?
+This seems to fail on aarch64-linux, which I didn't specifically intend to add. But no build on darwin?
