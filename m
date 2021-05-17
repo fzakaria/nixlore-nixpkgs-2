@@ -1,32 +1,33 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blockbook: mark as broken
-Date: Mon, 17 May 2021 15:16:21 +0000
-Message-ID: <123374.patch.35dcb0fe1661@nixpkgs.nixlore.dev>
-In-Reply-To: <123374@nixpkgs.nixlore.dev>
-References: <123374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/security/apparmor: utillinux -> util-linux
+Date: Mon, 17 May 2021 15:16:54 +0000
+Message-ID: <123375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123374/commits/35dcb0fe1661bc23e7f449eee936a89b7e5f3274
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123375
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: 1000101 <b1000101@pm.me>
----
- pkgs/servers/blockbook/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
+#104776
+https://github.com/NixOS/nixpkgs/pull/123360#issuecomment-842312395
 
-diff --git a/pkgs/servers/blockbook/default.nix b/pkgs/servers/blockbook/default.nix
-index 5ab10af18c03..8d75b89d0d8a 100644
---- a/pkgs/servers/blockbook/default.nix
-+++ b/pkgs/servers/blockbook/default.nix
-@@ -65,5 +65,8 @@ buildGoModule rec {
-     license = licenses.agpl3;
-     maintainers = with maintainers; [ mmahut _1000101 ];
-     platforms = platforms.unix;
-+    # go dependency tecbot/gorocksdb requires rocksdb 5.x but nixpkgs has only rocksdb 6.x
-+    # issue in upstream can be tracked here: https://github.com/trezor/blockbook/issues/617
-+    broken = true;
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123375
+base-commit: 311d9188408b45f526302bff739da6dc3f7297e5
