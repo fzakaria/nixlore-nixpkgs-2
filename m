@@ -1,24 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytestCheckHook: improve disabledTestFiles whitespace handling
-Date: Sat, 15 May 2021 04:59:34 +0000
-Message-ID: <113220.r660306980@nixpkgs.nixlore.dev>
-In-Reply-To: <113220@nixpkgs.nixlore.dev>
-References: <113220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/sourcehut: init
+Date: Mon, 17 May 2021 07:57:00 +0000
+Message-ID: <113244.c842102713@nixpkgs.nixlore.dev>
+In-Reply-To: <113244@nixpkgs.nixlore.dev>
+References: <113244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113220#pullrequestreview-660306980
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#issuecomment-842102713
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-https://github.com/NixOS/nixpkgs/pull/113220
-
-1 package built:
-python3Packages.keyring
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/379
