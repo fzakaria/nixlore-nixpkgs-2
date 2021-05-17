@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] earthly: 0.5.12 -> 0.5.13
-Date: Mon, 17 May 2021 04:45:20 +0000
-Message-ID: <123320.patch.30b143b1365f@nixpkgs.nixlore.dev>
-In-Reply-To: <123320@nixpkgs.nixlore.dev>
-References: <123320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2Packages.pymysql: reinit at 0.10.1
+Date: Mon, 17 May 2021 04:47:48 +0000
+Message-ID: <123300.c841981087@nixpkgs.nixlore.dev>
+In-Reply-To: <123300@nixpkgs.nixlore.dev>
+References: <123300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123320/commits/30b143b1365fc9ba145c5ba1ecfcbf65d06a2c84
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123300#issuecomment-841981087
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/earthly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/earthly/default.nix b/pkgs/development/tools/earthly/default.nix
-index d07d39b2a3a3..68a8d1d03523 100644
---- a/pkgs/development/tools/earthly/default.nix
-+++ b/pkgs/development/tools/earthly/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "earthly";
--  version = "0.5.12";
-+  version = "0.5.13";
- 
-   src = fetchFromGitHub {
-     owner = "earthly";
-     repo = "earthly";
-     rev = "v${version}";
--    sha256 = "sha256-jG4KaDCzx0PAJu6Hr+xnKsAdz97LmGUF0El3rSiLQPo=";
-+    sha256 = "sha256-XN3E1oCIlohALnaP17WOB7/1vaklmyAfVZLxrBOXhbo=";
-   };
- 
-   vendorSha256 = "sha256-q3dDV0eop2NxXHFrlppWsZrO2Hz1q5xhs1DnB6PvG9g=";
+zooming out a little. should we really continue to support python2 packages? python2 has been EOL for 18 months
