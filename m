@@ -1,29 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] prometheus-xmpp-alerts: 0.4.2 -> 0.5.1; apply RFC 42
-Date: Thu, 13 May 2021 20:22:50 +0000
-Message-ID: <100274.rc632081185@nixpkgs.nixlore.dev>
-In-Reply-To: <100274.patch.41f448f2fcdd@nixpkgs.nixlore.dev>
-References: <100274@nixpkgs.nixlore.dev> <100274.patch.41f448f2fcdd@nixpkgs.nixlore.dev>
+Date: Mon, 17 May 2021 15:15:20 +0000
+Message-ID: <100274.rc633623084@nixpkgs.nixlore.dev>
+In-Reply-To: <100274.patch.03c092579a32@nixpkgs.nixlore.dev>
+References: <100274@nixpkgs.nixlore.dev> <100274.patch.03c092579a32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100274#discussion_r632081185
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100274#discussion_r633623084
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/xmpp-alerts.nix b/pkgs/servers/monitoring/prometheus/xmpp-alerts.nix
-> @@ -1,17 +1,37 @@
+> diff --git a/nixos/modules/services/monitoring/prometheus/xmpp-alerts.nix b/nixos/modules/services/monitoring/prometheus/xmpp-alerts.nix
+> @@ -4,21 +4,23 @@ with lib;
 > [...]
-> +    sha256 = "0qmmmlcanbrhyyxi32gy3gibgvj7jdjwpa8cf5ci9czvbyxg4rld";
->    };
->  
-> -  propagatedBuildInputs = with pythonPackages; [ slixmpp prometheus_client pyyaml ];
-> +  propagatedBuildInputs = [
-> +    prometheus-alertmanager
-> +  ]
-> +  ++ (with python3Packages; [
+> -      description = "Configuration as attribute set which will be converted to YAML";
+> +      type = settingsFormat.type;
+> +      default = {};
+> +
+> +      description = ''
+> +        Configuration for prometheus xmpp-alerts, see
+> +        <link xlink:href="https://github.com/jelmer/prometheus-xmpp-alerts/blob/master/xmpp-alerts.yml.example"/>
+> +        for supported Values.
 
 ```suggestion
-  ] ++ (with python3Packages; [
+        for supported values.
 ```
+
+nit :wink:
