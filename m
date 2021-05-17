@@ -1,26 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hetzner-kube: fix darwin build
-Date: Mon, 17 May 2021 06:47:40 +0000
-Message-ID: <123212.rc633262254@nixpkgs.nixlore.dev>
-In-Reply-To: <123212.rc633141709@nixpkgs.nixlore.dev>
-References: <123212@nixpkgs.nixlore.dev> <123212.rc633141709@nixpkgs.nixlore.dev>
+Date: Mon, 17 May 2021 06:48:08 +0000
+Message-ID: <123212.r660604503@nixpkgs.nixlore.dev>
+In-Reply-To: <123212@nixpkgs.nixlore.dev>
+References: <123212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123212#discussion_r633262254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123212#pullrequestreview-660604503
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/hetzner-kube/default.nix b/pkgs/applications/networking/cluster/hetzner-kube/default.nix
-> @@ -11,6 +11,13 @@ buildGoModule rec {
->      sha256 = "1iqgpmljqx6rhmvsir2675waj78amcfiw08knwvlmavjgpxx2ysw";
->    };
->  
-> +  patches = [
-> +    # Use $HOME instead of the OS user database.
-> +    # Upstream PR: https://github.com/xetys/hetzner-kube/pull/346
-> +    # Unfortunately, the PR patch does not apply against release.
-> +    ./fix-home.patch
+Approved.
 
-nah, looks fine
+LGTM
+
+Result of nixpkgs-review pr 123212 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- hetzner-kube
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
