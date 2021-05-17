@@ -1,69 +1,122 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.resolvelib: init at 0.7.0
-Date: Mon, 17 May 2021 21:06:22 +0000
-Message-ID: <123411.patch.23414c5026bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.ansible-core: init at 2.11.0
+Date: Mon, 17 May 2021 21:06:23 +0000
+Message-ID: <123411.patch.8e390750e320@nixpkgs.nixlore.dev>
 In-Reply-To: <123411@nixpkgs.nixlore.dev>
 References: <123411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123411/commits/23414c5026bd1a2c612786053aa7c5a21b26378f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123411/commits/8e390750e320741c54aeb41aa239ae5ac108687f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/resolvelib/default.nix     | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/resolvelib/default.nix
+ .../python-modules/ansible/core.nix           | 83 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 85 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ansible/core.nix
 
-diff --git a/pkgs/development/python-modules/resolvelib/default.nix b/pkgs/development/python-modules/resolvelib/default.nix
+diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
 new file mode 100644
-index 000000000000..db3ecbcc86e6
+index 000000000000..690d5a1725d4
 --- /dev/null
-+++ b/pkgs/development/python-modules/resolvelib/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/ansible/core.nix
+@@ -0,0 +1,83 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, commentjson
-+, pytestCheckHook
++, fetchPypi
++, installShellFiles
++, ansible-collections
++, cryptography
++, jinja2
++, junit-xml
++, lxml
++, ncclient
++, packaging
++, paramiko
++, pexpect
++, psutil
++, pycrypto
++, pyyaml
++, requests
++, resolvelib
++, scp
++, windowsSupport ? false, pywinrm
++, xmltodict
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "resolvelib";
-+  version = "0.7.0";
++  pname = "ansible-core";
++  version = "2.11.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "sarugaku";
-+    repo = "resolvelib";
-+    rev = version;
-+    sha256 = "0r7cxwrfvpqz4kd7pdf8fsynzlmi6c754jd5hzd6vssc1zlyvvhx";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1if9cybdicjhrfzi6nndqakb4sh3mw1fijhvbzbsq7ki22vwww4l";
 +  };
 +
-+  checkInputs = [
-+    commentjson
-+    pytestCheckHook
++  # ansible_connection is already wrapped, so don't pass it through
++  # the python interpreter again, as it would break execution of
++  # connection plugins.
++  postPatch = ''
++    substituteInPlace lib/ansible/executor/task_executor.py \
++      --replace "[python," "["
++
++    substituteInPlace requirements.txt \
++      --replace "resolvelib >= 0.5.3, < 0.6.0" "resolvelib"
++  '';
++
++  nativeBuildInputs = [
++    installShellFiles
 +  ];
 +
++  propagatedBuildInputs = [
++    # depend on ansible-collections instead of the other way around
++    ansible-collections
++    # from requirements.txt
++    cryptography
++    jinja2
++    packaging
++    pyyaml
++    resolvelib
++    # optional dependencies
++    junit-xml
++    lxml
++    ncclient
++    paramiko
++    pexpect
++    psutil
++    pycrypto
++    requests
++    scp
++    xmltodict
++  ] ++ lib.optional windowsSupport pywinrm;
++
++  postInstall = ''
++    installManPage docs/man/man1/*.1
++  '';
++
++  # internal import errors, missing dependencies
++  doCheck = false;
++
 +  meta = with lib; {
-+    description = "Resolve abstract dependencies into concrete ones";
-+    homepage = "https://github.com/sarugaku/resolvelib";
-+    license = licenses.isc;
++    description = "Radically simple IT automation";
++    homepage = "https://www.ansible.com";
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 47044eb97640..6e02706d2480 100644
+index 6e02706d2480..ca9cd14d36de 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7206,6 +7206,8 @@ in {
+@@ -417,6 +417,8 @@ in {
  
-   resampy = callPackage ../development/python-modules/resampy { };
+   ansible-collections = callPackage ../development/python-modules/ansible/collections.nix { };
  
-+  resolvelib = callPackage ../development/python-modules/resolvelib { };
++  ansible-core = callPackage ../development/python-modules/ansible/core.nix { };
 +
-   responses = callPackage ../development/python-modules/responses { };
+   ansible-kernel = callPackage ../development/python-modules/ansible-kernel { };
  
-   respx = callPackage ../development/python-modules/respx { };
+   ansible-lint = callPackage ../development/python-modules/ansible-lint { };
