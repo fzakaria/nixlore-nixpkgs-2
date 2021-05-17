@@ -1,34 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aplpy: fix with latest matplotlib
-Date: Mon, 17 May 2021 16:05:21 +0000
-Message-ID: <123379.c842447068@nixpkgs.nixlore.dev>
-In-Reply-To: <123379@nixpkgs.nixlore.dev>
-References: <123379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mfcj430w-cupswrapper: init at 3.0.0-1
+Date: Mon, 17 May 2021 16:08:09 +0000
+Message-ID: <123305.rc633666569@nixpkgs.nixlore.dev>
+In-Reply-To: <123305.patch.a60a3555ce42@nixpkgs.nixlore.dev>
+References: <123305@nixpkgs.nixlore.dev> <123305.patch.a60a3555ce42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123379#issuecomment-842447068
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123305#discussion_r633666569
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123379` at 162a9c34 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/misc/cups/drivers/mfcj430wcupswrapper/default.nix b/pkgs/misc/cups/drivers/mfcj430wcupswrapper/default.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +    mkdir -p $CUPSPPD_DIR
+> +    ln -s $TARGETFOLDER/brother_mfcj430w_printer_en.ppd $CUPSPPD_DIR
+> +    '';
+> +
+> +  cleanPhase = ''
+> +    cd brcupsconfig
+> +    make clean
+> +    '';
 
-  5 packages built successfully:
-
-- python38Packages.aplpy
-- python38Packages.spectral-cube
-- python39Packages.aplpy
-- python39Packages.spectral-cube
-- tests.trivial
-
---------
-
-Result of `nixpkgs-review pr 123379` at 162a9c34 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built successfully:
-
-- python38Packages.aplpy
-- python38Packages.spectral-cube
-- python39Packages.aplpy
-- python39Packages.spectral-cube
+```suggestion
+  '';
+```
