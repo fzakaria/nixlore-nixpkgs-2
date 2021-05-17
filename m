@@ -1,15 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bump Qtile Version
-Date: Mon, 17 May 2021 07:47:19 +0000
-Message-ID: <123199.c842095535@nixpkgs.nixlore.dev>
-In-Reply-To: <123199@nixpkgs.nixlore.dev>
-References: <123199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: add update-config script
+Date: Mon, 17 May 2021 07:48:39 +0000
+Message-ID: <123325.c842096509@nixpkgs.nixlore.dev>
+In-Reply-To: <123325@nixpkgs.nixlore.dev>
+References: <123325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123199#issuecomment-842095535
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123325#issuecomment-842096509
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dramforever didn't you have a newest working version of qtile?
+Why not make this part of the update script? https://github.com/NixOS/nixpkgs/blob/354e005d6c7a910fd009b90360545fed8ddba4a2/pkgs/development/libraries/pipewire/update.sh
