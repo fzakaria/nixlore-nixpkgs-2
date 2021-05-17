@@ -1,23 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-udeps: 0.1.20 -> 0.1.21
-Date: Mon, 17 May 2021 20:51:48 +0000
-Message-ID: <122289.r661415341@nixpkgs.nixlore.dev>
-In-Reply-To: <122289@nixpkgs.nixlore.dev>
-References: <122289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stgit: enable tests and install documentation
+Date: Mon, 17 May 2021 23:26:15 +0000
+Message-ID: <122370.rc633928803@nixpkgs.nixlore.dev>
+In-Reply-To: <122370.patch.37e713bf9fe6@nixpkgs.nixlore.dev>
+References: <122370@nixpkgs.nixlore.dev> <122370.patch.37e713bf9fe6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122289#pullrequestreview-661415341
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122370#discussion_r633928803
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/version-management/git-and-tools/stgit/default.nix b/pkgs/applications/version-management/git-and-tools/stgit/default.nix
+> @@ -11,16 +20,41 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> +  checkFlags = [ "PERL_PATH=${perl}/bin/perl" ];
+> +
+> +  installTargets = [ "install" "install-doc" ];
+> +  postInstall = ''
+> +    installShellCompletion --cmd stg \
+> +      $out/share/stgit/completion/stg.fish \
+> +      $out/share/stgit/completion/stgit.bash \
+> +      $out/share/stgit/completion/stgit.zsh
 
-LGTM
-
-Result of nixpkgs-review pr 122289 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- cargo-udeps
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+```suggestion
+      --shell fish $out/share/stgit/completion/stg.fish \
+      --shell bash $out/share/stgit/completion/stgit.bash \
+      --shel zsh $out/share/stgit/completion/stgit.zsh
+```
