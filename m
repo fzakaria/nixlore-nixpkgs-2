@@ -1,17 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustPlatform.buildRustPackage: support direct use of Cargo.lock
-Date: Mon, 17 May 2021 15:01:54 +0000
-Message-ID: <122158.c842397598@nixpkgs.nixlore.dev>
-In-Reply-To: <122158@nixpkgs.nixlore.dev>
-References: <122158@nixpkgs.nixlore.dev>
+Subject: Re: nixosTests.blockbook-frontend fails to build
+Date: Mon, 17 May 2021 15:16:54 +0000
+Message-ID: <122215.c842409416@nixpkgs.nixlore.dev>
+In-Reply-To: <122215@nixpkgs.nixlore.dev>
+References: <122215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122158#issuecomment-842397598
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122215#issuecomment-842409416
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should it be this way?
-
-Looks good. The issue is in workspaces where crates are not top-level directories. I have it building now, but I need to clean up the changes.
+Hm, I suggest we mark blockbook as broken for the time being: https://github.com/NixOS/nixpkgs/pull/123374/files
