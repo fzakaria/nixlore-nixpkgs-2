@@ -1,23 +1,37 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] remove libco-canonical
+Subject: [PATCH 0/5] Ansible 2.11
 Date: Mon, 17 May 2021 21:06:20 +0000
-Message-ID: <123139.rc633869223@nixpkgs.nixlore.dev>
-In-Reply-To: <123139.rc633159308@nixpkgs.nixlore.dev>
-References: <123139@nixpkgs.nixlore.dev> <123139.rc633159308@nixpkgs.nixlore.dev>
+Message-ID: <123411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123139#discussion_r633869223
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123411
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -15588,7 +15588,7 @@ in
->  
->    libclxclient = callPackage ../development/libraries/libclxclient  { };
->  
-> -  libco-canonical = callPackage ../development/libraries/libco-canonical { };
-> +  libco-canonical = throw "libco-canonical removed since 2021-05-16: Canonical deleted the repo, libco-canonical is not used anymore.";
+###### Motivation for this change
 
-Ah, TDIL. I wasn't aware of this convention. Thank you for letting me know. I updated the PR accordingly.
+https://docs.ansible.com/ansible-core/devel/roadmap/ROADMAP_2_11.html
+
+And as announced in #122670 the 2.11 release is `ansible-core`. :shrug:
+
+I'm so close to just install Ansible via direnv/pip...
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123411
+base-commit: 5047c27e2aa7635aca9808dbe4b63ce36c8c3510
