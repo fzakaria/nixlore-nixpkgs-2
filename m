@@ -1,23 +1,17 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb: fix darwin build
-Date: Mon, 17 May 2021 10:19:06 +0000
-Message-ID: <123337.rc633409645@nixpkgs.nixlore.dev>
-In-Reply-To: <123337.rc633407227@nixpkgs.nixlore.dev>
-References: <123337@nixpkgs.nixlore.dev> <123337.rc633407227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-c: Fix cargoSha256
+Date: Mon, 17 May 2021 10:19:56 +0000
+Message-ID: <123348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123337#discussion_r633409645
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123348
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-> @@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
->    version = "2.2.1";
->  
->    nativeBuildInputs = [ cmake ];
-> -  buildInputs = [ postgresql openssl ];
-> +  buildInputs = [ postgresql openssl libkrb5 ];
+this failed to build on a machine without the main nix cache, so I noticed that this sha is stale.
 
-It's broken on linux too https://nix-cache.s3.amazonaws.com/log/pxkl9r8rgc6lvmcy55lj612apkmvqbfj-timescaledb-2.2.1.drv, cause https://github.com/NixOS/nixpkgs/pull/121071
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123348
+base-commit: 6569cadf665d5dd52460639ee9ef8ac143884f03
