@@ -1,42 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "robwhitaker" <robwhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chezmoi: 2.0.11 -> 2.0.12
-Date: Mon, 17 May 2021 03:37:22 +0000
-Message-ID: <123316.patch.85c40fb0f85b@nixpkgs.nixlore.dev>
-In-Reply-To: <123316@nixpkgs.nixlore.dev>
-References: <123316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] godot: 3.2.2 -> 3.3.2
+Date: Mon, 17 May 2021 03:47:59 +0000
+Message-ID: <123126.rc633204782@nixpkgs.nixlore.dev>
+In-Reply-To: <123126.rc633158431@nixpkgs.nixlore.dev>
+References: <123126@nixpkgs.nixlore.dev> <123126.rc633158431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123316/commits/85c40fb0f85b89eb273e2cc47124200877782967
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123126#discussion_r633204782
+X-GitHub-Login: robwhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/chezmoi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
+> @@ -1,27 +1,28 @@
+> -{ stdenv, lib, fetchFromGitHub, scons, pkg-config, libX11, libXcursor
+> -, libXinerama, libXrandr, libXrender, libpulseaudio ? null
+> +{ stdenv, lib, fetchFromGitHub, scons, pkg-config, libudev ? null, libX11
+> +, libXcursor , libXinerama, libXrandr, libXrender, libpulseaudio ? null
+>  , libXi ? null, libXext, libXfixes, freetype, openssl
+>  , alsaLib, libGLU, zlib, yasm ? null }:
 
-diff --git a/pkgs/tools/misc/chezmoi/default.nix b/pkgs/tools/misc/chezmoi/default.nix
-index b2916dab33c6..b4fa271ff589 100644
---- a/pkgs/tools/misc/chezmoi/default.nix
-+++ b/pkgs/tools/misc/chezmoi/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "chezmoi";
--  version = "2.0.11";
-+  version = "2.0.12";
- 
-   src = fetchFromGitHub {
-     owner = "twpayne";
-     repo = "chezmoi";
-     rev = "v${version}";
--    sha256 = "sha256-z9ALpoF2ZLigAG/uvoYVG1YTy+EM4bDQDDtxd3PgQW8=";
-+    sha256 = "sha256-CF/Ers/w1ZGBSvRVxyNf1R4CwwidK9ItiFBCIjToYg0=";
-   };
- 
--  vendorSha256 = "sha256-CYDFEVZ04csn4BjvwUvfOafEjucnDHyeYU7gNwO1xTQ=";
-+  vendorSha256 = "sha256-tdd3uUxN+ZJ0hX4IqSM/xPZzcawtOa5xgjPhRrns5yM=";
- 
-   doCheck = false;
- 
+Why is that? Am I right in assuming it is because the top level call to `callPackage` should always fill those dependencies in, so they should never be `null`?
+
+In the case of `libudev` and `yasm`, these packages should be optional to the build. Is there a common convention for handling this sort of thing?
