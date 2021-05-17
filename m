@@ -1,37 +1,23 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: julia_10-bin, julia_16-bin: add x86_64-darwin support
-Date: Mon, 17 May 2021 18:36:12 +0000
-Message-ID: <123394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyfirmata: init at 1.1.0
+Date: Mon, 17 May 2021 18:38:36 +0000
+Message-ID: <123386.r661289668@nixpkgs.nixlore.dev>
+In-Reply-To: <123386@nixpkgs.nixlore.dev>
+References: <123386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123394
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123386#pullrequestreview-661289668
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Now that https://github.com/NixOS/nixpkgs/pull/123188 has landed, we have derivations for binary releases of julia versions 1.0.x and 1.6.x on x86_64-linux. It would be nice to expand platform support for these derivations, esp. for x86_64-darwin since that's what I have access to and use frequently.
+There are no tests included. Please try to checkout from source and check if they have unit tests, and try to run them. Unit tests give a good indication that they package has a high degree of validity and correctness given the python package set.
 
-I've taken a hacky first stab at this already: https://gist.github.com/samuela/257b66127bceffcc11453a6992a92d3d. Unfortunately, it gets hung up on test failures bc of nix's strict build environment:
-```
-        From worker startup:    ERROR: IOError: bind: operation not permitted (EPERM)
-```
-I'm honestly not sure what the fix for this is. Removing the patch here (https://gist.github.com/samuela/257b66127bceffcc11453a6992a92d3d#file-1-6-bin-nix-L29) doesn't make any difference.
+If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors. Please see [pythonImportsCheck documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck) for more information.
 
-If anyone has any ideas, please do let me know!
-
-**Notify maintainers**
-
-cc @ninjin @raskin
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: julia_10-bin julia_16-bin
-# a list of nixos modules affected by the problem
-module:
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/123394
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+```
