@@ -1,33 +1,58 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "roblabla" <unfiltered@roblab.la>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] audit: Fix python bindings
-Date: Mon, 17 May 2021 09:49:49 +0000
-Message-ID: <123342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] audit: Fix python bindings
+Date: Mon, 17 May 2021 09:49:50 +0000
+Message-ID: <123342.patch.f67b8ea73120@nixpkgs.nixlore.dev>
+In-Reply-To: <123342@nixpkgs.nixlore.dev>
+References: <123342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123342/commits/f67b8ea731208e14953d068ed6f506f83a049e3a
 X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes the python bindings for libaudit, which currently don't build to a missing dependency on swig, and a hardcoded path in upstream source to /usr/include/linux/audit.h.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123342
-base-commit: b964d23a917d127e82781b17d70efbaf2ecb56ea
+ pkgs/os-specific/linux/audit/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/audit/default.nix b/pkgs/os-specific/linux/audit/default.nix
+index 9fd24eea6d9b..b685de0d14d0 100644
+--- a/pkgs/os-specific/linux/audit/default.nix
++++ b/pkgs/os-specific/linux/audit/default.nix
+@@ -3,11 +3,10 @@
+   runCommand,
+   autoreconfHook,
+   autoconf, automake, libtool,
+-  enablePython ? false, python ? null,
++  enablePython ? true, python, swig,
++  linuxHeaders ? stdenv.cc.libc.linuxHeaders
+ }:
+ 
+-assert enablePython -> python != null;
+-
+ stdenv.mkDerivation rec {
+   pname = "audit";
+   version = "2.8.5"; # at the next release, remove the patches below!
+@@ -21,7 +20,7 @@ stdenv.mkDerivation rec {
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+   nativeBuildInputs = [ autoreconfHook ];
+-  buildInputs = lib.optional enablePython python;
++  buildInputs = lib.optionals enablePython [ python swig ];
+ 
+   configureFlags = [
+     # z/OS plugin is not useful on Linux,
+@@ -69,8 +68,11 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  prePatch = ''
++  postPatch = ''
+     sed -i 's,#include <sys/poll.h>,#include <poll.h>\n#include <limits.h>,' audisp/audispd.c
++    substituteInPlace bindings/swig/src/auditswig.i \
++      --replace "/usr/include/linux/audit.h" \
++                "${linuxHeaders}/include/linux/audit.h"
+   ''
+   # According to https://stackoverflow.com/questions/13089166
+   # --whole-archive linker flag is required to be sure that linker
