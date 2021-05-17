@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-crev: 0.19.2 -> 0.19.4
-Date: Mon, 17 May 2021 10:43:14 +0000
-Message-ID: <123222.merged.1621248194@nixpkgs.nixlore.dev>
-In-Reply-To: <123222@nixpkgs.nixlore.dev>
-References: <123222@nixpkgs.nixlore.dev>
+Subject: Re: Bump Qtile Version
+Date: Mon, 17 May 2021 10:43:56 +0000
+Message-ID: <123199.c842219770@nixpkgs.nixlore.dev>
+In-Reply-To: <123199@nixpkgs.nixlore.dev>
+References: <123199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123222
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123199#issuecomment-842219770
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2159883e3c13f6b8784111888271081abcee6c38.
+@legendofmiracles The linked PR #123257 seems to be better
