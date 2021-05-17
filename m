@@ -1,50 +1,19 @@
-From: "Evils" <evils.devils@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/fancontrol: back to running as root
-Date: Mon, 17 May 2021 06:39:31 +0000
-Message-ID: <123324.patch.56925c38a942@nixpkgs.nixlore.dev>
-In-Reply-To: <123324@nixpkgs.nixlore.dev>
-References: <123324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findomain: 4.2.1 -> 4.3.0
+Date: Mon, 17 May 2021 06:41:24 +0000
+Message-ID: <123321.c842046360@nixpkgs.nixlore.dev>
+In-Reply-To: <123321@nixpkgs.nixlore.dev>
+References: <123321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123324/commits/56925c38a942b878f9610819bb01cc184b592c88
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123321#issuecomment-842046360
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-regular users don't have write access to /sys/devices
-  which is where the kernel endpoints are to control fan speed
----
- nixos/modules/services/hardware/fancontrol.nix | 12 ------------
- 1 file changed, 12 deletions(-)
+Result of `nixpkgs-review pr 123321` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/hardware/fancontrol.nix b/nixos/modules/services/hardware/fancontrol.nix
-index 3722db5bc512..5574c5a132e5 100644
---- a/nixos/modules/services/hardware/fancontrol.nix
-+++ b/nixos/modules/services/hardware/fancontrol.nix
-@@ -31,16 +31,6 @@ in
- 
-   config = mkIf cfg.enable {
- 
--    users = {
--      groups.lm_sensors = {};
--
--      users.fancontrol = {
--        isSystemUser = true;
--        group = "lm_sensors";
--        description = "fan speed controller";
--      };
--    };
--
-     systemd.services.fancontrol = {
-       documentation = [ "man:fancontrol(8)" ];
-       description = "software fan control";
-@@ -49,8 +39,6 @@ in
- 
-       serviceConfig = {
-         ExecStart = "${pkgs.lm_sensors}/sbin/fancontrol ${configFile}";
--        Group = "lm_sensors";
--        User = "fancontrol";
-       };
-     };
-   };
+  1 package built:
+
+- findomain
