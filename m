@@ -1,31 +1,50 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipewire: add update-config script
-Date: Mon, 17 May 2021 07:14:25 +0000
-Message-ID: <123325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipewire: add update-config script
+Date: Mon, 17 May 2021 07:14:26 +0000
+Message-ID: <123325.patch.33a5f9c3c901@nixpkgs.nixlore.dev>
+In-Reply-To: <123325@nixpkgs.nixlore.dev>
+References: <123325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123325/commits/33a5f9c3c901189a05c86817e71676afad97515b
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123325
-base-commit: 34ea3cd906ae88e36561aa83f28bf9600745cbdb
+ .../services/desktops/pipewire/update-config.sh      | 12 ++++++++++++
+ pkgs/development/libraries/pipewire/default.nix      |  1 +
+ 2 files changed, 13 insertions(+)
+ create mode 100755 nixos/modules/services/desktops/pipewire/update-config.sh
+
+diff --git a/nixos/modules/services/desktops/pipewire/update-config.sh b/nixos/modules/services/desktops/pipewire/update-config.sh
+new file mode 100755
+index 000000000000..0a9eede5e6ed
+--- /dev/null
++++ b/nixos/modules/services/desktops/pipewire/update-config.sh
+@@ -0,0 +1,12 @@
++#!/usr/bin/env bash
++
++set -eu -o pipefail
++
++readonly scriptdir nixpkgs expr outputs
++scriptdir="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
++nixpkgs="${scriptdir}/../../../../.."
++expr="with import \"${nixpkgs}\" {}; builtins.map (out: pipewire.\${out}) pipewire.outputs"
++mapfile -t outputs < <(nix-build --no-out-link -E "${expr}")
++
++find "${outputs[@]}" -type f -iwholename "*.conf.json" -print0 | \
++    xargs -0 install -m 660 --target-directory "${scriptdir}"
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index b3e740f39c46..036b3b1717d2 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -42,6 +42,7 @@ let
+ 
+   self = stdenv.mkDerivation rec {
+     pname = "pipewire";
++    # also run nixos/modules/services/desktops/pipewire/update-config.sh after updating
+     version = "0.3.27";
+ 
+     outputs = [
