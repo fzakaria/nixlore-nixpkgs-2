@@ -1,16 +1,17 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Mon, 17 May 2021 01:07:02 +0000
-Message-ID: <119719.c841912931@nixpkgs.nixlore.dev>
-In-Reply-To: <119719@nixpkgs.nixlore.dev>
-References: <119719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/iso-image: Use fixed-order mcopy instead of file globbing
+Date: Mon, 17 May 2021 09:32:07 +0000
+Message-ID: <119657.c842174437@nixpkgs.nixlore.dev>
+In-Reply-To: <119657@nixpkgs.nixlore.dev>
+References: <119657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#issuecomment-841912931
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119657#issuecomment-842174437
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@greizgh While I'd really to like to review this in-time to make it into 21.05, I am currently struggling to set up a test container.
-Can you provide me the commands you use? Are you using declarative or imperative containers? For declarative containers I am failing to make the container use a different nixpkgs checkout than my main stable system /0\
+Please format your commit messages according to [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History might help.
