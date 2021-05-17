@@ -1,15 +1,15 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libspnav: fix darwin build
-Date: Mon, 17 May 2021 19:10:39 +0000
-Message-ID: <123396.c842565339@nixpkgs.nixlore.dev>
-In-Reply-To: <123396@nixpkgs.nixlore.dev>
-References: <123396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arc_unpacker: 2019-01-28 -> 2021-05-17, add darwin build
+Date: Mon, 17 May 2021 19:10:49 +0000
+Message-ID: <123393.c842565431@nixpkgs.nixlore.dev>
+In-Reply-To: <123393@nixpkgs.nixlore.dev>
+References: <123393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123396#issuecomment-842565339
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123393#issuecomment-842565431
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I sadly cannot test on Darwin.
+The Darwin (x86_64) build worked like a charm.
