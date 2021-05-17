@@ -1,47 +1,30 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonnet: 2.4.0 -> 2.5.2
-Date: Mon, 17 May 2021 21:59:39 +0000
-Message-ID: <122943.c842670233@nixpkgs.nixlore.dev>
-In-Reply-To: <122943@nixpkgs.nixlore.dev>
-References: <122943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.granite: 5.5.0 -> 6.0.0
+Date: Mon, 17 May 2021 22:10:58 +0000
+Message-ID: <123012.r661465321@nixpkgs.nixlore.dev>
+In-Reply-To: <123012@nixpkgs.nixlore.dev>
+References: <123012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122943#issuecomment-842670233
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123012#pullrequestreview-661465321
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build fails for me on macos 10.15
-```
-Executing pytestCheckPhase
-============================= test session starts ==============================
-platform darwin -- Python 3.8.9, pytest-6.2.3, py-1.10.0, pluggy-0.13.1
-rootdir: /private/tmp/nix-build-python3.8-pythonnet-2.5.2.drv-0/pythonnet-2.5.2, configfile: setup.cfg
-collected 0 items / 1 error                                                    
+Approved.
 
-==================================== ERRORS ====================================
-________________________ ERROR collecting test session _________________________
-/nix/store/kz0lkr3nvqbzq7idiil10cak77prxah6-python3-3.8.9/lib/python3.8/importlib/__init__.py:127: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-<frozen importlib._bootstrap>:1014: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:991: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:975: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:671: in _load_unlocked
-    ???
-/nix/store/46w02m94mcz1sqxyhqvqz68fb9izlnb3-python3.8-pytest-6.2.3/lib/python3.8/site-packages/_pytest/assertion/rewrite.py:170: in exec_module
-    exec(co, module.__dict__)
-src/tests/conftest.py:13: in <module>
-    import clr
-E   ImportError: System.DllNotFoundException: Could not load libpython3.8.dylib with flags RTLD_NOW | RTLD_GLOBAL: dlopen(libpython3.8.dylib, 10): image not found
-E     at Python.Runtime.Platform.DarwinLoader.Load (System.String dllToLoad) [0x00043] in <31d5b9a19e1244f8b7560e40640bc1ec>:0 
-E     at Python.Runtime.Runtime.Initialize (System.Boolean initSigs) [0x00520] in <31d5b9a19e1244f8b7560e40640bc1ec>:0 
-E     at Python.Runtime.PythonEngine.Initialize (System.Collections.Generic.IEnumerable`1[T] args, System.Boolean setSysArgv, System.Boolean initSigs) [0x00014] in <31d5b9a19e1244f8b7560e40640bc1ec>:0 
-E     at Python.Runtime.PythonEngine.Initialize (System.Boolean setSysArgv, System.Boolean initSigs) [0x00005] in <31d5b9a19e1244f8b7560e40640bc1ec>:0 
-E     at Python.Runtime.PythonEngine.InitExt () [0x00000] in <31d5b9a19e1244f8b7560e40640bc1ec>:0
-!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-=============================== 1 error in 1.63s ===============================
+diff LGTM
+gui launches fine
+
 ```
+https://github.com/NixOS/nixpkgs/pull/123012
+
+4 packages failed to build:
+envelope notes-up pantheon.notes-up vocal
+
+82 packages built:
+aesop agenda akira-unstable appeditor bookworm cipher elementary-planner ephemeral fondo formatter hashit ideogram khronos minder monitor nasc notejot olifant pantheon.appcenter pantheon.elementary-calculator pantheon.elementary-calendar pantheon.elementary-camera pantheon.elementary-capnet-assist pantheon.elementary-code pantheon.elementary-feedback pantheon.elementary-files pantheon.elementary-greeter pantheon.elementary-gsettings-schemas pantheon.elementary-music pantheon.elementary-notifications pantheon.elementary-onboarding pantheon.elementary-photos pantheon.elementary-screenshot-tool pantheon.elementary-session-settings pantheon.elementary-shortcut-overlay pantheon.elementary-terminal pantheon.elementary-videos pantheon.gala pantheon.granite pantheon.pantheon-agent-polkit pantheon.sideload pantheon.switchboard pantheon.switchboard-plug-a11y pantheon.switchboard-plug-about pantheon.switchboard-plug-applications pantheon.switchboard-plug-bluetooth pantheon.switchboard-plug-datetime pantheon.switchboard-plug-display pantheon.switchboard-plug-keyboard pantheon.switchboard-plug-mouse-touchpad pantheon.switchboard-plug-network pantheon.switchboard-plug-notifications pantheon.switchboard-plug-onlineaccounts pantheon.switchboard-plug-pantheon-shell pantheon.switchboard-plug-power pantheon.switchboard-plug-printers pantheon.switchboard-plug-security-privacy pantheon.switchboard-plug-sharing pantheon.switchboard-plug-sound pantheon.switchboard-with-plugs pantheon.wingpanel pantheon.wingpanel-applications-menu pantheon.wingpanel-indicator-bluetooth pantheon.wingpanel-indicator-datetime pantheon.wingpanel-indicator-keyboard pantheon.wingpanel-indicator-network pantheon.wingpanel-indicator-nightlight pantheon.wingpanel-indicator-notifications pantheon.wingpanel-indicator-power pantheon.wingpanel-indicator-session pantheon.wingpanel-indicator-sound pantheon.wingpanel-with-indicators ping quilter regextester sequeler snippetpixie spice-up taxi timetable tootle torrential
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
