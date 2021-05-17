@@ -1,27 +1,23 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyfirmata: init at 1.1.0
-Date: Mon, 17 May 2021 17:59:05 +0000
-Message-ID: <123386.c842521300@nixpkgs.nixlore.dev>
-In-Reply-To: <123386@nixpkgs.nixlore.dev>
-References: <123386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldpd: 1.0.10 -> 1.0.11
+Date: Mon, 17 May 2021 18:01:40 +0000
+Message-ID: <123066.r661254803@nixpkgs.nixlore.dev>
+In-Reply-To: <123066@nixpkgs.nixlore.dev>
+References: <123066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123386#issuecomment-842521300
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123066#pullrequestreview-661254803
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, May 17, 2021 at 10:04:33AM -0700, legendofmiracles wrote:
-***@***.*** commented on this pull request.
->```suggestion
->    description = "A Python interface for the Firmata protocol";
->```
+Approved.
 
-done
+LGTM
 
->```suggestion
->    homepage = "https://github.com/tino/pyFirmata";
->```
+Result of nixpkgs-review pr 123066 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-done, thx
+- lldpd
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
