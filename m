@@ -1,42 +1,41 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libidn: 1.36 -> 1.37
-Date: Mon, 17 May 2021 08:12:38 +0000
-Message-ID: <123330.patch.f41ca596c897@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libidn: re-enable tests
+Date: Mon, 17 May 2021 08:12:39 +0000
+Message-ID: <123330.patch.208b61fe8bbb@nixpkgs.nixlore.dev>
 In-Reply-To: <123330@nixpkgs.nixlore.dev>
 References: <123330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123330/commits/f41ca596c897dfb9bffdad7247f83a1d7b6e3012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123330/commits/208b61fe8bbbfe5e10aad8c68b1cdd44fb24bd4f
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://lists.gnu.org/archive/html/info-gnu/2021-05/msg00012.html
-for release information.
+Tests where disabled for a long time, but they seem to pass now.
 
-This release is announced as API and ABI compatible.
+Succesfully built libidn and pkgsMusl.libidn on linux-x86_64.
 ---
- pkgs/development/libraries/libidn/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libidn/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/development/libraries/libidn/default.nix b/pkgs/development/libraries/libidn/default.nix
-index afe5e550b339..d35cf5d92a5f 100644
+index d35cf5d92a5f..17d03314fef2 100644
 --- a/pkgs/development/libraries/libidn/default.nix
 +++ b/pkgs/development/libraries/libidn/default.nix
-@@ -1,11 +1,12 @@
- { fetchurl, lib, stdenv, libiconv }:
- 
- stdenv.mkDerivation rec {
--  name = "libidn-1.36";
-+  pname = "libidn";
-+  version = "1.37";
- 
-   src = fetchurl {
--    url = "mirror://gnu/libidn/${name}.tar.gz";
--    sha256 = "0f20n634whpmdwr81c2r0vxxjwchgkvhsr1i8s2bm0ad6h473dhl";
-+    url = "mirror://gnu/libidn/${pname}-${version}.tar.gz";
-+    sha256 = "1hljls9rkilh04dwiwg388wk8djkac8idijrdysqq2nqbh6rg3iw";
-   };
+@@ -11,15 +11,10 @@ stdenv.mkDerivation rec {
  
    outputs = [ "bin" "dev" "out" "info" "devdoc" ];
+ 
+-  # broken with gcc-7
+-  #doCheck = !stdenv.isDarwin && !stdenv.hostPlatform.isMusl;
+-
+   hardeningDisable = [ "format" ];
+ 
+   buildInputs = lib.optional stdenv.isDarwin libiconv;
+ 
+-  doCheck = false; # fails
+-
+   meta = {
+     homepage = "https://www.gnu.org/software/libidn/";
+     description = "Library for internationalized domain names";
