@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gccStdenv: actually force gcc if not already used
-Date: Mon, 17 May 2021 23:04:43 +0000
-Message-ID: <123421.c842697964@nixpkgs.nixlore.dev>
-In-Reply-To: <123421@nixpkgs.nixlore.dev>
-References: <123421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc*: force building a cross compiler if host and target platform differ
+Date: Mon, 17 May 2021 23:05:04 +0000
+Message-ID: <123419.merged.1621292704@nixpkgs.nixlore.dev>
+In-Reply-To: <123419@nixpkgs.nixlore.dev>
+References: <123419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123421#issuecomment-842697964
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123419
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build altermime
+Merged into master as 6ad0e5cab24bee3ad4faa5122207448072119a0a.
