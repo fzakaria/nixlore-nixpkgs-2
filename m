@@ -1,45 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libextractor: use ffmpeg instead of ffmpeg_3
-Date: Mon, 17 May 2021 09:53:19 +0000
-Message-ID: <123344.patch.c06b7e8cb29c@nixpkgs.nixlore.dev>
-In-Reply-To: <123344@nixpkgs.nixlore.dev>
-References: <123344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] retroshare: drop
+Date: Mon, 17 May 2021 09:57:52 +0000
+Message-ID: <123345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123344/commits/c06b7e8cb29c34e90bed10226341f769e6a08aa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123345
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libextractor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libextractor/default.nix b/pkgs/development/libraries/libextractor/default.nix
-index d99cf6ef6214..cef1fbc512ae 100644
---- a/pkgs/development/libraries/libextractor/default.nix
-+++ b/pkgs/development/libraries/libextractor/default.nix
-@@ -13,11 +13,11 @@
- # '';
- # See also <https://nixos.org/nixpkgs/manual/#sec-language-gnome>.
- , gtkSupport ? true, glib ? null, gtk3 ? null
--, videoSupport ? true, ffmpeg_3 ? null, libmpeg2 ? null}:
-+, videoSupport ? true, ffmpeg ? null, libmpeg2 ? null}:
- 
- assert gstreamerSupport -> gst_all_1 != null && builtins.isList (gstPlugins gst_all_1);
- assert gtkSupport -> glib != null && gtk3 != null;
--assert videoSupport -> ffmpeg_3 != null && libmpeg2 != null;
-+assert videoSupport -> ffmpeg != null && libmpeg2 != null;
- 
- stdenv.mkDerivation rec {
-   pname = "libextractor";
-@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
-    ] ++ lib.optionals gstreamerSupport
-           ([ gst_all_1.gstreamer ] ++ gstPlugins gst_all_1)
-      ++ lib.optionals gtkSupport [ glib gtk3 ]
--     ++ lib.optionals videoSupport [ ffmpeg_3 libmpeg2 ];
-+     ++ lib.optionals videoSupport [ ffmpeg libmpeg2 ];
- 
-   configureFlags = [
-     "--disable-ltdl-install"
+###### Motivation for this change
+It was marked as broken in 2018.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123345
+base-commit: c05b1b567e3f11da82665880f9fd72d68fb2d52e
