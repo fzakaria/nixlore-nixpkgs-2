@@ -1,25 +1,33 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aplpy: fix with latest matplotlib
-Date: Mon, 17 May 2021 21:04:52 +0000
-Message-ID: <123379.rc633868418@nixpkgs.nixlore.dev>
-In-Reply-To: <123379.rc633787507@nixpkgs.nixlore.dev>
-References: <123379@nixpkgs.nixlore.dev> <123379.rc633787507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shfmt: 3.2.4 -> 3.3.0
+Date: Mon, 17 May 2021 21:05:19 +0000
+Message-ID: <123410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123379#discussion_r633868418
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123410
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aplpy/default.nix b/pkgs/development/python-modules/aplpy/default.nix
-> @@ -27,13 +27,24 @@ buildPythonPackage rec {
->      sha256 = "239f3d83635ca4251536aeb577df7c60df77fc4d658097b92094719739aec3f3";
->    };
->  
-> -  patches = [ (fetchpatch {
-> +  patches = [
-> +    (fetchpatch {
->        # Can be removed in next release after 2.0.3
+https://github.com/mvdan/sh/releases/tag/v3.3.0
 
-But what happens if we remove this patch? It would be nice to at least change the confusing comment...
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123410
+base-commit: db2815a9da3aa820c3aaefd4e991233b37dc972e
