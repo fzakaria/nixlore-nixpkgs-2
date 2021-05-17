@@ -1,31 +1,33 @@
 From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/19] calibre: fix PyQt5 SIP path
-Date: Mon, 17 May 2021 15:36:01 +0000
-Message-ID: <123378.patch.d4c32e168499@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/19] krita: fix PyQt5 SIP path
+Date: Mon, 17 May 2021 15:36:02 +0000
+Message-ID: <123378.patch.7079b4c05071@nixpkgs.nixlore.dev>
 In-Reply-To: <123378@nixpkgs.nixlore.dev>
 References: <123378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123378/commits/d4c32e1684990d7e22bbba6fb0faa514e7ce9d81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123378/commits/7079b4c050719debb8da9da95df6a569afe32137
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/calibre/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/graphics/krita/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index 40951d5f2ab2..0ee374ac6957 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -41,7 +41,7 @@ mkDerivation rec {
-   ++ lib.optional (!unrarSupport) ./dont_build_unrar_plugin.patch;
+diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
+index fc6c1d55e706..5ca0f1df8ea0 100644
+--- a/pkgs/applications/graphics/krita/default.nix
++++ b/pkgs/applications/graphics/krita/default.nix
+@@ -32,8 +32,8 @@ mkDerivation rec {
+     ++ lib.optional stdenv.cc.isGNU "-Wno-deprecated-copy";
  
-   prePatch = ''
--    sed -i "s@\[tool.sip.project\]@[tool.sip.project]\nsip-include-dirs = [\"${python3Packages.pyqt5}/share/sip/PyQt5\"]@g" \
-+    sed -i "s@\[tool.sip.project\]@[tool.sip.project]\nsip-include-dirs = [\"${python3Packages.pyqt5}/${python3Packages.python.sitePackages}/PyQt5/bindings\"]@g" \
-       setup/build.py
-     sed -i "s/\[tool.sip.bindings.pictureflow\]/[tool.sip.bindings.pictureflow]\ntags = [\"${python3Packages.sip.platform_tag}\"]/g" \
-       setup/build.py
+   cmakeFlags = [
+-    "-DPYQT5_SIP_DIR=${python3Packages.pyqt5}/share/sip/PyQt5"
+-    "-DPYQT_SIP_DIR_OVERRIDE=${python3Packages.pyqt5}/share/sip/PyQt5"
++    "-DPYQT5_SIP_DIR=${python3Packages.pyqt5}/${python3Packages.python.sitePackages}/PyQt5/bindings"
++    "-DPYQT_SIP_DIR_OVERRIDE=${python3Packages.pyqt5}/${python3Packages.python.sitePackages}/PyQt5/bindings"
+     "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+   ];
+ 
