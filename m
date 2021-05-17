@@ -1,27 +1,52 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
-Date: Mon, 17 May 2021 21:49:27 +0000
-Message-ID: <123046.rc633890696@nixpkgs.nixlore.dev>
-In-Reply-To: <123046.rc633876572@nixpkgs.nixlore.dev>
-References: <123046@nixpkgs.nixlore.dev> <123046.rc633876572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hamlib: fix darwin
+Date: Mon, 17 May 2021 21:53:17 +0000
+Message-ID: <122996.c842667500@nixpkgs.nixlore.dev>
+In-Reply-To: <122996@nixpkgs.nixlore.dev>
+References: <122996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r633890696
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122996#issuecomment-842667500
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless-ng.nix b/nixos/modules/services/misc/paperless-ng.nix
-> @@ -0,0 +1,251 @@
-> [...]
-> +    # Needs to connect to redis
-> +    # PrivateNetwork = true;
-> +    PrivateTmp = true;
-> +    PrivateUsers = true;
-> +    ProcSubset = "pid";
-> +    ProtectClock = true;
-> +    # Breaks if the home dir of the user is in /home
-> +    # ProtectHome = true;
+Hmmmm, on macos 10.15, fails for me with:
 
-I think `ProtectHome` has no benefit at all when used with `TemporaryFileSystem = "/:ro"` and `Bind*Paths`. We should remove the whole `ProtectHome` comment.
+```
+make[2]: Entering directory '/private/tmp/nix-build-hamlib-3.3.drv-0/hamlib-3.3/bindings'
+  CC       hamlibpy_wrap.lo
+  CCLD     _Hamlib.la
+  CC       hamlibtcl_wrap.lo
+  CCLD     hamlibtcl.la
+Undefined symbols for architecture x86_64:
+  "_TclFreeObj", referenced from:
+      _SWIG_Tcl_MethodCommand in hamlibtcl_wrap.o
+      _SWIG_Tcl_ObjectDelete in hamlibtcl_wrap.o
+      _SWIG_Tcl_ObjectConstructor in hamlibtcl_wrap.o
+      __wrap_hamlib_version_get in hamlibtcl_wrap.o
+      __wrap_hamlib_copyright_get in hamlibtcl_wrap.o
+  "_Tcl_AppendElement", referenced from:
+      _SWIG_Tcl_MethodCommand in hamlibtcl_wrap.o
+  "_Tcl_AppendResult", referenced from:
+      __wrap_new_Rig in hamlibtcl_wrap.o
+      _SWIG_Tcl_GetArgs in hamlibtcl_wrap.o
+      __wrap_Rig_open in hamlibtcl_wrap.o
+      __wrap_Rig_close in hamlibtcl_wrap.o
+      __wrap_Rig_set_freq in hamlibtcl_wrap.o
+      __wrap_Rig_set_mode in hamlibtcl_wrap.o
+      __wrap_Rig_set_ptt in hamlibtcl_wrap.o
+...
+...
+...
+  "_Tcl_SetVar2", referenced from:
+      _Hamlib_Init in hamlibtcl_wrap.o
+      __wrap_hamlib_version_get in hamlibtcl_wrap.o
+      __wrap_hamlib_copyright_get in hamlibtcl_wrap.o
+  "_Tcl_TraceVar2", referenced from:
+      _Hamlib_Init in hamlibtcl_wrap.o
+  "_Tcl_VarEval", referenced from:
+      _SWIG_Tcl_ConvertPtr in hamlibtcl_wrap.o
+ld: symbol(s) not found for architecture x86_64
+```
