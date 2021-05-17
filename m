@@ -1,19 +1,29 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.fancontrol: fix test; clean up module
-Date: Mon, 17 May 2021 03:41:27 +0000
-Message-ID: <122074.c841960856@nixpkgs.nixlore.dev>
-In-Reply-To: <122074@nixpkgs.nixlore.dev>
-References: <122074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mastodon: 3.3.0 -> 3.4.0
+Date: Mon, 17 May 2021 04:46:20 +0000
+Message-ID: <122287.rc633218480@nixpkgs.nixlore.dev>
+In-Reply-To: <122287.patch.90638ca95d34@nixpkgs.nixlore.dev>
+References: <122287@nixpkgs.nixlore.dev> <122287.patch.90638ca95d34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122074#issuecomment-841960856
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122287#discussion_r633218480
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, turns out i was just running with a broken fancontrol service...
-i'm investigating further
-currently i suspect it's lacking access to the `/sys/devices` endpoints it uses to control stuff
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18825,11 +18825,7 @@ in
+>  
+>    mailman-web = with python3.pkgs; toPythonApplication mailman-web;
+>  
+> -  mastodon = callPackage ../servers/mastodon {
+> -    # With nodejs v14 the streaming endpoint breaks. Need migrate to uWebSockets.js or similar.
+> -    # https://github.com/tootsuite/mastodon/issues/15184
+> -    nodejs-slim = nodejs-slim-12_x;
 
-*shudders at the discovery this is just bash scripts*
+Isn't that a better variant?
+```
+  mastodon = callPackage ../servers/mastodon {
+    nodejs-slim = nodejs-slim-14_x;
+```
