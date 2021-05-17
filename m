@@ -1,27 +1,27 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentrack: init at 2.3.13
-Date: Mon, 17 May 2021 20:48:30 +0000
-Message-ID: <122754.rc633859165@nixpkgs.nixlore.dev>
-In-Reply-To: <122754.rc631409512@nixpkgs.nixlore.dev>
-References: <122754@nixpkgs.nixlore.dev> <122754.rc631409512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
+Date: Mon, 17 May 2021 21:18:30 +0000
+Message-ID: <123046.rc633875701@nixpkgs.nixlore.dev>
+In-Reply-To: <123046.patch.6e1421013a29@nixpkgs.nixlore.dev>
+References: <123046@nixpkgs.nixlore.dev> <123046.patch.6e1421013a29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122754#discussion_r633859165
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r633875701
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/opentrack/default.nix b/pkgs/applications/misc/opentrack/default.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/nixos/modules/services/misc/paperless-ng.nix b/nixos/modules/services/misc/paperless-ng.nix
+> @@ -0,0 +1,251 @@
 > [...]
-> +, qttools, opencv4, procps, eigen, libXdmcp, libevdev, wineFull, fetchzip
-> +, makeDesktopItem, fetchurl, copyDesktopItems }:
-> +
-> +let
-> +  version = "2.3.13";
-> +
-> +  aruco =
-> +    import ./aruco.nix { inherit lib stdenv cmake fetchFromGitHub opencv4; };
+> +    ];
+> +    BindPaths = [
+> +      cfg.consumptionDir
+> +      cfg.dataDir
+> +      cfg.mediaDir
+> +    ];
+> +    CapabilityBoundingSet = "";
+> +    # ProtectClock adds DeviceAllow=char-rtc r
 
-That would be with `callPackage`. I changed it to that.
+And that is a problem why?
