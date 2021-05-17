@@ -1,28 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libidn: 1.36 -> 1.37
-Date: Mon, 17 May 2021 23:42:48 +0000
-Message-ID: <123330.rc633934182@nixpkgs.nixlore.dev>
-In-Reply-To: <123330.patch.01dc2d9c4cba@nixpkgs.nixlore.dev>
-References: <123330@nixpkgs.nixlore.dev> <123330.patch.01dc2d9c4cba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.bap: fix for multiple outputs llvmPackages
+Date: Mon, 17 May 2021 23:43:49 +0000
+Message-ID: <123417.c842715317@nixpkgs.nixlore.dev>
+In-Reply-To: <123417@nixpkgs.nixlore.dev>
+References: <123417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123330#discussion_r633934182
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123417#issuecomment-842715317
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libidn/default.nix b/pkgs/development/libraries/libidn/default.nix
-> @@ -1,11 +1,11 @@
->  { fetchurl, lib, stdenv, libiconv }:
->  
->  stdenv.mkDerivation rec {
-> -  name = "libidn-1.36";
-> +  name = "libidn-1.37";
->  
->    src = fetchurl {
->      url = "mirror://gnu/libidn/${name}.tar.gz";
+Result of `nixpkgs-review pr 123417` at f011ff9d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    url = "mirror://gnu/libidn/libidn-${version}.tar.gz";
-```
+  3 packages built successfully:
+
+- libbap
+- python38Packages.bap
+- python39Packages.bap
+
+--------
+
+Result of `nixpkgs-review pr 123417` at f011ff9d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- libbap
+- python38Packages.bap
+- python39Packages.bap
+- tests.trivial
