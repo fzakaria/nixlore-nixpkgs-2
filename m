@@ -1,15 +1,16 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waybox: 2020-05-01 -> 2021-04-07
-Date: Mon, 17 May 2021 14:44:30 +0000
-Message-ID: <123013.merged.1621262670@nixpkgs.nixlore.dev>
-In-Reply-To: <123013@nixpkgs.nixlore.dev>
-References: <123013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypoint: 0.3.1 -> 0.3.2
+Date: Mon, 17 May 2021 14:59:58 +0000
+Message-ID: <122978.c842395985@nixpkgs.nixlore.dev>
+In-Reply-To: <122978@nixpkgs.nixlore.dev>
+References: <122978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123013
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122978#issuecomment-842395985
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0730dc62a49d6d30b4166e64687197704dca307e.
+/marvin opt-in
+/status needs_reviewer
