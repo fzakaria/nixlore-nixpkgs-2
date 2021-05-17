@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dduper: init at v0.04
-Date: Mon, 17 May 2021 00:10:49 +0000
-Message-ID: <123089.rc633159775@nixpkgs.nixlore.dev>
+Date: Mon, 17 May 2021 00:10:53 +0000
+Message-ID: <123089.rc633159783@nixpkgs.nixlore.dev>
 In-Reply-To: <123089.patch.ec2c8dfc2bd0@nixpkgs.nixlore.dev>
 References: <123089@nixpkgs.nixlore.dev> <123089.patch.ec2c8dfc2bd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123089#discussion_r633159775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123089#discussion_r633159783
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/filesystems/dduper/default.nix b/pkgs/tools/filesystems/dduper/default.nix
 > @@ -0,0 +1,50 @@
 > [...]
-> +  py3 = python3.withPackages (ps: with ps; [
-> +      prettytable
-> +      numpy
-> +    ]);
-> +in
 > +stdenv.mkDerivation rec {
 > +  pname = "dduper";
 > +  version = "v0.04";
+> +
+> +  src = fetchFromGitHub {
+> +      owner = "lakshmipathi";
+> +      repo = "${pname}";
+> +      rev = "${version}";
 
 ```suggestion
-  version = "0.04";
+      rev = "v${version}";
 ```
