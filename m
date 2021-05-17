@@ -1,53 +1,96 @@
 From: "David" <dlesl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rebar3: apply erlang/rebar3#2552 as patch
-Date: Mon, 17 May 2021 16:19:11 +0000
-Message-ID: <123384.patch.9b7e28be50ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rebar3Relx: add beamDeps support
+Date: Mon, 17 May 2021 16:19:12 +0000
+Message-ID: <123384.patch.9f7717ead032@nixpkgs.nixlore.dev>
 In-Reply-To: <123384@nixpkgs.nixlore.dev>
 References: <123384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123384/commits/9b7e28be50ff8dd39941c639d720633b4586c3c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123384/commits/9f7717ead032c7614740caf30f4c6111ec072fa4
 X-GitHub-Login: dlesl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/build-managers/rebar3/default.nix         | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ .../beam-modules/rebar3-release.nix           | 41 +++++++++++++------
+ 1 file changed, 28 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/rebar3/default.nix b/pkgs/development/tools/build-managers/rebar3/default.nix
-index 5867db0b573b..68b593e3f5d6 100644
---- a/pkgs/development/tools/build-managers/rebar3/default.nix
-+++ b/pkgs/development/tools/build-managers/rebar3/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub,
-+{ lib, stdenv, fetchFromGitHub, fetchpatch,
-   fetchHex, erlang, makeWrapper,
-   writeScript, common-updater-scripts, coreutils, git, gnused, nix, rebar3-nix }:
+diff --git a/pkgs/development/beam-modules/rebar3-release.nix b/pkgs/development/beam-modules/rebar3-release.nix
+index 1b0e27891d83..e8e2aecc460c 100644
+--- a/pkgs/development/beam-modules/rebar3-release.nix
++++ b/pkgs/development/beam-modules/rebar3-release.nix
+@@ -1,8 +1,10 @@
+-{ stdenv, writeText, erlang, rebar3, openssl,
++{ stdenv, erlang, rebar3WithPlugins, openssl,
+   lib }:
  
-@@ -21,6 +21,15 @@ let
+ { name, version
+ , src
++, beamDeps ? []
++, buildPlugins ? []
+ , checkouts ? null
+ , releaseType
+ , buildInputs ? []
+@@ -12,7 +14,6 @@
+ , buildPhase ? null
+ , configurePhase ? null
+ , meta ? {}
+-, enableDebugInfo ? false
+ , ... }@attrs:
  
-     buildInputs = [ erlang ];
+ with lib;
+@@ -27,28 +28,42 @@ let
+     (_: v: v != null)
+     { inherit setupHook configurePhase buildPhase installPhase; };
  
-+    patches = [
-+      # TODO: remove this on next rebar3 release
-+      (fetchpatch {
-+        name = "escriptize-erl-libs";
-+        url = "https://github.com/erlang/rebar3/commit/8049a92512420b0967a4c23acfa304d8ca7a712e.patch";
-+        sha256 = "0jzdy7n2nz4v38nn76bgjcmssvqgvdhy9v2gl867ylwqn1y5sdm1";
-+      })
-+    ];
+-  pkg = self: stdenv.mkDerivation (attrs // {
++  # When using the `beamDeps` argument, it is important that we use
++  # `rebar3WithPlugins` here even when there are no plugins. The vanilla
++  # `rebar3` package is an escript archive with bundled dependencies which can
++  # interfere with those in the app we are trying to build. `rebar3WithPlugins`
++  # doesn't have this issue since it puts its own deps last on the code path.
++  rebar3 = rebar3WithPlugins {
++    plugins = buildPlugins;
++  };
 +
-     postPatch = ''
-       mkdir -p _checkouts _build/default/lib/
++  pkg =
++    assert beamDeps != [] -> checkouts == null;
++    self: stdenv.mkDerivation (attrs // {
  
-@@ -100,7 +109,7 @@ let
-         # global-deps.patch makes it possible to use REBAR_GLOBAL_PLUGINS to
-         # instruct rebar3 to always load a certain plugin. It is necessary since
-         # REBAR_GLOBAL_CONFIG_DIR doesn't seem to work for this.
--        patches = [ ./skip-plugins.patch ./global-plugins.patch ];
-+        patches = old.patches ++ [ ./skip-plugins.patch ./global-plugins.patch ];
-       }));
-     in stdenv.mkDerivation {
-       pname = "rebar3-with-plugins";
+     name = "${name}-${version}";
+     inherit version;
+ 
+-    buildInputs = buildInputs ++ [ erlang rebar3 openssl ];
+-    propagatedBuildInputs = [checkouts];
++    buildInputs = buildInputs ++ [ erlang rebar3 openssl ] ++ beamDeps;
+ 
+     dontStrip = true;
+ 
+     inherit src;
+ 
+-    setupHook = writeText "setupHook.sh" ''
+-       addToSearchPath ERL_LIBS "$1/lib/erlang/lib/"
+-    '';
+-
+     configurePhase = ''
+       runHook preConfigure
+-      ${if checkouts != null then
+-          "cp --no-preserve=all -R ${checkouts}/_checkouts ."
+-        else
+-          ""}
++      ${lib.optionalString (checkouts != null)
++      "cp --no-preserve=all -R ${checkouts}/_checkouts ."}
++      ${# Prevent rebar3 from trying to manage deps
++      lib.optionalString (beamDeps != [ ]) ''
++        erl -noshell -eval '
++          {ok, Terms0} = file:consult("rebar.config"),
++          Terms = lists:keydelete(deps, 1, Terms0),
++          ok = file:write_file("rebar.config", [io_lib:format("~tp.~n", [T]) || T <- Terms]),
++          init:stop(0)
++        '
++        rm -f rebar.lock
++      ''}
+       runHook postConfigure
+     '';
+ 
