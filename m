@@ -1,27 +1,27 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zod: 2011-03-18 -> 2011-09-06
-Date: Mon, 17 May 2021 15:01:24 +0000
-Message-ID: <123180.rc633610200@nixpkgs.nixlore.dev>
-In-Reply-To: <123180.patch.a75e32a0d077@nixpkgs.nixlore.dev>
-References: <123180@nixpkgs.nixlore.dev> <123180.patch.a75e32a0d077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: fix on darwin
+Date: Mon, 17 May 2021 15:02:07 +0000
+Message-ID: <123298.rc633610860@nixpkgs.nixlore.dev>
+In-Reply-To: <123298.patch.61e49ba58b48@nixpkgs.nixlore.dev>
+References: <123298@nixpkgs.nixlore.dev> <123298.patch.61e49ba58b48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123180#discussion_r633610200
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123298#discussion_r633610860
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/zod/default.nix b/pkgs/games/zod/default.nix
-> @@ -1,46 +1,104 @@
+> diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+> @@ -78,6 +81,32 @@ stdenv.mkDerivation rec {
 > [...]
-> +        # the Idea is to apply the scalingFactor to all positions and sizes and I tested 1,2,3 and 4
-> +        # 2,3,4 look acceptable on my 4k monitor and 1 is unreadable.
-> +        # also the ./ in the run command is removed to have easier time starting the game
-> +        substituteInPlace zod_launcher_src/zod_launcherFrm.cpp \
-> +          --replace 'message = wxT("./zod");' 'message = wxT("zod");' \
-> +          --replace 'SetSize(8,8,545,376);' 'SetSize(8,8,545*${toString scalingFactor},376*${toString scalingFactor});'
-> +        sed -i zod_launcher_src/zod_launcherFrm.cpp -e 's/wx\([PS][a-z]*\)(\([^,]*\),\([^,]*\))/wx\1(${toString scalingFactor}*\2,${toString scalingFactor}*\3)/g'
-> +        '';
+> +    (fetchpatch {
+> +      url = "https://bug-225856-attachments.webkit.org/attachment.cgi?id=428797";
+> +      sha256 = "sha256-ffo5p2EyyjXe3DxdrvAcDKqxwnoqHtYBtWod+1fOjMU=";
+> +      excludes = [ "Source/WebCore/ChangeLog" ];
+> +    })
+> +
+> +    # https://bugs.webkit.org/show_bug.cgi?id=225850
+> +    ./428774.patch # https://bug-225850-attachments.webkit.org/attachment.cgi?id=428774
 
-Indenting (nitpick)
+Why not fetch the patch?
