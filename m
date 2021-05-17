@@ -1,36 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.cut-the-crap: use ffmpeg instead of ffmpeg_3
-Date: Mon, 17 May 2021 10:54:45 +0000
-Message-ID: <123350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.cut-the-crap: use ffmpeg instead of ffmpeg_3
+Date: Mon, 17 May 2021 10:54:46 +0000
+Message-ID: <123350.patch.9bbc62dae3d3@nixpkgs.nixlore.dev>
+In-Reply-To: <123350@nixpkgs.nixlore.dev>
+References: <123350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123350/commits/9bbc62dae3d3d1cc1279937be1b6fd140c561605
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/120705
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I only made sure it builds, not that it works.
-
-cc @jappeace
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123350
-base-commit: 4f48006a0c5cbee27c915bfc33147cacbaf9168f
+ pkgs/development/haskell-modules/configuration-nix.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index c5d8b418b512..e996c453c0d0 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -616,7 +616,7 @@ self: super: builtins.intersectAttrs super {
+   primitive_0_7_1_0 = dontCheck super.primitive_0_7_1_0;
+ 
+   cut-the-crap =
+-    let path = pkgs.lib.makeBinPath [ pkgs.ffmpeg_3 pkgs.youtube-dl ];
++    let path = pkgs.lib.makeBinPath [ pkgs.ffmpeg pkgs.youtube-dl ];
+     in overrideCabal (addBuildTool super.cut-the-crap pkgs.makeWrapper) (_drv: {
+       postInstall = ''
+         wrapProgram $out/bin/cut-the-crap \
