@@ -1,51 +1,109 @@
-From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aplpy: fix with latest matplotlib
-Date: Mon, 17 May 2021 15:36:03 +0000
-Message-ID: <123379.patch.fd47f56b1da7@nixpkgs.nixlore.dev>
-In-Reply-To: <123379@nixpkgs.nixlore.dev>
-References: <123379@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/19] pythonPackages.pyqtwebengine: disable python 2 support
+Date: Mon, 17 May 2021 15:36:04 +0000
+Message-ID: <123378.patch.3f667821252e@nixpkgs.nixlore.dev>
+In-Reply-To: <123378@nixpkgs.nixlore.dev>
+References: <123378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123379/commits/fd47f56b1da741e0312e1721c95f270fab850fde
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123378/commits/3f667821252ee6baaa38868c9fea95136ffe91b0
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Nothing depends on it and simplifies the definition significantly
 ---
- .../python-modules/aplpy/default.nix            | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ .../python-modules/pyqtwebengine/default.nix  | 53 ++++---------------
+ 1 file changed, 10 insertions(+), 43 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aplpy/default.nix b/pkgs/development/python-modules/aplpy/default.nix
-index e253c610c214..682ef6e17fdf 100644
---- a/pkgs/development/python-modules/aplpy/default.nix
-+++ b/pkgs/development/python-modules/aplpy/default.nix
-@@ -27,13 +27,26 @@ buildPythonPackage rec {
-     sha256 = "239f3d83635ca4251536aeb577df7c60df77fc4d658097b92094719739aec3f3";
+diff --git a/pkgs/development/python-modules/pyqtwebengine/default.nix b/pkgs/development/python-modules/pyqtwebengine/default.nix
+index 75a3e3eb9344..f59694876cc4 100644
+--- a/pkgs/development/python-modules/pyqtwebengine/default.nix
++++ b/pkgs/development/python-modules/pyqtwebengine/default.nix
+@@ -4,27 +4,20 @@
+ }:
+ 
+ let
+-
+-  inherit (pythonPackages) buildPythonPackage python isPy3k pyqt5 enum34 pyqt-builder;
+-  inherit (pyqt5) sip;
+-  # source: https://www.riverbankcomputing.com/pipermail/pyqt/2020-June/042985.html
+-  patches = lib.optional (lib.hasPrefix "5.14" pyqt5.version)
+-    [ ./fix-build-with-qt-514.patch ]
+-  ;
+-
++  inherit (pythonPackages) buildPythonPackage python isPy27 pyqt5 enum34 sip pyqt-builder;
+ in buildPythonPackage rec {
+   pname = "PyQtWebEngine";
+   version = "5.15.4";
+-  format = if isPy3k then "pyproject" else "other";
++  format = "pyproject";
++
++  disabled = isPy27;
+ 
+   src = pythonPackages.fetchPypi {
+     inherit pname version;
+     sha256 = "06fc35hzg346a9c86dk7vzm1fakkgzn5l52jfq3bix3587sjip6f";
    };
  
--  patches = [ (fetchpatch {
--      # Can be removed in next release after 2.0.3
-+  patches = [
-+    # Fixes compatibility with astropy-helpers. This patch has been merged into
-+    # the master branch as of May 2020, and should be part of the next
-+    # upstream release (v2.0.3 was tagged in Feb. 2019).
-+    (fetchpatch {
-       url = "https://github.com/aplpy/aplpy/pull/448.patch";
-       sha256 = "1pnzh7ykjc8hwahzbzyryrzv5a8fddgd1bmzbhagkrn6lmvhhpvq";
-       excludes = [ "tox.ini" "azure-pipelines.yml" ".circleci/config.yml" "MANIFEST.in" ".gitignore"
-        "setup.cfg" "appveyor.yml" "readthedocs.yml" "CHANGES.rst" ".gitmodules" ".travis.yml" "astropy_helpers" ];
-     })
-+    # Fix for matplotlib >= 3.4 (https://github.com/aplpy/aplpy/pull/466)
-+    # Note: because of a security thing, github will refuse to serve this patch from the
-+    # "normal" location
-+    # (https://github.com/aplpy/aplpy/commit/56c1cc694fdea69e7da8506d3212c4495adb0ca5.patch)
-+    # due to the fact that it contains the PDF magic bytes, but it will serve it from
-+    # this githubusercontent domain.
-+    (fetchpatch {
-+      url = "https://patch-diff.githubusercontent.com/raw/aplpy/aplpy/pull/466/commit/56c1cc694fdea69e7da8506d3212c4495adb0ca5.patch";
-+      sha256 = "0jna2n1cgfzr0a27m5z94wwph7qg25hs7lycrdb2dp3943rb35g4";
-+    })
+-  inherit patches;
+-
+-  postPatch = lib.optionalString isPy3k ''
++  postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace "[tool.sip.project]" "[tool.sip.project]''\nsip-include-dirs = [\"${pyqt5}/${python.sitePackages}/PyQt5/bindings\"]"
+   '';
+@@ -38,7 +31,8 @@ in buildPythonPackage rec {
+     qtbase
+     qtsvg
+     qtwebengine
+-  ] ++ lib.optional isPy3k pyqt-builder;
++    pyqt-builder
++  ];
+ 
+   buildInputs = [
+     sip
+@@ -47,39 +41,12 @@ in buildPythonPackage rec {
+     qtwebengine
    ];
  
-   propagatedBuildInputs = [
+-  propagatedBuildInputs = [ pyqt5 ]
+-    ++ lib.optional (!isPy3k) enum34;
++  propagatedBuildInputs = [ pyqt5 ];
+ 
+   dontWrapQtApps = true;
+ 
+-  # Configure only needed when building with sip 4 (python 2)
+-  dontConfigure = isPy3k;
+-
+-  configurePhase = ''
+-    runHook preConfigure
+-
+-    mkdir -p "$out/share/sip/PyQt5"
+-
+-    # FIXME: Without --no-dist-info, I get
+-    #     unable to create /nix/store/yv4pzx3lxk3lscq0pw3hqzs7k4x76xsm-python3-3.7.2/lib/python3.7/site-packages/PyQtWebEngine-5.12.dist-info
+-    ${python.executable} configure.py -w \
+-      --destdir="$out/${python.sitePackages}/PyQt5" \
+-      --no-dist-info \
+-      --apidir="$out/api/${python.libPrefix}" \
+-      --sipdir="$out/share/sip/PyQt5" \
+-      --pyqt-sipdir="${pyqt5}/share/sip/PyQt5" \
+-      --stubsdir="$out/${python.sitePackages}/PyQt5"
+-
+-    runHook postConfigure
+-  '';
+-
+-  postInstall = lib.optionalString (!isPy3k) ''
+-    # Let's make it a namespace package
+-    cat << EOF > $out/${python.sitePackages}/PyQt5/__init__.py
+-    from pkgutil import extend_path
+-    __path__ = extend_path(__path__, __name__)
+-    EOF
+-  '';
++  # Avoid running qmake, which is in nativeBuildInputs
++  dontConfigure = true;
+ 
+   # Checked using pythonImportsCheck
+   doCheck = false;
