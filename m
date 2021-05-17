@@ -1,26 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.userpath: 1.4.1 -> 1.5.0
-Date: Mon, 17 May 2021 17:55:22 +0000
-Message-ID: <123388.r661248975@nixpkgs.nixlore.dev>
-In-Reply-To: <123388@nixpkgs.nixlore.dev>
-References: <123388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyfirmata: init at 1.1.0
+Date: Mon, 17 May 2021 17:59:05 +0000
+Message-ID: <123386.c842521300@nixpkgs.nixlore.dev>
+In-Reply-To: <123386@nixpkgs.nixlore.dev>
+References: <123386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123388#pullrequestreview-661248975
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123386#issuecomment-842521300
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+On Mon, May 17, 2021 at 10:04:33AM -0700, legendofmiracles wrote:
+***@***.*** commented on this pull request.
+>```suggestion
+>    description = "A Python interface for the Firmata protocol";
+>```
 
-LGTM
+done
 
-Result of nixpkgs-review pr 123388 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+>```suggestion
+>    homepage = "https://github.com/tino/pyFirmata";
+>```
 
-- python38Packages.pipx
-- python38Packages.userpath
-- python39Packages.pipx
-- python39Packages.userpath
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+done, thx
