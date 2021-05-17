@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra: 4.0.6 -> 4.1.3
-Date: Sun, 16 May 2021 23:07:57 +0000
-Message-ID: <121893.merged.1621206477@nixpkgs.nixlore.dev>
-In-Reply-To: <121893@nixpkgs.nixlore.dev>
-References: <121893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ferdi: 5.5.0 -> 5.6.0-beta.5
+Date: Mon, 17 May 2021 00:04:32 +0000
+Message-ID: <122025.c841899693@nixpkgs.nixlore.dev>
+In-Reply-To: <122025@nixpkgs.nixlore.dev>
+References: <122025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121893
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122025#issuecomment-841899693
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f30367b066fae3fd94f1f9079b82fc42fd6b6b48.
+> @bryanasdev000
+> 
+> According to upstream, license is Apache 2.0 (`asl20`).
+> 
+> https://github.com/getferdi/ferdi/blob/develop/LICENSE
+
+Fixed on a separate commit. Thanks for pointing that!
