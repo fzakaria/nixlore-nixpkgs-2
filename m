@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RX 6700 XT not supported by amdgpu driver
-Date: Mon, 17 May 2021 15:09:46 +0000
-Message-ID: <122776.c842403791@nixpkgs.nixlore.dev>
-In-Reply-To: <122776@nixpkgs.nixlore.dev>
-References: <122776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] awscli2: 2.2.1 -> 2.2.4
+Date: Mon, 17 May 2021 15:42:02 +0000
+Message-ID: <122789.r661124220@nixpkgs.nixlore.dev>
+In-Reply-To: <122789@nixpkgs.nixlore.dev>
+References: <122789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122776#issuecomment-842403791
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122789#pullrequestreview-661124220
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, then it's perhaps unfortunate that those won't make it to 21.05.  Perhaps some reliable override will be found (again), allowing to switch mesa versions more easily.  (or maybe the overriding is only broken in some special cases including `sway`)
+Approved.
+
+LGTM
+shows usage
+
+```
+https://github.com/NixOS/nixpkgs/pull/122789
+
+1 package built:
+awscli2
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
