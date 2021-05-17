@@ -1,33 +1,39 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghostwriter: 2.0.0 -> 2.0.1
-Date: Mon, 17 May 2021 09:30:47 +0000
-Message-ID: <123338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghostwriter: 2.0.0 -> 2.0.1
+Date: Mon, 17 May 2021 09:30:48 +0000
+Message-ID: <123338.patch.8e1e26433668@nixpkgs.nixlore.dev>
+In-Reply-To: <123338@nixpkgs.nixlore.dev>
+References: <123338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123338/commits/8e1e2643366852016d8b09a8157841efecfc3dd3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/wereturtle/ghostwriter/releases/tag/2.0.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123338
-base-commit: c3b27282d72dcf79fafc369ed2ffbb1a59f6a819
+ pkgs/applications/editors/ghostwriter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/ghostwriter/default.nix b/pkgs/applications/editors/ghostwriter/default.nix
+index 4d6eafaa0f0d..d23b42811b89 100644
+--- a/pkgs/applications/editors/ghostwriter/default.nix
++++ b/pkgs/applications/editors/ghostwriter/default.nix
+@@ -2,13 +2,13 @@
+ 
+ mkDerivation rec {
+   pname = "ghostwriter";
+-  version = "2.0.0";
++  version = "2.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "wereturtle";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-5O2W7ZQeDkNzwi6t9MfNbv4fmNvak1AcMnzJTE1F9L8=";
++    sha256 = "sha256-bNVhYwX60F3lrP9UmZSntfz83vbmHe9tu/4nUgzUWR4=";
+   };
+ 
+   nativeBuildInputs = [ qmake pkg-config qttools ];
