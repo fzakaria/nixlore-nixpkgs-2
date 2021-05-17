@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.47.0 -> 0.48.0
-Date: Mon, 17 May 2021 20:46:12 +0000
-Message-ID: <122331.r661411247@nixpkgs.nixlore.dev>
-In-Reply-To: <122331@nixpkgs.nixlore.dev>
-References: <122331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emulsion: 8.0 -> 9.0
+Date: Mon, 17 May 2021 20:47:59 +0000
+Message-ID: <122299.r661412527@nixpkgs.nixlore.dev>
+In-Reply-To: <122299@nixpkgs.nixlore.dev>
+References: <122299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122331#pullrequestreview-661411247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122299#pullrequestreview-661412527
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 122331 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 122299 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- eksctl
+- emulsion
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
