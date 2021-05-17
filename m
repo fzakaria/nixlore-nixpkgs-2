@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi: 19.0 -> 19.1
-Date: Sun, 16 May 2021 23:52:53 +0000
-Message-ID: <122255.rc633157358@nixpkgs.nixlore.dev>
-In-Reply-To: <122255.rc633125422@nixpkgs.nixlore.dev>
-References: <122255@nixpkgs.nixlore.dev> <122255.rc633125422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerbera: 1.8.0 -> 1.8.1
+Date: Mon, 17 May 2021 01:10:38 +0000
+Message-ID: <122528.c841913846@nixpkgs.nixlore.dev>
+In-Reply-To: <122528@nixpkgs.nixlore.dev>
+References: <122528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122255#discussion_r633157358
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122528#issuecomment-841913846
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
-> @@ -38,15 +38,15 @@ assert usbSupport -> !udevSupport; # libusb-compat-0_1 won't be used if udev is
-> [...]
->    rel = "Matrix";
->  
->    kodi_src = fetchFromGitHub {
->      owner  = "xbmc";
->      repo   = "xbmc";
-> -    rev    = "${kodiVersion}-${rel}";
-> -    sha256 = "097dg6a7v4ia85jx1pmlpwzdpqcqxlrmniqd005q73zvgj67zc2p";
-> +    rev    = "v${kodiVersion}";
-
-#123301
+Upgraded in the referenced PR.
