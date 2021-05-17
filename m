@@ -1,31 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake-language-server: disable test timeouts
-Date: Mon, 17 May 2021 23:44:57 +0000
-Message-ID: <123418.c842715771@nixpkgs.nixlore.dev>
-In-Reply-To: <123418@nixpkgs.nixlore.dev>
-References: <123418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] libreswan: 3.2 -> 4.4
+Date: Mon, 17 May 2021 23:46:22 +0000
+Message-ID: <123254.rc633935320@nixpkgs.nixlore.dev>
+In-Reply-To: <123254.patch.1e05d6d67f62@nixpkgs.nixlore.dev>
+References: <123254@nixpkgs.nixlore.dev> <123254.patch.1e05d6d67f62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123418#issuecomment-842715771
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123254#discussion_r633935320
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123418` at 935f8278 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/networking/libreswan/default.nix b/pkgs/tools/networking/libreswan/default.nix
+> @@ -1,101 +1,151 @@
+> [...]
+> +    # needed to patch shebangs
+> +    python3 bash
+> +  ] ++ lib.optional stdenv.isLinux libselinux;
+> +
+> +  patches = [
+> +    # Fix compilation on aarch64, remove on next update
+> +    (fetchpatch {
+> +      url = "https://github.com/libreswan/libreswan/pull/438.patch";
 
-  1 package built successfully:
-
-- cmake-language-server
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/tools/cmake-language-server/default.nix:20:5:
-```
-   |
-20 |     ./disable-test-timeouts.patch
-   |     ^
-```
+Please fetch a commit and not a closed PR.
