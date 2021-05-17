@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appgate-sdp: 5.3.3 -> 5.4.0
-Date: Mon, 17 May 2021 07:21:11 +0000
-Message-ID: <121909.merged.1621236071@nixpkgs.nixlore.dev>
-In-Reply-To: <121909@nixpkgs.nixlore.dev>
-References: <121909@nixpkgs.nixlore.dev>
+Subject: Re: 21.05 Feature Freeze
+Date: Mon, 17 May 2021 09:41:03 +0000
+Message-ID: <121972.c842180246@nixpkgs.nixlore.dev>
+In-Reply-To: <121972@nixpkgs.nixlore.dev>
+References: <121972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121909
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121972#issuecomment-842180246
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0caf9eb08515327718014275674bf58e0454e0d4.
+I would love to see #123074 merged into final staging-next round, LLVM bump was one of the main "features" of rust 1.52 release, https://github.com/rust-lang/rust/blob/master/RELEASES.md#compiler
