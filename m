@@ -1,27 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia: init julia_10-bin and julia_16-bin
-Date: Mon, 17 May 2021 09:41:28 +0000
-Message-ID: <123188.rc633383816@nixpkgs.nixlore.dev>
-In-Reply-To: <123188.rc633126074@nixpkgs.nixlore.dev>
-References: <123188@nixpkgs.nixlore.dev> <123188.rc633126074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cfdg: use ffmpeg instead of ffmpeg_3
+Date: Mon, 17 May 2021 09:42:07 +0000
+Message-ID: <123340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123188#discussion_r633383816
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123340
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/1.6-bin.nix b/pkgs/development/compilers/julia/1.6-bin.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +      url = "https://julialang-s3.julialang.org/bin/linux/x64/${lib.versions.majorMinor version}/julia-${version}-linux-x86_64.tar.gz";
-> +      sha256 = "01i5sm4vqb0y5qznql571zap19b42775drrcxnzsyhpaqgg8m23w";
-> +    };
-> +  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-> +
-> +  # Julia’s source files are in different locations for source and binary
-> +  # releases. Thus we temporarily create a symlink to allow us to share patches
-> +  # with source releases.
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/120705
 
-Likewise.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I only made sure this builds, not that it works.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123340
+base-commit: c3b27282d72dcf79fafc369ed2ffbb1a59f6a819
