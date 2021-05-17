@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildRebar3: use `rebar3 bare compile`
-Date: Mon, 17 May 2021 20:40:58 +0000
-Message-ID: <122633.merged.1621284058@nixpkgs.nixlore.dev>
-In-Reply-To: <122633@nixpkgs.nixlore.dev>
-References: <122633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pari: 2.11.4 -> 2.13.1, update sage test expectations
+Date: Mon, 17 May 2021 20:44:04 +0000
+Message-ID: <122624.c842625730@nixpkgs.nixlore.dev>
+In-Reply-To: <122624@nixpkgs.nixlore.dev>
+References: <122624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122633
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122624#issuecomment-842625730
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f4878daca087b60e8b5cdff2000042299d33ca0.
+@timokau This the upstream ticket now has a `positive_review`. There are many options: wait for the next Sage beta, wait for the 21.05 branch to be cut, and so on. Let me know what you prefer :)
