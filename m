@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mfcj430w-cupswrapper: init at 3.0.0-1
-Date: Mon, 17 May 2021 16:08:09 +0000
-Message-ID: <123305.rc633666569@nixpkgs.nixlore.dev>
+Date: Mon, 17 May 2021 16:08:19 +0000
+Message-ID: <123305.rc633666666@nixpkgs.nixlore.dev>
 In-Reply-To: <123305.patch.a60a3555ce42@nixpkgs.nixlore.dev>
 References: <123305@nixpkgs.nixlore.dev> <123305.patch.a60a3555ce42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123305#discussion_r633666569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123305#discussion_r633666666
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/drivers/mfcj430wcupswrapper/default.nix b/pkgs/misc/cups/drivers/mfcj430wcupswrapper/default.nix
-> @@ -0,0 +1,91 @@
+> diff --git a/pkgs/misc/cups/drivers/mfcj430wlpr/default.nix b/pkgs/misc/cups/drivers/mfcj430wlpr/default.nix
+> @@ -0,0 +1,75 @@
 > [...]
-> +    mkdir -p $CUPSPPD_DIR
-> +    ln -s $TARGETFOLDER/brother_mfcj430w_printer_en.ppd $CUPSPPD_DIR
-> +    '';
+> +    ln -s $out/opt/brother/Printers/mfcj430w/lpd/filtermfcj430w $out/lib/cups/filter/brother_lpdwrapper_mfcj430w
 > +
-> +  cleanPhase = ''
-> +    cd brcupsconfig
-> +    make clean
+> +    wrapProgram $out/opt/brother/Printers/mfcj430w/lpd/psconvertij2 \
+> +    --prefix PATH ":" ${ lib.makeBinPath [ gnused coreutils gawk ] }
+> +
+> +    wrapProgram $out/opt/brother/Printers/mfcj430w/lpd/filtermfcj430w \
+> +    --prefix PATH ":" ${ lib.makeBinPath [ ghostscript a2ps file gnused coreutils ] }
 > +    '';
 
 ```suggestion
