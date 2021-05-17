@@ -1,26 +1,36 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arc_unpacker: 2019-01-28 -> 2021-05-17, add darwin build
-Date: Mon, 17 May 2021 18:53:09 +0000
-Message-ID: <123393.rc633784157@nixpkgs.nixlore.dev>
-In-Reply-To: <123393.patch.d78143a21496@nixpkgs.nixlore.dev>
-References: <123393@nixpkgs.nixlore.dev> <123393.patch.d78143a21496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libvncserver: fix darwin build
+Date: Mon, 17 May 2021 18:53:22 +0000
+Message-ID: <123397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123393#discussion_r633784157
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123397
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/arc_unpacker/default.nix b/pkgs/tools/archivers/arc_unpacker/default.nix
-> @@ -58,5 +52,6 @@ stdenv.mkDerivation rec {
->      homepage = "https://github.com/vn-tools/arc_unpacker";
->      license = licenses.gpl3Plus;
->      maintainers = with maintainers; [ midchildan ];
-> +    platforms = platforms.linux ++ platforms.darwin;
+###### Motivation for this change
 
-Nix also works on FreeBSD IIRC, so `platforms.unix` would be more adequate. And it probably wouldn't hurt to add `platforms.windows` too, although Nix doesn't support Windows at the moment.
+ZHF: #122042
+cc @NixOS/nixos-release-managers
 
-```suggestion
-    platforms = platforms.unix ++ platforms.windows;
-```
+Hydra failure: https://hydra.nixos.org/build/142938719/nixlog/1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123397
+base-commit: 6a1792ab05fd3c21a19541d38a3efafe2f568724
