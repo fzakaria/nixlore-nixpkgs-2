@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kea: 1.9.6 -> 1.9.7
-Date: Tue, 18 May 2021 22:23:56 +0000
-Message-ID: <123587.c843607691@nixpkgs.nixlore.dev>
-In-Reply-To: <123587@nixpkgs.nixlore.dev>
-References: <123587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunwait: fix darwin build
+Date: Tue, 18 May 2021 22:26:26 +0000
+Message-ID: <123560.r662630846@nixpkgs.nixlore.dev>
+In-Reply-To: <123560@nixpkgs.nixlore.dev>
+References: <123560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123587#issuecomment-843607691
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123560#pullrequestreview-662630846
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test prometheus-exporters.kea
+Approved.
+
+WFM macos 10.15, nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
