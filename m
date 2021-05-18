@@ -1,31 +1,32 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spnavcfg: fix darwin build
-Date: Tue, 18 May 2021 18:44:59 +0000
-Message-ID: <123566.patch.92d0a489e0d7@nixpkgs.nixlore.dev>
-In-Reply-To: <123566@nixpkgs.nixlore.dev>
-References: <123566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.zeroconf: 0.30.0 -> 0.31.0
+Date: Tue, 18 May 2021 18:45:24 +0000
+Message-ID: <123567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123566/commits/92d0a489e0d740f51bc1eeacdfd256b38870c644
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123567
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/spnavcfg/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
+Update to latest upstream release 0.31.0
 
-diff --git a/pkgs/applications/misc/spnavcfg/default.nix b/pkgs/applications/misc/spnavcfg/default.nix
-index caeaa42192de..253549099de8 100644
---- a/pkgs/applications/misc/spnavcfg/default.nix
-+++ b/pkgs/applications/misc/spnavcfg/default.nix
-@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ gtk2 ];
- 
-+  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
-+
-   meta = with lib; {
-     homepage = "http://spacenav.sourceforge.net/";
-     description = "Interactive configuration GUI for space navigator input devices";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123567
+base-commit: 73b982e62194a5d85827d87b0851aee06932979f
