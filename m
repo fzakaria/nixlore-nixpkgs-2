@@ -1,15 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_texlab:_2.2.2_=E2=86=92_3.0.0?=
-Date: Tue, 18 May 2021 07:12:13 +0000
-Message-ID: <123414.merged.1621321933@nixpkgs.nixlore.dev>
-In-Reply-To: <123414@nixpkgs.nixlore.dev>
-References: <123414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPythonPackage: add support for conda binary packages
+Date: Tue, 18 May 2021 07:21:29 +0000
+Message-ID: <123323.rc634111735@nixpkgs.nixlore.dev>
+In-Reply-To: <123323.rc633688405@nixpkgs.nixlore.dev>
+References: <123323@nixpkgs.nixlore.dev> <123323.rc633688405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123414
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123323#discussion_r634111735
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b1d8990bd02d643a08fb4f7f41e559ec42896c1.
+> diff --git a/pkgs/development/interpreters/python/hooks/conda-install-hook.sh b/pkgs/development/interpreters/python/hooks/conda-install-hook.sh
+> @@ -0,0 +1,32 @@
+> [...]
+> +    else
+> +      cp -r . $out
+> +      rm $out/env-vars
+> +    fi
+> +
+> +    # remove condas place holder for the interpreter path.
+> +    if [ -e $out/bin ]; then
+> +      find $out/bin -type f -exec sed -i "s|/opt/anaconda1anaconda2anaconda3||g" {} \;
+
+I removed the replacement now. I tested it and shebangs were patched correctly anyways.
