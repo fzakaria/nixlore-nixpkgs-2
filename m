@@ -1,39 +1,34 @@
-From: "nxg" <nxg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package bibutils fails to build on macOS 11.3
-Date: Tue, 18 May 2021 10:33:39 +0000
-Message-ID: <123542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clickhouse: 20.11.4.13-stable -> 21.3.11.5-lts
+Date: Tue, 18 May 2021 10:37:22 +0000
+Message-ID: <123488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123542
-X-GitHub-Login: nxg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123488
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building the package `bibutils` produces a large number of compiler warnings, and then fails with
 
-    ...
-    risout.c:111:26: note: previous initialization is here
-            [ 0 ... NUM_TYPES-1 ] = 0,
-                                    ^
-    8 warnings generated.
-    ld: unknown option: -soname
-    clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
-    make[1]: *** [Makefile:83: libbibutils.so] Error 1
-    make[1]: Target 'all' not remade because of errors.
-    make: *** [Makefile:40: all] Error 2
-    builder for '/nix/store/bqwyr2gywrffh3xrwplhi4sv7962d21r-bibutils-6.10.drv' failed with exit code 2
-    error: build of '/nix/store/bqwyr2gywrffh3xrwplhi4sv7962d21r-bibutils-6.10.drv' failed
+###### Motivation for this change
+Failing Hydra build: https://hydra.nixos.org/build/143269865
+ZHF #122042
 
-I have built bibutils by hand on macOS, without difficulty (I last tried it on 10.15), so it's not something intrinsically broken in the upstream package.  I hope, therefore, it just requires a minor tweak in the Nix package.
+###### Things done
 
-I note from [the package search](https://search.nixos.org/packages?channel=20.09&show=bibutils&from=0&size=50&sort=relevance&query=bibutils) that macOS isn't one of the listed supported platforms.
-
-I'm a little uncertain how best to report my current environment, but:
-
-  * OS : macOS 11.3.1
-  * compiler: Apple clang version 11.0.3 (clang-1103.0.32.29) ; Target: x86_64-apple-darwin20.4.0
-  * nix --version: nix (Nix) 2.3.9
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/123542
+GitHub: https://github.com/NixOS/nixpkgs/pull/123488
+base-commit: e3088f679338ac4418e593fcc6097f2aa3abb72a
