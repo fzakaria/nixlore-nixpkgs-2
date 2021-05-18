@@ -1,17 +1,23 @@
-From: "nbren12" <nbren12@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow-bin_2: 2.2.0 -> 2.4.0
-Date: Tue, 18 May 2021 02:41:13 +0000
-Message-ID: <121998.c842780860@nixpkgs.nixlore.dev>
-In-Reply-To: <121998@nixpkgs.nixlore.dev>
-References: <121998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openxray: 784-october-preview -> 822-december-preview
+Date: Tue, 18 May 2021 03:21:02 +0000
+Message-ID: <121806.r661598677@nixpkgs.nixlore.dev>
+In-Reply-To: <121806@nixpkgs.nixlore.dev>
+References: <121806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121998#issuecomment-842780860
-X-GitHub-Login: nbren12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121806#pullrequestreview-661598677
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumping this issue @jonringer.
+Approved.
 
-Would it make sense to merge before splitting off the new release? This makes the binary and source builds of tensorflow have a consistent version.
+LGTM
+
+Result of nixpkgs-review pr 121806 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- openxray
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
