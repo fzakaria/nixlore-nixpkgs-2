@@ -1,39 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] home-assistant: enable alot more component tests
-Date: Tue, 18 May 2021 05:52:16 +0000
-Message-ID: <123456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] home-assistant: update component packages with pygatt
+Date: Tue, 18 May 2021 05:52:17 +0000
+Message-ID: <123456.patch.266cdceff779@nixpkgs.nixlore.dev>
+In-Reply-To: <123456@nixpkgs.nixlore.dev>
+References: <123456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123456/commits/266cdceff7798e73271e1b8a89e9f0fbd1ec5006
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Enable tests for all components we have packaged up, when they exist.
-
-Update `pyflume` to 0.7.0 to get rid of `pyjwt<2.0` pin.
-
-Update component-packages to include `pygatt` dependency.
-
-Since the majority of tests that aren't working are network related (Trying to send out packets, trying to join multicast groups, ...) I'm going to propose a network marker on those tests upstream.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123456
-base-commit: e097fa08c8c6908d3ed80952e30d6c984241fbd4
+ pkgs/servers/home-assistant/component-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index a45981227776..854b476bbc75 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -89,7 +89,7 @@
+     "bloomsky" = ps: with ps; [ ];
+     "blueprint" = ps: with ps; [ ];
+     "bluesound" = ps: with ps; [ xmltodict ];
+-    "bluetooth_le_tracker" = ps: with ps; [ ]; # missing inputs: pygatt[GATTTOOL]
++    "bluetooth_le_tracker" = ps: with ps; [ pygatt ];
+     "bluetooth_tracker" = ps: with ps; [ bt_proximity pybluez ];
+     "bme280" = ps: with ps; [ smbus-cffi ]; # missing inputs: i2csense
+     "bme680" = ps: with ps; [ bme680 smbus-cffi ];
+@@ -755,7 +755,7 @@
+     "sinch" = ps: with ps; [ ]; # missing inputs: clx-sdk-xms
+     "sisyphus" = ps: with ps; [ ]; # missing inputs: sisyphus-control
+     "sky_hub" = ps: with ps; [ ]; # missing inputs: pyskyqhub
+-    "skybeacon" = ps: with ps; [ ]; # missing inputs: pygatt[GATTTOOL]
++    "skybeacon" = ps: with ps; [ pygatt ];
+     "skybell" = ps: with ps; [ skybellpy ];
+     "slack" = ps: with ps; [ slackclient ];
+     "sleepiq" = ps: with ps; [ sleepyq ];
