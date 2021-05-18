@@ -1,36 +1,53 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] simple-http-server: fix darwin build
-Date: Tue, 18 May 2021 11:52:10 +0000
-Message-ID: <123505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simple-http-server: fix darwin build
+Date: Tue, 18 May 2021 11:52:11 +0000
+Message-ID: <123505.patch.71ad0ab33dc1@nixpkgs.nixlore.dev>
+In-Reply-To: <123505@nixpkgs.nixlore.dev>
+References: <123505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123505/commits/71ad0ab33dc10e4cf55c67bed6e337be57a63388
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-
-Hydra failure: https://hydra.nixos.org/build/143212330/nixlog/1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123505
-base-commit: c6812829db72c1f09f71f9a4b91291d1ddbe5065
+ pkgs/servers/simple-http-server/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix             | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/simple-http-server/default.nix b/pkgs/servers/simple-http-server/default.nix
+index d93b4664019e..1ecb44aed870 100644
+--- a/pkgs/servers/simple-http-server/default.nix
++++ b/pkgs/servers/simple-http-server/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, rustPlatform, fetchFromGitHub, pkg-config, openssl }:
++{ lib, stdenv, rustPlatform, fetchFromGitHub, pkg-config, openssl, Security }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "simple-http-server";
+@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ openssl ];
++  buildInputs = if stdenv.isDarwin then [ Security ] else [ openssl ];
+ 
+   # Currently no tests are implemented, so we avoid building the package twice
+   doCheck = false;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5c8c3c5d712f..5348960a3212 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31321,7 +31321,9 @@ in
+ 
+   simplehttp2server = callPackage ../servers/simplehttp2server { };
+ 
+-  simple-http-server = callPackage ../servers/simple-http-server { };
++  simple-http-server = callPackage ../servers/simple-http-server {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
+   diceware = with python3Packages; toPythonApplication diceware;
+ 
