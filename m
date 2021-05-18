@@ -1,18 +1,18 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add bootstrap tools for aarch64-darwin and add to supportedSystems
-Date: Tue, 18 May 2021 18:13:16 +0000
-Message-ID: <123557.c843414942@nixpkgs.nixlore.dev>
+Date: Tue, 18 May 2021 18:13:44 +0000
+Message-ID: <123557.c843415264@nixpkgs.nixlore.dev>
 In-Reply-To: <123557@nixpkgs.nixlore.dev>
 References: <123557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123557#issuecomment-843414942
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123557#issuecomment-843415264
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This change is not required?
+> This change is not required? (saw it somewhere on the IRC)
 > 
 > ```diff
 > --- a/pkgs/top-level/release.nix
@@ -28,4 +28,4 @@ Content-Transfer-Encoding: 8bit
 >                inherit (bootstrap) dist;
 > ```
 
-The bootstrap tools can be built either cross or native. Currently the cross compiled tools have had more testing, so I’m inclined to keep them for now. I’ve also seen reports that natively rebuilt tools behave slightly differently (shows up as a dylib not found error when building expat), so until I’ve investigated that I think we’re best to stick with the tools that we know to work.
+Maybe we should leave the cross bootstrap job for now and add a native boostrap job as well? At least until we are happy?
