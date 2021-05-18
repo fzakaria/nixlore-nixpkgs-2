@@ -1,21 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pybind11: drop
-Date: Tue, 18 May 2021 04:47:36 +0000
-Message-ID: <123008.r661627109@nixpkgs.nixlore.dev>
-In-Reply-To: <123008@nixpkgs.nixlore.dev>
-References: <123008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bkyml: init at 1.4.3
+Date: Tue, 18 May 2021 06:27:45 +0000
+Message-ID: <122958.rc634080570@nixpkgs.nixlore.dev>
+In-Reply-To: <122958.patch.2be7ad54b45a@nixpkgs.nixlore.dev>
+References: <122958@nixpkgs.nixlore.dev> <122958.patch.2be7ad54b45a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123008#pullrequestreview-661627109
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122958#discussion_r634080570
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/bkyml/default.nix b/pkgs/tools/misc/bkyml/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    substituteInPlace src/bkyml/skeleton.py --replace \
+> +        "from bkyml import __version__" \
+> +        "__version__ = \"${version}\""
+> +  '';
+> +
+> +  # Don't run tests because they are broken when run within
+> +  # buildPythonApplication for reasons I don't quite understand.
+> +  doCheck = false;
 
-Diff LGTM
-
-as long as eval is okay, I think we can merge this.
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+```suggestion
+  doCheck = false;
+  
+  pythonImportsCheck = [ "bkyml" ];
+```
+This can usually give a good impression if the program even works at all, if the normal tests fail
