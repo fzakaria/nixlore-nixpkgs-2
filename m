@@ -1,17 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add bootstrap tools for aarch64-darwin and add to supportedSystems
-Date: Tue, 18 May 2021 19:03:53 +0000
-Message-ID: <123557.r662473864@nixpkgs.nixlore.dev>
+Date: Tue, 18 May 2021 19:04:34 +0000
+Message-ID: <123557.c843457063@nixpkgs.nixlore.dev>
 In-Reply-To: <123557@nixpkgs.nixlore.dev>
 References: <123557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123557#pullrequestreview-662473864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123557#issuecomment-843457063
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I think this should be merged as soon as possible, to allow for the aarch64-darwin builders to find as many regressions as possible
