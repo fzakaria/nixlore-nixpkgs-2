@@ -1,38 +1,89 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "voanhduy1512" <voanhduy1512@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsproxy: 0.37.3 -> 0.37.4
-Date: Tue, 18 May 2021 02:44:08 +0000
-Message-ID: <123439.patch.b9c13e208d7c@nixpkgs.nixlore.dev>
-In-Reply-To: <123439@nixpkgs.nixlore.dev>
-References: <123439@nixpkgs.nixlore.dev>
+Subject: Slack fails to build on Big Sur
+Date: Tue, 18 May 2021 02:44:19 +0000
+Message-ID: <123440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123439/commits/b9c13e208d7c9aac4c53e980ede5cbb9e4dcad07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123440
+X-GitHub-Login: voanhduy1512
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dnsproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+I try to install Slack on Big Sur, there is no cache for it and it fails to build locally
 
-diff --git a/pkgs/tools/networking/dnsproxy/default.nix b/pkgs/tools/networking/dnsproxy/default.nix
-index 9b715f4bb147..d48f47e638bc 100644
---- a/pkgs/tools/networking/dnsproxy/default.nix
-+++ b/pkgs/tools/networking/dnsproxy/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "dnsproxy";
--  version = "0.37.3";
-+  version = "0.37.4";
- 
-   src = fetchFromGitHub {
-     owner = "AdguardTeam";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-8lZDWvd5Lq8uHBt47gRhg0MLeJ5iRheMBUjkfaJueDI=";
-+    sha256 = "sha256-EV/+m7Uzf7s6+J0jdsim3UP84iK/tXlPNfkyrtrx5NQ=";
-   };
- 
-   vendorSha256 = null;
+**To Reproduce**
+Steps to reproduce the behavior:
+
+```
+nix-shell -p slack
+```
+
+or
+
+```
+git clone https://github.com/NixOS/nixpkgs.git
+cd nixpkgs
+nix-build -A slack
+```
+
+**Expected behavior**
+Slack should be built succesfully
+
+**Screenshots**
+```
+[nix-shell:~/Projects/nixpkgs]$ nix-build -A slack
+these derivations will be built:
+  /nix/store/fmayr6w5vi5hagr1flsib30n4i6qwnzy-slack-4.15.0.drv
+building '/nix/store/fmayr6w5vi5hagr1flsib30n4i6qwnzy-slack-4.15.0.drv'...
+unpacking sources
+unpacking source archive /nix/store/a09izp47fsdv7ih53ip171yimji3l623-Slack-4.15.0-macOS.dmg
+source root is Slack.app
+patching sources
+configuring
+no configure script, doing nothing
+building
+no Makefile, doing nothing
+installing
+2021-05-18 02:41:32.375 defaults[22608:468204] Could not write domain com.tinyspeck.slackmacgap; exiting
+builder for '/nix/store/fmayr6w5vi5hagr1flsib30n4i6qwnzy-slack-4.15.0.drv' failed with exit code 1
+error: build of '/nix/store/fmayr6w5vi5hagr1flsib30n4i6qwnzy-slack-4.15.0.drv' failed
+```
+
+**Additional context**
+The reason I found is because of 
+
+```
+/usr/bin/defaults write com.tinyspeck.slackmacgap SlackNoAutoUpdates -bool YES
+```
+
+I can successfully build Slack if remove that line.
+
+**Notify maintainers**
+@mmahut 
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 20.6.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.11`
+ - channels(anhduy): `"darwin"`
+ - channels(root): `"darwin, home-manager, nixpkgs-21.11pre319254.b5182c214fa"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: slack
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/123440
