@@ -1,35 +1,15 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: code-server: please update from 3.8.0 -> 3.12.0
-Date: Tue, 18 May 2021 17:05:53 +0000
-Message-ID: <123546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing_exporter: init at 0.3.0
+Date: Tue, 18 May 2021 17:07:41 +0000
+Message-ID: <123070.c843368467@nixpkgs.nixlore.dev>
+In-Reply-To: <123070@nixpkgs.nixlore.dev>
+References: <123070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123546
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123070#issuecomment-843368467
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: code-server
-
-current version: 3.8.0
-desired version: ~~3.10.1~~ 3.12.0
-
-###### Notify maintainers
-
-maintainers: @offlinehacker
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
-Additionally, there is an outdated PR bumping version to 3.9.0: #118317 - it should either be continued or superseded.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/123546
+Also, all prometheus exporters have a common naming scheme in nixpkgs, namely `prometheus-<name>-exporter` for packages.
