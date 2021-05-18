@@ -1,15 +1,27 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/borgbackup: Document wrapper script and show excludes file path
-Date: Tue, 18 May 2021 00:04:34 +0000
-Message-ID: <107938.c842723384@nixpkgs.nixlore.dev>
-In-Reply-To: <107938@nixpkgs.nixlore.dev>
-References: <107938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pihole-ftl: init at 5.8.1
+Date: Tue, 18 May 2021 01:21:19 +0000
+Message-ID: <108055.rc633965494@nixpkgs.nixlore.dev>
+In-Reply-To: <108055.patch.53ae1b27db83@nixpkgs.nixlore.dev>
+References: <108055@nixpkgs.nixlore.dev> <108055.patch.53ae1b27db83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107938#issuecomment-842723384
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108055#discussion_r633965494
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @dotlambda - I have applied your suggestions.
+> diff --git a/nixos/modules/services/networking/pihole-ftl.nix b/nixos/modules/services/networking/pihole-ftl.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +    systemd.tmpfiles.rules = [
+> +      "d '${stateDir}' 0700 pihole pihole - -"
+> +      "f '${confFile}' 0400 pihole pihole - '${cfg.config}'"
+> +      "f '${logFile}' 0700 pihole pihole - -"
+> +    ];
+> +
+> +    # pihole-ftl conflicts with dnsmasq
+> +    services.dnsmasq.enable = false;
+
+~~Do we want to `lib.mkForce` this to false?~~
