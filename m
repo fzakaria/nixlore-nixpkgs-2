@@ -1,19 +1,27 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samblaster: fix darwin build
-Date: Tue, 18 May 2021 12:26:08 +0000
-Message-ID: <123503.r662010193@nixpkgs.nixlore.dev>
-In-Reply-To: <123503@nixpkgs.nixlore.dev>
-References: <123503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix mdadm monitor service
+Date: Tue, 18 May 2021 12:29:53 +0000
+Message-ID: <123466.rc634329701@nixpkgs.nixlore.dev>
+In-Reply-To: <123466.rc634302437@nixpkgs.nixlore.dev>
+References: <123466@nixpkgs.nixlore.dev> <123466.rc634302437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123503#pullrequestreview-662010193
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123466#discussion_r634329701
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/tasks/swraid.nix b/nixos/modules/tasks/swraid.nix
+> @@ -1,17 +1,50 @@
+> [...]
+> -  '';
+> +  config = mkMerge [
+> +    {
+> +      environment.systemPackages = [ pkgs.mdadm ];
+> +
+> +      services.udev.packages = [ pkgs.mdadm ];
+> +
+> +      systemd.packages = [ pkgs.mdadm ];
 
-LGTM
-
-Reviewed-by: jbedo <jbedo@users.noreply.github.com>
+Interesting. I thought I just undid the change that introduced the systemd units and didn't check back on whether that change was related to changes in swraid.nix at that time. I'll double-check this.
