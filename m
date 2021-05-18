@@ -1,39 +1,31 @@
-From: "sophrosyne97" <joshuaortiz@tutanota.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] silicon: fix build error
-Date: Tue, 18 May 2021 21:56:14 +0000
-Message-ID: <123588.patch.585283adc90e@nixpkgs.nixlore.dev>
-In-Reply-To: <123588@nixpkgs.nixlore.dev>
-References: <123588@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_python3Packages.rasterio:_1.1.5_=E2=86=92_1.2.6?=
+Date: Tue, 18 May 2021 22:03:32 +0000
+Message-ID: <123589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123588/commits/585283adc90ecfd8b95aecd085980c7fb8852e24
-X-GitHub-Login: sophrosyne97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123589
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/silicon/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
+[Changelog](https://github.com/mapbox/rasterio/blob/master/CHANGES.txt)
 
-diff --git a/pkgs/tools/misc/silicon/default.nix b/pkgs/tools/misc/silicon/default.nix
-index 0436bd508434..42b883b9f192 100644
---- a/pkgs/tools/misc/silicon/default.nix
-+++ b/pkgs/tools/misc/silicon/default.nix
-@@ -13,6 +13,7 @@
- , AppKit
- , CoreText
- , Security
-+, fira-code
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -28,7 +29,7 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "sha256-1sekLS+jhMeFJcW7pH/X8t28//xA+L54u81uKOo1kHE=";
- 
--  buildInputs = [ llvmPackages.libclang expat freetype ]
-+  buildInputs = [ llvmPackages.libclang expat freetype fira-code ]
-     ++ lib.optionals stdenv.isLinux [ libxcb ]
-     ++ lib.optionals stdenv.isDarwin [ libiconv AppKit CoreText Security ];
- 
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123589
+base-commit: 593494c220f9a64142437442d28cf5bb1423b9e9
