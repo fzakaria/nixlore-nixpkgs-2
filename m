@@ -1,13 +1,13 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pihole-ftl: init at 5.8.1
-Date: Tue, 18 May 2021 15:38:26 +0000
-Message-ID: <108055.rc634505980@nixpkgs.nixlore.dev>
+Date: Tue, 18 May 2021 15:39:29 +0000
+Message-ID: <108055.rc634506834@nixpkgs.nixlore.dev>
 In-Reply-To: <108055.rc633965494@nixpkgs.nixlore.dev>
 References: <108055@nixpkgs.nixlore.dev> <108055.rc633965494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108055#discussion_r634505980
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108055#discussion_r634506834
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # pihole-ftl conflicts with dnsmasq
 > +    services.dnsmasq.enable = false;
 
-Or assert so it's visible to the user?
+Ah, yes, that's a much, much better solution!
+
+I completely forgot we had assertions haha. We definitely don't want to be *disabling* stuff in a user's config.
