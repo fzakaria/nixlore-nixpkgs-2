@@ -1,46 +1,34 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tensor: fix darwin build
-Date: Tue, 18 May 2021 17:34:37 +0000
-Message-ID: <123552.patch.7fe17847a2a7@nixpkgs.nixlore.dev>
-In-Reply-To: <123552@nixpkgs.nixlore.dev>
-References: <123552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.clickhouse-driver: unbreak
+Date: Tue, 18 May 2021 17:36:02 +0000
+Message-ID: <123553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123552/commits/7fe17847a2a7fbc17f8e72d218150f14da763ac1
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123553
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/tensor/default.nix           | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+###### Motivation for this change
+ZHF: #122042
 
-diff --git a/pkgs/applications/networking/instant-messengers/tensor/default.nix b/pkgs/applications/networking/instant-messengers/tensor/default.nix
-index 114b3ab8f4d1..3969627a67a1 100644
---- a/pkgs/applications/networking/instant-messengers/tensor/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/tensor/default.nix
-@@ -1,4 +1,5 @@
--{ mkDerivation, lib, fetchgit, qtbase, qtquickcontrols, qmake, makeDesktopItem }:
-+{ mkDerivation, lib, stdenv, fetchgit, qtbase, qtquickcontrols, qmake
-+, makeDesktopItem }:
- 
- # we now have libqmatrixclient so a future version of tensor that supports it
- # should use that
-@@ -30,7 +31,15 @@ mkDerivation rec {
-     mimeType    = "application/x-chat";
-   };
- 
--  installPhase = ''
-+  installPhase = if stdenv.isDarwin then ''
-+    runHook preInstall
-+
-+    mkdir -p $out/Applications
-+    cp -r tensor.app $out/Applications/tensor.app
-+    wrapQtApp $out/Applications/tensor.app/Contents/MacOS/tensor
-+
-+    runHook postInstall
-+  '' else ''
-     runHook preInstall
- 
-     install -Dm755 tensor $out/bin/tensor
+###### Things done
+- lift the version restriction for zstd from `<=3.0.1` to `<=4`
+- configure testing but disable for now since tests depend on https://github.com/NixOS/nixpkgs/pull/123488
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123553
+base-commit: ed95b50a7bc39fb8a95de3487aa21c3f498ba475
