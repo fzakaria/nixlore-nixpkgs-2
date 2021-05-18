@@ -1,17 +1,17 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlab: fix darwin build
-Date: Tue, 18 May 2021 20:09:08 +0000
-Message-ID: <123538.r662526844@nixpkgs.nixlore.dev>
-In-Reply-To: <123538@nixpkgs.nixlore.dev>
-References: <123538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 8.0.33-53.BETA -> 8.0.34-stable
+Date: Tue, 18 May 2021 20:09:41 +0000
+Message-ID: <123515.c843520709@nixpkgs.nixlore.dev>
+In-Reply-To: <123515@nixpkgs.nixlore.dev>
+References: <123515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123538#pullrequestreview-662526844
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123515#issuecomment-843520709
+X-GitHub-Login: savannidgerinel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Sorry to be a broken record, but: looks like the commit title didn't change grimacing
 
-Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
+Maybe this time I actually fixed it. :|
