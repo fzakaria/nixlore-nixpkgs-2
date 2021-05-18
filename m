@@ -1,15 +1,33 @@
-From: "mattchrist" <mattchrist@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] brscan5: init at 1.2.6-0
-Date: Tue, 18 May 2021 15:27:13 +0000
-Message-ID: <123426.c843269897@nixpkgs.nixlore.dev>
-In-Reply-To: <123426@nixpkgs.nixlore.dev>
-References: <123426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaformatter: 1.3.5 -> 1.3.6
+Date: Tue, 18 May 2021 15:27:14 +0000
+Message-ID: <123530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123426#issuecomment-843269897
-X-GitHub-Login: mattchrist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123530
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marked PR as Draft. There's a few more things I want to do with this.
+###### Motivation for this change
+
+Also fixes build on darwin
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123530
+base-commit: a858f1a90d777483b28f90756ea9c6b393de299d
