@@ -1,13 +1,13 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pihole-ftl: init at 5.8.1
-Date: Tue, 18 May 2021 15:35:42 +0000
-Message-ID: <108055.rc634503612@nixpkgs.nixlore.dev>
-In-Reply-To: <108055.rc633966100@nixpkgs.nixlore.dev>
-References: <108055@nixpkgs.nixlore.dev> <108055.rc633966100@nixpkgs.nixlore.dev>
+Date: Tue, 18 May 2021 15:35:51 +0000
+Message-ID: <108055.rc634503725@nixpkgs.nixlore.dev>
+In-Reply-To: <108055.rc633968596@nixpkgs.nixlore.dev>
+References: <108055@nixpkgs.nixlore.dev> <108055.rc633968596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108055#discussion_r634503612
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108055#discussion_r634503725
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/networking/pihole-ftl/default.nix b/pkgs/tools/networking/pihole-ftl/default.nix
 > @@ -0,0 +1,50 @@
 > [...]
+> +, nettle
+> +, readline
+> +, stdenv
+> +}:
 > +
-> +  postPatch = ''
-> +    substituteInPlace src/CMakeLists.txt \
-> +      --replace "CMAKE_STATIC_LIBRARY_SUFFIX" "CMAKE_SHARED_LIBRARY_SUFFIX"
-> +
-> +    substituteInPlace src/version.h.in \
-> +      --replace "@GIT_VERSION@" "v${version}" \
-> +      --replace "@GIT_DATE@" "2020-12-26" \
+> +stdenv.mkDerivation rec {
+> +  pname = "pihole-ftl";
+> +  version = "5.7";
 
-Unfortunately it is unset by default, and the build will fail if it is not set.
+I think there's a hardening thing we can disable so we don't have to patch the source... I'll see if I can find it and suggest it once I do.
