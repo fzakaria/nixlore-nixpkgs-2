@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-sharp-2_0: fix with patch from arch
-Date: Tue, 18 May 2021 15:21:09 +0000
-Message-ID: <123521.c843265274@nixpkgs.nixlore.dev>
-In-Reply-To: <123521@nixpkgs.nixlore.dev>
-References: <123521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] find-cursor: 1.6 -> 1.7
+Date: Tue, 18 May 2021 15:22:23 +0000
+Message-ID: <123516.merged.1621351343@nixpkgs.nixlore.dev>
+In-Reply-To: <123516@nixpkgs.nixlore.dev>
+References: <123516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123521#issuecomment-843265274
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123516
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh cool, thanks
+Merged into master as 6dcd2949f038f3e6ef44500b4b7fa26a02ba48d0.
