@@ -1,33 +1,44 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk-sharp-2_0: fix with patch from arch
-Date: Tue, 18 May 2021 14:27:00 +0000
-Message-ID: <123521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk-sharp-2_0: fix with patch from arch
+Date: Tue, 18 May 2021 14:27:01 +0000
+Message-ID: <123521.patch.6e98a27ffa99@nixpkgs.nixlore.dev>
+In-Reply-To: <123521@nixpkgs.nixlore.dev>
+References: <123521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123521/commits/6e98a27ffa99d70cb5194e164b845cc8cb59bf03
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix the package
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123521
-base-commit: aaaab99d8c190ff86174f043422571bd457e3b40
+ pkgs/development/libraries/gtk-sharp/2.0.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/libraries/gtk-sharp/2.0.nix b/pkgs/development/libraries/gtk-sharp/2.0.nix
+index 1e7c86530658..f35f5e0552c4 100644
+--- a/pkgs/development/libraries/gtk-sharp/2.0.nix
++++ b/pkgs/development/libraries/gtk-sharp/2.0.nix
+@@ -20,6 +20,7 @@
+ , automake
+ , libtool
+ , which
++, fetchpatch
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -34,6 +35,13 @@ stdenv.mkDerivation rec {
+     sha256 = "1vy6yfwkfv6bb45bzf4g6dayiqkvqqvlr02rsnhd10793hlpqlgg";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://projects.archlinux.de/svntogit/packages.git/plain/trunk/gtk-sharp2-2.12.12-gtkrange.patch?h=packages/gtk-sharp-2";
++      sha256 = "bjx+OfgWnN8SO82p8G7pbGuxJ9EeQxMLeHnrtEm8RV8=";
++    })
++  ];
++
+   postInstall = ''
+     pushd $out/bin
+     for f in gapi2-*
