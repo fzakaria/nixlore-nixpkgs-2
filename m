@@ -1,28 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcd: fix darwin build
-Date: Tue, 18 May 2021 17:10:19 +0000
-Message-ID: <123541.c843370219@nixpkgs.nixlore.dev>
-In-Reply-To: <123541@nixpkgs.nixlore.dev>
-References: <123541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [staging-next] glibc: restore version passthru
+Date: Tue, 18 May 2021 17:11:58 +0000
+Message-ID: <123548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123541#issuecomment-843370219
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123548
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123541` at fdca59b1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+downstream packages use the major.minor version
+to determine ABI compatibility and paths which
+do not depend on patch version
 
-  2 packages built successfully:
+related: #123279
 
-- tests.trivial
-- xcd
+###### Things done
 
---------
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 123541` at fdca59b1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- xcd
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123548
+base-commit: f7a112f6c44b95d0af2954942fb10c39fdd478f8
