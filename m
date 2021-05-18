@@ -1,24 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openethereum: 3.2.5 -> 3.2.6
-Date: Tue, 18 May 2021 01:12:42 +0000
-Message-ID: <123159.rc633962948@nixpkgs.nixlore.dev>
-In-Reply-To: <123159.patch.cf2c6ae013e0@nixpkgs.nixlore.dev>
-References: <123159@nixpkgs.nixlore.dev> <123159.patch.cf2c6ae013e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arc_unpacker: 2019-01-28 -> 2021-05-17, add darwin build
+Date: Tue, 18 May 2021 01:15:37 +0000
+Message-ID: <123393.c842749181@nixpkgs.nixlore.dev>
+In-Reply-To: <123393@nixpkgs.nixlore.dev>
+References: <123393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123159#discussion_r633962948
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123393#issuecomment-842749181
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/openethereum/default.nix b/pkgs/applications/blockchains/openethereum/default.nix
-> @@ -12,16 +12,16 @@
->  
->  rustPlatform.buildRustPackage.override { stdenv = stdenv; } rec {
+This should be part of ZHF as it fixes the Darwin build. Although there's a version bump, there are no source code differences as it's just an upstreaming of a patch.
 
-```suggestion
-rustPlatform.buildRustPackage rec {
-```
+ZHF: #122042
 
-Can we potentially rebuilding rust?
+ping @NixOS/nixos-release-managers
