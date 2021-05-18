@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openxray: 784-october-preview -> 822-december-preview
-Date: Tue, 18 May 2021 03:21:02 +0000
-Message-ID: <121806.r661598677@nixpkgs.nixlore.dev>
-In-Reply-To: <121806@nixpkgs.nixlore.dev>
-References: <121806@nixpkgs.nixlore.dev>
+Subject: Re: 21.05 Feature Freeze
+Date: Tue, 18 May 2021 04:54:04 +0000
+Message-ID: <121972.c842824367@nixpkgs.nixlore.dev>
+In-Reply-To: <121972@nixpkgs.nixlore.dev>
+References: <121972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121806#pullrequestreview-661598677
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121972#issuecomment-842824367
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 121806 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- openxray
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I labeled it, but https://github.com/NixOS/nixpkgs/pull/123415 from @sternenseemann is a fantastic catch of an old bug that somehow slipped underneath the radar for at least one release cycle.
