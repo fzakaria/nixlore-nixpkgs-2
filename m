@@ -1,23 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pinned a few packages that relied on pyjwt1
-Date: Tue, 18 May 2021 11:30:24 +0000
-Message-ID: <123430.rc634289292@nixpkgs.nixlore.dev>
-In-Reply-To: <123430.patch.0455f5bc1a7c@nixpkgs.nixlore.dev>
-References: <123430@nixpkgs.nixlore.dev> <123430.patch.0455f5bc1a7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rink: fix darwin build
+Date: Tue, 18 May 2021 11:32:32 +0000
+Message-ID: <123501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123430#discussion_r634289292
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123501
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mwoauth/default.nix b/pkgs/development/python-modules/mwoauth/default.nix
-> @@ -1,7 +1,7 @@
->  { lib
->  , buildPythonPackage
->  , six
-> -, pyjwt
-> +, pyjwt1
+###### Motivation for this change
 
-https://github.com/mediawiki-utilities/python-mwoauth/pull/43 is mentioning that PyJWT > 2 works.
+ZHF: #122042
+cc @NixOS/nixos-release-managers
+
+Hydra failure: https://hydra.nixos.org/build/142995091/nixlog/1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123501
+base-commit: c6812829db72c1f09f71f9a4b91291d1ddbe5065
