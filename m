@@ -1,32 +1,40 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oraclejdk*: use latest ffmpeg
-Date: Tue, 18 May 2021 13:04:03 +0000
-Message-ID: <123513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oraclejdk*: use latest ffmpeg
+Date: Tue, 18 May 2021 13:04:04 +0000
+Message-ID: <123513.patch.50cb5bc35cd6@nixpkgs.nixlore.dev>
+In-Reply-To: <123513@nixpkgs.nixlore.dev>
+References: <123513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123513/commits/50cb5bc35cd6d158672e0bc37cf0157790035168
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#123496
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123513
-base-commit: 1b1faeb2dbbfd138bf42a0c64ed7dbbd336a5831
+ pkgs/development/compilers/oraclejdk/jdk-linux-base.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
+index 2cb8a459e644..ca8f4106f3db 100644
+--- a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
++++ b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
+@@ -18,7 +18,7 @@
+ , config
+ , glib
+ , libxml2
+-, ffmpeg_3
++, ffmpeg
+ , libxslt
+ , libGL
+ , freetype
+@@ -168,7 +168,7 @@ let result = stdenv.mkDerivation rec {
+    * libXt is only needed on amd64
+    */
+   libraries =
+-    [stdenv.cc.libc glib libxml2 ffmpeg_3 libxslt libGL xorg.libXxf86vm alsaLib fontconfig freetype pango gtk2 cairo gdk-pixbuf atk] ++
++    [stdenv.cc.libc glib libxml2 ffmpeg libxslt libGL xorg.libXxf86vm alsaLib fontconfig freetype pango gtk2 cairo gdk-pixbuf atk] ++
+     lib.optionals swingSupport [xorg.libX11 xorg.libXext xorg.libXtst xorg.libXi xorg.libXp xorg.libXt xorg.libXrender stdenv.cc.cc];
+ 
+   rpath = lib.strings.makeLibraryPath libraries;
