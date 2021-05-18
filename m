@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ilian" <ilian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnome:_Package_all_the_Gnome_extensions_?= =?utf-8?q?=E2=80=A6_again=3F!?=
-Date: Tue, 18 May 2021 12:45:51 +0000
-Message-ID: <118232.rc634341564@nixpkgs.nixlore.dev>
-In-Reply-To: <118232.patch.b642ac7b707f@nixpkgs.nixlore.dev>
-References: <118232@nixpkgs.nixlore.dev> <118232.patch.b642ac7b707f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reaper: 6.25 -> 6.28
+Date: Tue, 18 May 2021 13:00:05 +0000
+Message-ID: <118061.rc634353306@nixpkgs.nixlore.dev>
+In-Reply-To: <118061.rc634183803@nixpkgs.nixlore.dev>
+References: <118061@nixpkgs.nixlore.dev> <118061.rc634183803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118232#discussion_r634341564
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118061#discussion_r634353306
+X-GitHub-Login: ilian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
-> @@ -0,0 +1,278 @@
+> diff --git a/pkgs/applications/audio/reaper/default.nix b/pkgs/applications/audio/reaper/default.nix
+> @@ -8,18 +8,20 @@
 > [...]
-> +
-> +def generate_extension_versions(
-> +    extension_version_map: Dict[str, str], uuid: str
-> +) -> Dict[str, Dict[str, str]]:
-> +    """
-> +    Takes in a mapping from shell versions to extension versions and transforms it the way we need it:
-> +    - Only take one extension version per Gnome Shell major version (as per `supported_versions`)
-> +    - Filter out versions that support old Gnome versions
+>  
+>    src = fetchurl {
+>      url = "https://www.reaper.fm/files/${lib.versions.major version}.x/reaper${builtins.replaceStrings ["."] [""] version}_linux_x86_64.tar.xz";
+> -    sha256 = "0i1idlr4ar28wvwcvwn9hqzb63kki1x1995cr87a9slxfa7zcshb";
+> +    hash = "sha256-6zHZK1ZYVSuCwZFWiBNJWhlk7Sau/paw+FMAaiVJHbg=";
+>    };
+>  
+>    nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
 
-Should this say “only support”?
+Fixed. Thanks.
