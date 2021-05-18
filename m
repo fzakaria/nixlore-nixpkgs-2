@@ -1,19 +1,15 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: migrate away from ffmpeg_3
-Date: Tue, 18 May 2021 15:28:12 +0000
-Message-ID: <120705.c843270682@nixpkgs.nixlore.dev>
-In-Reply-To: <120705@nixpkgs.nixlore.dev>
-References: <120705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/self-deploy: init
+Date: Tue, 18 May 2021 15:29:38 +0000
+Message-ID: <120940.merged.1621351778@nixpkgs.nixlore.dev>
+In-Reply-To: <120940@nixpkgs.nixlore.dev>
+References: <120940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120705#issuecomment-843270682
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120940
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MEGAcmd will need a patch or upstream fix to build against ffmpeg 4.4, as it accesses fields that were made private between 4.3 and 4.4 (see #122405 and FFmpeg/FFmpeg@108864a).
-
-The problem is in the mega sdk so MEGASync might be affected. Looks like @michojel is the maintainer, can you check if this is the case? ffmpeg 4.4 is available on `staging-next`.
-
-Both still build against ffmpeg 4.4. Are we targeting 4.3 or 4.4 for 21.05?
+Merged into master as 903665f31c5c8aeaaf6481c44c3e47702ea465ad.
