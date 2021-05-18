@@ -1,35 +1,57 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] starboard-octant-plugin: 0.10.0 -> 0.10.3
-Date: Tue, 18 May 2021 16:21:21 +0000
-Message-ID: <123539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] starboard-octant-plugin: 0.10.0 -> 0.10.3
+Date: Tue, 18 May 2021 16:21:22 +0000
+Message-ID: <123539.patch.2c6cb5334e30@nixpkgs.nixlore.dev>
+In-Reply-To: <123539@nixpkgs.nixlore.dev>
+References: <123539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123539/commits/2c6cb5334e30993667491a7beaebf41d7445a553
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump starboard-octant-plugin to `0.10.3`
-
-`0.10.1` & `0.10.2` don't exist
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123539
-base-commit: 7d9b6264b4af32217dbc7086f51019f551dc4d63
+ .../octant/plugins/starboard-octant-plugin.nix      | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/octant/plugins/starboard-octant-plugin.nix b/pkgs/applications/networking/cluster/octant/plugins/starboard-octant-plugin.nix
+index ff9ce9702272..5a4546b8cd8c 100644
+--- a/pkgs/applications/networking/cluster/octant/plugins/starboard-octant-plugin.nix
++++ b/pkgs/applications/networking/cluster/octant/plugins/starboard-octant-plugin.nix
+@@ -2,26 +2,29 @@
+ 
+ buildGoModule rec {
+   pname = "starboard-octant-plugin";
+-  version = "0.10.0";
++  version = "0.10.3";
+ 
+   src = fetchFromGitHub {
+     owner = "aquasecurity";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-3BifigdAFuOCrhJRv/w4k7pT4BTHfINuEkeG6zaI0v8=";
++    sha256 = "sha256-9vl068ZTw6Czf+cWQ0k1lU0pqh7P0YZgLguHkk3M918=";
+   };
+ 
+-  vendorSha256 = "sha256-1NTneOGU4R1xzR9hAI9MJWYuYTPgYtLa5vH1H5wyHcM=";
++  vendorSha256 = "sha256-HOvZPDVKZEoL91yyaJRuKThHirY77xlKOtLKARthxn8=";
+ 
+-  buildFlagsArray = [ "-ldflags=" "-s" "-w" ];
++  preBuild = ''
++    buildFlagsArray+=("-ldflags" "-s -w")
++  '';
+ 
+   meta = with lib; {
++    homepage = "https://github.com/aquasecurity/starboard-octant-plugin";
++    changelog = "https://github.com/aquasecurity/starboard-octant-plugin/releases/tag/v${version}";
+     description = "Octant plugin for viewing Starboard security information";
+     longDescription = ''
+       This is an Octant plugin for Starboard which provides visibility into vulnerability assessment reports for
+       Kubernetes workloads stored as custom security resources.
+     '';
+-    homepage = src.meta.homepage;
+     license = licenses.asl20;
+     maintainers = with maintainers; [ jk ];
+   };
