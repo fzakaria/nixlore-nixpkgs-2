@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tests.trivial is always a changed path
-Date: Tue, 18 May 2021 22:35:56 +0000
-Message-ID: <123572.c843612422@nixpkgs.nixlore.dev>
-In-Reply-To: <123572@nixpkgs.nixlore.dev>
-References: <123572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heimdall: fix non-GUI build on darwin
+Date: Tue, 18 May 2021 22:36:06 +0000
+Message-ID: <123570.merged.1621377366@nixpkgs.nixlore.dev>
+In-Reply-To: <123570@nixpkgs.nixlore.dev>
+References: <123570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123572#issuecomment-843612422
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123570
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea how to solve this. Why would ofborg have a different hash for multiple evaluations? Cause it puts stuff in the nixpkgs path?
+Merged into master as 7f29e5fbcfdc899312aa541f550d26126e5142f9.
