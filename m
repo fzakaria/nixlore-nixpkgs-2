@@ -1,19 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nbren12" <nbren12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mono: 5 -> 6
-Date: Tue, 18 May 2021 15:32:02 +0000
-Message-ID: <122759.c843273603@nixpkgs.nixlore.dev>
-In-Reply-To: <122759@nixpkgs.nixlore.dev>
-References: <122759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scikitlearn: disable flaky test
+Date: Tue, 18 May 2021 15:35:39 +0000
+Message-ID: <122687.rc634503560@nixpkgs.nixlore.dev>
+In-Reply-To: <122687.rc634263657@nixpkgs.nixlore.dev>
+References: <122687@nixpkgs.nixlore.dev> <122687.rc634263657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122759#issuecomment-843273603
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122687#discussion_r634503560
+X-GitHub-Login: nbren12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I guess we should make `gtk-sharp-2_0` use `mono5`. Do all depending packages also have to use `mono5` then?
-> 
-> No one addressed this.
+> diff --git a/pkgs/development/python-modules/scikit-learn/default.nix b/pkgs/development/python-modules/scikit-learn/default.nix
+> @@ -69,7 +69,17 @@ buildPythonPackage rec {
+> [...]
+>  
+> -  pytestFlagsArray = [ "-n" "$NIX_BUILD_CORES" "--pyargs" "sklearn" ];
+> +  pytestFlagsArray = [
+> +    # NuSVC memmap tests causes segmentation faults in certain environments
+> +    # (e.g. Hydra Darwin machines) related to a long-standing joblib issue
+> +    # (https://github.com/joblib/joblib/issues/563). See also:
+> +    # https://github.com/scikit-learn/scikit-learn/issues/17582
+> +    "-k 'not (NuSVC and memmap)'"
 
-Seems to have been fixed by https://github.com/NixOS/nixpkgs/pull/123521.
+Done.
