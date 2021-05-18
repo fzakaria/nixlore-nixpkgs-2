@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-c: 0.8.0 -> 0.8.1
-Date: Tue, 18 May 2021 14:04:34 +0000
-Message-ID: <123371.merged.1621346674@nixpkgs.nixlore.dev>
-In-Reply-To: <123371@nixpkgs.nixlore.dev>
-References: <123371@nixpkgs.nixlore.dev>
+Subject: Re: Compiller mismatch, bootstrap is leaking into stdenv
+Date: Tue, 18 May 2021 14:07:37 +0000
+Message-ID: <123467.c843203430@nixpkgs.nixlore.dev>
+In-Reply-To: <123467@nixpkgs.nixlore.dev>
+References: <123467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123371
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123467#issuecomment-843203430
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0bbf222d4bc7ac877dccbdd6cfa3a427e23ee06c.
+cc @vcunat
