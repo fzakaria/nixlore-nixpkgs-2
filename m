@@ -1,38 +1,54 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.0.11-12 -> 7.0.11.13
-Date: Tue, 18 May 2021 20:42:37 +0000
-Message-ID: <123582.patch.c2521a6b3604@nixpkgs.nixlore.dev>
-In-Reply-To: <123582@nixpkgs.nixlore.dev>
-References: <123582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bibutils: enable darwin
+Date: Tue, 18 May 2021 20:44:27 +0000
+Message-ID: <123581.c843547587@nixpkgs.nixlore.dev>
+In-Reply-To: <123581@nixpkgs.nixlore.dev>
+References: <123581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123582/commits/c2521a6b3604dfab0acc19cf630050079a0e9abd
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123581#issuecomment-843547587
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 123581` at b75ce20d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index fffd7c755c58..bbcf526014bf 100644
---- a/pkgs/applications/graphics/ImageMagick/7.0.nix
-+++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
-@@ -18,13 +18,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "7.0.11-12";
-+  version = "7.0.11-13";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = version;
--    sha256 = "sha256-vTCfpHcja0z/aplcunUDlg/90EbfrR/xQ9bzdG0n2RY=";
-+    sha256 = "sha256-6dYc636m1OeRqIPv5NFz/K8OUvl6sgEQKjfvTngR2Ms=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+  1 package built successfully:
+
+- bibutils
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/misc/bibutils/default.nix:38:5:
+```
+   |
+38 |     license = licenses.gpl2;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 123581` at b75ce20d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- bibutils
+- kbibtex
+- tests.trivial
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/misc/bibutils/default.nix:38:5:
+```
+   |
+38 |     license = licenses.gpl2;
+   |     ^
+```
