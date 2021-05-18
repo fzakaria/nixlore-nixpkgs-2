@@ -1,32 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] capture: use ffmpeg instead of ffmpeg_3
-Date: Tue, 18 May 2021 10:47:15 +0000
-Message-ID: <123491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] capture: use ffmpeg instead of ffmpeg_3
+Date: Tue, 18 May 2021 10:47:16 +0000
+Message-ID: <123491.patch.36f7a012b798@nixpkgs.nixlore.dev>
+In-Reply-To: <123491@nixpkgs.nixlore.dev>
+References: <123491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123491/commits/36f7a012b798b90ac05b1d31bd7c468d01a6b327
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/120705
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123491
-base-commit: e3088f679338ac4418e593fcc6097f2aa3abb72a
+ pkgs/tools/misc/capture/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/capture/default.nix b/pkgs/tools/misc/capture/default.nix
+index d858e0fbc461..d8b2fe676518 100644
+--- a/pkgs/tools/misc/capture/default.nix
++++ b/pkgs/tools/misc/capture/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, slop, ffmpeg_3, fetchFromGitHub, makeWrapper}:
++{ lib, stdenv, slop, ffmpeg, fetchFromGitHub, makeWrapper}:
+ 
+ stdenv.mkDerivation {
+   pname = "capture-unstable";
+@@ -18,7 +18,7 @@ stdenv.mkDerivation {
+ 
+     patchShebangs $out/bin/capture
+     wrapProgram $out/bin/capture \
+-      --prefix PATH : '${lib.makeBinPath [ slop ffmpeg_3 ]}'
++      --prefix PATH : '${lib.makeBinPath [ slop ffmpeg ]}'
+   '';
+ 
+   meta = with lib; {
