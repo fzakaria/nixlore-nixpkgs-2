@@ -1,55 +1,37 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rink: fix darwin build
-Date: Tue, 18 May 2021 11:32:33 +0000
-Message-ID: <123501.patch.c452ca104b8f@nixpkgs.nixlore.dev>
-In-Reply-To: <123501@nixpkgs.nixlore.dev>
-References: <123501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] minimalIso: remove ruby2.7
+Date: Tue, 18 May 2021 11:36:38 +0000
+Message-ID: <123502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123501/commits/c452ca104b8f393276869b4de30ee964d39c38ec
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123502
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/rink/default.nix | 6 ++++--
- pkgs/top-level/all-packages.nix                 | 4 +++-
- 2 files changed, 7 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/misc/rink/default.nix b/pkgs/applications/science/misc/rink/default.nix
-index 232e13218cbd..fcacaefca442 100644
---- a/pkgs/applications/science/misc/rink/default.nix
-+++ b/pkgs/applications/science/misc/rink/default.nix
-@@ -1,4 +1,5 @@
--{ lib, fetchFromGitHub, rustPlatform, openssl, pkg-config, ncurses }:
-+{ lib, stdenv, fetchFromGitHub, rustPlatform, openssl, pkg-config, ncurses
-+, libiconv, Security }:
- 
- rustPlatform.buildRustPackage rec {
-   version = "0.6.1";
-@@ -14,7 +15,8 @@ rustPlatform.buildRustPackage rec {
-   cargoSha256 = "0x4rvfnw3gl2aj6i006nkk3y1f8skyv8g0ss3z2v6qj9nhs7pyir";
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ openssl ncurses ];
-+  buildInputs = [ ncurses ]
-+    ++ (if stdenv.isDarwin then [ libiconv Security ] else [ openssl ]);
- 
-   # Some tests fail and/or attempt to use internet servers.
-   doCheck = false;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5c8c3c5d712f..385df0d962a4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29828,7 +29828,9 @@ in
-     stdenv = if stdenv.cc.isClang then llvmPackages_5.stdenv else gcc8Stdenv;
-   });
- 
--  rink = callPackage ../applications/science/misc/rink { };
-+  rink = callPackage ../applications/science/misc/rink {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
- 
-   simgrid = callPackage ../applications/science/misc/simgrid { };
- 
+The minimal ISO depends on ruby 2.7 only because of asciidoctor.
+
+This is an issue because its reproducibility is flaky and actually the only thing preventing the minimal ISO from beeing 100% reproducible currently. https://r13y.com/
+
+Asciidoc's only major dependency is python3 which is needed for hundreds of other packages in that closure, so that's not an issue in my eyes.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123502
+base-commit: 86551647b9abdece353fdd12782dbb218419e5ac
