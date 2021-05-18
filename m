@@ -1,23 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmdk: 1.7 -> 1.9.2
-Date: Tue, 18 May 2021 01:19:54 +0000
-Message-ID: <123422.r661551594@nixpkgs.nixlore.dev>
-In-Reply-To: <123422@nixpkgs.nixlore.dev>
-References: <123422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Zettlr: 1.8.7 -> 1.8.9
+Date: Tue, 18 May 2021 01:28:38 +0000
+Message-ID: <123429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123422#pullrequestreview-661551594
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123429
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+###### Things done
 
-Result of nixpkgs-review pr 123422 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- pmdk
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123429
+base-commit: 594fbfe27905f2fd98d9431038814e497b4fcad1
