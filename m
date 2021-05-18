@@ -1,33 +1,45 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bibutils: enable darwin
-Date: Tue, 18 May 2021 20:18:13 +0000
-Message-ID: <123581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bibutils: support static builds
+Date: Tue, 18 May 2021 20:18:14 +0000
+Message-ID: <123581.patch.8c5fd78d0b92@nixpkgs.nixlore.dev>
+In-Reply-To: <123581@nixpkgs.nixlore.dev>
+References: <123581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123581/commits/8c5fd78d0b929c2283f3db1ee2c9914b46462840
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes: #123542
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123581
-base-commit: e21b6189341c7d7ddbc7ee66097188e20976555e
+ pkgs/tools/misc/bibutils/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/bibutils/default.nix b/pkgs/tools/misc/bibutils/default.nix
+index cf42e56b5717..1415faadef8f 100644
+--- a/pkgs/tools/misc/bibutils/default.nix
++++ b/pkgs/tools/misc/bibutils/default.nix
+@@ -1,4 +1,8 @@
+-{ lib, stdenv, fetchurl }:
++{ lib
++, stdenv
++, fetchurl
++, static ? stdenv.hostPlatform.isStatic
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "bibutils";
+@@ -9,7 +13,11 @@ stdenv.mkDerivation rec {
+     sha256 = "15p4av74ihsg03j854dkdqihpspwnp58p9g1lhx48w8kz91c0ml6";
+   };
+ 
+-  configureFlags = [ "--dynamic" "--install-dir" "$(out)/bin" "--install-lib" "$(out)/lib" ];
++  configureFlags = [
++    (if static then "--static" else "--dynamic")
++    "--install-dir" "$(out)/bin"
++    "--install-lib" "$(out)/lib"
++  ];
+   dontAddPrefix = true;
+ 
+   doCheck = true;
