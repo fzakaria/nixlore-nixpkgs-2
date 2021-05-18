@@ -1,25 +1,20 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add bootstrap tools for aarch64-darwin and add to supportedSystems
-Date: Tue, 18 May 2021 20:08:41 +0000
-Message-ID: <123557.c843520061@nixpkgs.nixlore.dev>
-In-Reply-To: <123557@nixpkgs.nixlore.dev>
-References: <123557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdeltachat: unstable-2021-05-16 -> unstable-2021-05-18
+Date: Tue, 18 May 2021 20:08:46 +0000
+Message-ID: <123575.c843520118@nixpkgs.nixlore.dev>
+In-Reply-To: <123575@nixpkgs.nixlore.dev>
+References: <123575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123557#issuecomment-843520061
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123575#issuecomment-843520118
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Agreed. My main concern is if we have "Apple M1 Support" in the release notes, I would just like for that platform to be usable. Higher tier support can come later when other pieces are in place.
+Result of `nixpkgs-review pr 123575` at d4b4d149 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-:+1: 
+  2 packages built successfully:
 
-> But I would like to mention that `x86_64-darwin` was in a limbo state for a long time due to ofborg's lack of build capacity and stagnating contributions for that platform. Also the very real concern about people not having hardware to support a platform (especially for apple, which is expensive, and other issues).
-
-Yes, that was no good. I should have asked much sooner for the foundation to fund it. I've also started the process to request an additional x86_64-darwin machine and 2x aarch64-darwin machines for ofborg.
-
-> Also, shoutout to @stephank for doing 100+ darwin fixes for ZHF partying_face
-
-:partying_face: :tada: yes, thank you!
+- kdeltachat
+- tests.trivial
