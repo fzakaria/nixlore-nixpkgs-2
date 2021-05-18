@@ -1,35 +1,50 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.spacy: 3.0.5 -> 3.0.6
-Date: Tue, 18 May 2021 07:40:47 +0000
-Message-ID: <123461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.catalogue: 2.0.1 -> 2.0.4
+Date: Tue, 18 May 2021 07:40:48 +0000
+Message-ID: <123461.patch.5722718317f2@nixpkgs.nixlore.dev>
+In-Reply-To: <123461@nixpkgs.nixlore.dev>
+References: <123461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123461/commits/5722718317f2b9263a955eb81b100b2dd14324a5
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-spaCy switched from plac to typer for CLI handling.
-
-Also update all transitive dependencies that need updates.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+catalogue now vendors importlib-metadata, so the importlib-metadata
+dependency is obsolete.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123461
-base-commit: 1b114586e83977dc92bdf7f53b6b1056a4d99bb1
+ pkgs/development/python-modules/catalogue/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/catalogue/default.nix b/pkgs/development/python-modules/catalogue/default.nix
+index d07b7f29dc39..fbbaf92f4eb8 100644
+--- a/pkgs/development/python-modules/catalogue/default.nix
++++ b/pkgs/development/python-modules/catalogue/default.nix
+@@ -2,23 +2,20 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
+-, importlib-metadata
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "catalogue";
+-  version = "2.0.1";
++  version = "2.0.4";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0d01077dbfca7aa53f3ef4adecccce636bce4f82e5b52237703ab2f56478e56e";
++    hash = "sha256-ntNF0ShVrzFfFxVYNhKya4YhorCi4775dNxdcS95g6o=";
+   };
+ 
+-  propagatedBuildInputs = [ importlib-metadata ];
+-
+   checkInputs = [ pytestCheckHook ];
+ 
+   meta = with lib; {
