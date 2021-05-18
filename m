@@ -1,36 +1,36 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencl-clang: fix darwin build
-Date: Tue, 18 May 2021 09:11:33 +0000
-Message-ID: <123473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencl-clang: fix darwin build
+Date: Tue, 18 May 2021 09:11:34 +0000
+Message-ID: <123473.patch.5afd15a2affe@nixpkgs.nixlore.dev>
+In-Reply-To: <123473@nixpkgs.nixlore.dev>
+References: <123473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123473/commits/5afd15a2affe2229585109b1a5f039d604d30467
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-
-Hydra failure: https://hydra.nixos.org/build/142945859/nixlog/4
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123473
-base-commit: 242b03044dc270cd338ad1720dde5885289a074a
+ pkgs/development/libraries/opencl-clang/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/libraries/opencl-clang/default.nix b/pkgs/development/libraries/opencl-clang/default.nix
+index c40fb9c1203a..48c681973d16 100644
+--- a/pkgs/development/libraries/opencl-clang/default.nix
++++ b/pkgs/development/libraries/opencl-clang/default.nix
+@@ -76,6 +76,13 @@ let
+         ./opencl-headers-dir.patch
+       ];
+ 
++      # Uses linker flags that are not supported on Darwin.
++      postPatch = lib.optionalString stdenv.isDarwin ''
++        sed -i -e '/SET_LINUX_EXPORTS_FILE/d' CMakeLists.txt
++        substituteInPlace CMakeLists.txt \
++          --replace '-Wl,--no-undefined' ""
++      '';
++
+       nativeBuildInputs = [ cmake git llvm.dev ];
+ 
+       buildInputs = [ libclang llvm spirv-llvm-translator ];
