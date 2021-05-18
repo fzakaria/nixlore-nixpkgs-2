@@ -1,30 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/borgbackup: Document wrapper script and show excludes file path
-Date: Tue, 18 May 2021 08:10:28 +0000
-Message-ID: <107938.rc634146181@nixpkgs.nixlore.dev>
-In-Reply-To: <107938.patch.f2d7a78c2b21@nixpkgs.nixlore.dev>
-References: <107938@nixpkgs.nixlore.dev> <107938.patch.f2d7a78c2b21@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/swap: add discardPolicy option
+Date: Tue, 18 May 2021 10:20:00 +0000
+Message-ID: <107728.rc634244945@nixpkgs.nixlore.dev>
+In-Reply-To: <107728.patch.b922fa959b06@nixpkgs.nixlore.dev>
+References: <107728@nixpkgs.nixlore.dev> <107728.patch.b922fa959b06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107938#discussion_r634146181
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107728#discussion_r634244945
+X-GitHub-Login: ThibautMarty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-> @@ -91,13 +91,17 @@ let
+> diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
+> @@ -114,6 +114,18 @@ let
 > [...]
-> +      environment = mkBorgEnvironment cfg // {
->          inherit (cfg) extraArgs extraInitArgs extraCreateArgs extraPruneArgs;
-> -      } // (mkPassEnv cfg) // cfg.environment;
-> +      };
->        inherit (cfg) startAt;
->      };
->  
-> +  mkBorgEnvironment = cfg: {
+> +        default = null;
+> +        example = "once";
+> +        type = types.nullOr (types.enum ["once" "pages" "both" ]);
+> +        description = ''
+> +        Specify the discard policy for the swap device. If "once", then the whole swap space is
+> +        discarded at swapon invocation. If "pages", asynchronous discard on freed pages is performed,
+> +        before returning to the available pages pool. With "both", both policies are activated.  See
+> +        swapon(8) for more information.
 
 ```suggestion
-  mkEnvironment = cfg: {
+          Specify the discard policy for the swap device. If "once", then the
+          whole swap space is discarded at swapon invocation. If "pages",
+          asynchronous discard on freed pages is performed, before returning to
+          the available pages pool. With "both", both policies are activated.
+          See swapon(8) for more information.
 ```
-But actually, I don't know why I chose to let those functions have an argument `cfg`. That can just be dropped.
+indentation
