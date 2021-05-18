@@ -1,27 +1,27 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pihole-ftl: init at 5.8.1
-Date: Tue, 18 May 2021 17:23:09 +0000
-Message-ID: <108055.rc634601812@nixpkgs.nixlore.dev>
-In-Reply-To: <108055.rc633967745@nixpkgs.nixlore.dev>
-References: <108055@nixpkgs.nixlore.dev> <108055.rc633967745@nixpkgs.nixlore.dev>
+Date: Tue, 18 May 2021 17:23:16 +0000
+Message-ID: <108055.rc634601884@nixpkgs.nixlore.dev>
+In-Reply-To: <108055.patch.239c301752b1@nixpkgs.nixlore.dev>
+References: <108055@nixpkgs.nixlore.dev> <108055.patch.239c301752b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108055#discussion_r634601812
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108055#discussion_r634601884
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pihole-ftl.nix b/nixos/modules/services/networking/pihole-ftl.nix
-> @@ -0,0 +1,102 @@
+> diff --git a/pkgs/tools/networking/pihole-ftl/default.nix b/pkgs/tools/networking/pihole-ftl/default.nix
+> @@ -0,0 +1,55 @@
 > [...]
+> +  nativeBuildInputs = [ cmake ];
 > +
-> +    openFirewall = mkOption {
-> +      type = types.bool;
-> +      default = true;
-> +      description = "Open ports in the firewall for Pi-hole FTL.";
-> +    };
+> +  buildInputs = [ gmp libidn nettle readline ];
 > +
-> +    config = mkOption {
+> +  postPatch = ''
+> +    substituteInPlace src/CMakeLists.txt \
+> +      --replace "CMAKE_STATIC_LIBRARY_SUFFIX" "CMAKE_SHARED_LIBRARY_SUFFIX" \
+> +      --replace "EXTRAWARN \"-Werror -Waddress" "EXTRAWARN \"-Waddress"
 
-Do you have any examples of this setup? I can't seem to find a good one in nixpkgs.
+--replace "-Werror" "" is also valid and doesn't break if the surroundings change.
