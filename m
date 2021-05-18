@@ -1,54 +1,47 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bibutils: enable darwin
-Date: Tue, 18 May 2021 20:44:27 +0000
-Message-ID: <123581.c843547587@nixpkgs.nixlore.dev>
-In-Reply-To: <123581@nixpkgs.nixlore.dev>
-References: <123581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ufonormalizer: 0.5.3 -> 0.5.4
+Date: Tue, 18 May 2021 20:44:44 +0000
+Message-ID: <123576.c843547754@nixpkgs.nixlore.dev>
+In-Reply-To: <123576@nixpkgs.nixlore.dev>
+References: <123576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123581#issuecomment-843547587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123576#issuecomment-843547754
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123581` at b75ce20d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 123576` at 075953b7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  2 packages skipped due to time constraints:
 
-- bibutils
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/misc/bibutils/default.nix:38:5:
-```
-   |
-38 |     license = licenses.gpl2;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 123581` at b75ce20d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- bibutils
-- kbibtex
+- noto-fonts-emoji
 - tests.trivial
 
-  1 suggestion:
+  7 packages built successfully:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- python38Packages.afdko
+- python38Packages.nototools
+- python38Packages.ufonormalizer
+- python39Packages.afdko
+- python39Packages.nototools
+- python39Packages.ufonormalizer
+- twitter-color-emoji
 
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+--------
 
-Near pkgs/tools/misc/bibutils/default.nix:38:5:
-```
-   |
-38 |     license = licenses.gpl2;
-   |     ^
-```
+Result of `nixpkgs-review pr 123576` at 075953b7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package skipped due to time constraints:
+
+- noto-fonts-emoji
+
+  6 packages built successfully:
+
+- python38Packages.afdko
+- python38Packages.nototools
+- python38Packages.ufonormalizer
+- python39Packages.afdko
+- python39Packages.nototools
+- python39Packages.ufonormalizer
