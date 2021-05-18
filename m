@@ -1,40 +1,42 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jumanpp: fix darwin build
-Date: Tue, 18 May 2021 19:25:50 +0000
-Message-ID: <123568.patch.06b0d82dd45b@nixpkgs.nixlore.dev>
-In-Reply-To: <123568@nixpkgs.nixlore.dev>
-References: <123568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starspace: fix darwin build
+Date: Tue, 18 May 2021 19:26:02 +0000
+Message-ID: <123562.c843471547@nixpkgs.nixlore.dev>
+In-Reply-To: <123562@nixpkgs.nixlore.dev>
+References: <123562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123568/commits/06b0d82dd45be55dcb9640628bf75a7249ef2ff6
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123562#issuecomment-843471547
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/jumanpp/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 123562` at 7c0c956a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/text/jumanpp/default.nix b/pkgs/tools/text/jumanpp/default.nix
-index b670bcaec28e..5578ed417a27 100644
---- a/pkgs/tools/text/jumanpp/default.nix
-+++ b/pkgs/tools/text/jumanpp/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, cmake, protobuf }:
-+{ lib, stdenv, fetchurl, cmake, protobuf, libiconv }:
- 
- stdenv.mkDerivation rec {
-   pname = "jumanpp";
-@@ -8,8 +8,10 @@ stdenv.mkDerivation rec {
-     url = "https://github.com/ku-nlp/${pname}/releases/download/v${version}/${pname}-${version}.tar.xz";
-     sha256 = "sha256-ASdr6qbkSe71M7QmuuwidCa4xQhDVoXBJ2XqvSY53pQ=";
-   };
-+
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ protobuf ];
-+  buildInputs = [ protobuf ]
-+    ++ lib.optional stdenv.isDarwin libiconv;
- 
-   meta = with lib; {
-     description = "A Japanese morphological analyser using a recurrent neural network language model (RNNLM)";
+  2 packages built successfully:
+
+- starspace
+- tests.trivial
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/science/machine-learning/starspace/default.nix:21:3:
+```
+   |
+21 |   installPhase = ''
+   |   ^
+```
+- warning: no-uri-literals <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-uri-literals.md>
+
+URI literals are deprecated.
+Near pkgs/applications/science/machine-learning/starspace/default.nix:28:16:
+```
+   |
+28 |     homepage = https://ai.facebook.com/tools/starspace/;
+   |                ^
+```
