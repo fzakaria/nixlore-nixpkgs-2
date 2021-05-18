@@ -1,27 +1,27 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix mdadm monitor service
-Date: Tue, 18 May 2021 12:32:28 +0000
-Message-ID: <123466.rc634331557@nixpkgs.nixlore.dev>
-In-Reply-To: <123466.rc634306720@nixpkgs.nixlore.dev>
-References: <123466@nixpkgs.nixlore.dev> <123466.rc634306720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.locationsharinglib: init at 4.1.6
+Date: Tue, 18 May 2021 12:33:59 +0000
+Message-ID: <123269.rc634332668@nixpkgs.nixlore.dev>
+In-Reply-To: <123269.rc633121391@nixpkgs.nixlore.dev>
+References: <123269@nixpkgs.nixlore.dev> <123269.rc633121391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123466#discussion_r634331557
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123269#discussion_r634332668
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/swraid.nix b/nixos/modules/tasks/swraid.nix
-> @@ -1,17 +1,50 @@
+> diff --git a/pkgs/development/python-modules/locationsharinglib/default.nix b/pkgs/development/python-modules/locationsharinglib/default.nix
+> @@ -0,0 +1,65 @@
 > [...]
+> +    nose
+> +  ];
 > +
-> +    (mkIf cfg.monitor.enable
-> +        {
-> +          systemd.services.mdadm-monitor = {
-> +            description = "Monitor RAID disks";
-> +            wantedBy = [ "multi-user.target" ];
-> +            script = "${pkgs.mdadm}/bin/mdadm --monitor -m ${assert cfg.adminAddr != null; cfg.adminAddr} --scan";
-> +          };
+> +  postPatch = ''
+> +    # Requires a .VERSION file
+> +    substituteInPlace locationsharinglib/__init__.py \
+> +      --replace "from ._version import __version__" "" \
+> +      --replace "assert __version__" ""
 
-That is a possibility, yes. I was under the (probably wrong) impression that the original change that introduced the units didn't really do anything helpful. I'd be happy to do it this way as well. I'm planning to consider adding more tests for the things that we expect to happen so we don't have to scratch our heads in the future. This may likely need a few days until I get around to adding more effort here, but I'll get to it. :)
+I switch to the source from PyPI. There the `.VERSION` is present in the right location.
