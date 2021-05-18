@@ -1,23 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add bootstrap tools for aarch64-darwin and add to supportedSystems
-Date: Tue, 18 May 2021 19:11:54 +0000
-Message-ID: <123557.rc634677264@nixpkgs.nixlore.dev>
-In-Reply-To: <123557.rc634673080@nixpkgs.nixlore.dev>
-References: <123557@nixpkgs.nixlore.dev> <123557.rc634673080@nixpkgs.nixlore.dev>
+Date: Tue, 18 May 2021 19:14:49 +0000
+Message-ID: <123557.c843463525@nixpkgs.nixlore.dev>
+In-Reply-To: <123557@nixpkgs.nixlore.dev>
+References: <123557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123557#discussion_r634677264
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123557#issuecomment-843463525
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-> @@ -11,7 +11,7 @@
->  { nixpkgs ? { outPath = (import ../../lib).cleanSource ../..; revCount = 1234; shortRev = "abcdef"; revision = "0000000000000000000000000000000000000000"; }
->  , officialRelease ? false
->    # The platforms for which we build Nixpkgs.
-> -, supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" ]
-> +, supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ]
+> What tier of support are we shooting for here? https://github.com/NixOS/rfcs/blob/master/rfcs/0046-platform-support-tiers.md
 
-A more interesting question (for later than this PR) is what the `nixpkgs-21.05-darwin` channel should include...
+I would say that this will eventually replace `x86_64-darwin`, so it should be on similar footing. Which seems to be tier 1.
