@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/71] Native support for Apple Silicon
-Date: Tue, 18 May 2021 07:53:38 +0000
-Message-ID: <105026.c842944104@nixpkgs.nixlore.dev>
-In-Reply-To: <105026@nixpkgs.nixlore.dev>
-References: <105026@nixpkgs.nixlore.dev>
+Subject: Re: Gnome light shell themes green text
+Date: Tue, 18 May 2021 11:39:26 +0000
+Message-ID: <104731.c843095046@nixpkgs.nixlore.dev>
+In-Reply-To: <104731@nixpkgs.nixlore.dev>
+References: <104731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-842944104
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104731#issuecomment-843095046
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, OK.  Someone will surely put a comment into this thread.
-
-BTW, the job for new bootstrapping tools is here: https://hydra.nixos.org/build/143059349 (might even finish today)
+This would likely be theme specific. Can you reproduce with Adwaita?
