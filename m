@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] doc/contributing: add lib.optional
-Date: Tue, 18 May 2021 11:34:12 +0000
-Message-ID: <121251.rc634291712@nixpkgs.nixlore.dev>
+Date: Tue, 18 May 2021 11:39:57 +0000
+Message-ID: <121251.rc634295330@nixpkgs.nixlore.dev>
 In-Reply-To: <121251.rc633168392@nixpkgs.nixlore.dev>
 References: <121251@nixpkgs.nixlore.dev> <121251.rc633168392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121251#discussion_r634291712
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121251#discussion_r634295330
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  An exception can be made when fixing a important bug without triggering a mass rebuild.
 > +  If this is done a follow up pull request _should_ be created to change the code to `lib.optional(s)`.
 
-Which later? There is no previous sentence which can be referenced, just the example.
+Well, the example puts two styles into opposition, but you are right that more clarity is better. «As an exception, an explicit conditional expression with `null` can be used when …»?
