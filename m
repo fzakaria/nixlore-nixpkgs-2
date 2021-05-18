@@ -1,15 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.0.11-9 -> 7.0.11-12
-Date: Tue, 18 May 2021 16:00:56 +0000
-Message-ID: <123225.c843296278@nixpkgs.nixlore.dev>
-In-Reply-To: <123225@nixpkgs.nixlore.dev>
-References: <123225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pysonos: 0.0.46 -> 0.0.48
+Date: Tue, 18 May 2021 16:02:25 +0000
+Message-ID: <123537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123225#issuecomment-843296278
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123537
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Failed to rebase](https://github.com/NixOS/nixpkgs/actions/runs/853932130)
+###### Motivation for this change
+Update to latest upstream release  0.0.48
+
+Change log: https://github.com/amelchio/pysonos/releases/tag/v0.0.48
+
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/50798
+- Target Home Assistant release: current, only dependency update no changes
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123537
+base-commit: 3e6d8a74afc0114e38840e0937fbe9ff5cc65a7d
