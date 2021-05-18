@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: prioritize safer auth methods over fingerprints
-Date: Tue, 18 May 2021 16:26:54 +0000
-Message-ID: <122674.c843325306@nixpkgs.nixlore.dev>
-In-Reply-To: <122674@nixpkgs.nixlore.dev>
-References: <122674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/services/foldingathome: Add an option to set the "nice level"
+Date: Tue, 18 May 2021 16:44:52 +0000
+Message-ID: <122864.merged.1621356292@nixpkgs.nixlore.dev>
+In-Reply-To: <122864@nixpkgs.nixlore.dev>
+References: <122864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122674#issuecomment-843325306
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122864
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Merged into master as 037e51702ec8e52c375f5af013d31e267675c3ac.
