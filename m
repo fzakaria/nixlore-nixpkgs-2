@@ -1,34 +1,97 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clickhouse: 20.11.4.13-stable -> 21.3.11.5-lts
-Date: Tue, 18 May 2021 10:37:22 +0000
-Message-ID: <123488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clickhouse: 20.11.4.13-stable -> 21.3.11.5-lts
+Date: Tue, 18 May 2021 10:37:23 +0000
+Message-ID: <123488.patch.4d11771982f3@nixpkgs.nixlore.dev>
+In-Reply-To: <123488@nixpkgs.nixlore.dev>
+References: <123488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123488/commits/4d11771982f333a6023b5bc5d49e0303c161c4a5
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Failing Hydra build: https://hydra.nixos.org/build/143269865
 ZHF #122042
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123488
-base-commit: e3088f679338ac4418e593fcc6097f2aa3abb72a
+ .../modules/services/databases/clickhouse.nix |  1 +
+ nixos/tests/clickhouse.nix                    |  1 +
+ pkgs/servers/clickhouse/default.nix           | 19 ++++---------------
+ 3 files changed, 6 insertions(+), 15 deletions(-)
+
+diff --git a/nixos/modules/services/databases/clickhouse.nix b/nixos/modules/services/databases/clickhouse.nix
+index 27440fec4e10..f2f4e9d25542 100644
+--- a/nixos/modules/services/databases/clickhouse.nix
++++ b/nixos/modules/services/databases/clickhouse.nix
+@@ -42,6 +42,7 @@ with lib;
+         User = "clickhouse";
+         Group = "clickhouse";
+         ConfigurationDirectory = "clickhouse-server";
++        AmbientCapabilities = "CAP_SYS_NICE";
+         StateDirectory = "clickhouse";
+         LogsDirectory = "clickhouse";
+         ExecStart = "${pkgs.clickhouse}/bin/clickhouse-server --config-file=${pkgs.clickhouse}/etc/clickhouse-server/config.xml";
+diff --git a/nixos/tests/clickhouse.nix b/nixos/tests/clickhouse.nix
+index 98d8b4b46525..017f2ee35dab 100644
+--- a/nixos/tests/clickhouse.nix
++++ b/nixos/tests/clickhouse.nix
+@@ -4,6 +4,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+ 
+   machine = {
+     services.clickhouse.enable = true;
++    virtualisation.memorySize = 4096;
+   };
+ 
+   testScript =
+diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
+index 087f96285059..51d091f0ad3e 100644
+--- a/pkgs/servers/clickhouse/default.nix
++++ b/pkgs/servers/clickhouse/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, libtool, lldClang, ninja
++{ lib, stdenv, fetchFromGitHub, cmake, libtool, lldClang, ninja
+ , boost, brotli, capnproto, cctz, clang-unwrapped, double-conversion
+ , icu, jemalloc, libcpuid, libxml2, lld, llvm, lz4, libmysqlclient, openssl, perl
+ , poco, protobuf, python3, rapidjson, re2, rdkafka, readline, sparsehash, unixODBC
+@@ -7,16 +7,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "clickhouse";
+-  version = "20.11.4.13";
++  version = "21.3.11.5";
+ 
+   broken = stdenv.buildPlatform.is32bit; # not supposed to work on 32-bit https://github.com/ClickHouse/ClickHouse/pull/23959#issuecomment-835343685
+ 
+   src = fetchFromGitHub {
+     owner  = "ClickHouse";
+     repo   = "ClickHouse";
+-    rev    = "v${version}-stable";
++    rev    = "v${version}-lts";
+     fetchSubmodules = true;
+-    sha256 = "0c87k0xqwj9sc3xy2f3ngfszgjiz4rzd787bdg6fxp94w1adjhny";
++    sha256 = "sha256-V62Z82p21qtvSOsoXM225/Wkc9F+dvVMz0xpVjhgZVo=";
+   };
+ 
+   nativeBuildInputs = [ cmake libtool lldClang.bintools ninja ];
+@@ -27,20 +27,9 @@ stdenv.mkDerivation rec {
+     xxHash zstd
+   ];
+ 
+-  patches = [
+-    # This patch is only required for 20.11.4.13 - it should be included in the
+-    # next stable release from upstream by default
+-    (fetchpatch {
+-      url = "https://github.com/ClickHouse/ClickHouse/commit/e31753b4db7aa0a72a85757dc11fc403962e30db.patch";
+-      sha256 = "12ax02dh9y9k8smkj6v50yfr46iprscbrvd4bb9vfbx8xqgw7grb";
+-    })
+-  ];
+-
+   postPatch = ''
+     patchShebangs src/
+ 
+-    substituteInPlace contrib/openssl-cmake/CMakeLists.txt \
+-      --replace '/usr/bin/env perl' perl
+     substituteInPlace src/Storages/System/StorageSystemLicenses.sh \
+       --replace 'git rev-parse --show-toplevel' '$src'
+     substituteInPlace utils/check-style/check-duplicate-includes.sh \
