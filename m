@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baresip: use ffmpeg instead of ffmpeg_3
-Date: Tue, 18 May 2021 10:55:18 +0000
-Message-ID: <123480.merged.1621335318@nixpkgs.nixlore.dev>
-In-Reply-To: <123480@nixpkgs.nixlore.dev>
-References: <123480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avxsynth: drop
+Date: Tue, 18 May 2021 10:55:24 +0000
+Message-ID: <123478.merged.1621335324@nixpkgs.nixlore.dev>
+In-Reply-To: <123478@nixpkgs.nixlore.dev>
+References: <123478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123480
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123478
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1943ac5961b68f2baf4af03a7ee2b8bb535e3b41.
+Merged into master as 5cec01f4406af82f454d6b66d8c4bede29dbe5bb.
