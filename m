@@ -1,20 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcxtools: 6.1.6 -> 6.2.0
-Date: Tue, 18 May 2021 05:05:56 +0000
-Message-ID: <123451.c842839160@nixpkgs.nixlore.dev>
-In-Reply-To: <123451@nixpkgs.nixlore.dev>
-References: <123451@nixpkgs.nixlore.dev>
+Subject: Re: steam: paradox launcher needs json-glib (transitive)
+Date: Tue, 18 May 2021 05:10:26 +0000
+Message-ID: <123447.c842844223@nixpkgs.nixlore.dev>
+In-Reply-To: <123447@nixpkgs.nixlore.dev>
+References: <123447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123451#issuecomment-842839160
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123447#issuecomment-842844223
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123451` at 841bfbfb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I suppose it could be something specific to my system?
 
-  2 packages built successfully:
-
-- hcxtools
-- wifite2
+Unlikely, steam games run in a bubblewrap sandbox, so your host system doesn't matter much.
