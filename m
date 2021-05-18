@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
-Date: Tue, 18 May 2021 09:48:28 +0000
-Message-ID: <123046.rc634222332@nixpkgs.nixlore.dev>
-In-Reply-To: <123046.patch.95f2dc650d8c@nixpkgs.nixlore.dev>
-References: <123046@nixpkgs.nixlore.dev> <123046.patch.95f2dc650d8c@nixpkgs.nixlore.dev>
+Date: Tue, 18 May 2021 09:55:08 +0000
+Message-ID: <123046.rc634227593@nixpkgs.nixlore.dev>
+In-Reply-To: <123046.rc634222332@nixpkgs.nixlore.dev>
+References: <123046@nixpkgs.nixlore.dev> <123046.rc634222332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r634222332
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r634227593
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --prefix PYTHONPATH : "$PYTHONPATH" \
 > +      --prefix PATH : "${path}"
 
-```suggestion
-      --prefix PATH : path
-```
+I don’t think that works inside a bashscript :)
