@@ -1,53 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunwait: fix darwin build
-Date: Tue, 18 May 2021 18:23:17 +0000
-Message-ID: <123560.c843421424@nixpkgs.nixlore.dev>
-In-Reply-To: <123560@nixpkgs.nixlore.dev>
-References: <123560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add bootstrap tools for aarch64-darwin and add to supportedSystems
+Date: Tue, 18 May 2021 18:26:12 +0000
+Message-ID: <123557.r662441666@nixpkgs.nixlore.dev>
+In-Reply-To: <123557@nixpkgs.nixlore.dev>
+References: <123557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123560#issuecomment-843421424
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123557#pullrequestreview-662441666
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123560` at 755fa6d3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built successfully:
-
-- sunwait
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/misc/sunwait/default.nix:16:3:
+I checked the downloads
 ```
-   |
-16 |   installPhase = ''
-   |   ^
+$ nix build -f. --argstr system aarch64-darwin stdenv.bootstrapTools
+[2 built, 3 copied (0.4 MiB), 75.5 MiB DL]
+error: a 'aarch64-darwin' with features {} is required to build '/nix/store/7kcayxwk8khycxw1agmcyfm9vpsqpw4s-bootstrap-tools.drv' ...
 ```
---------
+and that plain hashes of the resulting paths match what [hydra](https://hydra.nixos.org/build/143059349#tabs-details) built, by manual sha256sum.
 
-Result of `nixpkgs-review pr 123560` at 755fa6d3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- sunwait
-- tests.trivial
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/misc/sunwait/default.nix:16:3:
-```
-   |
-16 |   installPhase = ''
-   |   ^
-```
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
