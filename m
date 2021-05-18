@@ -1,24 +1,19 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minimalIso: remove ruby2.7
-Date: Tue, 18 May 2021 12:22:38 +0000
-Message-ID: <123502.c843125415@nixpkgs.nixlore.dev>
-In-Reply-To: <123502@nixpkgs.nixlore.dev>
-References: <123502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] picoscope: init at 6.14.44-4r5870
+Date: Tue, 18 May 2021 12:24:25 +0000
+Message-ID: <123511.r662008384@nixpkgs.nixlore.dev>
+In-Reply-To: <123511@nixpkgs.nixlore.dev>
+References: <123511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123502#issuecomment-843125415
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123511#pullrequestreview-662008384
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I checked the git docs with the following command:
-```
-find result-new/ -type f -name '*.gz' | fzf --preview 'icdiff --cols 100 <(gzip --decompress --stdout {}) <(gzip --decompress --stdout $(echo {} | rg --replace result-old result-new))'
-```
-(Slightly hacky, but very effective)
+Approved.
 
-There don't seem to be any significant differences really.
-Just some differences in the handling of punctuation, and the date is generated in a different (IMO better, ISO8601) format. Haven't checked libndctl.
+Hopefully someone with hardware could test this…
 
-EDIT: wait, I have the diffs the wrong way around... So we're now _not_ using ISO8601. Not a huge deal still
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
