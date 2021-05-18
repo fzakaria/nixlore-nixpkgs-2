@@ -1,32 +1,31 @@
-From: "Robert Hensing" <roberth@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] podman-compose: hash nitpicking
-Date: Tue, 18 May 2021 22:16:01 +0000
-Message-ID: <123591.patch.8bb4cc751eb3@nixpkgs.nixlore.dev>
-In-Reply-To: <123591@nixpkgs.nixlore.dev>
-References: <123591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.mercantile: init at 1.2.1
+Date: Tue, 18 May 2021 22:17:06 +0000
+Message-ID: <123592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123591/commits/8bb4cc751eb38e95d2dec46043b0e313d2276143
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123592
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Nikolay Korotkiy <sikmir@gmail.com>
----
- pkgs/applications/virtualization/podman-compose/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+[**Mercantile**](https://github.com/mapbox/mercantile) - spherical mercator coordinate and tile utilities.
 
-diff --git a/pkgs/applications/virtualization/podman-compose/default.nix b/pkgs/applications/virtualization/podman-compose/default.nix
-index 587ea92ea202..2a6d2a20c44e 100644
---- a/pkgs/applications/virtualization/podman-compose/default.nix
-+++ b/pkgs/applications/virtualization/podman-compose/default.nix
-@@ -13,7 +13,7 @@ buildPythonApplication rec {
-     repo = "podman-compose";
-     owner = "containers";
-     rev = "62d2024feecf312e9591cc145f49cee9c70ab4fe";
--    sha256 = "sha256:17992imkvi6129wvajsp0iz5iicfmh53i20qy2mzz17kcz30r2pp";
-+    sha256 = "17992imkvi6129wvajsp0iz5iicfmh53i20qy2mzz17kcz30r2pp";
-   };
- 
-   propagatedBuildInputs = [ pyyaml ];
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123592
+base-commit: f4e14c17968bfcfca84f06ff05f15709cd72ac39
