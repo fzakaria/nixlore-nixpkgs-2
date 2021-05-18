@@ -1,33 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.spacy_models: 2.3.0 -> 3.0.0
-Date: Tue, 18 May 2021 06:29:25 +0000
-Message-ID: <123208.r661685205@nixpkgs.nixlore.dev>
-In-Reply-To: <123208@nixpkgs.nixlore.dev>
-References: <123208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] retry: init at 1.04
+Date: Tue, 18 May 2021 06:30:09 +0000
+Message-ID: <123413.rc634081918@nixpkgs.nixlore.dev>
+In-Reply-To: <123413.patch.30d19f22e2be@nixpkgs.nixlore.dev>
+References: <123413@nixpkgs.nixlore.dev> <123413.patch.30d19f22e2be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123208#pullrequestreview-661685205
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123413#discussion_r634081918
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3651,6 +3651,12 @@
+> [...]
+>      name = "Tobias Happ";
+>    };
+> +  gfrascadorio = {
+> +    email = "gfrascadorio@tutanota.com";
+> +    github = "gfrascadorio";
+> +    githubId = 37602871;
+> +    name = "Galois";
+> +  };
 
-LGTM
-
-Result of nixpkgs-review pr 123208 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  11 packages built:
-
-- python38Packages.dawg-python
-- python38Packages.pymorphy2
-- python38Packages.pymorphy2-dicts-ru
-- python38Packages.spacy-alignments
-- python38Packages.spacy-pkuseg
-- python38Packages.spacy-transformers
-- python39Packages.dawg-python
-- python39Packages.pymorphy2
-- python39Packages.pymorphy2-dicts-ru
-- python39Packages.spacy-alignments
-- python39Packages.spacy-pkuseg
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Separate commit: `maintainers: add <name>`
