@@ -1,36 +1,36 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openbox-menu: fix darwin build
-Date: Tue, 18 May 2021 09:02:47 +0000
-Message-ID: <123471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openbox-menu: fix darwin build
+Date: Tue, 18 May 2021 09:02:48 +0000
+Message-ID: <123471.patch.e010c911049e@nixpkgs.nixlore.dev>
+In-Reply-To: <123471@nixpkgs.nixlore.dev>
+References: <123471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123471/commits/e010c911049e5bccf2f626b3cc0c65fc72fe32db
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-
-Hydra failure: https://hydra.nixos.org/build/142950918/nixlog/1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123471
-base-commit: 242b03044dc270cd338ad1720dde5885289a074a
+ pkgs/applications/misc/openbox-menu/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/misc/openbox-menu/default.nix b/pkgs/applications/misc/openbox-menu/default.nix
+index 71c7903dfe22..e9646b9c21d4 100644
+--- a/pkgs/applications/misc/openbox-menu/default.nix
++++ b/pkgs/applications/misc/openbox-menu/default.nix
+@@ -22,6 +22,13 @@ stdenv.mkDerivation rec {
+   # Enables SVG support by uncommenting the Makefile
+   patches = [ ./000-enable-svg.patch ];
+ 
++  # The strip options are not recognized by Darwin.
++  postPatch = lib.optionalString stdenv.isDarwin ''
++    sed -i -e '/strip -s/d' Makefile
++  '';
++
++  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
++
+   installFlags = [ "prefix=${placeholder "out"}" ];
+ 
+   meta = with lib; {
