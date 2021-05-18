@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/znc: harden systemd unit
-Date: Tue, 18 May 2021 15:44:14 +0000
-Message-ID: <122241.merged.1621352654@nixpkgs.nixlore.dev>
-In-Reply-To: <122241@nixpkgs.nixlore.dev>
-References: <122241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmtpd-filter-rspamd: init at 0.1.7
+Date: Tue, 18 May 2021 16:21:08 +0000
+Message-ID: <122403.c843319792@nixpkgs.nixlore.dev>
+In-Reply-To: <122403@nixpkgs.nixlore.dev>
+References: <122403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122241
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122403#issuecomment-843319792
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d189df235ae14d4c8b1742b0f77ac1ae860d2fa3.
+@Ekleog Sounds good to me, thanks!
+
+Closing in favor of #122823.
