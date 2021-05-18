@@ -1,31 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.futhark: use python3 instead of python37
-Date: Tue, 18 May 2021 14:49:58 +0000
-Message-ID: <123525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.futhark: use python3 instead of python37
+Date: Tue, 18 May 2021 14:49:59 +0000
+Message-ID: <123525.patch.b3baecd31076@nixpkgs.nixlore.dev>
+In-Reply-To: <123525@nixpkgs.nixlore.dev>
+References: <123525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123525/commits/b3baecd310768aa9c2d1f109fa0f2f4bff17686b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123525
-base-commit: c5cd6a2fb9b1b32f4ec46190d041a30e12037213
+ pkgs/development/haskell-modules/configuration-nix.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index c5d8b418b512..515ad2264a0a 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -485,7 +485,7 @@ self: super: builtins.intersectAttrs super {
+ 
+   # Compile manpages (which are in RST and are compiled with Sphinx).
+   futhark = with pkgs;
+-    overrideCabal (addBuildTools super.futhark [makeWrapper python37Packages.sphinx])
++    overrideCabal (addBuildTools super.futhark [makeWrapper python3Packages.sphinx])
+       (_drv: {
+         postBuild = (_drv.postBuild or "") + ''
+         make -C docs man
