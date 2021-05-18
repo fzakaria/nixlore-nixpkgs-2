@@ -1,15 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: add possibility to add command Line arguments
-Date: Tue, 18 May 2021 19:00:38 +0000
-Message-ID: <118360.c843454238@nixpkgs.nixlore.dev>
-In-Reply-To: <118360@nixpkgs.nixlore.dev>
-References: <118360@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnome:_Package_all_the_Gnome_extensions_?= =?utf-8?q?=E2=80=A6_again=3F!?=
+Date: Tue, 18 May 2021 21:43:09 +0000
+Message-ID: <118232.c843583488@nixpkgs.nixlore.dev>
+In-Reply-To: <118232@nixpkgs.nixlore.dev>
+References: <118232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118360#issuecomment-843454238
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118232#issuecomment-843583488
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we should pollute the sway test with all sorts of random programs... Maybe we could make a template to test programs in cage instead?
+But since you asked about the run time, here's the `time` output on my machine: `./update-extensions.py  96.32s user 40.46s system 8% cpu 27:09.19 total`
