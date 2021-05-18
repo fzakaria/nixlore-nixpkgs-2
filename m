@@ -1,33 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.spacy_models: 2.3.0 -> 3.0.0
-Date: Tue, 18 May 2021 05:52:42 +0000
-Message-ID: <123208.r661659812@nixpkgs.nixlore.dev>
-In-Reply-To: <123208@nixpkgs.nixlore.dev>
-References: <123208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i2pd: 2.37.0 -> 2.38.0
+Date: Tue, 18 May 2021 05:53:45 +0000
+Message-ID: <123452.c842864537@nixpkgs.nixlore.dev>
+In-Reply-To: <123452@nixpkgs.nixlore.dev>
+References: <123452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123208#pullrequestreview-661659812
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123452#issuecomment-842864537
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 123452` at b0618f22 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  2 packages built successfully:
 
-Result of nixpkgs-review pr 123208 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  11 packages built:
+- i2pd
+- tests.trivial
 
-- python38Packages.dawg-python
-- python38Packages.pymorphy2
-- python38Packages.pymorphy2-dicts-ru
-- python38Packages.spacy-alignments
-- python38Packages.spacy-pkuseg
-- python38Packages.spacy-transformers
-- python39Packages.dawg-python
-- python39Packages.pymorphy2
-- python39Packages.pymorphy2-dicts-ru
-- python39Packages.spacy-alignments
-- python39Packages.spacy-pkuseg
+  1 suggestion:
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/networking/i2pd/default.nix:33:3:
+```
+   |
+33 |   installPhase = ''
+   |   ^
+```
