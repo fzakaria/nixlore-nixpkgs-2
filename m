@@ -1,35 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jnetod" <jnetod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetty: 9.4.39.v20210325 -> 9.4.41.v20210516
-Date: Tue, 18 May 2021 18:37:52 +0000
-Message-ID: <123563.patch.8bfc237eb3bf@nixpkgs.nixlore.dev>
-In-Reply-To: <123563@nixpkgs.nixlore.dev>
-References: <123563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.stem: fix build with python 3.9
+Date: Tue, 18 May 2021 18:38:13 +0000
+Message-ID: <123564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123563/commits/8bfc237eb3bf79b42def350c5cf8b7c673deda79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123564
+X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/jetty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/http/jetty/default.nix b/pkgs/servers/http/jetty/default.nix
-index a8c45c488725..d9830df4f454 100644
---- a/pkgs/servers/http/jetty/default.nix
-+++ b/pkgs/servers/http/jetty/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jetty";
--  version = "9.4.39.v20210325";
-+  version = "9.4.41.v20210516";
-   src = fetchurl {
-     url = "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-distribution/${version}/jetty-distribution-${version}.tar.gz";
--    sha256 = "0mn3ranh599w946cnykj7sbkj4w7ddpdhly7njmalsgabfbk8qv5";
-+    sha256 = "sha256-hFQC1UiqZbbvyMf1FC3eqvVga3QdPWh0fbotatkVHBI=";
-   };
- 
-   dontBuild = true;
+ZHF: #122042
+
+- https://github.com/torproject/stem/issues/56
+- https://github.com/archlinux/svntogit-community/commit/61a1a2bad04fe424823a87b114de7ba3b9186df8#diff-37538beb61ff63edebbf735dfcf39e5d732f49183d6beb097169d971875ca422
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123564
+base-commit: 73b982e62194a5d85827d87b0851aee06932979f
