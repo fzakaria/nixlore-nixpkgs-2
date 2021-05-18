@@ -1,36 +1,44 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "tollb" <tollb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freetube: 0.12.0 -> 0.13.0
-Date: Tue, 18 May 2021 13:46:47 +0000
-Message-ID: <123517.patch.345be4f03445@nixpkgs.nixlore.dev>
-In-Reply-To: <123517@nixpkgs.nixlore.dev>
-References: <123517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spice-vdagent: fix build error with glib > 2.68
+Date: Tue, 18 May 2021 13:48:40 +0000
+Message-ID: <123518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123517/commits/345be4f03445847a23468708250736bb84a712fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123518
+X-GitHub-Login: tollb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/freetube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The recent upgrade to glib 2.68.1 caused some deprecation errors in
+spice-vdagent related to g_memdup, which is now deprecated in favor of
+g_memdup2.
 
-diff --git a/pkgs/applications/video/freetube/default.nix b/pkgs/applications/video/freetube/default.nix
-index a5de2142d777..df6cf6192003 100644
---- a/pkgs/applications/video/freetube/default.nix
-+++ b/pkgs/applications/video/freetube/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "freetube";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchurl {
-     url = "https://github.com/FreeTubeApp/FreeTube/releases/download/v${version}-beta/freetube_${version}_amd64.AppImage";
--    sha256 = "151fcm1swsasrwzm93fddx669q4xlfl3d58q1w58nyv7r6kh4fda";
-+    sha256 = "sha256-CutTSpwb0G7FZgeKf/lvWHlhOn+X5AWLvPk0cpFQ1lk=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+See: https://bugzilla.redhat.com/show_bug.cgi?id=1943059
+
+The simplest workaround (until this gets fixed upstream) is to allow
+deprecated declarations to be treated as warnings rather than fatal
+errors.
+
+###### Motivation for this change
+Fix hydra build failure. See: https://hydra.nixos.org/build/142595715
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@aboseley @LeSuisse @siraben
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123518
+base-commit: d189df235ae14d4c8b1742b0f77ac1ae860d2fa3
