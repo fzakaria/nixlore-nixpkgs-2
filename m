@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] probe-run: fix darwin build
-Date: Tue, 18 May 2021 14:35:37 +0000
-Message-ID: <123494.merged.1621348537@nixpkgs.nixlore.dev>
-In-Reply-To: <123494@nixpkgs.nixlore.dev>
-References: <123494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rav1e: fix cargoSha256
+Date: Tue, 18 May 2021 14:35:43 +0000
+Message-ID: <123522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123494
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123522
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbf1525f0186aaaf7f7c84eee3ec35b9573e80f1.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123522
+base-commit: ea87fc7c63bd906871c7182a9c385e879fbb8311
