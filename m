@@ -1,55 +1,15 @@
-From: "figsoda" <figsoda@pm.me>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luaformatter: 1.3.5 -> 1.3.6
-Date: Tue, 18 May 2021 15:27:15 +0000
-Message-ID: <123530.patch.07c93061aaca@nixpkgs.nixlore.dev>
-In-Reply-To: <123530@nixpkgs.nixlore.dev>
-References: <123530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk-sharp-2_0: fix with patch from arch
+Date: Tue, 18 May 2021 15:27:30 +0000
+Message-ID: <123521.merged.1621351650@nixpkgs.nixlore.dev>
+In-Reply-To: <123521@nixpkgs.nixlore.dev>
+References: <123521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123530/commits/07c93061aaca1be18ed91fd9d4c0201208ed476f
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123521
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/luaformatter/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                 | 5 ++++-
- 2 files changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/luaformatter/default.nix b/pkgs/development/tools/luaformatter/default.nix
-index ee34886a063e..064ef8453d25 100644
---- a/pkgs/development/tools/luaformatter/default.nix
-+++ b/pkgs/development/tools/luaformatter/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "luaformatter";
--  version = "1.3.5";
-+  version = "1.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "koihik";
-     repo = "luaformatter";
-     rev = version;
--    sha256 = "sha256-TMo6zRfhVAXVh0tIC0PecaJCKr0ev45jOKm2+reTtS4=";
-+    sha256 = "0440kdab5i0vhlk71sbprdrhg362al8jqpy7w2vdhcz1fpi5cm0b";
-     fetchSubmodules = true;
-   };
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e012152dd3a8..04f60996eee2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13346,7 +13346,10 @@ in
- 
-   lttv = callPackage ../development/tools/misc/lttv { };
- 
--  luaformatter = callPackage ../development/tools/luaformatter { };
-+  luaformatter = callPackage ../development/tools/luaformatter
-+    (lib.optionalAttrs stdenv.isDarwin {
-+      stdenv = overrideCC stdenv llvmPackages_latest.clang;
-+    });
- 
-   massif-visualizer = libsForQt5.callPackage ../development/tools/analysis/massif-visualizer { };
- 
+Merged into master as c4a2f86ebef28abfbd02d37577b7c7405ae997d4.
