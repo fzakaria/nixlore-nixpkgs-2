@@ -1,51 +1,35 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] php.buildEnv: Provide a `dev` output with utilities pointing to us
-Date: Tue, 18 May 2021 15:46:23 +0000
-Message-ID: <123535.patch.4f1cd0732e6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] fixup! symlinkJoin: Add support for multiple outputs
+Date: Tue, 18 May 2021 15:46:24 +0000
+Message-ID: <123535.patch.056f316bd840@nixpkgs.nixlore.dev>
 In-Reply-To: <123535@nixpkgs.nixlore.dev>
 References: <123535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123535/commits/4f1cd0732e6eebce0593ea647f6ad766d31de224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123535/commits/056f316bd8409c61ad8dc00b7b9da995d1ee5c55
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Create a customized `dev` output where the binaries provided point to
-the wrapper, rather than the unwrapped php build.
 ---
- pkgs/development/interpreters/php/generic.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/build-support/trivial-builders.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
-index 13fd811c4ea8..fcb7ea0f1f8e 100644
---- a/pkgs/development/interpreters/php/generic.nix
-+++ b/pkgs/development/interpreters/php/generic.nix
-@@ -121,6 +121,7 @@ let
-                   };
-                 };
-                 paths = [ php ];
-+                outputs = [ "out" "dev" ];
-                 postBuild = ''
-                   ln -s ${extraInit} $out/lib/php.ini
+diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+index 163c21050f64..d536edbc4562 100644
+--- a/pkgs/build-support/trivial-builders.nix
++++ b/pkgs/build-support/trivial-builders.nix
+@@ -347,9 +347,10 @@ rec {
+         done
  
-@@ -135,6 +136,18 @@ let
-                   if test -e $out/bin/phpdbg; then
-                     wrapProgram $out/bin/phpdbg --set PHP_INI_SCAN_DIR $out/lib
-                   fi
-+
-+                  for i in php-config phpize; do
-+                    target=$dev/bin/$i
-+                    if test -e $target; then
-+                      bin="$(readlink -f $target)"
-+                      rm $target
-+                      cp $bin $target
-+                      substituteInPlace $target \
-+                        --replace '${php}' "$out" \
-+                        --replace '${php.dev}' "$dev"
-+                    fi
-+                  done
-                 '';
-               };
-             in
+         for output in ${toString secondaryOutputs}; do
+-          eval output_path=\$$output
++          output_path=''${!output}
+           mkdir -p $output_path
+-          for i in $(eval cat \$${output}PathsPath); do
++          output_paths_path_var=''${output}PathsPath
++          for i in $(cat ''${!output_paths_path_var}); do
+             ${lndir}/bin/lndir -silent $i $output_path
+ 
+             # Replace previously propagated build outputs with our
