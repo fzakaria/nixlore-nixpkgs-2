@@ -1,33 +1,55 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaformatter: 1.3.5 -> 1.3.6
-Date: Tue, 18 May 2021 15:27:14 +0000
-Message-ID: <123530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaformatter: 1.3.5 -> 1.3.6
+Date: Tue, 18 May 2021 15:27:15 +0000
+Message-ID: <123530.patch.07c93061aaca@nixpkgs.nixlore.dev>
+In-Reply-To: <123530@nixpkgs.nixlore.dev>
+References: <123530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123530/commits/07c93061aaca1be18ed91fd9d4c0201208ed476f
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Also fixes build on darwin
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123530
-base-commit: a858f1a90d777483b28f90756ea9c6b393de299d
+ pkgs/development/tools/luaformatter/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                 | 5 ++++-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/luaformatter/default.nix b/pkgs/development/tools/luaformatter/default.nix
+index ee34886a063e..064ef8453d25 100644
+--- a/pkgs/development/tools/luaformatter/default.nix
++++ b/pkgs/development/tools/luaformatter/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "luaformatter";
+-  version = "1.3.5";
++  version = "1.3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "koihik";
+     repo = "luaformatter";
+     rev = version;
+-    sha256 = "sha256-TMo6zRfhVAXVh0tIC0PecaJCKr0ev45jOKm2+reTtS4=";
++    sha256 = "0440kdab5i0vhlk71sbprdrhg362al8jqpy7w2vdhcz1fpi5cm0b";
+     fetchSubmodules = true;
+   };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e012152dd3a8..04f60996eee2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13346,7 +13346,10 @@ in
+ 
+   lttv = callPackage ../development/tools/misc/lttv { };
+ 
+-  luaformatter = callPackage ../development/tools/luaformatter { };
++  luaformatter = callPackage ../development/tools/luaformatter
++    (lib.optionalAttrs stdenv.isDarwin {
++      stdenv = overrideCC stdenv llvmPackages_latest.clang;
++    });
+ 
+   massif-visualizer = libsForQt5.callPackage ../development/tools/analysis/massif-visualizer { };
+ 
