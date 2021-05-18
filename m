@@ -1,41 +1,23 @@
-From: "YellowOnion" <YellowOnion@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mesa 21.0: VAAPI recording broken
-Date: Tue, 18 May 2021 03:26:21 +0000
-Message-ID: <123446@nixpkgs.nixlore.dev>
+Subject: Re: phosh: PIN unlock issue
+Date: Tue, 18 May 2021 03:33:23 +0000
+Message-ID: <123435.c842799402@nixpkgs.nixlore.dev>
+In-Reply-To: <123435@nixpkgs.nixlore.dev>
+References: <123435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123446
-X-GitHub-Login: YellowOnion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123435#issuecomment-842799402
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Sorry, I probably misexplained a bit here: we're not using the manjaro pam bit at all.
 
-VAAPI records repeated frames (see upstream bug report).
+https://github.com/NixOS/nixpkgs/blob/fc2e0709f03fe1d364a43ebc280ee509c3340217/nixos/modules/programs/phosh.nix#L150-L155
 
-upstream fix: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/9995
+So I suspect those are not good at all.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. ... open OBS
-2. ... try recording using VAAPI (possible AMD hardware required?)
-3. ... watch replay
+When using the manjaro bit verbatim, you just can't unlock!
 
-**Expected behavior**
-full FPS.
-
-**Notify maintainers**
-
-@primeos @vcunat
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/123446
+I guess adding `phosh` to that list you linked to could do it too? If the other snippet is removed.
