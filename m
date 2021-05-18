@@ -1,33 +1,39 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.ufonormalizer: 0.5.3 -> 0.5.4
-Date: Tue, 18 May 2021 19:50:30 +0000
-Message-ID: <123576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.ufonormalizer: 0.5.3 -> 0.5.4
+Date: Tue, 18 May 2021 19:50:31 +0000
+Message-ID: <123576.patch.075953b7905a@nixpkgs.nixlore.dev>
+In-Reply-To: <123576@nixpkgs.nixlore.dev>
+References: <123576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123576/commits/075953b7905a20832ac3316f5fb28d406c3b23b8
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/unified-font-object/ufoNormalizer/releases/tag/0.5.4
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123576
-base-commit: 21d7a60cefe72ebdd23203ee1afbf4b9dfe68fb2
+ pkgs/development/python-modules/ufonormalizer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ufonormalizer/default.nix b/pkgs/development/python-modules/ufonormalizer/default.nix
+index e2790482a3c4..c88fe994ee82 100644
+--- a/pkgs/development/python-modules/ufonormalizer/default.nix
++++ b/pkgs/development/python-modules/ufonormalizer/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "ufonormalizer";
+-  version = "0.5.3";
++  version = "0.5.4";
+ 
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0ijc697nv9rff9j1nhbf5vnyaryxlndq13msi94px8aq9gzxfrbi";
++    sha256 = "11l8475p3nq7azim35l5lck8vrgjgd01plnji6gg1hf9ckswr2pb";
+     extension = "zip";
+   };
+ 
